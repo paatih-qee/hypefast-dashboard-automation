@@ -9,8 +9,8 @@ constructor(page) {
     this.password_field = page.locator("");
 }
 
-async visitLoginPage(url) {
-    await this.page.goto(url)
+async visitLoginPage() {
+    await this.page.goto(this.url);
 }
 
 }

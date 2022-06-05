@@ -1,6 +1,9 @@
 const {test} = require('@playwright/test');
 
-test('Valid Login', async ({page})=> 
+const {LoginPage} = require('../pages/LoginPage')
+
+test.only('Valid Login', async ({page})=> 
 {
-// test steps
+    const loginPage = new LoginPage(page);
+    await loginPage.visitLoginPage();
 });
