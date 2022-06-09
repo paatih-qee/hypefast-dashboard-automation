@@ -12,10 +12,9 @@ constructor(page) {
 
 async visitLoginPage() {
     await this.page.goto(this.url);
-    await this.page.fill(this.password_field,'kk' );
-    await this.page.fill(this.username_field,'dd' );
+    await this.page.fill(this.username_field,'admin@gmail.com' );
+    await this.page.fill(this.password_field,'admin' );
     await this.page.click(this.masuk_button);
-    await this.page.waitForTimeout(3000);
 }
 
 }
