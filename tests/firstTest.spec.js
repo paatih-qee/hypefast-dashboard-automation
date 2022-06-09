@@ -1,6 +1,6 @@
 const {test} = require('@playwright/test');
 
-const {LoginPage} = require('../pages/LoginPage')
+const {LoginPage} = require('../pages/marketing-dashboard/LoginPage')
 
 test.only('Valid Login', async ({page})=> 
 {
