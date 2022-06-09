@@ -1,6 +1,6 @@
 const {test} = require('@playwright/test');
 
-const {LoginPage} = require('/Users/hypefast/hypefast-dashboard-automation/pages/marketing-dashboard/LoginPage.js')
+const {LoginPage} = require('../../pages/marketing-dashboard/LoginPage.js')
 
 test.only('Valid Login', async ({page})=> 
 {
