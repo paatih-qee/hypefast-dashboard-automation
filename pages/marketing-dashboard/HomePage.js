@@ -29,6 +29,26 @@ async HomePageCheck() {
         await expect(this.page.locator(this.dashboard_menu)).toContainText('dashboard');
         await expect(this.page.locator(this.ads_placement_menu)).toContainText('Ads Placement');
         await expect(this.page.locator(this.Promotion_menu)).toContainText('Promotion');
+
+        await expect(this.page.locator(this.ads_placement_submenu)).toContainText('Ads Placement');
+        await expect(this.page.locator(this.promotions_submenu)).toContainText('Promotions');
+        await expect(this.page.locator(this.promotions_submenu)).toContainText('Promotions');
+        await expect(this.page.locator(this.landing_page_submenu)).toContainText('Landing Page');
+
+        await expect(this.page.locator(this.keywords_bidding_submenu)).toContainText('Keywords Bidding');
+        await expect(this.page.locator(this.shop_ads_submenu)).toContainText('Shop Ads');
+
+        await expect(this.page.locator(this.discount_submenu)).toContainText('Discount');
+        await expect(this.page.locator(this.voucher_submenu)).toContainText('Voucher');
+        await expect(this.page.locator(this.bundle_deal_submenu)).toContainText('Bundle Deal');
+        await expect(this.page.locator(this.addon_deal_submenu)).toContainText('Add-on Deal');
+        await expect(this.page.locator(this.discount_package)).toContainText('Discount Package');
+    }
+
+async DiscountSubmenuCheck(){
+        await this.page.click(this.Promotion_menu);
+        await this.page.click(this.discount_submenu);
+
     }
 }
 module.exports = {HomePage};
