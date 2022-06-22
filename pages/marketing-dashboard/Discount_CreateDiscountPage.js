@@ -13,7 +13,7 @@ constructor(page) {
         this.start_time = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-1sssswr > div.css-0 > div > div.css-bk0ri0 > div.css-j931tg > div > div > button';
         this.end_time = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-1sssswr > div.css-0 > div > div.css-rltemf > div > div > div > div > button';
         this.add_products_button = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-qyw7z3 > div.css-1lekzkb > button';
-        this.confirm_button = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.css-dj9mir > button.chakra-button.css-77qypf';
+        this.confirm_button = '//html/body/div[1]/div/div/div/div[2]/div/form/div/div[4]/button[2]';
         this.cancel_button = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.css-dj9mir > button.chakra-button.css-14039xq';
         this.go_button_popup_add_products = '#chakra-modal--body-76 > div.font-public.css-128yani > div.css-1bvc4cc > button > span';
         this.confirm_button_popup_add_products = '//html/body/div[3]/div[4]/div/section/footer/button[2]';
@@ -87,9 +87,6 @@ async checkValidationCreateDiscountPage(){
     await expect(this.page.locator(this.discount_blank_error)).toContainText('Name is required');
     await expect(this.page.locator(this.start_date_blank_error)).toContainText('Start time is required');
     await expect(this.page.locator(this.end_date_blank_error)).toContainText('End time is required');
-
-    await this.page.waitForTimeout(4000);
-
 
 }
 
