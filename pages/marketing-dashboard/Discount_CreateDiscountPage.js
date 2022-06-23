@@ -5,15 +5,15 @@ class Discount_CreateDiscountPage {
 constructor(page) {
         //locators
         this.page = page;
-        this.header_create_discount_page = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.css-bxak8j > h1';
-        this.title_create_discount_page_form = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-1sssswr > p';
-        this.channel_droplist = '#input-label-channel';
-        this.brand_droplist = '//html/body/div[1]/div/div/div/div[2]/div/form/div/div[2]/div[2]/div[2]/div/div/div[1]/div[2]/input';
-        this.discount_name = '#name-id';
-        this.start_time = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-1sssswr > div.css-0 > div > div.css-bk0ri0 > div.css-j931tg > div > div > button';
-        this.end_time = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-1sssswr > div.css-0 > div > div.css-rltemf > div > div > div > div > button';
-        this.add_products_button = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-qyw7z3 > div.css-1lekzkb > button';
-        this.confirm_button = '//html/body/div[1]/div/div/div/div[2]/div/form/div/div[4]/button[2]';
+        this.header_create_discount_page = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[1]/h1';
+        this.title_create_discount_page_form = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/p';
+        this.channel_droplist = '#dicount-form-channel';
+        this.brand_droplist = '#dicount-form-brand';
+        this.discount_name = '#dicount-form-name';
+        this.start_time = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[1]/div[2]/div/div/button';
+        this.end_time = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[3]/div/div/div/div/button';
+        this.add_products_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[1]/button';
+        this.confirm_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[4]/button[2]';
         this.cancel_button = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.css-dj9mir > button.chakra-button.css-14039xq';
         this.go_button_popup_add_products = '#chakra-modal--body-76 > div.font-public.css-128yani > div.css-1bvc4cc > button > span';
         this.confirm_button_popup_add_products = '//html/body/div[3]/div[4]/div/section/footer/button[2]';
@@ -26,21 +26,27 @@ constructor(page) {
         this.brand_droplist_list = '//html/body/div[1]/div/div/div/div[2]/div/form/div/div[2]/div[2]/div[2]/div/div[2]';
 
         //datepicker
-        this.start_calender_next = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-1sssswr > div.css-0 > div > div.css-bk0ri0 > div.css-j931tg > div.react-datepicker__tab-loop > div.react-datepicker-popper > div > div > button.react-datepicker__navigation.react-datepicker__navigation--next.react-datepicker__navigation--next--with-time';
-        this.end_calender_next = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-1sssswr > div.css-0 > div > div.css-rltemf > div > div > div.react-datepicker__tab-loop > div.react-datepicker-popper > div > div > button.react-datepicker__navigation.react-datepicker__navigation--next.react-datepicker__navigation--next--with-time';
-        this.start_date_calender_pick = '//*[@id="root"]/div/div/div/div[2]/div/form/div/div[2]/div[4]/div/div[1]/div[2]/div[2]/div[2]/div/div/div[2]/div[2]/div[3]/div[5]';
-        this.end_date_calender_pick = '//html/body/div[1]/div/div/div/div[2]/div/form/div/div[2]/div[4]/div/div[3]/div/div/div[2]/div[2]/div/div/div[2]/div[2]/div[6]/div[7]';
-        this.choose_start_time_calender = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-1sssswr > div.css-0 > div > div.css-bk0ri0 > div.css-j931tg > div.react-datepicker__tab-loop > div.react-datepicker-popper > div > div > div.react-datepicker__time-container > div.react-datepicker__time > div > ul > li:nth-child(46)';
-        this.choose_end_time_calender = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.rebel-shadow.css-1sssswr > div.css-0 > div > div.css-rltemf > div > div > div.react-datepicker__tab-loop > div.react-datepicker-popper > div > div > div.react-datepicker__time-container > div.react-datepicker__time > div > ul > li:nth-child(45)';
+        this.start_calender_next = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[1]/div[2]/div[2]/div[2]/div/div/button';
+        this.end_calender_next = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[3]/div/div/div[2]/div[2]/div/div/button';
+        this.start_date_calender_pick = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[1]/div[2]/div[2]/div[2]/div/div/div[2]/div[2]/div[4]/div[7]';
+        this.end_date_calender_pick = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[3]/div/div/div[2]/div[2]/div/div/div[2]/div[2]/div[5]/div[7]';
+        this.choose_start_time_calender = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[1]/div[2]/div[2]/div[2]/div/div/div[3]/div[2]/div/ul/li[29]';
+        this.choose_end_time_calender = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[3]/div/div/div[2]/div[2]/div/div/div[3]/div[2]/div/ul/li[30]';
    
         //popup select product
         this.first_list_product = '//html/body/div[3]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[2]/td[1]/div/div/label/div/input';
     
-        //error create discount page
-        this.discount_blank_error = '//html/body/div[1]/div/div/div/div[2]/div/form/div/div[2]/div[3]/div[2]/p[1]';
-        this.start_date_blank_error = '//html/body/div[1]/div/div/div/div[2]/div/form/div/div[2]/div[4]/div/div[1]/div[2]/p[1]';
-        this.end_date_blank_error = '//html/body/div[1]/div/div/div/div[2]/div/form/div/div[2]/div[4]/div/div[3]/div/div/p';
+        //error create discount page 
+        this.discount_blank_error = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[3]/div[2]';
+        this.start_date_blank_error = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[1]/div[2]/p[1]';
+        this.end_date_blank_error = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[3]/div/div/p';
 
+        // channel
+        this.tokopedia = 'text="Tokopedia"';
+        this.shopee = 'text="Shopee"';
+
+        // brand
+        this.brand = 'text="ID / Monomom Official Shop"';
 
     }
 
@@ -50,11 +56,12 @@ async validateCreateDiscountPage(){
 }
 
 async CreateDiscount(){
-    await this.page.fill(this.channel_droplist,'s' );
-    await this.page.press(this.channel_droplist, "Enter");
+  
+    await this.page.click(this.channel_droplist);
+    await this.page.click(this.tokopedia);
 
-    await this.page.fill(this.brand_droplist,'i' );
-    await this.page.press(this.brand_droplist_list, "Enter");
+    await this.page.click(this.brand_droplist);
+    await this.page.click(this.brand);  
 
     await this.page.fill(this.discount_name, 'testing discount');
 
@@ -71,11 +78,11 @@ async CreateDiscount(){
     await this.page.click(this.add_products_button);
 }
 async checkValidationCreateDiscountPage(){
-    await this.page.fill(this.channel_droplist,'s' );
-    await this.page.press(this.channel_droplist, "Enter");
+    await this.page.click(this.channel_droplist);
+    await this.page.click(this.tokopedia);
 
-    await this.page.fill(this.brand_droplist,'i' );
-    await this.page.press(this.brand_droplist_list, "Enter");
+    await this.page.click(this.brand_droplist);
+    await this.page.click(this.brand);  
 
     await this.page.click(this.add_products_button);
 
@@ -89,7 +96,6 @@ async checkValidationCreateDiscountPage(){
     await expect(this.page.locator(this.end_date_blank_error)).toContainText('End time is required');
 
 }
-
 }
 module.exports = {Discount_CreateDiscountPage};
     

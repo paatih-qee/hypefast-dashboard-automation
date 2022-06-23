@@ -5,19 +5,19 @@ class HomePage {
 constructor(page) {
         //locators
         this.page = page;
-        this.dashboard_menu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(1) > button > p';
-        this.ads_placement_menu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(2) > button > p';
+        this.dashboard_menu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[1]/div[1]/p';
+        this.ads_placement_menu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[2]/div[1]/p';
         this.Promotion_menu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[3]/div[1]/p';
-        this.ads_placement_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(1) > div > button:nth-child(1)';
-        this.promotions_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(1) > div > button:nth-child(2) > p';
-        this.landing_page_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(1) > div > button:nth-child(3) > p';
-        this.keywords_bidding_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(2) > div > button:nth-child(1) > p';
-        this.shop_ads_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(2) > div > button:nth-child(2) > p';
-        this.discount_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[3]/div/button[1]';
+        this.ads_placement_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[1]/div[2]/div[1]/p';
+        this.promotions_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[1]/div[2]/div[2]/p';
+        this.landing_page_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[1]/div[2]/div[3]/p';
+        this.keywords_bidding_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[2]/div[2]/div[1]/p';
+        this.shop_ads_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[2]/div[2]/div[2]/p';
+        this.discount_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[3]/div[2]/div[1]/p';
         this.voucher_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[3]/div[2]/div[2]/p';
-        this.bundle_deal_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(3) > div > button:nth-child(3) > p';
-        this.addon_deal_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(3) > div > button:nth-child(4) > p';
-        this.discount_package = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(3) > div > button:nth-child(5) > p';
+        this.bundle_deal_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[3]/div[2]/div[3]/p';
+        this.addon_deal_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[3]/div[2]/div[4]/p';
+        this.discount_package_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[3]/div[2]/div[5]/p';
 }
     
 async HomePageCheck() {
@@ -42,7 +42,7 @@ async HomePageCheck() {
         await expect(this.page.locator(this.voucher_submenu)).toContainText('Voucher');
         await expect(this.page.locator(this.bundle_deal_submenu)).toContainText('Bundle Deal');
         await expect(this.page.locator(this.addon_deal_submenu)).toContainText('Add-on Deal');
-        await expect(this.page.locator(this.discount_package)).toContainText('Discount Package');
+        await expect(this.page.locator(this.discount_package_submenu)).toContainText('Discount Package');
     }
 
 async GoToDiscountSubmenu(){
