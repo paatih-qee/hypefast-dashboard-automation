@@ -16,7 +16,7 @@ constructor(page) {
 
 }
 
-async visitLoginPage() {
+async LoginSucces() {
     await this.page.goto(this.url);
     await this.page.fill(this.username_field,'admin@gmail.com' );
     await this.page.fill(this.password_field,'admin' );

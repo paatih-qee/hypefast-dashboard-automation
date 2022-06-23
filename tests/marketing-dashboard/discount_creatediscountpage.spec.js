@@ -10,7 +10,7 @@ test.only('Create Discount Page Check', async ({page})=>
     const promotionDiscountPage = new Promotion_DiscountPage(page);
     const CreateDiscountPage = new Discount_CreateDiscountPage(page);
 
-    await loginPage.visitLoginPage();
+    await loginPage.LoginSucces();
     await promotionDiscountPage.CreateDiscount();
     await CreateDiscountPage.validateCreateDiscountPage();
 });
@@ -21,7 +21,7 @@ test.only('Create discount', async ({page}) =>
     const promotionDiscountPage = new Promotion_DiscountPage(page);
     const CreateDiscountPage = new Discount_CreateDiscountPage(page);
 
-    await loginPage.visitLoginPage();
+    await loginPage.LoginSucces();
     await promotionDiscountPage.CreateDiscount();
     await CreateDiscountPage.CreateDiscount();
     
@@ -33,7 +33,7 @@ test.only('check validation create discount page', async ({page}) =>
     const promotionDiscountPage = new Promotion_DiscountPage(page);
     const CreateDiscountPage = new Discount_CreateDiscountPage(page);
 
-    await loginPage.visitLoginPage();
+    await loginPage.LoginSucces();
     await promotionDiscountPage.CreateDiscount();
     await CreateDiscountPage.checkValidationCreateDiscountPage();
 })
