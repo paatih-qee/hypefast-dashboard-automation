@@ -7,14 +7,13 @@ constructor(page) {
         this.page = page;
         this.dashboard_menu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(1) > button > p';
         this.ads_placement_menu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(2) > button > p';
-        this.Promotion_menu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(3) > button > p';
+        this.Promotion_menu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[3]/button';
         this.ads_placement_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(1) > div > button:nth-child(1)';
         this.promotions_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(1) > div > button:nth-child(2) > p';
         this.landing_page_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(1) > div > button:nth-child(3) > p';
         this.keywords_bidding_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(2) > div > button:nth-child(1) > p';
         this.shop_ads_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(2) > div > button:nth-child(2) > p';
-        this.discount_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(3) > div > button:nth-child(1) > p';
-        this.voucher_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(3) > div > button:nth-child(2) > p';
+        this.discount_submenu = '//html/body/div[1]/div/div/div/div[1]/div/div/div/div/div[1]/div[3]/div/button[1]';
         this.bundle_deal_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(3) > div > button:nth-child(3) > p';
         this.addon_deal_submenu = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(3) > div > button:nth-child(4) > p';
         this.discount_package = '#root > div > div > div > div.css-19xo6lj > div > div > div > div > div.css-j7qwjs > div:nth-child(3) > div > button:nth-child(5) > p';
@@ -45,7 +44,7 @@ async HomePageCheck() {
         await expect(this.page.locator(this.discount_package)).toContainText('Discount Package');
     }
 
-async DiscountSubmenuCheck(){
+async GoToDiscountSubmenu(){
         await this.page.click(this.Promotion_menu);
         await this.page.click(this.discount_submenu);
 
