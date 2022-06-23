@@ -21,9 +21,7 @@ async DiscountSubmenuCheck(){
         await expect(this.page.locator(this.create_discount_button)).toContainText('Create Discount');
         await expect(this.page.locator(this.apply_button)).toContainText('Apply');
 }
-async CreateDiscount(){
-    await this.page.click(this.Promotion_menu);
-    await this.page.click(this.discount_submenu);
+async GoToCreateDiscount(){
     await this.page.click(this.create_discount_button);
 }
 
