@@ -7,21 +7,21 @@ constructor(page) {
     this.url = "https://stoic-lewin-fd1c80.netlify.app/";
 
     //locators
-    this.username_field = '//html/body/div[1]/div/div/form/div/div[2]/div[1]/div/input';
-    this.password_field = '//html/body/div[1]/div/div/form/div/div[2]/div[2]/div/input';
-    this.masuk_button = '//html/body/div[1]/div/div/form/div/div[2]/button';
+    this.username_field = '#login-email-input';
+    this.password_field = '#login-password-input';
+    this.masuk_button = '#data-testid-login-submit > div > div.css-s3wjqn > button';
     
     //error 
-    this.email_error = '//html/body/div[1]/div/div/form/div/div[2]/div[1]/p[2]';
-    this.password_error = '//html/body/div[1]/div/div/form/div/div[2]/div[2]/p[2]';
-    this.fail_username_password_error = '//html/body/div[2]/ul[5]/li/div/div/div/div';
+    this.email_error = '#login-email-error';
+    this.password_error = '#login-password-error';
+    this.fail_username_password_error = '#toast-1-title';
 
-    this.flag_icon = '//html/body/div[1]/div/div/form/div/div[1]/button';
-    this.indonesia_flag_icon = '//html/body/div[1]/div/div/form/div/div[1]/div/div/button[1]/div/p';
-    this.america_flag_icon = '//html/body/div[1]/div/div/form/div/div[1]/div/div/button[2]/div/p';
+    this.flag_icon = '#menu-button-menu-lang';
+    this.indonesia_flag_icon = '#menu-list-menu-lang-menuitem-1';
+    this.america_flag_icon = '#menu-list-menu-lang-menuitem-2';
 
-    this.remember_me_button = '//html/body/div[1]/div/div/form/div/div[2]/div[3]/div/label/span';
-    this.forgot_password_link = '//html/body/div[1]/div/div/form/div/div[2]/div[3]/p';
+    this.remember_me_button = '#login-remember';
+    this.forgot_password_link = '#login-forgot';
 }
 
 async LoginSucces() {
