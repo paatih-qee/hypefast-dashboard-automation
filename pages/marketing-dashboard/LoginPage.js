@@ -4,7 +4,7 @@ class LoginPage {
 
 constructor(page) {
     this.page = page;
-    this.url = "https://stoic-lewin-fd1c80.netlify.app/";
+    this.url = process.env.STAGING_URL;
 
     //locators
     this.username_field = '#login-email-input';
@@ -30,8 +30,8 @@ async LoginSucces() {
     await this.page.click(this.flag_icon);
     await this.page.click(this.america_flag_icon);
     //fill correct dta
-    await this.page.fill(this.username_field,'admin@gmail.com' );
-    await this.page.fill(this.password_field,'admin' );
+    await this.page.fill(this.username_field,process.env.USER_EMAIL );
+    await this.page.fill(this.password_field,process.env.PASS_USER );
     await this.page.click(this.masuk_button);
 }
 
