@@ -7,9 +7,9 @@ constructor(page) {
         this.page = page;
         this.header_create_discount_page = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[1]/h1';
         this.title_create_discount_page_form = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/p';
-        this.channel_droplist = '#dicount-form-channel';
-        this.brand_droplist = '#dicount-form-brand';
-        this.discount_name = '#dicount-form-name';
+        this.channel_droplist = '#discount-form-channel';
+        this.brand_droplist = '#discount-form-brand';
+        this.discount_name = '#discount-form-name';
         this.start_time = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[1]/div[2]/div/div/button';
         this.end_time = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[3]/div/div/div/div/button';
         this.add_products_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[1]/button';
@@ -58,7 +58,7 @@ async validateCreateDiscountPage(){
 async CreateDiscount(){
   
     await this.page.click(this.channel_droplist);
-    await this.page.click(this.tokopedia);
+    await this.page.click(this.tokgitopedia);
 
     await this.page.click(this.brand_droplist);
     await this.page.click(this.brand);  
