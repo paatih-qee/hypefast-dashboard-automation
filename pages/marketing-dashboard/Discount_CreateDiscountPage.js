@@ -7,14 +7,15 @@ constructor(page) {
         this.page = page;
         this.header_create_discount_page = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[1]/h1';
         this.title_create_discount_page_form = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/p';
-        this.channel_droplist = '#discount-form-channel';
+        //this.channel_droplist = '#discount-form-channel';
+        this.channel_droplist = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[2]/div/div[1]/div[1]/div';
         this.brand_droplist = '#discount-form-brand';
         this.discount_name = '#discount-form-name';
-        this.start_time = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[1]/div[2]/div/div/button';
-        this.end_time = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[3]/div/div/div/div/button';
-        this.add_products_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[1]/button';
-        this.confirm_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[4]/button[2]';
-        this.cancel_button = '#root > div > div > div > div.css-1pip4vl > div > form > div > div.css-dj9mir > button.chakra-button.css-14039xq';
+        this.start_time = '#discount-form-startTime';
+        this.end_time = '#discount-form-endTime';
+        this.add_products_button = '#discount-form-addProduct';
+        this.confirm_button = '#discount-form-confirm';
+        this.cancel_button = '#discount-form-cancel';
         this.go_button_popup_add_products = '#chakra-modal--body-76 > div.font-public.css-128yani > div.css-1bvc4cc > button > span';
         this.confirm_button_popup_add_products = '//html/body/div[3]/div[4]/div/section/footer/button[2]';
         this.cancel_button_popup_add_products = '#chakra-modal-76 > footer > button.chakra-button.css-tdk3ot';
@@ -24,6 +25,15 @@ constructor(page) {
         this.search_field_popup_add_products = '#name-id';
         this.search_icon_popup_add_products = '#chakra-modal--body-76 > div.css-3vjk35 > div > div > div > div > div > button';
         this.brand_droplist_list = '//html/body/div[1]/div/div/div/div[2]/div/form/div/div[2]/div[2]/div[2]/div/div[2]';
+
+        //batch setting
+        this.batch_select_all = '#discount-form-select_all';
+        this.batch_discounted_price_selection = '#batch-setting-set_price';
+        this.batch_discounted_price_input = '#batch_discounted_price-input';
+        this.batch_discount_selection = '#batch-setting-set_discount';
+        this.batch_promotion_stock_input = '#batch_promotion_stock-input';
+        this.batch_purchase_limit_input = '#batch_purchase_limit-input';
+        this.batch_update_button = '#batch-setting-update';
 
         //datepicker
         this.start_calender_next = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[1]/div[2]/div[2]/div[2]/div/div/button';
@@ -58,7 +68,7 @@ async validateCreateDiscountPage(){
 async CreateDiscount(){
   
     await this.page.click(this.channel_droplist);
-    await this.page.click(this.tokgitopedia);
+    await this.page.click(this.tokopedia);
 
     await this.page.click(this.brand_droplist);
     await this.page.click(this.brand);  
