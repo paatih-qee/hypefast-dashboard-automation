@@ -1,5 +1,7 @@
 const { expect } = require("@playwright/test");
 
+
+
 class Discount_CreateDiscountPage {
 
 constructor(page) {
@@ -44,7 +46,13 @@ constructor(page) {
         this.choose_end_time_calender = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[4]/div/div[3]/div/div/div[2]/div[2]/div/div/div[3]/div[2]/div/ul/li[30]';
    
         //popup select product
+        this.header_popup_add_product = '//html/body/div[3]/div[4]/div/section/header';
+        this.add_product_keyword_input = '#undefined-search-table';
+        this.add_product_search_button = '#undefined-search-table-add_on';
         this.first_list_product = '//html/body/div[3]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[2]/td[1]/div/div/label/div/input';
+        this.add_product_cancel_button = '#discount-form-cancelAddProduct';
+        this.add_product_confirm_button = '#discount-form-confirmAddProduct';
+
     
         //error create discount page 
         this.discount_blank_error = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[3]/div[2]';
@@ -63,6 +71,32 @@ constructor(page) {
 async validateCreateDiscountPage(){
         await expect(this.page.locator(this.header_create_discount_page)).toContainText('Create New Discount Promotion');
         await expect(this.page.locator(this.title_create_discount_page_form)).toContainText('Basic Information');
+        await expect(this.page.locator(this.channel_droplist)).toContainText('Choose channel');
+        await this.page.click(this.channel_droplist);
+        await expect(this.page.locator(this.tokopedia)).toContainText('Tokopedia');
+        await expect(this.page.locator(this.shopee)).toContainText('Shopee');
+        await this.page.click(this.channel_droplist);
+        await this.page.click(this.brand_droplist);
+        await expect(this.page.locator(this.brand)).toContainText('ID / Monomom Official Shop');
+        await this.page.click(this.brand_droplist);
+        await this.page.locator(this.add_products_button).isDisabled();
+        //await expect(this.page.locator(this.add_products_button)).not.toBeEnable();
+
+        //input some field to make button enable
+        await this.page.click(this.channel_droplist);
+        await this.page.click(this.tokopedia);
+        await this.page.click(this.brand_droplist);
+        await this.page.click(this.brand);
+        await this.page.fill(this.discount_name, 'testing discount');
+        //
+
+
+        await this.page.click(this.add_products_button);
+        await expect(this.page.locator(this.header_popup_add_product)).toContainText('Select Products');
+        await expect(this.page.locator(this.add_product_cancel_button)).toContainText('Close');
+        await expect(this.page.locator(this.add_product_confirm_button)).toContainText('Confirm');
+
+
 }
 
 async CreateDiscount(){
@@ -86,6 +120,9 @@ async CreateDiscount(){
     await this.page.click(this.choose_end_time_calender);
 
     await this.page.click(this.add_products_button);
+    await this.page.click(this.first_list_product);
+    await this.page.click(this.add_product_confirm_button);
+
 }
 async checkValidationCreateDiscountPage(){
     await this.page.click(this.channel_droplist);
