@@ -51,13 +51,13 @@ async verifyErrorLoginPage() {
     await expect(this.page.locator(this.error_blank_password)).toHaveText('Please fill the password');
 
     // Input invalid email and valid password
-    await this.page.fill(this.email_field, process.env.SALES_OPS_DASHBOARD_INVALID_EMAIL );
+    await this.page.fill(this.email_field, 'aut_admin@mail.com');
     await this.page.fill(this.password_field, process.env.SALES_OPS_DASHBOARD_SUPER_ADMIN_PASSWORD );
     await this.page.click(this.login_button);
     await expect(this.page.locator(this.error_invalid_email_or_password)).toHaveText('Invalid email/password');
 
     // Input invalid email format and valid password
-    await this.page.fill(this.email_field, process.env.SALES_OPS_DASHBOARD_INVALID_EMAIL_FORMAT );
+    await this.page.fill(this.email_field, 'aut_admi@');
     await this.page.fill(this.password_field, process.env.SALES_OPS_DASHBOARD_SUPER_ADMIN_PASSWORD );
     await this.page.click(this.login_button);
     await expect(this.page.locator(this.error_invalid_email_format)).toHaveText('Please use the proper email address');
