@@ -2,6 +2,7 @@ const { expect } = require("@playwright/test");
 
 
 
+
 class Discount_CreateDiscountPage {
 
 constructor(page) {
