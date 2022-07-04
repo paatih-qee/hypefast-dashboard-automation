@@ -15,3 +15,4 @@ test.only('Promotion - voucher Page Check', async ({page})=>
     await homePage.GoToVoucherSubmenu();
     await promotionVoucherPage.VoucherSubmenuCheck();
 });
+
