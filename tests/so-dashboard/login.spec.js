@@ -2,14 +2,20 @@ const {test} = require('@playwright/test');
 
 const {SoDashboardLoginPage} = require('../../pages/so-dashboard/LoginPage.js')
 
-test.only('Valid login as a admin SO dasbhboard', async ({page})=> 
+test.only('Valid Login as a super admin SO Dashboard', async ({page})=> 
 {
-    const sodashboardloginpage = new SoDashboardLoginPage(page);
-    await sodashboardloginpage.SoDashboardLoginSucces();
+    const so_dashboard_login_page = new SoDashboardLoginPage(page);
+    await so_dashboard_login_page.LoginSuperAdminSuccesSoDashboard();
 });
 
-// test.only('Negative Login Page leave all blank field', async ({page})=>
-// {
-//     const loginPage = new SoDashboardLoginPage(page);
-//     await loginPage.checkErrorLoginPage(page);
-// });
+test.only('Valid Login as a brand admin SO Dashboard', async ({page})=> 
+{
+    const so_dashboard_login_page = new SoDashboardLoginPage(page);
+    await so_dashboard_login_page.LoginBrandAdminSuccesSoDashboard();
+});
+
+test.only('Negative SO Dashboard Login Page', async ({page})=> 
+{
+    const so_dashboard_login_page = new SoDashboardLoginPage(page);
+    await so_dashboard_login_page.verifyErrorLoginPage();
+});
