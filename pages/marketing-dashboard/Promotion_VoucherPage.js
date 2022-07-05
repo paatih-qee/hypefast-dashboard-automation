@@ -31,9 +31,9 @@ async GoToCreateVoucher(){
 }
 
 async SearchVoucherAndVerifySuccessCreateShopVoucher(voucher_name) {
-    await this.page.fill(this.search_field, await voucher_name);
+    await this.page.fill(this.search_field, voucher_name);
     await this.page.click(this.search_button);
-    await expect(this.page.locator(this.search_result)).toContainText(await voucher_name);
+    await expect(this.page.locator(this.search_result)).toContainText(voucher_name);
 }
 
 }

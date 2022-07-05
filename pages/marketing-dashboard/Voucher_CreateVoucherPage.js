@@ -1,5 +1,8 @@
 const { expect } = require("@playwright/test");
 
+const {Promotion_VoucherPage} = require('../../pages/marketing-dashboard/Promotion_VoucherPage.js')
+const promotionVoucherPage = new Promotion_VoucherPage();
+
 class Voucher_CreateVoucherPage {
 
     constructor(page) {
@@ -48,12 +51,14 @@ async CreateVoucherCheck(){
 }
 
 async CreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice() {
+        var set_voucher_name = await RandomVoucherName();
+
         await this.page.click(this.shop_voucher_checklist_button);
 
         await this.page.click(this.shop_droplist);
         await this.page.click(this.brand);
 
-        await this.page.fill(this.voucher_name_field, await RandomVoucherName());
+        await this.page.fill(this.voucher_name_field, set_voucher_name);
         await this.page.fill(this.voucher_code_field, await RandomVoucherCode());
 
         // choose start time
@@ -79,6 +84,8 @@ async CreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice() {
         await this.page.fill(this.usage_quantity_field, process.env.VOUCHER_USAGE_QUANTITY);
         await this.page.click(this.display_on_all_pages_radio_button);
         await this.page.click(this.confirm_button);
+
+        await promotionVoucherPage.SearchVoucherAndVerifySuccessCreateShopVoucher(set_voucher_name);
 }
 
 async VerifyValidationCreateShopVoucher() {
@@ -106,7 +113,7 @@ const RandomVoucherCode = async ()  => {
         return voucher_code;
       }
 
-module.exports = {Voucher_CreateVoucherPage, RandomVoucherName, RandomVoucherCode};
+module.exports = {Voucher_CreateVoucherPage};
 
 
 
