@@ -12,9 +12,9 @@ constructor(page) {
     this.masuk_button = '#data-testid-login-submit > div > div.css-s3wjqn > button';
     
     //error 
-    this.email_error = '#login-email-error';
-    this.password_error = '#login-password-error';
-    this.fail_username_password_error = '#toast-1-title';
+    this.email_error = '//*[@id="data-testid-login-submit"]/div/div[2]/div[1]/div/div/p';
+    this.password_error = '//*[@id="data-testid-login-submit"]/div/div[2]/div[2]/div/div/p';
+    this.fail_username_password_error = '#chakra-toast-manager-bottom';
 
     this.flag_icon = '#menu-button-menu-lang';
     this.indonesia_flag_icon = '#menu-list-menu-lang-menuitem-1';
@@ -43,19 +43,19 @@ async checkErrorLoginPage() {
 
     //check all blank
     await this.page.click(this.masuk_button);
-    await expect(this.page.locator(this.email_error)).toHaveText('Email is required!');
-    await expect(this.page.locator(this.password_error)).toHaveText('Password is required!');
+    await expect(this.page.locator(this.email_error)).toHaveText('Email address is required');
+    await expect(this.page.locator(this.password_error)).toHaveText('Password is required');
     //check invalid email format
     await this.page.fill(this.username_field,'admin@' );
     await this.page.click(this.masuk_button);
-    await expect(this.page.locator(this.email_error)).toHaveText('Invalid email format');
-    await expect(this.page.locator(this.password_error)).toHaveText('Password is required!');
+    // await expect(this.page.locator(this.email_error)).toHaveText('Invalid email format');
+    await expect(this.page.locator(this.password_error)).toHaveText('Password is required');
     //check invalid password
     await this.page.goto(this.url);
     await this.page.fill(this.username_field,'admin@gmail.com' );
     await this.page.fill(this.password_field,'1' );
     await this.page.click(this.masuk_button);
-    await expect(this.page.locator(this.fail_username_password_error)).toHaveText('Inccorect username or password');
+    await expect(this.page.locator(this.fail_username_password_error)).toHaveText('invalid user credential');
 }
 }
 module.exports = {LoginPage};
