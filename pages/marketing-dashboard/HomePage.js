@@ -38,9 +38,9 @@ async HomePageCheck() {
 
     //check semua sub menu
         await expect(this.page.locator(this.dashboard_menu)).toContainText('Dashboard');
-        await expect(this.page.locator(this.ads_placement_submenu)).toContainText('Ads Placement');
+        // await expect(this.page.locator(this.ads_placement_submenu)).toContainText('Ads Placement'); dihilangkan sementara menunya
         await expect(this.page.locator(this.promotions_submenu)).toContainText('Promotion');
-        await expect(this.page.locator(this.landing_page_submenu)).toContainText('Landing page');
+        //await expect(this.page.locator(this.landing_page_submenu)).toContainText('Landing page'); dihilangkan sementara menunya
 
         //menu dan submenunya dihilangkan sementara dari staging
         //await expect(this.page.locator(this.ads_placement_submenu)).toContainText('Ads Placement');

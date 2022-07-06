@@ -5,7 +5,7 @@ const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
 const {Promotion_VoucherPage} = require('../../pages/marketing-dashboard/Promotion_VoucherPage.js')
 const {Voucher_CreateVoucherPage} = require('../../pages/marketing-dashboard/Voucher_CreateVoucherPage.js')
 
-test.only('Promotion - voucher Page Check', async ({page})=> 
+test('Promotion - voucher Page Check', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -19,7 +19,7 @@ test.only('Promotion - voucher Page Check', async ({page})=>
 
 });
 
-test.only('Promotion - Create new product voucher with discount by percentage and no limit discount price', async ({page})=> 
+test.skip('Promotion - Create new product voucher with discount by percentage and no limit discount price', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -32,7 +32,7 @@ test.only('Promotion - Create new product voucher with discount by percentage an
     await voucherCreateVoucherPage.CreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice();
 });
 
-test.only('Promotion - Create shop voucher with empty data', async ({page})=> 
+test('Promotion - Create shop voucher with empty data', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);

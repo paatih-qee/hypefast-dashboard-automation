@@ -10,7 +10,7 @@ class Voucher_CreateVoucherPage {
         this.page = page;
         this.header_create_voucher_page= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[1]/h1';
         this.shop_voucher_checklist_button= '#voucher-form-shop-voucher'
-        this.shop_droplist= '#voucher-form-brand'
+        this.shop_droplist= '#voucher-form-brand' //no longer used
         this.voucher_name_field= '#voucher-form-name'
         this.voucher_code_field='#voucher-form-code'
         this.reward_type_discount_button= '//*[@id="voucher-form-rewardType"]/div/div[1]/label/span[1]'
@@ -21,12 +21,13 @@ class Voucher_CreateVoucherPage {
         this.display_on_all_pages_radio_button= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[4]/div/div[1]/div/div/div/div/div/div[1]/label'
         this.confirm_button= '#voucher-form-confirm'
         this.shop_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/p'
-        this.voucher_name_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[3]/div[2]/p[1]'
-        this.voucher_code_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/p[1]'
-        this.start_time_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div/p'
-        this.end_time_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[5]/div[2]/div[1]/div[3]/div/p'
-        this.min_basket_price_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[3]/div/div[2]/div/div/div/p'
-        this.usage_quantity_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[3]/div/div[3]/div/div/div/p[1]'
+        this.voucher_name_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/p[1]'
+        this.voucher_code_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[3]/div[2]/p[1]'
+        this.start_time_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/div/p'
+        this.end_time_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[3]/div/p'
+        this.min_basket_price_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[3]/div/div[3]/div/div/div/p'
+        this.usage_quantity_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[3]/div/div[4]/div/div/div/p[1]'
+        this.discount_amount_blank_error= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[3]/div/div[1]/div/p'
 
         //shop
         this.brand = 'text="ID / Monomom Official Shop"';
@@ -35,16 +36,16 @@ class Voucher_CreateVoucherPage {
         this.discount_type_fix_amount = 'text="Fix Amount"';
 
         //datepicker
-        this.start_time= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div/div/div/button'
-        this.start_calendar_next_arrow= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div/div[2]/div[2]/div/div/button'
-        this.start_calendar_pick= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div/div[2]/div[2]/div/div/div[2]/div[2]/div[3]/div[4]'
-        this.start_calendar_time= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[5]/div[2]/div[1]/div[1]/div/div[2]/div[2]/div/div/div[3]/div[2]/div/ul/li[32]'
+        this.start_time= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/div/div/div/button'
+        this.start_calendar_next_arrow= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/div/div[2]/div[2]/div/div/button'
+        this.start_calendar_pick= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/div/div[2]/div[2]/div/div/div[2]/div[2]/div[3]/div[5]'
+        this.start_calendar_time= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/div/div[2]/div[2]/div/div/div[3]/div[2]/div/ul/li[623]'
 
-        this.end_time= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[5]/div[2]/div[1]/div[3]/div/div/div/button'
-        this.end_calendar_next_arrow= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[5]/div[2]/div[1]/div[3]/div/div[2]/div[2]/div/div/button'
-        this.end_calendar_pick= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[5]/div[2]/div[1]/div[3]/div/div[2]/div[2]/div/div/div[2]/div[2]/div[3]/div[4]'
-        this.end_calendar_time= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[5]/div[2]/div[1]/div[3]/div/div[2]/div[2]/div/div/div[3]/div[2]/div/ul/li[34]'
-        }
+        this.end_time= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[3]/div/div/div/button'
+        this.end_calendar_next_arrow= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[3]/div/div[2]/div[2]/div/div/button'
+        this.end_calendar_pick= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[3]/div/div[2]/div[2]/div/div/div[2]/div[2]/div[4]/div[6]'
+        this.end_calendar_time= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[3]/div/div[2]/div[2]/div/div/div[3]/div[2]/div/ul/li[627]'
+}
 
 async CreateVoucherCheck(){
         await expect(this.page.locator(this.header_create_voucher_page)).toContainText('Create New Voucher');
@@ -55,8 +56,8 @@ async CreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice() {
 
         await this.page.click(this.shop_voucher_checklist_button);
 
-        await this.page.click(this.shop_droplist);
-        await this.page.click(this.brand);
+        //await this.page.click(this.shop_droplist); no longer used
+        //await this.page.click(this.brand);  no longer used
 
         await this.page.fill(this.voucher_name_field, set_voucher_name);
         await this.page.fill(this.voucher_code_field, await RandomVoucherCode());
@@ -91,12 +92,12 @@ async CreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice() {
 async VerifyValidationCreateShopVoucher() {
         await this.page.click(this.shop_voucher_checklist_button);
         await this.page.click(this.confirm_button);
-        await expect(this.page.locator(this.shop_blank_error)).toContainText('Brand is required');
+        // await expect(this.page.locator(this.shop_blank_error)).toContainText('Brand is required'); no longer used
         await expect(this.page.locator(this.voucher_name_blank_error)).toContainText('Voucher Name is required');
         await expect(this.page.locator(this.voucher_code_blank_error)).toContainText('Voucher Code is required');
         await expect(this.page.locator(this.start_time_blank_error)).toContainText('Start time is required');
         await expect(this.page.locator(this.end_time_blank_error)).toContainText('End time is required');
-        // await expect(this.page.locator(this.discount_amount_blank_error)).toContainText(''); #defect jira ticket still in progress
+        await expect(this.page.locator(this.discount_amount_blank_error)).toContainText('Discount Type is required');
         await expect(this.page.locator(this.min_basket_price_blank_error)).toContainText('Min Basket Price is required');
         await expect(this.page.locator(this.usage_quantity_blank_error)).toContainText('Usage Quantity is required');
 }
