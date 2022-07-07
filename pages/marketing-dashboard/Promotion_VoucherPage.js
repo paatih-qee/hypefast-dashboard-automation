@@ -49,6 +49,8 @@ async SearchShopVoucherAndVerifySuccessCreateShopVoucher(voucher_name) {
     await expect(this.page.locator(this.search_result)).toContainText(voucher_name);
     await this.page.click(this.delete_button);
     await this.page.click(this.confirmation_popup_delete_button);
+    await this.page.fill(this.search_field, voucher_name);
+    await this.page.click(this.search_button);
     await expect(this.page.locator("text='Data Empty'")).toBeVisible();
 }
 
