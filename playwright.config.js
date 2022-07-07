@@ -43,7 +43,8 @@ const config = {
       //trace: 'on-first-retry',
     browserName: 'chromium',
     headless: true,
-
+    screenshot: 'only-on-failure',
+    trace: 'retain-on-failure'
   },
 
   /* Configure projects for major browsers */
