@@ -5,7 +5,7 @@ const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
 const {Promotion_VoucherPage} = require('../../pages/marketing-dashboard/Promotion_VoucherPage.js')
 
 
-test.only('Promotion - voucher Page Check', async ({page})=> 
+test('Promotion - voucher Page Check', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -15,3 +15,4 @@ test.only('Promotion - voucher Page Check', async ({page})=>
     await homePage.GoToVoucherSubmenu();
     await promotionVoucherPage.VoucherSubmenuCheck();
 });
+
