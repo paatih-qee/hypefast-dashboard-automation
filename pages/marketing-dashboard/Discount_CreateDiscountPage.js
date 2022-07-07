@@ -109,6 +109,7 @@ constructor(page) {
         this.first_discount_list_view_delete = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[3]/p';
         this.first_discount_list_view_duplicate = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[2]/p';
         this.first_discount_list_view_enddiscount = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[4]/p';
+        this.empty_discount_list_view = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/p';
 
     }
 
@@ -296,12 +297,43 @@ async CreateDiscountforShopeeWithDiscount(){
     await this.page.click(this.bulk_checklist_radio_button);
     await this.page.click(this.Set_Discount_base_on_Discount);
     await this.page.fill(this.percent_discount_field, "10");
-    await this.page.fill(this.stock_promotion_stock_field, "27");
+    await this.page.fill(this.stock_promotion_stock_field, "12");
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
     //blm di tambahin sampe klik confirm dan validate
-    await expect(this.page.locator(this.first_expand_list_discount_field)).toContainText("10");
-    await expect(this.page.locator(this.first_expand_promotion_stock_field)).toContainText("27");
+    await expect(this.page.locator(this.first_expand_list_discount_field)).toHaveValue("10");
+    await expect(this.page.locator(this.first_expand_promotion_stock_field)).toHaveValue("12");
+
+    await this.page.click(this.confirm_button);
+    await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
+    await this.page.click(this.confirm_create_popup_confirm_button);
+    await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+
+    //validasidiscount creation
+    await this.page.fill(this.search_keyword_input,set_discount);
+    await this.page.click(this.search_button);
+
+    //assertionnya masih error disini
+    /*await expect(this.page.locator(this.first_discount_list_view_name)).toContainText(set_discount);
+    await expect(this.page.locator(this.first_discount_list_view_edit)).toContainText("Edit");
+    await expect(this.page.locator(this.first_discount_list_view_duplicate)).toContainText("Duplicate");
+    await expect(this.page.locator(this.first_discount_list_view_delete)).toContainText("Delete");
+    await expect(this.page.locator(this.first_discount_list_view_enddiscount)).toContainText("End Discount");*/
+
+    //add scenario edit to assert the same data
+
+    //click delete
+    await this.page.click(this.first_discount_list_view_delete);
+    await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
+    await this.page.click(this.confirm_delete_delete_button);
+
+    //await expect(this.page.locator(this.success_discount_deletion)).toContainText("Delete discount success!");
+
+    //search ulang expect data empty
+    await this.page.fill(this.search_keyword_input,set_discount);
+    await this.page.click(this.search_button);
+    await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
+
 }
 async CreateDiscountforshopeeWithDiscountPrice(){
     // set diskon pake discount price
@@ -334,13 +366,14 @@ async CreateDiscountforshopeeWithDiscountPrice(){
     await this.page.click(this.bulk_checklist_radio_button);
     await this.page.click(this.Set_Discount_base_on_Discounted_Price);
     await this.page.fill(this.amount_discounted_price_field, "1000");
-    await this.page.fill(this.stock_promotion_stock_field, "27");
+    await this.page.fill(this.stock_promotion_stock_field, "11");
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
 
     //blm di tambahin sampe klik confirm dan validate
     await expect(this.page.locator(this.first_expand_list_discounted_price_field)).toHaveValue("1000");
-    await expect(this.page.locator(this.first_expand_promotion_stock_field)).toHaveValue("27");
+    await expect(this.page.locator(this.first_expand_promotion_stock_field)).toHaveValue("11");
+    await
     await this.page.click(this.confirm_button);
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
@@ -358,6 +391,8 @@ async CreateDiscountforshopeeWithDiscountPrice(){
     await expect(this.page.locator(this.first_discount_list_view_delete)).toContainText("Delete");
     await expect(this.page.locator(this.first_discount_list_view_enddiscount)).toContainText("End Discount");*/
 
+    //add scenario edit to assert the same data
+
     //click delete
     await this.page.click(this.first_discount_list_view_delete);
     await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
@@ -365,10 +400,10 @@ async CreateDiscountforshopeeWithDiscountPrice(){
 
     //await expect(this.page.locator(this.success_discount_deletion)).toContainText("Delete discount success!");
 
-
-
-
-
+    //search ulang expect data empty
+    await this.page.fill(this.search_keyword_input,set_discount);
+    await this.page.click(this.search_button);
+    //await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
 
 }
 
