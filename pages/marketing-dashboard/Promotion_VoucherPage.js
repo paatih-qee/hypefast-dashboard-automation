@@ -18,6 +18,18 @@ class Promotion_VoucherPage {
         this.search_button = '#shop-voucher-search-table-add_on'
         this.search_result = '(//p[@class="chakra-text css-12ir4yy"])[1]'
         this.dropdown_list_OnGoing = 'text="OnGoing"'
+        this.tab_product_voucher = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[1]/button[2]'
+        this.product_voucher_search_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[1]/div[1]/div/div/div/input'
+        this.product_voucher_search_button = '#undefined-search-table-add_on'
+        this.product_voucher_search_result = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[2]/div/div/div/table/tbody/tr/td[1]/div/p'
+        this.delete_button = '#delete-delete_discount-line-undefined'
+        this.product_voucher_delete_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[2]/div/div/div/table/tbody/tr/td[8]/div/div/div[3]/p'
+        
+        // Confirmation pop up delete voucher
+        this.confirmation_popup_delete_button = '//*[@class="chakra-modal__content css-hxtskf"]//*[text()="Delete"]'
+
+        // Notification succesfully delete voucher
+        this.notif_successfully_delete_voucher  = '//html/body/div[2]/ul[5]/li/div/div/div/div'
     }
 
 async VoucherSubmenuCheck(){
@@ -30,10 +42,30 @@ async GoToCreateVoucher(){
     await this.page.click(this.create_voucher_button);
 }
 
-async SearchVoucherAndVerifySuccessCreateShopVoucher(voucher_name) {
+async SearchShopVoucherAndVerifySuccessCreateShopVoucher(voucher_name) {
     await this.page.fill(this.search_field, voucher_name);
     await this.page.click(this.search_button);
+    await this.page.click(this.search_result);
     await expect(this.page.locator(this.search_result)).toContainText(voucher_name);
+    await this.page.click(this.delete_button);
+    await this.page.click(this.confirmation_popup_delete_button);
+    await this.page.fill(this.search_field, voucher_name);
+    await this.page.click(this.search_button);
+    await expect(this.page.locator("text='Data Empty'")).toBeVisible();
+}
+
+async SearchProductVoucherAndVerifySuccessCreateProductVoucher(voucher_name) {
+    await this.page.click(this.tab_product_voucher);
+    await this.page.fill(this.product_voucher_search_field, voucher_name);
+    await this.page.click(this.product_voucher_search_button);
+    await this.page.click(this.tab_product_voucher);
+    await this.page.click(this.product_voucher_search_result);
+    await expect(this.page.locator(this.product_voucher_search_result)).toContainText(voucher_name);
+    await this.page.click(this.product_voucher_delete_button);
+    await this.page.click(this.confirmation_popup_delete_button);
+    await this.page.fill(this.product_voucher_search_field, voucher_name);
+    await this.page.click(this.product_voucher_search_button);
+    await expect(this.page.locator("text='Data Empty'")).toBeVisible();
 }
 
 }

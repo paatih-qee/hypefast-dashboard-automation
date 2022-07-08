@@ -22,20 +22,6 @@ test('Promotion - voucher Page Check', async ({page})=>
 
 });
 
-test('Promotion - Create new product voucher with discount by percentage and no limit discount price', async ({page})=> 
-{
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionVoucherPage = new Promotion_VoucherPage(page);
-    const voucherCreateVoucherPage = new Voucher_CreateVoucherPage(page);
-
-    await loginPage.LoginSucces();
-    await homePage.GoToVoucherSubmenu();
-    await promotionVoucherPage.GoToCreateVoucher();
-    await voucherCreateVoucherPage.CreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(await voucher_name);
-    await promotionVoucherPage.SearchVoucherAndVerifySuccessCreateShopVoucher(await voucher_name);
-});
-
 test('@marketing - Promotion - Create shop voucher with empty data', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
@@ -47,6 +33,67 @@ test('@marketing - Promotion - Create shop voucher with empty data', async ({pag
     await homePage.GoToVoucherSubmenu();
     await promotionVoucherPage.GoToCreateVoucher();
     await voucherCreateVoucherPage.VerifyValidationCreateShopVoucher();
+});
+
+test('Promotion - Create new shop voucher with discount by percentage and no limit discount price', async ({page})=> 
+{
+    // QB-160
+    const loginPage = new LoginPage(page);
+    const homePage = new HomePage(page);
+    const promotionVoucherPage = new Promotion_VoucherPage(page);
+    const voucherCreateVoucherPage = new Voucher_CreateVoucherPage(page);
+
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(await voucher_name);
+    await promotionVoucherPage.SearchShopVoucherAndVerifySuccessCreateShopVoucher(await voucher_name);
+});
+
+
+test('Promotion - Create new shop voucher with discount by fix amount', async ({page})=> 
+{
+    // QB-161
+    const loginPage = new LoginPage(page);
+    const homePage = new HomePage(page);
+    const promotionVoucherPage = new Promotion_VoucherPage(page);
+    const voucherCreateVoucherPage = new Voucher_CreateVoucherPage(page);
+
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateShopVoucherWithDiscountByFixAmount(await voucher_name);
+    await promotionVoucherPage.SearchShopVoucherAndVerifySuccessCreateShopVoucher(await voucher_name);
+});
+
+test('Promotion - Create new product voucher with discount by percentage and no limit discount price', async ({page})=> 
+{
+    // QB-61
+    const loginPage = new LoginPage(page);
+    const homePage = new HomePage(page);
+    const promotionVoucherPage = new Promotion_VoucherPage(page);
+    const voucherCreateVoucherPage = new Voucher_CreateVoucherPage(page);
+
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(await voucher_name);
+    await promotionVoucherPage.SearchProductVoucherAndVerifySuccessCreateProductVoucher(await voucher_name);
+});
+
+test('Promotion - Create new product voucher with discount by fix amount', async ({page})=> 
+{
+    // QB-60
+    const loginPage = new LoginPage(page);
+    const homePage = new HomePage(page);
+    const promotionVoucherPage = new Promotion_VoucherPage(page);
+    const voucherCreateVoucherPage = new Voucher_CreateVoucherPage(page);
+
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateProductVoucherWithDiscountByFixAmount(await voucher_name);
+    await promotionVoucherPage.SearchProductVoucherAndVerifySuccessCreateProductVoucher(await voucher_name);
 });
 
 
