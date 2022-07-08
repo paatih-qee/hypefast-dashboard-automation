@@ -69,7 +69,7 @@ test('Create discount toped with discount percent', async ({page}) =>
     await CreateDiscountPage.CreateDiscountforTopedWithDiscount();
 })
 
-test.only('Create discount shopee with discount percent', async ({page}) =>
+test('Create discount shopee with discount percent', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -83,7 +83,7 @@ test.only('Create discount shopee with discount percent', async ({page}) =>
 })
 
 
-test.only('Create discount shopee with discount price', async ({page}) =>
+test('Create discount shopee with discount price', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);

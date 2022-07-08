@@ -13,7 +13,7 @@ constructor(page) {
         this.create_discount_button = '#discount-create';
         this.rand_category_droplist = '#root > div > div > div > div.css-1pip4vl > div > div.css-tiglit > div.css-2imjyh > div:nth-child(3) > button';
         this.product_tab = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[1]/button[2]';
-        this.channel_list = '#root > div > div > div > div.css-1pip4vl > div > div.css-tiglit > div.css-2imjyh > div:nth-child(2)';
+        this.channel_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[2]/div[2]/button';
         this.apply_button = '#discount-filter-apply';
         this.search_keyword_input= '#discount-search-table';
         this.search_button = '#discount-search-table-add_on';
