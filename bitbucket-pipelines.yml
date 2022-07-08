@@ -1,50 +1,30 @@
-# This is an example Starter pipeline configuration
-# Use a skeleton to build, test and deploy using manual and parallel steps
-# -----
-# You can specify a custom docker image from Docker Hub as your build environment.
+definitions: 
+  steps:
+    - step: &build-test
+        name: Build and test
+        script:
+          - echo "Your build and test goes here..."
+    - step: &lint
+          name: 'Lint'
+          script:
+            - echo "Your linting goes here..."
 
-image: atlassian/default-image:3
+# The following pipeline is to run automation test E2E
+    - step: &e2e-test-marketing-dashboard
+        name: 'Marketing Dashboard Automation'
+        image: mcr.microsoft.com/playwright:v1.23.1-focal
+        script:
+          - npm ci
+          - npx playwright test --reporter=line,html
+        artifacts:
+          - playwright-report/**
+          - test-results/**
 
 pipelines:
   default:
     - parallel:
-      - step:
-          name: 'Build and Test'
-          script:
-            - echo "Your build and test goes here..."
-      - step:
-          name: 'Lint'
-          script:
-            - echo "Your linting goes here..."
-      - step:
-          name: 'Security scan'
-          script:
-            - echo "Your security scan goes here..."
-
-  # The following deployment steps will be executed for each pipeline run. To configure your steps and conditionally deploy see https://support.atlassian.com/bitbucket-cloud/docs/configure-bitbucket-pipelinesyml/
-    - step:
-        name: 'Deployment to Staging'
-        deployment: staging
-        script:
-          - echo "Your deployment to staging script goes here..."
-    - step:
-        name: 'Deployment to Production'
-        deployment: production
-        trigger: 'manual'
-        script:
-          - echo "Your deployment to production script goes here..."
-                    
-  # The following pipeline is to run automation test E2E
+      - step: *build-test
+      - step: *lint
   custom:
     automation-test:
-      - step:
-          name: 'Marketing Dashboard'
-          caches:
-            - npm
-          script:
-            - npm ci
-            - npx playwright install --with-deps
-            - npx playwright test
-definitions:
-  caches:
-    npm: $HOME/.npm
+      - step: *e2e-test-marketing-dashboard

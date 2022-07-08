@@ -22,7 +22,7 @@ test('Promotion - voucher Page Check', async ({page})=>
 
 });
 
-test('Promotion - Create shop voucher with empty data', async ({page})=> 
+test('@marketing - Promotion - Create shop voucher with empty data', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -49,6 +49,7 @@ test('Promotion - Create new shop voucher with discount by percentage and no lim
     await voucherCreateVoucherPage.CreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(await voucher_name);
     await promotionVoucherPage.SearchShopVoucherAndVerifySuccessCreateShopVoucher(await voucher_name);
 });
+
 
 test('Promotion - Create new shop voucher with discount by fix amount', async ({page})=> 
 {

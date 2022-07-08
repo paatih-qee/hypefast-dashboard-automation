@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "all-test": "npx playwright test",
+    "so-test" : "npx playwright test --grep @so",
+    "marketing-test" : "npx playwright test --grep @marketing",
+    "saas-test" : "npx playwright test --grep @saas"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
