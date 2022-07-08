@@ -36,7 +36,7 @@ test('Promotion - Create new product voucher with discount by percentage and no 
     await promotionVoucherPage.SearchVoucherAndVerifySuccessCreateShopVoucher(await voucher_name);
 });
 
-test('Promotion - Create shop voucher with empty data', async ({page})=> 
+test('@marketing - Promotion - Create shop voucher with empty data', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
