@@ -5,9 +5,12 @@ class Discount_CreateDiscountPage {
 constructor(page) {
         //locators
         this.page = page;
+        this.discount_submenu = '#sub-menu-discount';
+        this.voucher_submenu = '#sub-menu-voucher';
+        this.header_discount_page = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[1]/h1';
         this.header_create_discount_page = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[1]/h1';
         this.title_create_discount_page_form = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/p';
-        this.channel_droplist = '#react-select-4-placeholder';
+        this.channel_droplist = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[2]/div/div/div[1]/div[2]';
         this.channel_droplist_icon = '//*[@id="root"]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[2]/div/div/div[2]/div';
         this.brand_droplist = '#dicount-form-brand';
         this.discount_name = '#discount-form-name';
@@ -41,6 +44,8 @@ constructor(page) {
         this.first_list_product = '//html/body/div[3]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[1]/td[1]/div/div/label';
         this.scond_list_product = '//html/body/div[3]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[2]/td[1]/div/div/label/div/input';
         this.first_list_product_name = '//html/body/div[3]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[1]/td[2]/div/p';
+        this.fifth_list_product = '//html/body/div[3]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[5]/td[1]/div/div/label';
+        this.fifth_list_product_name = '//html/body/div[3]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[5]/td[2]/div/p';
         this.header_popup_add_product = '//html/body/div[3]/div[4]/div/section/header';
         this.add_product_keyword_input = '#undefined-search-table';
         this.add_product_search_button = '#undefined-search-table-add_on';
@@ -116,7 +121,7 @@ constructor(page) {
 async validateCreateDiscountPage(){
         await expect(this.page.locator(this.header_create_discount_page)).toContainText('Create New Discount Promotion');
         await expect(this.page.locator(this.title_create_discount_page_form)).toContainText('Basic Information');
-        await expect(this.page.locator(this.channel_droplist)).toContainText('Choose channel');
+        //await expect(this.page.locator(this.channel_droplist)).toContainText('Choose channel');
         await this.page.click(this.channel_droplist_icon);
         await expect(this.page.locator(this.tokopedia)).toContainText('Tokopedia');
         await expect(this.page.locator(this.shopee)).toContainText('Shopee');
@@ -285,24 +290,23 @@ async CreateDiscountforShopeeWithDiscount(){
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
+
     //pilih prodak yang pertama
-    await this.page.click(this.first_list_product);
+    await this.page.click(this.fifth_list_product);
     await this.page.click(this.confirm_button_popup_add_products);
-    // await expect(this.page.locator(this.discoun_form_product_name)).toContainText(this.first_list_product_name);
-    // masih error buat get text and set value
-    //pindah ke page list confirm add discount
-    var First_product_name = await this.page.textContent(this.first_list_product_name);
-    await expect(this.page.locator(this.discoun_form_product_name)).toContainText(First_product_name);
-    await console.log(First_product_name);
+
+    var Fifth_product_name = await this.page.textContent(this.fifth_list_product_name);
+    await expect(this.page.locator(this.discoun_form_product_name)).toContainText(Fifth_product_name);
+    //await console.log(First_product_name);
     await this.page.click(this.bulk_checklist_radio_button);
     await this.page.click(this.Set_Discount_base_on_Discount);
     await this.page.fill(this.percent_discount_field, "10");
-    await this.page.fill(this.stock_promotion_stock_field, "12");
+    await this.page.fill(this.stock_promotion_stock_field, "7");
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
-    //blm di tambahin sampe klik confirm dan validate
+
     await expect(this.page.locator(this.first_expand_list_discount_field)).toHaveValue("10");
-    await expect(this.page.locator(this.first_expand_promotion_stock_field)).toHaveValue("12");
+    await expect(this.page.locator(this.first_expand_promotion_stock_field)).toHaveValue("7");
 
     await this.page.click(this.confirm_button);
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
@@ -310,6 +314,9 @@ async CreateDiscountforShopeeWithDiscount(){
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
 
     //validasidiscount creation
+    await this.page.click(this.voucher_submenu);
+    await this.page.click(this.discount_submenu);
+    await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,set_discount);
     await this.page.click(this.search_button);
 
@@ -321,15 +328,23 @@ async CreateDiscountforShopeeWithDiscount(){
     await expect(this.page.locator(this.first_discount_list_view_enddiscount)).toContainText("End Discount");*/
 
     //add scenario edit to assert the same data
+    /*await this.page.click(this.first_discount_list_view_edit);
+    await this.page.click(this.cancel_button);*/
+
 
     //click delete
     await this.page.click(this.first_discount_list_view_delete);
     await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
+    await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
     await this.page.click(this.confirm_delete_delete_button);
 
     //await expect(this.page.locator(this.success_discount_deletion)).toContainText("Delete discount success!");
 
     //search ulang expect data empty
+    //ini bikin stuck
+    await this.page.click(this.voucher_submenu);
+    await this.page.click(this.discount_submenu);
+    await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,set_discount);
     await this.page.click(this.search_button);
     await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
@@ -355,32 +370,35 @@ async CreateDiscountforshopeeWithDiscountPrice(){
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
     //kluar popup dan pilih prodak yang pertama
-    await this.page.click(this.first_list_product);
+    await this.page.click(this.fifth_list_product);
     await this.page.click(this.confirm_button_popup_add_products);
     // await expect(this.page.locator(this.discoun_form_product_name)).toContainText(this.first_list_product_name);
     // masih error buat get text and set value
     //pindah ke page list confirm add discount
-    var First_product_name = await this.page.textContent(this.first_list_product_name);
-    await expect(this.page.locator(this.discoun_form_product_name)).toContainText(First_product_name);
+    var Fifth_product_name = await this.page.textContent(this.fifth_list_product_name);
+    await expect(this.page.locator(this.discoun_form_product_name)).toContainText(Fifth_product_name);
 
     await this.page.click(this.bulk_checklist_radio_button);
     await this.page.click(this.Set_Discount_base_on_Discounted_Price);
     await this.page.fill(this.amount_discounted_price_field, "1000");
-    await this.page.fill(this.stock_promotion_stock_field, "11");
+    await this.page.fill(this.stock_promotion_stock_field, "6");
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
 
     //blm di tambahin sampe klik confirm dan validate
     await expect(this.page.locator(this.first_expand_list_discounted_price_field)).toHaveValue("1000");
-    await expect(this.page.locator(this.first_expand_promotion_stock_field)).toHaveValue("11");
-    await
+    await expect(this.page.locator(this.first_expand_promotion_stock_field)).toHaveValue("6");
+
     await this.page.click(this.confirm_button);
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
+    await this.page.waitForLoadState();
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
 
-
     //validasidiscount creation
+    await this.page.click(this.voucher_submenu);
+    await this.page.click(this.discount_submenu);
+    await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,set_discount);
     await this.page.click(this.search_button);
 
@@ -392,18 +410,25 @@ async CreateDiscountforshopeeWithDiscountPrice(){
     await expect(this.page.locator(this.first_discount_list_view_enddiscount)).toContainText("End Discount");*/
 
     //add scenario edit to assert the same data
+    /*await this.page.click(this.first_discount_list_view_edit);
+    await this.page.click(this.cancel_button);*/
 
     //click delete
     await this.page.click(this.first_discount_list_view_delete);
     await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
+    //await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
     await this.page.click(this.confirm_delete_delete_button);
 
     //await expect(this.page.locator(this.success_discount_deletion)).toContainText("Delete discount success!");
 
     //search ulang expect data empty
+    await this.page.click(this.voucher_submenu);
+    await this.page.click(this.discount_submenu);
+    await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,set_discount);
     await this.page.click(this.search_button);
-    //await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
+    await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
 
 }
 
