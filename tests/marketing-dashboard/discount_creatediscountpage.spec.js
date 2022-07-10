@@ -18,6 +18,18 @@ test('@marketing - Create Discount Page Check', async ({page})=>
     await CreateDiscountPage.validateCreateDiscountPage();
 });
 
+test('@marketing - Create discount shopee with discount percent', async ({page}) =>
+{
+    const loginPage = new LoginPage(page);
+    const homePage = new HomePage(page);
+    const promotionDiscountPage = new Promotion_DiscountPage(page);
+    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
+
+    await loginPage.LoginSucces();
+    await homePage.GoToDiscountSubmenu();
+    await promotionDiscountPage.GoToCreateDiscount();
+    await CreateDiscountPage.CreateDiscountforShopeeWithDiscount();
+})
 
 test('@marketing - Create discount all MP with discount price', async ({page}) =>
 {
@@ -69,20 +81,6 @@ test('@marketing - Create discount toped with discount percent', async ({page}) 
     await CreateDiscountPage.CreateDiscountforTopedWithDiscount();
 })
 
-test('@marketing - Create discount shopee with discount percent', async ({page}) =>
-{
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
-    await loginPage.LoginSucces();
-    await homePage.GoToDiscountSubmenu();
-    await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.CreateDiscountforShopeeWithDiscount();
-})
-
-
 test('@marketing - Create discount shopee with discount price', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
@@ -120,4 +118,9 @@ test('@marketing - check validation create discount page', async ({page}) =>
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
     await CreateDiscountPage.checkValidationCreateDiscountPage();
+
+    
+    await homePage.GoToDiscountSubmenuWithoutClickPromotionMenu();
+    await promotionDiscountPage.GoToCreateDiscount();
+    await CreateDiscountPage.aditionalcalendercheck();
 })
