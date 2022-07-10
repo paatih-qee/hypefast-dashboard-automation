@@ -124,7 +124,7 @@ test('@marketing - check validation create discount page', async ({page}) =>
     await promotionDiscountPage.GoToCreateDiscount();
     await CreateDiscountPage.aditionalcalendercheck();
 })
-test.only('@marketing - check validation Create discount toped with same product', async ({page}) =>
+test('@marketing - check validation Create discount toped with same product', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
