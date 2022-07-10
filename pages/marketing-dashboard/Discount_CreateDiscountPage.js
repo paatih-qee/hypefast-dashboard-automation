@@ -17,6 +17,18 @@ constructor(page) {
         this.add_products_button = '#discount-form-addProduct';
         this.update_button = '#batch-setting-update';
         this.first_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/table/tbody/tr[1]/td[2]/div/p';
+        this.create_discount_button = '#discount-create';
+
+        //numpang
+        this.choose_Channels_MP_search ='//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[2]/div[2]/button';
+        this.filter_sort = '#discount-sort';
+        this.filter_sort_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[1]/div[3]/div/div/div[2]';
+        this.sort_news = 'text="Newest"';
+        this.sort_desc = 'text="Latest"';
+        this.apply_search_channel_MP = '#discount-filter-apply';
+        this.Tokopedia_search_channel = '#discount-channel-tokopedia';
+        this.Shopee_search_channel = '#discount-channel-shopee';
+        
 
 
         //datepicker
@@ -43,8 +55,8 @@ constructor(page) {
         this.go_to_page_popup_add_products = '#chakra-modal--body-76 > div.font-public.css-128yani > div.css-1bvc4cc > div > span > div > input';
         this.go_to_page_up_popup_add_products = '#chakra-modal--body-76 > div.font-public.css-128yani > div.css-1bvc4cc > div > span > div > div > div:nth-child(1) > svg';
         this.go_to_page_down_popup_add_products = '#chakra-modal--body-76 > div.font-public.css-128yani > div.css-1bvc4cc > div > span > div > div > div:nth-child(2) > svg';
-        this.search_field_popup_add_products = '#name-id';
-        this.search_icon_popup_add_products = '#chakra-modal--body-76 > div.css-3vjk35 > div > div > div > div > div > button';
+        this.search_field_popup_add_products = '#select_product_modal-search-table';
+        this.search_icon_popup_add_products = '#select_product_modal-search-table-add_on';
         this.brand_droplist_list = '//html/body/div[1]/div/div/div/div[2]/div/form/div/div[2]/div[2]/div[2]/div/div[2]';
         this.first_list_product = '#select-products-selection-line-1 > div > div > label > div > input';
         this.scond_list_product = '#select-products-selection-line-2 > div > div > label > div > input';
@@ -63,7 +75,9 @@ constructor(page) {
         this.end_date_less_than_today_error = '#root > div > div > div > div.css-1pip4vl > div > div:nth-child(1) > div > div.rebel-shadow.css-1sssswr > div.css-0 > div > div.css-rltemf > div > div > p';
         this.end_date_blank_error = '#root > div > div > div > div.css-1pip4vl > div > div:nth-child(1) > div > div.rebel-shadow.css-1sssswr > div.css-0 > div > div.css-rltemf > div > div > p';
         this.start_date_duration_error = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[3]/div/div[1]/div[2]/p[1]';
-
+        this.error_double_product_discount = '//html/body/div[2]/ul[5]/li/div/div/div/div';
+        this.close_error_double_product_discount= '//html/body/div[2]/ul[5]/li/div/div/button';
+        this.close_error = '//html/body/div[2]/ul[5]/li/div/div/button';
         // channel
         this.tokopedia = 'text="Tokopedia"';
         this.shopee = 'text="Shopee"';
@@ -526,7 +540,125 @@ async CreateDiscountforshopeeWithDiscountPriceandPromotionStock(){
     await this.page.fill(this.search_keyword_input,set_discount);
     await this.page.click(this.search_button);
     await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
+}
 
+async checkValidationDoubleCreateProductDiscountToped(){
+ // set diskon pake discount price
+ var set_discount = await RandomDiscountName();
+
+ await this.page.click(this.channel_droplist_icon);
+ await this.page.click(this.tokopedia);
+ await this.page.fill(this.discount_name,set_discount);
+
+ // choose start time
+ await this.page.click(this.start_time);
+ await this.page.click(this.start_calendar_next_arrow);
+ await this.page.click(this.start_calendar_pick);
+ await this.page.click(this.start_calendar_time);
+ // choose end time
+ await this.page.click(this.end_time);
+ await this.page.click(this.end_calendar_next_arrow);
+ await this.page.click(this.end_calendar_next_arrow);
+ await this.page.click(this.end_calendar_pick);
+ await this.page.click(this.end_calendar_time);
+ await this.page.click(this.add_products_button);
+
+ //pilih spesifik prodak
+await this.page.fill(this.search_field_popup_add_products, "hanger multifungsi")
+await this.page.click(this.search_icon_popup_add_products);
+await this.page.click(this.search_icon_popup_add_products);
+await this.page.click(this.search_icon_popup_add_products);
+ await this.page.click(this.first_list_product);
+ await this.page.click(this.confirm_button_popup_add_products);
+
+ await this.page.click(this.bulk_checklist_radio_button);
+ await this.page.click(this.Set_Discount_base_on_Discount);
+ await this.page.fill(this.percent_discount_field, "10");
+ await this.page.click(this.update_button);
+ await this.page.click(this.expand_list);
+
+ //add discount
+ await expect(this.page.locator(this.first_expand_list_discount_field)).toHaveValue("10");
+ await this.page.click(this.confirm_button);
+ await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
+ await this.page.click(this.confirm_create_popup_confirm_button);
+ await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+ await this.page.click(this.close_error);
+ 
+
+ //add lagi prodak yang sama
+ await this.page.click(this.create_discount_button);
+ await this.page.click(this.channel_droplist_icon);
+ await this.page.click(this.tokopedia);
+ await this.page.fill(this.discount_name,set_discount);
+ // choose start time
+ await this.page.click(this.start_time);
+ await this.page.click(this.start_calendar_next_arrow);
+ await this.page.click(this.start_calendar_pick);
+ await this.page.click(this.start_calendar_time);
+ // choose end time
+ await this.page.click(this.end_time);
+ await this.page.click(this.end_calendar_next_arrow);
+ await this.page.click(this.end_calendar_next_arrow);
+ await this.page.click(this.end_calendar_pick);
+ await this.page.click(this.end_calendar_time);
+
+ await this.page.click(this.add_products_button);
+
+ //pilih spesifik prodak
+await this.page.fill(this.search_field_popup_add_products, "hanger multifungsi")
+await this.page.click(this.search_icon_popup_add_products);
+await this.page.click(this.search_icon_popup_add_products);
+await this.page.click(this.search_icon_popup_add_products);
+ await this.page.click(this.first_list_product);
+ await this.page.click(this.confirm_button_popup_add_products);
+
+ await this.page.click(this.bulk_checklist_radio_button);
+ await this.page.click(this.Set_Discount_base_on_Discount);
+ await this.page.fill(this.percent_discount_field, "10");
+ await this.page.click(this.update_button);
+ await this.page.click(this.expand_list);
+ await expect(this.page.locator(this.first_expand_list_discount_field)).toHaveValue("10");
+
+ //add discount
+ await this.page.click(this.confirm_button);
+ await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
+ await this.page.click(this.confirm_create_popup_confirm_button);
+ const notifErrorDobleAdd = this.page.locator(this.success_discount_creation);
+ await notifErrorDobleAdd.waitFor();  
+ await expect(this.page.locator(this.error_double_product_discount)).toContainText("Diskon produk telah dijadwalkan, aktif, atau dialihkan.");
+ await this.page.click(this.close_error_double_product_discount);
+
+ await this.page.click(this.confirm_create_popup_cancel_button);
+ await this.page.click(this.cancel_button);
+
+ //search diskon code buat di delete
+ await this.page.click(this.voucher_submenu);
+ await this.page.click(this.discount_submenu);
+
+ await this.page.click(this.filter_sort);
+ await this.page.click(this.sort_news);
+ await expect(this.page.locator(this.first_list)).toContainText(set_discount);
+
+ await this.page.fill(this.search_keyword_input,set_discount);
+ await this.page.click(this.search_button);
+ await this.page.click(this.search_button);
+ await this.page.click(this.search_button);
+
+ //click delete
+ await this.page.click(this.first_discount_list_view_delete);
+ await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
+ await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
+ await this.page.click(this.confirm_delete_delete_button);
+
+ await this.page.click(this.voucher_submenu);
+ await this.page.click(this.discount_submenu);
+ await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
+ 
+ await this.page.fill(this.search_keyword_input,set_discount);
+ await this.page.click(this.search_button);
+
+ await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
 
 }
 async checkValidationCreateDiscountPage(){
@@ -572,6 +704,7 @@ async aditionalcalendercheck(){
     await this.page.click(this.end_calendar_pick);
     await expect(this.page.locator(this.start_date_duration_error)).toContainText('Duration period cannot be backdated');
 }
+
 }
 const RandomDiscountName = async ()  => {
     const discount_name = Math.random().toString(36).substring(3,9)
