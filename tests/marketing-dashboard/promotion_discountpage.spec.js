@@ -5,7 +5,7 @@ const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
 const {Promotion_DiscountPage} = require('../../pages/marketing-dashboard/Promotion_DiscountPage.js')
 
 
-test('@marketing - Promotion - Discount Page Check', async ({page})=> 
+test.only('@marketing - Promotion - Discount Page Check', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const promotionDiscountPage = new Promotion_DiscountPage(page);
@@ -14,7 +14,7 @@ test('@marketing - Promotion - Discount Page Check', async ({page})=>
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.DiscountSubmenuCheck();
-    await promotionDiscountPage.checkFilterDiscountStatus();
     await promotionDiscountPage.checksearch()
+    await promotionDiscountPage.checkFilterDiscountStatus();
 });
 
