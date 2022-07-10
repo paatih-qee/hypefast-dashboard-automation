@@ -7,7 +7,7 @@ constructor(page) {
         this.page = page;
         this.header_discount_page = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[1]/h1';
         this.create_discount_button = '#discount-create';
-        this.channel_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[1]/div[2]/div/div/div/div/div[1]/div[2]';
+        this.channel_list = '#root > div > div > div > div.css-1pip4vl > div > div.css-tiglit > div.css-16z38yh > div.css-3vjk35 > div.chakra-stack.css-8vjl7u > div > div > div > div > div.css-1wy0on6';
         this.apply_button = '#discount-filter-apply';
         this.search_keyword_input= '#discount-search-table';
         this.search_button = '#discount-search-table-add_on';
@@ -51,12 +51,16 @@ async DiscountSubmenuCheck(){
 }
 async checkFilterDiscountStatus(){
     await this.page.click(this.channel_list);
-    await this.page.click(this.status_ongoing);
-    await expect(this.page.locator(this.discount_status)).toContainText('ongoing');
+    await this.page.click(this.status_upcoming);
+    await this.page.click(this.channel_list);
+    await this.page.click(this.channel_list);
+    await expect(this.page.locator(this.discount_status)).toContainText('upcoming');
 
     await this.page.click(this.channel_list);
-    await this.page.click(this.status_upcoming);
-    await expect(this.page.locator(this.discount_status)).toContainText('upcoming');
+    await this.page.click(this.status_ongoing);
+    await this.page.click(this.channel_list);
+    await this.page.click(this.channel_list);
+    await expect(this.page.locator(this.discount_status)).toContainText('ongoing');
 }
 
 async checksearch(){
