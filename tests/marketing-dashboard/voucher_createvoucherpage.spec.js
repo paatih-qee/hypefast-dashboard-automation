@@ -8,7 +8,7 @@ const random_voucher = require('../../pages/marketing-dashboard/Voucher_CreateVo
 var voucher_name = random_voucher.RandomVoucherName();
     
 
-test('Promotion - voucher Page Check', async ({page})=> 
+test('@marketing-Promotion - voucher Page Check', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -35,7 +35,7 @@ test('@marketing - Promotion - Create shop voucher with empty data', async ({pag
     await voucherCreateVoucherPage.VerifyValidationCreateShopVoucher();
 });
 
-test('Promotion - Create new shop voucher with discount by percentage and no limit discount price', async ({page})=> 
+test('@marketing-Promotion - Create new shop voucher with discount by percentage and no limit discount price', async ({page})=> 
 {
     // QB-160
     const loginPage = new LoginPage(page);
@@ -51,7 +51,7 @@ test('Promotion - Create new shop voucher with discount by percentage and no lim
 });
 
 
-test('Promotion - Create new shop voucher with discount by fix amount', async ({page})=> 
+test('@marketing-Promotion - Create new shop voucher with discount by fix amount', async ({page})=> 
 {
     // QB-161
     const loginPage = new LoginPage(page);
@@ -66,7 +66,7 @@ test('Promotion - Create new shop voucher with discount by fix amount', async ({
     await promotionVoucherPage.SearchShopVoucherAndVerifySuccessCreateShopVoucher(await voucher_name);
 });
 
-test('Promotion - Create new product voucher with discount by percentage and no limit discount price', async ({page})=> 
+test('@marketing-Promotion - Create new product voucher with discount by percentage and no limit discount price', async ({page})=> 
 {
     // QB-61
     const loginPage = new LoginPage(page);
@@ -81,7 +81,7 @@ test('Promotion - Create new product voucher with discount by percentage and no 
     await promotionVoucherPage.SearchProductVoucherAndVerifySuccessCreateProductVoucher(await voucher_name);
 });
 
-test('Promotion - Create new product voucher with discount by fix amount', async ({page})=> 
+test('@marketing-Promotion - Create new product voucher with discount by fix amount', async ({page})=> 
 {
     // QB-60
     const loginPage = new LoginPage(page);

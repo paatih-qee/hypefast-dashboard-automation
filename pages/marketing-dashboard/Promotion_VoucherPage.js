@@ -22,7 +22,7 @@ class Promotion_VoucherPage {
         this.product_voucher_search_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[1]/div[1]/div/div/div/input'
         this.product_voucher_search_button = '#undefined-search-table-add_on'
         this.product_voucher_search_result = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[2]/div/div/div/table/tbody/tr/td[1]/div/p'
-        this.delete_button = '#delete-delete_discount-line-undefined'
+        this.delete_button = '#delete-line-1'
         this.product_voucher_delete_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[2]/div/div/div/table/tbody/tr/td[8]/div/div/div[3]/p'
         
         // Confirmation pop up delete voucher
