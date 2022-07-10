@@ -14,7 +14,7 @@ test('@marketing - Promotion - Discount Page Check', async ({page})=>
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.DiscountSubmenuCheck();
-    await promotionDiscountPage.checksearch()
     await promotionDiscountPage.checkFilterDiscountStatus();
+    await promotionDiscountPage.checksearch()
 });
 
