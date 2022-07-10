@@ -25,8 +25,8 @@ constructor(page) {
         this.discount_status = '#discount-status-line-1';
 
         //sort
-        this.sort_asc = 'text="Asc"';
-        this.sort_desc = 'text="Desc"';
+        this.sort_news = 'text="Newest"';
+        this.sort_desc = 'text="Latest"';
 
         //list prodak 
         this.first_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/table/tbody/tr[1]/td[2]/div/p';
