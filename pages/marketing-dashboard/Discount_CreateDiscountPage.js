@@ -241,7 +241,11 @@ async CreateDiscountforTopedWithDiscountPrice(){
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
+
     //kluar popup dan pilih prodak yang pertama
+    await this.page.fill(this.search_field_popup_add_products,"auto gagang pintu");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
     await this.page.click(this.confirm_button_popup_add_products);
     
@@ -300,7 +304,11 @@ async CreateDiscountforTopedWithDiscount(){
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
+
     //pilih prodak yang pertama
+    await this.page.fill(this.search_field_popup_add_products,"auto frame kacamata");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
     await this.page.click(this.confirm_button_popup_add_products);
 
@@ -362,6 +370,9 @@ async CreateDiscountforShopeeWithDiscount(discount_name){
     await this.page.click(this.add_products_button);
 
     //pilih prodak yang pertama
+    await this.page.fill(this.search_field_popup_add_products,"auto hanger multifungsi");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
     var Fifth_product_name = await this.page.textContent(this.fifth_list_product_name);
     await this.page.click(this.confirm_button_popup_add_products);
@@ -431,11 +442,14 @@ async CreateDiscountforshopeeWithDiscountPrice(){
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
+
     //kluar popup dan pilih prodak yang pertama
+    await this.page.fill(this.search_field_popup_add_products,"auto wadah pensil");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
     await this.page.click(this.confirm_button_popup_add_products);
-    // await expect(this.page.locator(this.discoun_form_product_name)).toContainText(this.first_list_product_name);
-    // masih error buat get text and set value
+ 
     //pindah ke page list confirm add discount
     var Fifth_product_name = await this.page.textContent(this.fifth_list_product_name);
     await expect(this.page.locator(this.discoun_form_product_name)).toContainText(Fifth_product_name);
@@ -502,6 +516,10 @@ async CreateDiscountforshopeeWithDiscountPriceandPromotionStock(){
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
+
+    await this.page.fill(this.search_field_popup_add_products,"auto wadah pensil");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
     await this.page.click(this.confirm_button_popup_add_products);
 
@@ -564,7 +582,7 @@ async checkValidationDoubleCreateProductDiscountToped(){
  await this.page.click(this.add_products_button);
 
  //pilih spesifik prodak
-await this.page.fill(this.search_field_popup_add_products, "hanger multifungsi")
+await this.page.fill(this.search_field_popup_add_products, "auto hanger multifungsi")
 await this.page.click(this.search_icon_popup_add_products);
 await this.page.click(this.search_icon_popup_add_products);
 await this.page.click(this.search_icon_popup_add_products);

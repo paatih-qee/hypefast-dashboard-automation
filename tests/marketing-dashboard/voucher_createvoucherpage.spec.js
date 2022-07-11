@@ -8,7 +8,7 @@ const random_voucher = require('../../pages/marketing-dashboard/Voucher_CreateVo
 var voucher_name = random_voucher.RandomVoucherName();
     
 
-test('@marketing-Promotion - voucher Page Check', async ({page})=> 
+test('@marketing @createVoucher - Promotion - voucher Page Check', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -22,7 +22,7 @@ test('@marketing-Promotion - voucher Page Check', async ({page})=>
 
 });
 
-test('@marketing - Promotion - Create shop voucher with empty data', async ({page})=> 
+test('@marketing @createVoucher - Promotion - Create shop voucher with empty data', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -35,7 +35,7 @@ test('@marketing - Promotion - Create shop voucher with empty data', async ({pag
     await voucherCreateVoucherPage.VerifyValidationCreateShopVoucher();
 });
 
-test('@marketing-Promotion - Create new shop voucher with discount by percentage and no limit discount price', async ({page})=> 
+test('@marketing @createVoucher - Promotion - Create new shop voucher with discount by percentage and no limit discount price', async ({page})=> 
 {
     // QB-160
     const loginPage = new LoginPage(page);
@@ -51,7 +51,7 @@ test('@marketing-Promotion - Create new shop voucher with discount by percentage
 });
 
 
-test('@marketing-Promotion - Create new shop voucher with discount by fix amount', async ({page})=> 
+test('@marketing @createVoucher - Promotion - Create new shop voucher with discount by fix amount', async ({page})=> 
 {
     // QB-161
     const loginPage = new LoginPage(page);
@@ -66,7 +66,7 @@ test('@marketing-Promotion - Create new shop voucher with discount by fix amount
     await promotionVoucherPage.SearchShopVoucherAndVerifySuccessCreateShopVoucher(await voucher_name);
 });
 
-test('@marketing-Promotion - Create new product voucher with discount by percentage and no limit discount price', async ({page})=> 
+test('@marketing @createVoucher - Promotion - Create new product voucher with discount by percentage and no limit discount price', async ({page})=> 
 {
     // QB-61
     const loginPage = new LoginPage(page);
@@ -81,7 +81,7 @@ test('@marketing-Promotion - Create new product voucher with discount by percent
     await promotionVoucherPage.SearchProductVoucherAndVerifySuccessCreateProductVoucher(await voucher_name);
 });
 
-test('@marketing-Promotion - Create new product voucher with discount by fix amount', async ({page})=> 
+test('@marketing @createVoucher - Promotion - Create new product voucher with discount by fix amount', async ({page})=> 
 {
     // QB-60
     const loginPage = new LoginPage(page);

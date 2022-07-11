@@ -5,7 +5,7 @@ const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
 const {Promotion_DiscountPage} = require('../../pages/marketing-dashboard/Promotion_DiscountPage.js')
 const {Discount_CreateDiscountPage} = require('../../pages/marketing-dashboard/Discount_CreateDiscountPage.js')
 
-test('@marketing - Create Discount Page Check', async ({page})=> 
+test('@marketing @createDiscount - Create Discount Page Check', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -18,7 +18,7 @@ test('@marketing - Create Discount Page Check', async ({page})=>
     await CreateDiscountPage.validateCreateDiscountPage();
 });
 
-test('@marketing - Create discount shopee with discount percent', async ({page}) =>
+test('@marketing @createDiscount - Create discount shopee with discount percent', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -31,7 +31,7 @@ test('@marketing - Create discount shopee with discount percent', async ({page})
     await CreateDiscountPage.CreateDiscountforShopeeWithDiscount();
 })
 
-test('@marketing - Create discount all MP with discount price', async ({page}) =>
+test('@marketing @createDiscount - Create discount all MP with discount price', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -44,7 +44,7 @@ test('@marketing - Create discount all MP with discount price', async ({page}) =
     await CreateDiscountPage.CreateDiscountforAllMPWithDiscountPrice();
 })
 
-test('@marketing - Create discount all MP with discount percent', async ({page}) =>
+test('@marketing @createDiscount - Create discount all MP with discount percent', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -56,7 +56,7 @@ test('@marketing - Create discount all MP with discount percent', async ({page})
     await promotionDiscountPage.GoToCreateDiscount();
     await CreateDiscountPage.CreateDiscountforAllMPWithDiscount();
 })
-test('@marketing - Create discount toped with discount price', async ({page}) =>
+test('@marketing @createDiscount - Create discount toped with discount price', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -68,7 +68,7 @@ test('@marketing - Create discount toped with discount price', async ({page}) =>
     await promotionDiscountPage.GoToCreateDiscount();
     await CreateDiscountPage.CreateDiscountforTopedWithDiscountPrice();
 })
-test('@marketing - Create discount toped with discount percent', async ({page}) =>
+test('@marketing @createDiscount - Create discount toped with discount percent', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -81,7 +81,7 @@ test('@marketing - Create discount toped with discount percent', async ({page}) 
     await CreateDiscountPage.CreateDiscountforTopedWithDiscount();
 })
 
-test('@marketing - Create discount shopee with discount price', async ({page}) =>
+test('@marketing @createDiscount - Create discount shopee with discount price', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -94,7 +94,7 @@ test('@marketing - Create discount shopee with discount price', async ({page}) =
     await CreateDiscountPage.CreateDiscountforshopeeWithDiscountPrice();
 })
 
-test('@marketing - Create discount shopee with discount price include promotion stock', async ({page}) =>
+test('@marketing @createDiscount - Create discount shopee with discount price include promotion stock', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -107,7 +107,7 @@ test('@marketing - Create discount shopee with discount price include promotion 
     await CreateDiscountPage.CreateDiscountforshopeeWithDiscountPriceandPromotionStock();
 })
 
-test('@marketing - check validation create discount page', async ({page}) =>
+test('@marketing @createDiscount - check validation create discount page', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -124,7 +124,7 @@ test('@marketing - check validation create discount page', async ({page}) =>
     await promotionDiscountPage.GoToCreateDiscount();
     await CreateDiscountPage.aditionalcalendercheck();
 })
-test('@marketing - check validation Create discount toped with same product', async ({page}) =>
+test('@marketing @createDiscount - check validation Create discount toped with same product', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
