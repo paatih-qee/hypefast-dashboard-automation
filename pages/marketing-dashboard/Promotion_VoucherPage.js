@@ -20,9 +20,9 @@ class Promotion_VoucherPage {
         this.dropdown_list_OnGoing = 'text="OnGoing"'
         this.tab_product_voucher = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[1]/button[2]'
         this.product_voucher_search_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[1]/div[1]/div/div/div/input'
-        this.product_voucher_search_button = '#undefined-search-table-add_on'
+        this.product_voucher_search_button = '#product-voucher-search-table-add_on'
         this.product_voucher_search_result = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[2]/div/div/div/table/tbody/tr/td[1]/div/p'
-        this.delete_button = '#delete-line-1'
+        this.delete_button = '//p[text()="Delete"]'
         this.product_voucher_delete_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[2]/div/div/div/table/tbody/tr/td[8]/div/div/div[3]/p'
         
         // Confirmation pop up delete voucher
@@ -64,6 +64,7 @@ async SearchProductVoucherAndVerifySuccessCreateProductVoucher(voucher_name) {
     await this.page.click(this.product_voucher_delete_button);
     await this.page.click(this.confirmation_popup_delete_button);
     await this.page.fill(this.product_voucher_search_field, voucher_name);
+    await this.page.click(this.tab_product_voucher);
     await this.page.click(this.product_voucher_search_button);
     await expect(this.page.locator("text='Data Empty'")).toBeVisible();
 }

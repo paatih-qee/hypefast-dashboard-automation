@@ -48,11 +48,11 @@ class Voucher_CreateVoucherPage {
         this.end_calendar_time= '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[3]/div/div[2]/div[2]/div/div/div[3]/div[2]/div/ul/li[627]'
         
         //Popup select product
-        this.popup_product_name_first_list = '//html/body/div[5]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[1]/td[2]/div/p'
-        this.popup_product_price_first_list = '//html/body/div[5]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[1]/td[3]/div/p'
-        this.popup_product_stock_first_list = '//html/body/div[5]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[1]/td[4]/div/p'
-        this.popup_checklist_first_list = '//html/body/div[5]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[1]/td[1]/div/div/label/div/input'
-        this.popup_confirm_button = '#discount-form-confirmAddProduct'
+        this.popup_product_name_first_list = '//html/body/div[6]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[1]/td[2]/div/p'
+        this.popup_product_price_first_list = '//html/body/div[6]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[1]/td[3]/div/p'
+        this.popup_product_stock_first_list = '//html/body/div[6]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[1]/td[4]/div/p'
+        this.popup_checklist_first_list = '//html/body/div[6]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[1]/td[1]/div/div/label/div/input'
+        this.popup_confirm_button = '#confirmAddProduct'
 
         //List product added
         this.list_product_name = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[1]/div[6]/div/div/table/tbody/tr/td[1]/div/p'
