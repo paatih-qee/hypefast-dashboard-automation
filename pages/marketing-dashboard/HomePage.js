@@ -6,7 +6,7 @@ constructor(page) {
         //locators
         this.page = page;
         //menu
-        this.dashboard_menu = '#sub-menu-Dashboard ';
+        this.home_menu = '#sub-menu-Home';
         this.Promotion_menu = '#side-bar-menu-promotion';
 
         this.ads_placement_submenu = '#sub-menu-ads_placement';
@@ -28,12 +28,12 @@ async HomePageCheck() {
         await this.page.click(this.close_connect_brand_popup);
  
     //klik semua menu
-        await this.page.click(this.dashboard_menu);
+        await this.page.click(this.home_menu);
         //await this.page.click(this.ads_placement_menu); dihilangkan sementara menunya
         await this.page.click(this.Promotion_menu);
 
     //check semua sub menu
-        await expect(this.page.locator(this.dashboard_menu)).toContainText('Dashboard');
+        await expect(this.page.locator(this.home_menu)).toContainText('Home');
         await expect(this.page.locator(this.promotions_submenu)).toContainText('Promotion');
        
         await expect(this.page.locator(this.Promotion_menu)).toContainText('Promotion');
