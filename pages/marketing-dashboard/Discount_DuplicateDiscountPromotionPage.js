@@ -258,6 +258,16 @@ class Discount_DuplicateDiscountPromotionPage {
         await expect(this.page.locator(this.third_expanded_discount_field)).toHaveValue("10");
         await this.page.click(this.third_expand_remove_button);
 
+        await this.page.click(this.add_products_button);
+        await this.page.fill(this.search_field_popup_add_products, "auto stand hp");
+        await this.page.click(this.search_icon_popup_add_products);
+        await this.page.click(this.search_icon_popup_add_products);
+        await this.page.click(this.first_list_product);
+        await this.page.fill(this.search_field_popup_add_products, "");
+        await this.page.click(this.search_icon_popup_add_products);
+        await this.page.click(this.search_icon_popup_add_products);
+        await this.page.click(this.confirm_button_popup_add_products);
+
         //change value from the list
         await this.page.click(this.bulk_checklist_radio_button);
         await this.page.click(this.Set_Discount_base_on_Discounted_Price);
@@ -295,6 +305,11 @@ class Discount_DuplicateDiscountPromotionPage {
         await expect(this.page.locator(this.second_expanded_promotion_stock_field)).toHaveValue("7");
         await this.page.click(this.expand_list_second);
 
+        await this.page.click(this.expand_list_third);
+        await expect(this.page.locator(this.third_expanded_list_name)).toContainText("auto stand hp");
+        await expect(this.page.locator(this.third_expanded_discounted_price_field)).toHaveValue("1800");
+        await expect(this.page.locator(this.third_expanded_promotion_stock_field)).toHaveValue("7");
+        await this.page.click(this.expand_list_third);
 
         await this.page.click(this.voucher_submenu);
         await this.page.click(this.discount_submenu);
@@ -313,7 +328,6 @@ class Discount_DuplicateDiscountPromotionPage {
         await this.page.fill(this.search_keyword_input,"shopee automation duplicate");
         await this.page.click(this.search_button);
         await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
-
     }
 
 }
