@@ -105,9 +105,31 @@ class Discount_DuplicateDiscountPromotionPage {
 
         //expand list prodak yang udah di diskon
         this.expand_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div/div[1]';
-        this.first_expand_list_discount_field = '#discount-form-set_variant_discount-1';
-        this.first_expand_list_discounted_price_field = '#discount-form-set_variant_discounted_price-1';
-        this.first_expand_promotion_stock_field = '#discount-form-set_variant_stock-1';
+        this.expanded_list_discount_field = '#discount-form-set_variant_discount-1';
+        this.expanded_list_discounted_price_field = '#discount-form-set_variant_discounted_price-1';
+        this.expanded_promotion_stock_field = '#discount-form-set_variant_stock-1';
+        this.expand_list_third = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[3]/div[1]';
+        this.expand_list_second = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[2]/div[1]';
+        this.third_expand_remove_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[3]/div[2]/div/div/div[1]/div[10]';
+        this.expanded_list_name = '#discount-form-variant_name-1';
+
+        this.first_expanded_list_name = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[1]/div[2]/div/div/div[2]/div/div/div[2]/p';
+        this.first_expanded_discounted_price_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[1]/div[2]/div/div/div[2]/div/div/div[5]/div/div/div/input';
+        this.first_expanded_discount_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[1]/div[2]/div/div/div[2]/div/div/div[6]/div/div/div/input';
+        this.first_expanded_promotion_stock_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[1]/div[2]/div/div/div[2]/div/div/div[7]/div/div/div/input';
+        this.first_expanded_purchase_limit_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[1]/div[2]/div/div/div[2]/div/div/div[8]';
+
+        this.second_expanded_list_name = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[2]/div[2]/div/div/div[2]/div/div/div[2]/p';
+        this.second_expanded_discounted_price_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[2]/div[2]/div/div/div[2]/div/div/div[5]/div/div/div/input';
+        this.second_expanded_discount_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[2]/div[2]/div/div/div[2]/div/div/div[6]/div/div/div/input';
+        this.second_expanded_promotion_stock_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[2]/div[2]/div/div/div[2]/div/div/div[7]/div/div/div/input';
+        this.second_expanded_purchase_limit_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[2]/div[2]/div/div/div[2]/div/div/div[8]';
+
+        this.third_expanded_list_name = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[3]/div[2]/div/div/div[2]/div/div/div[2]/p';
+        this.third_expanded_discounted_price_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[3]/div[2]/div/div/div[2]/div/div/div[5]/div/div/div/input';
+        this.third_expanded_discount_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[3]/div[2]/div/div/div[2]/div/div/div[6]/div/div/div/input';
+        this.third_expanded_promotion_stock_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[3]/div[2]/div/div/div[2]/div/div/div[7]/div/div/div/input';
+        this.third_expanded_purchase_limit_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[3]/div[2]/div/div/div[2]/div/div/div[8]';
 
         //confirm create discount pop up
         this.confirm_create_popup_header = '//html/body/div[4]/div[4]/div/section/header';
@@ -194,7 +216,105 @@ class Discount_DuplicateDiscountPromotionPage {
 
     }
 
+    async DuplicateDiscountShopeeAddAndRemoveProduct(){
+        await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
+        await this.page.fill(this.search_keyword_input,"shopee manual duplicate 1207");
+        await this.page.click(this.search_button);
 
+        await this.page.click(this.first_discount_list_view_duplicate);
+
+        //var set_discount_name = await RandomDiscountName();
+        //await this.page.fill(this.discount_name,set_discount_name);
+
+        await this.page.fill(this.discount_name,"shopee automation duplicate");
+        // choose start time
+        await this.page.click(this.start_time);
+        await this.page.click(this.start_calendar_next_arrow);
+        await this.page.click(this.start_calendar_pick);
+        await this.page.click(this.start_calendar_time);
+        // choose end time
+        await this.page.click(this.end_time);
+        await this.page.click(this.end_calendar_next_arrow);
+        await this.page.click(this.end_calendar_next_arrow);
+        await this.page.click(this.end_calendar_pick);
+        await this.page.click(this.end_calendar_time);
+
+        //await this.page.click(this.expand_list);
+        await this.page.click(this.expand_list);
+        await expect(this.page.locator(this.first_expanded_list_name)).toContainText("auto wadah pensil");
+        await expect(this.page.locator(this.first_expanded_discounted_price_field)).toHaveValue("3600");
+        await expect(this.page.locator(this.first_expanded_discount_field)).toHaveValue("10");
+        await this.page.click(this.expand_list);
+
+        await this.page.click(this.expand_list_second);
+        await expect(this.page.locator(this.second_expanded_list_name)).toContainText("auto hanger multifungsi");
+        await expect(this.page.locator(this.second_expanded_discounted_price_field)).toHaveValue("4500");
+        await expect(this.page.locator(this.second_expanded_discount_field)).toHaveValue("10");
+        await this.page.click(this.expand_list_second);
+
+        await this.page.click(this.expand_list_third);
+        await expect(this.page.locator(this.third_expanded_list_name)).toContainText("auto gagang pintu");
+        await expect(this.page.locator(this.third_expanded_discounted_price_field)).toHaveValue("4500");
+        await expect(this.page.locator(this.third_expanded_discount_field)).toHaveValue("10");
+        await this.page.click(this.third_expand_remove_button);
+
+        //change value from the list
+        await this.page.click(this.bulk_checklist_radio_button);
+        await this.page.click(this.Set_Discount_base_on_Discounted_Price);
+        await this.page.fill(this.amount_discounted_price_field, "1800");
+        await this.page.fill(this.stock_promotion_stock_field, "7");
+        await this.page.click(this.update_button);
+        await this.page.click(this.expand_list);
+        await expect(this.page.locator(this.first_expanded_list_name)).toContainText("auto wadah pensil");
+        await expect(this.page.locator(this.first_expanded_discounted_price_field)).toHaveValue("1800");
+        await expect(this.page.locator(this.first_expanded_promotion_stock_field)).toHaveValue("7");
+        await this.page.click(this.expand_list);
+
+        await this.page.click(this.confirm_button);
+        await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
+        await this.page.click(this.confirm_create_popup_confirm_button);
+        await this.page.waitForLoadState();
+        await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+
+        //verify data changes after duplication
+        await this.page.click(this.voucher_submenu);
+        await this.page.click(this.discount_submenu);
+        await this.page.fill(this.search_keyword_input,"shopee automation duplicate");
+        await this.page.click(this.search_button);
+        await this.page.click(this.first_discount_list_view_edit);
+
+        await this.page.click(this.expand_list);
+        await expect(this.page.locator(this.first_expanded_list_name)).toContainText("auto wadah pensil");
+        await expect(this.page.locator(this.first_expanded_discounted_price_field)).toHaveValue("1800");
+        await expect(this.page.locator(this.first_expanded_promotion_stock_field)).toHaveValue("7");
+        await this.page.click(this.expand_list);
+
+        await this.page.click(this.expand_list_second);
+        await expect(this.page.locator(this.second_expanded_list_name)).toContainText("auto hanger multifungsi");
+        await expect(this.page.locator(this.second_expanded_discounted_price_field)).toHaveValue("1800");
+        await expect(this.page.locator(this.second_expanded_promotion_stock_field)).toHaveValue("7");
+        await this.page.click(this.expand_list_second);
+
+
+        await this.page.click(this.voucher_submenu);
+        await this.page.click(this.discount_submenu);
+        await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
+        await this.page.fill(this.search_keyword_input,"shopee automation duplicate");
+        await this.page.click(this.search_button);
+              //click delete
+        await this.page.click(this.first_discount_list_view_delete);
+        await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
+        await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
+        await this.page.click(this.confirm_delete_delete_button);
+          //validate empty data
+        await this.page.click(this.voucher_submenu);
+        await this.page.click(this.discount_submenu);
+        await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
+        await this.page.fill(this.search_keyword_input,"shopee automation duplicate");
+        await this.page.click(this.search_button);
+        await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
+
+    }
 
 }
 

@@ -16,8 +16,18 @@ test('@marketing - Duplicate Discount Page Check', async ({page})=>
 
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
-    //await promotionDiscountPage.GoToCreateDiscount();
     await duplicateDiscountPage.DuplicateDiscountShopee();
+});
+
+test.only('@marketing - Duplicate Discount with different product check', async ({page})=>
+{
+    const loginPage = new LoginPage(page);
+    const homePage = new HomePage(page);
+    const promotionDiscountPage = new Promotion_DiscountPage(page);
+    const duplicateDiscountPage = new Discount_DuplicateDiscountPromotionPage(page);
 
 
+    await loginPage.LoginSucces();
+    await homePage.GoToDiscountSubmenu();
+    await duplicateDiscountPage.DuplicateDiscountShopeeAddAndRemoveProduct();
 });
