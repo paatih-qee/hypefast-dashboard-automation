@@ -1,6 +1,6 @@
 const { expect } = require("@playwright/test");
 
-class SoDashboardLoginPage {
+class LoginPage {
 
 constructor(page) {
     this.page = page;
@@ -64,7 +64,7 @@ async verifyErrorLoginPage() {
 }
 }
 
-module.exports = {SoDashboardLoginPage};
+module.exports = {LoginPage};
 
 
 
