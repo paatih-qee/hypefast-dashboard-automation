@@ -174,6 +174,49 @@ async validateCreateDiscountPage(){
         //back to create discount page and check page
         await this.page.click(this.add_product_cancel_button);
 }
+
+async checkPromotionStockShouldBeLessThanCurrentStock(){
+     // set diskon pake discount price
+     var set_discount = await RandomDiscountName();
+
+     await this.page.click(this.channel_droplist_icon);
+     await this.page.click(this.shopee);
+     await this.page.fill(this.discount_name,set_discount);
+     // choose start time
+     await this.page.click(this.start_time);
+     await this.page.click(this.start_calendar_next_arrow);
+     await this.page.click(this.start_calendar_pick);
+     await this.page.click(this.start_calendar_time);
+     // choose end time
+     await this.page.click(this.end_time);
+     await this.page.click(this.end_calendar_next_arrow);
+     await this.page.click(this.end_calendar_next_arrow);
+     await this.page.click(this.end_calendar_pick);
+     await this.page.click(this.end_calendar_time);
+     await this.page.click(this.add_products_button);
+ 
+     await this.page.fill(this.search_field_popup_add_products,"auto wadah pensil");
+     await this.page.click(this.search_icon_popup_add_products);
+     await this.page.click(this.search_icon_popup_add_products);
+     await this.page.click(this.first_list_product);
+     await this.page.click(this.confirm_button_popup_add_products);
+ 
+     //pindah ke page list confirm add discount
+     await this.page.click(this.bulk_checklist_radio_button);
+     await this.page.click(this.Set_Discount_base_on_Discounted_Price);
+     await this.page.fill(this.amount_discounted_price_field, "1000");
+     await this.page.fill(this.stock_promotion_stock_field, "10");
+     await this.page.click(this.update_button);
+     await this.page.click(this.expand_list);
+     //blm di tambahin sampe klik confirm dan validate
+     //add discount
+     await expect(this.page.locator(this.first_expand_list_discounted_price_field)).toHaveValue("1000");
+     await this.page.click(this.confirm_button);
+     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
+     await this.page.click(this.confirm_create_popup_confirm_button);
+     await expect(this.page.locator(this.success_discount_creation)).toContainText("Promotion Sock should be less than current stock");
+}
+
 async CreateDiscountforAllMPWithDiscountPrice(){
     // set diskon pake discount price
     var set_discount = await RandomDiscountName();
@@ -619,7 +662,7 @@ async CreateDiscountforshopeeWithDiscountPriceandPromotionStock(){
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
 
-    await this.page.fill(this.search_field_popup_add_products,"auto wadah pensil");
+    await this.page.fill(this.search_field_popup_add_products,"auto koper biru");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);

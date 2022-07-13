@@ -136,3 +136,16 @@ test('@marketing @createDiscount - check validation Create discount toped with s
     await promotionDiscountPage.GoToCreateDiscount();
     await CreateDiscountPage.checkValidationDoubleCreateProductDiscountToped();
 })
+
+test('@marketing @createDiscount - check Promotion Stock Should Be Less Than Current Stock', async ({page}) =>
+{
+    const loginPage = new LoginPage(page);
+    const homePage = new HomePage(page);
+    const promotionDiscountPage = new Promotion_DiscountPage(page);
+    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
+
+    await loginPage.LoginSucces();
+    await homePage.GoToDiscountSubmenu();
+    await promotionDiscountPage.GoToCreateDiscount();
+    await CreateDiscountPage.checkPromotionStockShouldBeLessThanCurrentStock();    
+})
