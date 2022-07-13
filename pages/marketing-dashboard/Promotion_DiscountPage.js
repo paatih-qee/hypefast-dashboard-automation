@@ -30,6 +30,18 @@ constructor(page) {
 
         //list prodak 
         this.first_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/table/tbody/tr[1]/td[2]/div/p';
+   
+        //action menu
+        this.edit_discount = '#update-line-1';
+        this.end_discount = '#end_discount-line-1';
+        this.duplicate_discount ='#duplicate-line-1';
+        this.delete_discount = '#delete-line-1';
+
+        //end discount popup
+        this.end_button_popup_end_discount_confirm = 'button:has-text("End")';
+        this.cancel_button_popup_end_discount_confirm = 'button:has-text("Cancel")';
+        //popup error end discount untuk yang status upcoming : can not end discount with status other than ongoing
+        this.error_popup_end_upcoming_status = '//html/body/div[2]/ul[5]/li/div/div/div/div';
     }
 
 async DiscountSubmenuCheck(){
@@ -72,6 +84,16 @@ async checksearch(){
 
 async GoToCreateDiscount(){
     await this.page.click(this.create_discount_button);
+}
+
+async endDiscountForStatusUpcoming(){
+    await this.page.click(this.filter_status);
+    await this.page.click(this.status_upcoming);
+    await this.page.click(this.apply_button);
+
+    await this.page.click(this.end_discount);
+    await this.page.click(this.end_button_popup_end_discount_confirm);
+    await expect(this.page.locator(this.error_popup_end_upcoming_status)).toContainText("can not end discount with status other than ongoing");
 }
 
 async DeleteDiscount(){

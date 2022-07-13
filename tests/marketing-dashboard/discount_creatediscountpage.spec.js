@@ -5,7 +5,7 @@ const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
 const {Promotion_DiscountPage} = require('../../pages/marketing-dashboard/Promotion_DiscountPage.js')
 const {Discount_CreateDiscountPage} = require('../../pages/marketing-dashboard/Discount_CreateDiscountPage.js')
 
-test('@marketing @createDiscount - Create Discount Page Check', async ({page})=> 
+test('@marketing @nonTransaction - Create Discount Page Check', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -107,7 +107,7 @@ test('@marketing @createDiscount - Create discount shopee with discount price in
     await CreateDiscountPage.CreateDiscountforshopeeWithDiscountPriceandPromotionStock();
 })
 
-test('@marketing @createDiscount - check validation create discount page', async ({page}) =>
+test('@marketing @nonTransaction - check validation create discount page', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
