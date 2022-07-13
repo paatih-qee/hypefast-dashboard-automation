@@ -8,7 +8,7 @@ const random_voucher = require('../../pages/marketing-dashboard/Voucher_CreateVo
 var voucher_name = random_voucher.RandomVoucherName();
     
 
-test('@marketing @createVoucher - Promotion - voucher Page Check', async ({page})=> 
+test('@marketing @nonTransaction - Promotion - voucher Page Check', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -95,5 +95,3 @@ test('@marketing @createVoucher - Promotion - Create new product voucher with di
     await voucherCreateVoucherPage.CreateProductVoucherWithDiscountByFixAmount(await voucher_name);
     await promotionVoucherPage.SearchProductVoucherAndVerifySuccessCreateProductVoucher(await voucher_name);
 });
-
-

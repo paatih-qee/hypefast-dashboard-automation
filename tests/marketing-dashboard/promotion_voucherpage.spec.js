@@ -5,7 +5,7 @@ const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
 const {Promotion_VoucherPage} = require('../../pages/marketing-dashboard/Promotion_VoucherPage.js')
 
 
-test('@marketing - Promotion - voucher Page Check', async ({page})=> 
+test('@marketing @nonTransaction - Promotion - voucher Page Check', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
