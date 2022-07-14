@@ -66,13 +66,13 @@ async OpenWarehouseInventoryByAmountSubmenu() {
 
 async OpenWarehouseSSRSubmenu() {
     await this.page.click(this.warehouse_ssr_submenu);
-    await expect(page).toHaveURL('https://staging-dashboard.hypefast.id/warehouse/ssr');
+    await expect(this.page).toHaveURL('https://staging-dashboard.hypefast.id/warehouse/ssr');
 
 }
 
 async OpenWarehouseFulfillmentSLASubmenu() {
     await this.page.click(this.warehouse_fulfillment_sla_submenu);
-    await expect(page).toHaveURL('https://staging-dashboard.hypefast.id/warehouse/sla');
+    await expect(this.page).toHaveURL('https://staging-dashboard.hypefast.id/warehouse/sla');
 
 }
 

@@ -1,21 +1,26 @@
 const {test} = require('@playwright/test');
+const {SODashboard} = require('../../pages/so-dashboard/SODashboard');
 
-const {SoDashboardLoginPage} = require('../../pages/so-dashboard/LoginPage.js')
+test.describe.configure({ mode: 'parallel' });
+
+test.beforeEach(async({page}, testInfo)=>
+{
+    console.log(`Running ${testInfo.title}`);
+    soDashboard = new SODashboard(page);
+    loginPage = soDashboard.getLoginPage();
+});
 
 test('@so - Valid Login as a super admin SO Dashboard', async ({page})=> 
 {
-    const so_dashboard_login_page = new SoDashboardLoginPage(page);
-    await so_dashboard_login_page.LoginSuperAdminSuccesSoDashboard();
+    await loginPage.LoginSuperAdminSuccesSoDashboard();
 });
 
 test('@so - Valid Login as a brand admin SO Dashboard', async ({page})=> 
 {
-    const so_dashboard_login_page = new SoDashboardLoginPage(page);
-    await so_dashboard_login_page.LoginBrandAdminSuccesSoDashboard();
+    await loginPage.LoginBrandAdminSuccesSoDashboard();
 });
 
 test('@so - Negative SO Dashboard Login Page', async ({page})=> 
 {
-    const so_dashboard_login_page = new SoDashboardLoginPage(page);
-    await so_dashboard_login_page.verifyErrorLoginPage();
+    await loginPage.verifyErrorLoginPage();
 });
