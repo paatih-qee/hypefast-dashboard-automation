@@ -6,7 +6,7 @@ const {Promotion_DiscountPage} = require('../../pages/marketing-dashboard/Promot
 const {Discount_DuplicateDiscountPromotionPage} = require('../../pages/marketing-dashboard/Discount_DuplicateDiscountPromotionPage.js')
 //const {Discount_DuplicateDiscountPromotionPage} = require('../../pages/marketing-dashboard/Discount_DuplicateDiscountPromotionPage.js')
 
-test('@marketing - Duplicate Discount Page Check', async ({page})=>
+test('@marketing @createDiscount - Duplicate Discount Page Check', async ({page})=>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -19,7 +19,7 @@ test('@marketing - Duplicate Discount Page Check', async ({page})=>
     await duplicateDiscountPage.DuplicateDiscountShopee();
 });
 
-test.only('@marketing - Duplicate Discount with different product check', async ({page})=>
+test('@marketing @createDiscount - Duplicate Discount with different product check', async ({page})=>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
