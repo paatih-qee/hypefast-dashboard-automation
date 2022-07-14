@@ -1,5 +1,4 @@
 const {test} = require('@playwright/test');
-const { SalesDashboardPage } = require('../../pages/so-dashboard/SalesDashboardPage');
 const {SODashboard} = require('../../pages/so-dashboard/SODashboard');
 
 test.beforeEach(async({page}, testInfo)=>
@@ -30,4 +29,11 @@ test('@so - Search based on fullname and Filter user based on roles', async ({pa
     await loginPage.LoginSuperAdminSuccesSoDashboard();
     await salesDashboardPage.OpenSettingMenu();
     await settingPage.SearchAndFilterUser();
+});
+
+test('@so - Add new entry user', async ({page})=> 
+{
+    await loginPage.LoginSuperAdminSuccesSoDashboard();
+    await salesDashboardPage.OpenSettingMenu();
+    await settingPage.AddNewEntryUser();
 });
