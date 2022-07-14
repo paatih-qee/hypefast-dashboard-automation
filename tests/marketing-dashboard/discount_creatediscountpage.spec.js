@@ -5,7 +5,7 @@ const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
 const {Promotion_DiscountPage} = require('../../pages/marketing-dashboard/Promotion_DiscountPage.js')
 const {Discount_CreateDiscountPage} = require('../../pages/marketing-dashboard/Discount_CreateDiscountPage.js')
 
-test('@marketing @createDiscount - Create Discount Page Check', async ({page})=> 
+test('@marketing @nonTransaction - Create Discount Page Check', async ({page})=> 
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -107,7 +107,7 @@ test('@marketing @createDiscount - Create discount shopee with discount price in
     await CreateDiscountPage.CreateDiscountforshopeeWithDiscountPriceandPromotionStock();
 })
 
-test('@marketing @createDiscount - check validation create discount page', async ({page}) =>
+test('@marketing @nonTransaction - check validation create discount page', async ({page}) =>
 {
     const loginPage = new LoginPage(page);
     const homePage = new HomePage(page);
@@ -135,4 +135,17 @@ test('@marketing @createDiscount - check validation Create discount toped with s
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
     await CreateDiscountPage.checkValidationDoubleCreateProductDiscountToped();
+})
+
+test('@marketing @createDiscount - check Promotion Stock Should Be Less Than Current Stock', async ({page}) =>
+{
+    const loginPage = new LoginPage(page);
+    const homePage = new HomePage(page);
+    const promotionDiscountPage = new Promotion_DiscountPage(page);
+    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
+
+    await loginPage.LoginSucces();
+    await homePage.GoToDiscountSubmenu();
+    await promotionDiscountPage.GoToCreateDiscount();
+    await CreateDiscountPage.checkPromotionStockShouldBeLessThanCurrentStock();    
 })
