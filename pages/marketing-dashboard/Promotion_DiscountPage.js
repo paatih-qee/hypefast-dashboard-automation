@@ -74,18 +74,15 @@ async checkFilterDiscountStatus(){
     await this.page.click(this.channel_list);
     await expect(this.page.locator(this.discount_status)).toContainText('ongoing');
 }
-
 async checksearch(){
     var First_product_name = await this.page.textContent(this.first_list);
     await this.page.fill(this.search_keyword_input, First_product_name);
     await this.page.click(this.search_button);
     await expect(this.page.locator(this.first_list)).toContainText(First_product_name);
 }
-
 async GoToCreateDiscount(){
     await this.page.click(this.create_discount_button);
 }
-
 async endDiscountForStatusUpcoming(){
     await this.page.click(this.filter_status);
     await this.page.click(this.status_upcoming);
@@ -95,7 +92,6 @@ async endDiscountForStatusUpcoming(){
     await this.page.click(this.end_button_popup_end_discount_confirm);
     await expect(this.page.locator(this.error_popup_end_upcoming_status)).toContainText("can not end discount with status other than ongoing");
 }
-
 async DeleteDiscount(){
     
 }
