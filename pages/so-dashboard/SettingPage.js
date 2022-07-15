@@ -10,18 +10,72 @@ constructor(page) {
     this.page = page;
     //locators
     this.select_role_dropdown = '[data-cy="dropdown-Roles"]';
-    this.checked_roles_text = '[data-cy="dropdown-Roles"] div.placeholder'
-    this.all_roles_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(1)'
-    this.category_head_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(2)'
-    this.brand_acquisition_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(3)'
-    this.sample_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(4)'
-    this.brand_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(5)'
-    this.admin_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(6)'
+    this.checked_roles_text = '[data-cy="dropdown-Roles"] div.placeholder';
+    this.all_roles_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(1)';
+    this.category_head_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(2)';
+    this.brand_acquisition_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(3)';
+    this.sample_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(4)';
+    this.brand_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(5)';
+    this.admin_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(6)';
     this.searchbox_field = '[placeholder="Search Full Name"]';
     this.add_new_entry_button = 'button:has-text("Add New Entry")';
     this.user_table_header = 'th[role="columnheader"]';
     this.user_table_row = 'tbody > tr[role="row"]';
     this.result_count_text = '.sc-fbPSWO.ifxikM > .sc-bczRLJ.hIsaeZ';
+    this.delete_action_button = 'div > img[src="/static/media/trashBtn.2f124c09.svg"]';
+    this.edit_action_button = 'div > img[src="/static/media/edit.a30a6f33.svg"]';
+    // add new entry form
+    this.add_new_entry_form = 'div.ReactModal__Content.ReactModal__Content--after-open';
+    this.form_title_text = 'div.textHeader>p:nth-child(1)';
+    this.form_subtitle_text = 'div.textHeader>p:nth-child(2)';
+    this.eye_icon = 'img.eye';
+    this.submit_button = 'button:has-text("Submit")';
+    this.success_add_alert = 'div[role="alert"]:has-text("Successfully adding user data")'
+    this.success_delete_alert = 'div[role="alert"]:has-text("Successfully delete user data")';
+    //  add new entry form - fields
+    this.fullname_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Full Name")]';
+    this.email_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Email")]';
+    this.setpassword_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Set Password")]';
+    this.fullname_field = '[placeholder="Full Name"]';
+    this.email_field = '[placeholder="Email"]';
+    this.setpassword_field = '[placeholder="Set Password"]';
+    this.number_validation_icon = '.validation-item:nth-child(1) > svg';
+    this.uppercase_validation_icon = '.validation-item:nth-child(2) > svg';
+    this.lowercase_validation_icon = '.validation-item:nth-child(3) > svg';
+    this.minlength_validation_icon = '.validation-item:nth-child(4) > svg';
+    this.specialcase_validation_icon = '.validation-item:nth-child(5) > svg';
+    this.number_validation_text = '.validation-item:nth-child(1) > p';
+    this.uppercase_validation_text = '.validation-item:nth-child(2) > p';
+    this.lowercase_validation_text = '.validation-item:nth-child(3) > p';
+    this.minlength_validation_text = '.validation-item:nth-child(4) > p';
+    this.specialcase_validation_text = '.validation-item:nth-child(5) > p';
+    // add new entry form - role options
+    this.role_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Role")]';
+    this.role_dropdown = '[data-cy="dropdown-Role"]';
+    this.categoryhead_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Category Head")]';
+    this.brandacquisition_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Brand Acquisition")]';
+    this.sample_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Sample")]';
+    this.brand_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Brand") and not(contains(text(),"Acquisition"))]';
+    this.admin_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Admin")]';
+    // add new entry form - category options
+    this.category_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Category")]';
+    this.category_dropdown = '[data-cy="dropdown-Category"]';
+    this.test_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Test")]';
+    this.fashion_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Fashion")]';
+    this.healthnbeauty_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Health and Beauty")]';
+    this.momnkids_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Mom and Kids")]';
+    this.men_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Men")]';
+    this.women_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Women")]';
+    // add new entry form - brand label
+    this.brand_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Brand")]';
+    this.brand_dropdown='[data-cy="dropdown-Brand"]';
+    this.testauto_brand_option = '//div[contains(@data-cy,"dropdown-select-Brand")]//span[contains(text(),"Test Auto Brand")]';
+    this.sideline_brand_option = '//div[contains(@data-cy,"dropdown-select-Brand")]//span[contains(text(),"Sideline")]';
+    //delete popup 
+    this.popup_text = '[data-cy="modal-delete"] p';
+    this.popup_image = '[data-cy="modal-delete"] div.img-container';
+    this.popup_cancel_button = 'button:has-text("Cancel")';
+    this.popup_remove_button = 'button:has-text("Remove")';
 }
 
 async SearchUserByName() {
@@ -113,8 +167,150 @@ async SearchAndFilterUser(){
     await expect(this.page.locator(this.user_table_header)).toContainText(headers);
     // expect table results
     await this.page.waitForSelector(this.result_count_text);
-    await expect (this.page.locator(this.result_count_text)).toContainText('Showing 1-1 of 1 results');     
-    await expect (this.page.locator(this.user_table_row)).toContainText(query, { ignoreCase: true });
+    await expect(this.page.locator(this.result_count_text)).toContainText('Showing 1-1 of 1 results');     
+    await expect(this.page.locator(this.user_table_row)).toContainText(query, { ignoreCase: true });
+}
+
+async AddNewEntryUser(){
+    await this.page.click(this.add_new_entry_button);
+    // Form validation
+    await this.viewAddNewEntryForm();
+    await expect(this.page.locator(this.submit_button)).toBeDisabled();
+    // Fill form add new entry
+    await this.page.click(this.fullname_field);
+    await this.page.fill(this.fullname_field,'sotomation admin');
+    await expect(this.page.locator(this.submit_button)).toBeDisabled();
+    await this.page.click(this.email_field);
+    await this.page.fill(this.email_field,'sotomation@example.com');
+    await expect(this.page.locator(this.submit_button)).toBeDisabled();
+    // Fill form add new entry - set password validation
+    await this.setPasswordValidation();
+    await expect(this.page.locator(this.submit_button)).toBeDisabled();
+    await this.setRoleValidation();
+    // submit new entry
+    await expect(this.page.locator(this.submit_button)).toBeEnabled();
+    await this.page.click(this.submit_button);
+    await expect(this.page.locator(this.success_add_alert)).toBeVisible();
+    await expect(this.page.locator(this.success_add_alert)).toContainText('Successfully adding user data');
+    await this.deleteEntry('sotomation admin');
+}
+
+async viewAddNewEntryForm(){
+    // form validations
+    await this.page.waitForSelector(this.add_new_entry_form);
+    await expect(this.page.locator(this.add_new_entry_form)).toBeTruthy();
+    await expect(this.page.locator(this.form_title_text)).toContainText('New Entry');
+    await expect(this.page.locator(this.form_subtitle_text)).toContainText('Enter new data to the table');
+    await expect(this.page.locator(this.fullname_label)).toContainText('Full Name');
+    await expect(this.page.locator(this.email_label)).toContainText('Email');
+    await expect(this.page.locator(this.setpassword_label)).toContainText('Set Password');
+    await expect(this.page.locator(this.role_label)).toContainText('Role');
+}
+
+async setPasswordValidation(){
+    await this.page.click(this.setpassword_field);
+    //number
+    await expect(this.page.locator(this.number_validation_icon)).toHaveAttribute('class', /is-invalid/);
+    await expect(this.page.locator(this.number_validation_text)).toHaveAttribute('color', '#D4D4D4');
+    await this.page.fill(this.setpassword_field,'1');
+    await expect(this.page.locator(this.number_validation_icon)).toHaveAttribute('class', /is-valid/);
+    await expect(this.page.locator(this.number_validation_text)).toHaveAttribute('color', '#414141');
+    await expect(this.page.locator(this.number_validation_text)).toHaveText(/number/);
+    //uppercase
+    await expect(this.page.locator(this.uppercase_validation_icon)).toHaveAttribute('class', /is-invalid/);
+    await expect(this.page.locator(this.uppercase_validation_text)).toHaveAttribute('color', '#D4D4D4');
+    await this.page.fill(this.setpassword_field,'1A');
+    await expect(this.page.locator(this.uppercase_validation_icon)).toHaveAttribute('class', /is-valid/);
+    await expect(this.page.locator(this.uppercase_validation_text)).toHaveAttribute('color', '#414141');
+    await expect(this.page.locator(this.uppercase_validation_text)).toHaveText(/uppercase/);
+    //lowercase
+    await expect(this.page.locator(this.lowercase_validation_icon)).toHaveAttribute('class', /is-invalid/);
+    await expect(this.page.locator(this.lowercase_validation_text)).toHaveAttribute('color', '#D4D4D4');
+    await this.page.fill(this.setpassword_field,'1Ab');
+    await expect(this.page.locator(this.lowercase_validation_icon)).toHaveAttribute('class', /is-valid/);
+    await expect(this.page.locator(this.lowercase_validation_text)).toHaveAttribute('color', '#414141');
+    await expect(this.page.locator(this.lowercase_validation_text)).toHaveText(/lowercase/);
+    //minlength
+    await expect(this.page.locator(this.minlength_validation_icon)).toHaveAttribute('class', /is-invalid/);
+    await expect(this.page.locator(this.minlength_validation_text)).toHaveAttribute('color', '#D4D4D4');
+    await this.page.fill(this.setpassword_field,'1Abcdefg');
+    await expect(this.page.locator(this.minlength_validation_icon)).toHaveAttribute('class', /is-valid/);
+    await expect(this.page.locator(this.minlength_validation_text)).toHaveAttribute('color', '#414141');
+    await expect(this.page.locator(this.minlength_validation_text)).toHaveText(/minlength/);
+    //specialcase
+    await expect(this.page.locator(this.specialcase_validation_icon)).toHaveAttribute('class', /is-invalid/);
+    await expect(this.page.locator(this.specialcase_validation_text)).toHaveAttribute('color', '#D4D4D4');
+    await this.page.fill(this.setpassword_field,'1Abcdefg@');
+    await expect(this.page.locator(this.specialcase_validation_icon)).toHaveAttribute('class', /is-valid/);
+    await expect(this.page.locator(this.specialcase_validation_text)).toHaveAttribute('color', '#414141');
+    await expect(this.page.locator(this.specialcase_validation_text)).toHaveText(/specialcase/);
+}
+
+async setRoleValidation() {
+    //role - with category
+    await expect(this.page.locator(this.role_dropdown)).toContainText('Role');
+    await this.page.locator(this.role_dropdown).first().click();
+    await this.page.click(this.categoryhead_role_option);
+    await expect(this.page.locator(this.role_dropdown)).toContainText('Category Head');
+    //role category head - select category 
+    await expect(this.page.locator(this.category_label)).toContainText('Category');
+    await this.page.locator(this.category_dropdown).first().click();
+    await this.page.click(this.fashion_category_option);
+    await expect(this.page.locator(this.category_dropdown)).toContainText('Fashion');
+    // change category
+    await this.page.locator(this.category_dropdown).first().click();
+    await this.page.click(this.test_category_option);
+    await expect(this.page.locator(this.category_dropdown)).toContainText('Test');
+    //role - brand
+    await this.page.locator(this.role_dropdown).first().click();
+    await this.page.click(this.brand_role_option);
+    await expect(this.page.locator(this.role_dropdown)).toContainText('Brand');
+    await expect(this.page.locator(this.brand_label)).toContainText('Brand');
+    // role brand - select brand 
+    await this.page.locator(this.brand_dropdown).first().click();
+    await this.page.click(this.sideline_brand_option);
+    await expect(this.page.locator(this.brand_dropdown)).toContainText('Sideline');
+    // role - sample
+    await this.page.locator(this.role_dropdown).first().click();
+    await this.page.click(this.sample_role_option);
+    await expect(this.page.locator(this.role_dropdown)).toContainText('Sample');
+    await expect(this.page.locator(this.brand_dropdown)).toContainText('Sideline');
+    // role sample - select brand
+    await this.page.locator(this.brand_dropdown).first().click();
+    await this.page.click(this.testauto_brand_option);
+    await expect(this.page.locator(this.brand_dropdown)).toContainText('Test Auto Brand');
+    // role - brand acquisition
+    await this.page.locator(this.role_dropdown).first().click();
+    await this.page.click(this.brandacquisition_role_option);
+    await expect(this.page.locator(this.role_dropdown)).toContainText('Brand Acquisition');
+    // role - admin
+    await this.page.locator(this.role_dropdown).first().click();
+    await this.page.click(this.admin_role_option);
+    await expect(this.page.locator(this.role_dropdown)).toContainText('Admin');
+}
+
+async deleteEntry(fullname) {
+    //search user
+    await this.page.click(this.searchbox_field);
+    await this.page.fill(this.searchbox_field, fullname);
+    await this.page.locator(this.searchbox_field).press('Enter');
+    // expect table result
+    await this.page.waitForSelector(this.result_count_text);
+    await expect(this.page.locator(this.result_count_text)).toContainText('Showing 1-1 of 1 results');     
+    await expect(this.page.locator(this.user_table_row)).toContainText(fullname, { ignoreCase: true });
+    // delete action
+    await this.page.click(this.delete_action_button);
+    // check popup
+    await this.page.waitForSelector(this.popup_text);
+    await expect(this.page.locator(this.popup_text)).toContainText('Are you sure you want to remove this data?');
+    await expect(this.page.locator(this.popup_image)).toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_remove_button)).toBeEnabled();
+    // remove user
+    await this.page.click(this.popup_remove_button);
+    await this.page.waitForSelector(this.success_delete_alert);
+    await expect(this.page.locator(this.success_delete_alert)).toBeVisible();
+    await expect(this.page.locator(this.success_delete_alert)).toContainText('Successfully delete user data');
 }
 }
 module.exports = {SettingPage};
