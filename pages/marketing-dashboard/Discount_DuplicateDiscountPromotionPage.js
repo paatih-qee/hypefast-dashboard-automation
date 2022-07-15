@@ -161,7 +161,7 @@ class Discount_DuplicateDiscountPromotionPage {
     }
 
 
-    async DuplicateDiscountShopee(){
+async DuplicateDiscountShopee(){
         await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
         await this.page.fill(this.search_keyword_input,"shopee manual duplicate 1107");
         await this.page.click(this.search_button);
@@ -216,7 +216,7 @@ class Discount_DuplicateDiscountPromotionPage {
 
     }
 
-    async DuplicateDiscountShopeeAddAndRemoveProduct(){
+async DuplicateDiscountShopeeAddAndRemoveProduct(){
         await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
         await this.page.fill(this.search_keyword_input,"shopee manual duplicate 1207");
         await this.page.click(this.search_button);

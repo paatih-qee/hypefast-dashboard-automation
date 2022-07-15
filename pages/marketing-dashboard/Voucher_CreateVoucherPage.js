@@ -64,7 +64,6 @@ class Voucher_CreateVoucherPage {
 async CreateVoucherCheck(){
         await expect(this.page.locator(this.header_create_voucher_page)).toContainText('Create New Voucher');
 }
-
 async VerifyValidationCreateShopVoucher() {
         await this.page.click(this.shop_voucher_checklist_button);
         await this.page.click(this.confirm_button);
@@ -77,7 +76,6 @@ async VerifyValidationCreateShopVoucher() {
         await expect(this.page.locator(this.min_basket_price_blank_error)).toContainText('Min Basket Price is required');
         await expect(this.page.locator(this.usage_quantity_blank_error)).toContainText('Usage Quantity is required');
 }
-
 async CreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(voucher_name) {
         await this.page.click(this.shop_voucher_checklist_button);
 
@@ -109,7 +107,6 @@ async CreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(voucher_n
         await this.page.click(this.display_on_all_pages_radio_button);
         await this.page.click(this.confirm_button);
 }
-
 async CreateShopVoucherWithDiscountByFixAmount(voucher_name) {
         await this.page.click(this.shop_voucher_checklist_button);
 
@@ -140,7 +137,6 @@ async CreateShopVoucherWithDiscountByFixAmount(voucher_name) {
         await this.page.click(this.display_on_all_pages_radio_button);
         await this.page.click(this.confirm_button);
 }
-
 async CreateProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(voucher_name) {
         await this.page.click(this.product_voucher_checklist_button);
 
@@ -185,7 +181,6 @@ async CreateProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(vouche
         await this.page.click(this.display_on_all_pages_radio_button);
         await this.page.click(this.confirm_button);
 }
-
 async CreateProductVoucherWithDiscountByFixAmount(voucher_name) {
         await this.page.click(this.product_voucher_checklist_button);
 
@@ -231,9 +226,7 @@ async CreateProductVoucherWithDiscountByFixAmount(voucher_name) {
         await this.page.click(this.display_on_all_pages_radio_button);
         await this.page.click(this.confirm_button);
 }
-
 }
-
 const RandomVoucherName = async ()  => {
         const voucher_name = "Automation Create Voucher "+Math.random().toString(36).substring(3,9)+""
         return voucher_name;
@@ -243,7 +236,6 @@ const RandomVoucherCode = async ()  => {
         const voucher_code = Math.random().toString(36).substring(3,9)
         return voucher_code;
       }
-
 module.exports = {Voucher_CreateVoucherPage, RandomVoucherName};
 
 
