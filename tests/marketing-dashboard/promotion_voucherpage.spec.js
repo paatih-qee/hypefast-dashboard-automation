@@ -1,18 +1,20 @@
 const {test} = require('@playwright/test');
 
-const {LoginPage} = require('../../pages/marketing-dashboard/LoginPage.js')
-const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
-const {Promotion_VoucherPage} = require('../../pages/marketing-dashboard/Promotion_VoucherPage.js')
+const {MarketingDashboard} = require('../../pages/marketing-dashboard/MarketingDashboard');
 
-
-test('@marketing @nonTransaction - Promotion - voucher Page Check', async ({page})=> 
+test.beforeEach(async({page}, testInfo)=>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionVoucherPage = new Promotion_VoucherPage(page);
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    marketingDashboard = new MarketingDashboard(page);
+    loginPage = marketingDashboard.getLoginPage();
+    homePage = marketingDashboard.getHomePage();
+    promotionVoucherPage = marketingDashboard.getPromotion_VoucherPage();
+});
 
+test('@marketing @nonTransaction - Promotion - voucher Page Check', async ({page})=>
+{
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
     await promotionVoucherPage.VoucherSubmenuCheck();
 });
-

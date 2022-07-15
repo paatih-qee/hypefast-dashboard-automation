@@ -1,24 +1,25 @@
 const {test} = require('@playwright/test');
 
-const {LoginPage} = require('../../pages/marketing-dashboard/LoginPage.js')
-const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
-const {Promotion_VoucherPage} = require('../../pages/marketing-dashboard/Promotion_VoucherPage.js')
-const {Voucher_CreateVoucherPage} = require('../../pages/marketing-dashboard/Voucher_CreateVoucherPage.js')
-const {Voucher_EditVoucherPage} = require('../../pages/marketing-dashboard/Voucher_EditVoucherPage.js')
+const {MarketingDashboard} = require('../../pages/marketing-dashboard/MarketingDashboard');
 const random_voucher = require('../../pages/marketing-dashboard/Voucher_CreateVoucherPage.js');
 var voucher_name = random_voucher.RandomVoucherName();
 var voucher_code = random_voucher.RandomVoucherCode();
 var edit_voucher_name = random_voucher.RandomVoucherName();
 
-
-test('@marketing-Promotion - Edit shop voucher with discount by percentage and no limit discount price', async ({page})=> 
+test.beforeEach(async({page}, testInfo)=>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionVoucherPage = new Promotion_VoucherPage(page);
-    const voucherCreateVoucherPage = new Voucher_CreateVoucherPage(page);
-    const editCreateVoucherPage = new Voucher_EditVoucherPage(page);
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    marketingDashboard = new MarketingDashboard(page);
+    loginPage = marketingDashboard.getLoginPage();
+    homePage = marketingDashboard.getHomePage();
+    promotionVoucherPage = marketingDashboard.getPromotion_VoucherPage();
+    voucherCreateVoucherPage = marketingDashboard.getVoucher_CreateVoucherPage();
+    editCreateVoucherPage = marketingDashboard.getVoucher_EditVoucherPage();
+});
 
+test('@marketing @marketing-Promotion - Edit shop voucher with discount by percentage and no limit discount price', async ({page})=>
+{
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
     await promotionVoucherPage.GoToCreateVoucher();
@@ -30,14 +31,8 @@ test('@marketing-Promotion - Edit shop voucher with discount by percentage and n
     await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await edit_voucher_name);
 });
 
-test('@marketing-Promotion - Edit shop voucher with discount by fix amount', async ({page})=> 
+test('@marketing @marketing-Promotion - Edit shop voucher with discount by fix amount', async ({page})=>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionVoucherPage = new Promotion_VoucherPage(page);
-    const voucherCreateVoucherPage = new Voucher_CreateVoucherPage(page);
-    const editCreateVoucherPage = new Voucher_EditVoucherPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
     await promotionVoucherPage.GoToCreateVoucher();
@@ -49,14 +44,8 @@ test('@marketing-Promotion - Edit shop voucher with discount by fix amount', asy
     await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await edit_voucher_name);
 });
 
-test('@marketing-Promotion - Edit product voucher with discount by percentage and no limit discount price', async ({page})=> 
+test('@marketing @marketing-Promotion - Edit product voucher with discount by percentage and no limit discount price', async ({page})=>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionVoucherPage = new Promotion_VoucherPage(page);
-    const voucherCreateVoucherPage = new Voucher_CreateVoucherPage(page);
-    const editCreateVoucherPage = new Voucher_EditVoucherPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
     await promotionVoucherPage.GoToCreateVoucher();
@@ -68,14 +57,8 @@ test('@marketing-Promotion - Edit product voucher with discount by percentage an
     await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await edit_voucher_name);
 });
 
-test('@marketing-Promotion - Edit product voucher with discount by fix amount', async ({page})=> 
+test('@marketing @marketing-Promotion - Edit product voucher with discount by fix amount', async ({page})=>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionVoucherPage = new Promotion_VoucherPage(page);
-    const voucherCreateVoucherPage = new Voucher_CreateVoucherPage(page);
-    const editCreateVoucherPage = new Voucher_EditVoucherPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
     await promotionVoucherPage.GoToCreateVoucher();

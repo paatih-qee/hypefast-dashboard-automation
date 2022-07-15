@@ -1,151 +1,104 @@
 const {test} = require('@playwright/test');
 
-const {LoginPage} = require('../../pages/marketing-dashboard/LoginPage.js')
-const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
-const {Promotion_DiscountPage} = require('../../pages/marketing-dashboard/Promotion_DiscountPage.js')
-const {Discount_CreateDiscountPage} = require('../../pages/marketing-dashboard/Discount_CreateDiscountPage.js')
+const {MarketingDashboard} = require('../../pages/marketing-dashboard/MarketingDashboard');
 
-test('@marketing @nonTransaction - Create Discount Page Check', async ({page})=> 
+test.beforeEach(async({page}, testInfo)=>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    marketingDashboard = new MarketingDashboard(page);
+    loginPage = marketingDashboard.getLoginPage();
+    homePage = marketingDashboard.getHomePage();
+    promotionDiscountPage = marketingDashboard.getPromotion_DiscountPage();
+    createDiscountPage = marketingDashboard.getDiscount_CreateDiscountPage();
+});
 
+test('@marketing @createDiscount - Create Discount Page Check', async ({page})=>
+{
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.validateCreateDiscountPage();
+    await createDiscountPage.validateCreateDiscountPage();
 });
 
 test('@marketing @createDiscount - Create discount shopee with discount percent', async ({page}) =>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.CreateDiscountforShopeeWithDiscount();
+    await createDiscountPage.CreateDiscountforShopeeWithDiscount();
 })
 
 test('@marketing @createDiscount - Create discount all MP with discount price', async ({page}) =>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.CreateDiscountforAllMPWithDiscountPrice();
+    await createDiscountPage.CreateDiscountforAllMPWithDiscountPrice();
 })
 
 test('@marketing @createDiscount - Create discount all MP with discount percent', async ({page}) =>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.CreateDiscountforAllMPWithDiscount();
+    await createDiscountPage.CreateDiscountforAllMPWithDiscount();
 })
 test('@marketing @createDiscount - Create discount toped with discount price', async ({page}) =>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.CreateDiscountforTopedWithDiscountPrice();
+    await createDiscountPage.CreateDiscountforTopedWithDiscountPrice();
 })
 test('@marketing @createDiscount - Create discount toped with discount percent', async ({page}) =>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.CreateDiscountforTopedWithDiscount();
+    await createDiscountPage.CreateDiscountforTopedWithDiscount();
 })
 
 test('@marketing @createDiscount - Create discount shopee with discount price', async ({page}) =>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.CreateDiscountforshopeeWithDiscountPrice();
+    await createDiscountPage.CreateDiscountforshopeeWithDiscountPrice();
 })
 
 test('@marketing @createDiscount - Create discount shopee with discount price include promotion stock', async ({page}) =>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.CreateDiscountforshopeeWithDiscountPriceandPromotionStock();
+    await createDiscountPage.CreateDiscountforshopeeWithDiscountPriceandPromotionStock();
 })
 
 test('@marketing @nonTransaction - check validation create discount page', async ({page}) =>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.checkValidationCreateDiscountPage();
+    await createDiscountPage.checkValidationCreateDiscountPage();
 
-    
     await homePage.GoToDiscountSubmenuWithoutClickPromotionMenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.aditionalcalendercheck();
+    await createDiscountPage.aditionalcalendercheck();
 })
+
 test('@marketing @createDiscount - check validation Create discount toped with same product', async ({page}) =>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.checkValidationDoubleCreateProductDiscountToped();
+    await createDiscountPage.checkValidationDoubleCreateProductDiscountToped();
 })
 
 test('@marketing @createDiscount - check Promotion Stock Should Be Less Than Current Stock', async ({page}) =>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const CreateDiscountPage = new Discount_CreateDiscountPage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.checkPromotionStockShouldBeLessThanCurrentStock();    
+    await CreateDiscountPage.checkPromotionStockShouldBeLessThanCurrentStock();
 })

@@ -1,15 +1,23 @@
 const {test} = require('@playwright/test');
 
-const {LoginPage} = require('../../pages/marketing-dashboard/LoginPage.js')
+const {MarketingDashboard} = require('../../pages/marketing-dashboard/MarketingDashboard');
 
-test('@marketing @nonTransaction - Valid Login', async ({page})=> 
+test.describe.configure({ mode: 'parallel' });
+
+test.beforeEach(async({page}, testInfo)=>
 {
-    const loginPage = new LoginPage(page);
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    marketingDashboard = new MarketingDashboard(page);
+    loginPage = marketingDashboard.getLoginPage();
+});
+
+test('@marketing @nonTransaction - Valid Login', async ({page})=>
+{
     await loginPage.LoginSucces();
 });
 
 test('@marketing @nonTransaction - Negative Login Page leave all blank field', async ({page})=>
 {
-    const loginPage = new LoginPage(page);
     await loginPage.checkErrorLoginPage(page);
 });

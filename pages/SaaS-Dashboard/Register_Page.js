@@ -8,7 +8,7 @@ constructor(page) {
     //locators
     this.Home_txt_link = '';
     this.Edukasi_drop_list = '';
-        this.Join_our_Event_from_Edukasi_drop_list = ''; 
+        this.Join_our_Event_from_Edukasi_drop_list = '';
         this.learning_Center_from_Edukasi_drop_list = '';
     this.Register_Page_text = '';
     this.Nama_texbox = '';
@@ -23,7 +23,7 @@ constructor(page) {
     this.Masuk_txt_link
 
     //success register
-    this.Success_txt = ''; 
+    this.Success_txt = '';
     this.Verifikasi_email_notifikasi = '';
     this.lanjut_ke_dashboard_btn = '';
 

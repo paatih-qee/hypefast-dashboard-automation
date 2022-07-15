@@ -5,82 +5,87 @@ const { expect } = require("@playwright/test");
  */
 
 class SettingPage {
-
-constructor(page) {
-    this.page = page;
-    //locators
-    this.select_role_dropdown = '[data-cy="dropdown-Roles"]';
-    this.checked_roles_text = '[data-cy="dropdown-Roles"] div.placeholder';
-    this.all_roles_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(1)';
-    this.category_head_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(2)';
-    this.brand_acquisition_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(3)';
-    this.sample_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(4)';
-    this.brand_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(5)';
-    this.admin_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(6)';
-    this.searchbox_field = '[placeholder="Search Full Name"]';
-    this.add_new_entry_button = 'button:has-text("Add New Entry")';
-    this.user_table_header = 'th[role="columnheader"]';
-    this.user_table_row = 'tbody > tr[role="row"]';
-    this.result_count_text = '.sc-fbPSWO.ifxikM > .sc-bczRLJ.hIsaeZ';
-    this.delete_action_button = 'div > img[src="/static/media/trashBtn.2f124c09.svg"]';
-    this.edit_action_button = 'div > img[src="/static/media/edit.a30a6f33.svg"]';
-    // add new entry form
-    this.add_new_entry_form = 'div.ReactModal__Content.ReactModal__Content--after-open';
-    this.form_title_text = 'div.textHeader>p:nth-child(1)';
-    this.form_subtitle_text = 'div.textHeader>p:nth-child(2)';
-    this.eye_icon = 'img.eye';
-    this.submit_button = 'button:has-text("Submit")';
-    this.success_add_alert = 'div[role="alert"]:has-text("Successfully adding user data")'
-    this.success_delete_alert = 'div[role="alert"]:has-text("Successfully delete user data")';
-    //  add new entry form - fields
-    this.fullname_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Full Name")]';
-    this.email_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Email")]';
-    this.setpassword_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Set Password")]';
-    this.fullname_field = '[placeholder="Full Name"]';
-    this.email_field = '[placeholder="Email"]';
-    this.setpassword_field = '[placeholder="Set Password"]';
-    this.number_validation_icon = '.validation-item:nth-child(1) > svg';
-    this.uppercase_validation_icon = '.validation-item:nth-child(2) > svg';
-    this.lowercase_validation_icon = '.validation-item:nth-child(3) > svg';
-    this.minlength_validation_icon = '.validation-item:nth-child(4) > svg';
-    this.specialcase_validation_icon = '.validation-item:nth-child(5) > svg';
-    this.number_validation_text = '.validation-item:nth-child(1) > p';
-    this.uppercase_validation_text = '.validation-item:nth-child(2) > p';
-    this.lowercase_validation_text = '.validation-item:nth-child(3) > p';
-    this.minlength_validation_text = '.validation-item:nth-child(4) > p';
-    this.specialcase_validation_text = '.validation-item:nth-child(5) > p';
-    // add new entry form - role options
-    this.role_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Role")]';
-    this.role_dropdown = '[data-cy="dropdown-Role"]';
-    this.categoryhead_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Category Head")]';
-    this.brandacquisition_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Brand Acquisition")]';
-    this.sample_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Sample")]';
-    this.brand_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Brand") and not(contains(text(),"Acquisition"))]';
-    this.admin_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Admin")]';
-    // add new entry form - category options
-    this.category_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Category")]';
-    this.category_dropdown = '[data-cy="dropdown-Category"]';
-    this.test_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Test")]';
-    this.fashion_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Fashion")]';
-    this.healthnbeauty_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Health and Beauty")]';
-    this.momnkids_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Mom and Kids")]';
-    this.men_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Men")]';
-    this.women_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Women")]';
-    // add new entry form - brand label
-    this.brand_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Brand")]';
-    this.brand_dropdown='[data-cy="dropdown-Brand"]';
-    this.testauto_brand_option = '//div[contains(@data-cy,"dropdown-select-Brand")]//span[contains(text(),"Test Auto Brand")]';
-    this.sideline_brand_option = '//div[contains(@data-cy,"dropdown-select-Brand")]//span[contains(text(),"Sideline")]';
-    //delete popup 
-    this.popup_text = '[data-cy="modal-delete"] p';
-    this.popup_image = '[data-cy="modal-delete"] div.img-container';
-    this.popup_cancel_button = 'button:has-text("Cancel")';
-    this.popup_remove_button = 'button:has-text("Remove")';
+    constructor(page) {
+        this.page = page;
+        //locators
+        // filter - select role
+        this.select_role_dropdown = '[data-cy="dropdown-Roles"]';
+        this.checked_roles_text = '[data-cy="dropdown-Roles"] div.placeholder';
+        this.all_roles_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(1)';
+        this.category_head_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(2)';
+        this.brand_acquisition_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(3)';
+        this.sample_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(4)';
+        this.brand_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(5)';
+        this.admin_checkbox = '[data-cy="dropdown-select-Roles"]:nth-child(6)';
+        // search box
+        this.searchbox_field = '[placeholder="Search Full Name"]';
+        // add new entry
+        this.add_new_entry_button = 'button:has-text("Add New Entry")';
+        // table header
+        this.user_table_header = 'th[role="columnheader"]';
+        this.user_table_row = 'tbody > tr[role="row"]';
+        //table action
+        this.delete_action_button = 'div > img[src="/static/media/trashBtn.2f124c09.svg"]';
+        this.edit_action_button = 'div > img[src="/static/media/edit.a30a6f33.svg"]';
+        // table footer
+        this.result_count_text = '.sc-fbPSWO.ifxikM > .sc-bczRLJ.hIsaeZ';
+        // add new entry form
+        this.add_new_entry_form = 'div.ReactModal__Content.ReactModal__Content--after-open';
+        this.form_title_text = 'div.textHeader>p:nth-child(1)';
+        this.form_subtitle_text = 'div.textHeader>p:nth-child(2)';
+        this.eye_icon = 'img.eye';
+        this.submit_button = 'button:has-text("Submit")';
+        this.success_add_alert = 'div[role="alert"]:has-text("Successfully adding user data")'
+        this.success_delete_alert = 'div[role="alert"]:has-text("Successfully delete user data")'
+        // add new entry form - fields
+        this.fullname_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Full Name")]';
+        this.email_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Email")]';
+        this.setpassword_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Set Password")]';
+        this.fullname_field = '[placeholder="Full Name"]';
+        this.email_field = '[placeholder="Email"]';
+        this.setpassword_field = '[placeholder="Set Password"]';
+        // add new entry form - set password validation
+        this.number_validation_icon = '.validation-item:nth-child(1) > svg';
+        this.uppercase_validation_icon = '.validation-item:nth-child(2) > svg';
+        this.lowercase_validation_icon = '.validation-item:nth-child(3) > svg';
+        this.minlength_validation_icon = '.validation-item:nth-child(4) > svg';
+        this.specialcase_validation_icon = '.validation-item:nth-child(5) > svg';
+        this.number_validation_text = '.validation-item:nth-child(1) > p';
+        this.uppercase_validation_text = '.validation-item:nth-child(2) > p';
+        this.lowercase_validation_text = '.validation-item:nth-child(3) > p';
+        this.minlength_validation_text = '.validation-item:nth-child(4) > p';
+        this.specialcase_validation_text = '.validation-item:nth-child(5) > p';
+        // add new entry form - role options
+        this.role_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Role")]';
+        this.role_dropdown = '[data-cy="dropdown-Role"]';
+        this.categoryhead_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Category Head")]';
+        this.brandacquisition_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Brand Acquisition")]';
+        this.sample_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Sample")]';
+        this.brand_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Brand") and not(contains(text(),"Acquisition"))]';
+        this.admin_role_option = '//div[contains(@data-cy,"dropdown-select-Role")]//span[contains(text(),"Admin")]';
+        // add new entry form - category options
+        this.category_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Category")]';
+        this.category_dropdown = '[data-cy="dropdown-Category"]';
+        this.test_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Test")]';
+        this.fashion_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Fashion")]';
+        this.healthnbeauty_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Health and Beauty")]';
+        this.momnkids_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Mom and Kids")]';
+        this.men_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Men")]';
+        this.women_category_option = '//div[contains(@data-cy,"dropdown-select-Category")]//span[contains(text(),"Women")]';
+        // add new entry form - brand label
+        this.brand_label = '//div[contains(@class,"container-input")]//p[contains(text(),"Brand")]';
+        this.brand_dropdown='[data-cy="dropdown-Brand"]';
+        this.testauto_brand_option = '//div[contains(@data-cy,"dropdown-select-Brand")]//span[contains(text(),"Test Auto Brand")]';
+        this.sideline_brand_option = '//div[contains(@data-cy,"dropdown-select-Brand")]//span[contains(text(),"Sideline")]';
+        //delete popup 
+        this.popup_text = '[data-cy="modal-delete"] p';
+        this.popup_image = '[data-cy="modal-delete"] div.img-container';
+        this.popup_cancel_button = 'button:has-text("Cancel")';
+        this.popup_remove_button = 'button:has-text("Remove")';
 }
 
 async SearchUserByName() {
-    let headers = ['No', 'Full Name', 'Email Address', 'Role', 'Brand', 'Category', 'Action']
-
+    let headers = ['No', 'Full Name', 'Email Address', 'Role', 'Brand', 'Category', 'Action'];
     // search full name with one result
     let query = 'automation brand'
     await this.page.click(this.searchbox_field);

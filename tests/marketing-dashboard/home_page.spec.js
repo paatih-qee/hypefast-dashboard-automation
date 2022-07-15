@@ -1,13 +1,18 @@
 const {test} = require('@playwright/test');
 
-const {LoginPage} = require('../../pages/marketing-dashboard/LoginPage.js')
-const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
+const {MarketingDashboard} = require('../../pages/marketing-dashboard/MarketingDashboard');
 
-test('@marketing @nonTransaction - Check Home Page', async ({page})=> 
+test.beforeEach(async({page}, testInfo)=>
 {
-    const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    marketingDashboard = new MarketingDashboard(page);
+    loginPage = marketingDashboard.getLoginPage();
+    homePage = marketingDashboard.getHomePage();
+});
 
+test('@marketing - Check Home Page', async ({page})=>
+{
     await loginPage.LoginSucces();
     await homePage.HomePageCheck();
 });

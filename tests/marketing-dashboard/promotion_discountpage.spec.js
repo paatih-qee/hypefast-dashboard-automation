@@ -1,16 +1,19 @@
 const {test} = require('@playwright/test');
 
-const {LoginPage} = require('../../pages/marketing-dashboard/LoginPage.js')
-const {HomePage} = require('../../pages/marketing-dashboard/HomePage.js')
-const {Promotion_DiscountPage} = require('../../pages/marketing-dashboard/Promotion_DiscountPage.js')
+const {MarketingDashboard} = require('../../pages/marketing-dashboard/MarketingDashboard');
 
-
-test('@marketing @nonTransaction - Promotion - Discount Page Check', async ({page})=> 
+test.beforeEach(async({page}, testInfo)=>
 {
-    const loginPage = new LoginPage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const homePage = new HomePage(page);
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    marketingDashboard = new MarketingDashboard(page);
+    loginPage = marketingDashboard.getLoginPage();
+    homePage = marketingDashboard.getHomePage();
+    promotionDiscountPage = marketingDashboard.getPromotion_DiscountPage();
+});
 
+test('@marketing @nonTransaction - Promotion - Discount Page Check', async ({page})=>
+{
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.DiscountSubmenuCheck();
@@ -18,12 +21,8 @@ test('@marketing @nonTransaction - Promotion - Discount Page Check', async ({pag
     await promotionDiscountPage.checksearch()
 });
 
-test('@marketing @nonTransaction - Promotion - check end discount with status upcoming', async ({page})=> 
+test('@marketing @nonTransaction - Promotion - check end discount with status upcoming', async ({page})=>
 {
-    const loginPage = new LoginPage(page);
-    const promotionDiscountPage = new Promotion_DiscountPage(page);
-    const homePage = new HomePage(page);
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.endDiscountForStatusUpcoming()

@@ -1,4 +1,7 @@
-definitions: 
+definitions:
+  caches:
+    npm: $HOME/.npm
+    playwright: $HOME/.cache/ms-playwright
   steps:
     - step: &build-test
         name: Build and test
@@ -8,14 +11,26 @@ definitions:
           name: 'Lint'
           script:
             - echo "Your linting goes here..."
-
 # The following pipeline is to run automation test E2E
     - step: &e2e-test-marketing-dashboard
-        name: 'Marketing Dashboard Automation'
+        name: 'E2E Test Marketing Dashboard'
         image: mcr.microsoft.com/playwright:v1.23.1-focal
+        caches:
+          - playwright
+          - node
         script:
-          - npm ci
-          - npx playwright test --reporter=line,html
+          - npx playwright test --grep @marketing --reporter=line,html
+        artifacts:
+          - playwright-report/**
+          - test-results/**
+    - step: &e2e-test-so-dashboard
+        name: 'E2E Test Sales Ops Dashboard'
+        image: mcr.microsoft.com/playwright:v1.23.1-focal
+        caches:
+          - playwright
+          - node
+        script:
+          - npx playwright test --grep @so --reporter=line,html
         artifacts:
           - playwright-report/**
           - test-results/**
@@ -27,4 +42,6 @@ pipelines:
       - step: *lint
   custom:
     automation-test:
-      - step: *e2e-test-marketing-dashboard
+      - parallel:
+        - step: *e2e-test-marketing-dashboard
+        - step: *e2e-test-so-dashboard
