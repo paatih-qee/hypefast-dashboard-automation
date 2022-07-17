@@ -32,7 +32,7 @@ constructor(page) {
         this.first_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/table/tbody/tr[1]/td[2]/div/p';
    
         //action menu
-        this.edit_discount = '#update-line-1';
+        this.edit_discount = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr[1]/td[4]/div/div/div[1]/p';
         this.end_discount = '#end_discount-line-1';
         this.duplicate_discount ='#duplicate-line-1';
         this.delete_discount = '#delete-line-1';
@@ -74,6 +74,11 @@ async checkFilterDiscountStatus(){
     await this.page.click(this.channel_list);
     await expect(this.page.locator(this.discount_status)).toContainText('ongoing');
 }
+async GoToEditUpcomingDiscountStatus(){
+    await this.page.click(this.filter_status);
+    await this.page.click(this.status_upcoming);
+    await this.page.click(this.edit_discount);
+}
 async checksearch(){
     var First_product_name = await this.page.textContent(this.first_list);
     await this.page.fill(this.search_keyword_input, First_product_name);
@@ -93,9 +98,7 @@ async endDiscountForStatusUpcoming(){
     await expect(this.page.locator(this.error_popup_end_upcoming_status)).toContainText("can not end discount with status other than ongoing");
 }
 async DeleteDiscount(){
-    
 }
-
 }
 module.exports = {Promotion_DiscountPage};
     
