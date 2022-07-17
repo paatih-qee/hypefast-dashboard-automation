@@ -11,7 +11,7 @@ test.beforeEach(async({page}, testInfo)=>
     homePage = marketingDashboard.getHomePage();
 });
 
-test('@marketing - Check Home Page', async ({page})=>
+test('@marketing @nonTransaction - Check Home Page', async ({page})=>
 {
     await loginPage.LoginSucces();
     await homePage.HomePageCheck();
