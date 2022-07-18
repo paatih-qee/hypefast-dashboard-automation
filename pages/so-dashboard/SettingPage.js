@@ -8,6 +8,14 @@ class SettingPage {
     constructor(page) {
         this.page = page;
         //locators
+        //menu
+        this.user_management_menu = '//div[contains(@data-cy,"breadcrumbs")]//p[contains(text(),"User Management")]';
+        this.parameter_management_menu = '//div[contains(@data-cy,"breadcrumbs")]//p[contains(text(),"Parameter Management")]';
+        this.event_management_menu = '//div[contains(@data-cy,"breadcrumbs")]//p[contains(text(),"Event Management")]';
+        this.brand_management_menu = '//div[contains(@data-cy,"breadcrumbs")]//p[contains(text(),"Brand Management")]';
+        this.master_category_menu = '//div[contains(@data-cy,"breadcrumbs")]//p[contains(text(),"Master Category")]';
+        this.haistar_apikey_menu = '//div[contains(@data-cy,"breadcrumbs")]//p[contains(text(),"Haistar APIKey")]';
+        this.channel_menu = '//div[contains(@data-cy,"breadcrumbs")]//p[contains(text(),"Channel")]';
         // filter - select role
         this.select_role_dropdown = '[data-cy="dropdown-Roles"]';
         this.checked_roles_text = '[data-cy="dropdown-Roles"] div.placeholder';
@@ -23,6 +31,7 @@ class SettingPage {
         this.add_new_entry_button = 'button:has-text("Add New Entry")';
         // table header
         this.user_table_header = 'th[role="columnheader"]';
+        // table row
         this.user_table_row = 'tbody > tr[role="row"]';
         //table action
         this.delete_action_button = 'div > img[src="/static/media/trashBtn.2f124c09.svg"]';
@@ -77,11 +86,43 @@ class SettingPage {
         this.brand_dropdown='[data-cy="dropdown-Brand"]';
         this.testauto_brand_option = '//div[contains(@data-cy,"dropdown-select-Brand")]//span[contains(text(),"Test Auto Brand")]';
         this.sideline_brand_option = '//div[contains(@data-cy,"dropdown-select-Brand")]//span[contains(text(),"Sideline")]';
-        //delete popup 
+        //delete popup
         this.popup_text = '[data-cy="modal-delete"] p';
         this.popup_image = '[data-cy="modal-delete"] div.img-container';
         this.popup_cancel_button = 'button:has-text("Cancel")';
         this.popup_remove_button = 'button:has-text("Remove")';
+}
+
+async OpenSettingMenu(menu) {
+    switch (menu) {
+        case 'User Management':
+            await this.page.click(this.user_management_menu);
+            await expect(this.page).toHaveURL('https://staging-dashboard.hypefast.id/setting');
+            break;
+        case 'Parameter Management':
+            await this.page.click(this.parameter_management_menu);
+            await expect(this.page).toHaveURL('https://staging-dashboard.hypefast.id/setting/parameter');
+            break;
+        case 'Event Management':
+            await this.page.click(this.event_management_menu);
+            await expect(this.page).toHaveURL('https://staging-dashboard.hypefast.id/setting/event');
+            break;
+        case 'Brand Management':
+            await this.page.click(this.brand_management_menu);
+            await expect(this.page).toHaveURL('https://staging-dashboard.hypefast.id/setting/brand');
+            break;
+        case 'Master Category':
+            await this.page.click(this.master_category_menu);
+            await expect(this.page).toHaveURL('https://staging-dashboard.hypefast.id/setting/category');
+            break;
+        case 'Haistar APIKey':
+            await this.page.click(this.haistar_apikey_menu);
+            await expect(this.page).toHaveURL('https://staging-dashboard.hypefast.id/setting/haistar');
+            break;
+        case 'Channel':
+            await this.page.click(this.channel_menu);
+            await expect(this.page).toHaveURL('https://staging-dashboard.hypefast.id/setting/channel');
+    }
 }
 
 async SearchUserByName() {
@@ -98,7 +139,7 @@ async SearchUserByName() {
     await expect(this.page.locator(this.user_table_header)).toContainText(headers);
     // expect table results
     await this.page.waitForSelector(this.result_count_text);
-    await expect (this.page.locator(this.result_count_text)).toContainText('Showing 1-1 of 1 results');     
+    await expect (this.page.locator(this.result_count_text)).toContainText('Showing 1-1 of 1 results');
     await expect (this.page.locator(this.user_table_row)).toContainText(query, { ignoreCase: true });
 
     // search full name with more than one result
@@ -119,7 +160,7 @@ async SearchUserByName() {
 async FilterUserByRole() {
     let headers = ['No', 'Full Name', 'Email Address', 'Role', 'Brand', 'Category', 'Action']
 
-    //filter with Admin roles 
+    //filter with Admin roles
     await this.page.locator(this.select_role_dropdown).first().click();
     await this.page.click(this.admin_checkbox);
     await expect(this.page.locator(this.checked_roles_text)).toContainText('Admin');
@@ -157,11 +198,11 @@ async SearchAndFilterUser(){
     let query = 'Qa Sample';
     let headers = ['No', 'Full Name', 'Email Address', 'Role', 'Brand', 'Category', 'Action']
 
-    //filter with Sample roles 
+    //filter with Sample roles
     await this.page.locator(this.select_role_dropdown).first().click();
     await this.page.click(this.sample_checkbox);
     await expect(this.page.locator(this.checked_roles_text)).toContainText('Sample');
-    //search with query   
+    //search with query
     await this.page.click(this.searchbox_field);
     await this.page.fill(this.searchbox_field, query);
     await this.page.locator(this.searchbox_field).press('Enter');
@@ -172,7 +213,7 @@ async SearchAndFilterUser(){
     await expect(this.page.locator(this.user_table_header)).toContainText(headers);
     // expect table results
     await this.page.waitForSelector(this.result_count_text);
-    await expect(this.page.locator(this.result_count_text)).toContainText('Showing 1-1 of 1 results');     
+    await expect(this.page.locator(this.result_count_text)).toContainText('Showing 1-1 of 1 results');
     await expect(this.page.locator(this.user_table_row)).toContainText(query, { ignoreCase: true });
 }
 
@@ -257,7 +298,7 @@ async setRoleValidation() {
     await this.page.locator(this.role_dropdown).first().click();
     await this.page.click(this.categoryhead_role_option);
     await expect(this.page.locator(this.role_dropdown)).toContainText('Category Head');
-    //role category head - select category 
+    //role category head - select category
     await expect(this.page.locator(this.category_label)).toContainText('Category');
     await this.page.locator(this.category_dropdown).first().click();
     await this.page.click(this.fashion_category_option);
@@ -271,7 +312,7 @@ async setRoleValidation() {
     await this.page.click(this.brand_role_option);
     await expect(this.page.locator(this.role_dropdown)).toContainText('Brand');
     await expect(this.page.locator(this.brand_label)).toContainText('Brand');
-    // role brand - select brand 
+    // role brand - select brand
     await this.page.locator(this.brand_dropdown).first().click();
     await this.page.click(this.sideline_brand_option);
     await expect(this.page.locator(this.brand_dropdown)).toContainText('Sideline');
@@ -301,7 +342,7 @@ async deleteEntry(fullname) {
     await this.page.locator(this.searchbox_field).press('Enter');
     // expect table result
     await this.page.waitForSelector(this.result_count_text);
-    await expect(this.page.locator(this.result_count_text)).toContainText('Showing 1-1 of 1 results');     
+    await expect(this.page.locator(this.result_count_text)).toContainText('Showing 1-1 of 1 results');
     await expect(this.page.locator(this.user_table_row)).toContainText(fullname, { ignoreCase: true });
     // delete action
     await this.page.click(this.delete_action_button);
