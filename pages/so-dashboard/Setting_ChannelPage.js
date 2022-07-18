@@ -36,7 +36,6 @@ constructor(page){
     this.popup_edit_channel_online_type_option = '//div[contains(@data-cy,"dropdown-select-Type")]//span[contains(text(),"Online")]';
     this.popup_edit_channel_offline_type_option = '//div[contains(@data-cy,"dropdown-select-Type")]//span[contains(text(),"Offline")]';
     this.popup_edit_channel_submit_button = 'button:has-text("Submit")';
-
 }
 
 async viewChannel(){
