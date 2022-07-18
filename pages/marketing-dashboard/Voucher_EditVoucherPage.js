@@ -48,16 +48,12 @@ constructor(page) {
         
 }
 
-async EditShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(edit_voucher_name) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+async EditShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(old_voucher_name, edit_voucher_name) {
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
     
     // Update voucher name
-    await this.page.press(this.voucher_name_field, 'Backspace');
+    await this.page.waitForSelector(`//input[@value="${old_voucher_name}"]`);
     await this.page.fill(this.voucher_name_field, edit_voucher_name);
 
     // Choose discount type and by percentage
@@ -70,16 +66,12 @@ async EditShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(edit_vouche
     await this.page.click(this.confirm_button);
 }
 
-async EditShopVoucherWithDiscountByFixAmount(edit_voucher_name) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+async EditShopVoucherWithDiscountByFixAmount(old_voucher_name, edit_voucher_name) {
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
 
     // Update voucher name
-    await this.page.press(this.voucher_name_field, 'Backspace');
+    await this.page.waitForSelector(`//input[@value="${old_voucher_name}"]`);
     await this.page.fill(this.voucher_name_field, edit_voucher_name);
 
     // Choose discount type and by fix amount
@@ -91,16 +83,12 @@ async EditShopVoucherWithDiscountByFixAmount(edit_voucher_name) {
     await this.page.click(this.confirm_button);
 }
 
-async EditProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(edit_voucher_name) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+async EditProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(old_voucher_name, edit_voucher_name) {
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
 
     // Update voucher name
-    await this.page.press(this.voucher_name_field, 'Backspace');
+    await this.page.waitForSelector(`//input[@value="${old_voucher_name}"]`);
     await this.page.fill(this.voucher_name_field, edit_voucher_name);
 
     // choose discount type and by fix amount
@@ -135,16 +123,12 @@ async EditProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(edit_vou
     await this.page.click(this.confirm_button);
 }
 
-async EditProductVoucherWithDiscountByFixAmount(edit_voucher_name) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+async EditProductVoucherWithDiscountByFixAmount(old_voucher_name, edit_voucher_name) {
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
         
     // Update voucher name
-    await this.page.press(this.voucher_name_field, 'Backspace');
+    await this.page.waitForSelector(`//input[@value="${old_voucher_name}"]`);
     await this.page.fill(this.voucher_name_field, edit_voucher_name);
 
     // Choose discount type and by fix amount
@@ -179,22 +163,15 @@ async EditProductVoucherWithDiscountByFixAmount(edit_voucher_name) {
 }
 
 async VerifyCreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(voucher_name, voucher_code) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
 
     // Assert voucher name
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
+    await this.page.waitForSelector(`//input[@value="${voucher_name}"]`);
     const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
     expect(get_voucher_name_value).toBe(voucher_name);
 
     // Assert voucher code
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
     const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
     expect(get_voucher_code_value).toBe(voucher_code);
 
@@ -226,22 +203,15 @@ async VerifyCreateShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(vou
 }
 
 async VerifyCreateShopVoucherWithDiscountByFixAmount(voucher_name, voucher_code) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
 
     // Assert voucher name
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
+    await this.page.waitForSelector(`//input[@value="${voucher_name}"]`);
     const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
     expect(get_voucher_name_value).toBe(voucher_name);
 
     // Assert voucher code
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
     const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
     expect(get_voucher_code_value).toBe(voucher_code);
 
@@ -270,20 +240,15 @@ async VerifyCreateShopVoucherWithDiscountByFixAmount(voucher_name, voucher_code)
 }
 
 async VerifyCreateProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(voucher_name, voucher_code) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
 
     // Assert voucher name
+    await this.page.waitForSelector(`//input[@value="${voucher_name}"]`);
     const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
     expect(get_voucher_name_value).toBe(voucher_name);
 
     // Assert voucher code
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
     const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
     expect(get_voucher_code_value).toBe(voucher_code);
 
@@ -315,22 +280,15 @@ async VerifyCreateProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(
 }
 
 async VerifyCreateProductVoucherWithDiscountByFixAmount(voucher_name, voucher_code) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
 
     // Assert voucher name
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
+    await this.page.waitForSelector(`//input[@value="${voucher_name}"]`);
     const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
     expect(get_voucher_name_value).toBe(voucher_name);
 
     // Assert voucher code
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
     const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
     expect(get_voucher_code_value).toBe(voucher_code);
 
@@ -358,23 +316,16 @@ async VerifyCreateProductVoucherWithDiscountByFixAmount(voucher_name, voucher_co
     await this.page.click(this.popup_attention_confirm_button);
 }
 
-async VerifyEditShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(voucher_name, voucher_code) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+async VerifyEditShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(new_voucher_name, voucher_code) {
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
 
     // Assert voucher name
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
+    await this.page.waitForSelector(`//input[@value="${new_voucher_name}"]`);
     const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
-    expect(get_voucher_name_value).toBe(voucher_name);
+    expect(get_voucher_name_value).toBe(new_voucher_name);
 
     // Assert voucher code
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
     const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
     expect(get_voucher_code_value).toBe(voucher_code);
 
@@ -405,23 +356,16 @@ async VerifyEditShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(vouch
     await this.page.click(this.popup_attention_confirm_button);
 }
 
-async VerifyEditShopVoucherWithDiscountByFixAmount(voucher_name, voucher_code) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+async VerifyEditShopVoucherWithDiscountByFixAmount(new_voucher_name, voucher_code) {
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
 
     // Assert voucher name
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
+    await this.page.waitForSelector(`//input[@value="${new_voucher_name}"]`);
     const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
-    expect(get_voucher_name_value).toBe(voucher_name);
+    expect(get_voucher_name_value).toBe(new_voucher_name);
 
     // Assert voucher code
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
     const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
     expect(get_voucher_code_value).toBe(voucher_code);
 
@@ -449,17 +393,14 @@ async VerifyEditShopVoucherWithDiscountByFixAmount(voucher_name, voucher_code) {
     await this.page.click(this.popup_attention_confirm_button);
 }
 
-async VerifyEditProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(voucher_name, voucher_code) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+async VerifyEditProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(new_voucher_name, voucher_code) {
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
 
     // Assert voucher name
+    await this.page.waitForSelector(`//input[@value="${new_voucher_name}"]`);
     const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
-    expect(get_voucher_name_value).toBe(voucher_name);
+    expect(get_voucher_name_value).toBe(new_voucher_name);
 
     // Assert voucher code
     const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
@@ -492,23 +433,16 @@ async VerifyEditProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(vo
     await this.page.click(this.popup_attention_confirm_button);
 }
 
-async VerifyEditProductVoucherWithDiscountByFixAmount(voucher_name, voucher_code) {
-    // Assert header and cheat random click for waiting previous value appear and can be edit / update
+async VerifyEditProductVoucherWithDiscountByFixAmount(new_voucher_name, voucher_code) {
+    // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
-    await this.page.click(this.shop_voucher_checklist_button);
-    await this.page.click(this.product_voucher_checklist_button);
 
     // Assert voucher name
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
+    await this.page.waitForSelector(`//input[@value="${new_voucher_name}"]`);
     const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
-    expect(get_voucher_name_value).toBe(voucher_name);
+    expect(get_voucher_name_value).toBe(new_voucher_name);
 
     // Assert voucher code
-    await this.page.click(this.voucher_name_field);
-    await this.page.click(this.voucher_name_field);
     const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
     expect(get_voucher_code_value).toBe(voucher_code);
 

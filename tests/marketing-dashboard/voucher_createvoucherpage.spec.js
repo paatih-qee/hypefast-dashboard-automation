@@ -3,6 +3,7 @@ const {test} = require('@playwright/test');
 const {MarketingDashboard} = require('../../pages/marketing-dashboard/MarketingDashboard');
 const random_voucher = require('../../pages/marketing-dashboard/Voucher_CreateVoucherPage.js');
 var voucher_name = random_voucher.RandomVoucherName();
+var voucher_code = random_voucher.RandomVoucherCode();
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -44,7 +45,7 @@ test('@marketing @createVoucher - Promotion - Create new shop voucher with disco
     await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await voucher_name);
 });
 
-test('@marketing @createVoucher - Promotion - Create new shop voucher with discount by fix amount', async ({page})=>
+test('@marketing @createVoucher - Promotion - Create new shop voucher with discount by fix amount', async ({page})=> 
 {
     // QB-161
     await loginPage.LoginSucces();
@@ -74,6 +75,9 @@ test('@marketing @createVoucher - Promotion - Create new product voucher with di
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
     await promotionVoucherPage.GoToCreateVoucher();
-    await voucherCreateVoucherPage.CreateProductVoucherWithDiscountByFixAmount(await voucher_name);
-    await promotionVoucherPage.SearchProductVoucherAndVerifySuccessCreateProductVoucher(await voucher_name);
+    await voucherCreateVoucherPage.CreateProductVoucherWithDiscountByFixAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.VerifyCreateProductVoucherWithDiscountByFixAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await voucher_name);
 });
+
