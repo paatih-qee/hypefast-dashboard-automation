@@ -83,7 +83,7 @@ async EditOptionChannelType(type){
 
 async verifyChannelType(){
     await expect (this.page.locator(this.channel_blibli_row)).toContainText(['Blibli', 'Online'], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_bukalapak_row)).toContainText(['Bukalapak', 'Online'], { ignoreCase: true });
+    await expect (this.page.locator(this.channel_bukalapak_row)).toContainText(['Bukalapak', /Online|Offline/], { ignoreCase: true });
     await expect (this.page.locator(this.channel_jubeliopos_row)).toContainText(['Jubelio-Pos', 'Offline'], { ignoreCase: true });
     await expect (this.page.locator(this.channel_lazada_row)).toContainText(['Lazada', 'Online'], { ignoreCase: true });
     await expect (this.page.locator(this.channel_shopee_row)).toContainText(['Shopee', 'Online'], { ignoreCase: true });

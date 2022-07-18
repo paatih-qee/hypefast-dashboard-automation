@@ -1,6 +1,8 @@
 const {test} = require('@playwright/test');
 const {SODashboard} = require('../../pages/so-dashboard/SODashboard');
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -20,7 +22,7 @@ test('@so - View list channel', async ({page})=>
     await channelPage.viewChannel();
 });
 
-test.only('@so - Edit channel type', async ({page})=>
+test('@so - Edit channel type', async ({page})=>
 {
     await loginPage.LoginSuperAdminSuccesSoDashboard();
     await salesDashboardPage.OpenSettingMenu();
