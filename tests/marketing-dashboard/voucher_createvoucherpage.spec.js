@@ -45,6 +45,17 @@ test('@marketing @createVoucher - Promotion - Create new shop voucher with disco
     await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await voucher_name);
 });
 
+test('@marketing @createVoucher - Promotion - Create new shop voucher with discount by percentage and set maximum discount price', async ({page})=>
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateShopVoucherWithDiscountByPercentageAndSetMaximumDiscountPrice(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchShopVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.VerifyCreateShopVoucherWithDiscountByPercentageAndSetMaximumDiscountPrice(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await voucher_name);
+});
+
 test('@marketing @createVoucher - Promotion - Create new shop voucher with discount by fix amount', async ({page})=> 
 {
     // QB-161
@@ -54,6 +65,28 @@ test('@marketing @createVoucher - Promotion - Create new shop voucher with disco
     await voucherCreateVoucherPage.CreateShopVoucherWithDiscountByFixAmount(await voucher_name, await voucher_code);
     await promotionVoucherPage.SearchShopVoucherAndClickEdit(await voucher_name);
     await editCreateVoucherPage.VerifyCreateShopVoucherWithDiscountByFixAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await voucher_name);
+});
+
+test('@marketing @createVoucher - Promotion - Create new shop voucher with coins cashback by percentage and no limit capped amount', async ({page})=>
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateShopVoucherWithCoinsCashbacktByPercentageAndNoLimitCappedAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchShopVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.VerifyCreateShopVoucherWithCoinsCashbacktByPercentageAndNoLimitCappedAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await voucher_name);
+});
+
+test('@marketing @createVoucher - Promotion - Create new shop voucher with coins cashback by percentage and set maximum maximum capped amount', async ({page})=>
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateShopVoucherWithCoinsCashbackByPercentageAndSetMaximumCappedAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchShopVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.VerifyCreateShopVoucherWithCoinsCashbackByPercentageAndSetMaximumCappedAmount(await voucher_name, await voucher_code);
     await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await voucher_name);
 });
 
@@ -69,6 +102,17 @@ test('@marketing @createVoucher - Promotion - Create new product voucher with di
     await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await voucher_name);
 });
 
+test('@marketing @createVoucher - Promotion - Create new product voucher with discount by percentage and set maximum discount price', async ({page})=>
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateProductVoucherWithDiscountByPercentageAndSetMaximumDiscountPrice(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.VerifyCreateProductVoucherWithDiscountByPercentageAndSetMaximumDiscountPrice(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await voucher_name);
+});
+
 test('@marketing @createVoucher - Promotion - Create new product voucher with discount by fix amount', async ({page})=>
 {
     // QB-60
@@ -78,6 +122,28 @@ test('@marketing @createVoucher - Promotion - Create new product voucher with di
     await voucherCreateVoucherPage.CreateProductVoucherWithDiscountByFixAmount(await voucher_name, await voucher_code);
     await promotionVoucherPage.SearchProductVoucherAndClickEdit(await voucher_name);
     await editCreateVoucherPage.VerifyCreateProductVoucherWithDiscountByFixAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await voucher_name);
+});
+
+test('@marketing @createVoucher - Promotion - Create new product voucher with coins cashback by percentage and no limit capped amount', async ({page})=>
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateProductVoucherWithCoinsCashbackByPercentageAndNoLimitCappedAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.VerifyCreateProductVoucherWithCoinsCashbackByPercentageAndNoLimitCappedAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await voucher_name);
+});
+
+test('@marketing @createVoucher - Promotion - Create new product voucher with coins cashback by percentage and set maximum maximum capped amount', async ({page})=>
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateProductVoucherWithCoinsCashbackByPercentageAndSetMaximumCappedAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.VerifyCreateProductVoucherWithCoinsCashbackByPercentageAndSetMaximumCappedAmount(await voucher_name, await voucher_code);
     await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await voucher_name);
 });
 
