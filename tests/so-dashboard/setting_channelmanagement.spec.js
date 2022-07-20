@@ -1,8 +1,6 @@
 const {test} = require('@playwright/test');
 const {SODashboard} = require('../../pages/so-dashboard/SODashboard');
 
-test.describe.configure({ mode: 'parallel' });
-
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
