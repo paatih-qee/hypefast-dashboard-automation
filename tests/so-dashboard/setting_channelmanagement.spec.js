@@ -12,15 +12,7 @@ test.beforeEach(async({page}, testInfo)=>
     channelPage = soDashboard.getSetting_ChannelPage();
 });
 
-test('@so - View list channel', async ({page})=>
-{
-    await loginPage.LoginSuperAdminSuccesSoDashboard();
-    await salesDashboardPage.OpenSettingMenu();
-    await settingPage.OpenSettingMenu('Channel');
-    await channelPage.viewChannel();
-});
-
-test('@so - Edit channel type', async ({page})=>
+test('@so - View and Edit channel type', async ({page})=>
 {
     await loginPage.LoginSuperAdminSuccesSoDashboard();
     await salesDashboardPage.OpenSettingMenu();

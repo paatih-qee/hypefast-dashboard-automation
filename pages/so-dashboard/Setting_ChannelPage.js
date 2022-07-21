@@ -50,6 +50,8 @@ async EditChannelType(){
     let headers = ['Channel', 'Type', 'Action'];
     await this.page.waitForSelector(this.channel_table_header);
     await expect(this.page.locator(this.channel_table_header)).toContainText(headers);
+    await this.verifyChannelType();
+    //edit channel type
     await this.page.click(this.channel_edit_bukalapak_action_button);
     //popup edit channel
     await expect(this.page.locator(this.popup_edit_channel_form)).toBeVisible();
@@ -58,27 +60,39 @@ async EditChannelType(){
     await expect(this.page.locator(this.popup_edit_channel_name_field)).toHaveAttribute('value', /BUKALAPAK/);
     // change type
     await this.page.locator(this.popup_edit_channel_type_dropdown).first().click();
-    await this.page.waitForSelector(this.popup_edit_channel_offline_type_option);
-    await this.EditOptionChannelType('Offline');
-    await expect(this.page.locator(this.popup_edit_channel_type_dropdown)).toContainText('Offline');
+    await this.EditOptionChannelType();
+    await this.page.waitForSelector(this.popup_edit_channel_submit_button);
     await this.page.click(this.popup_edit_channel_submit_button);
-    //change to initial type
+    //verify has been changed
     await this.page.waitForSelector(this.channel_table_header);
     await expect(this.page.locator(this.channel_table_header)).toContainText(headers);
+    await this.verifyChannelType();
+    // change to initial type
+    //edit channel type
     await this.page.click(this.channel_edit_bukalapak_action_button);
+    //popup edit channel
+    await expect(this.page.locator(this.popup_edit_channel_form)).toBeVisible();
+    await expect(this.page.locator(this.popup_edit_channel_title)).toContainText('Edit Entry');
+    await expect(this.page.locator(this.popup_edit_channel_subtitle)).toContainText('Edit data from the table');
+    await expect(this.page.locator(this.popup_edit_channel_name_field)).toHaveAttribute('value', /BUKALAPAK/);
     await this.page.locator(this.popup_edit_channel_type_dropdown).first().click();
-    await this.page.waitForSelector(this.popup_edit_channel_offline_type_option);
-    await this.page.waitForSelector(this.popup_edit_channel_online_type_option);
-    await this.EditOptionChannelType('Online');
-    await expect(this.page.locator(this.popup_edit_channel_type_dropdown)).toContainText('Online');
+    await this.EditOptionChannelType();
     await this.page.click(this.popup_edit_channel_submit_button);
 }
 
-async EditOptionChannelType(type){
-    if (type == 'Offline') {
+async EditOptionChannelType(){
+    const type =  await this.page.textContent(this.popup_edit_channel_type_dropdown);
+    console.log(type);
+    if (type == 'Online') {
+        //change to offline
         await this.page.click(this.popup_edit_channel_offline_type_option);
-    } else if (type == 'Online') {
+        await expect(this.page.locator(this.popup_edit_channel_type_dropdown)).toContainText('Offline');
+        console.log('channel type changed to Offline');
+    } else if (type == 'Offline') {
+        //change to online
         await this.page.click(this.popup_edit_channel_online_type_option);
+        await expect(this.page.locator(this.popup_edit_channel_type_dropdown)).toContainText('Online');
+        console.log('channel type changed to Online');
     } else {
         console.log('undefined options')
     }
