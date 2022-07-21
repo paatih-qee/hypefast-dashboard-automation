@@ -14,10 +14,11 @@ constructor(page) {
     this.haistar_table_header = 'th[role="columnheader"]';
     // table row
     this.haistar_table_row = 'tbody > tr[role="row"]';
-    this.haistar_test_row = 'tbody > tr[role="row"]:nth-child(1)';
-    this.haistar_def_row = 'tbody > tr[role="row"]:nth-child(2)';
-    this.haistar_offline_row = 'tbody > tr[role="row"]:nth-child(3)';
-    this.haistar_defz_row = 'tbody > tr[role="row"]:nth-child(4)';
+    this.haistar_test23_row = 'tbody > tr[role="row"]:nth-child(1)';
+    this.haistar_test_row = 'tbody > tr[role="row"]:nth-child(2)';
+    this.haistar_def_row = 'tbody > tr[role="row"]:nth-child(3)';
+    this.haistar_offline_row = 'tbody > tr[role="row"]:nth-child(4)';
+    this.haistar_defz_row = 'tbody > tr[role="row"]:nth-child(5)';
 }
 
 async viewHaistarAPIkey() {
@@ -29,6 +30,7 @@ async viewHaistarAPIkey() {
 }
 
 async verifyChannelType(){
+    await expect (this.page.locator(this.haistar_test23_row)).toContainText(['test23', 'test23321']);
     await expect (this.page.locator(this.haistar_test_row)).toContainText(['Test', 'test12345']);
     await expect (this.page.locator(this.haistar_def_row)).toContainText(['DEF', '12345678']);
     await expect (this.page.locator(this.haistar_offline_row)).toContainText(['offline', '5b8469869adbb648bb6fbf47fe521f8a']);

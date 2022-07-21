@@ -57,6 +57,8 @@ async EditChannelType(){
     await expect(this.page.locator(this.popup_edit_channel_subtitle)).toContainText('Edit data from the table');
     await expect(this.page.locator(this.popup_edit_channel_name_field)).toHaveAttribute('value', /BUKALAPAK/);
     // change type
+    await this.page.locator(this.popup_edit_channel_type_dropdown).first().click();
+    await this.page.waitForSelector(this.popup_edit_channel_offline_type_option);
     await this.EditOptionChannelType('Offline');
     await expect(this.page.locator(this.popup_edit_channel_type_dropdown)).toContainText('Offline');
     await this.page.click(this.popup_edit_channel_submit_button);
@@ -64,13 +66,15 @@ async EditChannelType(){
     await this.page.waitForSelector(this.channel_table_header);
     await expect(this.page.locator(this.channel_table_header)).toContainText(headers);
     await this.page.click(this.channel_edit_bukalapak_action_button);
+    await this.page.locator(this.popup_edit_channel_type_dropdown).first().click();
+    await this.page.waitForSelector(this.popup_edit_channel_offline_type_option);
+    await this.page.waitForSelector(this.popup_edit_channel_online_type_option);
     await this.EditOptionChannelType('Online');
     await expect(this.page.locator(this.popup_edit_channel_type_dropdown)).toContainText('Online');
     await this.page.click(this.popup_edit_channel_submit_button);
 }
 
 async EditOptionChannelType(type){
-    await this.page.locator(this.popup_edit_channel_type_dropdown).first().click();
     if (type == 'Offline') {
         await this.page.click(this.popup_edit_channel_offline_type_option);
     } else if (type == 'Online') {
