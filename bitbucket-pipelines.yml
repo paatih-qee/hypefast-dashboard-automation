@@ -19,7 +19,7 @@ definitions:
           - playwright
           - node
         script:
-          - npx playwright test --grep @marketing --reporter=line,html
+          - npx playwright test --grep @marketing --project=desktop --reporter=line,html
         artifacts:
           - playwright-report/**
           - test-results/**
@@ -30,7 +30,7 @@ definitions:
           - playwright
           - node
         script:
-          - npx playwright test --grep @so --reporter=line,html
+          - npx playwright test --grep @so --project=desktop --reporter=line,html
         artifacts:
           - playwright-report/**
           - test-results/**
