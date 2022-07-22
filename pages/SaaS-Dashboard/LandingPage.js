@@ -7,75 +7,153 @@ constructor(page) {
     this.url = process.env.SAAS_DASHBOARD_STAGING_URL;
 
     //locators
-    this.Home_txt_link = '';
-    this.Edukasi_drop_list = '';
-        this.Join_our_Event_from_Edukasi_drop_list = '';
-        this.learning_Center_from_Edukasi_drop_list = '';
-    this.Masuk_btn = '';
-    this.Daftar_Sekarang_btn = '';
-    this.Link_Register_Banner = '';
-    this.Pelajari_lebih_Lanjut_btn = '';
-    this.Mulai_Ceritamu_btn = '';
-    this.Hubungi_Kami_btn = '';
-    this.Join_our_Event_txt_link = '';
-    this.Learning_Center_txt_link = '';
-    this.Prifasi_dan_Keamanan_Data_txt_link = '';
-    this.Syarat_dan_Ketentuan_txt_link = '';
-    this.Manajemen_Promosi_txt_link = '';
-    this.Hubungkan_Toko_Online_txt_link = '';
-    this.Manajemen_Stok_txt_link = '';
-    this.Evaluasi_Kinerja_txt_link = '';
-    this.Manajemen_Pesanan_txt_link = '';
-    this.Interaksi_Pelanggan_txt_link = '';
+    //Header
+    this.home_txt_link = '#landing__button__home';
+    this.masuk_btn = '#landing__button__login';
+    this.daftar_sekarang_btn = '#landing__navbar__button__sign-up';
+    this.link_register_banner = '#landing__section-banner__button__sign-up';
+    this.pelajari_lebih_lanjut_btn = '#landing_section-banner__button__sign-up';
+
+    // Dropdown list edukasi
+    this.edukasi_drop_list = '#landing__dropdown__education';
+    this.join_our_event_from_edukasi_drop_list = '#landing__dropdown__education__text-link__join-our-event';
+    this.learning_center_from_edukasi_drop_list = '#landing__dropdown__education__text-link__join-our-event';
+
+    // Body - feature list
+    this.manajemen_promosi_txt_link = '#landing__text-link__management-promotion';
+    this.hubungkan_toko_online_txt_link = '#landing__text-link__online-store';
+    this.manajemen_stok_txt_link = '#landing__text-link__management-stock';
+    this.evaluasi_kinerja_txt_link = '#landing__text-link__evaluasi-kinerja';
+    this.manajemen_pesanan_txt_link = '#landing__text-link__order-management';
+    this.interaksi_pelanggan_txt_link = '#landing__text-link__customer-interaction';
+
+    // Body - Testimonial
+    this.mulai_ceritamu_btn = '#landing__text-link__mulai-ceritamu';
+
+    // Footer
+    this.hubungi_kami_btn = '#landing__text-link__contact-us';
+    this.join_our_event_txt_link = '#landing__text-link__join-our-event';
+    this.learning_centre_txt_link = '#landing__text-link__learning-centre';
+    this.privasi_dan_keamanan_data_txt_link = '#landing__text-link__privacy';
+    this.syarat_dan_ketentuan_txt_link = '#landing__text-link__term-and-condition';
 }
-async goToLoginPage() {
+
+async goToHomePage() {
     await this.page.goto(this.url);
-    await this.page.click(this.Masuk_btn);
+    await this.page.click(this.home_txt_link);
+    await expect(this.page).toHaveURL(/.*\/home/);
+    await expect(this.page.locator(this.home_txt_link)).toContainText('Home');
 }
-async goToRegisterPage() {
-    await this.page.goto(this.url);
-    await this.page.click(this.Daftar_Sekarang_btn);
-}
+
 async goToJoinEventPageFromEdukasiDroplist() {
     await this.page.goto(this.url);
-    await this.page.click(this.Edukasi_drop_list);
-    await this.page.click(this.Join_our_Event_from_Edukasi_drop_list);
+    await this.page.click(this.edukasi_drop_list);
+    await this.page.click(this.join_our_event_from_edukasi_drop_list);
+    await expect(this.page).toHaveURL(/.*\/join-our-event/);
 }
-async goToLearningCenterPageFromEdukasiDroplist() {
+
+async goToLearningCentrePageFromEdukasiDroplist() {
     await this.page.goto(this.url);
-    await this.page.click(this.Edukasi_drop_list);
-    await this.page.click(this.Join_our_Event_from_Edukasi_drop_list);
+    await this.page.click(this.edukasi_drop_list);
+    await this.page.click(this.learning_center_from_edukasi_drop_list);
+    await expect(this.page).toHaveURL(/.*\/learning-centre/);
 }
+
+async goToLoginPage() {
+    await this.page.goto(this.url);
+    await this.page.click(this.masuk_btn);
+    await expect(this.page).toHaveURL(/.*\/login/);
+}
+
+async goToRegisterPage() {
+    await this.page.goto(this.url);
+    await this.page.click(this.daftar_Sekarang_btn);
+    await expect(this.page).toHaveURL(/.*\/register/);
+}
+
+async goToRegisterPageFromBanner() {
+    await this.page.goto(this.url);
+    await this.page.click(this.link_register_banner);
+    await expect(this.page).toHaveURL(/.*\/register/);
+}
+
 async goToPelajariLebihLanjutPage() {
     await this.page.goto(this.url);
-    await this.page.click(this.Pelajari_lebih_Lanjut_btn);
+    await this.page.click(this.pelajari_lebih_lanjut_btn);
+    await expect(this.page).toHaveURL(/.*\/learning-centre/);
 }
+
 async goToMulaiCeritamuPage() {
     await this.page.goto(this.url);
-    await this.page.click(this.Mulai_Ceritamu_btn);
+    await this.page.click(this.mulai_ceritamu_btn);
+    await expect(this.page).toHaveURL(/.*\/learning-centre/);
 }
+
+async goToManajemenPromosiPage() {
+    await this.page.goto(this.url);
+    await this.page.click(this.manajemen_promosi_txt_link);
+    await expect(this.page).toHaveURL(/.*\/learning-centre/);
+}
+
+async goToHubungkanTokoOnlinePage() {
+    await this.page.goto(this.url);
+    await this.page.click(this.hubungkan_toko_online_txt_link);
+    await expect(this.page).toHaveURL(/.*\/learning-centre/);
+}
+
+async goToManajemenStokPage() {
+    await this.page.goto(this.url);
+    await this.page.click(this.manajemen_stok_txt_link);
+    await expect(this.page).toHaveURL(/.*\/learning-centre/);
+}
+
+async goToEvaluasiKinerjaPage() {
+    await this.page.goto(this.url);
+    await this.page.click(this.evaluasi_kinerja_txt_link);
+    await expect(this.page).toHaveURL(/.*\/learning-centre/);
+}
+
+async goToManajemenPesananPage() {
+    await this.page.goto(this.url);
+    await this.page.click(this.manajemen_pesanan_txt_link);
+    await expect(this.page).toHaveURL(/.*\/learning-centre/);
+}
+
+async goToInteraksiPelangganPage() {
+    await this.page.goto(this.url);
+    await this.page.click(this.interaksi_pelanggan_txt_link);
+    await expect(this.page).toHaveURL(/.*\/learning-centre/);
+}
+
 async goToHubungiKamiPage() {
     await this.page.goto(this.url);
-    await this.page.click(this.Hubungi_Kami_btn);
+    await this.page.click(this.hubungi_kami_btn);
+    await expect(this.page).toHaveURL(/.*\/hubungi-kami/);
 }
+
 async goToEventPage() {
     await this.page.goto(this.url);
-    await this.page.click(this.Join_our_Event_txt_link);
+    await this.page.click(this.join_our_event_txt_link);
+    await expect(this.page).toHaveURL(/.*\/join-our-event/);
 }
-async goToEdukasiPage() {
+
+async goToLearningCenterPage() {
     await this.page.goto(this.url);
-    await this.page.click(this.Edukasi_txt_link);
-}async goToLearningCenterPage() {
-    await this.page.goto(this.url);
-    await this.page.click(this.Learning_Center_txt_link);
+    await this.page.click(this.learning_centre_txt_link);
+    await expect(this.page).toHaveURL(/.*\/learning-centre/);
 }
+
 async goToPrivasiPage() {
     await this.page.goto(this.url);
-    await this.page.click(this.Prifasi_dan_Keamanan_Data_txt_link);
+    await this.page.click(this.privasi_dan_keamanan_data_txt_link);
+    await expect(this.page).toHaveURL(/.*\/privacy/);
 }
+
 async goToSyaratDanKetentuanPage() {
     await this.page.goto(this.url);
-    await this.page.click(this.Syarat_dan_Ketentuan_txt_link);
+    await this.page.click(this.syarat_dan_ketentuan_txt_link);
+    await expect(this.page).toHaveURL(/.*\/tnc/);
 }
+
 }
 module.exports = {LandingPage};
