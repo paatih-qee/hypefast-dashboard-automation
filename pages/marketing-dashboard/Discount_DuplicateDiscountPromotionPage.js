@@ -198,7 +198,6 @@ async DuplicateDiscountShopee(){
     //click delete
     await this.page.click(this.first_discount_list_view_delete);
     await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
-    //await this.page.waitForTimeout(1000);
     await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
     await this.page.click(this.confirm_delete_delete_button);
 

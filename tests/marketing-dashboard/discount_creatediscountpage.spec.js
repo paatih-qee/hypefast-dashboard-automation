@@ -1,5 +1,8 @@
 const {test} = require('@playwright/test');
 
+const random_discount = require('../../pages/marketing-dashboard/Discount_CreateDiscountPage.js');
+var set_discount = random_discount.RandomDiscountName();
+
 const {MarketingDashboard} = require('../../pages/marketing-dashboard/MarketingDashboard');
 
 test.beforeEach(async({page}, testInfo)=>
@@ -26,7 +29,8 @@ test('@marketing @createDiscount - Create discount shopee with discount percent'
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await createDiscountPage.CreateDiscountforShopeeWithDiscount();
+    await createDiscountPage.CreateDiscountforShopeeWithDiscount(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
 })
 
 test('@marketing @createDiscount - Create discount all MP with discount price', async ({page}) =>
@@ -34,7 +38,8 @@ test('@marketing @createDiscount - Create discount all MP with discount price', 
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await createDiscountPage.CreateDiscountforAllMPWithDiscountPrice();
+    await createDiscountPage.CreateDiscountforAllMPWithDiscountPrice(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
 })
 
 test('@marketing @createDiscount - Create discount all MP with discount percent', async ({page}) =>
@@ -42,21 +47,26 @@ test('@marketing @createDiscount - Create discount all MP with discount percent'
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await createDiscountPage.CreateDiscountforAllMPWithDiscount();
+    await createDiscountPage.CreateDiscountforAllMPWithDiscount(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
 })
+
 test('@marketing @createDiscount - Create discount toped with discount price', async ({page}) =>
 {
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await createDiscountPage.CreateDiscountforTopedWithDiscountPrice();
+    await createDiscountPage.CreateDiscountforTopedWithDiscountPrice(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
 })
+
 test('@marketing @createDiscount - Create discount toped with discount percent', async ({page}) =>
 {
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await createDiscountPage.CreateDiscountforTopedWithDiscount();
+    await createDiscountPage.CreateDiscountforTopedWithDiscount(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
 })
 
 test('@marketing @createDiscount - Create discount shopee with discount price', async ({page}) =>
@@ -64,7 +74,8 @@ test('@marketing @createDiscount - Create discount shopee with discount price', 
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await createDiscountPage.CreateDiscountforshopeeWithDiscountPrice();
+    await createDiscountPage.CreateDiscountforshopeeWithDiscountPrice(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
 })
 
 test('@marketing @createDiscount - Create discount shopee with discount price include promotion stock', async ({page}) =>
@@ -72,7 +83,8 @@ test('@marketing @createDiscount - Create discount shopee with discount price in
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await createDiscountPage.CreateDiscountforshopeeWithDiscountPriceandPromotionStock();
+    await createDiscountPage.CreateDiscountforshopeeWithDiscountPriceandPromotionStock(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
 })
 
 test('@marketing @nonTransaction - check validation create discount page', async ({page}) =>
@@ -92,7 +104,7 @@ test('@marketing @createDiscount - check validation Create discount toped with s
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await createDiscountPage.checkValidationDoubleCreateProductDiscountToped();
+    await createDiscountPage.checkValidationDoubleCreateProductDiscountToped(await set_discount);
 })
 
 test('@marketing @createDiscount - check Promotion Stock Should Be Less Than Current Stock', async ({page}) =>
@@ -100,5 +112,5 @@ test('@marketing @createDiscount - check Promotion Stock Should Be Less Than Cur
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await CreateDiscountPage.checkPromotionStockShouldBeLessThanCurrentStock();
+    await createDiscountPage.checkPromotionStockShouldBeLessThanCurrentStock();
 })
