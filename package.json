@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "all-test": "npx playwright test ",
+    "all-test": "npx playwright test",
     "so-test" : "npx playwright test --grep @so",
     "marketing-test" : "npx playwright test --grep @marketing",
     "saas-test" : "npx playwright test --grep @saas"

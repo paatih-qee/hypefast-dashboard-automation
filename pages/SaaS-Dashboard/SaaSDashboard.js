@@ -1,12 +1,12 @@
 const {LandingPage} = require('./LandingPage');
-const {Register_Page} = require('./Register_Page');
+const {RegisterPage} = require('./RegisterPage');
 
 
 class SaaSDashboard {
 constructor(page) {
     this.page = page;
     this.landingPage = new LandingPage(this.page);
-    this.registerPage = new Register_Page(this.page);
+    this.registerPage = new RegisterPage(this.page);
 }
 
 getLandingPage(){
