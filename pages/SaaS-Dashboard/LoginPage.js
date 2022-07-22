@@ -18,7 +18,9 @@ constructor(page) {
     this.kata_sandi_text_field = '#login__text-field__name';
     this.kata_sandi_error_message = '#login__error-message__name';
     this.kata_sandi_eye_icon = '#login__eye-icon__password';
+    this.forgot_password_text_link = '#login__text-link__forgot-password';
     this.login_button = '#login__button__login';
+    this.register_text_link = '#login__text-link__register';
 }
 
 async goToLoginPage() {
@@ -80,6 +82,16 @@ async failedLoginWithInvalidPassword() {
     await expect(this.page.locator(this.password_error_message)).toContainText("Email atau kata sandi tidak valid.");
 }
 
+async goToForgotPasswordFromLoginPage() {
+    await this.page.click(this.forgot_password_link);
+    await expect(this.page).toHaveURL(/.*\/forgot-password/);
+}
+
+async goToRegisterFromLoginPage() {
+    await this.page.click(this.register_text_link);
+    await expect(this.page).toHaveURL(/.*\/register/);
+}
+
 async goToHomeFromLoginPage() {
     await this.page.click(this.home_menu);
     await expect(this.page).toHaveURL(/.*\//);
@@ -92,6 +104,8 @@ async goToEventsPageFromLoginPage() {
 }
 
 async goToLearningPageFromLoginPage() {
+    await this.page.click(this.edukasi_menu);
+    await this.page.click(this.edukasi_learning_center_dropdown_menu);
     await expect(this.page).toHaveURL(/.*\/learning-center/);
 }
 }
