@@ -20,10 +20,10 @@ constructor(page) {
     this.nomor_telepon_text_field = '#register__text-field__phone-number';
     this.nomor_telepon_error_message = '#register__error-message__phone-number';
     this.kata_sandi_text_field = '#register__text-field__password';
-    this.kata_sandi_eye_icon= '#register__eye-icon__password';
+    this.kata_sandi_eye_icon= '#register__icon__eye-password';
     this.kata_sandi_error_message = '#register__error-message__password';
     this.konfirmasi_kata_sandi_text_field = '#register__text-field__confirm-password';
-    this.konfirmasi_kata_sandi_eye_icon= '#register__eye-icon__confirm-password';
+    this.konfirmasi_kata_sandi_eye_icon= '#register__icon__eye-confirm-password';
     this.konfirmasi_kata_sandi_error_message = '#register__error-message__confirm-password';
     this.daftar_sekarang_button = '#register__button__sign-up';
     this.syarat_dan_ketentuan_link = '#register__text-link__tnc';

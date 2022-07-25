@@ -21,7 +21,7 @@ constructor(page) {
     this.tab_product_voucher = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[1]/button[2]'
     this.product_voucher_search_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[1]/div[1]/div/div/div/input'
     this.product_voucher_search_button = '#product-voucher-search-table-add_on'
-    this.product_voucher_search_result = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[2]/div/div/div/table/tbody/tr/td[1]/div/p'
+    this.product_voucher_search_result = '//td[@id="product-voucher-voucher name-line-1"]//p[@class="chakra-text css-12ir4yy"]'
     this.delete_button = '#delete-line-1'
     this.product_voucher_delete_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[2]/div/div/div/table/tbody/tr/td[8]/div/div/div[3]/p'
     this.edit_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[1]/div[2]/div/div/div/table/tbody/tr/td[7]/div/div/div[1]/p'
@@ -46,8 +46,8 @@ async GoToCreateVoucher(){
 
 async SearchShopVoucherAndClickEdit(voucher_name) {
     // search spesific shop voucher
+    await this.page.waitForSelector(this.search_result);
     await this.page.fill(this.search_field, voucher_name);
-    await this.page.click(this.search_button);
     await this.page.click(this.search_button);
     await this.page.waitForSelector(this.search_result);
     await expect(this.page.locator(this.search_result)).toContainText(voucher_name);
@@ -58,8 +58,8 @@ async SearchShopVoucherAndClickEdit(voucher_name) {
 
 async SearchShopVoucherAndDeleteVoucher(voucher_name) {
     // search spesific shop voucher
+    await this.page.waitForSelector(this.search_result);
     await this.page.fill(this.search_field, voucher_name);
-    await this.page.click(this.search_button);
     await this.page.click(this.search_button);
     await this.page.waitForSelector(this.search_result);
     await expect(this.page.locator(this.search_result)).toContainText(voucher_name);
@@ -67,8 +67,9 @@ async SearchShopVoucherAndDeleteVoucher(voucher_name) {
     // delete spesific shop voucher
     await this.page.click(this.delete_button);
     await this.page.click(this.confirmation_popup_delete_button);
-    await this.page.fill(this.search_field, voucher_name);
+    await this.page.waitForSelector(this.search_result);
     await this.page.click(this.search_button);
+    await this.page.fill(this.search_field, voucher_name);
     await this.page.click(this.search_button);
     await expect(this.page.locator("text='Data Empty'")).toBeVisible();
 }
@@ -76,8 +77,8 @@ async SearchShopVoucherAndDeleteVoucher(voucher_name) {
 async SearchProductVoucherAndClickEdit(voucher_name) {
     // search spesific product voucher
     await this.page.click(this.tab_product_voucher);
+    await this.page.waitForSelector(this.product_voucher_search_result);
     await this.page.fill(this.product_voucher_search_field, voucher_name);
-    await this.page.click(this.product_voucher_search_button);
     await this.page.click(this.product_voucher_search_button);
     await this.page.waitForSelector(this.product_voucher_search_result);
     await expect(this.page.locator(this.product_voucher_search_result)).toContainText(voucher_name);
@@ -89,8 +90,8 @@ async SearchProductVoucherAndClickEdit(voucher_name) {
 async SearchProductVoucherAndDeleteVoucher(voucher_name) {
     // search spesific product voucher
     await this.page.click(this.tab_product_voucher);
+    await this.page.waitForSelector(this.product_voucher_search_result);
     await this.page.fill(this.product_voucher_search_field, voucher_name);
-    await this.page.click(this.product_voucher_search_button);
     await this.page.click(this.product_voucher_search_button);
     await this.page.waitForSelector(this.product_voucher_search_result);
     await expect(this.page.locator(this.product_voucher_search_result)).toContainText(voucher_name);
@@ -98,12 +99,13 @@ async SearchProductVoucherAndDeleteVoucher(voucher_name) {
     // delete spesific product voucher
     await this.page.click(this.product_voucher_delete_button);
     await this.page.click(this.confirmation_popup_delete_button);
+    await this.page.waitForSelector(this.product_voucher_search_result);
     await this.page.fill(this.product_voucher_search_field, voucher_name);
     await this.page.click(this.tab_product_voucher);
     await this.page.click(this.product_voucher_search_button);
-    await this.page.click(this.product_voucher_search_button);
     await expect(this.page.locator("text='Data Empty'")).toBeVisible();
 }
+
 }
 
 module.exports = {Promotion_VoucherPage};

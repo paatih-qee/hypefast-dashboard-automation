@@ -1,6 +1,9 @@
 const {test} = require('@playwright/test');
 const { Discount_EditDiscountPage } = require('../../pages/marketing-dashboard/Discount_EditDiscountPage');
 
+const random_discount = require('../../pages/marketing-dashboard/Discount_CreateDiscountPage.js');
+var set_discount = random_discount.RandomDiscountName();
+
 const {MarketingDashboard} = require('../../pages/marketing-dashboard/MarketingDashboard');
 
 test.beforeEach(async({page}, testInfo)=>
@@ -12,12 +15,37 @@ test.beforeEach(async({page}, testInfo)=>
     homePage = marketingDashboard.getHomePage();
     promotionDiscountPage = marketingDashboard.getPromotion_DiscountPage();
     discountEditDiscountPage =  marketingDashboard.getDiscount_EditDiscountPage();
+    createDiscountPage = marketingDashboard.getDiscount_CreateDiscountPage();
 });
 
-test('@marketing @nonTransaction - Edit Discount Page Check', async ({page})=>
+test('@marketing @nonTransaction - validate edit upcoming with empty name', async ({page})=>
 {
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
-    await promotionDiscountPage.GoToEditUpcomingDiscountStatus();
-    await discountEditDiscountPage.EditPageCheck();
+    await promotionDiscountPage.GoToCreateDiscount();
+    await createDiscountPage.CreateDiscountShopeeOnly(await set_discount);
+    await promotionDiscountPage.SearchDiscountClickEdit(await set_discount);
+    await discountEditDiscountPage.EditDiscountWithEmptyName(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
+
 });
+
+test('@marketing @nonTransaction - Validate edit ended discount', async ({page})=>
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToDiscountSubmenu();
+    await discountEditDiscountPage.EditEndedDiscount();
+});
+
+test('@marketing @nonTransaction - Edit Upcoming Discount ', async ({page})=>
+{
+    //edit diskon yang baru dibuat
+    await loginPage.LoginSucces();
+    await homePage.GoToDiscountSubmenu();
+    await promotionDiscountPage.GoToCreateDiscount();
+    await createDiscountPage.CreateDiscountShopeeOnly(await set_discount);
+    await promotionDiscountPage.SearchDiscountClickEdit(await set_discount);
+    await discountEditDiscountPage.EditDiscountShopee(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
+});
+

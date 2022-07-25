@@ -106,6 +106,7 @@ constructor(page) {
     this.purchase_limit_field = '#batch_purchase_limit-input';
 
     //expand list prodak yang udah di diskon
+    this.expanded_list_product = '#products-item';
     this.expand_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div/div[1]';
     this.expand_scond_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[2]/div[1]';
     this.first_expand_list_discount_field = '#discount-form-set_variant_discount-1';
@@ -194,7 +195,7 @@ async checkPromotionStockShouldBeLessThanCurrentStock(){
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
 
-    await this.page.fill(this.search_field_popup_add_products,"auto wadah pensil");
+    await this.page.fill(this.search_field_popup_add_products,"Product B Nona/agni UAT");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
@@ -203,23 +204,21 @@ async checkPromotionStockShouldBeLessThanCurrentStock(){
     //pindah ke page list confirm add discount
     await this.page.click(this.bulk_checklist_radio_button);
     await this.page.click(this.Set_Discount_base_on_Discounted_Price);
-    await this.page.fill(this.amount_discounted_price_field, "1000");
-    await this.page.fill(this.stock_promotion_stock_field, "10");
+    await this.page.fill(this.amount_discounted_price_field, "100000");
+    await this.page.fill(this.stock_promotion_stock_field, "100");
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
     //blm di tambahin sampe klik confirm dan validate
     //add discount
-    await expect(this.page.locator(this.first_expand_list_discounted_price_field)).toHaveValue("1000");
+    await expect(this.page.locator(this.first_expand_list_discounted_price_field)).toHaveValue("100000");
     await this.page.click(this.confirm_button);
-    await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
-    await this.page.click(this.confirm_create_popup_confirm_button);
-    await expect(this.page.locator(this.success_discount_creation)).toContainText("Promotion Sock should be less than current stock");
+    //await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
+    //this validation no longer valid
+    //await this.page.click(this.confirm_create_popup_confirm_button);
+    //await expect(this.page.locator(this.success_discount_creation)).toContainText("Promotion Sock should be less than current stock");
 }
 
-async CreateDiscountforAllMPWithDiscountPrice(){
-    // set diskon pake discount price
-    var set_discount = await RandomDiscountName();
-    // masukin channel buat shopee dan juga toped
+async CreateDiscountforAllMPWithDiscountPrice(set_discount){
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.all_MP);
     //masukin diskon name random
@@ -238,27 +237,29 @@ async CreateDiscountforAllMPWithDiscountPrice(){
     await this.page.click(this.add_products_button);
     //casesnya base on search buat milih multiple prodak list
     //pilih prodak pertama
-    await this.page.fill(this.search_field_popup_add_products,"auto koper biru");
+    await this.page.fill(this.search_field_popup_add_products,"Product B Reclays UAT");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
     //get price 1st product
     //split price for item bundle first product
     var price_base_list_first_product_popup_add_product = await this.page.textContent(this.first_price_product_multi_mp);
-    //karena returnnya code di atas adaah "Rp2.300  Rp2.300" mau di ambil masing2 harganya 
-    var Price_base_shoopy_first_bundle_product = price_base_list_first_product_popup_add_product.substring(0,7);
-    var Price_base_toped_first_bundle_product = price_base_list_first_product_popup_add_product.substring(9,16);
+    //karena returnnya code di atas adaah "Rp2.300  Rp2.300" mau di ambil masing2 harganya
+    //item pengganti Rp129.000
+    var Price_base_shoopy_first_bundle_product = price_base_list_first_product_popup_add_product.substring(0,9);
+    var Price_base_toped_first_bundle_product = price_base_list_first_product_popup_add_product.substring(11,20);
 
     //pilih prodak kedua
-    await this.page.fill(this.search_field_popup_add_products,"auto frame kacamata");
+    await this.page.fill(this.search_field_popup_add_products,"Product A Reclays UAT");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
     //get price 1st product
     var price_base_list_scond_product_popup_add_product = await this.page.textContent(this.first_price_product_multi_mp);
-    //karena returnnya "Rp1.700  Rp1.700" mau di ambil masing2 harganya 
-    var Price_base_shoopy_scond_bundle_product = price_base_list_scond_product_popup_add_product.substring(0,7);
-    var Price_base_toped_scond_bundle_product = price_base_list_scond_product_popup_add_product.substring(9,16);
+    //karena returnnya "Rp1.700  Rp1.700" mau di ambil masing2 harganya
+    //produk pengganti Rp113.500
+    var Price_base_shoopy_scond_bundle_product = price_base_list_scond_product_popup_add_product.substring(0,9);
+    var Price_base_toped_scond_bundle_product = price_base_list_scond_product_popup_add_product.substring(11,20);
 
     //-----------------------handle bug search ga masuk semuanya jadinya di search kosong dulu baru confirm---------------
     await this.page.fill(this.search_field_popup_add_products,"");
@@ -272,13 +273,13 @@ async CreateDiscountforAllMPWithDiscountPrice(){
     await this.page.click(this.bulk_checklist_radio_button);
     //get base price di add diskon page
     var first_base_price_list_add_product_discount_bundle1 = await this.page.textContent(this.base_price_text_firstMP_list_bundle1_add_discount_page);
-    var first_base_price_list_add_product_discount_bundle1_split = first_base_price_list_add_product_discount_bundle1.substring(0,7);
+    var first_base_price_list_add_product_discount_bundle1_split = first_base_price_list_add_product_discount_bundle1.substring(0,9);
     var scond_base_price_list_add_product_discount_bundle1 = await this.page.textContent(this.base_price_text_scondMP_list_bundle1_add_discount_page);
-    var scond_base_price_list_add_product_discount_bundle1_split = scond_base_price_list_add_product_discount_bundle1.substring(0,7);
+    var scond_base_price_list_add_product_discount_bundle1_split = scond_base_price_list_add_product_discount_bundle1.substring(0,9);
     var first_base_price_list_add_product_discount_bundle2 = await this.page.textContent(this.base_price_text_firstMP_list_bundle2_add_discount_page);
-    var first_base_price_list_add_product_discount_bundle2_split = first_base_price_list_add_product_discount_bundle2.substring(0,7);
+    var first_base_price_list_add_product_discount_bundle2_split = first_base_price_list_add_product_discount_bundle2.substring(0,9);
     var scond_base_price_list_add_product_discount_bundle2 = await this.page.textContent(this.base_price_text_scondMP_list_bundle2_add_discount_page);
-    var scond_base_price_list_add_product_discount_bundle2_split = scond_base_price_list_add_product_discount_bundle2.substring(0,7);
+    var scond_base_price_list_add_product_discount_bundle2_split = scond_base_price_list_add_product_discount_bundle2.substring(0,9);
     //validation base price di list popup dan yag di list add
     //bundle 1
     expect(Price_base_shoopy_first_bundle_product).toEqual(first_base_price_list_add_product_discount_bundle1_split);
@@ -291,54 +292,65 @@ async CreateDiscountforAllMPWithDiscountPrice(){
     await expect(this.page.locator(this.discount_price_text_scond_bundle_firstProduct)).toHaveText("Rp0 - Rp0");
     //set diskon
     await this.page.click(this.Set_Discount_base_on_Discounted_Price);
-    await this.page.fill(this.amount_discounted_price_field, "1000");
+    await this.page.fill(this.amount_discounted_price_field, "50000");
     await this.page.click(this.update_button); 
     await this.page.click(this.update_button);
     await this.page.click(this.update_button);
     //validasi yang di list akan keupdate dari 0 ke 1000
-    await expect(this.page.locator(this.discount_price_text_first_bundle_firstProduct)).toHaveText("Rp1.000 - Rp1.000");
-    await expect(this.page.locator(this.discount_price_text_scond_bundle_firstProduct)).toHaveText("Rp1.000 - Rp1.000");
+    //product pengganti jadi 50000
+    await expect(this.page.locator(this.discount_price_text_first_bundle_firstProduct)).toHaveText("Rp50.000 - Rp50.000");
+    await expect(this.page.locator(this.discount_price_text_scond_bundle_firstProduct)).toHaveText("Rp50.000 - Rp50.000");
     //validasi nama prodak
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("auto koper biru");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("auto frame kacamata");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("Product B Reclays UAT");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("Product A Reclays UAT");
     //validasi nama prodak yang di pilih sama dengan hasil di search list
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("auto koper biru");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=1")).toHaveText("auto koper biru");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("auto frame kacamata");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=3")).toHaveText("auto frame kacamata");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("Product B Reclays UAT");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=1")).toHaveText("Product B Reclays UAT");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("Product A Reclays UAT");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=3")).toHaveText("Product A Reclays UAT");
 
     //check base price popup vs detail list
     //first budle
     await this.page.click(this.expand_list);
     //validasi product name
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("auto koper biru");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=1")).toHaveText("auto koper biru");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("Product B Reclays UAT");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=1")).toHaveText("Product B Reclays UAT");
     // validasi varian name
-    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=0")).toHaveText("auto koper biru");
-    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=1")).toHaveText("auto koper biru");
+    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=0")).toHaveText("Product B Reclays UAT");
+    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=1")).toHaveText("Product B Reclays UAT");
     //validasi base price
     var first_original_price_bundle1 = await this.page.textContent(this.original_price+">> nth=0");
     expect(first_original_price_bundle1).toEqual(Price_base_shoopy_first_bundle_product);
     var scond_original_price_bundle1 = await this.page.textContent(this.original_price+">> nth=1");
     expect(scond_original_price_bundle1).toEqual(Price_base_toped_first_bundle_product);
-//scond bundle   
+    //scond bundle
     await this.page.click(this.expand_scond_list);
     // validasi product name
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("auto frame kacamata");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=3")).toHaveText("auto frame kacamata");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("Product A Reclays UAT");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=3")).toHaveText("Product A Reclays UAT");
     // validasi varian name
-    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=2")).toHaveText("auto frame kacamata");
-    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=3")).toHaveText("auto frame kacamata");
+    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=2")).toHaveText("Product A Reclays UAT");
+    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=3")).toHaveText("Product A Reclays UAT");
     //validasi base price
     var first_original_price_bundle2 = await this.page.textContent(this.original_price+">> nth=2");
     expect(first_original_price_bundle2).toEqual(Price_base_shoopy_scond_bundle_product);
     var scond_original_price_bundle2 = await this.page.textContent(this.original_price+">> nth=3");
     expect(scond_original_price_bundle2).toEqual(Price_base_toped_scond_bundle_product);
+
+    //confirm discount
+    await this.page.click(this.confirm_button);
+    await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
+    await this.page.click(this.confirm_create_popup_confirm_button);
+    await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+
+    await this.page.fill(this.search_keyword_input,set_discount);
+    await this.page.click(this.search_button);
+    var sucess_create_discount_name = await this.page.textContent(this.first_list);
+    await expect(this.page.locator(this.first_list)).toContainText(sucess_create_discount_name);
+
 }
 
-async CreateDiscountforAllMPWithDiscount(){
-    // set diskon pake discount price
-    var set_discount = await RandomDiscountName();
+async CreateDiscountforAllMPWithDiscount(set_discount){
 
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.all_MP);
@@ -364,13 +376,22 @@ async CreateDiscountforAllMPWithDiscount(){
     await this.page.fill(this.percent_discount_field, "10");
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
-//blm di tambahin sampe klik confirm dan validate
+
+    //confirm discount
+    await this.page.click(this.confirm_button);
+    await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
+    await this.page.click(this.confirm_create_popup_confirm_button);
+    await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+
+    await this.page.fill(this.search_keyword_input,set_discount);
+    await this.page.click(this.search_button);
+    var sucess_create_discount_name = await this.page.textContent(this.first_list);
+    await expect(this.page.locator(this.first_list)).toContainText(sucess_create_discount_name);
+
 }
 
-async CreateDiscountforTopedWithDiscountPrice(){
+async CreateDiscountforTopedWithDiscountPrice(set_discount){
     // set diskon pake discount price
-    var set_discount = await RandomDiscountName();
-
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.tokopedia);
     await this.page.fill(this.discount_name,set_discount);
@@ -388,7 +409,7 @@ async CreateDiscountforTopedWithDiscountPrice(){
     await this.page.click(this.add_products_button);
 
     //kluar popup dan pilih prodak yang pertama
-    await this.page.fill(this.search_field_popup_add_products,"auto gagang pintu");
+    await this.page.fill(this.search_field_popup_add_products,"Product H Nona/agni UAT");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
@@ -396,7 +417,7 @@ async CreateDiscountforTopedWithDiscountPrice(){
     
     await this.page.click(this.bulk_checklist_radio_button);
     await this.page.click(this.Set_Discount_base_on_Discounted_Price);
-    await this.page.fill(this.amount_discounted_price_field, "100");
+    await this.page.fill(this.amount_discounted_price_field, "100000");
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
 
@@ -410,26 +431,11 @@ async CreateDiscountforTopedWithDiscountPrice(){
     await this.page.click(this.search_button);
     var sucess_create_discount_name = await this.page.textContent(this.first_list);
     await expect(this.page.locator(this.first_list)).toContainText(sucess_create_discount_name);
-    await this.page.fill(this.search_keyword_input,set_discount);
-    await this.page.click(this.search_button);
-    //click delete
-    await this.page.click(this.first_discount_list_view_delete);
-    await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
-    await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
-    await this.page.click(this.confirm_delete_delete_button);
 
-    await this.page.click(this.voucher_submenu);
-    await this.page.click(this.discount_submenu);
-    await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,set_discount);
-    await this.page.click(this.search_button);
-    await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
 }
 
-async CreateDiscountforTopedWithDiscount(){
+async CreateDiscountforTopedWithDiscount(set_discount){
     // set diskon pake discount price
-    var set_discount = await RandomDiscountName();
-
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.tokopedia);
     await this.page.fill(this.discount_name,set_discount);
@@ -447,7 +453,7 @@ async CreateDiscountforTopedWithDiscount(){
     await this.page.click(this.add_products_button);
 
     //pilih prodak yang pertama
-    await this.page.fill(this.search_field_popup_add_products,"auto frame kacamata");
+    await this.page.fill(this.search_field_popup_add_products,"Product G Nona/agni UAT");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
@@ -471,31 +477,12 @@ async CreateDiscountforTopedWithDiscount(){
     var sucess_create_discount_name = await this.page.textContent(this.first_list);
     await expect(this.page.locator(this.first_list)).toContainText(sucess_create_discount_name);
 
-    await this.page.fill(this.search_keyword_input,set_discount);
-    await this.page.click(this.search_button);
-
-    //click delete
-    await this.page.click(this.first_discount_list_view_delete);
-    await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
-    await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
-    await this.page.click(this.confirm_delete_delete_button);
-
-    await this.page.click(this.voucher_submenu);
-    await this.page.click(this.discount_submenu);
-    await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,set_discount);
-    await this.page.click(this.search_button);
-    await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
-
 }
 
-async CreateDiscountforShopeeWithDiscount(discount_name){
-    // set diskon pake discount price
-    var discount_name = await RandomDiscountName();
-
+async CreateDiscountforShopeeWithDiscount(set_discount){
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.shopee);
-    await this.page.fill(this.discount_name,discount_name);
+    await this.page.fill(this.discount_name,set_discount);
 
     // choose start time
     await this.page.click(this.start_time);
@@ -511,7 +498,7 @@ async CreateDiscountforShopeeWithDiscount(discount_name){
     await this.page.click(this.add_products_button);
 
     //pilih prodak yang pertama
-    await this.page.fill(this.search_field_popup_add_products,"auto hanger multifungsi");
+    await this.page.fill(this.search_field_popup_add_products,"Product A Luxcrime UAT");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
@@ -530,44 +517,21 @@ async CreateDiscountforShopeeWithDiscount(discount_name){
     await expect(this.page.locator(this.first_expand_list_discount_field)).toHaveValue("10");
     await expect(this.page.locator(this.first_expand_promotion_stock_field)).toHaveValue("7");
 
-//confirm discount
+    //confirm discount
     await this.page.click(this.confirm_button);
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
 
-    await this.page.fill(this.search_keyword_input,discount_name);
+    await this.page.fill(this.search_keyword_input,set_discount);
     await this.page.click(this.search_button);
     var sucess_create_discount_name = await this.page.textContent(this.first_list);
     await expect(this.page.locator(this.first_list)).toContainText(sucess_create_discount_name);
 
-
-    await this.page.fill(this.search_keyword_input,discount_name);
-    await this.page.click(this.search_button);
-
-    //click delete
-    await this.page.click(this.first_discount_list_view_delete);
-    await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
-    await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
-    await this.page.click(this.confirm_delete_delete_button);
-
-    //await expect(this.page.locator(this.success_discount_deletion)).toContainText("Delete discount success!");
-
-    //search ulang expect data empty
-    //ini bikin stuck
-    await this.page.click(this.voucher_submenu);
-    await this.page.click(this.discount_submenu);
-    await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,discount_name);
-    await this.page.click(this.search_button);
-    await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
-
 }
 
-async CreateDiscountforshopeeWithDiscountPrice(){
+async CreateDiscountforshopeeWithDiscountPrice(set_discount){
     // set diskon pake discount price
-    var set_discount = await RandomDiscountName();
-
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.shopee);
     await this.page.fill(this.discount_name,set_discount);
@@ -585,7 +549,7 @@ async CreateDiscountforshopeeWithDiscountPrice(){
     await this.page.click(this.add_products_button);
 
     //kluar popup dan pilih prodak yang pertama
-    await this.page.fill(this.search_field_popup_add_products,"auto hanger multifungsi");
+    await this.page.fill(this.search_field_popup_add_products,"Product A Luxcrime UAT");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
@@ -597,13 +561,13 @@ async CreateDiscountforshopeeWithDiscountPrice(){
 
     await this.page.click(this.bulk_checklist_radio_button);
     await this.page.click(this.Set_Discount_base_on_Discounted_Price);
-    await this.page.fill(this.amount_discounted_price_field, "1000");
+    await this.page.fill(this.amount_discounted_price_field, "30000");
     await this.page.fill(this.stock_promotion_stock_field, "6");
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
 
     //blm di tambahin sampe klik confirm dan validate
-    await expect(this.page.locator(this.first_expand_list_discounted_price_field)).toHaveValue("1000");
+    await expect(this.page.locator(this.first_expand_list_discounted_price_field)).toHaveValue("30000");
     await expect(this.page.locator(this.first_expand_promotion_stock_field)).toHaveValue("6");
 
     await this.page.click(this.confirm_button);
@@ -612,36 +576,10 @@ async CreateDiscountforshopeeWithDiscountPrice(){
     await this.page.waitForLoadState();
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
 
-    //validasidiscount creation
-    await this.page.click(this.voucher_submenu);
-    await this.page.click(this.discount_submenu);
-    await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,set_discount);
-    await this.page.click(this.search_button);
-
-    //click delete
-    await this.page.click(this.first_discount_list_view_delete);
-    await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
-    //await this.page.waitForTimeout(1000);
-    await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
-    await this.page.click(this.confirm_delete_delete_button);
-
-    //await expect(this.page.locator(this.success_discount_deletion)).toContainText("Delete discount success!");
-
-    //search ulang expect data empty
-    await this.page.click(this.voucher_submenu);
-    await this.page.click(this.discount_submenu);
-    await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,set_discount);
-    await this.page.click(this.search_button);
-    await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
-
 }
 
-async CreateDiscountforshopeeWithDiscountPriceandPromotionStock(){
+async CreateDiscountforshopeeWithDiscountPriceandPromotionStock(set_discount){
     // set diskon pake discount price
-    var set_discount = await RandomDiscountName();
-
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.shopee);
     await this.page.fill(this.discount_name,set_discount);
@@ -658,7 +596,7 @@ async CreateDiscountforshopeeWithDiscountPriceandPromotionStock(){
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
 
-    await this.page.fill(this.search_field_popup_add_products,"auto koper biru");
+    await this.page.fill(this.search_field_popup_add_products,"Product G Nona/agni UAT");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
@@ -667,13 +605,13 @@ async CreateDiscountforshopeeWithDiscountPriceandPromotionStock(){
     //pindah ke page list confirm add discount
     await this.page.click(this.bulk_checklist_radio_button);
     await this.page.click(this.Set_Discount_base_on_Discounted_Price);
-    await this.page.fill(this.amount_discounted_price_field, "1000");
+    await this.page.fill(this.amount_discounted_price_field, "77000");
     await this.page.fill(this.stock_promotion_stock_field, "10");
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
     //blm di tambahin sampe klik confirm dan validate
     //add discount
-    await expect(this.page.locator(this.first_expand_list_discounted_price_field)).toHaveValue("1000");
+    await expect(this.page.locator(this.first_expand_list_discounted_price_field)).toHaveValue("77000");
     await this.page.click(this.confirm_button);
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
@@ -684,27 +622,10 @@ async CreateDiscountforshopeeWithDiscountPriceandPromotionStock(){
     var sucess_create_discount_name = await this.page.textContent(this.first_list);
     await expect(this.page.locator(this.first_list)).toContainText(sucess_create_discount_name);
 
-    await this.page.fill(this.search_keyword_input,set_discount);
-    await this.page.click(this.search_button);
-
-    //click delete
-    await this.page.click(this.first_discount_list_view_delete);
-    await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
-    await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
-    await this.page.click(this.confirm_delete_delete_button);
-
-    await this.page.click(this.voucher_submenu);
-    await this.page.click(this.discount_submenu);
-    await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,set_discount);
-    await this.page.click(this.search_button);
-    await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
 }
 
-async checkValidationDoubleCreateProductDiscountToped(){
+async checkValidationDoubleCreateProductDiscountToped(set_discount){
     // set diskon pake discount price
-    var set_discount = await RandomDiscountName();
-
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.tokopedia);
     await this.page.fill(this.discount_name,set_discount);
@@ -720,8 +641,9 @@ async checkValidationDoubleCreateProductDiscountToped(){
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
+
     //pilih spesifik prodak
-    await this.page.fill(this.search_field_popup_add_products, "auto hanger multifungsi")
+    await this.page.fill(this.search_field_popup_add_products, "Product G Nona/agni UAT")
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
@@ -757,7 +679,7 @@ async checkValidationDoubleCreateProductDiscountToped(){
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
     //pilih spesifik prodak
-    await this.page.fill(this.search_field_popup_add_products, "hanger multifungsi")
+    await this.page.fill(this.search_field_popup_add_products, "Product G Nona/agni UAT")
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
@@ -769,8 +691,9 @@ async checkValidationDoubleCreateProductDiscountToped(){
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
     await expect(this.page.locator(this.first_expand_list_discount_field)).toHaveValue("10");
-    //add discount
-    await this.page.click(this.confirm_button);
+
+    //this proccess blocked by issue pelik - should be uncomment once the issues done
+    /*await this.page.click(this.confirm_button);
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
     const notifErrorDobleAdd = this.page.locator(this.success_discount_creation);
@@ -778,7 +701,8 @@ async checkValidationDoubleCreateProductDiscountToped(){
     await expect(this.page.locator(this.error_double_product_discount)).toContainText("Diskon produk telah dijadwalkan, aktif, atau dialihkan.");
     await this.page.click(this.close_error_double_product_discount);
     await this.page.click(this.confirm_create_popup_cancel_button);
-    await this.page.click(this.cancel_button);
+    await this.page.click(this.cancel_button);*/
+
     //search diskon code buat di delete
     await this.page.click(this.voucher_submenu);
     await this.page.click(this.discount_submenu);
@@ -833,6 +757,75 @@ async checkValidationCreateDiscountPage(){
     await this.page.click(this.end_calendar_wrong_date);
     await expect(this.page.locator(this.start_date_less_than_today_error)).toContainText('Please enter a start time that is later than the current time');
 }
+
+async CreateDiscountShopeeOnly(set_discount){
+    //create diskon sampe add success aja
+    //disini bakal ada var random name
+
+    //set nama diskon random
+    await this.page.click(this.channel_droplist_icon);
+    await this.page.click(this.shopee);
+    await this.page.fill(this.discount_name,set_discount);
+
+    // choose start time
+    await this.page.click(this.start_time);
+    await this.page.click(this.start_calendar_next_arrow);
+    await this.page.click(this.start_calendar_pick);
+    await this.page.click(this.start_calendar_time);
+    // choose end time
+    await this.page.click(this.end_time);
+    await this.page.click(this.end_calendar_next_arrow);
+    await this.page.click(this.end_calendar_next_arrow);
+    await this.page.click(this.end_calendar_pick);
+    await this.page.click(this.end_calendar_time);
+
+    //add product
+    await this.page.click(this.add_products_button);
+    //1st product
+    await this.page.fill(this.search_field_popup_add_products,"Product B Nona/agni UAT");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.first_list_product);
+
+    //2nd product
+    await this.page.fill(this.search_field_popup_add_products,"Product D Nona/agni UAT");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.first_list_product);
+
+    //3rd product & confirm
+    await this.page.fill(this.search_field_popup_add_products,"Product F Nona/agni UAT");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.first_list_product);
+    await this.page.click(this.confirm_button_popup_add_products);
+
+    //batch setting
+    await this.page.click(this.bulk_checklist_radio_button);
+    await this.page.click(this.Set_Discount_base_on_Discount);
+    await this.page.fill(this.percent_discount_field, "10");
+    await this.page.fill(this.stock_promotion_stock_field, "7");
+    await this.page.click(this.update_button);
+
+    await this.page.click(this.expanded_list_product+">> nth=0");
+    await this.page.click(this.expanded_list_product+">> nth=1");
+    await this.page.click(this.expanded_list_product+">> nth=2");
+
+    await expect(this.page.locator(this.first_expand_list_discount_field+">> nth=0")).toHaveValue("10");
+    await expect(this.page.locator(this.first_expand_list_discount_field+">> nth=1")).toHaveValue("10");
+    await expect(this.page.locator(this.first_expand_list_discount_field+">> nth=2")).toHaveValue("10");
+    await expect(this.page.locator(this.first_expand_promotion_stock_field+">> nth=0")).toHaveValue("7");
+    await expect(this.page.locator(this.first_expand_promotion_stock_field+">> nth=1")).toHaveValue("7");
+    await expect(this.page.locator(this.first_expand_promotion_stock_field+">> nth=2")).toHaveValue("7");
+
+    //Click confirm button
+    await this.page.click(this.confirm_button);
+    await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
+    await this.page.click(this.confirm_create_popup_confirm_button);
+    await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+
+}
+
 async aditionalcalendercheck(){
     //cek kalender start dikosongin isi kalender end
     await this.page.click(this.end_time);

@@ -6,7 +6,7 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
-    loginPage = saaSDashboard.getRegisterPage();
+    loginPage = saaSDashboard.getLoginPage();
     await loginPage.goToLoginPage();
 });
 

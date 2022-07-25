@@ -57,7 +57,7 @@ async failedLoginWithEmptyData() {
     await this.page.fill(this.password_text_field, "");
     await expect(this.page.locator(this.password_error_message)).toContainText("Wajib diisi.");
 
-    // case button disable
+    // case button enable
     // assert empty email and password
     await this.page.click(this.login_button);
     await expect(this.page.locator(this.email_error_message)).toContainText("Wajib diisi.");

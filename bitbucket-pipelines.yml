@@ -1,39 +1,55 @@
-definitions:
-  caches:
-    npm: $HOME/.npm
-    playwright: $HOME/.cache/ms-playwright
-  steps:
-    - step: &build-test
-        name: Build and test
+image: mcr.microsoft.com/playwright:v1.23.1-focal
+# default
+steps:
+  - step: &build-test
+      name: Build and test
+      script:
+        - echo "Your build and test goes here..."
+  - step: &lint
+        name: 'Lint'
         script:
-          - echo "Your build and test goes here..."
-    - step: &lint
-          name: 'Lint'
-          script:
-            - echo "Your linting goes here..."
+          - echo "Your linting goes here..."
 # The following pipeline is to run automation test E2E
-    - step: &e2e-test-marketing-dashboard
-        name: 'E2E Test Marketing Dashboard'
-        image: mcr.microsoft.com/playwright:v1.23.1-focal
-        caches:
-          - playwright
-          - node
-        script:
-          - npx playwright test --grep @marketing --reporter=line,html
-        artifacts:
-          - playwright-report/**
-          - test-results/**
-    - step: &e2e-test-so-dashboard
-        name: 'E2E Test Sales Ops Dashboard'
-        image: mcr.microsoft.com/playwright:v1.23.1-focal
-        caches:
-          - playwright
-          - node
-        script:
-          - npx playwright test --grep @so --reporter=line,html
-        artifacts:
-          - playwright-report/**
-          - test-results/**
+  - step: &install-dependencies
+      name: 'Install Dependencies'
+      caches:
+        - npm
+        - ms-playwright
+        - node
+      script:
+        - npm ci
+  - step: &e2e-test-marketing-dashboard
+      name: 'E2E Test Marketing Dashboard'
+      caches:
+        - ms-playwright
+        - node
+      script:
+        - npx playwright test --grep @marketing --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-so-dashboard
+      name: 'E2E Test Sales Ops Dashboard'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - ms-playwright
+        - node
+      script:
+        - npx playwright test --grep @so --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard
+      name: 'E2E Test SaaS Dashboard'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @saas --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 
 pipelines:
   default:
@@ -42,6 +58,12 @@ pipelines:
       - step: *lint
   custom:
     automation-test:
+      - step: *install-dependencies
       - parallel:
         - step: *e2e-test-marketing-dashboard
         - step: *e2e-test-so-dashboard
+
+definitions:
+  caches:
+    npm: $HOME/.npm
+    ms-playwright: $HOME/.cache/ms-playwrigth
