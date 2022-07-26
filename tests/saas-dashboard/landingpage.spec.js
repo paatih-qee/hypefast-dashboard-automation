@@ -7,6 +7,7 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Worker : ${testInfo.parallelIndex}`);
     SaasDashboard = new SaaSDashboard(page);
     landingPage = SaasDashboard.getLandingPage();
+    await landingPage.goToLandingpage();
 });
 
 test('@saas Landingpage - Verify click home text link on header', async ({page})=>

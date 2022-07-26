@@ -147,9 +147,69 @@ async goToLoginPageFromRegisterPage(){
     await this.page.click(this.masuk_link);
     await expect(this.page).toHaveURL(/.*\/login/);
 }
+
 async goToSyaratdanKentuanPageFromRegisterPage(){
     await this.page.click(this.syarat_dan_ketentuan_link);
     await expect(this.page).toHaveURL(/.*\/tnc/);
 }
+
+async RegisterDashboardSaas(register_data) {
+    // fill registration form
+    await this.page.fill(this.nama_text_field, await register_data.name);
+    await this.page.fill(this.email_text_field, await register_data.email);
+    await this.page.fill(this.kata_sandi_text_field, await register_data.password);
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, await register_data.password);
+    await this.page.click(this.daftar_sekarang_button);
+    // assert registration complete
+    await expect(this.page.locator(this.register_complete_title_text)).toContainText('Akunmu selesai dibuat!');
+    await expect(this.page.locator(this.register_complete_email_verification_sticky_box)).toBeVisible();
+    await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toContainText('Link verifikasi telah dikirim ke email.');
+    await expect(this.page.locator(this.register_complete_text)).toContainText('Sekarang, kamu bisa memulai menggunakan Ludex. Yuk, mulai eksplorasimu!');
+    // goes to homepage
+    await this.page.click(this.register_complete_lanjut_ke_dashboard_button);
+    await expect(this.page).toHaveURL('/.*homepage/');
+}
+
+async RegisterSaasDashboardUsingNewEmail(update_email_data) {
+    // fill registration form
+    await this.page.fill(this.nama_text_field, 'joni Lasna');
+    await this.page.fill(this.email_text_field, await update_email_data);
+    await this.page.fill(this.kata_sandi_text_field, 'Testingdev123');
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, 'Testingdev123');
+    await this.page.click(this.daftar_sekarang_button);
+    // assert registration complete
+    await expect(this.page.locator(this.email_error_message)).toContainText('Email sudah terdaftar.');
+}
+
+async RegisterSaasDashboardUsingNewEmail(update_email_data) {
+    // fill registration form
+    await this.page.fill(this.nama_text_field, 'joni Lasna');
+    await this.page.fill(this.email_text_field, await update_email_data);
+    await this.page.fill(this.kata_sandi_text_field, 'Testingdev123');
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, 'Testingdev123');
+    await this.page.click(this.daftar_sekarang_button);
+    // assert registration complete
+    await expect(this.page.locator(this.email_error_message)).toContainText('Email sudah terdaftar.');
+}
+
+async RegisterSaasDashboardUsingOldEmail(register_data) {
+    // fill registration form
+    await this.page.fill(this.nama_text_field, register_data.name);
+    await this.page.fill(this.email_text_field, register_data.email);
+    await this.page.fill(this.kata_sandi_text_field, register_data.password);
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, register_data.password);
+    await this.page.click(this.daftar_sekarang_button);
+    // assert registration complete
+    await expect(this.page.locator(this.register_complete_title_text)).toContainText('Akunmu selesai dibuat!');
+    await expect(this.page.locator(this.register_complete_email_verification_sticky_box)).toBeVisible();
+    await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toContainText('Link verifikasi telah dikirim ke email.');
+    await expect(this.page.locator(this.register_complete_text)).toContainText('Sekarang, kamu bisa memulai menggunakan Ludex. Yuk, mulai eksplorasimu!');
+    // goes to homepage
+    await this.page.click(this.register_complete_lanjut_ke_dashboard_button);
+    await expect(this.page).toHaveURL('/.*homepage/');
+}
+
+
+
 }
 module.exports = {RegisterPage};

@@ -73,21 +73,21 @@ async VerifyUnverifiedAccount() {
     await expect(this.page.locator(this.unverified_email_icon)).toBeVisible();
 }
 
-async SucessUpdateNameAndPhoneNumber(name, phone_number) {
+async SucessUpdateNameAndPhoneNumber(update_general_information_data) {
     // Click edit button
     await this.page.click(this.informasi_umum_edit_button);
     // Assert popup header
     await expect(this.page.locator(this.edit_informasi_umum_header_txt)).toContainText('Edit Informasi Umum');
     // Update new name and phone number
-    await this.page.fill(this.popup_nama_field, name);
-    await this.page.fill(this.popup_nomor_telepon_field, phone_number);
+    await this.page.fill(this.popup_nama_field, await update_general_information_data.name);
+    await this.page.fill(this.popup_nomor_telepon_field, await update_general_information_data.phone);
     await this.page.click(this.popup_simpan_button);
     // Assert snackbar success update should be visible
     await this.page.waitForSelector(this.success_notif_update_snack_bar);
     await expect(this.page.locator(this.success_notif_update_snack_bar)).toBeVisible();
     // Verify  name and phone number listed have been successfully updated
-    await expect(this.page.locator(this.edit_profile_nama_txt)).toContainText(name);
-    await expect(this.page.locator(this.edit_profile_nomor_telepon_txt)).toContainText(phone_number);
+    await expect(this.page.locator(this.edit_profile_nama_txt)).toContainText(await update_general_information_data.name);
+    await expect(this.page.locator(this.edit_profile_nomor_telepon_txt)).toContainText(await update_general_information_data.phone);
 }
 
 async InputEmptyStringInNameAndPhoneNumberField() {
@@ -131,6 +131,7 @@ async VerifyEmailSuccesUpdated(email) {
     await expect(this.page.locator(this.profil_pengguna_txt)).toContainText('Profil Pengguna');
     // Assert new email already updated in edit profile page
     await expect(this.page.locator(this.email_user_text)).toContainText(email);
+    await expect(this.page.locator(this.password_user_text)).toBeVisible();
 }
 
 async ClickUbahPasswordButton() {
@@ -155,27 +156,36 @@ async ClickLogoutButton() {
 }
 
 const RandomName = async ()  => {
-    var randomName = "Update ";
-    var characters       = 'abcdefghijklmnopqrstuvwxyz';
-    var charactersLength = characters.length;
-    for ( var i = 0; i < 5; i++ ) {
-      result += characters.charAt(Math.floor(Math.random() * charactersLength));
-    }
+    var randomName = "Random ";
+    var possible = "abcdefghijklmnopqrstuvwxyz";
+
+    for (var i = 0; i < 5; i++)
+    randomName += possible.charAt(Math.floor(Math.random() * possible.length));
+   return randomName;
+}
+
+const RegisterRandomName = async ()  => {
+    var randomName = "Reg name ";
+    var possible = "abcdefghijklmnopqrstuvwxyz";
+
+    for (var i = 0; i < 5; i++)
+    randomName += possible.charAt(Math.floor(Math.random() * possible.length));
    return randomName;
 }
 
 const RandomPhoneNumber = async ()  => {
-    const phone_number = "081281"+Math.floor(100000 + Math.random() * 900000)+""
+    const phone_number = "+6281281"+Math.floor(100000 + Math.random() * 900000)+""
     return phone_number;
 }
 
 const RandomEmail = async ()  => {
-    var randomEmail = " @mail.com";
+    var randomEmail = '';
     var characters       = 'abcdefghijklmnopqrstuvwxyz';
     var charactersLength = characters.length;
     for ( var i = 0; i < 5; i++ ) {
-      result += characters.charAt(Math.floor(Math.random() * charactersLength));
+      randomEmail += characters.charAt(Math.floor(Math.random() * charactersLength));
     }
+    randomEmail = randomEmail + '@mail.com';
    return randomEmail;
 }
 
@@ -184,4 +194,4 @@ const RandomPassword = async ()  => {
     return random_password;
 }
 
-module.exports = {EditProfilePage, RandomName, RandomPhoneNumber, RandomEmail, RandomPassword};
+module.exports = {EditProfilePage, RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName};

@@ -22,6 +22,10 @@ async ClickEditProfileMenu() {
     await this.page.click(this.edit_profile_from_akunku_menu);
 }
 
+async VerifySuccessLogin() {
+    await expect(this.page.locator(this.error_message_email_baru_field)).toBeVisible();
+}
+
 }
 
 module.exports = {HomePage};
