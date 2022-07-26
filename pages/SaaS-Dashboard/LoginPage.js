@@ -6,21 +6,21 @@ constructor(page) {
     this.page = page;
     this.url = process.env.SAAS_DASHBOARD_STAGING_URL;
     // headers
-    this.home_menu = '#login__menu__home';
-    this.edukasi_menu = '#login__menu__edukasi';
-    this.edukasi_join_our_event_dropdown_menu = '#login__dropdown-menu__join-our-event';
-    this.edukasi_learning_center_dropdown_menu = '#login__dropdown-menu__learning-center';
+    this.home_menu = '[data-testid="login__menu__home"]';
+    this.edukasi_menu = '[data-testid="login_menu__edukasi"]';
+    this.edukasi_join_our_event_dropdown_menu = '[data-testid="login_dropdown-menu__join-our-event"]';
+    this.edukasi_learning_center_dropdown_menu = '[data-testid="login_dropdown-menu__learning-center"]';
     // login form
-    this.login_title_text = '#login__text__title';
-    this.login_subtitle_text = '#login__text__subtitle';
-    this.email_text_field = '#login__text-field__name';
-    this.email_error_message = '#login__error-message__name';
-    this.kata_sandi_text_field = '#login__text-field__name';
-    this.kata_sandi_error_message = '#login__error-message__name';
-    this.kata_sandi_eye_icon = '#login__eye-icon__password';
-    this.forgot_password_text_link = '#login__text-link__forgot-password';
-    this.login_button = '#login__button__login';
-    this.register_text_link = '#login__text-link__register';
+    this.login_title_text = '[data-testid="login_text__title"]';
+    this.login_subtitle_text = '[data-testid="login_text__subtitle"]';
+    this.email_text_field = '[data-testid="login_text-field__name"]';
+    this.email_error_message = '[data-testid="login_error-message__name"]';
+    this.kata_sandi_text_field = '[data-testid="login_text-field__name"]';
+    this.kata_sandi_error_message = '[data-testid="login_error-message__name"]';
+    this.kata_sandi_eye_icon = '[data-testid="login_icon__eye-password"]';
+    this.forgot_password_text_link = '[data-testid="login_text-link__forgot-password"]';
+    this.login_button = '[data-testid="login_button__login"]';
+    this.register_text_link = '[data-testid="login_text-link__register"]';
 }
 
 async goToLoginPage() {

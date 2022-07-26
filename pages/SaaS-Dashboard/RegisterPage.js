@@ -6,34 +6,34 @@ constructor(page) {
     this.page = page;
     this.url = process.env.SAAS_DASHBOARD_STAGING_URL;
     // headers
-    this.home_menu = '#register__menu__home';
-    this.edukasi_menu = '#register__menu__edukasi';
-    this.edukasi_join_our_event_dropdown_menu = '#register__dropdown-menu__join-our-event';
-    this.edukasi_learning_center_dropdown_menu = '#register__dropdown-menu__learning-center';
+    this.home_menu = '[data-testid="register__menu__home"]';
+    this.edukasi_menu = '[data-testid="register__menu__edukasi"]';
+    this.edukasi_join_our_event_dropdown_menu = '[data-testid="register__dropdown-menu__join-our-event"]';
+    this.edukasi_learning_center_dropdown_menu = '[data-testid="register__dropdown-menu__learning-center"]';
     // register form
-    this.register_title_text = '#register__text__title';
-    this.register_subtitle_text = '#register__text__subtitle';
-    this.nama_text_field = '#register__text-field__name';
-    this.nama_error_message = '#register__error-message__name';
-    this.email_text_field = '#register__text-field__email';
-    this.email_error_message = '#register__error-message__email';
-    this.nomor_telepon_text_field = '#register__text-field__phone-number';
-    this.nomor_telepon_error_message = '#register__error-message__phone-number';
-    this.kata_sandi_text_field = '#register__text-field__password';
-    this.kata_sandi_eye_icon= '#register__icon__eye-password';
-    this.kata_sandi_error_message = '#register__error-message__password';
-    this.konfirmasi_kata_sandi_text_field = '#register__text-field__confirm-password';
-    this.konfirmasi_kata_sandi_eye_icon= '#register__icon__eye-confirm-password';
-    this.konfirmasi_kata_sandi_error_message = '#register__error-message__confirm-password';
-    this.daftar_sekarang_button = '#register__button__sign-up';
-    this.syarat_dan_ketentuan_link = '#register__text-link__tnc';
-    this.masuk_link = '#register__text-link__login';
+    this.register_title_text = '[data-testid="register__text__title"]';
+    this.register_subtitle_text = '[data-testid="register__text__subtitle"]';
+    this.nama_text_field = '[data-testid="register__text-field__name"]';
+    this.nama_error_message = '[data-testid="register__error-message__name"]';
+    this.email_text_field = '[data-testid="register__text-field__email"]';
+    this.email_error_message = '[data-testid="register__error-message__email"]';
+    this.nomor_telepon_text_field = '[data-testid="register__text-field__phone-number"]';
+    this.nomor_telepon_error_message = '[data-testid="register__error-message__phone-number"]';
+    this.kata_sandi_text_field = '[data-testid="register__text-field__password"]';
+    this.kata_sandi_eye_icon= '[data-testid="register__icon__eye-password"]';
+    this.kata_sandi_error_message = '[data-testid="register__error-message__password"]';
+    this.konfirmasi_kata_sandi_text_field = '[data-testid="register__text-field__confirm-password"]';
+    this.konfirmasi_kata_sandi_eye_icon= '[data-testid="register__icon__eye-confirm-password"]';
+    this.konfirmasi_kata_sandi_error_message = '[data-testid="register__error-message__confirm-password"]';
+    this.daftar_sekarang_button = '[data-testid="register__button__sign-up"]';
+    this.syarat_dan_ketentuan_link = '[data-testid="register__text-link__tnc"]';
+    this.masuk_link = '[data-testid="register__text-link__login"]';
     //success register
-    this.register_complete_title_text = '#register-complete__text__title';
-    this.register_complete_email_verification_sticky_box = '#register-complete__sticky-box__verification';
-    this.register_complete_email_verification_sticky_box_text = '#register-complete__sticky-box-text__verification';
-    this.register_complete_text = '#register-complete__text__subtitle';
-    this.register_complete_lanjut_ke_dashboard_button = '#register-complete__button__go-to-dashboard';
+    this.register_complete_title_text = '[data-testid="register-complete__text__title"]';
+    this.register_complete_email_verification_sticky_box = '[data-testid="register-complete__sticky-box__verification"]';
+    this.register_complete_email_verification_sticky_box_text = '[data-testid="register-complete__sticky-box-text__verification"]';
+    this.register_complete_text = '[data-testid="register-complete__text__subtitle"]';
+    this.register_complete_lanjut_ke_dashboard_button = '[data-testid="register-complete__button__go-to-dashboard"]';
 }
 
 async goToRegisterPage() {
