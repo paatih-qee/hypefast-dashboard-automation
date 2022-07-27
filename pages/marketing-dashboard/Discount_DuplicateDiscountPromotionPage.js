@@ -147,11 +147,11 @@ constructor(page) {
 
     //discount page list view
     this.search_keyword_input= '#discount-search-table';
-    this.search_button = '#discount-search-table-add_on';
+    this.search_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[1]/div[1]/div/div/div/div/button';
     this.first_discount_list_view_name ='#root > div > div > div > div.css-1pip4vl > div > div.css-tiglit > div.css-16z38yh > div.css-0 > div > div > table > tbody > tr > td:nth-child(2) > div > p';
     this.first_discount_list_view_edit = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[1]/p';
-    this.first_discount_list_view_delete = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[3]/p';
     this.first_discount_list_view_duplicate = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[2]/p';
+    this.first_discount_list_view_delete = '#delete-line-1';
     this.first_discount_list_view_enddiscount = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[4]/p';
     this.empty_discount_list_view = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/p';
 
@@ -513,10 +513,11 @@ async DuplicateDiscountMultiChannelAddAndRemoveProduct(){
     await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
     await this.page.click(this.confirm_delete_delete_button);
     //validate empty data
-    await this.page.click(this.voucher_submenu);
-    await this.page.click(this.discount_submenu);
+    //await this.page.click(this.voucher_submenu);
+    //await this.page.click(this.discount_submenu);
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,"multi automation duplicate");
+    //await this.page.waitForTimeout(3000);
     await this.page.click(this.search_button);
     await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
 }
@@ -601,6 +602,7 @@ async DuplicateDiscountTokpedAndRemoveProduct(){
     await this.page.click(this.discount_submenu);
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,"tokped automation duplicate");
+    await test.slow()
     await this.page.click(this.search_button);
     await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
 }

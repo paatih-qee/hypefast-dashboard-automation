@@ -128,6 +128,7 @@ async DeleteDiscount(set_discount){
     await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
     await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
     await this.page.click(this.confirm_delete_delete_button);
+
     //validate empty data
     await this.page.click(this.voucher_submenu);
     await this.page.click(this.discount_submenu);

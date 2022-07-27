@@ -39,6 +39,7 @@ test('@marketing @createDiscount - Create discount all MP with discount price', 
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
     await createDiscountPage.CreateDiscountforAllMPWithDiscountPrice(await set_discount);
+    test.slow();
     await promotionDiscountPage.DeleteDiscount(await set_discount);
 })
 
@@ -104,6 +105,7 @@ test('@marketing @createDiscount - check validation Create discount toped with s
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
+    test.slow();
     await createDiscountPage.checkValidationDoubleCreateProductDiscountToped(await set_discount);
 })
 

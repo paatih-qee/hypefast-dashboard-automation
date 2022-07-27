@@ -20,10 +20,12 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('@marketing @nonTransaction - validate edit upcoming with empty name', async ({page})=>
 {
+
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
     await createDiscountPage.CreateDiscountShopeeOnly(await set_discount);
+    test.slow();
     await promotionDiscountPage.SearchDiscountClickEdit(await set_discount);
     await discountEditDiscountPage.EditDiscountWithEmptyName(await set_discount);
     await promotionDiscountPage.DeleteDiscount(await set_discount);
@@ -32,6 +34,7 @@ test('@marketing @nonTransaction - validate edit upcoming with empty name', asyn
 
 test('@marketing @nonTransaction - Validate edit ended discount', async ({page})=>
 {
+    test.slow();
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await discountEditDiscountPage.EditEndedDiscount();
@@ -40,12 +43,15 @@ test('@marketing @nonTransaction - Validate edit ended discount', async ({page})
 test('@marketing @nonTransaction - Edit Upcoming Discount ', async ({page})=>
 {
     //edit diskon yang baru dibuat
+
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
     await createDiscountPage.CreateDiscountShopeeOnly(await set_discount);
+    test.slow();
     await promotionDiscountPage.SearchDiscountClickEdit(await set_discount);
     await discountEditDiscountPage.EditDiscountShopee(await set_discount);
     await promotionDiscountPage.DeleteDiscount(await set_discount);
 });
+
 

@@ -11,6 +11,7 @@ test.beforeEach(async({page}, testInfo)=>
     homePage = marketingDashboard.getHomePage();
     promotionDiscountPage = marketingDashboard.getPromotion_DiscountPage();
     duplicateDiscountPage = marketingDashboard.getDiscount_DuplicateDiscountPromotionPage();
+    createDiscountPage = marketingDashboard.getDiscount_CreateDiscountPage();
 });
 
 test('@marketing @createDiscount - Duplicate Discount Page Check', async ({page})=>
