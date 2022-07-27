@@ -16,6 +16,6 @@ test('@so - View list haistar API key', async ({page})=>
 {
     await loginPage.LoginSuperAdminSuccesSoDashboard();
     await salesDashboardPage.OpenSettingMenu();
-    await settingPage.OpenSettingMenu('Haistar APIKey');
+    await settingPage.goToMenu('Haistar APIKey');
     await haistarAPIkeyPage.viewHaistarAPIkey();
 });

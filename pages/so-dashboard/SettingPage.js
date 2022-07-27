@@ -93,7 +93,7 @@ class SettingPage {
         this.popup_remove_button = 'button:has-text("Remove")';
 }
 
-async OpenSettingMenu(menu) {
+async goToMenu(menu) {
     switch (menu) {
         case 'User Management':
             await this.page.click(this.user_management_menu);

@@ -16,6 +16,6 @@ test('@so - View and Edit channel type', async ({page})=>
 {
     await loginPage.LoginSuperAdminSuccesSoDashboard();
     await salesDashboardPage.OpenSettingMenu();
-    await settingPage.OpenSettingMenu('Channel');
+    await settingPage.goToMenu('Channel');
     await channelPage.EditChannelType();
 });
