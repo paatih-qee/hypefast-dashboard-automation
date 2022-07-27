@@ -29,10 +29,10 @@ async viewParameterManagement() {
 }
 
 async verifyParameterMinMaxDays(){
-    await expect (this.page.locator(this.parameter_deadstock_row)).toContainText(['Dead Stock', '122', '-'], { ignoreCase: true });
-    await expect (this.page.locator(this.parameter_aging_row)).toContainText(['Aging', '61', '120'], { ignoreCase: true });
-    await expect (this.page.locator(this.parameter_slowmoving_row)).toContainText(['Slow Moving', '31', '60'], { ignoreCase: true });
-    await expect (this.page.locator(this.parameter_fresh_row)).toContainText(['Fresh', '-', '30'], { ignoreCase: true });
+    await expect (this.page.locator(this.parameter_deadstock_row)).toContainText(['Dead Stock', '122', '-']);
+    await expect (this.page.locator(this.parameter_aging_row)).toContainText(['Aging', '61', '120']);
+    await expect (this.page.locator(this.parameter_slowmoving_row)).toContainText(['Slow Moving', '31', '60']);
+    await expect (this.page.locator(this.parameter_fresh_row)).toContainText(['Fresh', '-', '30']);
 }
 }
 module.exports = {Setting_ParameterPage};

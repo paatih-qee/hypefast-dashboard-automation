@@ -12,7 +12,7 @@ test.beforeEach(async({page}, testInfo)=>
     parameterPage = soDashboard.getSetting_ParameterPage();
 });
 
-test('@so - Search user based on fullname', async ({page})=>
+test('@so - view parameter management pages', async ({page})=>
 {
     await loginPage.LoginSuperAdminSuccesSoDashboard();
     await salesDashboardPage.OpenSettingMenu();
