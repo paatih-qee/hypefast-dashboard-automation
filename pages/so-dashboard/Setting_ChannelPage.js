@@ -27,7 +27,7 @@ constructor(page){
     this.channel_zalora_row = 'tbody > tr[role="row"]:nth-child(11)';
     this.channel_edit_bukalapak_action_button = 'tbody > tr[role="row"]:nth-child(2) img[src="/static/media/edit.a30a6f33.svg"]';
     // form edit
-    this.popup_edit_channel_form ='.sc-iyOMks.klYINQ';
+    this.popup_edit_channel_form ='.sc-eCDnqH.ggJPcX';
     this.popup_edit_channel_title = '.sc-bczRLJ.blteka';
     this.popup_edit_channel_subtitle = '.sc-bczRLJ.iFIXqB';
     this.popup_edit_channel_name_field = '[placeholder="Channel"]';
