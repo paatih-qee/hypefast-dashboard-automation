@@ -37,12 +37,13 @@ test('@marketing @nonTransaction - Validate edit ended discount', async ({page})
     test.slow();
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
+    test.slow();
     await discountEditDiscountPage.EditEndedDiscount();
 });
 
 test('@marketing @nonTransaction - Edit Upcoming shopee Discount ', async ({page})=>
 {
-    //edit diskon yang baru dibuat
+    //qb-113
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
@@ -55,7 +56,7 @@ test('@marketing @nonTransaction - Edit Upcoming shopee Discount ', async ({page
 
 test('@marketing @nonTransaction - Edit Upcoming tokopedia Discount ', async ({page})=>
 {
-    //edit diskon yang baru dibuat
+    //qb-114
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
@@ -68,7 +69,7 @@ test('@marketing @nonTransaction - Edit Upcoming tokopedia Discount ', async ({p
 
 test('@marketing @nonTransaction - Edit Upcoming multichannel Discount ', async ({page})=>
 {
-    //edit diskon yang baru dibuat
+    //qb-136
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
@@ -76,5 +77,31 @@ test('@marketing @nonTransaction - Edit Upcoming multichannel Discount ', async 
     test.slow();
     await promotionDiscountPage.SearchDiscountClickEdit(await set_discount);
     await discountEditDiscountPage.EditMultiDiscount(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
+});
+
+test('@marketing @nonTransaction - Edit multiple remove all shopee product ', async ({page})=>
+{
+    //qb-327
+    await loginPage.LoginSucces();
+    await homePage.GoToDiscountSubmenu();
+    await promotionDiscountPage.GoToCreateDiscount();
+    await createDiscountPage.CreateDiscountMultiChannel(await set_discount);
+    test.slow();
+    await promotionDiscountPage.SearchDiscountClickEdit(await set_discount);
+    await discountEditDiscountPage.EditMultiRemoveAllShopee(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
+});
+
+test('@marketing @nonTransaction - Edit multiple remove all Tokped product ', async ({page})=>
+{
+    //qb-327
+    await loginPage.LoginSucces();
+    await homePage.GoToDiscountSubmenu();
+    await promotionDiscountPage.GoToCreateDiscount();
+    await createDiscountPage.CreateDiscountMultiChannel(await set_discount);
+    test.slow();
+    await promotionDiscountPage.SearchDiscountClickEdit(await set_discount);
+    await discountEditDiscountPage.EditMultiRemoveAllTokped(await set_discount);
     await promotionDiscountPage.DeleteDiscount(await set_discount);
 });

@@ -426,6 +426,7 @@ async CreateDiscountforTopedWithDiscountPrice(set_discount){
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+    await this.page.click(this.close_error);
 
     await this.page.fill(this.search_keyword_input,set_discount);
     await this.page.click(this.search_button);
@@ -471,6 +472,7 @@ async CreateDiscountforTopedWithDiscount(set_discount){
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+    await this.page.click(this.close_error);
 
     await this.page.fill(this.search_keyword_input,set_discount);
     await this.page.click(this.search_button);
@@ -522,6 +524,7 @@ async CreateDiscountforShopeeWithDiscount(set_discount){
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+    await this.page.click(this.close_error);
 
     await this.page.fill(this.search_keyword_input,set_discount);
     await this.page.click(this.search_button);
@@ -575,6 +578,7 @@ async CreateDiscountforshopeeWithDiscountPrice(set_discount){
     await this.page.click(this.confirm_create_popup_confirm_button);
     await this.page.waitForLoadState();
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+    await this.page.click(this.close_error);
 
 }
 
@@ -616,6 +620,7 @@ async CreateDiscountforshopeeWithDiscountPriceandPromotionStock(set_discount){
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+    await this.page.click(this.close_error);
 
     await this.page.fill(this.search_keyword_input,set_discount);
     await this.page.click(this.search_button);
@@ -823,14 +828,12 @@ async CreateDiscountShopeeOnly(set_discount){
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+    await this.page.click(this.close_error);
 
 }
 
 async CreateDiscountTokopediaOnly(set_discount){
-    //create diskon sampe add success aja
-    //disini bakal ada var random name
 
-    //set nama diskon random
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.tokopedia);
     await this.page.fill(this.discount_name,set_discount);
@@ -887,14 +890,12 @@ async CreateDiscountTokopediaOnly(set_discount){
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
     await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+    await this.page.click(this.close_error);
 
 }
 
 async CreateDiscountMultiChannel(set_discount){
-    //create diskon sampe add success aja
-    //disini bakal ada var random name
 
-    //set nama diskon random
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.all_MP);
     await this.page.fill(this.discount_name,set_discount);

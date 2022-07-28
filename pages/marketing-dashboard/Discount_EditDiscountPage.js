@@ -106,7 +106,7 @@ async EditEndedDiscount() {
     //click confirm and validate the error
     await this.page.click(this.confirm_button);
     await this.page.click(this.confirm_create_popup_confirm_button);
-    await expect(this.page.locator(this.error_popup_notification)).toContainText("The end discount cannot be updated or deleted.");
+    await expect(this.page.locator(this.error_popup_notification)).toContainText("can not edit discount with status other than upcoming");
 
 }
 
@@ -130,12 +130,12 @@ async EditDiscountShopee(set_discount){
     await this.page.click(this.expanded_list_product+">> nth=0");
     await this.page.click(this.expanded_list_product+">> nth=1");
     await this.page.click(this.expanded_list_product+">> nth=2");
-    await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("Product F Nona/agni UAT");
-    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("Product D Nona/agni UAT");
-    await expect(this.page.locator(this.expanded_list_product_name+">> nth=2")).toContainText("Product B Nona/agni UAT");
-    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("69300");
-    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("103500");
-    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=2")).toHaveValue("108000");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=2")).toContainText("Product F Nona/agni UAT");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("Product D Nona/agni UAT");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("Product B Nona/agni UAT");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=2")).toHaveValue("69300");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("103500");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("108000");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=0")).toHaveValue("10");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=1")).toHaveValue("10");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=2")).toHaveValue("10");
@@ -143,8 +143,8 @@ async EditDiscountShopee(set_discount){
     await expect(this.page.locator(this.expanded_promotion_stock_field+">> nth=1")).toHaveValue("7");
     await expect(this.page.locator(this.expanded_promotion_stock_field+">> nth=2")).toHaveValue("7");
 
-    //remove 3rd item
-    await this.page.click(this.expanded_remove_button+">> nth=2");
+    //remove 2nd item
+    await this.page.click(this.expanded_remove_button+">> nth=1");
     await this.page.click(this.expanded_list_product+">> nth=0");
     await this.page.click(this.expanded_list_product+">> nth=1");
 
@@ -181,8 +181,7 @@ async EditDiscountShopee(set_discount){
     //Click confirm button
     await this.page.click(this.confirm_button);
     await this.page.click(this.confirm_create_popup_confirm_button);
-    //ini kadang karena terlalu cepat muncul 2 , kadang muncul 1 popup
-    //await expect(this.page.locator(this.success_discount_creation)).toContainText("Update discount success!");
+    await expect(this.page.locator(this.success_discount_creation)).toContainText("Update discount success!");
 
 }
 
@@ -204,7 +203,7 @@ async EditDiscountTokopedia(set_discount){
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=1")).toHaveValue("10");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=2")).toHaveValue("10");
 
-    //remove 3rd item
+    //remove 3nd item
     await this.page.click(this.expanded_remove_button+">> nth=2");
     await this.page.click(this.expanded_list_product+">> nth=0");
     await this.page.click(this.expanded_list_product+">> nth=1");
@@ -228,9 +227,7 @@ async EditDiscountTokopedia(set_discount){
     //Click confirm button
     await this.page.click(this.confirm_button);
     await this.page.click(this.confirm_create_popup_confirm_button);
-    //ini kadang karena terlalu cepat muncul 2 , kadang muncul 1 popup
-    //await expect(this.page.locator(this.success_discount_creation)).toContainText("Update discount success!");
-
+    await expect(this.page.locator(this.success_discount_creation)).toContainText("Update discount success!");
 }
 
 async EditMultiDiscount(set_discount){
@@ -274,9 +271,97 @@ async EditMultiDiscount(set_discount){
     //Click confirm button
     await this.page.click(this.confirm_button);
     await this.page.click(this.confirm_create_popup_confirm_button);
-    //ini kadang karena terlalu cepat muncul 2 , kadang muncul 1 popup
-    //await expect(this.page.locator(this.success_discount_creation)).toContainText("Update discount success!");
+    await expect(this.page.locator(this.success_discount_creation)).toContainText("Update discount success!");
 
+}
+
+async EditMultiRemoveAllShopee(set_discount){
+    await expect(this.page.locator(this.edit_header)).toContainText("Edit Discount Promotion");
+    await expect((this.page.locator(this.Discount_Promotion_Name_field))).toHaveValue(set_discount);
+
+    //validate the value
+    await this.page.click(this.expanded_list_product+">> nth=0");
+    await this.page.click(this.expanded_list_product+">> nth=1");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto hanger multifungsi");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("auto hanger multifungsi");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=2")).toContainText("auto gagang pintu");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=3")).toContainText("auto gagang pintu");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("4750");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("4750");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=2")).toHaveValue("4750");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=3")).toHaveValue("4750");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=0")).toHaveValue("5");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=1")).toHaveValue("5");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=2")).toHaveValue("5");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=3")).toHaveValue("5");
+
+    //remove all shopee product
+    await this.page.click(this.expanded_remove_button+">> nth=2");
+    await this.page.click(this.expanded_remove_button+">> nth=0");
+
+    //batch setting
+    await this.page.click(this.bulk_checklist_radio_button);
+    await this.page.click(this.Set_Discount_base_on_Discount);
+    await this.page.fill(this.percent_discount_field, "12");
+    await this.page.click(this.update_button);
+
+    //validate the value after add new product and changes the setting
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto hanger multifungsi");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("auto gagang pintu");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("4400");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("4400");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=0")).toHaveValue("12");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=1")).toHaveValue("12");
+
+    //Click confirm button
+    await this.page.click(this.confirm_button);
+    await this.page.click(this.confirm_create_popup_confirm_button);
+    await expect(this.page.locator(this.success_discount_creation)).toContainText("Update discount success!");
+
+}
+
+async EditMultiRemoveAllTokped(set_discount){
+    await expect(this.page.locator(this.edit_header)).toContainText("Edit Discount Promotion");
+    await expect((this.page.locator(this.Discount_Promotion_Name_field))).toHaveValue(set_discount);
+
+    //validate the value
+    await this.page.click(this.expanded_list_product+">> nth=0");
+    await this.page.click(this.expanded_list_product+">> nth=1");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto hanger multifungsi");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("auto hanger multifungsi");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=2")).toContainText("auto gagang pintu");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=3")).toContainText("auto gagang pintu");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("4750");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("4750");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=2")).toHaveValue("4750");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=3")).toHaveValue("4750");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=0")).toHaveValue("5");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=1")).toHaveValue("5");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=2")).toHaveValue("5");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=3")).toHaveValue("5");
+
+    //remove all shopee product
+    await this.page.click(this.expanded_remove_button+">> nth=3");
+    await this.page.click(this.expanded_remove_button+">> nth=1");
+
+    //batch setting
+    await this.page.click(this.bulk_checklist_radio_button);
+    await this.page.click(this.Set_Discount_base_on_Discount);
+    await this.page.fill(this.percent_discount_field, "12");
+    await this.page.click(this.update_button);
+
+    //validate the value after add new product and changes the setting
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto hanger multifungsi");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("auto gagang pintu");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("4400");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("4400");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=0")).toHaveValue("12");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=1")).toHaveValue("12");
+
+    //Click confirm button
+    await this.page.click(this.confirm_button);
+    await this.page.click(this.confirm_create_popup_confirm_button);
+    await expect(this.page.locator(this.success_discount_creation)).toContainText("Update discount success!");
 }
 
 
