@@ -850,19 +850,19 @@ async CreateDiscountTokopediaOnly(set_discount){
     //add product
     await this.page.click(this.add_products_button);
     //1st product
-    await this.page.fill(this.search_field_popup_add_products,"Product B Nona/agni UAT");
+    await this.page.fill(this.search_field_popup_add_products,"auto stand hp");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
 
     //2nd product
-    await this.page.fill(this.search_field_popup_add_products,"Product D Nona/agni UAT");
+    await this.page.fill(this.search_field_popup_add_products,"auto hanger multifungsi");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
 
     //3rd product & confirm
-    await this.page.fill(this.search_field_popup_add_products,"Product F Nona/agni UAT");
+    await this.page.fill(this.search_field_popup_add_products,"auto gagang pintu");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
