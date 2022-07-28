@@ -65,3 +65,16 @@ test('@marketing @nonTransaction - Edit Upcoming tokopedia Discount ', async ({p
     await discountEditDiscountPage.EditDiscountTokopedia(await set_discount);
     await promotionDiscountPage.DeleteDiscount(await set_discount);
 });
+
+test('@marketing @nonTransaction - Edit Upcoming multichannel Discount ', async ({page})=>
+{
+    //edit diskon yang baru dibuat
+    await loginPage.LoginSucces();
+    await homePage.GoToDiscountSubmenu();
+    await promotionDiscountPage.GoToCreateDiscount();
+    await createDiscountPage.CreateDiscountMultiChannel(await set_discount);
+    test.slow();
+    await promotionDiscountPage.SearchDiscountClickEdit(await set_discount);
+    await discountEditDiscountPage.EditMultiDiscount(await set_discount);
+    await promotionDiscountPage.DeleteDiscount(await set_discount);
+});
