@@ -500,11 +500,7 @@ async CreateDiscountforShopeeWithDiscount(set_discount){
     await this.page.click(this.add_products_button);
 
     //pilih prodak yang pertama
-<<<<<<< HEAD
-    await this.page.fill(this.search_field_popup_add_products,"Product A Luxcrime UAT");
-=======
     await this.page.fill(this.search_field_popup_add_products,"auto frame kacamata");
->>>>>>> 1619d0bc0fdfd98614294e5e10861c8c48cb88dd
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
@@ -556,11 +552,7 @@ async CreateDiscountforshopeeWithDiscountPrice(set_discount){
     await this.page.click(this.add_products_button);
 
     //kluar popup dan pilih prodak yang pertama
-<<<<<<< HEAD
-    await this.page.fill(this.search_field_popup_add_products,"Product A Luxcrime UAT");
-=======
     await this.page.fill(this.search_field_popup_add_products,"Product D Luxcrime UAT");
->>>>>>> 1619d0bc0fdfd98614294e5e10861c8c48cb88dd
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
