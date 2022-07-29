@@ -11,6 +11,7 @@ test.beforeEach(async({page}, testInfo)=>
     homePage = marketingDashboard.getHomePage();
     promotionDiscountPage = marketingDashboard.getPromotion_DiscountPage();
     duplicateDiscountPage = marketingDashboard.getDiscount_DuplicateDiscountPromotionPage();
+    createDiscountPage = marketingDashboard.getDiscount_CreateDiscountPage();
 });
 
 test('@marketing @createDiscount - Duplicate Discount Page Check', async ({page})=>
@@ -22,7 +23,7 @@ test('@marketing @createDiscount - Duplicate Discount Page Check', async ({page}
 
 test('@marketing @createDiscount - Duplicate Shopee Discount with different product check', async ({page})=>
 {
-    //qb-229
+    //qb-299 , qb-140
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await duplicateDiscountPage.DuplicateDiscountShopeeAddAndRemoveProduct();
@@ -33,12 +34,13 @@ test('@marketing @createDiscount - Duplicate Tokopedia Discount with different p
     //qb-310
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
+    test.slow();
     await duplicateDiscountPage.DuplicateDiscountTokpedAndRemoveProduct();
 });
 
 test('@marketing @createDiscount - Duplicate multichannel Discount with different product check', async ({page})=>
 {
-    //qb-218, qb-138
+    //qb-218, qb-138 , qb-142 , qb-313
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await duplicateDiscountPage.DuplicateDiscountMultiChannelAddAndRemoveProduct();

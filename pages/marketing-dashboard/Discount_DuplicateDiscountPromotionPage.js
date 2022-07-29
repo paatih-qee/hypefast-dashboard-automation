@@ -147,11 +147,11 @@ constructor(page) {
 
     //discount page list view
     this.search_keyword_input= '#discount-search-table';
-    this.search_button = '#discount-search-table-add_on';
+    this.search_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[1]/div[1]/div/div/div/div/button';
     this.first_discount_list_view_name ='#root > div > div > div > div.css-1pip4vl > div > div.css-tiglit > div.css-16z38yh > div.css-0 > div > div > table > tbody > tr > td:nth-child(2) > div > p';
     this.first_discount_list_view_edit = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[1]/p';
-    this.first_discount_list_view_delete = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[3]/p';
     this.first_discount_list_view_duplicate = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[2]/p';
+    this.first_discount_list_view_delete = '#delete-line-1';
     this.first_discount_list_view_enddiscount = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[4]/p';
     this.empty_discount_list_view = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/p';
 
@@ -160,7 +160,7 @@ constructor(page) {
 
 async DuplicateDiscountShopee(){
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,"shopee manual duplicate 1107");
+    await this.page.fill(this.search_keyword_input,"shopee manual duplicate 2807");
     await this.page.click(this.search_button);
     await this.page.click(this.first_discount_list_view_duplicate);
 
@@ -212,7 +212,7 @@ async DuplicateDiscountShopee(){
 
 async DuplicateDiscountShopeeAddAndRemoveProduct(){
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,"shopee manual duplicate 1207");
+    await this.page.fill(this.search_keyword_input,"shopee manual duplicate 2807");
     await this.page.click(this.search_button);
     await this.page.click(this.first_discount_list_view_duplicate);
     await this.page.fill(this.discount_name,"shopee automation duplicate");
@@ -411,7 +411,7 @@ async VerifyOverlappedfDuplicateDiscountShopee(){
 
 async DuplicateDiscountMultiChannelAddAndRemoveProduct(){
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,"multi duplicate 1507");
+    await this.page.fill(this.search_keyword_input,"multi duplicate 2807");
     await this.page.click(this.search_button);
     await this.page.click(this.first_discount_list_view_duplicate);
     await this.page.fill(this.discount_name,"multi automation duplicate");
@@ -467,7 +467,8 @@ async DuplicateDiscountMultiChannelAddAndRemoveProduct(){
     await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto koper biru");
     await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("auto koper biru");
     await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("1800");
-    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("1800");
+    //nanti kalau multi duplicate 2807 uda ended, tolong di uncomment
+    //await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("1800");
     await expect(this.page.locator(this.expanded_promotion_stock_field+">> nth=0")).toHaveValue("7");
     await expect(this.page.locator(this.expanded_list_product_name+">> nth=2")).toContainText("auto stand hp");
     await expect(this.page.locator(this.expanded_list_product_name+">> nth=3")).toContainText("auto stand hp");
@@ -513,17 +514,18 @@ async DuplicateDiscountMultiChannelAddAndRemoveProduct(){
     await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
     await this.page.click(this.confirm_delete_delete_button);
     //validate empty data
-    await this.page.click(this.voucher_submenu);
-    await this.page.click(this.discount_submenu);
+    //await this.page.click(this.voucher_submenu);
+    //await this.page.click(this.discount_submenu);
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,"multi automation duplicate");
+    //await this.page.waitForTimeout(3000);
     await this.page.click(this.search_button);
     await expect(this.page.locator(this.empty_discount_list_view)).toContainText("Data Empty");
 }
 
 async DuplicateDiscountTokpedAndRemoveProduct(){
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,"Tokped manual duplicated 1807");
+    await this.page.fill(this.search_keyword_input,"Tokped manual duplicated 2807");
     await this.page.click(this.search_button);
     await this.page.click(this.first_discount_list_view_duplicate);
     await this.page.fill(this.discount_name,"tokped automation duplicate");
@@ -543,15 +545,19 @@ async DuplicateDiscountTokpedAndRemoveProduct(){
     //verify detail prodcuts from previous discount
     await this.page.click(this.expanded_list_product+">> nth=0");
     await this.page.click(this.expanded_list_product+">> nth=1");
+    await this.page.click(this.expanded_list_product+">> nth=2");
     await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto frame kacamata");
     await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("auto stand hp");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=2")).toContainText("auto wadah pensil");
     await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("1530");
     await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("2970");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=2")).toHaveValue("3600");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=0")).toHaveValue("10");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=1")).toHaveValue("10");
+    await expect(this.page.locator(this.expanded_list_discount_field+">> nth=2")).toHaveValue("10");
 
     //remove one product from previous discount
-    await this.page.click(this.expanded_remove_button+">> nth=1");
+    await this.page.click(this.expanded_remove_button+">> nth=2");
 
     //should add step to add new product here
 
@@ -566,6 +572,9 @@ async DuplicateDiscountTokpedAndRemoveProduct(){
     await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto frame kacamata");
     await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("1000");
     await expect(this.page.locator(this.expanded_purchase_limit_field+">> nth=0")).toHaveValue("4");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("auto stand hp");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("1000");
+    await expect(this.page.locator(this.expanded_purchase_limit_field+">> nth=1")).toHaveValue("4");
 
     //confirm changes
     await this.page.click(this.confirm_button);
@@ -584,6 +593,9 @@ async DuplicateDiscountTokpedAndRemoveProduct(){
     await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto frame kacamata");
     await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("1000");
     await expect(this.page.locator(this.expanded_purchase_limit_field+">> nth=0")).toHaveValue("4");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("auto stand hp");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("1000");
+    await expect(this.page.locator(this.expanded_purchase_limit_field+">> nth=1")).toHaveValue("4");
 
     //search and delete the discount
     await this.page.click(this.voucher_submenu);

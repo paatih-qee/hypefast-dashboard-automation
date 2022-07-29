@@ -37,7 +37,7 @@ class SettingPage {
         this.delete_action_button = 'div > img[src="/static/media/trashBtn.2f124c09.svg"]';
         this.edit_action_button = 'div > img[src="/static/media/edit.a30a6f33.svg"]';
         // table footer
-        this.result_count_text = '.sc-fbPSWO.ifxikM > .sc-bczRLJ.hIsaeZ';
+        this.result_count_text = '.sc-ckMVTt.gFmvHE > .sc-bczRLJ.hIsaeZ';
         // add new entry form
         this.add_new_entry_form = 'div.ReactModal__Content.ReactModal__Content--after-open';
         this.form_title_text = 'div.textHeader>p:nth-child(1)';
@@ -93,7 +93,7 @@ class SettingPage {
         this.popup_remove_button = 'button:has-text("Remove")';
 }
 
-async OpenSettingMenu(menu) {
+async goToMenu(menu) {
     switch (menu) {
         case 'User Management':
             await this.page.click(this.user_management_menu);

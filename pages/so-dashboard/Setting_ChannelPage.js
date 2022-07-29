@@ -27,7 +27,7 @@ constructor(page){
     this.channel_zalora_row = 'tbody > tr[role="row"]:nth-child(11)';
     this.channel_edit_bukalapak_action_button = 'tbody > tr[role="row"]:nth-child(2) img[src="/static/media/edit.a30a6f33.svg"]';
     // form edit
-    this.popup_edit_channel_form ='.sc-iyOMks.klYINQ';
+    this.popup_edit_channel_form ='.sc-eCDnqH.ggJPcX';
     this.popup_edit_channel_title = '.sc-bczRLJ.blteka';
     this.popup_edit_channel_subtitle = '.sc-bczRLJ.iFIXqB';
     this.popup_edit_channel_name_field = '[placeholder="Channel"]';
@@ -99,17 +99,17 @@ async EditOptionChannelType(){
 }
 
 async verifyChannelType(){
-    await expect (this.page.locator(this.channel_blibli_row)).toContainText(['Blibli', 'Online'], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_bukalapak_row)).toContainText(['Bukalapak', /Online|Offline/], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_jubeliopos_row)).toContainText(['Jubelio-Pos', 'Offline'], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_lazada_row)).toContainText(['Lazada', 'Online'], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_shopee_row)).toContainText(['Shopee', 'Online'], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_shopify_row)).toContainText(['Shopify', 'Online'], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_socialmedia_row)).toContainText(['SOCIAL_MEDIA', 'Online'], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_tiktokoms_row)).toContainText(['TIKTOK-OMS', 'Online'], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_tokopedia_row)).toContainText(['Tokopedia', 'Online'], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_webstore_row)).toContainText(['Webstore', 'Online'], { ignoreCase: true });
-    await expect (this.page.locator(this.channel_zalora_row)).toContainText(['Zalora', 'Online'], { ignoreCase: true });
+    await expect (this.page.locator(this.channel_blibli_row)).toContainText(['BLIBLI', 'Online']);
+    await expect (this.page.locator(this.channel_bukalapak_row)).toContainText(['BUKALAPAK', /Online|Offline/]);
+    await expect (this.page.locator(this.channel_jubeliopos_row)).toContainText(['JUBELIO-POS', 'Offline']);
+    await expect (this.page.locator(this.channel_lazada_row)).toContainText(['LAZADA', 'Online']);
+    await expect (this.page.locator(this.channel_shopee_row)).toContainText(['SHOPEE', 'Online']);
+    await expect (this.page.locator(this.channel_shopify_row)).toContainText(['SHOPIFY', 'Online']);
+    await expect (this.page.locator(this.channel_socialmedia_row)).toContainText(['SOCIAL_MEDIA', 'Online']);
+    await expect (this.page.locator(this.channel_tiktokoms_row)).toContainText(['TIKTOK-OMS', 'Online']);
+    await expect (this.page.locator(this.channel_tokopedia_row)).toContainText(['TOKOPEDIA', 'Online']);
+    await expect (this.page.locator(this.channel_webstore_row)).toContainText(['WEBSTORE', 'Online']);
+    await expect (this.page.locator(this.channel_zalora_row)).toContainText(['ZALORA', 'Online']);
 }
 }
 module.exports = {Setting_ChannelPage};

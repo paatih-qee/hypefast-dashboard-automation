@@ -32,7 +32,7 @@ constructor(page) {
 
     //list prodak
     this.first_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/table/tbody/tr[1]/td[2]/div/p';
-   
+
     //action menu
     this.edit_discount = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[1]/p';
     this.end_discount = '#end_discount-line-1';
@@ -128,6 +128,7 @@ async DeleteDiscount(set_discount){
     await expect(this.page.locator(this.confirm_delete_popup_header)).toContainText("Delete Discount");
     await expect(this.page.locator(this.confirm_delete_delete_button)).toContainText("Delete");
     await this.page.click(this.confirm_delete_delete_button);
+
     //validate empty data
     await this.page.click(this.voucher_submenu);
     await this.page.click(this.discount_submenu);
@@ -140,4 +141,3 @@ async DeleteDiscount(set_discount){
 
 }
 module.exports = {Promotion_DiscountPage};
-    
