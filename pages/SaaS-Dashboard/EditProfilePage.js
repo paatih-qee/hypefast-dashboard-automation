@@ -32,7 +32,7 @@ constructor(page) {
     this.popup_error_message_nomor_telepon = '[data-testid="edit-profile-popup__error-message__nomor-telepon"]';
 }
 
-async VerifyVerifiedAccount() {
+async verifyVerifiedAccount() {
     // Assert url
     await expect(this.page).toHaveURL(/.*\/edit-profil/);
     // Assert header
@@ -51,7 +51,7 @@ async VerifyVerifiedAccount() {
     await expect(this.page.locator(this.verified_email_icon)).toBeVisible();
 }
 
-async VerifyUnverifiedAccount() {
+async verifyUnverifiedAccount() {
     // Assert url
     await expect(this.page).toHaveURL(/.*\/edit-profil/);
     // Assert header
@@ -73,7 +73,7 @@ async VerifyUnverifiedAccount() {
     await expect(this.page.locator(this.unverified_email_icon)).toBeVisible();
 }
 
-async SucessUpdateNameAndPhoneNumber(update_general_information_data) {
+async sucessUpdateNameAndPhoneNumber(update_general_information_data) {
     // Click edit button
     await this.page.click(this.informasi_umum_edit_button);
     // Assert popup header
@@ -90,7 +90,7 @@ async SucessUpdateNameAndPhoneNumber(update_general_information_data) {
     await expect(this.page.locator(this.edit_profile_nomor_telepon_txt)).toContainText(await update_general_information_data.phone);
 }
 
-async InputEmptyStringInNameAndPhoneNumberField() {
+async inputEmptyStringInNameAndPhoneNumberField() {
     // Click edit button
     await this.page.click(this.informasi_umum_edit_button);
     // Assert popup header
@@ -104,7 +104,7 @@ async InputEmptyStringInNameAndPhoneNumberField() {
     await expect(this.page.locator(this.popup_error_message_nomor_telepon)).toContainText('Wajib diisi.');
 }
 
-async InputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField() {
+async inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField() {
     // Click edit button
     await this.page.click(this.informasi_umum_edit_button);
     // Assert popup header
@@ -118,12 +118,12 @@ async InputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField() {
     await expect(this.page.locator(this.popup_error_message_nomor_telepon)).toContainText('Min. 10 angka, boleh memakai “+” untuk karakter pertama.');
 }
 
-async ClickUbahEmailButton() {
+async clickUbahEmailButton() {
     // Click ubah email button
     await this.page.click(this.ubah_email_button);
 }
 
-async VerifyEmailSuccesUpdated(email) {
+async verifyEmailSuccesUpdated(email) {
     // Assert url
     await expect(this.page).toHaveURL(/.*\/edit-profil/);
     // Assert header
@@ -134,12 +134,12 @@ async VerifyEmailSuccesUpdated(email) {
     await expect(this.page.locator(this.password_user_text)).toBeVisible();
 }
 
-async ClickUbahPasswordButton() {
+async clickUbahPasswordButton() {
     // Click ubah password button
     await this.page.click(this.ubah_password_button);
 }
 
-async VerifyPasswordSuccesUpdated() {
+async verifyPasswordSuccesUpdated() {
     // Assert url
     await expect(this.page).toHaveURL(/.*\/edit-profil/);
     // Assert header
@@ -149,49 +149,10 @@ async VerifyPasswordSuccesUpdated() {
     await expect(this.page.locator(this.password_user_text)).toBeVisible();
 }
 
-async ClickLogoutButton() {
+async clickLogoutButton() {
     await this.page.click(this.keluar_button);
 }
 
 }
 
-const RandomName = async ()  => {
-    var randomName = "Random ";
-    var possible = "abcdefghijklmnopqrstuvwxyz";
-
-    for (var i = 0; i < 5; i++)
-    randomName += possible.charAt(Math.floor(Math.random() * possible.length));
-   return randomName;
-}
-
-const RegisterRandomName = async ()  => {
-    var randomName = "Reg name ";
-    var possible = "abcdefghijklmnopqrstuvwxyz";
-
-    for (var i = 0; i < 5; i++)
-    randomName += possible.charAt(Math.floor(Math.random() * possible.length));
-   return randomName;
-}
-
-const RandomPhoneNumber = async ()  => {
-    const phone_number = "+6281281"+Math.floor(100000 + Math.random() * 900000)+""
-    return phone_number;
-}
-
-const RandomEmail = async ()  => {
-    var randomEmail = '';
-    var characters       = 'abcdefghijklmnopqrstuvwxyz';
-    var charactersLength = characters.length;
-    for ( var i = 0; i < 5; i++ ) {
-      randomEmail += characters.charAt(Math.floor(Math.random() * charactersLength));
-    }
-    randomEmail = randomEmail + '@mail.com';
-   return randomEmail;
-}
-
-const RandomPassword = async ()  => {
-    const random_password = "23"+Math.random().toString(36).substring(4,9)+""
-    return random_password;
-}
-
-module.exports = {EditProfilePage, RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName};
+module.exports = {EditProfilePage};

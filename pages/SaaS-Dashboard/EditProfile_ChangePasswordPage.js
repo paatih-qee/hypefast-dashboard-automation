@@ -18,7 +18,7 @@ constructor(page) {
     this.kembali_ke_edit_profile_button = '[data-testid="edit-profile-change-password__button__back-to-edit-profile"]';
 }
 
-async SuccessUpdateNewPassword(password) {
+async successUpdateNewPassword(password) {
     // Assert url
     await expect(this.page).toHaveURL(/.*\/ubah-password/);
     // Assert header
@@ -35,7 +35,7 @@ async SuccessUpdateNewPassword(password) {
     await this.page.click(this.kembali_ke_edit_profile_button);
 }
 
-async InputInvalidPassword() {
+async inputInvalidPassword() {
     // Input empty string and assert
     await this.page.fill(this.kata_sandi_baru_field, '');
     await this.page.fill(this.konfirmasi_kata_sandi_baru_field, '');

@@ -65,9 +65,8 @@ async inputUnmatchPassword() {
     await expect(this.page.locator(this.Konfirmasi_Kata_Sandi_error_message)).toContainText('Belum sesuai dengan kata sandi');
 }
 
-async inputValidPassword() {
+async inputValidPassword(password) {
     //generate random password
-    const password = 'qwe' + (Math.floor(Math.random()*900) + 100);
     console.log(password);
     // form title
     await this.page.waitForSelector(this.reset_password_title_text);

@@ -15,14 +15,14 @@ constructor(page) {
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-prfile"]';
 }
 
-async ClickEditProfileMenu() {
+async clickEditProfileMenu() {
     // Click akunku menu
     await this.page.click(this.akunku_menu);
     // Click akunku menu
     await this.page.click(this.edit_profile_from_akunku_menu);
 }
 
-async VerifySuccessLogin() {
+async verifySuccessLogin() {
     await expect(this.page.locator(this.error_message_email_baru_field)).toBeVisible();
 }
 

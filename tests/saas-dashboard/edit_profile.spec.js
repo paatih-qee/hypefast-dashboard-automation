@@ -1,6 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/SaaS-Dashboard/SaaSDashboard');
-const random_string = require('../../pages/SaaS-Dashboard/EditProfilePage.js');
+const random_string = require('../../helper/randomizer_user_saas');
 const update_general_information_data = {name: random_string.RandomName(), phone: random_string.RandomPhoneNumber()};
 const update_to_old_general_information_data = {name: 'Verified Account Name', phone: '081281337728'};
 const register_data = {email: random_string.RandomEmail(), name: random_string.RegisterRandomName(), password: random_string.RandomPassword()};
@@ -29,9 +29,9 @@ test('@saas Edit Profile - User verify verified account on profile page', async 
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Verify verified icon email on edit profile page
-    await editProfilePage.VerifyVerifiedAccount();
+    await editProfilePage.verifyVerifiedAccount();
 });
 
 test('@saas Edit Profile - User verify unverified account on profile page', async ({page})=>
@@ -42,9 +42,9 @@ test('@saas Edit Profile - User verify unverified account on profile page', asyn
     // Login using unverified email
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
-    await editProfilePage.VerifyUnverifiedAccount();
+    await editProfilePage.verifyUnverifiedAccount();
 });
 
 test('@saas Edit Profile - User successfully update name & phone number', async ({page})=>
@@ -55,11 +55,11 @@ test('@saas Edit Profile - User successfully update name & phone number', async 
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Update / edit name and phone number until success
-    await editProfilePage.SucessUpdateNameAndPhoneNumber(update_general_information_data);
+    await editProfilePage.sucessUpdateNameAndPhoneNumber(update_general_information_data);
     // Update / edit name and phone number using old name and phone number
-    await editProfilePage.SucessUpdateNameAndPhoneNumber(update_to_old_general_information_data);
+    await editProfilePage.sucessUpdateNameAndPhoneNumber(update_to_old_general_information_data); // ambil dari env ?
 });
 
 test('@saas Edit Profile - User successfully update name & phone number using current name and phone number', async ({page})=>
@@ -70,9 +70,9 @@ test('@saas Edit Profile - User successfully update name & phone number using cu
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Update / edit name and phone number using current name and phone number
-    await editProfilePage.SucessUpdateNameAndPhoneNumber(update_to_old_general_information_data);
+    await editProfilePage.sucessUpdateNameAndPhoneNumber(update_to_old_general_information_data); // ambil dari env ?
 });
 
 test('@saas Edit Profile - User edit informasi umum then input empty string/value in the name and nomor telepon field', async ({page})=>
@@ -83,9 +83,9 @@ test('@saas Edit Profile - User edit informasi umum then input empty string/valu
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Input empty string when edit name and phone number
-    await editProfilePage.InputEmptyStringInNameAndPhoneNumberField();
+    await editProfilePage.inputEmptyStringInNameAndPhoneNumberField();
 });
 
 test('@saas Edit Profile - User edit informasi umum then input name less than 5 char in the name field and 10 char in the nomor telepon field', async ({page})=>
@@ -96,37 +96,37 @@ test('@saas Edit Profile - User edit informasi umum then input name less than 5 
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Input less then 5 char in name field and less then 10 char in phone number field
-    await editProfilePage.InputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField();
+    await editProfilePage.inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField();
 });
 
 test('@saas Edit Profile - User successfully edit email and login using old email and new email', async ({page})=>
-{   
+{
     // Go to register page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToRegisterPage();
     // Register using new data
-    await registerPage.RegisterDashboardSaas(register_data);
+    await registerPage.registerDashboardSaas(register_data);
     // Login using registered email and password
-    await loginPage.LoginSaasDashboard(register_data);
+    await loginPage.loginSaasDashboard(register_data); // disamain aja pake login certain user?
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Click ubah email button
-    await editProfilePage.ClickUbahEmailButton();
+    await editProfilePage.clickUbahEmailButton();
     // Update email using random email and verify email success updated
-    await editProfileChangeEmailPage.SuccessUpdateEmail(update_email_data);
+    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
     // Update email using random email and verify email success updated in edit profile page
-    await editProfilePage.VerifyEmailSuccesUpdated(update_email_data);
+    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
     // Change unverified to Verified account -> Menunggu step merubah unverified menjadi verified dari wahyu //
     // Click logout button
-    await editProfilePage.ClickLogoutButton();
+    await editProfilePage.clickLogoutButton();
     // login using old email and old password, should be failed to login
-    await loginPage.LoginSaasDashboardUsingOldEmailAndOldPassword(register_data);
+    await loginPage.loginSaasDashboardUsingOldEmailAndOldPassword(register_data); // disamain aja pake login certain user?
     // login using new email, should be success to login
-    await loginPage.LoginSaasDashboardUsingNewEmailAndOldPassword(update_email_data, register_data);
+    await loginPage.loginSaasDashboardUsingNewEmailAndOldPassword(update_email_data, register_data); // disamain aja pake login certain user?
     // Verify success login and redirect to home page
-    await homePage.VerifySuccessLogin();
+    await homePage.verifySuccessLogin();
 });
 
 test('@saas Edit Profile - User edit email using current email', async ({page})=>
@@ -137,15 +137,15 @@ test('@saas Edit Profile - User edit email using current email', async ({page})=
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Click ubah email button
-    await editProfilePage.ClickUbahEmailButton();
+    await editProfilePage.clickUbahEmailButton();
     // Update email using current email and verify email success updated
     await editProfileChangeEmailPage.SuccessUpdateEmail(process.env.SAAS_DASHBOARD_VERIFIED_USER_EMAIL);
     // Verify email success updated on profile page
-    await editProfilePage.VerifyEmailSuccesUpdated(process.env.SAAS_DASHBOARD_VERIFIED_USER_EMAIL);
+    await editProfilePage.verifyEmailSuccesUpdated(process.env.SAAS_DASHBOARD_VERIFIED_USER_EMAIL);
     // Click logout button
-    await editProfilePage.ClickLogoutButton();
+    await editProfilePage.clickLogoutButton();
     // Login using current email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
 });
@@ -158,11 +158,11 @@ test('@saas Edit Profile - User edit email using registered email', async ({page
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Click ubah email button
-    await editProfilePage.ClickUbahEmailButton();
+    await editProfilePage.clickUbahEmailButton();
     // Update email using current email and assert error message
-    await editProfileChangeEmailPage.UpdateEmailWithRegisteredEmail();
+    await editProfileChangeEmailPage.updateEmailWithRegisteredEmail();
 });
 
 test('@saas Edit Profile - User edit email using invalid email', async ({page})=>
@@ -173,11 +173,11 @@ test('@saas Edit Profile - User edit email using invalid email', async ({page})=
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Click ubah email button
-    await editProfilePage.ClickUbahEmailButton();
+    await editProfilePage.clickUbahEmailButton();
     // Update email using invalid email and empty string and assert error message
-    await editProfileChangeEmailPage.InputInvalidEmail();
+    await editProfileChangeEmailPage.inputInvalidEmail();
 });
 
 test('@saas Edit Profile - User edit email using new email and register using old email and new email', async ({page})=>
@@ -186,24 +186,24 @@ test('@saas Edit Profile - User edit email using new email and register using ol
     await landingPage.goToLandingpage();
     await landingPage.goToRegisterPage();
     // Register using new data
-    await registerPage.RegisterDashboardSaas(register_data);
+    await registerPage.registerDashboardSaas(register_data); // disamain aja pake register new user?
     // Login using registered email and password
-    await loginPage.LoginSaasDashboard(register_data);
+    await loginPage.loginSaasDashboard(register_data);
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Click ubah email button
-    await editProfilePage.ClickUbahEmailButton();
+    await editProfilePage.clickUbahEmailButton();
     // Update email using random email and verify email success updated
-    await editProfileChangeEmailPage.SuccessUpdateEmail(update_email_data);
+    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
     // Update email using random email and verify email success updated in edit profile page
-    await editProfilePage.VerifyEmailSuccesUpdated(update_email_data);
+    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
     // Change unverified to Verified account -> Menunggu step merubah unverified menjadi verified dari wahyu //
     // Click logout button
-    await editProfilePage.ClickLogoutButton();
+    await editProfilePage.clickLogoutButton();
     // Register using new email, should be failed to register
-    await registerPage.RegisterSaasDashboardUsingNewEmail(update_email_data);
+    await registerPage.registerSaasDashboardUsingNewEmail(update_email_data);
     // Register using old email, should be success to register
-    await registerPage.RegisterSaasDashboardUsingOldEmail(register_data);
+    await registerPage.registerSaasDashboardUsingOldEmail(register_data);
 });
 
 test('@saas Edit Profile - User successfully edit password and login using old password and new password', async ({page})=>
@@ -212,21 +212,21 @@ test('@saas Edit Profile - User successfully edit password and login using old p
     await landingPage.goToLandingpage();
     await landingPage.goToRegisterPage();
     // Register using new data
-    await registerPage.RegisterDashboardSaas(register_data);
+    await registerPage.registerDashboardSaas(register_data);
     // Login using registered email and password
-    await loginPage.LoginSaasDashboard(register_data);
+    await loginPage.loginSaasDashboard(register_data);
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Click ubah password button
-    await editProfilePage.ClickUbahPasswordButton();
+    await editProfilePage.clickUbahPasswordButton();
     // Update new password
-    await getChangePasswordPage.SuccessUpdateNewPassword(update_password_data);
+    await getChangePasswordPage.successUpdateNewPassword(update_password_data);
     // Click logout button
-    await editProfilePage.ClickLogoutButton();
+    await editProfilePage.clickLogoutButton();
     // Login using old password, should be failed to login
-    await loginPage.LoginSaasDashboardUsingOldPassword(register_data);
+    await loginPage.loginSaasDashboardUsingOldPassword(register_data);
     // login using new password, should be success to login
-    await loginPage.LoginSaasDashboardUsingNewPassword(register_data, update_password_data);
+    await loginPage.loginSaasDashboardUsingNewPassword(register_data, update_password_data);
 });
 
 test('@saas Edit Profile - User successfully edit password using current password', async ({page})=>
@@ -237,17 +237,17 @@ test('@saas Edit Profile - User successfully edit password using current passwor
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Click ubah password button
-    await editProfilePage.ClickUbahPasswordButton();
+    await editProfilePage.clickUbahPasswordButton();
     // Update new password using current password
-    await getChangePasswordPage.SuccessUpdateNewPassword(process.env.SAAS_DASHBOARD_VERIFIED_USER_PASSWORD);
+    await getChangePasswordPage.successUpdateNewPassword(process.env.SAAS_DASHBOARD_VERIFIED_USER_PASSWORD);
     // Click logout button
-    await editProfilePage.ClickLogoutButton();
+    await editProfilePage.clickLogoutButton();
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Verify verified icon email on edit profile page
-    await editProfilePage.VerifyVerifiedAccount();
+    await editProfilePage.verifyVerifiedAccount();
 });
 
 test('@saas Edit Profile - User edit password using invalid password', async ({page})=>
@@ -258,11 +258,11 @@ test('@saas Edit Profile - User edit password using invalid password', async ({p
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
-    await homePage.ClickEditProfileMenu();
+    await homePage.clickEditProfileMenu();
     // Click ubah password button
-    await editProfilePage.ClickUbahPasswordButton();
+    await editProfilePage.clickUbahPasswordButton();
     // Verify input invalid password
-    await editProfilePage.InputInvalidPassword();
+    await editProfilePage.inputInvalidPassword();
 });
 
 

@@ -17,7 +17,7 @@ constructor(page) {
     this.kembali_ke_edit_profile_button = '[data-testid="edit-profile-change-email__button__back-to-edit-profile"]';
 }
 
-async SuccessUpdateEmail(email) {
+async successUpdateEmail(email) {
     // Assert url
     await expect(this.page).toHaveURL(/.*\/ubah-email/);
     // Assert header
@@ -34,7 +34,7 @@ async SuccessUpdateEmail(email) {
     await this.page.click(this.kembali_ke_edit_profile_button);
 }
 
-async InputInvalidEmail() {
+async inputInvalidEmail() {
     // Input empty string and assert
     await this.page.fill(this.email_baru_field, '');
     await this.page.click(this.ubah_email_button);
@@ -46,7 +46,7 @@ async InputInvalidEmail() {
     await expect(this.page.locator(this.error_message_email_baru_field)).toContainText('Harap isi dengan format yang benar');
 }
 
-async UpdateEmailWithRegisteredEmail() {
+async updateEmailWithRegisteredEmail() {
     await this.page.fill(this.email_baru_field, 'ex: adi@hypefast.id');
     await this.page.click(this.ubah_email_button);
     await expect(this.page.locator(this.error_message_email_baru_field)).toContainText('Email sudah terdaftar.');

@@ -41,41 +41,6 @@ async goToRegisterPage() {
     await this.page.goto(pageUrl);
 }
 
-async validRegisterWithPhoneNumber() {
-    // fill registration form
-    await this.page.fill(this.nama_text_field, process.env.NAMA_SAAS_USER);
-    await this.page.fill(this.email_text_field, process.env.USER_EMAIL_REGISTER);
-    await this.page.fill(this.nomor_telepon_text_field, process.env.NOMER_TELEPON_SAAS);
-    await this.page.fill(this.kata_sandi_text_field, process.env.PASS_REGISTER);
-    await this.page.fill(this.konfirmasi_kata_sandi_text_field, process.env.PASS_REGISTER);
-    await this.page.click(this.daftar_sekarang_button);
-    // assert registration complete
-    await expect(this.page.locator(this.register_complete_title_text)).toContainText('Akunmu selesai dibuat!');
-    await expect(this.page.locator(this.register_complete_email_verification_sticky_box)).toBeVisible();
-    await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toContainText('Link verifikasi telah dikirim ke email.');
-    await expect(this.page.locator(this.register_complete_text)).toContainText('Sekarang, kamu bisa memulai menggunakan Ludex. Yuk, mulai eksplorasimu!');
-    // goes to homepage
-    await this.page.click(this.register_complete_lanjut_ke_dashboard_button);
-    await expect(this.page).toHaveURL('/.*homepage/');
-}
-
-async validRegisterWithoutPhoneNumber() {
-    // fill registration form
-    await this.page.fill(this.nama_text_field, process.env.NAMA_SAAS_USER);
-    await this.page.fill(this.email_text_field, process.env.USER_EMAIL_REGISTER);
-    await this.page.fill(this.kata_sandi_text_field, process.env.PASS_REGISTER);
-    await this.page.fill(this.konfirmasi_kata_sandi_text_field, process.env.PASS_REGISTER);
-    await this.page.click(this.daftar_sekarang_button);
-    // assert registration complete
-    await expect(this.page.locator(this.register_complete_title_text)).toContainText('Akunmu selesai dibuat!');
-    await expect(this.page.locator(this.register_complete_email_verification_sticky_box)).toBeVisible();
-    await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toContainText('Link verifikasi telah dikirim ke email.');
-    await expect(this.page.locator(this.register_complete_text)).toContainText('Sekarang, kamu bisa memulai menggunakan Ludex. Yuk, mulai eksplorasimu!');
-    // goes to homepage
-    await this.page.click(this.register_complete_lanjut_ke_dashboard_button);
-    await expect(this.page).toHaveURL('/.*homepage/');
-}
-
 async validateRegisterFormWithEmptyText() {
     // validate empty name text field
     await this.page.click(this.nama_text_field);
@@ -126,6 +91,29 @@ async validateRegisterFormWithInvalidFormat() {
     await expect(this.page.locator(this.Konfirmasi_Kata_Sandi_error_message)).toContainText('Belum sesuai dengan kata sandi');
 }
 
+async registerNewUserToSAASDashboard(user) {
+    // fill registration form
+    await this.page.click(this.nama_text_field);
+    await this.page.fill(this.nama_text_field, user.name);
+    await this.page.click(this.email_text_field);
+    await this.page.fill(this.email_text_field, user.email);
+    await this.page.click(this.nomor_telepon_text_field);
+    await this.page.fill(this.nomor_telepon_text_field, user.phone);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, user.password);
+    await this.page.click(this.konfirmasi_kata_sandi_text_field);
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, user.password);
+    await this.page.click(this.daftar_sekarang_button);
+    // assert registration complete
+    await expect(this.page.locator(this.register_complete_title_text)).toContainText('Akunmu selesai dibuat!');
+    await expect(this.page.locator(this.register_complete_email_verification_sticky_box)).toBeVisible();
+    await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toContainText('Link verifikasi telah dikirim ke email.');
+    await expect(this.page.locator(this.register_complete_text)).toContainText('Sekarang, kamu bisa memulai menggunakan Ludex. Yuk, mulai eksplorasimu!');
+    // goes to homepage
+    await this.page.click(this.register_complete_lanjut_ke_dashboard_button);
+    await expect(this.page).toHaveURL('/.*homepage/');
+}
+
 async goToHomeFromRegisterPage() {
     await this.page.click(this.home_menu);
     await expect(this.page).toHaveURL(/.*\//);
@@ -153,7 +141,7 @@ async goToSyaratdanKentuanPageFromRegisterPage(){
     await expect(this.page).toHaveURL(/.*\/tnc/);
 }
 
-async RegisterDashboardSaas(register_data) {
+async registerDashboardSaas(register_data) {
     // fill registration form
     await this.page.fill(this.nama_text_field, await register_data.name);
     await this.page.fill(this.email_text_field, await register_data.email);
@@ -170,7 +158,7 @@ async RegisterDashboardSaas(register_data) {
     await expect(this.page).toHaveURL('/.*homepage/');
 }
 
-async RegisterSaasDashboardUsingNewEmail(update_email_data) {
+async registerSaasDashboardUsingNewEmail(update_email_data) {
     // fill registration form
     await this.page.fill(this.nama_text_field, 'joni Lasna');
     await this.page.fill(this.email_text_field, await update_email_data);
@@ -181,7 +169,7 @@ async RegisterSaasDashboardUsingNewEmail(update_email_data) {
     await expect(this.page.locator(this.email_error_message)).toContainText('Email sudah terdaftar.');
 }
 
-async RegisterSaasDashboardUsingNewEmail(update_email_data) {
+async registerSaasDashboardUsingNewEmail(update_email_data) {
     // fill registration form
     await this.page.fill(this.nama_text_field, 'joni Lasna');
     await this.page.fill(this.email_text_field, await update_email_data);
@@ -192,7 +180,7 @@ async RegisterSaasDashboardUsingNewEmail(update_email_data) {
     await expect(this.page.locator(this.email_error_message)).toContainText('Email sudah terdaftar.');
 }
 
-async RegisterSaasDashboardUsingOldEmail(register_data) {
+async registerSaasDashboardUsingOldEmail(register_data) {
     // fill registration form
     await this.page.fill(this.nama_text_field, register_data.name);
     await this.page.fill(this.email_text_field, register_data.email);
@@ -208,8 +196,5 @@ async RegisterSaasDashboardUsingOldEmail(register_data) {
     await this.page.click(this.register_complete_lanjut_ke_dashboard_button);
     await expect(this.page).toHaveURL('/.*homepage/');
 }
-
-
-
 }
 module.exports = {RegisterPage};

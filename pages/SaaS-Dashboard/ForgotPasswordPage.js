@@ -36,20 +36,20 @@ async validateForgotPasswordForm() {
     await expect(this.page.locator(this.email_error_message)).toContainText('Email tidak terdaftar');
 }
 
-async inputEmailToResetPassword() {
+async inputEmailToResetPassword(email) {
     // validate form title
     await this.page.waitForSelector(this.forgot_password_title_text);
     await expect(this.page.locator(this.forgot_password_title_text)).toContainText('Lupa Kata Sandi');
     // input registered email
     await this.page.click(this.email_text_field);
-    await this.page.fill(this.email_text_field, "registered@example.com");
+    await this.page.fill(this.email_text_field, email);
     await this.page.click(this.kirim_instruksi_button);
     // popup instruksi terkirim
     await this.page.waitForSelector(this.popup_forgot_password_title_text);
     await expect(this.page.locator(this.popup_forgot_password_title_text)).toContainText('Instruksi Terkirim');
     await expect(this.page.locator(this.popup_forgot_password_subtitle_text)).toContainText('Kami telah mengirimkan instruksi untuk mengganti kata sandi ke email registered@example.com, cek kotak masuk dan juga spam-mu.');
     await this.page.click(this.popup_forgot_password_ok_button);
-    await expect(this.page).toHaveURL(/.*\/forgot-password/);
+    await expect(this.page).toHaveURL(/.*\/login/);
 }
 }
 module.exports = {ForgotPasswordPage};

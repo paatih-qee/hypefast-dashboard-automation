@@ -29,25 +29,25 @@ test.skip('@saas - Failed login to SAAS Dashboard', async ({page})=>
 
 test.skip('@saas - Go to Register page from Login page', async ({page})=>
 {
-    await registerPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPage();
 });
 
 test.skip('@saas - Go to Forgot Password page from Login page', async ({page})=>
 {
-    await registerPage.goToForgotPasswordFromLoginPage();
+    await loginPage.goToForgotPasswordFromLoginPage();
 });
 
 test.skip('@saas - Go to Landing page from Login page', async ({page})=>
 {
-    await registerPage.goToHomeFromLoginPage();
+    await loginPage.goToHomeFromLoginPage();
 });
 
 test.skip('@saas - Go to Events page from Login page', async ({page})=>
 {
-    await registerPage.goToEventsPageFromLoginPage();
+    await loginPage.goToEventsPageFromLoginPage();
 });
 
 test.skip('@saas - Go to Learning Center page from Login page', async ({page})=>
 {
-    await registerPage.goToLearningPageFromLoginPage();
+    await loginPage.goToLearningPageFromLoginPage();
 });

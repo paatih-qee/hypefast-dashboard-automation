@@ -41,8 +41,7 @@ async loginToMailtrap() {
     await expect(this.page).toHaveURL(/.*\/inboxes/);
 }
 
-async verifyEmail() {
-    const email = 'testautomation@email.com'
+async verifyEmail(email) {
     await this.loginToMailtrap();
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
@@ -54,8 +53,7 @@ async verifyEmail() {
     await frame.click(this.verifiy_email_button)
 }
 
-async resetPassword() {
-    const email = 'testautomation@email.com'
+async resetPassword(email) {
     await this.loginToMailtrap();
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
