@@ -39,6 +39,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-landing_page
+      name: 'E2E Test SaaS Landing Page'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - ms-playwright
+        - node
+      script:
+        - npx playwright test --grep @saas_landing --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &e2e-test-saas-dashboard
       name: 'E2E Test SaaS Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -62,6 +73,9 @@ pipelines:
       - parallel:
         - step: *e2e-test-marketing-dashboard
         - step: *e2e-test-so-dashboard
+    saas-automation-test:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-landing_page
 
 definitions:
   caches:

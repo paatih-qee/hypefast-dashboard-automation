@@ -1,20 +1,68 @@
 const {LandingPage} = require('./LandingPage');
-const {Register_Page} = require('./Register_Page');
+// const {RegisterPage} = require('./RegisterPage');
+// const {LoginPage} = require('./LoginPage');
+// const {EditProfilePage} = require('./EditProfilePage');
+// const {EditProfileChangeEmailPage} = require('./EditProfile_ChangeEmailPage');
+// const {EditProfileChangePasswordPage} = require('./EditProfile_ChangePasswordPage');
+// const {HomePage} = require('./HomePage');
+// const {ForgotPasswordPage} = require('./ForgotPasswordPage');
+// const {ResetPasswordPage} = require('./ResetPasswordPage');
+// const {MailtrapPage} = require('./MailtrapPage');
 
 
 class SaaSDashboard {
 constructor(page) {
     this.page = page;
     this.landingPage = new LandingPage(this.page);
-    this.registerPage = new Register_Page(this.page);
+    // this.registerPage = new RegisterPage(this.page);
+    // this.loginPage = new LoginPage(this.page);
+    // this.editProfilePage = new EditProfilePage(this.page);
+    // this.editProfile_changeEmailPage = new EditProfileChangeEmailPage(this.page);
+    // this.editProfile_changePasswordPage = new EditProfileChangePasswordPage(this.page);
+    // this.homePage = new HomePage(this.page);
+    // this.forgotPasswordPage = new ForgotPasswordPage(this.page);
+    // this.resetPasswordPage = new ResetPasswordPage(this.page);
+    // this.mailtrapPage = new MailtrapPage(this.page)
 }
 
 getLandingPage(){
     return this.landingPage;
 }
-getRegisterPage(){
-    return this.registerPage;
-}
 
+// getHomePage(){
+//     return this.homePage;
+// }
+
+// getRegisterPage(){
+//     return this.registerPage;
+// }
+
+// getEditProfilePage() {
+//     return this.editProfilePage;
+// }
+
+// getLoginPage(){
+//     return this.loginPage;
+// }
+
+// getChangeEmailPage() {
+//     return this.editProfile_changeEmailPage;
+// }
+
+// getChangePasswordPage() {
+//     return this.editProfile_changePasswordPage;
+// }
+
+// getForgotPasswordPage(){
+//     return this.forgotPasswordPage;
+// }
+
+// getResetPasswordPage(){
+//     return this.resetPasswordPage;
+// }
+
+// getMailtrapePage(){
+//     return this.mailtrapPage;
+// }
 }
 module.exports = {SaaSDashboard}
