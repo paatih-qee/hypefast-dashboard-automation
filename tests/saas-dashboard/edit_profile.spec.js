@@ -59,7 +59,7 @@ test('@saas Edit Profile - User successfully update name & phone number', async 
     // Update / edit name and phone number until success
     await editProfilePage.sucessUpdateNameAndPhoneNumber(update_general_information_data);
     // Update / edit name and phone number using old name and phone number
-    await editProfilePage.sucessUpdateNameAndPhoneNumber(update_to_old_general_information_data); // ambil dari env ?
+    await editProfilePage.sucessUpdateNameAndPhoneNumber(update_to_old_general_information_data);
 });
 
 test('@saas Edit Profile - User successfully update name & phone number using current name and phone number', async ({page})=>
@@ -72,7 +72,7 @@ test('@saas Edit Profile - User successfully update name & phone number using cu
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Update / edit name and phone number using current name and phone number
-    await editProfilePage.sucessUpdateNameAndPhoneNumber(update_to_old_general_information_data); // ambil dari env ?
+    await editProfilePage.sucessUpdateNameAndPhoneNumber(update_to_old_general_information_data);
 });
 
 test('@saas Edit Profile - User edit informasi umum then input empty string/value in the name and nomor telepon field', async ({page})=>

@@ -12,7 +12,7 @@ constructor(page) {
     this.login_button = '[value = "Log In"]';
     // Sandbox - Inbox
     this.inbox_menu = '[data-test-id="Inboxes"]';
-    this.inbox_name_link = '.inbox_name';
+    this.inbox_name_link = 'a[href="/inboxes/1828798/messages"]';
     this.search_field = '[name="quick_filter"]';
     this.message_list = '[data-test-id="messages_list"] > ul >li'
     this.to_email_list = '.to_email';
@@ -26,7 +26,7 @@ constructor(page) {
 }
 
 async loginToMailtrap() {
-    await this.page.goto(url);
+    await this.page.goto(this.url);
     await this.page.waitForSelector(this.email_text_field);
     // input email
     await this.page.click(this.email_text_field);
@@ -66,7 +66,7 @@ async resetPassword(email) {
 }
 
 async searchEmailonInbox(email) {
-    await this.page.click(this.inbox_menu);
+    await this.page.click(this.inbox_name_link);
     await this.page.click(this.search_field);
     await this.page.fill(this.search_field, email);
     await this.page.locator(this.search_field).press('Enter');

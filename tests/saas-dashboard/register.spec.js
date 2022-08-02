@@ -18,6 +18,8 @@ test.beforeEach(async({page}, testInfo)=>
 test.skip('@saas - User success register with phone number data', async ({page})=>
 {
     await registerPage.registerNewUserToSAASDashboard(new_user1);
+    // logout
+    // login
 });
 
 test.skip('@saas - User success register without phone number data', async ({page})=>

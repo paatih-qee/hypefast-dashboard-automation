@@ -13,6 +13,7 @@ test.beforeEach(async({page}, testInfo)=>
 test.skip('@saas - Valid Login as verified user SAAS Dashboard', async ({page})=>
 {
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // cek avatar initial
 });
 
 test.skip('@saas - Valid Login as a unverified user SAAS Dashboard', async ({page})=>

@@ -61,7 +61,7 @@ getResetPasswordPage(){
     return this.resetPasswordPage;
 }
 
-getMailtrapePage(){
+getMailtrapPage(){
     return this.mailtrapPage;
 }
 }
