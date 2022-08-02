@@ -68,11 +68,18 @@ pipelines:
       - step: *build-test
       - step: *lint
   custom:
-    automation-test:
+    all-automation-test:
       - step: *install-dependencies
       - parallel:
         - step: *e2e-test-marketing-dashboard
         - step: *e2e-test-so-dashboard
+        - step: *e2e-test-saas-landing_page
+    marketing-automation-test:
+      - step: *install-dependencies
+      - step: *e2e-test-marketing-dashboard
+    sales-ops-automation-test:
+      - step: *install-dependencies
+      - step: *e2e-test-so-dashboard
     saas-automation-test:
       - step: *install-dependencies
       - step: *e2e-test-saas-landing_page
