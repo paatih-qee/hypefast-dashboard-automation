@@ -18,6 +18,7 @@ test('@marketing @createDiscount - Duplicate Discount Page Check', async ({page}
 {
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
+    test.slow();
     await duplicateDiscountPage.DuplicateDiscountShopee();
 });
 
@@ -26,6 +27,7 @@ test('@marketing @createDiscount - Duplicate Shopee Discount with different prod
     //qb-299 , qb-140
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
+    test.slow();
     await duplicateDiscountPage.DuplicateDiscountShopeeAddAndRemoveProduct();
 });
 
