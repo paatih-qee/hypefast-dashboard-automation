@@ -41,9 +41,9 @@ async loginToMailtrap() {
     await expect(this.page).toHaveURL(/.*\/inboxes/);
 }
 
-async verifyEmail(email) {
+async verifyEmail(data) {
     await this.loginToMailtrap();
-    await this.searchEmailonInbox(email);
+    await this.searchEmailonInbox(await data.email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
     await this.page.click(this.html_tab);

@@ -24,7 +24,7 @@ async successUpdateEmail(email) {
     await expect(this.page.locator(this.header_ubah_email_text)).toContainText('Ubah Email');
     await expect(this.page.locator(this.header_masukkan_email_baru_text)).toContainText('Masukkan Email Baru');
     // Input new email
-    await this.page.fill(this.email_baru_field, email);
+    await this.page.fill(this.email_baru_field, await email);
     await this.page.click(this.ubah_email_button);
     //Assert success edit email
     await expect(this.page.locator(this.success_message_notif_text)).toContainText('Email Berhasil Diubah!');
