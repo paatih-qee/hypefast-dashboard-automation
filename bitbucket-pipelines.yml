@@ -28,6 +28,36 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-marketing-dashboard-voucher
+      name: 'E2E Marketing Dashboard : Voucher Creation'
+      caches:
+        - ms-playwright
+        - node
+      script:
+        - npx playwright test --grep @createVoucher --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-marketing-dashboard-discount
+      name: 'E2E Marketing Dashboard : Discount Creation'
+      caches:
+        - ms-playwright
+        - node
+      script:
+        - npx playwright test --grep @createDiscount --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-marketing-dashboard-non-promotion
+      name: 'E2E Marketing Dashboard : Non Promotion'
+      caches:
+        - ms-playwright
+        - node
+      script:
+        - npx playwright test --grep @nonTransaction --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &e2e-test-so-dashboard
       name: 'E2E Test Sales Ops Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -76,7 +106,10 @@ pipelines:
         - step: *e2e-test-saas-landing_page
     marketing-automation-test:
       - step: *install-dependencies
-      - step: *e2e-test-marketing-dashboard
+      - parallel:
+        - step: *e2e-test-marketing-dashboard-voucher
+        - step: *e2e-test-marketing-dashboard-discount
+        - step: *e2e-test-marketing-dashboard-non-promotion
     sales-ops-automation-test:
       - step: *install-dependencies
       - step: *e2e-test-so-dashboard
