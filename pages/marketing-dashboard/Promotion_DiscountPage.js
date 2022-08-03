@@ -130,8 +130,8 @@ async DeleteDiscount(set_discount){
     await this.page.click(this.confirm_delete_delete_button);
 
     //validate empty data
-    await this.page.click(this.voucher_submenu);
-    await this.page.click(this.discount_submenu);
+    //await this.page.click(this.voucher_submenu);
+    //await this.page.click(this.discount_submenu);
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,set_discount);
     await this.ClickSearchButton();

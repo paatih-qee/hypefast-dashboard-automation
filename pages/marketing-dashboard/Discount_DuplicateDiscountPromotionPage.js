@@ -157,15 +157,11 @@ constructor(page) {
 
 }
 
-
 async DuplicateDiscountShopee(){
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,"shopee manual 0208");
-    await this.page.click(this.search_button);
+    await this.page.fill(this.search_keyword_input,"manual shopee 0308");
+    await this.ClickSearchButton();
     await this.page.click(this.first_discount_list_view_duplicate);
-
-    var set_discount_name = await RandomDiscountName();
-    await this.page.fill(this.discount_name,set_discount_name);
 
     // choose start time
     await this.page.click(this.start_time);
@@ -178,6 +174,10 @@ async DuplicateDiscountShopee(){
     await this.page.click(this.end_calendar_next_arrow);
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
+
+    //change promotion name
+    var set_discount_name = await RandomDiscountName();
+    await this.page.fill(this.discount_name,set_discount_name);
 
     await this.page.click(this.expand_list);
     //tambahkan tc verifikasi data dari hasil duplicate
@@ -212,10 +212,9 @@ async DuplicateDiscountShopee(){
 
 async DuplicateDiscountShopeeAddAndRemoveProduct(){
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
-    await this.page.fill(this.search_keyword_input,"shopee manual duplicate 2807");
+    await this.page.fill(this.search_keyword_input,"manual shopee 0308");
     await this.ClickSearchButton();
     await this.page.click(this.first_discount_list_view_duplicate);
-    await this.page.fill(this.discount_name,"shopee automation duplicate");
 
     // choose start time
     await this.page.click(this.start_time);
@@ -229,22 +228,25 @@ async DuplicateDiscountShopeeAddAndRemoveProduct(){
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
 
+    //change promotion name
+    await this.page.fill(this.discount_name,"shopee automation duplicate");
+
     //await this.page.click(this.expand_list);
     await this.page.click(this.expand_list);
-    await expect(this.page.locator(this.first_expanded_list_name)).toContainText("auto wadah pensil");
-    await expect(this.page.locator(this.first_expanded_discounted_price_field)).toHaveValue("3600");
+    await expect(this.page.locator(this.first_expanded_list_name)).toContainText("Auto Product Create 1");
+    await expect(this.page.locator(this.first_expanded_discounted_price_field)).toHaveValue("4500");
     await expect(this.page.locator(this.first_expanded_discount_field)).toHaveValue("10");
     await this.page.click(this.expand_list);
 
     await this.page.click(this.expand_list_second);
-    await expect(this.page.locator(this.second_expanded_list_name)).toContainText("auto hanger multifungsi");
-    await expect(this.page.locator(this.second_expanded_discounted_price_field)).toHaveValue("4500");
+    await expect(this.page.locator(this.second_expanded_list_name)).toContainText("Auto Product Create 2");
+    await expect(this.page.locator(this.second_expanded_discounted_price_field)).toHaveValue("5400");
     await expect(this.page.locator(this.second_expanded_discount_field)).toHaveValue("10");
     await this.page.click(this.expand_list_second);
 
     await this.page.click(this.expand_list_third);
-    await expect(this.page.locator(this.third_expanded_list_name)).toContainText("auto gagang pintu");
-    await expect(this.page.locator(this.third_expanded_discounted_price_field)).toHaveValue("4500");
+    await expect(this.page.locator(this.third_expanded_list_name)).toContainText("Auto Product Create 3");
+    await expect(this.page.locator(this.third_expanded_discounted_price_field)).toHaveValue("4950");
     await expect(this.page.locator(this.third_expanded_discount_field)).toHaveValue("10");
     await this.page.click(this.third_expand_remove_button);
 
@@ -265,7 +267,7 @@ async DuplicateDiscountShopeeAddAndRemoveProduct(){
     await this.page.fill(this.stock_promotion_stock_field, "7");
     await this.page.click(this.update_button);
     await this.page.click(this.expand_list);
-    await expect(this.page.locator(this.first_expanded_list_name)).toContainText("auto wadah pensil");
+    await expect(this.page.locator(this.first_expanded_list_name)).toContainText("Auto Product Create 1");
     await expect(this.page.locator(this.first_expanded_discounted_price_field)).toHaveValue("1800");
     await expect(this.page.locator(this.first_expanded_promotion_stock_field)).toHaveValue("7");
     await this.page.click(this.expand_list);
@@ -284,13 +286,13 @@ async DuplicateDiscountShopeeAddAndRemoveProduct(){
     await this.page.click(this.first_discount_list_view_edit);
 
     await this.page.click(this.expand_list);
-    await expect(this.page.locator(this.first_expanded_list_name)).toContainText("auto wadah pensil");
+    await expect(this.page.locator(this.first_expanded_list_name)).toContainText("Auto Product Create 1");
     await expect(this.page.locator(this.first_expanded_discounted_price_field)).toHaveValue("1800");
     await expect(this.page.locator(this.first_expanded_promotion_stock_field)).toHaveValue("7");
     await this.page.click(this.expand_list);
 
     await this.page.click(this.expand_list_second);
-    await expect(this.page.locator(this.second_expanded_list_name)).toContainText("auto hanger multifungsi");
+    await expect(this.page.locator(this.second_expanded_list_name)).toContainText("Auto Product Create 2");
     await expect(this.page.locator(this.second_expanded_discounted_price_field)).toHaveValue("1800");
     await expect(this.page.locator(this.second_expanded_promotion_stock_field)).toHaveValue("7");
     await this.page.click(this.expand_list_second);
@@ -326,7 +328,6 @@ async VerifyOverlappedfDuplicateDiscountShopee(){
     var discount_name = await RandomDiscountName();
     await this.page.click(this.channel_droplist_icon);
     await this.page.click(this.shopee);
-    await this.page.fill(this.discount_name,discount_name);
 
     // choose start time
     await this.page.click(this.start_time);
@@ -339,6 +340,9 @@ async VerifyOverlappedfDuplicateDiscountShopee(){
     await this.page.click(this.end_calendar_next_arrow);
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
+
+    //change promotion name
+    await this.page.fill(this.discount_name,discount_name);
 
     await this.page.click(this.add_products_button);
     await this.page.fill(this.search_field_popup_add_products, "auto hanger multifungsi");
@@ -368,7 +372,7 @@ async VerifyOverlappedfDuplicateDiscountShopee(){
 
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,discount_name);
-    await this.page.click(this.search_button);
+    await this.ClickSearchButton();
     await this.page.click(this.first_discount_list_view_duplicate);
     await this.page.fill(this.discount_name,"shopee overlaped duplicate");
 
@@ -413,9 +417,8 @@ async VerifyOverlappedfDuplicateDiscountShopee(){
 async DuplicateDiscountMultiChannelAddAndRemoveProduct(){
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,"multi duplicate 2807");
-    await this.page.click(this.search_button);
+    await this.ClickSearchButton();
     await this.page.click(this.first_discount_list_view_duplicate);
-    await this.page.fill(this.discount_name,"multi automation duplicate");
 
     // choose start time
     await this.page.click(this.start_time);
@@ -428,6 +431,9 @@ async DuplicateDiscountMultiChannelAddAndRemoveProduct(){
     await this.page.click(this.end_calendar_next_arrow);
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
+
+    //change promotion name
+    await this.page.fill(this.discount_name,"multi automation duplicate");
 
     //await this.page.click(this.expand_list);
     await this.page.click(this.expanded_list_product+">> nth=0");
@@ -487,7 +493,7 @@ async DuplicateDiscountMultiChannelAddAndRemoveProduct(){
     await this.page.click(this.voucher_submenu);
     await this.page.click(this.discount_submenu);
     await this.page.fill(this.search_keyword_input,"multi automation duplicate");
-    await this.page.click(this.search_button);
+    await this.ClickSearchButton();
     await this.page.click(this.first_discount_list_view_edit);
 
     await this.page.click(this.expand_list+">> nth=0");
@@ -527,9 +533,8 @@ async DuplicateDiscountMultiChannelAddAndRemoveProduct(){
 async DuplicateDiscountTokpedAndRemoveProduct(){
     await expect(this.page.locator(this.header_discount_page)).toContainText("Discount");
     await this.page.fill(this.search_keyword_input,"Tokped manual duplicated 2807");
-    await this.page.click(this.search_button);
+    await this.ClickSearchButton();
     await this.page.click(this.first_discount_list_view_duplicate);
-    await this.page.fill(this.discount_name,"tokped automation duplicate");
 
     // choose start time
     await this.page.click(this.start_time);
@@ -542,6 +547,9 @@ async DuplicateDiscountTokpedAndRemoveProduct(){
     await this.page.click(this.end_calendar_next_arrow);
     await this.page.click(this.end_calendar_pick);
     await this.page.click(this.end_calendar_time);
+
+    //change promotion name
+    await this.page.fill(this.discount_name,"tokped automation duplicate");
 
     //verify detail prodcuts from previous discount
     await this.page.click(this.expanded_list_product+">> nth=0");
@@ -588,7 +596,7 @@ async DuplicateDiscountTokpedAndRemoveProduct(){
     await this.page.click(this.voucher_submenu);
     await this.page.click(this.discount_submenu);
     await this.page.fill(this.search_keyword_input,"tokped automation duplicate");
-    await this.page.click(this.search_button);
+    await this.ClickSearchButton();
     await this.page.click(this.first_discount_list_view_edit);
     await this.page.click(this.expand_list+">> nth=0");
     await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto frame kacamata");

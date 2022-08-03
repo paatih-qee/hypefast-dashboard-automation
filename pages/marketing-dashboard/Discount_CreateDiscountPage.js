@@ -237,7 +237,7 @@ async CreateDiscountforAllMPWithDiscountPrice(set_discount){
     await this.page.click(this.add_products_button);
     //casesnya base on search buat milih multiple prodak list
     //pilih prodak pertama
-    await this.page.fill(this.search_field_popup_add_products,"Product B Reclays UAT");
+    await this.page.fill(this.search_field_popup_add_products,"Auto All mp B");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
@@ -250,7 +250,7 @@ async CreateDiscountforAllMPWithDiscountPrice(set_discount){
     var Price_base_toped_first_bundle_product = price_base_list_first_product_popup_add_product.substring(11,20);
 
     //pilih prodak kedua
-    await this.page.fill(this.search_field_popup_add_products,"Product A Reclays UAT");
+    await this.page.fill(this.search_field_popup_add_products,"Auto All mp A");
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
@@ -301,23 +301,23 @@ async CreateDiscountforAllMPWithDiscountPrice(set_discount){
     await expect(this.page.locator(this.discount_price_text_first_bundle_firstProduct)).toHaveText("Rp50.000 - Rp50.000");
     await expect(this.page.locator(this.discount_price_text_scond_bundle_firstProduct)).toHaveText("Rp50.000 - Rp50.000");
     //validasi nama prodak
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("Product B Reclays UAT");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("Product A Reclays UAT");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("Auto All mp B");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("Auto All mp A");
     //validasi nama prodak yang di pilih sama dengan hasil di search list
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("Product B Reclays UAT");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=1")).toHaveText("Product B Reclays UAT");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("Product A Reclays UAT");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=3")).toHaveText("Product A Reclays UAT");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("Auto All mp B");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=1")).toHaveText("Auto All mp B");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("Auto All mp A");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=3")).toHaveText("Auto All mp A");
 
     //check base price popup vs detail list
     //first budle
     await this.page.click(this.expand_list);
     //validasi product name
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("Product B Reclays UAT");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=1")).toHaveText("Product B Reclays UAT");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=0")).toHaveText("Auto All mp B");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=1")).toHaveText("Auto All mp B");
     // validasi varian name
-    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=0")).toHaveText("Product B Reclays UAT");
-    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=1")).toHaveText("Product B Reclays UAT");
+    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=0")).toHaveText("Auto All mp B");
+    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=1")).toHaveText("Auto All mp B");
     //validasi base price
     var first_original_price_bundle1 = await this.page.textContent(this.original_price+">> nth=0");
     expect(first_original_price_bundle1).toEqual(Price_base_shoopy_first_bundle_product);
@@ -326,11 +326,11 @@ async CreateDiscountforAllMPWithDiscountPrice(set_discount){
     //scond bundle
     await this.page.click(this.expand_scond_list);
     // validasi product name
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("Product A Reclays UAT");
-    await expect(this.page.locator(this.discoun_form_product_name+">> nth=3")).toHaveText("Product A Reclays UAT");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=2")).toHaveText("Auto All mp A");
+    await expect(this.page.locator(this.discoun_form_product_name+">> nth=3")).toHaveText("Auto All mp A");
     // validasi varian name
-    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=2")).toHaveText("Product A Reclays UAT");
-    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=3")).toHaveText("Product A Reclays UAT");
+    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=2")).toHaveText("Auto All mp A");
+    await expect(this.page.locator(this.discount_form_produt_varian_name+">> nth=3")).toHaveText("Auto All mp A");
     //validasi base price
     var first_original_price_bundle2 = await this.page.textContent(this.original_price+">> nth=2");
     expect(first_original_price_bundle2).toEqual(Price_base_shoopy_scond_bundle_product);
@@ -368,6 +368,9 @@ async CreateDiscountforAllMPWithDiscount(set_discount){
     await this.page.click(this.end_calendar_time);
     await this.page.click(this.add_products_button);
     //pilih prodak yang pertama
+    await this.page.fill(this.search_field_popup_add_products,"Auto All mp B");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
     await this.page.click(this.confirm_button_popup_add_products);
 
