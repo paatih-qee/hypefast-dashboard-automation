@@ -90,6 +90,17 @@ test('@marketing @createVoucher - Promotion - Create new shop voucher with coins
     await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await voucher_name);
 });
 
+test('@marketing @createVoucher - Promotion - Create new shop voucher with set display voucher early', async ({page})=>
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateShopVoucherWithSetDisplayVoucherEarly(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchShopVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.VerifyCreateShopVoucherWithCoinsCashbackByPercentageAndSetMaximumCappedAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await voucher_name);
+});
+
 test('@marketing @createVoucher - Promotion - Create new product voucher with discount by percentage and no limit discount price', async ({page})=>
 {
     // QB-61
@@ -144,6 +155,17 @@ test('@marketing @createVoucher - Promotion - Create new product voucher with co
     await voucherCreateVoucherPage.CreateProductVoucherWithCoinsCashbackByPercentageAndSetMaximumCappedAmount(await voucher_name, await voucher_code);
     await promotionVoucherPage.SearchProductVoucherAndClickEdit(await voucher_name);
     await editCreateVoucherPage.VerifyCreateProductVoucherWithCoinsCashbackByPercentageAndSetMaximumCappedAmount(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await voucher_name);
+});
+
+test('@marketing @createVoucher - Promotion - Create new product voucher with set display voucher early', async ({page})=>
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateProductVoucherWithDisplayVoucherEarly(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.VerifyProductVoucherWithDisplayVoucherEarly(await voucher_name, await voucher_code);
     await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await voucher_name);
 });
 

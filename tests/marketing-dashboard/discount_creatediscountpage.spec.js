@@ -48,6 +48,7 @@ test('@marketing @createDiscount - Create discount all MP with discount percent'
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
+    test.slow();
     await createDiscountPage.CreateDiscountforAllMPWithDiscount(await set_discount);
     await promotionDiscountPage.DeleteDiscount(await set_discount);
 })

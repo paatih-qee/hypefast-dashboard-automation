@@ -96,7 +96,7 @@ async EditPageCheck() {
 async EditEndedDiscount() {
     //search for ended discount and click edit
     await this.page.fill(this.search_keyword_input,"shopee manual duplicate 2807");
-    await this.page.click(this.search_button);
+    await this.ClickSearchButton();
     await this.page.click(this.first_discount_list_view_edit);
 
     //validate edit page
@@ -106,7 +106,7 @@ async EditEndedDiscount() {
     //click confirm and validate the error
     await this.page.click(this.confirm_button);
     await this.page.click(this.confirm_create_popup_confirm_button);
-    await expect(this.page.locator(this.error_popup_notification)).toContainText("can not edit discount with status other than upcoming");
+    await expect(this.page.locator(this.error_popup_notification)).toContainText("The end discount cannot be updated or deleted.");
 
 }
 
@@ -364,6 +364,11 @@ async EditMultiRemoveAllTokped(set_discount){
     await expect(this.page.locator(this.success_discount_creation)).toContainText("Update discount success!");
 }
 
+async ClickSearchButton() {
+    await this.page.click(this.search_button);
+    await this.page.click(this.search_button);
+    await this.page.click(this.search_button);
+}
 
 }
 module.exports = {Discount_EditDiscountPage};

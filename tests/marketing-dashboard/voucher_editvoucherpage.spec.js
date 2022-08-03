@@ -45,6 +45,19 @@ test('@marketing @marketing-Promotion - Edit shop voucher with discount by fix a
     await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await edit_voucher_name);
 });
 
+test('@marketing @marketing-Promotion - Edit shop voucher with display voucher early', async ({page})=> 
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateShopVoucherWithSetDisplayVoucherEarly(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchShopVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.EditShopVoucherWithSetDisplayVoucherEarly(await voucher_name, await edit_voucher_name);
+    await promotionVoucherPage.SearchShopVoucherAndClickEdit(await edit_voucher_name);
+    await editCreateVoucherPage.VerifyEditShopVoucherWithSetDisplayVoucherEarly(await edit_voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await edit_voucher_name);
+});
+
 test('@marketing @marketing-Promotion - Edit product voucher with discount by percentage and no limit discount price', async ({page})=> 
 {
     await loginPage.LoginSucces();
@@ -68,5 +81,18 @@ test('@marketing @marketing-Promotion - Edit product voucher with discount by fi
     await editCreateVoucherPage.EditProductVoucherWithDiscountByFixAmount(await voucher_name, await edit_voucher_name);
     await promotionVoucherPage.SearchProductVoucherAndClickEdit(await edit_voucher_name);
     await editCreateVoucherPage.VerifyEditProductVoucherWithDiscountByFixAmount(await edit_voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await edit_voucher_name);
+});
+
+test('@marketing @marketing-Promotion - Edit product voucher with display voucher early', async ({page})=> 
+{
+    await loginPage.LoginSucces();
+    await homePage.GoToVoucherSubmenu();
+    await promotionVoucherPage.GoToCreateVoucher();
+    await voucherCreateVoucherPage.CreateProductVoucherWithDisplayVoucherEarly(await voucher_name, await voucher_code);
+    await promotionVoucherPage.SearchProductVoucherAndClickEdit(await voucher_name);
+    await editCreateVoucherPage.EditProductVoucherWithDisplayVoucherEarly(await voucher_name, await edit_voucher_name);
+    await promotionVoucherPage.SearchProductVoucherAndClickEdit(await edit_voucher_name);
+    await editCreateVoucherPage.VerifyEditProductVoucherWithDisplayVoucherEarly(await edit_voucher_name, await voucher_code);
     await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await edit_voucher_name);
 });

@@ -86,6 +86,26 @@ async EditShopVoucherWithDiscountByFixAmount(old_voucher_name, edit_voucher_name
     await this.page.click(this.confirm_button);
 }
 
+async EditShopVoucherWithSetDisplayVoucherEarly(old_voucher_name, edit_voucher_name) {
+    // Assert header
+    await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
+
+    // Update voucher name
+    await this.page.waitForSelector(`//input[@value="${old_voucher_name}"]`);
+    await this.page.fill(this.voucher_name_field, edit_voucher_name);
+
+    // Update discount amount
+    await this.page.fill(this.discount_amount, '6');
+
+    // Set maximum capped amount
+    await this.page.fill(this.maximum_discount_amount_field, '60000');
+
+    // Update min basket price & quantity and click confirm button
+    await this.page.fill(this.minimum_basket_price_field, '1000000');
+    await this.page.fill(this.usage_quantity_field, '7');
+    await this.page.click(this.confirm_button);
+}
+
 async EditProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(old_voucher_name, edit_voucher_name) {
     // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
@@ -136,6 +156,48 @@ async EditProductVoucherWithDiscountByFixAmount(old_voucher_name, edit_voucher_n
 
     // Choose discount type and by fix amount
     await this.page.fill(this.discount_amount, '1000');
+
+    // Update min basket price & quantity
+    await this.page.fill(this.minimum_basket_price_field, '1000000');
+    await this.page.fill(this.usage_quantity_field, '2');
+
+    // Delete previous product
+    await this.page.click(this.delete_button);
+
+    // Add new product after previous product deleted
+    await this.page.click(this.add_product_button);
+        
+    // Popup select product - get product detail
+    const get_product_name = await this.page.textContent(this.popup_product_name_second_list);
+    const get_product_price = await this.page.textContent(this.popup_product_price_second_list);
+    const get_product_stock = await this.page.textContent(this.popup_product_stock_second_list);
+    await this.page.click(this.popup_checklist_second_list);
+
+    // Click popup add product confirm button 
+    await this.page.click(this.popup_confirm_button);
+        
+    // Assert new product that has been added
+    await expect(this.page.locator(this.list_product_name)).toContainText(get_product_name);
+    await expect(this.page.locator(this.list_product_price)).toContainText(get_product_price);
+    await expect(this.page.locator(this.list_product_stock)).toContainText(get_product_stock);
+
+    // Click confirm button 
+    await this.page.click(this.confirm_button);
+}
+
+async EditProductVoucherWithDisplayVoucherEarly(old_voucher_name, edit_voucher_name) {
+    // Assert header
+    await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
+        
+    // Update voucher name
+    await this.page.waitForSelector(`//input[@value="${old_voucher_name}"]`);
+    await this.page.fill(this.voucher_name_field, edit_voucher_name);
+
+    // Update coins cashback amount
+    await this.page.fill(this.discount_amount, '3');
+
+    // Set maximum capped amount
+    await this.page.fill(this.maximum_discount_amount_field, '30000');
 
     // Update min basket price & quantity
     await this.page.fill(this.minimum_basket_price_field, '1000000');
@@ -370,6 +432,50 @@ async VerifyCreateShopVoucherWithCoinsCashbackByPercentageAndSetMaximumCappedAmo
     await this.page.click(this.popup_attention_confirm_button);
 }
 
+async VerifyCreateShopVoucherAndSetDisplayVoucherEarly(voucher_name, voucher_code) {
+    // Assert header
+    await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
+
+    // Assert voucher name
+    await this.page.waitForSelector(`//input[@value="${voucher_name}"]`);
+    const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
+    expect(get_voucher_name_value).toBe(voucher_name);
+
+    // Assert voucher code
+    const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
+    expect(get_voucher_code_value).toBe(voucher_code);
+
+    // Assert reward type option radio button
+    await expect(this.page.locator(this.reward_type_coins_cashback_active)).toBeVisible();
+
+    // Assert discount type
+    const get_discount_type = await this.page.textContent(this.discount_type);
+    expect(get_discount_type).toBe('By Percentage');
+
+    // Assert discount amount
+    const get_discount_amount_value = await this.page.inputValue(this.discount_amount);
+    expect(get_discount_amount_value).toBe('10');
+
+    // Assert maximum discount price option radio button
+    await expect(this.page.locator(this.maximum_discount_price_set_amount_active)).toBeVisible();
+
+    // Assert maximum discount amount
+    const get_maximum_discount_amount = await this.page.inputValue(this.maximum_discount_amount_field);
+    expect(get_maximum_discount_amount).toBe('10000');
+
+    // Assert minimum basket price
+    const get_minimum_basket_price_value = await this.page.inputValue(this.minimum_basket_price_field);
+    expect(get_minimum_basket_price_value).toBe('100000');
+
+    // Assert usage quantity
+    const get_usage_quantity_value = await this.page.inputValue(this.usage_quantity_field);
+    expect(get_usage_quantity_value).toBe('3');
+
+    // Click cancel for bact to the result voucher list
+    await this.page.click(this.cancel_button);
+    await this.page.click(this.popup_attention_confirm_button);
+}
+
 async VerifyCreateProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(voucher_name, voucher_code) {
     // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
@@ -578,6 +684,53 @@ async VerifyCreateProductVoucherWithCoinsCashbackByPercentageAndSetMaximumCapped
     await this.page.click(this.popup_attention_confirm_button);
 }
 
+async VerifyProductVoucherWithDisplayVoucherEarly(voucher_name, voucher_code) {
+    // Assert header
+    await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
+
+    // Assert voucher name
+    await this.page.waitForSelector(`//input[@value="${voucher_name}"]`);
+    const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
+    expect(get_voucher_name_value).toBe(voucher_name);
+
+    // Assert voucher code
+    const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
+    expect(get_voucher_code_value).toBe(voucher_code);
+
+    // Assert reward type option radio button
+    await expect(this.page.locator(this.reward_type_coins_cashback_active)).toBeVisible();
+
+    // Assert discount type
+    const get_discount_type = await this.page.textContent(this.discount_type);
+    expect(get_discount_type).toBe('By Percentage');
+
+    // Assert discount amount
+    const get_discount_amount_value = await this.page.inputValue(this.discount_amount);
+    expect(get_discount_amount_value).toBe('3');
+
+    // Assert maximum discount price option radio button
+    await expect(this.page.locator(this.maximum_discount_price_set_amount_active)).toBeVisible();
+
+    // Assert maximum discount amount
+    const get_maximum_discount_amount = await this.page.inputValue(this.maximum_discount_amount_field);
+    expect(get_maximum_discount_amount).toBe('10000');
+
+    // Assert maximum discount price option radio button
+    await expect(this.page.locator(this.maximum_discount_price_set_amount_active)).toBeVisible();
+
+    // Assert minimum basket price
+    const get_minimum_basket_price_value = await this.page.inputValue(this.minimum_basket_price_field);
+    expect(get_minimum_basket_price_value).toBe('100000');
+
+    // Assert usage quantity
+    const get_usage_quantity_value = await this.page.inputValue(this.usage_quantity_field);
+    expect(get_usage_quantity_value).toBe('1');
+
+    // Click cancel for bact to the result voucher list
+    await this.page.click(this.cancel_button);
+    await this.page.click(this.popup_attention_confirm_button);
+}
+
 async VerifyEditShopVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(new_voucher_name, voucher_code) {
     // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
@@ -655,6 +808,47 @@ async VerifyEditShopVoucherWithDiscountByFixAmount(new_voucher_name, voucher_cod
     await this.page.click(this.popup_attention_confirm_button);
 }
 
+async VerifyEditShopVoucherWithSetDisplayVoucherEarly(new_voucher_name, voucher_code) {
+    // Assert header
+    await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
+
+    // Assert voucher name
+    await this.page.waitForSelector(`//input[@value="${new_voucher_name}"]`);
+    const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
+    expect(get_voucher_name_value).toBe(new_voucher_name);
+
+    // Assert voucher code
+    const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
+    expect(get_voucher_code_value).toBe(voucher_code);
+
+    // Assert reward type option radio button
+    await expect(this.page.locator(this.reward_type_coins_cashback_active)).toBeVisible();
+
+    // Assert discount type
+    const get_discount_type = await this.page.textContent(this.discount_type);
+    expect(get_discount_type).toBe('By Percentage');
+
+    // Assert discount amount
+    const get_discount_amount_value = await this.page.inputValue(this.discount_amount);
+    expect(get_discount_amount_value).toBe('6');
+
+    // Assert maximum discount amount
+    const get_maximum_discount_amount = await this.page.inputValue(this.maximum_discount_amount_field);
+    expect(get_maximum_discount_amount).toBe('60000');
+
+    // Assert minimum basket price
+    const get_minimum_basket_price_value = await this.page.inputValue(this.minimum_basket_price_field);
+    expect(get_minimum_basket_price_value).toBe('1000000');
+
+    // Assert usage quantity
+    const get_usage_quantity_value = await this.page.inputValue(this.usage_quantity_field);
+    expect(get_usage_quantity_value).toBe('7')
+
+    // Click cancel for bact to the result voucher list
+    await this.page.click(this.cancel_button);
+    await this.page.click(this.popup_attention_confirm_button);
+}
+
 async VerifyEditProductVoucherWithDiscountByPercentageAndNoLimitDiscountPrice(new_voucher_name, voucher_code) {
     // Assert header
     await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
@@ -718,6 +912,47 @@ async VerifyEditProductVoucherWithDiscountByFixAmount(new_voucher_name, voucher_
     // Assert discount amount
     const get_discount_amount_value = await this.page.inputValue(this.discount_amount);
     expect(get_discount_amount_value).toBe('1000');
+
+    // Assert minimum basket price
+    const get_minimum_basket_price_value = await this.page.inputValue(this.minimum_basket_price_field);
+    expect(get_minimum_basket_price_value).toBe('1000000');
+
+    // Assert usage quantity
+    const get_usage_quantity_value = await this.page.inputValue(this.usage_quantity_field);
+    expect(get_usage_quantity_value).toBe('2');
+
+    // Click cancel for bact to the result voucher list
+    await this.page.click(this.cancel_button);
+    await this.page.click(this.popup_attention_confirm_button);
+}
+
+async VerifyEditProductVoucherWithDisplayVoucherEarly(new_voucher_name, voucher_code) {
+    // Assert header
+    await expect(this.page.locator(this.header_update_voucher_page)).toContainText('Update Voucher');
+
+    // Assert voucher name
+    await this.page.waitForSelector(`//input[@value="${new_voucher_name}"]`);
+    const get_voucher_name_value = await this.page.inputValue(this.voucher_name_field);
+    expect(get_voucher_name_value).toBe(new_voucher_name);
+
+    // Assert voucher code
+    const get_voucher_code_value = await this.page.inputValue(this.voucher_code_field);
+    expect(get_voucher_code_value).toBe(voucher_code);
+
+    // Assert reward type option radio button
+    await expect(this.page.locator(this.reward_type_coins_cashback_active)).toBeVisible();
+
+    // Assert discount type
+    const get_discount_type = await this.page.textContent(this.discount_type);
+    expect(get_discount_type).toBe('By Percentage');
+
+    // Assert maximum discount amount
+    const get_maximum_discount_amount = await this.page.inputValue(this.maximum_discount_amount_field);
+    expect(get_maximum_discount_amount).toBe('30000');
+
+    // Assert discount amount
+    const get_discount_amount_value = await this.page.inputValue(this.discount_amount);
+    expect(get_discount_amount_value).toBe('3');
 
     // Assert minimum basket price
     const get_minimum_basket_price_value = await this.page.inputValue(this.minimum_basket_price_field);
