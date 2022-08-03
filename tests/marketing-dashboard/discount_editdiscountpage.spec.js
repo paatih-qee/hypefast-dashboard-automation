@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     createDiscountPage = marketingDashboard.getDiscount_CreateDiscountPage();
 });
 
-test('@marketing @nonTransaction - validate edit upcoming with empty name', async ({page})=>
+test('@marketing @createDiscount - validate edit upcoming with empty name', async ({page})=>
 {
 
     await loginPage.LoginSucces();
@@ -41,7 +41,7 @@ test('@marketing @nonTransaction - Validate edit ended discount', async ({page})
     await discountEditDiscountPage.EditEndedDiscount();
 });
 
-test('@marketing @nonTransaction - Edit Upcoming shopee Discount ', async ({page})=>
+test('@marketing @createDiscount - Edit Upcoming shopee Discount ', async ({page})=>
 {
     //qb-113
     await loginPage.LoginSucces();
@@ -54,7 +54,7 @@ test('@marketing @nonTransaction - Edit Upcoming shopee Discount ', async ({page
     await promotionDiscountPage.DeleteDiscount(await set_discount);
 });
 
-test('@marketing @nonTransaction - Edit Upcoming tokopedia Discount ', async ({page})=>
+test('@marketing @createDiscount - Edit Upcoming tokopedia Discount ', async ({page})=>
 {
     //qb-114
     await loginPage.LoginSucces();
@@ -67,20 +67,20 @@ test('@marketing @nonTransaction - Edit Upcoming tokopedia Discount ', async ({p
     await promotionDiscountPage.DeleteDiscount(await set_discount);
 });
 
-test('@marketing @nonTransaction - Edit Upcoming multichannel Discount ', async ({page})=>
+test('@marketing @createDiscount - Edit Upcoming multichannel Discount ', async ({page})=>
 {
     //qb-136
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
-    await createDiscountPage.CreateDiscountMultiChannel(await set_discount);
+    await createDiscountPage.CreateDiscountMultiChanne2ndSet(await set_discount);
     test.slow();
     await promotionDiscountPage.SearchDiscountClickEdit(await set_discount);
     await discountEditDiscountPage.EditMultiDiscount(await set_discount);
     await promotionDiscountPage.DeleteDiscount(await set_discount);
 });
 
-test('@marketing @nonTransaction - Edit multiple remove all shopee product ', async ({page})=>
+test('@marketing @createDiscount - Edit multiple remove all shopee product ', async ({page})=>
 {
     //qb-327
     await loginPage.LoginSucces();
@@ -93,7 +93,7 @@ test('@marketing @nonTransaction - Edit multiple remove all shopee product ', as
     await promotionDiscountPage.DeleteDiscount(await set_discount);
 });
 
-test('@marketing @nonTransaction - Edit multiple remove all Tokped product ', async ({page})=>
+test('@marketing @createDiscount - Edit multiple remove all Tokped product ', async ({page})=>
 {
     //qb-327
     await loginPage.LoginSucces();
