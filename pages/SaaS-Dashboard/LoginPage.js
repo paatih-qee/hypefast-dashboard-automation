@@ -31,8 +31,8 @@ async goToLoginPage() {
 async loginWithVerifiedAccountToSaaSDashboard() {
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env.SAAS_DASHBOARD_VERIFIED_USER_EMAIL);
-    await this.page.click(this.password_text_field);
-    await this.page.fill(this.password_text_field, process.env.SAAS_DASHBOARD_VERIFIED_USER_PASSWORD);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, process.env.SAAS_DASHBOARD_VERIFIED_USER_PASSWORD);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
 }
@@ -40,8 +40,8 @@ async loginWithVerifiedAccountToSaaSDashboard() {
 async loginWithUnverifiedAccountToSaaSDashboard() {
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env.SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL);
-    await this.page.click(this.password_text_field);
-    await this.page.fill(this.password_text_field, process.env.SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, process.env.SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
 }
@@ -49,46 +49,35 @@ async loginWithUnverifiedAccountToSaaSDashboard() {
 async loginWithCertainAccountToSaaSDashboard(email, password) {
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, email);
-    await this.page.click(this.password_text_field);
-    await this.page.fill(this.password_text_field, password);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, password);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
 }
 
 async failedLoginWithEmptyData() {
-    // case button disable
-    // assert empty email
-    await this.page.click(this.email_text_field);
-    await this.page.fill(this.email_text_field, "");
-    await expect(this.page.locator(this.email_error_message)).toContainText("Wajib diisi.");
-    // assert empty password
-    await this.page.click(this.password_text_field);
-    await this.page.fill(this.password_text_field, "");
-    await expect(this.page.locator(this.password_error_message)).toContainText("Wajib diisi.");
-
-    // case button enable
     // assert empty email and password
     await this.page.click(this.login_button);
-    await expect(this.page.locator(this.email_error_message)).toContainText("Wajib diisi.");
-    await expect(this.page.locator(this.password_error_message)).toContainText("Wajib diisi.");
+    await expect(this.page.locator(this.email_error_message)).toContainText("Wajib diisi");
+    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText("Wajib diisi");
 }
 
 async failedLoginWithInvalidData() {
     // assert invalid email and password
-    await this.page.fill(this.email_text_field, "invalid.mail");
-    await this.page.fill(this.password_text_field, "invalid.password");
+    await this.page.fill(this.email_text_field, "invalid@mail.com");
+    await this.page.fill(this.kata_sandi_text_field, "inva");
     await this.page.click(this.login_button);
     await expect(this.page.locator(this.email_error_message)).toContainText("Email atau kata sandi tidak valid.");
-    await expect(this.page.locator(this.password_error_message)).toContainText("Email atau kata sandi tidak valid.");
+    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText("Email atau kata sandi tidak valid.");
 }
 
 async failedLoginWithInvalidPassword() {
     // assert unmatch email and password
     await this.page.fill(this.email_text_field, process.env.SAAS_DASHBOARD_VERIFIED_USER_EMAIL);
-    await this.page.fill(this.password_text_field, "invalid.password");
+    await this.page.fill(this.kata_sandi_text_field, "inva");
     await this.page.click(this.login_button);
     await expect(this.page.locator(this.email_error_message)).toContainText("Email atau kata sandi tidak valid.");
-    await expect(this.page.locator(this.password_error_message)).toContainText("Email atau kata sandi tidak valid.");
+    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText("Email atau kata sandi tidak valid.");
 }
 
 async goToForgotPasswordFromLoginPage() {
@@ -121,8 +110,8 @@ async goToLearningPageFromLoginPage() {
 async loginSaasDashboard(register_data) {
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, await register_data.email);
-    await this.page.click(this.password_text_field);
-    await this.page.fill(this.password_text_field, await register_data.password);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, await register_data.password);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
 }
@@ -130,28 +119,28 @@ async loginSaasDashboard(register_data) {
 async loginSaasDashboardUsingOldEmailAndOldPassword(new_user1) {
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, await new_user1.email);
-    await this.page.click(this.password_text_field);
-    await this.page.fill(this.password_text_field, await new_user1.password);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, await new_user1.password);
     await this.page.click(this.login_button);
     await expect(this.page.locator(this.email_error_message)).toContainText("Email atau kata sandi tidak valid.");
-    await expect(this.page.locator(this.password_error_message)).toContainText("Email atau kata sandi tidak valid.");
+    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText("Email atau kata sandi tidak valid.");
 }
 
 async loginSaasDashboardUsingOldPassword(new_user1) {
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, await new_user1.email);
-    await this.page.click(this.password_text_field);
-    await this.page.fill(this.password_text_field, await new_user1.password);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, await new_user1.password);
     await this.page.click(this.login_button);
     await expect(this.page.locator(this.email_error_message)).toContainText("Email atau kata sandi tidak valid.");
-    await expect(this.page.locator(this.password_error_message)).toContainText("Email atau kata sandi tidak valid.");
+    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText("Email atau kata sandi tidak valid.");
 }
 
 async loginSaasDashboardUsingNewPassword(new_user1, update_password_data) {
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, await new_user1.email);
-    await this.page.click(this.password_text_field);
-    await this.page.fill(this.password_text_field, await update_password_data);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, await update_password_data);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
 }
