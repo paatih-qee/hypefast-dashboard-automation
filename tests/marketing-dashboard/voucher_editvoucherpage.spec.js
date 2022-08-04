@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
 });
 
 
-test('@marketing @marketing-Promotion - Edit shop voucher with discount by percentage and no limit discount price', async ({page})=> 
+test('@marketing @createVoucher - Edit shop voucher with discount by percentage and no limit discount price', async ({page})=> 
 {
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
@@ -32,7 +32,7 @@ test('@marketing @marketing-Promotion - Edit shop voucher with discount by perce
     await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await edit_voucher_name);
 });
 
-test('@marketing @marketing-Promotion - Edit shop voucher with discount by fix amount', async ({page})=> 
+test('@marketing @createVoucher - Edit shop voucher with discount by fix amount', async ({page})=> 
 {
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
@@ -45,7 +45,7 @@ test('@marketing @marketing-Promotion - Edit shop voucher with discount by fix a
     await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await edit_voucher_name);
 });
 
-test('@marketing @marketing-Promotion - Edit shop voucher with display voucher early', async ({page})=> 
+test('@marketing @createVoucher - Edit shop voucher with display voucher early', async ({page})=> 
 {
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
@@ -58,7 +58,7 @@ test('@marketing @marketing-Promotion - Edit shop voucher with display voucher e
     await promotionVoucherPage.SearchShopVoucherAndDeleteVoucher(await edit_voucher_name);
 });
 
-test('@marketing @marketing-Promotion - Edit product voucher with discount by percentage and no limit discount price', async ({page})=> 
+test('@marketing @createVoucher - Edit product voucher with discount by percentage and no limit discount price', async ({page})=> 
 {
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
@@ -71,7 +71,7 @@ test('@marketing @marketing-Promotion - Edit product voucher with discount by pe
     await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await edit_voucher_name);
 });
 
-test('@marketing @marketing-Promotion - Edit product voucher with discount by fix amount', async ({page})=> 
+test('@marketing @createVoucher - Edit product voucher with discount by fix amount', async ({page})=> 
 {
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();
@@ -84,7 +84,7 @@ test('@marketing @marketing-Promotion - Edit product voucher with discount by fi
     await promotionVoucherPage.SearchProductVoucherAndDeleteVoucher(await edit_voucher_name);
 });
 
-test('@marketing @marketing-Promotion - Edit product voucher with display voucher early', async ({page})=> 
+test('@marketing @createVoucher - Edit product voucher with display voucher early', async ({page})=> 
 {
     await loginPage.LoginSucces();
     await homePage.GoToVoucherSubmenu();

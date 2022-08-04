@@ -953,6 +953,62 @@ async CreateDiscountMultiChannel(set_discount){
 
 }
 
+async CreateDiscountMultiChanne2ndSet(set_discount){
+
+    await this.page.click(this.channel_droplist_icon);
+    await this.page.click(this.all_MP);
+    await this.page.fill(this.discount_name,set_discount);
+
+    // choose start time
+    await this.page.click(this.start_time);
+    await this.page.click(this.start_calendar_next_arrow);
+    await this.page.click(this.start_calendar_pick);
+    await this.page.click(this.start_calendar_time);
+    // choose end time
+    await this.page.click(this.end_time);
+    await this.page.click(this.end_calendar_next_arrow);
+    await this.page.click(this.end_calendar_next_arrow);
+    await this.page.click(this.end_calendar_pick);
+    await this.page.click(this.end_calendar_time);
+
+    //add product
+    await this.page.click(this.add_products_button);
+    //1st product
+    await this.page.fill(this.search_field_popup_add_products,"Auto Product Edit 1");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.first_list_product);
+
+    //2nd product & confirm
+    await this.page.fill(this.search_field_popup_add_products,"Auto Product Edit 2");
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.search_icon_popup_add_products);
+    await this.page.click(this.first_list_product);
+    await this.page.click(this.confirm_button_popup_add_products);
+
+    //batch setting
+    await this.page.click(this.bulk_checklist_radio_button);
+    await this.page.click(this.Set_Discount_base_on_Discount);
+    await this.page.fill(this.percent_discount_field, "5");
+    await this.page.click(this.update_button);
+
+    await this.page.click(this.expanded_list_product+">> nth=0");
+    await this.page.click(this.expanded_list_product+">> nth=1");
+
+    await expect(this.page.locator(this.first_expand_list_discount_field+">> nth=0")).toHaveValue("5");
+    await expect(this.page.locator(this.first_expand_list_discount_field+">> nth=1")).toHaveValue("5");
+    await expect(this.page.locator(this.first_expand_list_discount_field+">> nth=2")).toHaveValue("5");
+    await expect(this.page.locator(this.first_expand_list_discount_field+">> nth=3")).toHaveValue("5");
+
+    //Click confirm button
+    await this.page.click(this.confirm_button);
+    await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
+    await this.page.click(this.confirm_create_popup_confirm_button);
+    await expect(this.page.locator(this.success_discount_creation)).toContainText("add discount success");
+    await this.page.click(this.close_error);
+
+}
+
 async aditionalcalendercheck(){
     //cek kalender start dikosongin isi kalender end
     await this.page.click(this.end_time);

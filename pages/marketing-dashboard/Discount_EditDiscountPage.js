@@ -237,14 +237,14 @@ async EditMultiDiscount(set_discount){
     //validate the value
     await this.page.click(this.expanded_list_product+">> nth=0");
     await this.page.click(this.expanded_list_product+">> nth=1");
-    await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto hanger multifungsi");
-    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("auto hanger multifungsi");
-    await expect(this.page.locator(this.expanded_list_product_name+">> nth=2")).toContainText("auto gagang pintu");
-    await expect(this.page.locator(this.expanded_list_product_name+">> nth=3")).toContainText("auto gagang pintu");
-    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("4750");
-    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("4750");
-    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=2")).toHaveValue("4750");
-    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=3")).toHaveValue("4750");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("Auto Product Edit 2");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("Auto Product Edit 2");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=2")).toContainText("Auto Product Edit 1");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=3")).toContainText("Auto Product Edit 1");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("7600");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("7600");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=2")).toHaveValue("9500");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=3")).toHaveValue("9500");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=0")).toHaveValue("5");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=1")).toHaveValue("5");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=2")).toHaveValue("5");
@@ -261,10 +261,10 @@ async EditMultiDiscount(set_discount){
     await this.page.click(this.update_button);
 
     //validate the value after add new product and changes the setting
-    await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("auto hanger multifungsi");
-    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("auto hanger multifungsi");
-    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("4400");
-    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("4400");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=0")).toContainText("Auto Product Edit 2");
+    await expect(this.page.locator(this.expanded_list_product_name+">> nth=1")).toContainText("Auto Product Edit 2");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=0")).toHaveValue("7040");
+    await expect(this.page.locator(this.expanded_list_discounted_price_field+">> nth=1")).toHaveValue("7040");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=0")).toHaveValue("12");
     await expect(this.page.locator(this.expanded_list_discount_field+">> nth=1")).toHaveValue("12");
 
