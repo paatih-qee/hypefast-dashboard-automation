@@ -1,5 +1,5 @@
 const {test} = require('@playwright/test');
-const {SaaSDashboard} = require('../../pages/SaaS-Dashboard/SaaSDashboard');
+const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
 
 // test data
@@ -307,26 +307,27 @@ test.skip('@saas Edit Profile - Change status account from unverified to verifie
     await editProfilePage.verifyVerifiedAccount(new_user1);
 });
 
-test.skip('@saas Edit Profile - Change status account from unverified to verified on edit profile page', async ({page})=>
-{
-    // Go to register page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToRegisterPage();
-    // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(new_user1);
-    // Login using registered email and password
-    await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(new_user1);
-    // Change unverified to verified account
-    await editProfilePage.clickSendLinkVerificationNotificationBar();
-    // Verify email on mailtrap
-    await mailtrapePage.verifyEmail(new_user1);
-    // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyVerifiedAccount(new_user1);
-});
+// duplicated
+// test.skip('@saas Edit Profile - Change status account from unverified to verified on edit profile page', async ({page})=>
+// {
+//     // Go to register page from landing page
+//     await landingPage.goToLandingpage();
+//     await landingPage.goToRegisterPage();
+//     // Register using new data
+//     await registerPage.registerNewUserToSAASDashboard(new_user1);
+//     // Login using registered email and password
+//     await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
+//     // Click edit profile menu from akunku menu (avatar)
+//     await homePage.clickEditProfileMenu();
+//     // Verify unverified icon email on edit profile page
+//     await editProfilePage.verifyUnverifiedAccount(new_user1);
+//     // Change unverified to verified account
+//     await editProfilePage.clickSendLinkVerificationNotificationBar();
+//     // Verify email on mailtrap
+//     await mailtrapePage.verifyEmail(new_user1);
+//     // Verify unverified icon email on edit profile page
+//     await editProfilePage.verifyVerifiedAccount(new_user1);
+// });
 
 test.skip('@saas Edit Profile - Verify register with empty phone number', async ({page})=>
 {

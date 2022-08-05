@@ -4,14 +4,14 @@ class LoginPage {
 
 constructor(page) {
     this.page = page;
-    this.url = process.env.STAGING_URL;
+    this.url = process.env.MARKETING_STAGING_URL;
 
     //locators
     this.username_field = '#login-email-input';
     this.password_field = '#login-password-input';
     this.masuk_button = '#data-testid-login-submit > div > div.css-s3wjqn > button';
-    
-    //error 
+
+    //error
     this.email_error = '//*[@id="data-testid-login-submit"]/div/div[2]/div[1]/div/div/p';
     this.password_error = '//*[@id="data-testid-login-submit"]/div/div[2]/div[2]/div/div/p';
     this.fail_username_password_error = '#chakra-toast-manager-bottom';
@@ -30,8 +30,8 @@ async LoginSucces() {
     await this.page.click(this.flag_icon);
     await this.page.click(this.america_flag_icon);
     //fill correct dta
-    await this.page.fill(this.username_field,process.env.USER_EMAIL );
-    await this.page.fill(this.password_field,process.env.PASS_USER );
+    await this.page.fill(this.username_field,process.env.MARKETING_USER_EMAIL );
+    await this.page.fill(this.password_field,process.env.MARKETING_PASS_USER );
     await this.page.click(this.masuk_button);
 }
 

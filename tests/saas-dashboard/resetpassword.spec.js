@@ -1,5 +1,5 @@
 const {test} = require('@playwright/test');
-const {SaaSDashboard} = require('../../pages/SaaS-Dashboard/SaaSDashboard');
+const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 // test data
 const email = 'test_autoku@email.com'
