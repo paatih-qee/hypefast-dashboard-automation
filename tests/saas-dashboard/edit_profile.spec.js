@@ -25,7 +25,7 @@ test.beforeEach(async({page}, testInfo)=>
     registerPage = saasDashboard.getRegisterPage();
 });
 
-test('@saas Edit Profile - User verify verified account on profile page', async ({page})=>
+test.skip('@saas Edit Profile - User verify verified account on profile page', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -38,7 +38,7 @@ test('@saas Edit Profile - User verify verified account on profile page', async 
     await editProfilePage.verifyVerifiedAccount(verified_account_data);
 });
 
-test('@saas Edit Profile - User verify unverified account on profile page', async ({page})=>
+test.skip('@saas Edit Profile - User verify unverified account on profile page', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -51,7 +51,7 @@ test('@saas Edit Profile - User verify unverified account on profile page', asyn
     await editProfilePage.verifyUnverifiedAccount(unverified_account_data);
 });
 
-test('@saas Edit Profile - User successfully update name & phone number', async ({page})=>
+test.skip('@saas Edit Profile - User successfully update name & phone number', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -66,7 +66,7 @@ test('@saas Edit Profile - User successfully update name & phone number', async 
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('@saas Edit Profile - User successfully update new name & empty phone number', async ({page})=>
+test.skip('@saas Edit Profile - User successfully update new name & empty phone number', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -81,7 +81,7 @@ test('@saas Edit Profile - User successfully update new name & empty phone numbe
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('@saas Edit Profile - User successfully update name & phone number using current name and phone number', async ({page})=>
+test.skip('@saas Edit Profile - User successfully update name & phone number using current name and phone number', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -94,7 +94,7 @@ test('@saas Edit Profile - User successfully update name & phone number using cu
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('@saas Edit Profile - User edit informasi umum then input empty string/value in the name and nomor telepon field', async ({page})=>
+test.skip('@saas Edit Profile - User edit informasi umum then input empty string/value in the name and nomor telepon field', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -107,7 +107,7 @@ test('@saas Edit Profile - User edit informasi umum then input empty string/valu
     await editProfilePage.inputEmptyStringInNameAndPhoneNumberField();
 });
 
-test('@saas Edit Profile - User edit informasi umum then input name less than 5 char in the name field and 10 char in the nomor telepon field', async ({page})=>
+test.skip('@saas Edit Profile - User edit informasi umum then input name less than 5 char in the name field and 10 char in the nomor telepon field', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -120,7 +120,7 @@ test('@saas Edit Profile - User edit informasi umum then input name less than 5 
     await editProfilePage.inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField();
 });
 
-test('@saas Edit Profile - User successfully edit email and login using old email and new email', async ({page})=>
+test.skip('@saas Edit Profile - User successfully edit email and login using old email and new email', async ({page})=>
 {
     // Go to register page from landing page
     await landingPage.goToLandingpage();
@@ -149,7 +149,7 @@ test('@saas Edit Profile - User successfully edit email and login using old emai
     await homePage.verifySuccessLogin();
 });
 
-test('@saas Edit Profile - User edit email using current email', async ({page})=>
+test.skip('@saas Edit Profile - User edit email using current email', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -170,7 +170,7 @@ test('@saas Edit Profile - User edit email using current email', async ({page})=
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
 });
 
-test('@saas Edit Profile - User edit email using registered email', async ({page})=>
+test.skip('@saas Edit Profile - User edit email using registered email', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -185,7 +185,7 @@ test('@saas Edit Profile - User edit email using registered email', async ({page
     await editProfileChangeEmailPage.updateEmailWithRegisteredEmail();
 });
 
-test('@saas Edit Profile - User edit email using invalid email', async ({page})=>
+test.skip('@saas Edit Profile - User edit email using invalid email', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -200,7 +200,7 @@ test('@saas Edit Profile - User edit email using invalid email', async ({page})=
     await editProfileChangeEmailPage.inputInvalidEmail();
 });
 
-test('@saas Edit Profile - User edit email using new email and register using old email and new email', async ({page})=>
+test.skip('@saas Edit Profile - User edit email using new email and register using old email and new email', async ({page})=>
 {
     // Go to register page from landing page
     await landingPage.goToLandingpage();
@@ -227,7 +227,7 @@ test('@saas Edit Profile - User edit email using new email and register using ol
     await registerPage.registerNewUserToSAASDashboard(new_user1);
 });
 
-test('@saas Edit Profile - User successfully edit password and login using old password and new password', async ({page})=>
+test.skip('@saas Edit Profile - User successfully edit password and login using old password and new password', async ({page})=>
 {
     // Go to register page from landing page
     await landingPage.goToLandingpage();
@@ -250,7 +250,7 @@ test('@saas Edit Profile - User successfully edit password and login using old p
     await loginPage.loginSaasDashboardUsingNewPassword(new_user1, update_password_data);
 });
 
-test('@saas Edit Profile - User successfully edit password using current password', async ({page})=>
+test.skip('@saas Edit Profile - User successfully edit password using current password', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -271,7 +271,7 @@ test('@saas Edit Profile - User successfully edit password using current passwor
     await editProfilePage.verifyVerifiedAccount();
 });
 
-test('@saas Edit Profile - User edit password using invalid password', async ({page})=>
+test.skip('@saas Edit Profile - User edit password using invalid password', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -286,7 +286,7 @@ test('@saas Edit Profile - User edit password using invalid password', async ({p
     await editProfilePage.inputInvalidPassword();
 });
 
-test('@saas Edit Profile - Change status account from unverified to verified on edit profile page', async ({page})=>
+test.skip('@saas Edit Profile - Change status account from unverified to verified on edit profile page', async ({page})=>
 {
     // Go to register page from landing page
     await landingPage.goToLandingpage();
@@ -307,7 +307,7 @@ test('@saas Edit Profile - Change status account from unverified to verified on 
     await editProfilePage.verifyVerifiedAccount(new_user1);
 });
 
-test('@saas Edit Profile - Change status account from unverified to verified on edit profile page', async ({page})=>
+test.skip('@saas Edit Profile - Change status account from unverified to verified on edit profile page', async ({page})=>
 {
     // Go to register page from landing page
     await landingPage.goToLandingpage();
@@ -328,7 +328,7 @@ test('@saas Edit Profile - Change status account from unverified to verified on 
     await editProfilePage.verifyVerifiedAccount(new_user1);
 });
 
-test('@saas Edit Profile - Verify register with empty phone number', async ({page})=>
+test.skip('@saas Edit Profile - Verify register with empty phone number', async ({page})=>
 {
     // Go to register page from landing page
     await landingPage.goToLandingpage();
