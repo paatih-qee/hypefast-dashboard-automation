@@ -3,7 +3,7 @@ const { expect } = require("@playwright/test");
 class Promotion_VoucherPage {
 
 constructor(page) {
-        //locators
+    //locators
     this.page = page;
     this.header_voucher_page = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[1]/h1';
     this.create_voucher_button = '#voucher-create';
@@ -26,7 +26,7 @@ constructor(page) {
     this.product_voucher_delete_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[2]/div/div/div/table/tbody/tr/td[8]/div/div/div[3]/p'
     this.edit_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[1]/div[2]/div/div/div/table/tbody/tr/td[7]/div/div/div[1]/p'
     this.product_voucher_edit_button = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div/div[2]/div[2]/div[2]/div/div/div/table/tbody/tr/td[8]/div/div/div[1]/p'
-        
+
     // Confirmation pop up delete voucher
     this.confirmation_popup_delete_button = '//*[@class="chakra-modal__content css-hxtskf"]//*[text()="Delete"]'
 

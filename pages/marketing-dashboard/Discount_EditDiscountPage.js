@@ -51,7 +51,7 @@ constructor(page) {
     this.scond_list_product = '#select-products-selection-line-2 > div > div > label > div > input';
     this.fifth_list_product = '//html/body/div[3]/div[4]/div/section/div/div[2]/div/div/table/tbody/tr[5]/td[1]/div/div/label';
     this.fifth_list_product_name = '#select-products-products-line-1 > div > p';
-      
+
     //popup confirm edit diskon
     this.Popup_Submit_Edit_Page_Confirm_btn = '#voucher-form-tokpedConfirmSave';
     this.Popup_Submit_Edit_Page_Cancel_btn = '#voucher-form-tokpedCancelSave';
@@ -88,7 +88,7 @@ constructor(page) {
     this.success_discount_creation = '//html/body/div[2]/ul[5]/li/div/div/div/div';
 
 }
-    
+
 async EditPageCheck() {
     await expect(this.page.locator(this.edit_header)).toContainText("Edit Discount Promotion");
 }
@@ -372,4 +372,3 @@ async ClickSearchButton() {
 
 }
 module.exports = {Discount_EditDiscountPage};
-    

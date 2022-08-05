@@ -32,7 +32,7 @@ constructor(page) {
 
     //list prodak
     this.first_list = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/table/tbody/tr[1]/td[2]/div/p';
-   
+
     //action menu
     this.edit_discount = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div[3]/div[2]/div/div/div/table/tbody/tr/td[4]/div/div/div[1]/p';
     this.end_discount = '#end_discount-line-1';
@@ -146,4 +146,3 @@ async ClickSearchButton() {
 
 }
 module.exports = {Promotion_DiscountPage};
-    

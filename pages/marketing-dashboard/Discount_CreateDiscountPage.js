@@ -28,7 +28,7 @@ constructor(page) {
     this.apply_search_channel_MP = '#discount-filter-apply';
     this.Tokopedia_search_channel = '#discount-channel-tokopedia';
     this.Shopee_search_channel = '#discount-channel-shopee';
-    
+
     //datepicker
     this.start_time= '#discount-form-startTime'
     this.start_calendar_back_arrow = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[2]/div[3]/div/div[1]/div[2]/div[2]/div[2]/div/div/button[1]';
@@ -113,7 +113,7 @@ constructor(page) {
     this.first_expand_list_discounted_price_field = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[1]/div[2]/div/div/div[2]/div/div/div[5]/div/div/div/input';
     this.first_expand_promotion_stock_field = '#discount-form-set_variant_stock-1';
     this.original_price = '#discount-form-variant_ori_price-1';
-    
+
     //data prodak all MP
     this.discount_price_text_first_bundle_firstProduct = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[1]/div[1]/div/div[1]/div/div/div[1]/div[6]/p';
     this.discount_price_text_scond_bundle_firstProduct = '//html/body/div[1]/div/div/div/div[2]/div/div[1]/div/div[3]/div[5]/div[1]/div[1]/div/div[1]/div/div/div[2]/div[6]/p';
@@ -164,7 +164,7 @@ async validateCreateDiscountPage(){
     //input some field to make button enable
     await this.page.click(this.tokopedia);
     await this.page.fill(this.discount_name, 'testing discount');
-    
+
     //check popup add product
     await this.page.click(this.add_products_button);
     await expect(this.page.locator(this.go_button_popup_add_products)).toContainText('Go');
@@ -293,7 +293,7 @@ async CreateDiscountforAllMPWithDiscountPrice(set_discount){
     //set diskon
     await this.page.click(this.Set_Discount_base_on_Discounted_Price);
     await this.page.fill(this.amount_discounted_price_field, "50000");
-    await this.page.click(this.update_button); 
+    await this.page.click(this.update_button);
     await this.page.click(this.update_button);
     await this.page.click(this.update_button);
     //validasi yang di list akan keupdate dari 0 ke 1000
@@ -417,7 +417,7 @@ async CreateDiscountforTopedWithDiscountPrice(set_discount){
     await this.page.click(this.search_icon_popup_add_products);
     await this.page.click(this.first_list_product);
     await this.page.click(this.confirm_button_popup_add_products);
-    
+
     await this.page.click(this.bulk_checklist_radio_button);
     await this.page.click(this.Set_Discount_base_on_Discounted_Price);
     await this.page.fill(this.amount_discounted_price_field, "100000");
@@ -561,7 +561,7 @@ async CreateDiscountforshopeeWithDiscountPrice(set_discount){
     await this.page.click(this.first_list_product);
     var Fifth_product_name = await this.page.textContent(this.fifth_list_product_name);
     await this.page.click(this.confirm_button_popup_add_products);
- 
+
     //pindah ke page list confirm add discount
     await expect(this.page.locator(this.discoun_form_product_name)).toContainText(Fifth_product_name);
 
@@ -705,7 +705,7 @@ async checkValidationDoubleCreateProductDiscountToped(set_discount){
     await expect(this.page.locator(this.confirm_create_popup_header)).toContainText("Ready for a discount");
     await this.page.click(this.confirm_create_popup_confirm_button);
     const notifErrorDobleAdd = this.page.locator(this.success_discount_creation);
-    await notifErrorDobleAdd.waitFor();  
+    await notifErrorDobleAdd.waitFor();
     await expect(this.page.locator(this.error_double_product_discount)).toContainText("Product with name Product G Nona/agni UAT is already in tokopedia discount.");
     await this.page.click(this.close_error_double_product_discount);
     await this.page.click(this.confirm_create_popup_cancel_button);
@@ -1022,4 +1022,3 @@ const RandomDiscountName = async ()  => {
     return discount_name;
   }
 module.exports = {Discount_CreateDiscountPage, RandomDiscountName};
-    

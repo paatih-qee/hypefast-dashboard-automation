@@ -20,7 +20,6 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('@marketing @createDiscount - validate edit upcoming with empty name', async ({page})=>
 {
-
     await loginPage.LoginSucces();
     await homePage.GoToDiscountSubmenu();
     await promotionDiscountPage.GoToCreateDiscount();
