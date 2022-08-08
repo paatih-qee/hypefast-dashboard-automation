@@ -3,14 +3,14 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
 
 // test data
-const new_user1 = {name:randomizer.RandomName, email:randomizer.RandomEmail, phone:randomizer.RandomPhoneNumber, password:randomizer.RandomPassword}
-const new_user2 = {name:randomizer.RandomName, email:randomizer.RandomEmail, phone:'', password:randomizer.RandomPassword}
+const new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+const new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
 const update_email_data = randomizer.RandomEmail();
 const update_password_data = {new_password:randomizer.RandomPassword(), }
 const update_general_information_data_1 = {name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()};
 const update_general_information_data_2 = {name:randomizer.RandomName(), phone:''};
-const verified_account_data = {name:'Verified Account Name', phone:'081281337720', email:'verified@mail.com'};
-const unverified_account_data = {name:'Unverified Account Name', phone:'081281337728', email:'unverified@mail.com'};
+const verified_account_data = {name:'Verified Account Name', phone:'+6281281337720', email:'verified@mail.com'};
+const unverified_account_data = {name:'Unverified Account Name', phone:'+6281281337728', email:'unverified@mail.com'};
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -51,7 +51,7 @@ test.skip('@saas Edit Profile - User verify unverified account on profile page',
     await editProfilePage.verifyUnverifiedAccount(unverified_account_data);
 });
 
-test.skip('@saas Edit Profile - User successfully update name & phone number', async ({page})=>
+test.skip('@saas Edit Profile - User successfully update new name & phone number', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -126,7 +126,7 @@ test.skip('@saas Edit Profile - User successfully edit email and login using old
     await landingPage.goToLandingpage();
     await landingPage.goToRegisterPage();
     // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(new_user1);
+    await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Login using registered email and password
     await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
     // Click edit profile menu from akunku menu (avatar)
@@ -307,28 +307,6 @@ test.skip('@saas Edit Profile - Change status account from unverified to verifie
     await editProfilePage.verifyVerifiedAccount(new_user1);
 });
 
-// duplicated
-// test.skip('@saas Edit Profile - Change status account from unverified to verified on edit profile page', async ({page})=>
-// {
-//     // Go to register page from landing page
-//     await landingPage.goToLandingpage();
-//     await landingPage.goToRegisterPage();
-//     // Register using new data
-//     await registerPage.registerNewUserToSAASDashboard(new_user1);
-//     // Login using registered email and password
-//     await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
-//     // Click edit profile menu from akunku menu (avatar)
-//     await homePage.clickEditProfileMenu();
-//     // Verify unverified icon email on edit profile page
-//     await editProfilePage.verifyUnverifiedAccount(new_user1);
-//     // Change unverified to verified account
-//     await editProfilePage.clickSendLinkVerificationNotificationBar();
-//     // Verify email on mailtrap
-//     await mailtrapePage.verifyEmail(new_user1);
-//     // Verify unverified icon email on edit profile page
-//     await editProfilePage.verifyVerifiedAccount(new_user1);
-// });
-
 test.skip('@saas Edit Profile - Verify register with empty phone number', async ({page})=>
 {
     // Go to register page from landing page
@@ -342,4 +320,23 @@ test.skip('@saas Edit Profile - Verify register with empty phone number', async 
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
     await editProfilePage.verifyUnverifiedAccount(new_user2);
+});
+
+test.skip('@saas Edit Profile - Verify expired verification link', async ({page})=>
+{
+    // Go to register page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToRegisterPage();
+    // Register using new data
+    await registerPage.registerNewUserToSAASDashboard(new_user1);
+    // Login using registered email and password
+    await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Verify unverified icon email on edit profile page
+    await editProfilePage.verifyUnverifiedAccount(new_user1);
+    // Change unverified to verified account
+    await editProfilePage.VerifyExpiredEmailVerivication();
+    // Verify email on mailtrap
+    await mailtrapePage.verifyEmail(new_user1);
 });

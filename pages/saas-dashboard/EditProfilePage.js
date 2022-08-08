@@ -28,13 +28,13 @@ constructor(page) {
     this.popup_nama_field = '[data-testid="edit-profile-popup__field__nama"]';
     this.popup_nomor_telepon_field = '[data-testid="edit-profile-popup__field__nomor-telepon"]';
     this.popup_simpan_button = '[data-testid="edit-profile-popup__button__simpan"]';
-    this.popup_error_message_name = '[data-testid="edit-profile-popup__error-message__nama"]';
-    this.popup_error_message_nomor_telepon = '[data-testid="edit-profile-popup__error-message__nomor-telepon"]';
+    this.popup_error_message_name = '[data-testid="edit-profile-popup__field__nama__error"]';
+    this.popup_error_message_nomor_telepon = '[data-testid="edit-profile-popup__field__nomor-telepon__error"]';
 }
 
 async verifyVerifiedAccount(verified_account_data) {
     // Assert url
-    await expect(this.page).toHaveURL(/.*\/edit-profil/);
+    await expect(this.page).toHaveURL(/.*\/account\/profile/);
     // Assert header
     await expect(this.page.locator(this.header_profil_pengguna_txt)).toContainText('Edit Profil');
     await expect(this.page.locator(this.profil_pengguna_txt)).toContainText('Profil Pengguna');
@@ -53,7 +53,7 @@ async verifyVerifiedAccount(verified_account_data) {
 
 async verifyUnverifiedAccount(unverified_account_data) {
     // Assert url
-    await expect(this.page).toHaveURL(/.*\/edit-profil/);
+    await expect(this.page).toHaveURL(/.*\/account\/profile/);
     // Assert header
     await expect(this.page.locator(this.header_profil_pengguna_txt)).toContainText('Edit Profil');
     await expect(this.page.locator(this.profil_pengguna_txt)).toContainText('Profil Pengguna');
@@ -66,31 +66,16 @@ async verifyUnverifiedAccount(unverified_account_data) {
     await expect(this.page.locator(this.email_user_text)).toContainText(await unverified_account_data.email);
     await expect(this.page.locator(this.password_user_text)).toBeVisible();
     // Assert notification bar and icon beside email name when login using verified email
-    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar)).not.toBeVisible();
-    await expect(this.page.locator(this.verified_email_icon)).toBeVisible();
-}
-
-async verifyAccountData(new_user1) {
-    // Assert url
-    await expect(this.page).toHaveURL(/.*\/edit-profil/);
-    // Assert header
-    await expect(this.page.locator(this.header_profil_pengguna_txt)).toContainText('Edit Profil');
-    await expect(this.page.locator(this.profil_pengguna_txt)).toContainText('Profil Pengguna');
-    // Assert informasi umum section
-    await expect(this.page.locator(this.informasi_umum_txt)).toContainText('Informasi Umum');
-    await expect(this.page.locator(this.edit_profile_nama_txt)).toContainText(await new_user1.name);
-    await expect(this.page.locator(this.edit_profile_nomor_telepon_txt)).toContainText(await new_user1.phone);
-    // Assert Email dan kata sandi section
-    await expect(this.page.locator(this.email_dan_kata_sandi_txt)).toContainText('Email dan Kata Sandi');
-    await expect(this.page.locator(this.email_user_text)).toContainText(await new_user1.email);
-    await expect(this.page.locator(this.password_user_text)).toBeVisible();
+    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar)).toBeVisible();
+    await expect(this.page.locator(this.unverified_email_icon)).toBeVisible();
 }
 
 async sucessUpdateNameAndPhoneNumber(update_general_information_data) {
     // Click edit button
     await this.page.click(this.informasi_umum_edit_button);
+    await this.page.waitForTimeout(4000);
     // Assert popup header
-    await expect(this.page.locator(this.edit_informasi_umum_header_txt)).toContainText('Edit Informasi Umum');
+    await expect(this.page.locator(this.popup_edit_informasi_umum_header_txt)).toContainText('Edit Informasi Umum');
     // Update new name and phone number
     await this.page.fill(this.popup_nama_field, await update_general_information_data.name);
     await this.page.fill(this.popup_nomor_telepon_field, await update_general_information_data.phone);
@@ -114,7 +99,7 @@ async inputEmptyStringInNameAndPhoneNumberField() {
     await this.page.click(this.popup_simpan_button);
     // Assert error field message
     await expect(this.page.locator(this.popup_error_message_name)).toContainText('Wajib diisi.');
-    await expect(this.page.locator(this.popup_error_message_nomor_telepon)).toContainText('Wajib diisi.');
+    // await expect(this.page.locator(this.popup_error_message_nomor_telepon)).toContainText('Wajib diisi.');
 }
 
 async inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField() {
@@ -173,6 +158,10 @@ async clickSendLinkVerificationNotificationBar() {
     await this.page.click(this.kirim_link_verifikasi_email_notification_bar);
 }
 
+async VerifyExpiredEmailVerivication() {
+    await this.page.click(this.kirim_link_verifikasi_email_notification_bar);
+    await this.page.waitForTimeout(45000);
+}
 
 }
 
