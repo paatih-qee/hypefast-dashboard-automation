@@ -3,8 +3,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
 
 // test data
-const new_user1 = {name:randomizer.RandomName, email:randomizer.RandomEmail, phone:randomizer.RandomPhoneNumber, password:randomizer.RandomPassword}
-const new_user2 = {name:randomizer.RandomName, email:randomizer.RandomEmail, phone:'', password:randomizer.RandomPassword}
+const new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+const new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
 
 test.beforeEach(async({page}, testInfo)=>
 {

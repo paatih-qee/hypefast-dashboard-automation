@@ -6,10 +6,10 @@ constructor(page) {
     this.page = page;
     this.url = process.env.SAAS_DASHBOARD_STAGING_URL;
     // headers
-    this.home_menu = '[data-testid="login__menu__home"]';
-    this.edukasi_menu = '[data-testid="login_menu__edukasi"]';
-    this.edukasi_join_our_event_dropdown_menu = '[data-testid="login_dropdown-menu__join-our-event"]';
-    this.edukasi_learning_center_dropdown_menu = '[data-testid="login_dropdown-menu__learning-center"]';
+    this.home_menu = '[data-testid="landing__menu__home"]:visible';
+    this.edukasi_menu = '[data-testid="landing__menu__education"]:visible';
+    this.edukasi_join_our_event_dropdown_menu = '[data-testid="landing__dropdown-menu__join-our-event"]:visible';
+    this.edukasi_learning_center_dropdown_menu = '[data-testid="landing__dropdown-menu__learning-centre"]:visible';
     // login form
     this.login_title_text = '[data-testid="login_text__title"]';
     this.login_subtitle_text = '[data-testid="login_text__subtitle"]';
@@ -81,7 +81,7 @@ async failedLoginWithInvalidPassword() {
 }
 
 async goToForgotPasswordFromLoginPage() {
-    await this.page.click(this.forgot_password_link);
+    await this.page.click(this.forgot_password_text_link );
     await expect(this.page).toHaveURL(/.*\/forgot-password/);
 }
 
@@ -98,13 +98,13 @@ async goToHomeFromLoginPage() {
 async goToEventsPageFromLoginPage() {
     await this.page.click(this.edukasi_menu);
     await this.page.click(this.edukasi_join_our_event_dropdown_menu);
-    await expect(this.page).toHaveURL(/.*\/events/);
+    await expect(this.page).toHaveURL(/.*\/join/);
 }
 
 async goToLearningPageFromLoginPage() {
     await this.page.click(this.edukasi_menu);
     await this.page.click(this.edukasi_learning_center_dropdown_menu);
-    await expect(this.page).toHaveURL(/.*\/learning-center/);
+    await expect(this.page).toHaveURL(/.*\/learn/);
 }
 
 async loginSaasDashboard(register_data) {

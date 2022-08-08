@@ -33,8 +33,7 @@ const RandomEmail = async ()  => {
 }
 
 const RandomPassword = async ()  => {
-    const random_password = "23"+Math.random().toString(36).substring(4,9)+""
-    //const random_password = 'qwe' + (Math.floor(Math.random()*900) + 100);
+    const random_password = 'QWer' + (Math.floor(Math.random()*9000) + 1000);
     return random_password;
 }
 

@@ -6,10 +6,10 @@ constructor(page) {
     this.page = page;
     this.url = process.env.SAAS_DASHBOARD_STAGING_URL;
     // headers
-    this.home_menu = '[data-testid="register__menu__home"]';
-    this.edukasi_menu = '[data-testid="register__menu__edukasi"]';
-    this.edukasi_join_our_event_dropdown_menu = '[data-testid="register__dropdown-menu__join-our-event"]';
-    this.edukasi_learning_center_dropdown_menu = '[data-testid="register__dropdown-menu__learning-center"]';
+    this.home_menu = '[data-testid="landing__menu__home"]:visible';
+    this.edukasi_menu = '[data-testid="landing__menu__education"]:visible';
+    this.edukasi_join_our_event_dropdown_menu = '[data-testid="landing__dropdown-menu__join-our-event"]:visible';
+    this.edukasi_learning_center_dropdown_menu = '[data-testid="landing__dropdown-menu__learning-centre"]:visible';
     // register form
     this.register_title_text = '[data-testid="register__text__title"]';
     this.register_subtitle_text = '[data-testid="register__text__subtitle"]';
@@ -26,8 +26,8 @@ constructor(page) {
     this.konfirmasi_kata_sandi_eye_icon= '[data-testid="register__icon__eye-confirm-password"]';
     this.konfirmasi_kata_sandi_error_message = '[data-testid="register__error-message__confirm-password"]';
     this.daftar_sekarang_button = '[data-testid="register__button__sign-up"]';
-    this.syarat_dan_ketentuan_link = '[data-testid="register__text-link__tnc"]';
-    this.masuk_link = '[data-testid="register__text-link__login"]';
+    this.syarat_dan_ketentuan_link = '[data-testid="register__text-link__tnc"] a';
+    this.masuk_link = '[data-testid="register__text-link__login"] a';
     //success register
     this.register_complete_title_text = '[data-testid="register-complete__text__title"]';
     this.register_complete_email_verification_sticky_box = '[data-testid="register-complete__sticky-box__verification"]';
@@ -108,24 +108,25 @@ async validateRegisterFormWithInvalidFormat() {
 async registerNewUserToSAASDashboard(user) {
     // fill registration form
     await this.page.click(this.nama_text_field);
-    await this.page.fill(this.nama_text_field, user.name);
+    console.log(await user.name);
+    await this.page.fill(this.nama_text_field, await user.name);
     await this.page.click(this.email_text_field);
-    await this.page.fill(this.email_text_field, user.email);
+    await this.page.fill(this.email_text_field, await user.email);
     await this.page.click(this.nomor_telepon_text_field);
-    await this.page.fill(this.nomor_telepon_text_field, user.phone);
+    await this.page.fill(this.nomor_telepon_text_field, await user.phone);
     await this.page.click(this.kata_sandi_text_field);
-    await this.page.fill(this.kata_sandi_text_field, user.password);
+    await this.page.fill(this.kata_sandi_text_field, await user.password);
     await this.page.click(this.konfirmasi_kata_sandi_text_field);
-    await this.page.fill(this.konfirmasi_kata_sandi_text_field, user.password);
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, await user.password);
     await this.page.click(this.daftar_sekarang_button);
     // assert registration complete
     await expect(this.page.locator(this.register_complete_title_text)).toContainText('Akunmu selesai dibuat!');
-    await expect(this.page.locator(this.register_complete_email_verification_sticky_box)).toBeVisible();
+    await expect(this.page.locator(this.register_complete_email_verification_sticky_box).first()).toBeVisible();
     await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toContainText('Link verifikasi telah dikirim ke email.');
     await expect(this.page.locator(this.register_complete_text)).toContainText('Sekarang, kamu bisa memulai menggunakan Ludex. Yuk, mulai eksplorasimu!');
     // goes to homepage
     await this.page.click(this.register_complete_lanjut_ke_dashboard_button);
-    await expect(this.page).toHaveURL('/.*homepage/');
+    await expect(this.page).toHaveURL(this.url);
 }
 
 async goToHomeFromRegisterPage() {
@@ -136,13 +137,13 @@ async goToHomeFromRegisterPage() {
 async goToEvenPageFromRegisterPage() {
     await this.page.click(this.edukasi_menu);
     await this.page.click(this.edukasi_join_our_event_dropdown_menu);
-    await expect(this.page).toHaveURL(/.*\/events/);
+    await expect(this.page).toHaveURL(/.*\/join/);
 }
 
 async goToLearningPageFromRegisterPage() {
     await this.page.click(this.edukasi_menu);
     await this.page.click(this.edukasi_learning_center_dropdown_menu);
-    await expect(this.page).toHaveURL(/.*\/learning-center/);
+    await expect(this.page).toHaveURL(/.*\/learn/);
 }
 
 async goToLoginPageFromRegisterPage(){
@@ -152,7 +153,7 @@ async goToLoginPageFromRegisterPage(){
 
 async goToSyaratdanKentuanPageFromRegisterPage(){
     await this.page.click(this.syarat_dan_ketentuan_link);
-    await expect(this.page).toHaveURL(/.*\/tnc/);
+    await expect(this.page).toHaveURL(/.*\/term-condition/);
 }
 
 async registerSaasDashboardUsingNewEmail(update_email_data) {
