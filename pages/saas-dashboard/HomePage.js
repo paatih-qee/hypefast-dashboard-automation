@@ -13,6 +13,8 @@ constructor(page) {
     // akunku menu
     this.akunku_menu = '[data-testid="home__menu__my-account"]'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-prfile"]';
+    this.keluar_from_akunku_menu = '[data-testid="home__dropdown-menu__logout"]';
+
 }
 
 async clickEditProfileMenu() {
