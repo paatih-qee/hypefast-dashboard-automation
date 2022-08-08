@@ -22,9 +22,9 @@ constructor(page) {
     this.event_product_sync_data_row = 'tbody > tr[role="row"]:nth-child(5)';
     this.event_sales_order_sync_data_row = 'tbody > tr[role="row"]:nth-child(6)';
     this.event_outbond_tracked_history_sync_data_row = 'tbody > tr[role="row"]:nth-child(7)';
-    this.event_outbond_sync_data_row = 'tbody > tr[role="row"]:nth-child(8)';
-    this.event_sales_order_tiktok_row = 'tbody > tr[role="row"]:nth-child(9)';
-    this.event_test_queues_row = 'tbody > tr[role="row"]:nth-child(10)';
+    this.event_test_queues_row = 'tbody > tr[role="row"]:nth-child(8)';
+    this.event_outbond_sync_data_row = 'tbody > tr[role="row"]:nth-child(9)';
+    this.event_sales_order_tiktok_row = 'tbody > tr[role="row"]:nth-child(10)';
     // actions
     this.event_action_edit_button = '.sc-erPKsr.hxlIla >img';
     // edit form
@@ -116,9 +116,9 @@ async verifyEventType(){
     await expect (this.page.locator(this.event_product_sync_data_row)).toContainText(['hypefast_q_product_master', 'http://abc.com', 'Product Sync Data']);
     await expect (this.page.locator(this.event_sales_order_sync_data_row)).toContainText(['hypefast_q_sales_order', 'http://abc.com', 'Sales Order Sync Data']);
     await expect (this.page.locator(this.event_outbond_tracked_history_sync_data_row)).toContainText(['hypefast_q_warehouse_outbound_tracked_history', 'http://abc.com', 'Outbound Tracked History Sync Data']);
+    await expect (this.page.locator(this.event_test_queues_row)).toContainText(['hypefast_q_test_queues', 'http://abc.com', 'Test Queuesss']);
     await expect (this.page.locator(this.event_outbond_sync_data_row)).toContainText(['hypefast_q_outbound_order', 'http://abc.com', 'Outbound Sync Data']);
     await expect (this.page.locator(this.event_sales_order_tiktok_row)).toContainText(['hypefast_q_sales_order_tiktoks', 'http://abc.com', 'Sales Order Tiktok']);
-    await expect (this.page.locator(this.event_test_queues_row)).toContainText(['hypefast_q_test_queues', 'http://abc.com', 'Test Queuesss']);
    }
 }
 module.exports = {Setting_EventPage};
