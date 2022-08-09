@@ -17,11 +17,10 @@ constructor(page) {
     this.message_list = '[data-test-id="messages_list"] > ul >li'
     this.to_email_list = '.to_email';
     // Email Content
-    this.html_tab = '#html_tab';
     this.body_email_html = '#html_tabpanel';
     this.body_email_iframe = '[data-test-id="message_view_iframe"]';
     // Button verification
-    this.verifiy_email_button = '[data-test-id="mailtrap__button__verify-email"]'
+    this.verifiy_email_button = '//a[contains(@href,"https://ory-kratos-staging.hypefast.id/self-service/verification?")]/span'
     this.reset_password_button = '[data-test-id="mailtrap__button__reset-password"]'
 }
 
@@ -41,16 +40,14 @@ async loginToMailtrap() {
     await expect(this.page).toHaveURL(/.*\/inboxes/);
 }
 
-async verifyEmail(data) {
+async verifyEmail(email) {
     await this.loginToMailtrap();
-    await this.searchEmailonInbox(await data.email);
+    await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
-    await this.page.click(this.html_tab);
     await this.page.waitForSelector(this.body_email_html);
     // handling frame email
-    const frame = this.page.frame(this.body_email_iframe);
-    await frame.click(this.verifiy_email_button)
+    await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click();
 }
 
 async resetPassword(email) {
@@ -58,11 +55,9 @@ async resetPassword(email) {
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
-    await this.page.click(this.html_tab);
     await this.page.waitForSelector(this.body_email_html);
     // handling frame email
-    const frame = this.page.frame(this.body_email_iframe);
-    await frame.click(this.reset_password_button);
+    await this.page.frameLocator(this.body_email_iframe).locator(this.reset_password_button).click();
 }
 
 async searchEmailonInbox(email) {

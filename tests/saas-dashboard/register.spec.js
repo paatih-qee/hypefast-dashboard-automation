@@ -1,6 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-const randomizer = require('../../helper/randomizer_user_saas')
+const randomizer = require('../../helper/randomizer_user_saas');
 
 // test data
 const new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -12,19 +12,24 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
     registerPage = saaSDashboard.getRegisterPage();
+    homePage = saaSDashboard.getHomePage();
+    loginPage = saaSDashboard.getLoginPage();
     registerPage.goToRegisterPage();
 });
 
 test.skip('@saas - User success register with phone number data', async ({page})=>
 {
     await registerPage.registerNewUserToSAASDashboard(new_user1);
-    // logout
-    // login
+    await homePage.verifyAvatar(await new_user1.name);
+    await homePage.clickKeluarMenu();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(new_user1.email, new_user1.password);
+    await homePage.verifyAvatar(await new_user1.name);
 });
 
 test.skip('@saas - User success register without phone number data', async ({page})=>
 {
     await registerPage.registerNewUserToSAASDashboard(new_user2);
+    await homePage.verifyAvatar(await new_user2.name);
 });
 
 test.skip('@saas - Form register validation', async ({page})=>

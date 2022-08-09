@@ -123,7 +123,7 @@ async registerNewUserToSAASDashboard(user) {
     await expect(this.page.locator(this.register_complete_title_text)).toContainText('Akunmu selesai dibuat!');
     await expect(this.page.locator(this.register_complete_email_verification_sticky_box).first()).toBeVisible();
     await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toContainText('Link verifikasi telah dikirim ke email.');
-    await expect(this.page.locator(this.register_complete_text)).toContainText('Sekarang, kamu bisa memulai menggunakan Ludex. Yuk, mulai eksplorasimu!');
+    await expect(this.page.locator(this.register_complete_text)).toContainText('Sekarang, kamu bisa memulai menggunakan Melaka. Yuk, mulai eksplorasimu!');
     // goes to homepage
     await this.page.click(this.register_complete_lanjut_ke_dashboard_button);
     await expect(this.page).toHaveURL(this.url);
