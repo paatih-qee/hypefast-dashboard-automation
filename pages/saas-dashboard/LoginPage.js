@@ -14,9 +14,9 @@ constructor(page) {
     this.login_title_text = '[data-testid="login_text__title"]';
     this.login_subtitle_text = '[data-testid="login_text__subtitle"]';
     this.email_text_field = '[data-testid="login_text-field__email"]';
-    this.email_error_message = '[data-testid="login_error-message__email"]';
+    this.email_error_message = '[data-testid="login_text-field__email__error"]';
     this.kata_sandi_text_field = '[data-testid="login_text-field__password"]';
-    this.kata_sandi_error_message = '[data-testid="login_error-message__password"]';
+    this.kata_sandi_error_message = '[data-testid="login_text-field__password__error"]';
     this.kata_sandi_eye_icon = '[data-testid="login_icon__eye-password"]';
     this.forgot_password_text_link = '[data-testid="login_text-link__forgot-password"]';
     this.login_button = '[data-testid="login_button__login"]';
