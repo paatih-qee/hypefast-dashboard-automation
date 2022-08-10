@@ -129,6 +129,23 @@ async registerNewUserToSAASDashboard(user) {
     await expect(this.page).toHaveURL(this.url);
 }
 
+async failedToAddRegisteredEmail(user) {
+    // fill registration form
+    await this.page.click(this.nama_text_field);
+    console.log(await user.name);
+    await this.page.fill(this.nama_text_field, await user.name);
+    await this.page.click(this.email_text_field);
+    await this.page.fill(this.email_text_field, 'test_autoku@email.com');
+    await this.page.click(this.nomor_telepon_text_field);
+    await this.page.fill(this.nomor_telepon_text_field, await user.phone);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, await user.password);
+    await this.page.click(this.konfirmasi_kata_sandi_text_field);
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, await user.password);
+    await this.page.click(this.daftar_sekarang_button);
+    await expect(this.page.locator(this.email_error_message)).toContainText('Email sudah terdaftar.');
+}
+
 async goToHomeFromRegisterPage() {
     await this.page.click(this.home_menu);
     await expect(this.page).toHaveURL(/.*\//);

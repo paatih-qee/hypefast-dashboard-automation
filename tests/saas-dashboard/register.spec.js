@@ -34,6 +34,7 @@ test.skip('@saas - User success register without phone number data', async ({pag
 
 test.skip('@saas - Form register validation', async ({page})=>
 {
+    await registerPage.failedToAddRegisteredEmail(new_user1);
     await registerPage.validateRegisterFormWithEmptyText();
     await registerPage.validateRegisterFormWithInvalidFormat();
 });
