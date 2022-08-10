@@ -79,7 +79,7 @@ async goToRegisterPage() {
 
 async goToRegisterPageFromBanner() {
     await this.page.click(this.banner_slide_first_dot);
-    await this.page.click(this.daftar_sekarang_banner_btn);
+    await this.page.click(this.daftar_sekarang_banner_btn+">> nth=1");
     await expect(this.page).toHaveURL(/.*\/register/);
 }
 
@@ -162,7 +162,6 @@ async goToSyaratDanKetentuanPage() {
 async checkMobileView() {
     const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
     if (mobileview) {
-        console.log('Masuk')
         await this.page.click(this.hamburger_menu);
     }
 }

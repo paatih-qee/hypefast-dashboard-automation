@@ -46,8 +46,12 @@ async verifyEmail(email) {
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
     await this.page.waitForSelector(this.body_email_html);
-    // handling frame email
-    await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click();
+    const [newPage] = await Promise.all([ 
+        this.page.waitForEvent('popup'), 
+        await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click() 
+    ]); 
+    await newPage.waitForLoadState(); 
+    await newPage.close();
 }
 
 async resetPassword(email) {

@@ -13,9 +13,8 @@ constructor(page) {
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]';
     // akunku menu
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
-    this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-prfile"]';
+    this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
     this.keluar_from_akunku_menu = '[data-testid="home__dropdown-menu__keluar"]';
-
 }
 
 async clickEditProfileMenu() {
@@ -33,7 +32,7 @@ async clickKeluarMenu() {
 }
 
 async verifySuccessLogin() {
-    await expect(this.page.locator(this.error_message_email_baru_field)).toBeVisible();
+    await expect(this.page.locator(this.akunku_menu)).toBeVisible();
 }
 
 async verifyAvatar(name) {

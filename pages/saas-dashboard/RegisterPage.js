@@ -109,7 +109,6 @@ async validateRegisterFormWithInvalidFormat() {
 async registerNewUserToSAASDashboard(user) {
     // fill registration form
     await this.page.click(this.nama_text_field);
-    console.log(await user.name);
     await this.page.fill(this.nama_text_field, await user.name);
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, await user.email);
@@ -160,7 +159,7 @@ async goToSyaratdanKentuanPageFromRegisterPage(){
 async registerSaasDashboardUsingNewEmail(update_email_data) {
     // fill registration form
     await this.page.fill(this.nama_text_field, 'joni Lasna');
-    await this.page.fill(this.email_text_field, await update_email_data);
+    await this.page.fill(this.email_text_field, await update_email_data.email);
     await this.page.fill(this.kata_sandi_text_field, 'Testingdev123');
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, 'Testingdev123');
     await this.page.click(this.daftar_sekarang_button);

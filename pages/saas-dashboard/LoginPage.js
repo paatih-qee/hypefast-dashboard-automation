@@ -140,9 +140,14 @@ async loginSaasDashboardUsingNewPassword(new_user1, update_password_data) {
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, await new_user1.email);
     await this.page.click(this.kata_sandi_text_field);
-    await this.page.fill(this.kata_sandi_text_field, await update_password_data);
+    await this.page.fill(this.kata_sandi_text_field, await update_password_data.password);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
+}
+
+async verifySucessLogout() {
+    await expect(this.page).toHaveURL(/.*\/login/);
+    await expect(this.page.locator(this.login_title_text)).toContainText("Login");
 }
 
 }
