@@ -14,17 +14,17 @@ constructor(page) {
     this.register_title_text = '[data-testid="register__text__title"]';
     this.register_subtitle_text = '[data-testid="register__text__subtitle"]';
     this.nama_text_field = '[data-testid="register__text-field__name"]';
-    this.nama_error_message = '[data-testid="register__text_field__name__error"]';
+    this.nama_error_message = '[data-testid="register__text-field__name__error"]';
     this.email_text_field = '[data-testid="register__text-field__email"]';
-    this.email_error_message = '[data-testid="register__text_field__email__error"]';
+    this.email_error_message = '[data-testid="register__text-field__email__error"]';
     this.nomor_telepon_text_field = '[data-testid="register__text-field__phone-number"]';
-    this.nomor_telepon_error_message = '[data-testid="register__text_field__phone-number__error"]';
+    this.nomor_telepon_error_message = '[data-testid="register__text-field__phone-number__error"]';
     this.kata_sandi_text_field = '[data-testid="register__text-field__password"]';
     this.kata_sandi_eye_icon= '[data-testid="register__icon__eye-password"]';
-    this.kata_sandi_error_message = '[data-testid="register__text_field__password__error"]';
+    this.kata_sandi_error_message = '[data-testid="register__text-field__password__error"]';
     this.konfirmasi_kata_sandi_text_field = '[data-testid="register__text-field__confirm-password"]';
     this.konfirmasi_kata_sandi_eye_icon= '[data-testid="register__icon__eye-confirm-password"]';
-    this.konfirmasi_kata_sandi_error_message = '[data-testid="register__text_field__confirm-password__error"]';
+    this.konfirmasi_kata_sandi_error_message = '[data-testid="register__text-field__confirm-password__error"]';
     this.daftar_sekarang_button = '[data-testid="register__button__sign-up"]';
     this.syarat_dan_ketentuan_link = '[data-testid="register__text-link__tnc"] a';
     this.masuk_link = '[data-testid="register__text-link__login"] a';
@@ -57,11 +57,11 @@ async validateRegisterFormWithEmptyText() {
     // validate empty password confirmation text field
     await this.page.click(this.konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, "");
-    await this.page.locator(this.konfirmasi_kata_sandi_text_field).press('Enter');
+    //click button register
+    await this.page.click(this.daftar_sekarang_button);
     // assert error message
     await expect(this.page.locator(this.nama_error_message)).toContainText('Wajib diisi, min. 5 karakter.');
     await expect(this.page.locator(this.email_error_message)).toContainText('Wajib diisi.');
-    await expect(this.page.locator(this.nomor_telepon_error_message)).toContainText('');
     await expect(this.page.locator(this.kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
     await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Wajib diisi.');
 }
@@ -70,17 +70,15 @@ async validateRegisterFormWithInvalidFormat() {
     // validate invalid name text field
     await this.page.click(this.nama_text_field);
     await this.page.fill(this.nama_text_field, "adi");
-    await this.page.locator(this.nama_text_field).press('Enter');
-    await expect(this.page.locator(this.nama_error_message)).toContainText('Wajib diisi, min. 5 karakter.');
     // validate invalid email text field
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field,"adiseorangkapiten.com" );
-    await this.page.locator(this.email_text_field).press('Enter');
-    await expect(this.page.locator(this.email_error_message)).toContainText('Harap isi dengan format yang benar');
     // validate invalid phone number text field
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field,"+123123");
-    await this.page.locator(this.email_text_field).press('Enter');
+    await this.page.locator(this.nomor_telepon_text_field).press('Enter');
+    await expect(this.page.locator(this.nama_error_message)).toContainText('Wajib diisi, min. 5 karakter.');
+    await expect(this.page.locator(this.email_error_message)).toContainText('Harap isi dengan format yang benar.');
     await expect(this.page.locator(this.nomor_telepon_error_message)).toContainText('Min. 10 angka, boleh memakai "+" untuk karakter pertama.');
     // validate invalid format kata sandi text field
     await this.page.click(this.kata_sandi_text_field);
@@ -102,7 +100,10 @@ async validateRegisterFormWithInvalidFormat() {
     await this.page.click(this.konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, "mempunyaipedangpanjang");
     await this.page.locator(this.konfirmasi_kata_sandi_text_field).press('Enter');
-    await expect(this.page.locator(this.Konfirmasi_Kata_Sandi_error_message)).toContainText('Belum sesuai dengan kata sandi.');
+    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, "QWER1234");
+    await this.page.locator(this.konfirmasi_kata_sandi_text_field).press('Enter');
+    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Belum sesuai dengan kata sandi.');
 }
 
 async registerNewUserToSAASDashboard(user) {

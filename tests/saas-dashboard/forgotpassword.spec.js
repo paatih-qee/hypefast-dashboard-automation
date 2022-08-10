@@ -14,5 +14,5 @@ test.beforeEach(async({page}, testInfo)=>
 test.skip('@saas - Invalid email to reset password', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
-    await forgotPWPage.validateForgotPasswordForm();
+    await forgotPasswordPage.validateForgotPasswordForm();
 });

@@ -48,9 +48,9 @@ async loginWithUnverifiedAccountToSaaSDashboard() {
 
 async loginWithCertainAccountToSaaSDashboard(email, password) {
     await this.page.click(this.email_text_field);
-    await this.page.fill(this.email_text_field, email);
+    await this.page.fill(this.email_text_field, await email);
     await this.page.click(this.kata_sandi_text_field);
-    await this.page.fill(this.kata_sandi_text_field, password);
+    await this.page.fill(this.kata_sandi_text_field, await password);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
 }
