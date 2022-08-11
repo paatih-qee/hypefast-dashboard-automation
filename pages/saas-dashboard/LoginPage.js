@@ -58,8 +58,10 @@ async loginWithCertainAccountToSaaSDashboard(email, password) {
 async failedLoginWithEmptyData() {
     // assert empty email and password
     await this.page.click(this.login_button);
-    await expect(this.page.locator(this.email_error_message)).toContainText("Wajib diisi");
-    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText("Wajib diisi");
+    await expect(this.page.locator(this.email_error_message)).toContainText("Wajib diisi.");
+    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText("Wajib diisi.");
+    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 
 async failedLoginWithInvalidData() {
@@ -68,7 +70,9 @@ async failedLoginWithInvalidData() {
     await this.page.fill(this.kata_sandi_text_field, "inva");
     await this.page.click(this.login_button);
     await expect(this.page.locator(this.email_error_message)).toContainText("Email atau kata sandi tidak valid.");
+    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
     await expect(this.page.locator(this.kata_sandi_error_message)).toContainText("Email atau kata sandi tidak valid.");
+    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 
 async failedLoginWithInvalidPassword() {
@@ -77,7 +81,9 @@ async failedLoginWithInvalidPassword() {
     await this.page.fill(this.kata_sandi_text_field, "inva");
     await this.page.click(this.login_button);
     await expect(this.page.locator(this.email_error_message)).toContainText("Email atau kata sandi tidak valid.");
+    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
     await expect(this.page.locator(this.kata_sandi_error_message)).toContainText("Email atau kata sandi tidak valid.");
+    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 
 async goToForgotPasswordFromLoginPage() {

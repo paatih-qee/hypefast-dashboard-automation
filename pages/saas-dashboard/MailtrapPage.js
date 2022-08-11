@@ -21,7 +21,7 @@ constructor(page) {
     this.body_email_iframe = '[data-test-id="message_view_iframe"]';
     // Button verification
     this.verifiy_email_button = '//a[contains(@href,"https://ory-kratos-staging.hypefast.id/self-service/verification?")]/span'
-    this.reset_password_button = '[data-test-id="mailtrap__button__reset-password"]'
+    this.reset_password_button = '//a[contains(@href,"https://ory-kratos-staging.hypefast.id/self-service/recovery?")]/span'
 }
 
 async loginToMailtrap() {
@@ -46,11 +46,11 @@ async verifyEmail(email) {
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
     await this.page.waitForSelector(this.body_email_html);
-    const [newPage] = await Promise.all([ 
-        this.page.waitForEvent('popup'), 
-        await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click() 
-    ]); 
-    await newPage.waitForLoadState(); 
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click()
+    ]);
+    await newPage.waitForLoadState();
     await newPage.close();
 }
 

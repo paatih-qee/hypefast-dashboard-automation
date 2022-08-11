@@ -13,7 +13,7 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saaSDashboard.getLoginPage();
     forgotPasswordPage = saaSDashboard.getForgotPasswordPage();
     resetPasswordPage = saaSDashboard.getResetPasswordPage();
-    mailtrapePage = saaSDashboard.getMailtrapPage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
     await loginPage.goToLoginPage();
 });
 
@@ -21,7 +21,7 @@ test.skip('@saas - Failed Reset Password with Invalid Password', async ({page})=
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.inputEmailToResetPassword(email);
-    await mailtrapePage.resetPassword(email);
+    await mailtrapPage.resetPassword(email);
     await resetPasswordPage.inputEmptyPassword();
     await resetPasswordPage.inputInvalidPasswordFormat();
     await resetPasswordPage.inputUnmatchPassword();
@@ -31,7 +31,7 @@ test.skip('@saas - Reset Password with Valid Password', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.inputEmailToResetPassword(email);
-    await mailtrapePage.resetPassword(email);
+    await mailtrapPage.resetPassword(email);
     await resetPasswordPage.inputValidPassword(password);
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
 });
