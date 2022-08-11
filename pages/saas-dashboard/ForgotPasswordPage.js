@@ -1,10 +1,17 @@
 const { expect } = require("@playwright/test");
+const {LandingPage} = require('./LandingPage');
 
 class ForgotPasswordPage {
 
 constructor(page) {
     this.page = page;
     // locator
+    this.header = new LandingPage(this.page);
+    // headers
+    this.home_menu = '[data-testid="landing__menu__home"]:visible';
+    this.edukasi_menu = '[data-testid="landing__menu__education"]:visible';
+    this.edukasi_join_our_event_dropdown_menu = '[data-testid="landing__dropdown-menu__join-our-event"]:visible';
+    this.edukasi_learning_center_dropdown_menu = '[data-testid="landing__dropdown-menu__learning-centre"]:visible';
     // forgot password form
     this.forgot_password_title_text = '[data-testid="forgot-password__text__title"]';
     this.forgot_password_subtitle_text = '[data-testid="forgot-password__text__subtitle"]';
@@ -51,6 +58,26 @@ async inputEmailToResetPassword(email) {
     await expect(this.page.locator(this.popup_forgot_password_subtitle_text)).toContainText('Kami telah mengirimkan instruksi untuk mengganti kata sandi ke email '+ email +', cek kotak masuk dan juga spam-mu.');
     await this.page.click(this.popup_forgot_password_ok_button);
     await expect(this.page).toHaveURL(/.*\/login/);
+}
+
+async goToHomeFromForgotPasswordPage() {
+    await this.header.checkMobileView();
+    await this.page.click(this.home_menu);
+    await expect(this.page).toHaveURL(/.*\//);
+}
+
+async goToEventsPageFromForgotPasswordPage() {
+    await this.header.checkMobileView();
+    await this.page.click(this.edukasi_menu);
+    await this.page.click(this.edukasi_join_our_event_dropdown_menu);
+    await expect(this.page).toHaveURL(/.*\/join/);
+}
+
+async goToLearningPageFromForgotPasswordPage() {
+    await this.header.checkMobileView();
+    await this.page.click(this.edukasi_menu);
+    await this.page.click(this.edukasi_learning_center_dropdown_menu);
+    await expect(this.page).toHaveURL(/.*\/learn/);
 }
 }
 module.exports = {ForgotPasswordPage};

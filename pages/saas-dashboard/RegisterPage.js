@@ -1,10 +1,12 @@
 const { expect } = require("@playwright/test");
+const {LandingPage} = require('./LandingPage');
 
 class RegisterPage {
 
 constructor(page) {
     this.page = page;
     this.url = process.env.SAAS_DASHBOARD_STAGING_URL;
+    this.header = new LandingPage(this.page);
     // headers
     this.home_menu = '[data-testid="landing__menu__home"]:visible';
     this.edukasi_menu = '[data-testid="landing__menu__education"]:visible';
@@ -160,17 +162,20 @@ async failedToAddRegisteredEmail(user) {
 }
 
 async goToHomeFromRegisterPage() {
+    await this.header.checkMobileView();
     await this.page.click(this.home_menu);
     await expect(this.page).toHaveURL(/.*\//);
 }
 
 async goToEvenPageFromRegisterPage() {
+    await this.header.checkMobileView();
     await this.page.click(this.edukasi_menu);
     await this.page.click(this.edukasi_join_our_event_dropdown_menu);
     await expect(this.page).toHaveURL(/.*\/join/);
 }
 
 async goToLearningPageFromRegisterPage() {
+    await this.header.checkMobileView();
     await this.page.click(this.edukasi_menu);
     await this.page.click(this.edukasi_learning_center_dropdown_menu);
     await expect(this.page).toHaveURL(/.*\/learn/);
