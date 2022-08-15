@@ -28,6 +28,7 @@ async clickKeluarMenu() {
     // Click akunku menu
     await this.page.click(this.akunku_menu);
     // Click akunku menu
+    await this.page.waitForSelector(this.keluar_from_akunku_menu);
     await this.page.click(this.keluar_from_akunku_menu);
 }
 

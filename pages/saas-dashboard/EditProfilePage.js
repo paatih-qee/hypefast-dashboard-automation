@@ -73,7 +73,6 @@ async verifyUnverifiedAccount(unverified_account_data) {
 async sucessUpdateNameAndPhoneNumber(update_general_information_data) {
     // Click edit button
     await this.page.click(this.informasi_umum_edit_button);
-    await this.page.waitForTimeout(4000);
     // Assert popup header
     await expect(this.page.locator(this.popup_edit_informasi_umum_header_txt)).toHaveText('Edit Informasi Umum');
     // Update new name and phone number
@@ -81,8 +80,8 @@ async sucessUpdateNameAndPhoneNumber(update_general_information_data) {
     await this.page.fill(this.popup_nomor_telepon_field, await update_general_information_data.phone);
     await this.page.click(this.popup_simpan_button);
     // Assert snackbar success update should be visible
-    // await this.page.waitForSelector(this.success_notif_update_snack_bar);
-    // await expect(this.page.locator(this.success_notif_update_snack_bar)).toBeVisible();
+    // await this.page.waitForSelector(this.success_notif_update_snack_bar); still waiting fixing and test id next sprint
+    // await expect(this.page.locator(this.success_notif_update_snack_bar)).toBeVisible(); still waiting fixing and test id next sprint
     // Verify  name and phone number listed have been successfully updated
     await expect(this.page.locator(this.edit_profile_nama_txt)).toContainText(await update_general_information_data.name);
     await expect(this.page.locator(this.edit_profile_nomor_telepon_txt)).toContainText(await update_general_information_data.phone);
@@ -154,11 +153,31 @@ async clickLogoutButton() {
 
 async clickSendLinkVerificationNotificationBar() {
     await this.page.click(this.kirim_link_verifikasi_email_notification_bar);
+    await this.page.waitForTimeout(3000);
 }
 
 async VerifyExpiredEmailVerivication() {
     await this.page.click(this.kirim_link_verifikasi_email_notification_bar);
-    await this.page.waitForTimeout(45000);
+    await this.page.waitForTimeout(65000);
+}
+
+async verifyVerifiedAccountAfterChangeEmail(new_account_data, old_account_data) {
+    // Assert url
+    await expect(this.page).toHaveURL(/.*\/account\/profile/);
+    // Assert header
+    await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Edit Profil');
+    await expect(this.page.locator(this.profil_pengguna_txt)).toHaveText('Profil Pengguna');
+    // Assert informasi umum section
+    await expect(this.page.locator(this.informasi_umum_txt)).toHaveText('Informasi Umum');
+    await expect(this.page.locator(this.edit_profile_nama_txt)).toContainText(await old_account_data.name);
+    await expect(this.page.locator(this.edit_profile_nomor_telepon_txt)).toContainText(await old_account_data.phone);
+    // Assert Email dan kata sandi section
+    await expect(this.page.locator(this.email_dan_kata_sandi_txt)).toHaveText('Email dan Kata Sandi');
+    await expect(this.page.locator(this.email_user_text)).toContainText(await new_account_data.email);
+    await expect(this.page.locator(this.password_user_text)).toBeVisible();
+    // Assert notification bar and icon beside email name when login using verified email
+    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar)).not.toBeVisible();
+    await expect(this.page.locator(this.verified_email_icon)).toBeVisible();
 }
 
 }
