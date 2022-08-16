@@ -23,7 +23,11 @@ async goToCreateDiscount() {
     //klik Pilih dan lanjutkan
 }
 
-
+async searchAndDraftDetail () {
+    // input keyword
+    // search
+    // click lihat detail on selected project
+}
 
 
 

@@ -57,7 +57,8 @@ async validateStep1Draft() {
     // click date picker field
     // click start time
     // click end time 
-    // click lanjutkan
+    // click simpan sebagai draft
+    
 }
 
 }
