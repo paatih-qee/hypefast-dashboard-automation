@@ -20,7 +20,7 @@ constructor(page) {
     this.body_email_html = '#html_tabpanel';
     this.body_email_iframe = '[data-test-id="message_view_iframe"]';
     // Button verification
-    this.verifiy_email_button = '//a[contains(@href,"https://ory-kratos-staging.hypefast.id/self-service/verification?")]/span'
+    this.verifiy_email_button = '[data-testid="email__button__verifikasi-email"]'
     this.reset_password_button = '//a[contains(@href,"https://ory-kratos-staging.hypefast.id/self-service/recovery?")]/span'
 }
 
@@ -54,6 +54,16 @@ async verifyEmail(email) {
     await newPage.close();
 }
 
+async verifyGetTwoInbox(email) {
+    await this.loginToMailtrap();
+    await this.searchEmailonInbox(email);
+    await this.page.waitForSelector(this.message_list);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    await this.page.locator(this.message_list).first().waitFor();
+    expect(await this.page.locator('//span[contains(@class,"to_email") and contains(text(), "'+email+'")]').count()).toEqual(2)
+}
+
 async resetPassword(email) {
     await this.loginToMailtrap();
     await this.searchEmailonInbox(email);
@@ -69,6 +79,20 @@ async searchEmailonInbox(email) {
     await this.page.click(this.search_field);
     await this.page.fill(this.search_field, email);
     await this.page.locator(this.search_field).press('Enter');
+}
+
+async verifyNewEmail(email) {
+    await this.page.goto(this.url);
+    await this.searchEmailonInbox(email);
+    await this.page.waitForSelector(this.message_list);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    const [newPage] = await Promise.all([ 
+        this.page.waitForEvent('popup'), 
+        await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click() 
+    ]); 
+    await newPage.waitForLoadState(); 
+    await newPage.close();
 }
 }
 module.exports = {MailtrapPage};

@@ -28,7 +28,7 @@ const RandomEmail = async ()  => {
     for ( var i = 0; i < 5; i++ ) {
       randomEmail += characters.charAt(Math.floor(Math.random() * charactersLength));
     }
-    randomEmail = 'Test_' + randomEmail + '@mail.com';
+    randomEmail = 'test_' + randomEmail + '@mail.com';
    return randomEmail;
 }
 

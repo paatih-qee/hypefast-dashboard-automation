@@ -15,6 +15,10 @@ constructor(page) {
     this.email_baru_text = '[data-testid="edit-profile-change-email__text__new-email"]';
     this.information_text = '[data-testid="edit-profile-change-email__text__information"]';
     this.kembali_ke_edit_profile_button = '[data-testid="edit-profile-change-email__button__back-to-edit-profile"]';
+    //Popup input kata sandi
+    this.popup_katasandi_saat_ini_field = '[data-testid="edit-profile-change-email-popup__field__kata-sandi-saat-ini"]';
+    this.popup_katasandi_saat_ini_field_error = '[data-testid="edit-profile-change-email-popup__field__kata-sandi-saat-ini__error"]';
+    this.popup_simpan_button = '[data-testid="edit-profile-change-email-popup__button__simpan"]';
 }
 
 async successUpdateEmail(account_data) {
@@ -25,6 +29,30 @@ async successUpdateEmail(account_data) {
     await expect(this.page.locator(this.header_masukkan_email_baru_text)).toContainText('Masukkan Email Baru');
     // Input new email
     await this.page.fill(this.email_baru_field, await account_data.email);
+    await this.page.click(this.ubah_email_button);
+    //Assert success edit email
+    await expect(this.page.locator(this.success_message_notif_text)).toContainText('Email Berhasil Diubah!');
+    await expect(this.page.locator(this.email_baru_text)).toContainText(await account_data.email);
+    await expect(this.page.locator(this.information_text)).toContainText('Harap diingat bahwa email ini akan digunakan saat kamu login dan kamu perlu melakukan verifikasi ulang melalui email baru ini.');
+    // Click kembali ke edit profile button
+    await this.page.click(this.kembali_ke_edit_profile_button);
+}
+
+async successUpdateEmailWithInputPassword(account_data, new_user1) {
+    // Assert url
+    await expect(this.page).toHaveURL(/.*\/account\/profile\/change-email/);
+    // Assert header
+    await expect(this.page.locator(this.header_ubah_email_text)).toContainText('Ubah Email');
+    await expect(this.page.locator(this.header_masukkan_email_baru_text)).toContainText('Masukkan Email Baru');
+    // Wait session login expired
+    await this.page.waitForTimeout(23000);
+    // Input new email
+    await this.page.fill(this.email_baru_field, await account_data.email);
+    await this.page.click(this.ubah_email_button);
+    // Input password on Perlu Kata Sandi popup
+    await this.page.fill(this.popup_katasandi_saat_ini_field, await new_user1.password);
+    await this.page.click(this.popup_simpan_button);
+    // Click ubah email button again
     await this.page.click(this.ubah_email_button);
     //Assert success edit email
     await expect(this.page.locator(this.success_message_notif_text)).toContainText('Email Berhasil Diubah!');
