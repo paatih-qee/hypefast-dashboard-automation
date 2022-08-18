@@ -3,7 +3,7 @@
 
 
 
-test('@ Verify negative cases from mandatory field - User verify discount create step 1 pages', async ({page})=>
+test.skip('Verify negative cases from mandatory field - User verify discount create step 1 pages ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // Login to main dashboard
     // Access to Promotion page
@@ -14,7 +14,7 @@ test('@ Verify negative cases from mandatory field - User verify discount create
     
 });
 
-test('@ Verify - User verify save as draft discount step 1', async ({page})=>
+test.skip('@ Verify - User verify save as draft discount step 1 ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // Login to main dashboard
     // Access to Promotion page
@@ -26,7 +26,7 @@ test('@ Verify - User verify save as draft discount step 1', async ({page})=>
 });
 
 
-test('@ Verify - User verify complete create step 1', async ({page})=>
+test.skip('@ Verify - User verify complete create step 1 ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // Login to main dashboard
     // Access to Promotion page
@@ -36,7 +36,7 @@ test('@ Verify - User verify complete create step 1', async ({page})=>
     
 })
 
-test('@ Verify step discount create step 2 - User verify add product and remove product using shopee', async ({page})=>
+test.skip('@ Verify step discount create step 2 - User verify add product and remove product using shopee ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // Login to main dashboard
     // Access to Promotion page
@@ -47,7 +47,7 @@ test('@ Verify step discount create step 2 - User verify add product and remove 
     
 })
 
-test('@ Verify step discount create step 2 - User verify add product and remove product using tokopedia', async ({page})=>
+test.skip('@ Verify step discount create step 2 - User verify add product and remove product using tokopedia ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // Login to main dashboard
     // Access to Promotion page
@@ -58,7 +58,7 @@ test('@ Verify step discount create step 2 - User verify add product and remove 
 
 })
 
-test('@ Verify step discount create step 2 - User verify change setup using bulk setting', async ({page})=>
+test.skip('@ Verify step discount create step 2 - User verify change setup using bulk setting ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // Login to main dashboard
     // Access to Promotion page
@@ -70,7 +70,7 @@ test('@ Verify step discount create step 2 - User verify change setup using bulk
 
 })
 
-test('@ Verify step discount create step 2 - Verify tokopedia product not available if already used', async ({page})=>
+test.skip('@ Verify step discount create step 2 - Verify tokopedia product not available if already used ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // Login to main dashboard
     // Access to Promotion page
@@ -82,7 +82,7 @@ test('@ Verify step discount create step 2 - Verify tokopedia product not availa
 
 })
 
-test('@ Verify step discount create step 2 - Verify shopee product overlaping', async ({page})=>
+test.skip('@ Verify step discount create step 2 - Verify shopee product overlaping ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // Login to main dashboard
     // Access to Promotion page
@@ -94,7 +94,7 @@ test('@ Verify step discount create step 2 - Verify shopee product overlaping', 
 
 })
 
-test('@ Verify step discount create step 2 - Verify shopee product with different period', async ({page})=>
+test.skip('@ Verify step discount create step 2 - Verify shopee product with different period ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // Login to main dashboard
     // Access to Promotion page
@@ -106,7 +106,7 @@ test('@ Verify step discount create step 2 - Verify shopee product with differen
 
 })
 
-test('@ Verify step discount create step 2 - Verify Save as draft from product', async ({page})=>
+test.skip('@ Verify step discount create step 2 - Verify Save as draft from product ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // Login to main dashboard
     // Access to Promotion page

@@ -1,20 +1,20 @@
 
 
 
-class Promotion_CreateDiscountStep1Page {
+class Promotion_CreateDiscount_BasicInfoPage {
 
 constructor(page) {
    this.page = page;
         
 }
 
-async validateCreatestep1() {
+async validateErrorBasicInfo() {
     // validate channel selection
     // validate discount promotion name
     // validate discount period
 }
 
-async createStep1Shopee() {
+async createBasicInfoShopee() {
     // click toko online selection
     // click shopee checkbox
     // click toko online selection
@@ -25,7 +25,7 @@ async createStep1Shopee() {
     // click lanjutkan
 }
 
-async createStep1Tokopedia() {
+async createBasicInfoTokopedia() {
     // click toko online selection
     // click tokopedia checkbox
     // click toko online selection
@@ -36,7 +36,7 @@ async createStep1Tokopedia() {
     // click lanjutkan
 }
 
-async createStep1Multi() {
+async createBasicInfoMulti() {
     // click toko online selection
     // click tokopedia checkbox
     // click shopee checkbox
@@ -48,7 +48,7 @@ async createStep1Multi() {
     // click lanjutkan
 }
 
-async validateStep1Draft() {
+async validateBasicInfoDraft() {
     // click toko online selection
     // click tokopedia checkbox
     // click shopee checkbox
@@ -63,4 +63,4 @@ async validateStep1Draft() {
 
 }
 
-module.exports = {Promotion_CreateDiscountStep1Page};
+module.exports = {Promotion_CreateDiscount_BasicInfoPage};
