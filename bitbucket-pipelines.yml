@@ -14,14 +14,15 @@ steps:
       name: 'Install Dependencies'
       caches:
         - npm
-        - ms-playwright
+        - playwright
         - node
       script:
         - npm ci
+# Marketing Dashboard
   - step: &e2e-test-marketing-dashboard
       name: 'E2E Test Marketing Dashboard'
       caches:
-        - ms-playwright
+        - playwright
         - node
       script:
         - npx playwright test --grep @marketing --project=desktop --reporter=line,html
@@ -31,7 +32,7 @@ steps:
   - step: &e2e-test-marketing-dashboard-voucher
       name: 'E2E Marketing Dashboard : Voucher Creation'
       caches:
-        - ms-playwright
+        - playwright
         - node
       script:
         - npx playwright test --grep @createVoucher --workers=1 --project=desktop --reporter=line,html
@@ -41,7 +42,7 @@ steps:
   - step: &e2e-test-marketing-dashboard-discount
       name: 'E2E Marketing Dashboard : Discount Creation'
       caches:
-        - ms-playwright
+        - playwright
         - node
       script:
         - npx playwright test --grep @createDiscount --workers=1 --project=desktop --reporter=line,html
@@ -51,43 +52,123 @@ steps:
   - step: &e2e-test-marketing-dashboard-non-promotion
       name: 'E2E Marketing Dashboard : Non Promotion'
       caches:
-        - ms-playwright
+        - playwright
         - node
       script:
         - npx playwright test --grep @nonTransaction --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
+# Sales Ops Dashboard
   - step: &e2e-test-so-dashboard
       name: 'E2E Test Sales Ops Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
-        - ms-playwright
+        - playwright
         - node
       script:
         - npx playwright test --grep @so --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-test-saas-landing_page
-      name: 'E2E Test SaaS Landing Page'
-      image: mcr.microsoft.com/playwright:v1.23.1-focal
-      caches:
-        - ms-playwright
-        - node
-      script:
-        - npx playwright test --grep @saas_landing --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  - step: &e2e-test-saas-dashboard
-      name: 'E2E Test SaaS Dashboard'
+# SAAS / Melaka Dashboard Landing Page
+  - step: &e2e-test-saas-landing-page-desktop
+      name: 'E2E Test Melaka Landing Page - Desktop'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @saas --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-landing-page --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-landing-page-mobile-phone
+      name: 'E2E Test Melaka Landing Page - Mobile Phone'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-landing-page --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-landing-page-mobile-tablet
+      name: 'E2E Test Melaka Landing Page - Mobile Tablet'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-landing-page --project=tablet --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# SAAS / Melaka Dashboard
+  - step: &e2e-test-saas-dashboard-desktop-parallel
+      name: 'E2E Test Melaka Dashboard - Desktop Parallel'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-parallel --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-mobile-phone-parallel
+      name: 'E2E Test Melaka Dashboard - Mobile Phone Parallel'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-parallel --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-mobile-tablet-parallel
+      name: 'E2E Test Melaka Dashboard - Mobile Tablet Parallel'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-parallel --project=tablet --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-desktop
+      name: 'E2E Test Melaka Dashboard - Desktop Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-serial --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-mobile-phone
+      name: 'E2E Test Melaka Dashboard - Mobile Phone Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-serial --workers=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-mobile-tablet
+      name: 'E2E Test Melaka Dashboard - Mobile Tablet Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-serial --workers=1 --project=tablet --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -103,7 +184,7 @@ pipelines:
       - parallel:
         - step: *e2e-test-marketing-dashboard
         - step: *e2e-test-so-dashboard
-        - step: *e2e-test-saas-landing_page
+        - step: *e2e-test-saas-landing-page-desktop
     marketing-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -113,11 +194,26 @@ pipelines:
     sales-ops-automation-test:
       - step: *install-dependencies
       - step: *e2e-test-so-dashboard
-    saas-automation-test:
+    melaka-automation-test-desktop:
       - step: *install-dependencies
-      - step: *e2e-test-saas-landing_page
+      - parallel:
+        - step: *e2e-test-saas-landing-page-desktop
+        - step: *e2e-test-saas-dashboard-desktop-parallel
+        - step: *e2e-test-saas-dashboard-desktop
+    melaka-automation-test-mobile-phone:
+      - step: *install-dependencies
+      - parallel:
+        - step: *e2e-test-saas-landing-page-mobile-phone
+        - step: *e2e-test-saas-dashboard-mobile-phone-parallel
+        - step: *e2e-test-saas-dashboard-mobile-phone
+    melaka-automation-test-mobile-tablet:
+      - step: *install-dependencies
+      - parallel:
+        - step: *e2e-test-saas-landing-page-mobile-tablet
+        - step: *e2e-test-saas-dashboard-mobile-tablet-parallel
+        - step: *e2e-test-saas-dashboard-mobile-tablet
 
 definitions:
   caches:
     npm: $HOME/.npm
-    ms-playwright: $HOME/.cache/ms-playwrigth
+    playwright: $HOME/playwright/.cache/
