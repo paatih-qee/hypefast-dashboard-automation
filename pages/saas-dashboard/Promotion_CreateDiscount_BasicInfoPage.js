@@ -1,5 +1,5 @@
 
-class Promotion_CreateDiscount_BasicInfoPage {
+class PromotionCreateDiscountBasicInfoPage {
 
 constructor(page) {
    this.page = page;
@@ -93,4 +93,4 @@ async validateBasicInfoDraft() {
 
 }
 
-module.exports = {Promotion_CreateDiscount_BasicInfoPage};
+module.exports = {PromotionCreateDiscountBasicInfoPage};

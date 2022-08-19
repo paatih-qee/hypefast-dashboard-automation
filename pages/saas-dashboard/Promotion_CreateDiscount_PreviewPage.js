@@ -1,5 +1,5 @@
 
-class Promotion_CreateDiscount_PreviewPage {
+class PromotionCreateDiscountPreviewPage {
 
     constructor(page) {
        this.page = page;
@@ -18,4 +18,4 @@ class Promotion_CreateDiscount_PreviewPage {
     
     }
     
-    module.exports = {Promotion_CreateDiscountPreviewPage};
+    module.exports = {PromotionCreateDiscountPreviewPage};

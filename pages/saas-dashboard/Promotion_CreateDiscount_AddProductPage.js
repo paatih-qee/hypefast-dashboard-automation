@@ -1,5 +1,5 @@
 
-class Promotion_CreateDiscount_AddProductPage {
+class PromotionCreateDiscountAddProductPage {
 
     constructor(page) {
        this.page = page;
@@ -49,4 +49,4 @@ class Promotion_CreateDiscount_AddProductPage {
     
     }
     
-    module.exports = {Promotion_CreateDiscount_AddProductPage};
+    module.exports = {PromotionCreateDiscountAddProductPage};
