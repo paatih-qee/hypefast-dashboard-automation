@@ -17,7 +17,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test.skip('@saas - Failed Reset Password with Invalid Password', async ({page})=>
+test('Failed Reset Password with Invalid Password ( tags: @melaka-reset-password @melaka-parallel )', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.inputEmailToResetPassword(email);
@@ -27,7 +27,7 @@ test.skip('@saas - Failed Reset Password with Invalid Password', async ({page})=
     await resetPasswordPage.inputUnmatchPassword();
 });
 
-test.skip('@saas - Reset Password with Valid Password', async ({page})=>
+test('Reset Password with Valid Password ( tags: @melaka-reset-password @melaka-parallel )', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.inputEmailToResetPassword(email);

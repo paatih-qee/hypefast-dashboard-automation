@@ -1,6 +1,8 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -11,8 +13,23 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test.skip('@saas - Invalid email to reset password', async ({page})=>
+test('Invalid email to reset password ( tags: @melaka-forgot-password @melaka-parallel )', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.validateForgotPasswordForm();
+});
+
+test('Go to Landing page from Forgot Password page ( tags: @melaka-forgot-password @melaka-parallel )', async ({page})=>
+{
+    await forgotPasswordPage.goToHomeFromForgotPasswordPage();
+});
+
+test('Go to Events page from Forgot Password page ( tags: @melaka-forgot-password @melaka-parallel )', async ({page})=>
+{
+    await forgotPasswordPage.goToEventsPageFromForgotPasswordPage();
+});
+
+test('Go to Learning Center page from Forgot Password page ( tags: @melaka-forgot-password @melaka-parallel )', async ({page})=>
+{
+    await forgotPasswordPage.goToLearningPageFromForgotPasswordPage();
 });
