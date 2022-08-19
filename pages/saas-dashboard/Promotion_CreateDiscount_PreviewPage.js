@@ -1,6 +1,4 @@
 
-
-
 class Promotion_CreateDiscount_PreviewPage {
 
     constructor(page) {

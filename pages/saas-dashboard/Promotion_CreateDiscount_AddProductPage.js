@@ -1,6 +1,4 @@
 
-
-
 class Promotion_CreateDiscount_AddProductPage {
 
     constructor(page) {
@@ -46,10 +44,8 @@ class Promotion_CreateDiscount_AddProductPage {
         // click radio button discount percentage
         // enter discount percentage field
         // klik terapkan
-        // klik simpan sebagai draft
-        
+        // klik simpan sebagai draft    
     }
-    
     
     }
     
