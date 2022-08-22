@@ -70,6 +70,24 @@ constructor(page) {
     this.update_sekaligus_popup_batas_transaksi_field = '[data-testid="create-discount-add-product__field__update-sekaligus-popup-batas-transaksi"]';
     this.update_sekaligus_popup_batal_button = '[data-testid="create-discount-add-product__button__update-sekaligus-popup-batal"]';
     this.update_sekaligus_popup_terapkan_button = '[data-testid="create-discount-add-product__button__update-sekaligus-popup-terapkan"]';
+
+    //failed update produk update
+    this.failed_update_popup_header = '[data-testid="create-discount-add-product__text__failed-update-popup-header"]';
+    this.failed_update_popup_close_icon = '[data-testid="create-discount-add-product__icon__failed-upadate-popup-close"]';
+    this.failed_update_popup_sku_gagal_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-sku-gagal"]';
+    this.failed_update_popup_error_message_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-error-message"]';
+    this.failed_update_popup_nama_produk_txt ='[data-testid="create-discount-add-product__text__failed-update-popup-nama-produk"]';
+    this.failed_update_popup_sku_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-sku"]';
+    this.failed_update_popup_harga_awal_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-nominal-diskon"]';
+    this.failed_update_popup_nominal_diskon_txt = '[data-testid="create-discount-add-product';
+    this.failed_update_popup_expand_icon = '';
+    this.failed_update_popup_expanded_nama_produk_txt ='';
+    this.failed_update_popup_expanded_sku_txt = '';
+    this.failed_update_popup_expanded_harga_awal_txt = '';
+    this.failed_update_popup_expanded_nominal_diskon_field = '';
+    this.failed_update_popup_expanded_stok_promosi_field = '';
+
+    
     
     //save button
     this.keluar_simpan_draft_button = '[data-testid="create-discount-add-product__button__simpan-sebagai-draft"]';
