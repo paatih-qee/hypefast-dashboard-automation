@@ -78,17 +78,15 @@ constructor(page) {
     this.failed_update_popup_error_message_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-error-message"]';
     this.failed_update_popup_nama_produk_txt ='[data-testid="create-discount-add-product__text__failed-update-popup-nama-produk"]';
     this.failed_update_popup_sku_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-sku"]';
-    this.failed_update_popup_harga_awal_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-nominal-diskon"]';
-    this.failed_update_popup_nominal_diskon_txt = '[data-testid="create-discount-add-product';
-    this.failed_update_popup_expand_icon = '';
-    this.failed_update_popup_expanded_nama_produk_txt ='';
-    this.failed_update_popup_expanded_sku_txt = '';
-    this.failed_update_popup_expanded_harga_awal_txt = '';
-    this.failed_update_popup_expanded_nominal_diskon_field = '';
-    this.failed_update_popup_expanded_stok_promosi_field = '';
+    this.failed_update_popup_harga_awal_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-harga-awal"]';
+    this.failed_update_popup_nominal_diskon_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-nominal-diskon"]';
+    this.failed_update_popup_expand_icon = '[data-testid="create-discount-add-product__icon__failed-update-popup-expand"]';
+    this.failed_update_popup_expanded_nama_produk_txt ='[data-testid="create-discount-add-product__text__failed-update-expanded-nama-produk"]';
+    this.failed_update_popup_expanded_sku_txt = '[data-testid="create-discount-add-product__text__failed-update-expanded-sku"]';
+    this.failed_update_popup_expanded_harga_awal_txt = '[data-testid="create-discount-add-product__text__failed-update-expanded-harga-awal"]';
+    this.failed_update_popup_expanded_nominal_diskon_field = '[data-testid="create-discount-add-product__field__failed-update-expanded-nominal-diskon"]';
+    this.failed_update_popup_expanded_stok_promosi_field = '[data-testid="create-discount-add-product__text__failed-update-expanded-stok-promosi"]';
 
-    
-    
     //save button
     this.keluar_simpan_draft_button = '[data-testid="create-discount-add-product__button__simpan-sebagai-draft"]';
     this.lanjutkan_button = '[data-testid="create-discount-add-product__button__lanjutkan"]';
