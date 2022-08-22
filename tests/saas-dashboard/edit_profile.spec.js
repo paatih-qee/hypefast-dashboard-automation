@@ -159,7 +159,7 @@ test('Edit Profile - User successfully edit email and login using old email and 
     await homePage.verifySuccessLogin();
 });
 
-test('Edit Profile - User successfully edit email with input password and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
+test.skip('Edit Profile - User successfully edit email with input password and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -312,7 +312,7 @@ test('Edit Profile - User successfully edit password and login using old passwor
     // Click ubah password button
     await editProfilePage.clickUbahPasswordButton();
     // Update new password
-    await editProfileChangePasswordPage.successUpdateNewPassword(update_password_data);
+    await editProfileChangePasswordPage.successUpdateNewPassword(await update_password_data.password);
     // Click logout button from edit profile
     await editProfilePage.clickLogoutButton();
     // Login using old password, should be failed to login
@@ -407,8 +407,6 @@ test('Edit Profile - Change status account from unverified to verified from edit
     await editProfilePage.clickLogoutButton();
     // Login using registered email and password
     await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
-    console.log(await new_user1.email)
-    console.log(await new_user1.password)
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
@@ -520,12 +518,14 @@ test('Edit Profile - Register new account and change email then open old email v
     await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
     // Update email using random email and verify email success updated in edit profile page
     await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    // Click logout button from edit profile page
-    await editProfilePage.clickLogoutButton();
     // Verify old email on mailtrap
     await mailtrapPage.verifyEmail(await new_user1.email);
     // Go to login page
     await loginPage.goToLoginPage();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Click logout button from edit profile page
+    await editProfilePage.clickLogoutButton();
     // Login using registered email and password
     await loginPage.loginSaasDashboardUsingOldEmailAndOldPassword(new_user1);
     // Verify old email on mailtrap
