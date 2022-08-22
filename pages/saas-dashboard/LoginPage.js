@@ -54,6 +54,8 @@ async loginWithCertainAccountToSaaSDashboard(email, password) {
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, await password);
     await this.page.click(this.login_button);
+    const cookies = await this.page.context().cookies()
+    console.log(cookies);
     await expect(this.page).toHaveURL(/.*\//);
 }
 

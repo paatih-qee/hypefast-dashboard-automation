@@ -18,15 +18,15 @@ constructor(page) {
     this.kembali_ke_edit_profile_button = '[data-testid="edit-profile-change-password__button__back-to-edit-profile"]';
 }
 
-async successUpdateNewPassword(account_data) {
+async successUpdateNewPassword(password) {
     // Assert url
     await expect(this.page).toHaveURL(/.*\/change-password/);
     // Assert header
     await expect(this.page.locator(this.header_ubah_kata_sandi_text)).toContainText('Ubah Kata Sandi');
     await expect(this.page.locator(this.header_buat_kata_sandi_baru_text)).toContainText('Buat Kata Sandi Baru');
     // Input new password and confirmation new password
-    await this.page.fill(this.kata_sandi_baru_field, await account_data.password);
-    await this.page.fill(this.konfirmasi_kata_sandi_baru_field, await account_data.password);
+    await this.page.fill(this.kata_sandi_baru_field, password);
+    await this.page.fill(this.konfirmasi_kata_sandi_baru_field, password);
     await this.page.click(this.ubah_kata_sandi_button);
     //Assert success change password
     await expect(this.page.locator(this.kata_sandi_berhasil_diperbarui_message_notif_text)).toContainText('Kata Sandi Berhasil Diperbaharui!');

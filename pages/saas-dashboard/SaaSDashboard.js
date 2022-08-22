@@ -8,7 +8,8 @@ const {HomePage} = require('./HomePage');
 const {ForgotPasswordPage} = require('./ForgotPasswordPage');
 const {ResetPasswordPage} = require('./ResetPasswordPage');
 const {MailtrapPage} = require('./MailtrapPage');
-
+const {PromotionPage} = require('./PromotionPage');
+const {VoucherBasicInfoPage} = require('./Promotion_CreateVoucher_BasicInfoPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -23,6 +24,8 @@ constructor(page) {
     this.forgotPasswordPage = new ForgotPasswordPage(this.page);
     this.resetPasswordPage = new ResetPasswordPage(this.page);
     this.mailtrapPage = new MailtrapPage(this.page)
+    this.promotionPage = new PromotionPage(this.page)
+    this.voucherBasicInfoPage = new VoucherBasicInfoPage(this.page)
 }
 
 getLandingPage(){
@@ -63,6 +66,14 @@ getResetPasswordPage(){
 
 getMailtrapPage(){
     return this.mailtrapPage;
+}
+
+getPromotionPage(){
+    return this.promotionPage;
+}
+
+getVoucherBasicInfoPage(){
+    return this.voucherBasicInfoPage;
 }
 }
 module.exports = {SaaSDashboard}
