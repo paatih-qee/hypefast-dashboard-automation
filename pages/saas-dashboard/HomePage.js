@@ -8,6 +8,7 @@ constructor(page) {
     this.avatar = '[data-testid="home__menu__my-account"] > span > span:visible';
     //sidebar menu
     this.home_menu = '[data-testid="home__menu__home"]';
+    this.promosi_saya_menu = '[data-testid="home__menu__promosi-saya"]';
     this.manajemen_inventory_menu = '[data-testid="home__menu__management-inventory"]';
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]';
@@ -41,6 +42,10 @@ async verifyAvatar(name) {
     const initials = fullName.shift().charAt(0).toUpperCase() + fullName.pop().charAt(0).toUpperCase();
     const avatar = await this.page.locator(this.avatar).first().textContent();
     await expect(avatar).toEqual(initials);
+}
+
+async goToMyPromotionMenu() {
+    await this.page.click(this.promosi_saya_menu);
 }
 
 }
