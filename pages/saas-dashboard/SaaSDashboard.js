@@ -7,7 +7,7 @@ const {EditProfileChangePasswordPage} = require('./EditProfile_ChangePasswordPag
 const {HomePage} = require('./HomePage');
 const {ForgotPasswordPage} = require('./ForgotPasswordPage');
 const {ResetPasswordPage} = require('./ResetPasswordPage');
-const {MailtrapPage} = require('./MailtrapPage');
+const {MailtrapPage} = require('../../helper/MailtrapPage');
 const {PromotionPage} = require('./PromotionPage');
 const {VoucherBasicInfoPage} = require('./Promotion_CreateVoucher_BasicInfoPage');
 
