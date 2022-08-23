@@ -21,7 +21,7 @@ constructor(page) {
     this.body_email_iframe = '[data-test-id="message_view_iframe"]';
     // Button verification
     this.verifiy_email_button = '[data-testid="email__button__verifikasi-email"]'
-    this.reset_password_button = '//a[contains(@href,"https://ory-kratos-staging.hypefast.id/self-service/recovery?")]/span'
+    this.reset_password_button = '//a[contains(@href,"https://hypefast-saas-app-staging.hypefast.id/api/.ory/self-service/recovery?")]/span'
 }
 
 async loginToMailtrap() {
@@ -70,8 +70,6 @@ async resetPassword(email) {
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
     await this.page.waitForSelector(this.body_email_html);
-    // handling frame email
-    await this.page.frameLocator(this.body_email_iframe).locator(this.reset_password_button).click();
 }
 
 async searchEmailonInbox(email) {

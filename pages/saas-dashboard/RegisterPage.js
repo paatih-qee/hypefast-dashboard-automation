@@ -162,12 +162,14 @@ async failedToAddRegisteredEmail(user) {
 }
 
 async goToHomeFromRegisterPage() {
+    await this.page.waitForTimeout(2000);
     await this.header.checkMobileView();
     await this.page.click(this.home_menu);
     await expect(this.page).toHaveURL(/.*\//);
 }
 
 async goToEvenPageFromRegisterPage() {
+    await this.page.waitForTimeout(2000);
     await this.header.checkMobileView();
     await this.page.click(this.edukasi_menu);
     await this.page.click(this.edukasi_join_our_event_dropdown_menu);
@@ -175,6 +177,7 @@ async goToEvenPageFromRegisterPage() {
 }
 
 async goToLearningPageFromRegisterPage() {
+    await this.page.waitForTimeout(2000);
     await this.header.checkMobileView();
     await this.page.click(this.edukasi_menu);
     await this.page.click(this.edukasi_learning_center_dropdown_menu);

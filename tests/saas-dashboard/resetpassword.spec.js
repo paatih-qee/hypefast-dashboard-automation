@@ -3,7 +3,7 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 // test data
 const email = 'test_autoku@email.com'
-const password = 'qwe' + (Math.floor(Math.random()*900) + 100);
+const password = 'QWER' + (Math.floor(Math.random()*9000) + 1000);
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -22,9 +22,7 @@ test('Failed Reset Password with Invalid Password ( tags: @melaka-reset-password
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.inputEmailToResetPassword(email);
     await mailtrapPage.resetPassword(email);
-    await resetPasswordPage.inputEmptyPassword();
-    await resetPasswordPage.inputInvalidPasswordFormat();
-    await resetPasswordPage.inputUnmatchPassword();
+    await resetPasswordPage.validateResetPasswordForm();
 });
 
 test('Reset Password with Valid Password ( tags: @melaka-reset-password @melaka-parallel )', async ({page})=>
@@ -33,5 +31,4 @@ test('Reset Password with Valid Password ( tags: @melaka-reset-password @melaka-
     await forgotPasswordPage.inputEmailToResetPassword(email);
     await mailtrapPage.resetPassword(email);
     await resetPasswordPage.inputValidPassword(password);
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
 });

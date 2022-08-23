@@ -7,9 +7,11 @@ const {EditProfileChangePasswordPage} = require('./EditProfile_ChangePasswordPag
 const {HomePage} = require('./HomePage');
 const {ForgotPasswordPage} = require('./ForgotPasswordPage');
 const {ResetPasswordPage} = require('./ResetPasswordPage');
-const {MailtrapPage} = require('./MailtrapPage');
 const {PromotionPage} = require('./PromotionPage');
-const {VoucherBasicInfoPage} = require('./Promotion_CreateVoucher_BasicInfoPage');
+const {VoucherBasicInfoPage} = require('./Promotion_VoucherBasicInfoPage');
+const {VoucherAddProductPage} = require('./Promotion_VoucherAddProductPage');
+const {VoucherPreviewPage} = require('./Promotion_VoucherPreviewPage');
+const {MailtrapPage} = require('../../helper/MailtrapPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -26,6 +28,8 @@ constructor(page) {
     this.mailtrapPage = new MailtrapPage(this.page)
     this.promotionPage = new PromotionPage(this.page)
     this.voucherBasicInfoPage = new VoucherBasicInfoPage(this.page)
+    this.voucherAddProductPage = new VoucherAddProductPage(this.page)
+    this.voucherPreviewPage = new VoucherPreviewPage(this.page)
 }
 
 getLandingPage(){
@@ -75,5 +79,14 @@ getPromotionPage(){
 getVoucherBasicInfoPage(){
     return this.voucherBasicInfoPage;
 }
+
+getVoucherAddProductPage(){
+    return this.voucherAddProductPage;
+}
+
+getVoucherPreviewPage(){
+    return this.voucherPreviewPage;
+}
+
 }
 module.exports = {SaaSDashboard}
