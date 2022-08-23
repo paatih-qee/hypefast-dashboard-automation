@@ -30,21 +30,6 @@ async createNewDiscount() {
     await this.page.click(this.popup_tipe_pilih_dan_lanjutkan_btn);
 }
 
-async loginToMainDashboard(){
-    //step step login
-}
-
-async goToMyPromotion() {
-    //step ke promotion page
-    //step ke my promotion
-}
-
-async goToCreateDiscount() {
-    //klik tambah promosi
-    //pilih promotion type (diskon)
-    //klik Pilih dan lanjutkan
-}
-
 async searchAndDraftDetail () {
     // input keyword
     // search
