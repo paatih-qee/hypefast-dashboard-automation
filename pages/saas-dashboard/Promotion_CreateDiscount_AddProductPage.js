@@ -3,13 +3,12 @@ class PromotionCreateDiscountAddProductPage {
 
 constructor(page) {
     this.page = page;
-
+    //header
     this.header_add_product_txt = '[data-testid="create-discount-add-product__text__header"]';
-
     //creation progress step
     this.isi_informasi_promosi_progress_txt = '[data-testid="create-discount-add-product__text__informasi-promosi-progress"]';
     this.tambahkan_produk_progress_txt = '[data-testid="create-discount-add-product__text__informasi-promosi-progress"]';
-
+    //product list
     this.tambahkan_produk_dalam_promosi_txt = '[data-testid="create-discount-add-product__text__tambahkan_produk_dalam_promosi"]';
     this.tambah_produk_button = '[data-testid="create-discount-add-product__button__tambah-produk"]';
     this.daftar_produk_txt = '[data-testid="create-discount-add-product__text__daftar-produk"]';
@@ -18,7 +17,6 @@ constructor(page) {
     this.keyword_search_field = '[data-testid="create-discount-add-product__field__keyword-search"]';
     this.empty_product_txt = '[data-testid="create-discount-add-product__text__empty-product"]';
     this.tambah_produk_list_button = '[data-testid="create-discount-add-product__button__tambah-produk-list"]';
-
     //add produk pop up
     this.pilih_produk_popup_header = '[data-testidid="create-discount-add-product__text__pilih-produk-popup-header"]';
     this.pilih_produk_popup_keyword_search = '[data-testid="create-discount-add-product__field__pilih-produk-popup-keyword"]';
@@ -36,7 +34,6 @@ constructor(page) {
     this.pilih_produk_popup_batalkan_button = '[data-testid="create-discount-add-product__button__pilih-produk-popup-batalkan"]';
     //pilih produk button
     this.pilih_produk_popup_pilih_produk_button = '[data-testid="create-discount-add-product__button__pilih-produk-popup-pilih-produk"]';
-
     //produk list
     this.pilih_semua_checklist = '[data-testid="create-discount-add-product__checklist__pilih_semua"]';
     this.pilih_produk_checklist = '[data-testid="create-discount-add-product__checklist__pilih_produk"]';
@@ -58,7 +55,6 @@ constructor(page) {
     this.expanded_batas_transaksi_field = '[data-testid="create-discount-add-product__field__expanded-batas-transaksi"]';
     this.expanded_status_radio_button = '[data-testid="create-discount-add-product__radio-button__expanded-status"]';
     this.expanded_hapus_icon = '[data-testid="create-discount-add-product__icon__hapus"]';
-
     //update sekaligus popup
     this.update_sekaligus_popup_header = '[data-testid="create-discount-add-product__text__update-sekaligus-popup-header"]';
     this.update_sekaligus_popup_close_icon = '[data-testid="create-discount-add-product__icon__update-sekaligus-popup-close"]';
@@ -70,7 +66,6 @@ constructor(page) {
     this.update_sekaligus_popup_batas_transaksi_field = '[data-testid="create-discount-add-product__field__update-sekaligus-popup-batas-transaksi"]';
     this.update_sekaligus_popup_batal_button = '[data-testid="create-discount-add-product__button__update-sekaligus-popup-batal"]';
     this.update_sekaligus_popup_terapkan_button = '[data-testid="create-discount-add-product__button__update-sekaligus-popup-terapkan"]';
-
     //failed update produk update
     this.failed_update_popup_header = '[data-testid="create-discount-add-product__text__failed-update-popup-header"]';
     this.failed_update_popup_close_icon = '[data-testid="create-discount-add-product__icon__failed-upadate-popup-close"]';
@@ -86,11 +81,9 @@ constructor(page) {
     this.failed_update_popup_expanded_harga_awal_txt = '[data-testid="create-discount-add-product__text__failed-update-expanded-harga-awal"]';
     this.failed_update_popup_expanded_nominal_diskon_field = '[data-testid="create-discount-add-product__field__failed-update-expanded-nominal-diskon"]';
     this.failed_update_popup_expanded_stok_promosi_field = '[data-testid="create-discount-add-product__text__failed-update-expanded-stok-promosi"]';
-
     //save button
     this.keluar_simpan_draft_button = '[data-testid="create-discount-add-product__button__simpan-sebagai-draft"]';
     this.lanjutkan_button = '[data-testid="create-discount-add-product__button__lanjutkan"]';
-            
 }
     
 async validateCreateAddProduct() {
@@ -110,8 +103,7 @@ async validateAddProductDraft() {
     // click radio button discount percentage
     // enter discount percentage field
     // klik terapkan
-    // klik simpan sebagai draft
-        
+    // klik simpan sebagai draft      
 }
 
 async validateCreatestep2() {
