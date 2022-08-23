@@ -16,7 +16,178 @@ test.beforeEach(async({page}, testInfo)=>
     voucherPreviewPage = saasDashboard.getVoucherPreviewPage();
 });
 
-test.skip('Voucher - Create new voucher toko with discount by persentase and tanpa batas maksimal jumlah diskon ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test.skip('Voucher - Create new shop voucher with discount by percentage and set amount for maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice();
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice();
+    // Verify data and status on promotion list page
+    // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Create new shop voucher with discount by percentage and no limit for maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice();
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice();
+    // Verify data and status on promotion list page
+    // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Create new shop voucher with discount & by fix amount ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithDiscountbyFixAmount();
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyFixAmount();
+    // Verify data and status on promotion list page
+    // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Create new shop voucher with coins cashback by percentage and set amount for maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice();
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice();
+    // Verify data and status on promotion list page
+    // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Create new shop voucher with coins cashback by percentage and no limit for maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice();
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice();
+    // Verify data and status on promotion list page
+    // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Create new shop voucher with display voucher early ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithDisplayVoucherEarly();
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithDisplayVoucherEarly();
+    // Verify data and status on promotion list page
+    // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Create new shop voucher with general display voucher page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopWithGeneralDisplayVoucherPage();
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopWithGeneralDisplayVoucherPage();
+    // Verify data and status on promotion list page
+    // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Create new shop voucher with private display voucher page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithPrivateDisplayVoucherPage();
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithPrivateDisplayVoucherPage();
+    // Verify data and status on promotion list page
+    // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Create new shop voucher with spesific channel display voucher page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithSpesificChannelDislpayVoucherPage();
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithSpesificChannelDislpayVoucherPage();
+    // Verify data and status on promotion list page
+    // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Create new shop voucher with same voucher code ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -29,137 +200,10 @@ test.skip('Voucher - Create new voucher toko with discount by persentase and tan
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createVoucherTokoWithDiscountbyPersentaseAndTanpaBatasMaksimalJumlahDiskon();
-    // Verify basic info data on preview page
-    await voucherPreviewPage.VerifyCreateVoucherTokoWithDiscountbyPersentaseAndTanpaBatasMaksimalJumlahDiskon();
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
-});
-
-test.skip('Voucher - Create new voucher toko with discount & by fix amount ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createVoucherTokoWithDiscountbyPersentaseAndTanpaBatasMaksimalJumlahDiskon();
-    // Verify basic info data on preview page
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
-});
-
-test.skip('Voucher - Create new voucher toko with coins cashback by percentage with maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewShopVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createVoucherTokoWithDiscountbyPersentaseAndAturDiskonMaksimumJumlahDiskon();
-    // Verify basic info data on preview page
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
-});
-
-test.skip('Voucher - Create new voucher toko with display voucher early ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewShopVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createVoucherTokoWithDisplayVoucherEarly();
-    // Verify basic info data on preview page
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
-});
-
-test.skip('Voucher - Create new voucher toko with same voucher code ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewShopVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createVoucherTokoWithDiscountbyPersentaseAndTanpaBatasMaksimalJumlahDiskon();
-    // Click new promotion
-    await promotionPage.createNewShopVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createVoucherTokoWithDiscountbyPersentaseAndTanpaBatasMaksimalJumlahDiskon();
-    // Verify basic info data on preview page
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
-});
-
-test.skip('Voucher - Create new voucher toko with Pengaturan Tampilan Voucher Umum ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewShopVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createVoucherTokoWithTampilanVoucherUmum();
-    // Verify basic info data on preview page
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
-});
-
-test.skip('Voucher - Create new voucher toko with Pengaturan Tampilan Voucher Privat ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewShopVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createVoucherTokoWithTampilanVoucherPrivat();
-    // Verify basic info data on preview page
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
-});
-
-test.skip('Voucher - Create new voucher toko with Pengaturan Tampilan Voucher Channel Spesifik ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewShopVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createVoucherTokoWithTampilanVoucherSpesificChannel();
     // Verify basic info data on preview page
     // Verify data and status on promotion list page
     // Delete voucher on promotion list page
