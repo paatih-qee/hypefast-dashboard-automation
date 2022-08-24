@@ -51,6 +51,25 @@ async validateOnlineshopSelectio(){
     //validate online shop field  tokopedia and shopee has been selected
 }
 
+async validateEmptyOnlineShop(){
+    //validate empty online shop selection
+}
+
+async validateDatePeriod(){
+    //valiedate error macam2 period
+    //validate empty start
+    //validate empty end
+    //validate end < start
+    //validate start < curent
+    //validate >180d
+}
+
+async validatePeriodName(){
+    //validate empty
+    //validate more than 150 karakter
+    //validate cannot input by special character
+}
+
 async createBasicInfoShopee() {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);

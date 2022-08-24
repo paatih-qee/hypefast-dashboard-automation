@@ -481,4 +481,24 @@ test.skip('Discount - Create tokped & shopee discount and verify single setting 
     // search selected promotion, click delete
 });
 
+//tambahin test untuk validate page saat awal sebelum ditambahkan produk
+//validate total produk
+//validate button lanjutkan disable if product is empty
+//validate add product and then delete all the product, button lanjutkan should be disabled
+
+//tambahan case
+/**
+    complete create step 1
+    step 2 click add product
+    add 2 product( A & B)
+    search for product A and then delete
+
+    expeced ? how is the view for this search on the list?
+ */
+
+/*
+    request to developer to decrease the ammount of maximum product that can be selected in pop up add product(50)
+    
+    create the test case automation to check maximum product that can be added
+*/
 
