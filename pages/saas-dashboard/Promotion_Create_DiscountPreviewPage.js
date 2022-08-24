@@ -1,5 +1,5 @@
 
-class PromotionCreateDiscountPreviewPage {
+class DiscountPreviewPage {
 
 constructor(page) {
     this.page = page;
@@ -66,4 +66,4 @@ async validateSavePreview() {
     
 }
     
-module.exports = {PromotionCreateDiscountPreviewPage};
+module.exports = {DiscountPreviewPage};
