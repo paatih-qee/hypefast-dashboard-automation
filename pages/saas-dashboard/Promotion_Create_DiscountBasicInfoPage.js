@@ -52,50 +52,44 @@ async validateOnlineshopSelectio(){
 }
 
 async createBasicInfoShopee() {
-    // click toko online selection
-    // click shopee checkbox
-    // click toko online selection
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
     // enter discount promotion name
     // click date picker field
     // click start time
     // click end time 
-    // click lanjutkan
 }
 
 async createBasicInfoTokopedia() {
-    // click toko online selection
-    // click tokopedia checkbox
-    // click toko online selection
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
     // enter discount promotion name
     // click date picker field
     // click start time
     // click end time 
-    // click lanjutkan
 }
 
 async createBasicInfoMulti() {
-    // click toko online selection
-    // click tokopedia checkbox
-    // click shopee checkbox
-    // click toko online selection
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
     // enter discount promotion name
     // click date picker field
     // click start time
     // click end time 
-    // click lanjutkan
 }
 
-async validateBasicInfoDraft() {
-    // click toko online selection
-    // click tokopedia checkbox
-    // click shopee checkbox
-    // click toko online selection
-    // enter discount promotion name
-    // click date picker field
-    // click start time
-    // click end time 
-    // click simpan sebagai draft  
+async basicInfoClickDraft () {
+    await this.page.click(this.keluar_simpan_draft_button);
 }
+
+async basicInfoClickLanjutkan () {
+    await this.page.click(this.lanjutkan_button);
+}
+
 
 }
 
