@@ -14,24 +14,100 @@ test.beforeEach(async({page}, testInfo)=>
     discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
 });
 
-test.skip('Discount - User verify discount create step 1 pages ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test.skip('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
-    // Login to main dashboard
-    // Access to Promotion page
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
     // Access to Create discount page
-    // Verify Online shop selection 
-    // Verify discount production name
-    // Verify discount period
-    
+    // Create tokopedia discount and save to draft from basic info page
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
 });
 
-test.skip('Discount - User verify save as draft discount step 1 ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test.skip('Discount - Create shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
-    // Login to main dashboard
-    // Access to Promotion page
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
     // Access to Create discount page
-    // Complete input for creation step 1 and sava as draft
-    // Search for created discount draft
-    // Verify discount draft
-    
+    // Create shopee discount and save to draft from basic info page
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
 });
+
+test.skip('Discount - Create tokped & shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
+    // Access to Create discount page
+    // Create tokopedia & shopee discount and save to draft from basic info page
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokopedia discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
+    // Access to Create discount page
+    // Create tokopedia discount and klik lanjutkan
+    // click save as draft from add product page
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
+    // Access to Create discount page
+    // Create shopee discount and klik lanjutkan
+    // click save as draft from add product page
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
+    // Access to Create discount page
+    // Create tokopedia discount and klik lanjutkan
+    // click save as draft from add product page
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - verify negative cases in basic info page( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
+    // Access to Create discount page
+    // verify negative cases for discount promotion name
+    // verify negative cases for date period
+});
+
+test.skip('Discount - complete input basic info page then verify name progress info( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
+    // Access to Create discount page
+    // Create tokopedia discount and klik lanjutkan
+    // click basic info progress bar from add product page
+    // verify the page, and then click save as draft from basic info page
+    // search selected promotion, click delete
+});
+
