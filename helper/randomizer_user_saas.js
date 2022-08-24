@@ -37,4 +37,24 @@ const RandomPassword = async ()  => {
     return random_password;
 }
 
-module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName};
+const RandomShopVoucherName = async ()  => {
+    const voucher_name = "Automation Shop Voucher "+Math.random().toString(36).substring(3,9)+""
+    return voucher_name;
+}
+
+const RandomProductVoucherName = async ()  => {
+    const voucher_name = "Automation Product Voucher "+Math.random().toString(36).substring(3,9)+""
+    return voucher_name;
+}
+
+const RandomVoucherCode = async ()  => {
+    const voucher_code = Math.random().toString(36).substring(4,9)
+    return voucher_code.toUpperCase();
+}
+
+const RandomDiscountName = async ()  => {
+    const voucher_name = "Automation Discount "+Math.random().toString(36).substring(3,9)+""
+    return voucher_name;
+}
+
+module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName};
