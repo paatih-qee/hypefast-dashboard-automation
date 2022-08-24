@@ -40,14 +40,14 @@ constructor(page) {
     this.keluar_dan_simpan_sebagai_draft_btn = '[data-testid="create-voucher-basic-info__button__save-as-draft"]';
 }
 
-async createShopVoucherAndSavetoDraftStatus(voucher_data) {
+async createShopVoucherAndSavetoDraftStatus(shop_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_buat_voucher_toko_baru_txt)).toHaveText('Buat Voucher Toko Baru');
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, voucher_data.voucher_name);
-    await this.page.fill(this.kode_voucher_field, voucher_data.voucher_code);
+    await this.page.fill(this.nama_voucher_field, shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
     await this.page.click(this.waktu_mulai_datepicker);
@@ -68,14 +68,14 @@ async createShopVoucherAndSavetoDraftStatus(voucher_data) {
     await this.page.click(this.keluar_dan_simpan_sebagai_draft_btn);
 }
 
-async createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice() {
+async createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_buat_voucher_toko_baru_txt)).toHaveText('Buat Voucher Toko Baru');
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, voucher_data.voucher_name);
-    await this.page.fill(this.kode_voucher_field, voucher_data.voucher_code);
+    await this.page.fill(this.nama_voucher_field, shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
     await this.page.click(this.waktu_mulai_datepicker);
@@ -102,8 +102,8 @@ async createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, voucher_data.voucher_name);
-    await this.page.fill(this.kode_voucher_field, voucher_data.voucher_code);
+    await this.page.fill(this.nama_voucher_field, shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
     await this.page.click(this.waktu_mulai_datepicker);
@@ -129,8 +129,8 @@ async createShopVoucherWithDiscountbyFixAmount() {
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, voucher_data.voucher_name);
-    await this.page.fill(this.kode_voucher_field, voucher_data.voucher_code);
+    await this.page.fill(this.nama_voucher_field, shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
     await this.page.click(this.waktu_mulai_datepicker);
@@ -154,8 +154,8 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscou
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, voucher_data.voucher_name);
-    await this.page.fill(this.kode_voucher_field, voucher_data.voucher_code);
+    await this.page.fill(this.nama_voucher_field, shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
     await this.page.click(this.waktu_mulai_datepicker);
@@ -181,8 +181,8 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscount
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, voucher_data.voucher_name);
-    await this.page.fill(this.kode_voucher_field, voucher_data.voucher_code);
+    await this.page.fill(this.nama_voucher_field, shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
     await this.page.click(this.waktu_mulai_datepicker);
@@ -208,8 +208,8 @@ async createShopVoucherWithDisplayVoucherEarly() {
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, voucher_data.voucher_name);
-    await this.page.fill(this.kode_voucher_field, voucher_data.voucher_code);
+    await this.page.fill(this.nama_voucher_field, shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
     await this.page.click(this.waktu_mulai_datepicker);
@@ -236,8 +236,8 @@ async createShopWithGeneralDisplayVoucherPage() {
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, voucher_data.voucher_name);
-    await this.page.fill(this.kode_voucher_field, voucher_data.voucher_code);
+    await this.page.fill(this.nama_voucher_field, shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
     await this.page.click(this.waktu_mulai_datepicker);
@@ -263,8 +263,8 @@ async createShopVoucherWithPrivateDisplayVoucherPage() {
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, voucher_data.voucher_name);
-    await this.page.fill(this.kode_voucher_field, voucher_data.voucher_code);
+    await this.page.fill(this.nama_voucher_field, shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_privat_radio_btn);
     // choose start time
     await this.page.click(this.waktu_mulai_datepicker);
@@ -290,8 +290,8 @@ async createShopVoucherWithSpesificChannelDislpayVoucherPage() {
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, voucher_data.voucher_name);
-    await this.page.fill(this.kode_voucher_field, voucher_data.voucher_code);
+    await this.page.fill(this.nama_voucher_field, shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_channel_spesifik_radio_btn);
     await this.page.click(this.channel_spesifik_shopee_live_checkbox);
     await this.page.click(this.channel_spesifik_shopee_feed_checkbox);

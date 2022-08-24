@@ -1,67 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-
-test.beforeEach(async({page}, testInfo)=>
-{
-    console.log(`Running ${testInfo.title}`);
-    console.log(`Worker : ${testInfo.parallelIndex}`);
-    saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
-    loginPage = saasDashboard.getLoginPage();
-    homePage = saasDashboard.getHomePage();
-    mailtrapPage = saasDashboard.getMailtrapPage();
-    promotionPage = saasDashboard.getPromotionPage();
-    discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
-});
-
-test.skip('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
-{
-    // access to login page from landing page
-    // login using verified email
-    // access to my promotion menu
-    // Access to Create discount page
-    // Create tokopedia discount and save to draft from basic info page
-    // search and select the promotion , and click lanjutkan draft
-    // Verify the data 
-    // search selected promotion, click delete
-});
-
-test.skip('Discount - Create shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
-{
-    // access to login page from landing page
-    // login using verified email
-    // access to my promotion menu
-    // Access to Create discount page
-    // Create shopee discount and save to draft from basic info page
-    // search and select the promotion , and click lanjutkan draft
-    // Verify the data 
-    // search selected promotion, click delete
-});
-
-test.skip('Discount - Create tokped & shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
-{
-    // access to login page from landing page
-    // login using verified email
-    // access to my promotion menu
-    // Access to Create discount page
-    // Create tokopedia & shopee discount and save to draft from basic info page
-    // search and select the promotion , and click lanjutkan draft
-    // Verify the data 
-    // search selected promotion, click delete
-});
-
-test.skip('Discount - Create tokopedia discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
-{
-    // access to login page from landing page
-    // login using verified email
-    // access to my promotion menu
-    // Access to Create discount page
-    // Create tokopedia discount and klik lanjutkan
-    // click save as draft from add product page
-    // search and select the promotion , and click lanjutkan draft
-    // Verify the data 
-    // search selected promotion, click delete
-});
+const randomizer = require('../../helper/randomizer_user_saas')
 
 test.skip('Discount - Create shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
