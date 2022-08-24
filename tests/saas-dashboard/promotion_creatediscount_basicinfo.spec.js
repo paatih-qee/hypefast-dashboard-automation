@@ -2,6 +2,20 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
 
+test.beforeEach(async({page}, testInfo)=>
+{
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    saasDashboard = new SaaSDashboard(page);
+    landingPage = saasDashboard.getLandingPage();
+    loginPage = saasDashboard.getLoginPage();
+    homePage = saasDashboard.getHomePage();
+    mailtrapPage = saasDashboard.getMailtrapPage();
+    promotionPage = saasDashboard.getPromotionPage();
+    discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
+    discountAddProductPage = saasDashboard.getDiscountAddProductPage();
+});
+
 test.skip('Discount - Create shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // access to login page from landing page
