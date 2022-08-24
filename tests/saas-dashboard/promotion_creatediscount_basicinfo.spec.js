@@ -2,7 +2,7 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
 
-test.skip('Discount - Create shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
