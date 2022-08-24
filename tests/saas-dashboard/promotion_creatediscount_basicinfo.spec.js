@@ -1,6 +1,18 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-const randomizer = require('../../helper/randomizer_user_saas')
+
+test.beforeEach(async({page}, testInfo)=>
+{
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    saasDashboard = new SaaSDashboard(page);
+    landingPage = saasDashboard.getLandingPage();
+    loginPage = saasDashboard.getLoginPage();
+    homePage = saasDashboard.getHomePage();
+    mailtrapPage = saasDashboard.getMailtrapPage();
+    promotionPage = saasDashboard.getPromotionPage();
+    discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
+});
 
 test.skip('Discount - User verify discount create step 1 pages ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {

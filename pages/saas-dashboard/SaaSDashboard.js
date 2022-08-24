@@ -12,6 +12,9 @@ const {VoucherBasicInfoPage} = require('./Promotion_VoucherBasicInfoPage');
 const {VoucherAddProductPage} = require('./Promotion_VoucherAddProductPage');
 const {VoucherPreviewPage} = require('./Promotion_VoucherPreviewPage');
 const {MailtrapPage} = require('../../helper/MailtrapPage');
+const {DiscountBasicInfoPage} = require('./Promotion_Create_DiscountBasicInfoPage');
+const {DiscountAddProductPage} = require('./Promotion_Create_DiscountAddProductPage');
+const {DiscountPreviewPage} = require('./Promotion_Create_DiscountPreviewPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -30,6 +33,9 @@ constructor(page) {
     this.voucherBasicInfoPage = new VoucherBasicInfoPage(this.page)
     this.voucherAddProductPage = new VoucherAddProductPage(this.page)
     this.voucherPreviewPage = new VoucherPreviewPage(this.page)
+    this.discountBasicInfo = new DiscountBasicInfoPage(this.page)
+    this.discountAddProduct = new DiscountAddProductPage(this.page)
+    this.discountPreview = new DiscountPreviewPage(this.page)
 }
 
 getLandingPage(){
@@ -86,6 +92,18 @@ getVoucherAddProductPage(){
 
 getVoucherPreviewPage(){
     return this.voucherPreviewPage;
+}
+
+getDiscountBasicInfoPage(){
+    return this.discountBasicInfo;
+}
+
+getDiscountAddProductPage(){
+    return this.discountAddProduct;
+}
+
+getDiscountPreviewPage(){
+    return this.discountPreview;
 }
 
 }

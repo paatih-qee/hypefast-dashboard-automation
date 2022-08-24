@@ -1,5 +1,5 @@
 
-class PromotionCreateDiscountAddProductPage {
+class DiscountAddProductPage {
 
 constructor(page) {
     this.page = page;
@@ -128,4 +128,4 @@ async validateStep2Draft() {
     
 }
     
-module.exports = {PromotionCreateDiscountAddProductPage};
+module.exports = {DiscountAddProductPage};
