@@ -13,7 +13,7 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saasDashboard.getMailtrapPage();
     promotionPage = saasDashboard.getPromotionPage();
     discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
-    DiscountAddProductPage = saasDashboard.getDiscountAddProductPage();
+    discountAddProductPage = saasDashboard.getDiscountAddProductPage();
 });
 
 test.skip('Discount - Create tokopedia discount and save to draft from add product then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
