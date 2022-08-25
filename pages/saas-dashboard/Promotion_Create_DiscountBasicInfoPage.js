@@ -51,51 +51,64 @@ async validateOnlineshopSelectio(){
     //validate online shop field  tokopedia and shopee has been selected
 }
 
+async validateEmptyOnlineShop(){
+    //validate empty online shop selection
+}
+
+async validateDatePeriod(){
+    //valiedate error macam2 period
+    //validate empty start
+    //validate empty end
+    //validate end < start
+    //validate start < curent
+    //validate >180d
+}
+
+async validatePeriodName(){
+    //validate empty
+    //validate more than 150 karakter
+    //validate cannot input by special character
+}
+
 async createBasicInfoShopee() {
-    // click toko online selection
-    // click shopee checkbox
-    // click toko online selection
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
     // enter discount promotion name
     // click date picker field
     // click start time
     // click end time 
-    // click lanjutkan
 }
 
 async createBasicInfoTokopedia() {
-    // click toko online selection
-    // click tokopedia checkbox
-    // click toko online selection
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
     // enter discount promotion name
     // click date picker field
     // click start time
     // click end time 
-    // click lanjutkan
 }
 
 async createBasicInfoMulti() {
-    // click toko online selection
-    // click tokopedia checkbox
-    // click shopee checkbox
-    // click toko online selection
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
     // enter discount promotion name
     // click date picker field
     // click start time
     // click end time 
-    // click lanjutkan
 }
 
-async validateBasicInfoDraft() {
-    // click toko online selection
-    // click tokopedia checkbox
-    // click shopee checkbox
-    // click toko online selection
-    // enter discount promotion name
-    // click date picker field
-    // click start time
-    // click end time 
-    // click simpan sebagai draft  
+async basicInfoClickDraft () {
+    await this.page.click(this.keluar_simpan_draft_button);
 }
+
+async basicInfoClickLanjutkan () {
+    await this.page.click(this.lanjutkan_button);
+}
+
 
 }
 
