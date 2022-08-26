@@ -8,7 +8,7 @@ constructor(page) {
     this.header_tambahkan_produk_dalam_promosi_txt = '[data-testid="create-voucher-add-product__text__header"]';
     this.tambah_produk_button = '[data-testid="create-voucher-add-product__button__add-product"]';
     this.cari_nama_produk_field = '[data-testid="create-voucher-add-product__field__search-product-name"]';
-    this.tambah_produk_button = '[data-testid="create-voucher-add-product__button__add-product"]';
+    this.tambah_produk_dalam_promosi_button = '[data-testid="create-voucher-add-product__button__add-product-in-promotion"]';
     // Popup pilih produk
     this.popup_pilih_produk_header_text = '[data-testid="create-voucher-add-product-popup__text__header"]';
     this.popup_cari_nama_produk_field = '[data-testid="create-voucher-add-product-popup__field__search-product-name"]';
@@ -20,7 +20,10 @@ constructor(page) {
     this.popup_harga_produk_txt = '[data-testid="create-voucher-add-product-popup__text__product-price"]';
     this.popup_jumlah_stok_txt = '[data-testid="create-voucher-add-product-popup__text__total-stock"]';
     this.popup_varian_txt = '[data-testid="create-voucher-add-product-popup__text__variant"]';
+    this.popup_pilih_produk_btn = '[data-testid="create-voucher-add-product-popup__button__choose_product"]';
+    this.popup_batalkan_button = '[data-testid="create-voucher-add-product-popup__button__cancel"]';
     this.product_list_nama_produk_txt = '[data-testid="create-voucher-add-product__text__product-name-list"]';
+    this.product_list_sku_number_txt = '[data-testid="create-voucher-add-product__text__sku-number-list"]';
     this.product_list_harga_produk_txt = '[data-testid="create-voucher-add-product__text__product-price-list"]';
     this.product_list_jumlah_produk_txt = '[data-testid="create-voucher-add-product__text__total-product-list"]';
     this.product_list_varian_txt = '[data-testid="create-voucher-add-product__text__variant-list"]';
@@ -29,6 +32,137 @@ constructor(page) {
     this.next_arrow = '[data-testid="create-voucher-add-product__arrow__next"]';
     this.lanjutkan_btn = '[data-testid="create-voucher-add-product__button__continue"]';
     this.keluar_dan_simpan_sebagai_draft_button = '[data-testid="create-voucher-add-product__button__save-as-draft"]';
+    this.snackbar_error_empty_stock = '[data-testid="create-voucher-add-product__snackbar__empty-stock-error"]'
+    this.isi_informasi_promosi_stepper = '[data-testid="create-voucher-add-product__stepper__fill-in-promotion-information"]'
+}
+
+async addProductInPromotionAndVerifyProductlist() {
+    // Assert header
+    await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Voucher Produk Baru');
+    // Add product
+    await this.page.click(this.tambah_produk_button);
+    // Assert header popup add product
+    await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
+    // Get first product list data
+    await this.page.click(this.popup_produk_arrow+">> nth=0");
+    const get_popup_first_list_product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
+    const get_popup_first_list_sku_number = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
+    const get_popup_first_list_product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
+    const get_popup_first_list_total_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=0");
+    const get_popup_first_list_variant = await this.page.textContent(this.popup_varian_txt+">> nth=0");
+    await this.page.click(this.popup_produk_checkbox+">> nth=0");
+    // Get second product list data
+    await this.page.click(this.popup_produk_arrow+">> nth=1");
+    const get_popup_second_list_product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=1");
+    const get_popup_second_list_sku_number = await this.page.textContent(this.popup_sku_number_txt+">> nth=1");
+    const get_popup_second_list_product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=1");
+    const get_popup_second_list_total_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=1");
+    const get_popup_second_list_variant = await this.page.textContent(this.popup_varian_txt+">> nth=1");
+    await this.page.click(this.popup_produk_checkbox+">> nth=1");
+    // Click add product button
+    await this.page.click(this.pilih_produk_btn);
+    // Verify data and total product list after add product
+    // Verify first product list data
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(get_popup_first_list_product_name);
+    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(get_popup_first_list_sku_number);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(get_popup_first_list_product_price);
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(get_popup_first_list_total_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(get_popup_first_list_variant);
+    // Verify second product list data
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=1")).toHaveValue(get_popup_second_list_product_name);
+    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=1")).toHaveValue(get_popup_second_list_sku_number);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=1")).toHaveValue(get_popup_second_list_product_price);
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=1")).toHaveValue(get_popup_second_list_total_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=1")).toHaveValue(get_popup_second_list_variant);
+}
+
+async addProductInPromotionAndclickContinueButton() {
+    // Add product and verify product list
+    await this.addProductInPromotionAndVerifyProductlist();
+    // Click continue button
+    await this.page.click(this.lanjutkan_btn);
+}
+
+async addProductInPromotionAndClickSaveasDraft() {
+    // Assert header
+    await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Voucher Produk Baru');
+    // Add product
+    await this.page.click(this.tambah_produk_button);
+    // Assert header popup add product
+    await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
+    // Get first product list data
+    await this.page.click(this.popup_produk_arrow+">> nth=0");
+    const get_popup_first_list_product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
+    const get_popup_first_list_sku_number = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
+    const get_popup_first_list_product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
+    const get_popup_first_list_total_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=0");
+    const get_popup_first_list_variant = await this.page.textContent(this.popup_varian_txt+">> nth=0");
+    await this.page.click(this.popup_produk_checkbox+">> nth=0");
+    // Get second product list data
+    await this.page.click(this.popup_produk_arrow+">> nth=1");
+    const get_popup_second_list_product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=1");
+    const get_popup_second_list_sku_number = await this.page.textContent(this.popup_sku_number_txt+">> nth=1");
+    const get_popup_second_list_product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=1");
+    const get_popup_second_list_total_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=1");
+    const get_popup_second_list_variant = await this.page.textContent(this.popup_varian_txt+">> nth=1");
+    await this.page.click(this.popup_produk_checkbox+">> nth=1");
+    // Click add product button
+    await this.page.click(this.pilih_produk_btn);
+    // Verify data and total product list after add product
+    // Verify first product list data
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(get_popup_first_list_product_name);
+    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(get_popup_first_list_sku_number);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(get_popup_first_list_product_price);
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(get_popup_first_list_total_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(get_popup_first_list_variant);
+    // Verify second product list data
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=1")).toHaveValue(get_popup_second_list_product_name);
+    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=1")).toHaveValue(get_popup_second_list_sku_number);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=1")).toHaveValue(get_popup_second_list_product_price);
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=1")).toHaveValue(get_popup_second_list_total_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=1")).toHaveValue(get_popup_second_list_variant);
+    // Click continue button
+    await this.page.click(this.keluar_dan_simpan_sebagai_draft_button);
+}
+
+async verifyCreateProductVoucherWithoutAddProduct() {
+    // Assert lanjutkan button should be disable
+    await expect(this.page.locator(this.lanjutkan_btn)).not.toBeVisible();
+}
+
+async verifyAddProductWithEmptyProductSelected() {
+    // Add product
+    await this.page.click(this.tambah_produk_button);
+    // Assert header popup add product
+    await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
+    // Search empty stock product
+    await this.page.fill(this.cari_nama_produk_field, 'Empty product test');
+    await this.page.click(this.popup_produk_checkbox+">> nth=0");
+    await this.page.click(this.popup_pilih_produk_btn);
+    // Assert lanjutkan button should be disable
+    await expect(this.page.locator(this.lanjutkan_btn)).not.toBeVisible();
+    // Assert error message will be displayed
+    await this.page.click(this.lanjutkan_btn);
+    await expect(this.page.locator(this.snackbar_error_empty_stock)).toBeVisible();
+}
+
+async deleteProductAndVerifyProductDeleted() {
+    // Add product and verify product list
+    await this.addProductInPromotionAndVerifyProductlist();
+    // Delete product and verify deleted from product list
+    await this.page.click(this.product_list_delete_button+">> nth=0");
+    await this.page.click(this.product_list_delete_button+">> nth=0");
+    await expect(this.page.locator(this.tambah_produk_dalam_promosi_button)).toBeVisible();   
+}
+
+async click_stepper_one(){
+    await this.page.click(this.isi_informasi_promosi_stepper);
+}
+
+async searchProductBasedOnProductName() {
+    await this.page.fill(this.cari_nama_produk_field, 'Nama Product');
+    await this.page.locator(this.cari_nama_produk_field).press('Enter');
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toContainText('Nama Product');   
 }
 
 }
