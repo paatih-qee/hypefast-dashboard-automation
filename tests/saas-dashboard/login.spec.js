@@ -1,7 +1,9 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-const verified_account_data = {name:'Verified Account Name', phone:'+6281281337720', email:'verified@mail.com'};
-const unverified_account_data = {name:'Unverified Account Name', phone:'+6281281337728', email:'unverified@mail.com'};
+const verified_account = {name:'Login Test Verified', phone:'+6281288769954', email:'loginverified@mail.com', password:'Testingdev123!'};
+const unverified_account = {name:'Login Test Unverified', phone:'+6281299768854', email:'loginunverified@mail.com', password:'Testingdev123!'};
+
+test.describe.configure({ mode: 'parallel' });
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -13,46 +15,55 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test.skip('@saas - Valid Login as verified user SAAS Dashboard', async ({page})=>
+test('Valid Login as verified user SAAS Dashboard ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    await homePage.verifyAvatar(verified_account_data.name);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    await homePage.verifyAvatar(verified_account.name);
 });
 
-test.skip('@saas - Valid Login as a unverified user SAAS Dashboard', async ({page})=>
+test('Valid Login as a unverified user SAAS Dashboard ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
-    await homePage.verifyAvatar(unverified_account_data.name);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(unverified_account.email, unverified_account.password);
+    await homePage.verifyAvatar(unverified_account.name);
 });
 
-test.skip('@saas - Failed login to SAAS Dashboard', async ({page})=>
+test('Relogin with different account SAAS Dashboard ( tags: @melaka-login @melaka-parallel)', async ({page})=>
+{
+    await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    await homePage.verifyAvatar(verified_account.name);
+    await homePage.clickKeluarMenu();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(unverified_account.email, unverified_account.password);
+    await homePage.verifyAvatar(unverified_account.name);
+});
+
+test('Failed login to SAAS Dashboard ( tags: @melaka-login @melaka-parallel )', async ({page})=>
 {
     await loginPage.failedLoginWithEmptyData();
     await loginPage.failedLoginWithInvalidData();
     await loginPage.failedLoginWithInvalidPassword();
 });
 
-test.skip('@saas - Go to Register page from Login page', async ({page})=>
+test('Go to Register page from Login page ( tags: @melaka-login @melaka-parallel )', async ({page})=>
 {
     await loginPage.goToRegisterFromLoginPage();
 });
 
-test.skip('@saas - Go to Forgot Password page from Login page', async ({page})=>
+test('Go to Forgot Password page from Login page ( tags: @melaka-login @melaka-parallel )', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
 });
 
-test.skip('@saas - Go to Landing page from Login page', async ({page})=>
+test('Go to Landing page from Login page ( tags: @melaka-login @melaka-parallel )', async ({page})=>
 {
     await loginPage.goToHomeFromLoginPage();
 });
 
-test.skip('@saas - Go to Events page from Login page', async ({page})=>
+test('Go to Events page from Login page ( tags: @melaka-login @melaka-parallel )', async ({page})=>
 {
     await loginPage.goToEventsPageFromLoginPage();
 });
 
-test.skip('@saas - Go to Learning Center page from Login page', async ({page})=>
+test('Go to Learning Center page from Login page ( tags: @melaka-login @melaka-parallel )', async ({page})=>
 {
     await loginPage.goToLearningPageFromLoginPage();
 });

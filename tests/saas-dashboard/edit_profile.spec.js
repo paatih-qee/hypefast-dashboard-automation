@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saasDashboard.getMailtrapPage();
 });
 
-test('@saas Edit Profile - User verify verified account on profile page', async ({page})=>
+test('Edit Profile - User verify verified account on profile page ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -34,7 +34,7 @@ test('@saas Edit Profile - User verify verified account on profile page', async 
     await editProfilePage.verifyVerifiedAccount(verified_account_data);
 });
 
-test('@saas Edit Profile - User verify unverified account on profile page', async ({page})=>
+test('Edit Profile - User verify unverified account on profile page ( tags: @melaka-edit-profile @melaka-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -47,7 +47,7 @@ test('@saas Edit Profile - User verify unverified account on profile page', asyn
     await editProfilePage.verifyUnverifiedAccount(unverified_account_data);
 });
 
-test('@saas Edit Profile - User successfully update new name & phone number', async ({page})=>
+test('Edit Profile - User successfully update new name & phone number ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     update_general_information_data_1 = {name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()};
@@ -65,7 +65,7 @@ test('@saas Edit Profile - User successfully update new name & phone number', as
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('@saas Edit Profile - User successfully update new name & empty phone number', async ({page})=>
+test('Edit Profile - User successfully update new name & empty phone number ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     update_general_information_data_2 = {name:randomizer.RandomName(), phone:''};
@@ -83,7 +83,7 @@ test('@saas Edit Profile - User successfully update new name & empty phone numbe
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('@saas Edit Profile - User successfully update name & phone number using current name and phone number', async ({page})=>
+test('Edit Profile - User successfully update name & phone number using current name and phone number ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -96,7 +96,7 @@ test('@saas Edit Profile - User successfully update name & phone number using cu
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('@saas Edit Profile - User edit informasi umum then input empty string/value in the name and nomor telepon field', async ({page})=>
+test('Edit Profile - User edit informasi umum then input empty string/value in the name and nomor telepon field ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -109,7 +109,7 @@ test('@saas Edit Profile - User edit informasi umum then input empty string/valu
     await editProfilePage.inputEmptyStringInNameAndPhoneNumberField();
 });
 
-test('@saas Edit Profile - User edit informasi umum then input name less than 5 char in the name field and 10 char in the nomor telepon field', async ({page})=>
+test('Edit Profile - User edit informasi umum then input name less than 5 char in the name field and 10 char in the nomor telepon field ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -122,7 +122,7 @@ test('@saas Edit Profile - User edit informasi umum then input name less than 5 
     await editProfilePage.inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField();
 });
 
-test('@saas Edit Profile - User successfully edit email and login using old email and new email', async ({page})=>
+test('Edit Profile - User successfully edit email and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -159,7 +159,7 @@ test('@saas Edit Profile - User successfully edit email and login using old emai
     await homePage.verifySuccessLogin();
 });
 
-test('@saas Edit Profile - User successfully edit email with input password and login using old email and new email', async ({page})=>
+test.skip('Edit Profile - User successfully edit email with input password and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -196,7 +196,7 @@ test('@saas Edit Profile - User successfully edit email with input password and 
     await homePage.verifySuccessLogin();
 });
 
-test('@saas Edit Profile - User edit email using current email', async ({page})=>
+test('Edit Profile - User edit email using current email ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -221,7 +221,7 @@ test('@saas Edit Profile - User edit email using current email', async ({page})=
     await homePage.verifySuccessLogin();
 });
 
-test('@saas Edit Profile - User edit email using registered email', async ({page})=>
+test('Edit Profile - User edit email using registered email ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -236,7 +236,7 @@ test('@saas Edit Profile - User edit email using registered email', async ({page
     await editProfileChangeEmailPage.updateEmailWithRegisteredEmail();
 });
 
-test('@saas Edit Profile - User edit email using invalid email', async ({page})=>
+test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -251,7 +251,7 @@ test('@saas Edit Profile - User edit email using invalid email', async ({page})=
     await editProfileChangeEmailPage.inputInvalidEmail();
 });
 
-test('@saas Edit Profile - User edit email using new email and register using old email and new email', async ({page})=>
+test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -288,7 +288,7 @@ test('@saas Edit Profile - User edit email using new email and register using ol
     await registerPage.registerNewUserToSAASDashboard(new_user1);
 });
 
-test('@saas Edit Profile - User successfully edit password and login using old password and new password', async ({page})=>
+test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -312,7 +312,7 @@ test('@saas Edit Profile - User successfully edit password and login using old p
     // Click ubah password button
     await editProfilePage.clickUbahPasswordButton();
     // Update new password
-    await editProfileChangePasswordPage.successUpdateNewPassword(update_password_data);
+    await editProfileChangePasswordPage.successUpdateNewPassword(await update_password_data.password);
     // Click logout button from edit profile
     await editProfilePage.clickLogoutButton();
     // Login using old password, should be failed to login
@@ -323,7 +323,7 @@ test('@saas Edit Profile - User successfully edit password and login using old p
     await homePage.verifySuccessLogin();
 });
 
-test('@saas Edit Profile - User successfully edit password using current password', async ({page})=>
+test('Edit Profile - User successfully edit password using current password ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -346,7 +346,7 @@ test('@saas Edit Profile - User successfully edit password using current passwor
     await editProfilePage.verifyVerifiedAccount(verified_account_data);
 });
 
-test('@saas Edit Profile - User edit password using invalid password', async ({page})=>
+test('Edit Profile - User edit password using invalid password ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -361,7 +361,7 @@ test('@saas Edit Profile - User edit password using invalid password', async ({p
     await editProfileChangePasswordPage.inputInvalidPassword();
 });
 
-test('@saas Edit Profile - Change status account from unverified to verified after register account', async ({page})=>
+test('Edit Profile - Change status account from unverified to verified after register account ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -391,7 +391,7 @@ test('@saas Edit Profile - Change status account from unverified to verified aft
     await editProfilePage.verifyVerifiedAccount(new_user1);
 });
 
-test('@saas Edit Profile - Change status account from unverified to verified from edit profile page bar link verification', async ({page})=>
+test('Edit Profile - Change status account from unverified to verified from edit profile page bar link verification ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -407,8 +407,6 @@ test('@saas Edit Profile - Change status account from unverified to verified fro
     await editProfilePage.clickLogoutButton();
     // Login using registered email and password
     await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
-    console.log(await new_user1.email)
-    console.log(await new_user1.password)
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
@@ -419,7 +417,7 @@ test('@saas Edit Profile - Change status account from unverified to verified fro
     await mailtrapPage.verifyGetTwoInbox(await new_user1.email);
 });
 
-test('@saas Edit Profile - Verify register with empty phone number', async ({page})=>
+test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     // Test data
     new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
@@ -439,7 +437,7 @@ test('@saas Edit Profile - Verify register with empty phone number', async ({pag
     await editProfilePage.verifyUnverifiedAccount(new_user2);
 });
 
-test.skip('@saas Edit Profile - Verify expired verification link', async ({page})=>
+test.skip('Edit Profile - Verify expired verification link ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     //Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -465,7 +463,7 @@ test.skip('@saas Edit Profile - Verify expired verification link', async ({page}
     await editProfilePage.verifyUnverifiedAccount(new_user1);
 });
 
-test('@saas Edit Profile - Logout from edit profile page', async ({page})=>
+test('Edit Profile - Logout from edit profile page ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -480,7 +478,7 @@ test('@saas Edit Profile - Logout from edit profile page', async ({page})=>
     await loginPage.verifySucessLogout();
 });
 
-test('@saas Edit Profile - Logout from avatar', async ({page})=>
+test('Edit Profile - Logout from avatar ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -493,7 +491,7 @@ test('@saas Edit Profile - Logout from avatar', async ({page})=>
     await loginPage.verifySucessLogout();
 });
 
-test('@saas Edit Profile - Register new account and change email then open old email verification', async ({page})=>
+test('Edit Profile - Register new account and change email then open old email verification ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     //Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -520,12 +518,14 @@ test('@saas Edit Profile - Register new account and change email then open old e
     await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
     // Update email using random email and verify email success updated in edit profile page
     await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    // Click logout button from edit profile page
-    await editProfilePage.clickLogoutButton();
     // Verify old email on mailtrap
     await mailtrapPage.verifyEmail(await new_user1.email);
     // Go to login page
     await loginPage.goToLoginPage();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Click logout button from edit profile page
+    await editProfilePage.clickLogoutButton();
     // Login using registered email and password
     await loginPage.loginSaasDashboardUsingOldEmailAndOldPassword(new_user1);
     // Verify old email on mailtrap

@@ -1,0 +1,191 @@
+const {test} = require('@playwright/test');
+const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas')
+
+test.beforeEach(async({page}, testInfo)=>
+{
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    saasDashboard = new SaaSDashboard(page);
+    landingPage = saasDashboard.getLandingPage();
+    loginPage = saasDashboard.getLoginPage();
+    homePage = saasDashboard.getHomePage();
+    mailtrapPage = saasDashboard.getMailtrapPage();
+    promotionPage = saasDashboard.getPromotionPage();
+    discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
+});
+
+test.skip('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Create tokopedia discount and save to draft from basic info page
+    await discountBasicInfoPage.createBasicInfoTokopedia();
+    await discountBasicInfoPage.basicInfoClickDraft();
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Create shopee discount and save to draft from basic info page
+    await discountBasicInfoPage.createBasicInfoShopee();
+    await discountBasicInfoPage.basicInfoClickDraft();
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Create tokopedia & shopee discount and save to draft from basic info page
+    await discountBasicInfoPage.createBasicInfoMulti();
+    await discountBasicInfoPage.basicInfoClickDraft();
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokopedia discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Create tokopedia discount and klik lanjutkan
+    await discountBasicInfoPage.createBasicInfoTokopedia();
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    // click save as draft from add product page
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    // Access to Create discount page
+    // Create shopee discount and klik lanjutkan
+    // click save as draft from add product page
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
+    // Access to Create discount page
+    // Create tokopedia discount and klik lanjutkan
+    // click save as draft from add product page
+    // search and select the promotion , and click lanjutkan draft
+    // Verify the data 
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - verify negative cases in basic info page( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
+    // Access to Create discount page
+    // verify negative cases for discount promotion name
+    // verify negative cases for date period
+    // verify negative cases for toko online selection
+    // check untuk koneksi ke marketplace, jika user ini cuma connect ke shopee apakah tokopedia akan hilang atau apakah tetap muncul?
+});
+
+test.skip('Discount - verify basic info progress bar after complete input basic info( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    // access to login page from landing page
+    // login using verified email
+    // access to my promotion menu
+    // Access to Create discount 
+    // Create tokopedia discount and klik lanjutkan
+    // klik progress bar basic info
+});
+
+//tambahan case untuk di validate lagi ke 
+/*
+    user create sampai kelar step 1, kemudian save as draft, open selected promotion "lanjutkan draft" and klik lanjutkan button without change anything. user in step 2.[state1]
+    
+    user a open using same browser tab 2, and do click "lanjutkan draft" for same promotion, change some field and then click "lanjutkan" button, user in page 2[state2]
+    [state2] user save as draft
+
+    back to [state 1] continue complete the promotion setup and then save as draft
+
+    expected result? is it follow state 1 or 2?
+*/
+
+/*
+    open 2 browser
+    ..focus on tokped
+    
+    [browser 1]create discount A from 10sept - 10 okt 2022 klik lanjutkan
+    [browser 2]create discount B from 10sept - 10 okt 2022 klik lanjutkan
+    [browser 1]select product ABC
+    [browser 2]select product ABC
+    [browser 1& 2]complete all the step
+
+    expected result? whic one failed?
+*/
+
+/* 
+    complete promotion creation until step 2
+    klik lanjutkan
+    idle in step 3
+    close the connection to marketplace
+    continue promotion creation in step
+    complete the setup
+
+    expected result? this one should be failed, but what is the error return?
+*/
+
+/*
+    complete step 1 and idle
+    close the connection to marketplace
+    click lanjutkan(expect to be failed or not?)
+    if not failed, when user click add product is it showing the product or not?(expect to be failed or not)
+    if not failed, continue the follow until success *
+
+    *take note where is the flow has been stop or blocked
+    expected?
+ */

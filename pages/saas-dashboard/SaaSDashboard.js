@@ -7,8 +7,14 @@ const {EditProfileChangePasswordPage} = require('./EditProfile_ChangePasswordPag
 const {HomePage} = require('./HomePage');
 const {ForgotPasswordPage} = require('./ForgotPasswordPage');
 const {ResetPasswordPage} = require('./ResetPasswordPage');
-const {MailtrapPage} = require('./MailtrapPage');
-
+const {PromotionPage} = require('./PromotionPage');
+const {VoucherBasicInfoPage} = require('./Promotion_Create_VoucherBasicInfoPage');
+const {VoucherAddProductPage} = require('./Promotion_Create_VoucherAddProductPage');
+const {VoucherPreviewPage} = require('./Promotion_Create_VoucherPreviewPage');
+const {MailtrapPage} = require('../../helper/MailtrapPage');
+const {DiscountBasicInfoPage} = require('./Promotion_Create_DiscountBasicInfoPage');
+const {DiscountAddProductPage} = require('./Promotion_Create_DiscountAddProductPage');
+const {DiscountPreviewPage} = require('./Promotion_Create_DiscountPreviewPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -23,6 +29,13 @@ constructor(page) {
     this.forgotPasswordPage = new ForgotPasswordPage(this.page);
     this.resetPasswordPage = new ResetPasswordPage(this.page);
     this.mailtrapPage = new MailtrapPage(this.page)
+    this.promotionPage = new PromotionPage(this.page)
+    this.voucherBasicInfoPage = new VoucherBasicInfoPage(this.page)
+    this.voucherAddProductPage = new VoucherAddProductPage(this.page)
+    this.voucherPreviewPage = new VoucherPreviewPage(this.page)
+    this.discountBasicInfo = new DiscountBasicInfoPage(this.page)
+    this.discountAddProduct = new DiscountAddProductPage(this.page)
+    this.discountPreview = new DiscountPreviewPage(this.page)
 }
 
 getLandingPage(){
@@ -64,5 +77,34 @@ getResetPasswordPage(){
 getMailtrapPage(){
     return this.mailtrapPage;
 }
+
+getPromotionPage(){
+    return this.promotionPage;
+}
+
+getVoucherBasicInfoPage(){
+    return this.voucherBasicInfoPage;
+}
+
+getVoucherAddProductPage(){
+    return this.voucherAddProductPage;
+}
+
+getVoucherPreviewPage(){
+    return this.voucherPreviewPage;
+}
+
+getDiscountBasicInfoPage(){
+    return this.discountBasicInfo;
+}
+
+getDiscountAddProductPage(){
+    return this.discountAddProduct;
+}
+
+getDiscountPreviewPage(){
+    return this.discountPreview;
+}
+
 }
 module.exports = {SaaSDashboard}

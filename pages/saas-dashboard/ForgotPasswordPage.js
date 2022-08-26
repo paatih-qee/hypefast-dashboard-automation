@@ -16,7 +16,7 @@ constructor(page) {
     this.forgot_password_title_text = '[data-testid="forgot-password__text__title"]';
     this.forgot_password_subtitle_text = '[data-testid="forgot-password__text__subtitle"]';
     this.email_text_field = '[data-testid="forgot-password__text-field__email"]';
-    this.email_error_message = '[data-testid="forgot-password__error_message__email"]';
+    this.email_error_message = '[data-testid="forgot-password__text-field__email__error"]';
     this.kirim_instruksi_button = '[data-testid="forgot-password__button__send-instruction"]';
     // popup instruksi terkirim
     this.popup_forgot_password_title_text = '[data-testid="forgot-password-popup__text__title"]';

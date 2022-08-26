@@ -12,7 +12,7 @@ constructor(page) {
     this.login_button = '[value = "Log In"]';
     // Sandbox - Inbox
     this.inbox_menu = '[data-test-id="Inboxes"]';
-    this.inbox_name_link = 'a[href="/inboxes/1828798/messages"]';
+    this.inbox_name_link = '//span[text()="My Inbox"]';
     this.search_field = '[name="quick_filter"]';
     this.message_list = '[data-test-id="messages_list"] > ul >li'
     this.to_email_list = '.to_email';
@@ -21,7 +21,7 @@ constructor(page) {
     this.body_email_iframe = '[data-test-id="message_view_iframe"]';
     // Button verification
     this.verifiy_email_button = '[data-testid="email__button__verifikasi-email"]'
-    this.reset_password_button = '//a[contains(@href,"https://ory-kratos-staging.hypefast.id/self-service/recovery?")]/span'
+    this.reset_password_button = '//a[contains(@href,"https://hypefast-saas-app-staging.hypefast.id/api/.ory/self-service/recovery?")]/span'
 }
 
 async loginToMailtrap() {
@@ -70,8 +70,6 @@ async resetPassword(email) {
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
     await this.page.waitForSelector(this.body_email_html);
-    // handling frame email
-    await this.page.frameLocator(this.body_email_iframe).locator(this.reset_password_button).click();
 }
 
 async searchEmailonInbox(email) {
@@ -87,11 +85,11 @@ async verifyNewEmail(email) {
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
     await this.page.waitForSelector(this.body_email_html);
-    const [newPage] = await Promise.all([ 
-        this.page.waitForEvent('popup'), 
-        await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click() 
-    ]); 
-    await newPage.waitForLoadState(); 
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click()
+    ]);
+    await newPage.waitForLoadState();
     await newPage.close();
 }
 }
