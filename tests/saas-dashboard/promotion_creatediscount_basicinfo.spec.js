@@ -100,8 +100,12 @@ test.skip('Discount - Create shopee discount and click lanjutkan and save as dra
     // login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount page
+    await promotionPage.createNewDiscount();
     // Create shopee discount and klik lanjutkan
+    await discountBasicInfoPage.createBasicInfoShopee();
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // click save as draft from add product page
     // search and select the promotion , and click lanjutkan draft
     // Verify the data 
@@ -111,10 +115,17 @@ test.skip('Discount - Create shopee discount and click lanjutkan and save as dra
 test.skip('Discount - Create tokped & shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
     // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount page
-    // Create tokopedia discount and klik lanjutkan
+    await promotionPage.createNewDiscount();
+    // Create tokped & shopee discount and klik lanjutkan
+    await discountBasicInfoPage.createBasicInfoMulti();
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // click save as draft from add product page
     // search and select the promotion , and click lanjutkan draft
     // Verify the data 
@@ -124,22 +135,38 @@ test.skip('Discount - Create tokped & shopee discount and click lanjutkan and sa
 test.skip('Discount - verify negative cases in basic info page( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
     // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount page
+    await promotionPage.createNewDiscount();
     // verify negative cases for discount promotion name
+    await promotionPage.validatePeriodName();
     // verify negative cases for date period
+    await promotionPage.validateDatePeriod();
     // verify negative cases for toko online selection
+    await promotionPage.validateEmptyOnlineShop();
+    await promotionPage.validateOnlineshopSelectio();
     // check untuk koneksi ke marketplace, jika user ini cuma connect ke shopee apakah tokopedia akan hilang atau apakah tetap muncul?
 });
 
 test.skip('Discount - verify basic info progress bar after complete input basic info( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
     // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount 
+    await promotionPage.createNewDiscount();
     // Create tokopedia discount and klik lanjutkan
+    await discountBasicInfoPage.createBasicInfoTokopedia();
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // klik progress bar basic info
 });
 
