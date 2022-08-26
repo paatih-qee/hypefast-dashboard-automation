@@ -28,8 +28,7 @@ test.skip('Discount - Create tokopedia discount and save to draft from add produ
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokopedia product and complete the setup and klik save as draft from add product page
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
@@ -49,8 +48,7 @@ test.skip('Discount - Create shopee discount and save to draft from add product 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee product and complete the setup and klik save as draft from add product page
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
@@ -70,8 +68,7 @@ test.skip('Discount - Create tokped & shopee discount and save to draft from add
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee product and complete the setup and klik save as draft from add product page
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
@@ -91,8 +88,7 @@ test.skip('Discount - Create tokopedia discount and save to draft from preview p
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokpedia product and complete the setup and klik lanjutkan
     // click save as draft from preview page
     // search selected promotion and click lihat detail
@@ -113,8 +109,7 @@ test.skip('Discount - Create shopee discount and save to draft from preview page
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee product and complete the setup and klik lanjutkan
     // click save as draft from preview page
     // search selected promotion and click lihat detail
@@ -135,8 +130,7 @@ test.skip('Discount - Create tokped & shopee discount and save to draft from pre
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee product and complete the setup and klik lanjutkan
     // click save as draft from preview page
     // search selected promotion and click lihat detail
@@ -157,8 +151,7 @@ test.skip('Discount - Complete create tokopedia discount until add product and t
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokopedia product and complete the setup and klik save as draft from add product page
     // Click basic info progres bar
     // verify the data in basic info page without change any field
@@ -179,8 +172,7 @@ test.skip('Discount - Complete create shopee discount until add product and then
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee product and complete the setup and klik save as draft from add product page
     // Click basic info progres bar
     // verify the data in basic info page without change any field
@@ -201,8 +193,7 @@ test.skip('Discount - Complete create tokped & shopee discount until add product
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee product and complete the setup and klik save as draft from add product page
     // Click basic info progres bar
     // verify the data in basic info page without change any field
@@ -223,8 +214,7 @@ test.skip('Discount - Complete create tokopedia discount until add product and t
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokopedia product and complete the setup and klik save as draft from add product page
     // Click basic info progres bar
     // Change channel selection to shopee
@@ -246,8 +236,7 @@ test.skip('Discount - Complete create shopee discount until add product and then
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee product and complete the setup and klik save as draft from add product page
     // Click basic info progres bar
     // Change channel selection to tokopedia
@@ -269,8 +258,7 @@ test.skip('Discount - Complete create tokped & shopee discount until add product
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee product and complete the setup and klik save as draft from add product page
     // Click basic info progres bar
     // Change channel selection to tokopedia or shope
@@ -292,8 +280,7 @@ test.skip('Discount - Complete create tokopedia discount until add product and t
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokopedia product and complete the setup and klik save as draft from add product page
     // Click basic info progres bar
     // Change promotion date selection
@@ -315,8 +302,7 @@ test.skip('Discount - Complete create shopee discount until add product and then
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee product and complete the setup and klik save as draft from add product page
     // Click basic info progres bar
     // Change promotion date selection
@@ -338,8 +324,7 @@ test.skip('Discount - Complete create tokped & shopee discount until add product
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee product and complete the setup and klik save as draft from add product page
     // Click basic info progres bar
     // Change promotion date selection
@@ -361,8 +346,7 @@ test.skip('Discount - Create tokopedia discount and verify add and remove produc
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Verify Add and remove tokopedia product (add product-remove product-add another product)
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
@@ -382,8 +366,7 @@ test.skip('Discount - Create shopee discount and verify add and remove product (
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Verify Add and remove shopee product (add product-remove product-add another product)
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
@@ -403,8 +386,7 @@ test.skip('Discount - Create tokped & shopee discount and verify add and remove 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // Verify Add and remove tokped & shopee product (add product-remove product-add another product)
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
@@ -424,8 +406,7 @@ test.skip('Discount - Create tokopedia discount and verify negative cases for ad
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // click add product & verify negative cases for add product popup
     // click save as draft
     // search selected promotion, click delete
@@ -443,8 +424,7 @@ test.skip('Discount - Create shopee discount and verify negative cases for add p
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // click add product & verify negative cases for add product popup
     // click save as draft
     // search selected promotion, click delete
@@ -462,8 +442,7 @@ test.skip('Discount - Create tokped & shopee discount and verify negative cases 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // click add product & verify negative cases for add product popup
     // click save as draft
     // search selected promotion, click delete
@@ -481,8 +460,7 @@ test.skip('Discount - Create tokopedia discount and verify bulk setting ( tags: 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokopedia products
     // verify setup using bulk setting and validate the product list
     // click save as draft
@@ -501,8 +479,7 @@ test.skip('Discount - Create shopee discount and verify bulk setting ( tags: @me
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee products
     // verify setup using bulk setting and validate the product list
     // click save as draft
@@ -521,8 +498,7 @@ test.skip('Discount - Create tokped & shopee discount and verify bulk setting ( 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee products
     // verify setup using bulk setting and validate the product list
     // click save as draft
@@ -541,8 +517,7 @@ test.skip('Discount - Create tokopedia discount and verify bulk setting negative
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokopedia products
     // verify setup using bulk setting using negative value
     // verify failed popup
@@ -562,8 +537,7 @@ test.skip('Discount - Create shopee discount and verify bulk setting negative ( 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee products
     // verify setup using bulk setting using negative value
     // verify failed popup
@@ -583,8 +557,7 @@ test.skip('Discount - Create tokped & shopee discount and verify bulk setting ne
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee products
     // verify setup using bulk setting using negative value
     // verify failed popup
@@ -604,8 +577,7 @@ test.skip('Discount - Create tokopedia discount and verify single setting ( tags
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokopedia products
     // verify setup using single setting
     // click save as draft
@@ -624,8 +596,7 @@ test.skip('Discount - Create shopee discount and verify single setting ( tags: @
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee products
     // verify setup using single setting
     // click save as draft
@@ -644,8 +615,7 @@ test.skip('Discount - Create tokped & shopee discount and verify single setting 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee products
     // verify setup using single setting
     // click save as draft
@@ -664,8 +634,7 @@ test.skip('Discount - Create tokopedia discount and verify single setting negati
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokopedia products
     // verify setup using single setting negative value
     // click save as draft
@@ -684,8 +653,7 @@ test.skip('Discount - Create shopee discount and verify single setting negative 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee products
     // verify setup using single setting negative value
     // click save as draft
@@ -704,8 +672,7 @@ test.skip('Discount - Create tokped & shopee discount and verify single setting 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee products
     // verify setup using single setting negative value
     // click save as draft

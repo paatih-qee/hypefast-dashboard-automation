@@ -101,12 +101,34 @@ async createBasicInfoMulti() {
     // click end time 
 }
 
-async basicInfoClickDraft() {
+async createTokpedThenLanjutkan() {
+    await this.createBasicInfoTokopedia();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async createTokpedThenDraft() {
+    await this.createBasicInfoTokopedia();
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async basicInfoClickLanjutkan() {
+async createShopeeThenLanjutkan() {
+    await this.createBasicInfoShopee();
     await this.page.click(this.lanjutkan_button);
+}
+
+async createShopeeThenDraft() {
+    await this.createBasicInfoShopee();
+    await this.page.click(this.keluar_simpan_draft_button);
+}
+
+async createMultiThenLanjutkan() {
+    await this.createBasicInfoMulti();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async createMultiThenDraft() {
+    await this.createBasicInfoMulti();
+    await this.page.click(this.keluar_simpan_draft_button);
 }
 
 async validateTokopediaDraft() {
