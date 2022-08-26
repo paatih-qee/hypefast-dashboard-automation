@@ -13,6 +13,7 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saasDashboard.getMailtrapPage();
     promotionPage = saasDashboard.getPromotionPage();
     discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
+    discountAddProductPage = saasDashboard.getDiscountAddProductPage();
 });
 
 test.skip('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
@@ -89,6 +90,7 @@ test.skip('Discount - Create tokopedia discount and click lanjutkan and save as 
     // Create tokopedia discount and klik lanjutkan
     await discountBasicInfoPage.createTokpedThenLanjutkan();
     // click save as draft from add product page
+    await discountAddProductPage.addProductClickDraft();
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.searchAndDraftDetail();
     // Verify the data
@@ -110,6 +112,7 @@ test.skip('Discount - Create shopee discount and click lanjutkan and save as dra
     // Create shopee discount and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan();
     // click save as draft from add product page
+    await discountAddProductPage.addProductClickDraft();
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.searchAndDraftDetail();
     // Verify the data 
@@ -131,6 +134,7 @@ test.skip('Discount - Create tokped & shopee discount and click lanjutkan and sa
     // Create tokped & shopee discount and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan();
     // click save as draft from add product page
+    await discountAddProductPage.addProductClickDraft();
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.searchAndDraftDetail();
     // Verify the data 
@@ -155,7 +159,7 @@ test.skip('Discount - verify negative cases in basic info page( tags: @melaka-cr
     await promotionPage.validateDatePeriod();
     // verify negative cases for toko online selection
     await promotionPage.validateEmptyOnlineShop();
-    await promotionPage.validateOnlineshopSelectio();
+    await promotionPage.validateOnlineshopSelection();
     // check untuk koneksi ke marketplace, jika user ini cuma connect ke shopee apakah tokopedia akan hilang atau apakah tetap muncul?
 });
 
