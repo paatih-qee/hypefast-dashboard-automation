@@ -101,12 +101,30 @@ async createBasicInfoMulti() {
     // click end time 
 }
 
-async basicInfoClickDraft () {
+async basicInfoClickDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async basicInfoClickLanjutkan () {
+async basicInfoClickLanjutkan() {
     await this.page.click(this.lanjutkan_button);
+}
+
+async validateTokopediaDraft() {
+    // assert promotion name
+    // assert period
+    // assert online shop selection
+}
+
+async validateShopeeDraft() {
+    // assert promotion name
+    // assert period
+    // assert online shop selection
+}
+
+async validateMultiDraft() {
+    // assert promotion name
+    // assert period
+    // assert online shop selection
 }
 
 
