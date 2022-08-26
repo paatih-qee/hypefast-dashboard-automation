@@ -25,6 +25,7 @@ constructor(page) {
     this.pilih_produk_popup_expand_nama_produk = '[data-testid="create-discount-add-product__text__choose-product-popup-expand-product-name"]';
     this.pilih_produk_popup_expanded_nama_produk = '[data-testid="create-discount-add-product__text__choose-product-popup-expanded-product-name"]';
     this.pilih_produk_popup_expanded_sku = '[data-testid="create-discount-add-product__text__choose-product-popup-expanded-sku"]';
+    this.pilih_produk_popup_expanded_harga_produk = '[data-testid="create-discount-add-product__text__choose-product-popup-expanded-product-price"]';
     this.pilih_produk_popup_expanded_jumlah_stok = '[data-testid="create-discount-add-product__text__choose-product-popup-expanded-total-stock"]';
     this.pilih_produk_popup_expanded_varian = '[data-testid="create-discount-add-product__text__choose-product-popup-expanded-variant"]';
     this.pilih_produk_popup_prev_page_button = '[data-testid="create-discount-add-product__button__choose-product-popup-prev-button"]';
@@ -85,6 +86,208 @@ constructor(page) {
     this.keluar_simpan_draft_button = '[data-testid="create-discount-add-product__button__save-as-draft"]';
     this.lanjutkan_button = '[data-testid="create-discount-add-product__button__continue"]';
 }
+
+async addProductsTokped() {
+    await this.page.click(this.tambah_produk_button);
+    await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
+    //search tokopedia product A on the pop up
+    //enter
+    await this.page.click(this.pilih_produk_popup_expand_nama_produk);
+    const get_popup_first_list_product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
+    const get_popup_first_list_sku_number = await this.page.textContent(this.pilih_produk_popup_expanded_sku);
+    const get_popup_first_list_product_price = await this.page.textContent(this.pilih_produk_popup_expanded_harga_produk);
+    const get_popup_first_list_total_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok);
+    const get_popup_first_list_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_button);
+    //search tokopedia product A in the list
+    //enter
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(get_popup_first_list_product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(get_popup_first_list_sku_number);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(get_popup_first_list_product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(get_popup_first_list_total_stock);
+    await expect(this.page.locator(this.expand_varian_txt)).toHaveValue(get_popup_first_list_variant);
+    //add 2nd product
+    await this.page.click(this.tambah_produk_button);
+    await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
+    //search tokopedia produk B on the pop up
+    //enter
+    await this.page.click(this.pilih_produk_popup_expand_nama_produk);
+    const get_popup_second_list_product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
+    const get_popup_second_list_sku_number = await this.page.textContent(this.pilih_produk_popup_expanded_sku);
+    const get_popup_second_list_product_price = await this.page.textContent(this.pilih_produk_popup_expanded_harga_produk);
+    const get_popup_second_list_total_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok);
+    const get_popup_second_list_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_button);
+    //search tokopedia product B in the list
+    //enter
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(get_popup_second_list_product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(get_popup_second_list_sku_number);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(get_popup_second_list_product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(get_popup_second_list_total_stock);
+    await expect(this.page.locator(this.expand_varian_txt)).toHaveValue(get_popup_second_list_variant);
+}
+
+async addProductsShopee() {
+    await this.page.click(this.tambah_produk_button);
+    await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
+    //search shopee product A on the pop up
+    //enter
+    await this.page.click(this.pilih_produk_popup_expand_nama_produk);
+    const get_popup_first_list_product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
+    const get_popup_first_list_sku_number = await this.page.textContent(this.pilih_produk_popup_expanded_sku);
+    const get_popup_first_list_product_price = await this.page.textContent(this.pilih_produk_popup_expanded_harga_produk);
+    const get_popup_first_list_total_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok);
+    const get_popup_first_list_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_button);
+    //search shopee product A in the list
+    //enter
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(get_popup_first_list_product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(get_popup_first_list_sku_number);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(get_popup_first_list_product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(get_popup_first_list_total_stock);
+    await expect(this.page.locator(this.expand_varian_txt)).toHaveValue(get_popup_first_list_variant);
+    //add 2nd product
+    await this.page.click(this.tambah_produk_button);
+    await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
+    //search shopee produk B on the pop up
+    //enter
+    await this.page.click(this.pilih_produk_popup_expand_nama_produk);
+    const get_popup_second_list_product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
+    const get_popup_second_list_sku_number = await this.page.textContent(this.pilih_produk_popup_expanded_sku);
+    const get_popup_second_list_product_price = await this.page.textContent(this.pilih_produk_popup_expanded_harga_produk);
+    const get_popup_second_list_total_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok);
+    const get_popup_second_list_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_button);
+    //search shopee product B in the list
+    //enter
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(get_popup_second_list_product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(get_popup_second_list_sku_number);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(get_popup_second_list_product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(get_popup_second_list_total_stock);
+    await expect(this.page.locator(this.expand_varian_txt)).toHaveValue(get_popup_second_list_variant);
+}
+
+async addProductsMulti() {
+    await this.page.click(this.tambah_produk_button);
+    await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
+    //search tokped & shopee product A on the pop up
+    //enter
+    await this.page.click(this.pilih_produk_popup_expand_nama_produk);
+    //shopee tokopedia
+    const get_popup_first_tokped_list_product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk+">> nth=0");
+    const get_popup_first_tokped_list_sku_number = await this.page.textContent(this.pilih_produk_popup_expanded_sku+">> nth=0");
+    const get_popup_first_tokped_list_product_price = await this.page.textContent(this.pilih_produk_popup_expanded_harga_produk+">> nth=0");
+    const get_popup_first_tokped_list_total_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok+">> nth=0");
+    const get_popup_first_tokped_list_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian+">> nth=0");
+    //shopee product
+    const get_popup_first_shopee_list_product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk+">> nth=1");
+    const get_popup_first_shopee_list_sku_number = await this.page.textContent(this.pilih_produk_popup_expanded_sku+">> nth=1");
+    const get_popup_first_shopee_list_product_price = await this.page.textContent(this.pilih_produk_popup_expanded_harga_produk+">> nth=1");
+    const get_popup_first_shopee_list_total_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok+">> nth=1");
+    const get_popup_first_shopee_list_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian+">> nth=1");
+    await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_button);
+    //search tokped & shopee product A in the list
+    //enter
+    //expand tokopedia list
+    await this.page.click(this.expand_icon+">> nth=0");
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(get_popup_first_tokped_list_product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveValue(get_popup_first_tokped_list_sku_number);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=0")).toHaveValue(get_popup_first_tokped_list_product_price);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=0")).toHaveValue(get_popup_first_tokped_list_total_stock);
+    await expect(this.page.locator(this.expand_varian_txt+">> nth=0")).toHaveValue(get_popup_first_tokped_list_variant);
+    await this.page.click(this.expand_icon+">> nth=0");
+    //expand shopee list
+    await this.page.click(this.expand_icon+">> nth=1");
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=1")).toHaveValue(get_popup_first_shopee_list_product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=1")).toHaveValue(get_popup_first_shopee_list_sku_number);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=1")).toHaveValue(get_popup_first_shopee_list_product_price);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(get_popup_first_shopee_list_total_stock);
+    await expect(this.page.locator(this.expand_varian_txt+">> nth=1")).toHaveValue(get_popup_first_shopee_list_variant);
+    await this.page.click(this.expand_icon+">> nth=1");
+    //add 2nd product
+    await this.page.click(this.tambah_produk_button);
+    await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
+    //search tokped & shopee produk B on the pop up
+    //enter
+    await this.page.click(this.pilih_produk_popup_expand_nama_produk);
+    //shopee tokopedia
+    const get_popup_second_tokped_list_product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk+">> nth=0");
+    const get_popup_second_tokped_list_sku_number = await this.page.textContent(this.pilih_produk_popup_expanded_sku+">> nth=0");
+    const get_popup_second_tokped_list_product_price = await this.page.textContent(this.pilih_produk_popup_expanded_harga_produk+">> nth=0");
+    const get_popup_second_tokped_list_total_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok+">> nth=0");
+    const get_popup_second_tokped_list_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian+">> nth=0");
+    //shopee product
+    const get_popup_second_shopee_list_product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk+">> nth=1");
+    const get_popup_second_shopee_list_sku_number = await this.page.textContent(this.pilih_produk_popup_expanded_sku+">> nth=1");
+    const get_popup_second_shopee_list_product_price = await this.page.textContent(this.pilih_produk_popup_expanded_harga_produk+">> nth=1");
+    const get_popup_second_shopee_list_total_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok+">> nth=1");
+    const get_popup_second_shopee_list_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian+">> nth=1");
+    await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_button);
+    //search tokped & shopee product B in the list
+    //enter
+    //expand tokopedia list
+    await this.page.click(this.expand_icon+">> nth=0");
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(get_popup_first_tokped_list_product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveValue(get_popup_first_tokped_list_sku_number);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=0")).toHaveValue(get_popup_first_tokped_list_product_price);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=0")).toHaveValue(get_popup_first_tokped_list_total_stock);
+    await expect(this.page.locator(this.expand_varian_txt+">> nth=0")).toHaveValue(get_popup_first_tokped_list_variant);
+    await this.page.click(this.expand_icon+">> nth=0");
+    //expand shopee list
+    await this.page.click(this.expand_icon+">> nth=1");
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=1")).toHaveValue(get_popup_first_shopee_list_product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=1")).toHaveValue(get_popup_first_shopee_list_sku_number);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=1")).toHaveValue(get_popup_first_shopee_list_product_price);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(get_popup_first_shopee_list_total_stock);
+    await expect(this.page.locator(this.expand_varian_txt+">> nth=1")).toHaveValue(get_popup_first_shopee_list_variant);
+    await this.page.click(this.expand_icon+">> nth=1");
+}
+
+async completeAddProductTokpedThenDraft() {
+    await this.addProductsTokped();
+    //bulk setting
+    //klik draft
+}
+
+async completeAddProductShopeeThenDraft() {
+    await this.addProductsShopee();
+    //bulk setting
+    //klik draft
+}
+
+async completeAddProductMultiThenDraft() {
+    await this.addProductsMulti();
+    //bulk setting
+    //klik draft
+}
+
+async completeAddProductTokpedThenLanjutkan() {
+    await this.addProductsTokped();
+    //bulk setting
+    //klik lanjutkan
+}
+
+async completeAddProductShopeeThenLanjutkan() {
+    await this.addProductsShopee();
+    //bulk setting
+    //klik lanjutkan
+}
+
+async completeAddProductMultiThenLanjutkan() {
+    await this.addProductsMulti();
+    //bulk setting
+    //klik lanjutkan
+}
     
 async validateCreateAddProduct() {
     // validate add product 
@@ -124,6 +327,10 @@ async validateStep2Draft() {
     // enter discount percentage field
     // klik terapkan
     // klik simpan sebagai draft    
+}
+
+async addProductClickDraft() {
+    await this.page.click(this.keluar_simpan_draft_button);
 }
     
 }

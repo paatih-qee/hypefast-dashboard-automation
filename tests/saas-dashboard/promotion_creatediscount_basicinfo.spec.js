@@ -13,6 +13,7 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saasDashboard.getMailtrapPage();
     promotionPage = saasDashboard.getPromotionPage();
     discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
+    discountAddProductPage = saasDashboard.getDiscountAddProductPage();
 });
 
 test.skip('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
@@ -27,10 +28,11 @@ test.skip('Discount - Create tokopedia discount and save to draft from basic inf
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia discount and save to draft from basic info page
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickDraft();
+    await discountBasicInfoPage.createTokpedThenDraft();
     // search and select the promotion , and click lanjutkan draft
+    await promotionPage.searchAndDraftDetail();
     // Verify the data 
+    await discountBasicInfoPage.validateTokopediaDraft();
     // search selected promotion, click delete
 });
 
@@ -46,10 +48,11 @@ test.skip('Discount - Create shopee discount and save to draft from basic info t
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create shopee discount and save to draft from basic info page
-    await discountBasicInfoPage.createBasicInfoShopee();
-    await discountBasicInfoPage.basicInfoClickDraft();
+    await discountBasicInfoPage.createShopeeThenDraft();
     // search and select the promotion , and click lanjutkan draft
+    await promotionPage.searchAndDraftDetail();
     // Verify the data 
+    await discountBasicInfoPage.validateShopeeDraft();
     // search selected promotion, click delete
 });
 
@@ -65,10 +68,11 @@ test.skip('Discount - Create tokped & shopee discount and save to draft from bas
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia & shopee discount and save to draft from basic info page
-    await discountBasicInfoPage.createBasicInfoMulti();
-    await discountBasicInfoPage.basicInfoClickDraft();
+    await discountBasicInfoPage.createMultiThenDraft();
     // search and select the promotion , and click lanjutkan draft
+    await promotionPage.searchAndDraftDetail();
     // Verify the data 
+    await discountBasicInfoPage.validateMultiDraft();
     // search selected promotion, click delete
 });
 
@@ -84,11 +88,13 @@ test.skip('Discount - Create tokopedia discount and click lanjutkan and save as 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia discount and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopedia();
-    await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // click save as draft from add product page
+    await discountAddProductPage.addProductClickDraft();
     // search and select the promotion , and click lanjutkan draft
-    // Verify the data 
+    await promotionPage.searchAndDraftDetail();
+    // Verify the data
+    await discountBasicInfoPage.validateTokopediaDraft(); 
     // search selected promotion, click delete
 });
 
@@ -100,46 +106,76 @@ test.skip('Discount - Create shopee discount and click lanjutkan and save as dra
     // login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount page
+    await promotionPage.createNewDiscount();
     // Create shopee discount and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan();
     // click save as draft from add product page
+    await discountAddProductPage.addProductClickDraft();
     // search and select the promotion , and click lanjutkan draft
+    await promotionPage.searchAndDraftDetail();
     // Verify the data 
+    await discountBasicInfoPage.validateShopeeDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - Create tokped & shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
     // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount page
-    // Create tokopedia discount and klik lanjutkan
+    await promotionPage.createNewDiscount();
+    // Create tokped & shopee discount and klik lanjutkan
+    await discountBasicInfoPage.createMultiThenLanjutkan();
     // click save as draft from add product page
+    await discountAddProductPage.addProductClickDraft();
     // search and select the promotion , and click lanjutkan draft
+    await promotionPage.searchAndDraftDetail();
     // Verify the data 
+    await discountBasicInfoPage.validateMultiDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - verify negative cases in basic info page( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
     // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount page
+    await promotionPage.createNewDiscount();
     // verify negative cases for discount promotion name
+    await promotionPage.validatePeriodName();
     // verify negative cases for date period
+    await promotionPage.validateDatePeriod();
     // verify negative cases for toko online selection
+    await promotionPage.validateEmptyOnlineShop();
+    await promotionPage.validateOnlineshopSelection();
     // check untuk koneksi ke marketplace, jika user ini cuma connect ke shopee apakah tokopedia akan hilang atau apakah tetap muncul?
 });
 
 test.skip('Discount - verify basic info progress bar after complete input basic info( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
     // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount 
+    await promotionPage.createNewDiscount();
     // Create tokopedia discount and klik lanjutkan
+    await discountBasicInfoPage.createTokpedThenLanjutkan();
     // klik progress bar basic info
 });
 
