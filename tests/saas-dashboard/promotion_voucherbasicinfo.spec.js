@@ -1,5 +1,10 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas')
+
+// Test data
+const shop_voucher_data = {shop_voucher_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode()}
+const product_voucher_data = {product_voucher_name:randomizer.RandomProductVoucherName(), voucher_code:randomizer.RandomVoucherCode()}
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -26,7 +31,7 @@ test.skip('Voucher - Create voucher toko and save to draft status from basic inf
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Create shop voucher and save to draft from basic info page
-    await voucherBasicInfoPage.createShopVoucherAndSavetoDraftStatus();
+    await voucherBasicInfoPage.createShopVoucherAndSavetoDraftStatus(shop_voucher_data);
     // Verify data and status on promotion list page
     // Delete voucher on promotion list page
 });
@@ -39,14 +44,11 @@ test.skip('Voucher - Validate blank field error on create voucher form page ( ta
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
-    // Create voucher toko with empty / blank Toko Online 
-    // Create voucher toko with empty / blank Nama Voucher field
-    // Verify minimum and maximum length voucher name value
-    // Verify minimum and maximum length voucher code value
-    // Fill blank Maksimal Pemakaian Voucher field
-    // Input Minimum Pembelian field < 1
-    // Input Maksimal Pemakaian Voucher field < 1 and > 200000
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Validate error on voucher basic info page
+    await voucherBasicInfoPage.validateErrorCreateVoucherOnBasicInfoPage();
 });
 
 test.skip('Voucher - Verify minimum and maximum length voucher name value ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
@@ -57,9 +59,9 @@ test.skip('Voucher - Verify minimum and maximum length voucher name value ( tags
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
-    // Create voucher toko with empty / blank Toko Online 
-    // Create voucher toko with empty / blank Nama Voucher field
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Verify minimum and maximum length voucher name value
 });
 
@@ -71,23 +73,9 @@ test.skip('Voucher - Verify minimum and maximum length voucher code value ( tags
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
-    // Create voucher toko with empty / blank Toko Online 
-    // Create voucher toko with empty / blank Nama Voucher field
-    // Verify minimum and maximum length voucher code value
-});
-
-test.skip('Voucher - Verify default value Waktu Mulai, Waktu Berakhir & Tampilkan Voucher Lebih Awal ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
-    // Create voucher toko with empty / blank Toko Online 
-    // Create voucher toko with empty / blank Nama Voucher field
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Verify minimum and maximum length voucher code value
 });
 
@@ -99,7 +87,9 @@ test.skip('Voucher - Select start date is greater than end date ( tags: @melaka-
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Select start date is greater than end date
 });
 
@@ -111,7 +101,9 @@ test.skip('Voucher - Select start date is less than current time ( tags: @melaka
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Select start date is less than current time
 });
 
@@ -123,7 +115,9 @@ test.skip('Voucher - Validate duration period more than 90 days ( tags: @melaka-
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Validate duration period more than 90 days
 });
 
@@ -135,19 +129,23 @@ test.skip('Voucher - Set display voucher early date more than start date or end 
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Set display voucher early date more than start date or end date
 });
 
 test.skip('Voucher - Input discount percentage value with alfabet and special characters ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
+    /// Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Input discount percentage value with alfabet and special characters
 });
 
@@ -159,7 +157,9 @@ test.skip('Voucher - Set discount by percentage and input maximum and minimum le
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Set discount by percentage and input maximum and minimum length number
 });
 
@@ -171,7 +171,9 @@ test.skip('Voucher - Set discount by percentage and input maximum discount price
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Set discount by percentage and input maximum discount price amount with alphabet and special characters
 });
 
@@ -183,7 +185,9 @@ test.skip('Voucher - Input minimum Pembelian (Jumlah Pasti) <= Jumlah Pasti ( ta
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Input minimum Pembelian (Jumlah Pasti) <= Jumlah Pasti
 });
 
@@ -195,11 +199,13 @@ test.skip('Voucher - Set tampilkan Voucher Lebih Awal date in product voucher an
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Set tampilkan Voucher Lebih Awal date in product voucher and make sure default display setting radio button active is Display on all pages
 });
 
-test.skip('Voucher - Set discount by persentase and input Maksimum Jumlah Diskon amount < 1 ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test.skip('Voucher - Set discount by persentase and input Maksimum Jumlah Diskon amount < 1 or > 99 ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -207,7 +213,9 @@ test.skip('Voucher - Set discount by persentase and input Maksimum Jumlah Diskon
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Set discount by persentase and input Maksimum Jumlah Diskon amount < 1
 });
 
@@ -219,42 +227,8 @@ test.skip('Voucher - Set discount by persentase and input Minimum Pembelian > Ma
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
     // Set discount by persentase and input Maksimum Jumlah Diskon amount < 1
-});
-
-test.skip('Voucher - Create new product voucher with Pengaturan Tampilan Voucher Umum ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
-    // Create new product voucher with Pengaturan Tampilan Voucher "Umum"
-});
-
-test.skip('Voucher - Create new product voucher with Pengaturan Tampilan Voucher Privat ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
-    // Create new product voucher with Pengaturan Tampilan Voucher "Privat"
-});
-
-test.skip('Voucher - Create new product voucher with Pengaturan Tampilan Voucher Channel Spesifik ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    // Click buat promosi baru and select shop voucher and click pilih dan lanjutkan button
-    // Create new product voucher with Pengaturan Tampilan Voucher "Channel Spesifik"
 });
