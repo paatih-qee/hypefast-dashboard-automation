@@ -7,6 +7,8 @@ constructor(page) {
     this.header_basic_info_txt = '[data-testid="create-discount-basic-info__text__header"]';
     //creation progress step
     this.isi_informasi_promosi_progress_txt = '[data-testid="create-discount-basic-info__text__promotion-progress-information]';
+    this.tambahkan_produk_progress_txt = '[data-testid="create-discount-basic-info__text__promotion-progress-add-product]';
+    this.pratinjau_progress_txt = '[data-testid="create-discount-basic-info__text__promotion-progress-preview]';
     //basic info section
     this.rincian_dasar_txt = '[data-testid="create-discount-basic-info__text__basic-details"]';
     this.pilih_toko_online_txt = '[data-testid="create-discount-basic-info__text__choose-online-shop"]';
@@ -131,19 +133,35 @@ async createMultiThenDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async validateTokopediaDraft() {
+async basicInfoClickDraft() {
+    await this.page.click(this.keluar_simpan_draft_button);
+}
+
+async basicInfoClickLanjutkan() {
+    await this.page.click(this.lanjutkan_button);
+}
+
+async basicInfoAddProductProgressBar() {
+    await this.page.click(this.tambahkan_produk_progress_txt);
+}
+
+async basicInfoPreviewProgressbar() {
+    await this.page.click(this.pratinjau_progress_txt);
+}
+
+async validateBasicInfoTokped() {
     // assert promotion name
     // assert period
     // assert online shop selection
 }
 
-async validateShopeeDraft() {
+async validateBasicInfoShopee() {
     // assert promotion name
     // assert period
     // assert online shop selection
 }
 
-async validateMultiDraft() {
+async validateBasicInfoMulti() {
     // assert promotion name
     // assert period
     // assert online shop selection
