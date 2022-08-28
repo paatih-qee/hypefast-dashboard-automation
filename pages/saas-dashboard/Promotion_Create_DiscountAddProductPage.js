@@ -87,7 +87,7 @@ constructor(page) {
     this.keluar_simpan_draft_button = '[data-testid="create-discount-add-product__button__save-as-draft"]';
     this.lanjutkan_button = '[data-testid="create-discount-add-product__button__continue"]';
 }
-
+    
 async addProductsTokped() {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
