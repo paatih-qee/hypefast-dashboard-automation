@@ -2,6 +2,9 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
 
+//test data
+const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -28,7 +31,7 @@ test.skip('Discount - Create tokopedia discount and save to draft from basic inf
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia discount and save to draft from basic info page
-    await discountBasicInfoPage.createTokpedThenDraft();
+    await discountBasicInfoPage.createTokpedThenDraft(discount_data);
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.searchAndDraftDetail();
     // Verify the data 

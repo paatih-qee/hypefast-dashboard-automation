@@ -66,10 +66,18 @@ async validateDatePeriod(){
     //validate >180d
 }
 
-async validatePeriodName(){
-    //validate empty
-    //validate more than 150 karakter
-    //validate cannot input by special character
+async validatePromotionName(){
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    //select start date
+    await this.page.click(this.waktu_mulai_field);
+    //select End date
+    await this.page.click(this.waktu_berakhir_field);
+    //validate button lanjutkan is disabled
+    //validate button simpan as draft is disabled
+    //input npromotion name with >150 karakter
+    //validate length name is 150
 }
 
 async createBasicInfoShopee() {
@@ -82,11 +90,11 @@ async createBasicInfoShopee() {
     // click end time 
 }
 
-async createBasicInfoTokopedia() {
+async createBasicInfoTokopedia(discount_data) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
-    // enter discount promotion name
+    await this.page.fill(this.nama_promosi_diskon_field, await discount_data.discount_promotion_name);
     // click date picker field
     // click start time
     // click end time 
@@ -108,8 +116,8 @@ async createTokpedThenLanjutkan() {
     await this.page.click(this.lanjutkan_button);
 }
 
-async createTokpedThenDraft() {
-    await this.createBasicInfoTokopedia();
+async createTokpedThenDraft(discount_data) {
+    await this.createBasicInfoTokopedia(discount_data);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
