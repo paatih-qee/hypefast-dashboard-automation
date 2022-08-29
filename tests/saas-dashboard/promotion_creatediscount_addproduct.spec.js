@@ -338,7 +338,7 @@ test.skip('Discount - Complete create tokped & shopee discount until add product
     await discountBasicInfoPage.basicInfoChangeMultiToTokped();
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
-    // verify product that've been selected before should be removed from the list
+    // verify product that've been seleccted before should be removed from the list
     await discountAddProductPage.validateEmptyProductList();
     // click save as a draft
     await discountAddProductPage.addProductClickDraft();
