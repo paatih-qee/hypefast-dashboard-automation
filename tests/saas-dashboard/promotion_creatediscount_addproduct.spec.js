@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const { DiscountAddProductPage } = require('../../pages/saas-dashboard/Promotion_Create_DiscountAddProductPage');
+const { DiscountPreviewPage } = require('../../pages/saas-dashboard/Promotion_Create_DiscountPreviewPage');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 test.beforeEach(async({page}, testInfo)=>
@@ -14,6 +15,7 @@ test.beforeEach(async({page}, testInfo)=>
     promotionPage = saasDashboard.getPromotionPage();
     discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
     discountAddProductPage = saasDashboard.getDiscountAddProductPage();
+    discountPreviewPage = saasDashboard.getDiscountPreviewPage();
 });
 
 test.skip('Discount - Create tokopedia discount and save to draft from add product then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
@@ -33,7 +35,11 @@ test.skip('Discount - Create tokopedia discount and save to draft from add produ
     await discountAddProductPage.completeAddProductTokpedThenDraft();
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
+    await discountBasicInfoPage.validateBasicInfoTokped();
+    // click add product progress bar
+    await discountBasicInfoPage.basicInfoAddProductProgressBar();
     // Verify the data in page add info product
+    await discountAddProductPage.validateCreateTokpedThenDraft();
     // search selected promotion, click delete
 });
 
@@ -54,7 +60,11 @@ test.skip('Discount - Create shopee discount and save to draft from add product 
     await discountAddProductPage.completeAddProductShopeeThenDraft();
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
+    await discountBasicInfoPage.validateBasicInfoShopee();
+    // click add product progress bar
+    await discountBasicInfoPage.basicInfoAddProductProgressBar();
     // Verify the data in page add info product
+    await discountAddProductPage.validateCreateTokpedThenDraft();
     // search selected promotion, click delete
 });
 
@@ -75,7 +85,11 @@ test.skip('Discount - Create tokped & shopee discount and save to draft from add
     await discountAddProductPage.completeAddProductMultiThenDraft();
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
+    await discountBasicInfoPage.validateBasicInfoMulti();
+    // click add product progress bar
+    await discountBasicInfoPage.basicInfoAddProductProgressBar();
     // Verify the data in page add info product
+    await discountAddProductPage.validateCreateTokpedThenDraft();
     // search selected promotion, click delete
 });
 
@@ -95,9 +109,14 @@ test.skip('Discount - Create tokopedia discount and save to draft from preview p
     // Complete add tokpedia product and complete the setup and klik lanjutkan
     await discountAddProductPage.completeAddProductTokpedThenLanjutkan();
     // click save as draft from preview page
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
+    await discountBasicInfoPage.validateBasicInfoTokped();
+    // click add product progress bar
+    await discountBasicInfoPage.basicInfoAddProductProgressBar();
     // Verify the data in page add info product
+    await discountAddProductPage.validateCreateTokpedThenLanjutkan();
     // search selected promotion, click delete
 });
 
@@ -115,11 +134,16 @@ test.skip('Discount - Create shopee discount and save to draft from preview page
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee product and complete the setup and klik lanjutkan
-    await DiscountAddProductPage.completeAddProductShopeeThenLanjutkan();
+    await discountAddProductPage.completeAddProductShopeeThenLanjutkan();
     // click save as draft from preview page
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion and click lihat detail
     // Verify the data in page basic info 
+    await discountBasicInfoPage.validateBasicInfoShopee();
+    // click add product progress bar
+    await discountBasicInfoPage.basicInfoAddProductProgressBar();
     // Verify the data in page add info product
+    await discountAddProductPage.validateCreateShopeeThenLanjutkan();
     // search selected promotion, click delete
 });
 
@@ -139,9 +163,14 @@ test.skip('Discount - Create tokped & shopee discount and save to draft from pre
     // Complete add tokped & shopee product and complete the setup and klik lanjutkan
     await discountAddProductPage.completeAddProductMultiThenLanjutkan();
     // click save as draft from preview page
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
+    await discountBasicInfoPage.validateBasicInfoMulti();
+    // click add product progress bar
+    await discountBasicInfoPage.basicInfoAddProductProgressBar();
     // Verify the data in page add info product
+    await discountAddProductPage.validateCreateMultiThenLanjutkan();
     // search selected promotion, click delete
 });
 
@@ -161,10 +190,13 @@ test.skip('Discount - Complete create tokopedia discount until add product and t
     // Complete add tokopedia product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductTokpedThenLanjutkan();
     // Click basic info progres bar
+    await discountAddProductPage.addProductBasicInfoProgressBar();
     // verify the data in basic info page without change any field
+    await discountBasicInfoPage.validateBasicInfoTokped();
     // click add product progress bar
     await discountBasicInfoPage.basicInfoAddProductProgressBar();
     // verify the data in add product page 
+    await discountAddProductPage.validateCreateTokpedThenLanjutkan();
     //click save as a draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete
@@ -186,10 +218,13 @@ test.skip('Discount - Complete create shopee discount until add product and then
     // Complete add shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductShopeeThenLanjutkan();
     // Click basic info progres bar
+    await discountAddProductPage.addProductBasicInfoProgressBar();
     // verify the data in basic info page without change any field
+    await discountBasicInfoPage.validateBasicInfoShopee();
     // click add product progress bar
     await discountBasicInfoPage.basicInfoAddProductProgressBar();
     // verify the data in add product page 
+    await discountAddProductPage.validateCreateShopeeThenLanjutkan();
     // click save as a draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete
@@ -211,10 +246,13 @@ test.skip('Discount - Complete create tokped & shopee discount until add product
     // Complete add tokped & shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductMultiThenLanjutkan();
     // Click basic info progres bar
+    await discountAddProductPage.addProductBasicInfoProgressBar();
     // verify the data in basic info page without change any field
+    await discountBasicInfoPage.validateBasicInfoMulti();
     // click add product progress bar
     await discountBasicInfoPage.basicInfoAddProductProgressBar();
     // verify the data in add product page
+    await discountAddProductPage.validateCreateMultiThenLanjutkan();
     // click save as a draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete
@@ -235,8 +273,11 @@ test.skip('Discount - Complete create tokopedia discount until add product and t
     await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokopedia product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductTokpedThenDraft();
+    // search selected promotion and click lanjutkan draft
     // Click basic info progres bar
+    await discountAddProductPage.addProductBasicInfoProgressBar();
     // Change channel selection to shopee
+    await discountBasicInfoPage.basicInfoChangeTokpedToShopee();
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
@@ -261,8 +302,11 @@ test.skip('Discount - Complete create shopee discount until add product and then
     await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductShopeeThenDraft();
+    // search selected promotion and click lanjutkan draft
     // Click basic info progres bar
+    await discountAddProductPage.addProductBasicInfoProgressBar();
     // Change channel selection to tokopedia
+    await discountBasicInfoPage.basicInfoChangeShopeeToTokped();
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
@@ -287,8 +331,11 @@ test.skip('Discount - Complete create tokped & shopee discount until add product
     await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductMultiThenDraft();
+    // search selected promotion and click lanjutkan draft
     // Click basic info progres bar
-    // Change channel selection to tokopedia or shope
+    await discountAddProductPage.addProductBasicInfoProgressBar();
+    // Change channel selection to tokopedia or shopee
+    await discountBasicInfoPage.basicInfoChangeMultiToTokped();
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
@@ -313,7 +360,9 @@ test.skip('Discount - Complete create tokopedia discount until add product and t
     await discountBasicInfoPage.createTokpedThenLanjutkan();
     // Complete add tokopedia product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductTokpedThenDraft();
+    // search selected promotion and click lanjutkan draft
     // Click basic info progres bar
+    await discountAddProductPage.addProductBasicInfoProgressBar();
     // Change promotion date selection
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
@@ -339,7 +388,9 @@ test.skip('Discount - Complete create shopee discount until add product and then
     await discountBasicInfoPage.createShopeeThenLanjutkan();
     // Complete add shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductTokpedThenDraft();
+    // search selected promotion and click lanjutkan draft
     // Click basic info progres bar
+    await discountAddProductPage.addProductBasicInfoProgressBar();
     // Change promotion date selection
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
@@ -365,7 +416,9 @@ test.skip('Discount - Complete create tokped & shopee discount until add product
     await discountBasicInfoPage.createMultiThenLanjutkan();
     // Complete add tokped & shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductMultiThenDraft();
+    // search selected promotion and click lanjutkan draft
     // Click basic info progres bar
+    await discountAddProductPage.addProductBasicInfoProgressBar();
     // Change promotion date selection
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
@@ -477,9 +530,6 @@ test.skip('Discount - Create tokopedia discount and verify negative cases for ad
     // Complete create tokpedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createTokpedThenLanjutkan();
     // click add product & verify negative cases for add product popup
-    // click save as draft
-    await discountAddProductPage.addProductClickDraft();
-    // search selected promotion, click delete
 });
 
 test.skip('Discount - Create shopee discount and verify negative cases for add product popup ( tags: @melaka-create-discount-nontrx )', async ({page})=>
@@ -496,9 +546,6 @@ test.skip('Discount - Create shopee discount and verify negative cases for add p
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan();
     // click add product & verify negative cases for add product popup
-    // click save as draft
-    await discountAddProductPage.addProductClickDraft();
-    // search selected promotion, click delete
 });
 
 test.skip('Discount - Create tokped & shopee discount and verify negative cases for add product popup ( tags: @melaka-create-discount-nontrx )', async ({page})=>
@@ -515,9 +562,6 @@ test.skip('Discount - Create tokped & shopee discount and verify negative cases 
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan();
     // click add product & verify negative cases for add product popup
-    // click save as draft
-    await discountAddProductPage.addProductClickDraft();
-    // search selected promotion, click delete
 });
 
 test.skip('Discount - Create tokopedia discount and verify bulk setting ( tags: @melaka-create-discount-nontrx )', async ({page})=>
@@ -665,6 +709,7 @@ test.skip('Discount - Create tokopedia discount and verify single setting ( tags
     // Complete add tokopedia products
     await discountAddProductPage.addProductsTokped();
     // verify setup using single setting
+    await discountAddProductPage.validateSingleSettingTokped();
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete
@@ -686,6 +731,7 @@ test.skip('Discount - Create shopee discount and verify single setting ( tags: @
     // Complete add shopee products
     await discountAddProductPage.addProductsShopee();
     // verify setup using single setting
+    await discountAddProductPage.validateSingleSettingShopee();
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete
@@ -707,6 +753,7 @@ test.skip('Discount - Create tokped & shopee discount and verify single setting 
     // Complete add tokped & shopee products
     await discountAddProductPage.addProductsMulti();
     // verify setup using single setting
+    await discountAddProductPage.validateSingleSettingMulti();
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete
@@ -728,6 +775,7 @@ test.skip('Discount - Create tokopedia discount and verify single setting negati
     // Complete add tokopedia products
     await discountAddProductPage.addProductsTokped();
     // verify setup using single setting negative value
+    await discountAddProductPage.validateSingleSettingTokpedNegative();
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete
@@ -749,6 +797,7 @@ test.skip('Discount - Create shopee discount and verify single setting negative 
     // Complete add shopee products
     await discountAddProductPage.addProductsShopee();
     // verify setup using single setting negative value
+    await discountAddProductPage.validateSingleSettingShopeeNegative();
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete
@@ -770,6 +819,7 @@ test.skip('Discount - Create tokped & shopee discount and verify single setting 
     // Complete add tokped & shopee products
     await discountAddProductPage.addProductsMulti();
     // verify setup using single setting negative value
+    await discountAddProductPage.validateSingleSettingMultiNegative();
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete

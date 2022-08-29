@@ -46,6 +46,11 @@ constructor(page) {
     this.popup_create_process_buat_promosi_baru_button = '[data-testid="create-discount-preview__button__create-new-promotion"]';
 }
     
+
+async previewClickDraft() {
+    await this.page.click(this.keluar_simpan_draft_button);
+}
+
 async validatePreviewPage() {
     // validate basic information
     // validate promotion name

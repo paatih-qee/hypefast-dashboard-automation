@@ -149,6 +149,32 @@ async basicInfoPreviewProgressbar() {
     await this.page.click(this.pratinjau_progress_txt);
 }
 
+async basicInfoChangeTokpedToShopee() {
+    //assert channel selection have tokped selected
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    //assert channel sellection already chane to shopee
+}
+
+async basicInfoChangeShopeeToTokped() {
+    //assert channel selection have shopee selected
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    //assert channel sellection already change to tokped
+}
+
+async basicInfoChangeMultiToTokped() {
+    //assert channel selection have 2 channel selected
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    //assert channel sellection already change to tokped
+}
+
 async validateBasicInfoTokped() {
     // assert promotion name
     // assert period

@@ -8,7 +8,8 @@ constructor(page) {
     this.header_add_product_txt = '[data-testid="create-discount-add-product__text__header"]';
     //creation progress step
     this.isi_informasi_promosi_progress_txt = '[data-testid="create-discount-add-product__text__promotion-info-progress"]';
-    this.tambahkan_produk_progress_txt = '[data-testid="create-discount-add-product__text__promotion-info-progress"]';
+    this.tambahkan_produk_progress_txt = '[data-testid="create-discount-add-product__text__add-product-progress"]';
+    this.pratinjau_progress_txt = '[data-testid="create-discount-add-product__text__preview-progress"]';
     //product list
     this.tambahkan_produk_dalam_promosi_txt = '[data-testid="create-discount-add-product__text__add-product-in-promotion"]';
     this.tambah_produk_button = '[data-testid="create-discount-add-product__button__add-product"]';
@@ -306,6 +307,79 @@ async completeAddProductMultiThenDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
+async validateCreateTokpedThenDraft() {
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name +"nth"
+    //validate sku
+    //validate stok
+    //validate original price
+    //validate nominal diskon = 10000
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product B");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name
+    //validate sku
+    //validate stok
+    //validate original price
+    //validate nominal diskon = 10000
+    await this.page.click(this.expand_icon);
+}
+
+async validateCreateShopeeThenDraft() {
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name +"nth"
+    //validate sku
+    //validate stok
+    //validate original price
+    //validate nominal diskon 20% * original price
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product B");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name
+    //validate sku
+    //validate stok
+    //validate original price
+    //validate nominal diskon 20% * original price
+    await this.page.click(this.expand_icon);
+}
+
+async validateCreateMultiThenDraft() {
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name+">> nth=0" 
+    //validate sku+">> nth=0"
+    //validate stok+">> nth=0"
+    //validate original price+">> nth=0"
+    //validate nominal diskon = 10000+">> nth=0"
+    //validate name+">> nth=1" 
+    //validate sku+">> nth=1"
+    //validate stok+">> nth=1"
+    //validate original price+">> nth=1"
+    //validate nominal diskon = 10000 +">> nth=1"
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product B");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name+">> nth=0" 
+    //validate sku+">> nth=0"
+    //validate stok+">> nth=0"
+    //validate original price+">> nth=0"
+    //validate nominal diskon = 10000 +">> nth=0"
+    //validate name+">> nth=1" 
+    //validate sku+">> nth=1"
+    //validate stok+">> nth=1"
+    //validate original price+">> nth=1"
+    //validate nominal diskon = 10000 +">> nth=1"
+    await this.page.click(this.expand_icon);
+}
+
 async completeAddProductTokpedThenLanjutkan() {
     await this.addProductsTokped();
     await this.bulkSetDiscountPercentage();
@@ -322,6 +396,79 @@ async completeAddProductMultiThenLanjutkan() {
     await this.addProductsMulti();
     await this.bulkSetDiscountPercentage();
     await this.page.click(this.lanjutkan_button);
+}
+
+async validateCreateMultiThenLanjutkan() {
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name+">> nth=0" 
+    //validate sku+">> nth=0"
+    //validate stok+">> nth=0"
+    //validate original price+">> nth=0"
+    //validate nominal diskon 20% * original price+">> nth=0"
+    //validate name+">> nth=1" 
+    //validate sku+">> nth=1"
+    //validate stok+">> nth=1"
+    //validate original price+">> nth=1"
+    //validate nominal diskon 20% * original price+">> nth=1"
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product B");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name+">> nth=0" 
+    //validate sku+">> nth=0"
+    //validate stok+">> nth=0"
+    //validate original price+">> nth=0"
+    //validate nominal diskon 20% * original price+">> nth=0"
+    //validate name+">> nth=1" 
+    //validate sku+">> nth=1"
+    //validate stok+">> nth=1"
+    //validate original price+">> nth=1"
+    //validate nominal diskon 20% * original price+">> nth=1"
+    await this.page.click(this.expand_icon);
+}
+
+async validateCreateShopeeThenLanjutkan() {
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name
+    //validate sku
+    //validate stok
+    //validate original price
+    //validate nominal diskon = 10000
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product B");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name
+    //validate sku
+    //validate stok
+    //validate original price
+    //validate nominal diskon = 10000
+    await this.page.click(this.expand_icon);
+}
+
+async validateCreateTokpedThenLanjutkan() {
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name +"nth"
+    //validate sku
+    //validate stok
+    //validate original price
+    //validate nominal diskon 20% * original price
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"product B");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //validate name
+    //validate sku
+    //validate stok
+    //validate original price
+    //validate nominal diskon 20% * original price
+    await this.page.click(this.expand_icon);
 }
 
 async addAndRemoveTokpedProduct() {
@@ -507,6 +654,111 @@ async validateEmptyProductList() {
     await this.page.click(this.tambah_produk_list_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.click(this.pilih_produk_popup_batalkan_button);
+}
+
+async validateSingleSettingTokped() {
+    await this.page.fill(this.keyword_search_field,"produk A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.expanded_nominal_diskon_field,"10000");
+    await this.page.fill(this.expanded_batas_transaksi_field, "3");
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.keyword_search_field,"produk B");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.expanded_nominal_diskon_field,"10000");
+    await this.page.fill(this.expanded_batas_transaksi_field, "3");
+    await this.page.click(this.expand_icon);
+}
+
+async validateSingleSettingShopee() {
+    await this.page.fill(this.keyword_search_field,"produk A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.expanded_nominal_diskon_field,"10000");
+    await this.page.fill(this.expanded_batas_transaksi_field, "3");
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.keyword_search_field,"produk B");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.expanded_nominal_diskon_field,"10000");
+    await this.page.fill(this.expanded_batas_transaksi_field, "3");
+    await this.page.click(this.expand_icon);
+}
+
+async validateSingleSettingMulti() {
+    await this.page.fill(this.keyword_search_field,"produk A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.expanded_nominal_diskon_field+">> nth=0","10000");
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=0", "3");
+    await this.page.fill(this.expanded_nominal_diskon_field+">> nth=1","10000");
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=1", "3");
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.keyword_search_field,"produk B");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.expanded_nominal_diskon_field+">> nth=0","10000");
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=0", "3");
+    await this.page.fill(this.expanded_nominal_diskon_field+">> nth=1","10000");
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=1", "3");
+    await this.page.click(this.expand_icon);
+}
+
+async validateSingleSettingTokpedNegative() {
+    await this.page.fill(this.keyword_search_field,"produk A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //input nominal diskon with letter , validate it cant be filled with that
+    //input nominal diskon with negative value , -1000, validate it cant be filled with that
+    //input nominal diskon with value more than original price, validate it cant be filled with that
+    //input stok promosi with letter, validate it cant be filled with that
+    //input stok promosi with negative value, validate it cant be filled with that
+    //input stok promosi with value more than stock, validate it cant be filled with that
+    //input batas transaksi with letter, validate it cant be filled with that
+    //input batas transaksi with negative value, validate it cant be filled with that
+    //input batas transaksi with value more than stock, validate it cant be filled with that
+    await this.page.click(this.expand_icon);
+}
+
+async validateSingleSettingShopeeNegative() {
+    await this.page.fill(this.keyword_search_field,"produk A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //input nominal diskon with letter , validate it cant be filled with that
+    //input nominal diskon with negative value , -1000, validate it cant be filled with that
+    //input nominal diskon with value more than original price, validate it cant be filled with that
+    //input stok promosi with letter, validate it cant be filled with that
+    //input stok promosi with negative value, validate it cant be filled with that
+    //input stok promosi with value more than stock, validate it cant be filled with that
+    //input batas transaksi with letter, validate it cant be filled with that
+    //input batas transaksi with negative value, validate it cant be filled with that
+    //input batas transaksi with value more than stock, validate it cant be filled with that
+    await this.page.click(this.expand_icon);
+}
+
+async validateSingleSettingMultiNegative() {
+    await this.page.fill(this.keyword_search_field,"produk A");
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    //input nominal diskon with letter , validate it cant be filled with that
+    //input nominal diskon with negative value , -1000, validate it cant be filled with that
+    //input nominal diskon with value more than original price, validate it cant be filled with that
+    //input stok promosi with letter, validate it cant be filled with that
+    //input stok promosi with negative value, validate it cant be filled with that
+    //input stok promosi with value more than stock, validate it cant be filled with that
+    //input batas transaksi with letter, validate it cant be filled with that
+    //input batas transaksi with negative value, validate it cant be filled with that
+    //input batas transaksi with value more than stock, validate it cant be filled with that
+    await this.page.click(this.expand_icon);
+}
+
+async addProductBasicInfoProgressBar() {
+    await this.page.click(this.isi_informasi_promosi_progress_txt);
+}
+
+async addProductPreviewProgressbar() {
+    await this.page.click(this.pratinjau_progress_txt);
 }
 
 async validateCreateAddProduct() {
