@@ -90,11 +90,12 @@ async createBasicInfoShopee() {
     // click end time 
 }
 
-async createBasicInfoTokopedia(discount_data) {
+async createBasicInfoTokopedia(discount_promotion_name) {
+    console.log(discount_promotion_name);
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await this.page.fill(this.nama_promosi_diskon_field, await discount_data.discount_promotion_name);
+    await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
     // click date picker field
     // click start time
     // click end time 
@@ -117,7 +118,7 @@ async createTokpedThenLanjutkan() {
 }
 
 async createTokpedThenDraft(discount_data) {
-    await this.createBasicInfoTokopedia(discount_data);
+    await this.createBasicInfoTokopedia(await discount_data.discount_promotion_name);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 

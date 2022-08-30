@@ -289,6 +289,24 @@ async bulkSetDiscountNominal() {
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
 }
 
+async bulkSetDiscountPercentageNoLimit() {
+    await this.page.click(this.pilih_semua_checklist);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_persentase_diskon_radio_button);
+    await this.page.fill(this.update_sekaligus_popup_persentase_diskon_field,"20");
+    await this.page.click(this.update_sekaligus_popup_terapkan_button);
+}
+
+async bulkSetDiscountNominalNoLimit() {
+    await this.page.click(this.pilih_semua_checklist);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_nominal_diskon_radio_button);
+    await this.page.fill(this.update_sekaligus_popup_nominal_diskon_field,"10000");
+    await this.page.click(this.update_sekaligus_popup_terapkan_button);
+}
+
 async completeAddProductTokpedThenDraft() {
     await this.addProductsTokped();
     await this.bulkSetDiscountNominal();
@@ -661,13 +679,13 @@ async validateSingleSettingTokped() {
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.fill(this.expanded_nominal_diskon_field,"10000");
-    await this.page.fill(this.expanded_batas_transaksi_field, "3");
+    await this.page.fill(this.expanded_batas_transaksi_field, "5");
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field,"produk B");
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.fill(this.expanded_nominal_diskon_field,"10000");
-    await this.page.fill(this.expanded_batas_transaksi_field, "3");
+    await this.page.fill(this.expanded_batas_transaksi_field, "5");
     await this.page.click(this.expand_icon);
 }
 
@@ -676,13 +694,13 @@ async validateSingleSettingShopee() {
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.fill(this.expanded_nominal_diskon_field,"10000");
-    await this.page.fill(this.expanded_batas_transaksi_field, "3");
+    await this.page.fill(this.expanded_batas_transaksi_field, "5");
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field,"produk B");
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.fill(this.expanded_nominal_diskon_field,"10000");
-    await this.page.fill(this.expanded_batas_transaksi_field, "3");
+    await this.page.fill(this.expanded_batas_transaksi_field, "5");
     await this.page.click(this.expand_icon);
 }
 
@@ -691,17 +709,17 @@ async validateSingleSettingMulti() {
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.fill(this.expanded_nominal_diskon_field+">> nth=0","10000");
-    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=0", "3");
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=0", "5");
     await this.page.fill(this.expanded_nominal_diskon_field+">> nth=1","10000");
-    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=1", "3");
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=1", "5");
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field,"produk B");
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.fill(this.expanded_nominal_diskon_field+">> nth=0","10000");
-    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=0", "3");
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=0", "5");
     await this.page.fill(this.expanded_nominal_diskon_field+">> nth=1","10000");
-    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=1", "3");
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=1", "5");
     await this.page.click(this.expand_icon);
 }
 
@@ -833,6 +851,120 @@ async addProductMultiDiscountNominal() {
 
 async addProductMultiDiscountNominal() {
     await this.addProductsMulti();
+    await this.bulkSetDiscountPercentage();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductTokpedSingleSetting() {
+    await this.addProductsTokped();
+    await this.validateSingleSettingTokped();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductShopeeSingleSetting() {
+    await this.addProductsShopee();
+    await this.validateSingleSettingShopee();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductMultiSingleSetting() {
+    await this.addProductsMulti();
+    await this.validateSingleSettingMulti();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductAddAndRemoveTokpedComplete () {
+    await this.addAndRemoveTokpedProduct();
+    await this.bulkSetDiscountNominal();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductAddAndRemoveShopeeComplete () {
+    await this.addAndRemoveShopeeProduct();
+    await this.bulkSetDiscountNominal();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductAddAndRemoveMultiComplete () {
+    await this.addAndRemoveMultiProduct();
+    await this.bulkSetDiscountNominal();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductTokpedBulkSettingNominalNoLimit() {
+    await this.addProductsTokped();
+    await this.bulkSetDiscountNominalNoLimit();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductShopeeBulkSettingNominalNoLimit() {
+    await this.addProductsShopee();
+    await this.bulkSetDiscountNominalNoLimit();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductMultiBulkSettingNominalNoLimit() {
+    await this.addProductsMulti();
+    await this.bulkSetDiscountNominalNoLimit();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductTokpedBulkSettingPercentageNoLimit() {
+    await this.addProductsTokped();
+    await this.bulkSetDiscountPercentageNoLimit();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductShopeeBulkSettingPercentageNoLimit() {
+    await this.addProductsShopee();
+    await this.bulkSetDiscountPercentageNoLimit();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductMultiBulkSettingPercentageNoLimit() {
+    await this.addProductsMulti();
+    await this.bulkSetDiscountPercentageNoLimit();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductTokpedBulkChangeBySingle() {
+    await this.addProductsTokped();
+    await this.bulkSetDiscountPercentage();
+    await this.validateSingleSettingTokped();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductShopeeBulkChangeBySingle() {
+    await this.addProductsShopee();
+    await this.bulkSetDiscountPercentage();
+    await this.validateSingleSettingShopee();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductMultiBulkChangeBySingle() {
+    await this.addProductsMulti();
+    await this.bulkSetDiscountPercentage();
+    await this.validateSingleSettingMulti();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductTokpedSingleSettingChangeByBulk() {
+    await this.addProductsTokped();
+    await this.validateSingleSettingTokped();
+    await this.bulkSetDiscountPercentage();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductShopeeSingleSettingChangeByBulk() {
+    await this.addProductsShopee();
+    await this.validateSingleSettingShopee();
+    await this.bulkSetDiscountPercentage();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductMultiSingleSettingChangeByBulk() {
+    await this.addProductsMulti();
+    await this.validateSingleSettingMulti();
     await this.bulkSetDiscountPercentage();
     await this.page.click(this.lanjutkan_button);
 }

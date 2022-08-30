@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     discountAddProductPage = saasDashboard.getDiscountAddProductPage();
 });
 
-test.skip('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     // access to login page from landing page
     await landingPage.goToLandingpage();

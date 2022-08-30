@@ -164,6 +164,7 @@ test.skip('Discount - Create tokopedia discount with discount nominal single set
     // Complete create tokopedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createTokpedThenLanjutkan(); 
     // Complete add tokopedia with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductTokpedSingleSetting();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // search selected promotion, click lihat detail
@@ -185,6 +186,7 @@ test.skip('Discount - Create shopee discount with discount nominal single settin
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan(); 
     // Complete add tokopedia with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductShopeeSingleSetting();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // search selected promotion, click lihat detail
@@ -206,6 +208,7 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal sing
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan(); 
     // Complete add tokopedia with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductMultiSingleSetting();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // search selected promotion, click lihat detail
@@ -227,6 +230,7 @@ test.skip('Discount - Create tokopedia discount - add and remove product ( tags:
     // Complete create tokopedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createTokpedThenLanjutkan(); 
     // Complete tokopedia and remove product then click lanjutkan
+    await discountAddProductPage.addProductAddAndRemoveTokpedComplete();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // search selected promotion, click lihat detail
@@ -248,6 +252,7 @@ test.skip('Discount - Create shopee discount - add and remove product ( tags: @m
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan(); 
     // Complete shopee and remove product then click lanjutkan
+    await discountAddProductPage.addProductAddAndRemoveShopeeComplete();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // search selected promotion, click lihat detail
@@ -269,6 +274,7 @@ test.skip('Discount - Create tokped & shopee discount - add and remove product (
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan(); 
     // Complete shopee add tokopedia and remove product then click lanjutkan
+    await discountAddProductPage.addProductAddAndRemoveMultiComplete();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // search selected promotion, click lihat detail
@@ -290,6 +296,7 @@ test.skip('Discount - Create tokopedia discount with discount nominal & no limit
     // Complete create tokopedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createTokpedThenLanjutkan(); 
     // Complete add tokopedia with bulk setting discount nominal and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductTokpedBulkSettingNominalNoLimit();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // search selected promotion, click lihat detail
@@ -311,6 +318,7 @@ test.skip('Discount - Create tokopedia discount with discount percentage & no li
     // Complete create tokopedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createTokpedThenLanjutkan(); 
     // Complete add tokopedia with bulk setting discount percentage and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductTokpedBulkSettingPercentageNoLimit();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // search selected promotion, click lihat detail
@@ -332,6 +340,8 @@ test.skip('Discount - Create shopee discount with discount nominal & no limit st
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan(); 
     // Complete add shopee with bulk setting discount nominal and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductShopeeBulkSettingNominalNoLimit();
+    // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // search selected promotion, click lihat detail
     // verify promotion detail
@@ -352,6 +362,7 @@ test.skip('Discount - Create shopee discount with discount percentage & no limit
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan(); 
     // Complete add shopee with bulk setting discount percentage and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductShopeeBulkSettingPercentageNoLimit();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // search selected promotion, click lihat detail
@@ -373,6 +384,7 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal & no
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan(); 
     // Complete add tokopedia & shopee with bulk setting discount nominal and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductMultiBulkSettingNominalNoLimit();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // search selected promotion, click lihat detail
@@ -394,6 +406,7 @@ test.skip('Discount - Create tokped & shopee discount with discount percentage &
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan(); 
     // Complete add tokopedia & shopee with bulk setting discount percentage and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductMultiBulkSettingPercentageNoLimit();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // search selected promotion, click lihat detail
@@ -415,6 +428,9 @@ test.skip('Discount - Create tokopedia discount setting with bulk then change th
     // Complete create tokopedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createTokpedThenLanjutkan(); 
     // Complete add tokopedia setting with bulk then change the value with single setting
+    await discountAddProductPage.addProductTokpedSingleSettingChangeByBulk();
+    // verify popup and click lanjutkan & back to page view
+    await discountAddProductPage.addProductTokpedBulkChangeBySingle();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // search selected promotion, click lihat detail
@@ -457,6 +473,8 @@ test.skip('Discount - Create shopee discount setting with bulk then change the v
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan(); 
     // Complete add shopee setting with bulk then change the value with single setting
+    await discountAddProductPage.addProductShopeeBulkChangeBySingle();
+    // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // search selected promotion, click lihat detail
     // verify promotion detail
@@ -477,6 +495,7 @@ test.skip('Discount - Create shopee discount with single setting, then change wi
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan(); 
     // Complete add shopee with single setting, then change with bulk setting
+    await discountAddProductPage.addProductShopeeSingleSettingChangeByBulk();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // search selected promotion, click lihat detail
@@ -498,6 +517,7 @@ test.skip('Discount - Create tokped & shopee discount setting with bulk then cha
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan(); 
     // Complete add tokopedia & shopee setting with bulk then change the value with single setting
+    await discountAddProductPage.addProductMultiBulkChangeBySingle();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // search selected promotion, click lihat detail
@@ -519,6 +539,7 @@ test.skip('Discount - Create tokped & shopee single setting, then change with bu
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan(); 
     // Complete add tokopedia & shopee single setting, then change with bulk setting
+    await discountAddProductPage.addProductMultiSingleSettingChangeByBulk();
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // search selected promotion, click lihat detail
@@ -528,30 +549,153 @@ test.skip('Discount - Create tokped & shopee single setting, then change with bu
 
 test.skip('Discount - Create tokopedia discount - failed( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    //re-create the scenario
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped discount basic info page and klik lanjutkan (discount name : tokopedia failed)
+    // complete add product tokped a , b  and setup save as draft
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokpedia discount basic info page and klik lanjutkan (discount name : tokopedia success)
+    // complete add product tokped a, b , complete the setup and lanjutkan
+    // verify popup and click lanjutkan & back to page view
+    // search for draft tokopedia failed , and click lanjutkan draft
+    // click lanjutkan in add product page
+    // verify popup and click lanjutkan & back to page view
+    // verify email for failed creation discount
+    // search for created tokopedia success , and delete the discount promotion
 });
 
 test.skip('Discount - Create shopee discount - failed ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    //re-create the scenario
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee failed)
+    // complete add product shopee a , b  and setup save as draft
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee success)
+    // complete add product shopee a, b , complete the setup and lanjutkan
+    // verify popup and click lanjutkan & back to page view
+    // search for draft shopee failed , and click lanjutkan draft
+    // click lanjutkan in add product page
+    // verify popup and click lanjutkan & back to page view
+    // verify email for failed creation discount
+    // search for created shopee success , and delete the discount promotion
 });
 
 test.skip('Discount - Create tokped & shopee discount - failed ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    //re-create the scenario
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi failed)
+    // complete add product tokped a , b  and setup save as draft
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi success)
+    // complete add product tokped a, b , complete the setup and lanjutkan
+    // verify popup and click lanjutkan & back to page view
+    // search for draft tokped & shopee failed , and click lanjutkan draft
+    // click lanjutkan in add product page
+    // verify popup and click lanjutkan & back to page view
+    // verify email for failed creation discount
+    // search for created tokped & shopee success , and delete the discount promotion
 });
 
 test.skip('Discount - Create tokopedia discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    //re-create the scenario
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped discount basic info page and klik lanjutkan (discount name : tokopedia partial success)
+    // complete add product tokped a , b , c and setup save as draft
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokpedia discount basic info page and klik lanjutkan (discount name : tokopedia success)
+    // complete add product tokped a, b complete the setup and lanjutkan
+    // verify popup and click lanjutkan & back to page view
+    // search for draft tokopedia partial success , and click lanjutkan draft
+    // click lanjutkan in add product page
+    // verify popup and click lanjutkan & back to page view
+    // verify email for partial success creation discount
+    // search for partial success creation discount and delete the discount
+    // search for created tokopedia success , and delete the discount promotion
 });
 
 test.skip('Discount - Create shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    //re-create the scenario
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee partial success)
+    // complete add product shopee a , b , c and setup save as draft
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee success)
+    // complete add product shopee a, b complete the setup and lanjutkan
+    // verify popup and click lanjutkan & back to page view
+    // search for draft shopee partial success , and click lanjutkan draft
+    // click lanjutkan in add product page
+    // verify popup and click lanjutkan & back to page view
+    // verify email for partial success creation discount
+    // search for partial success creation discount and delete the discount
+    // search for created shopee success , and delete the discount promotion
 });
 
-test.skip('Discount - Create tokped & shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.skip('Discount - Create tokped & shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>  
 {
-    //re-create the scenario
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi partial success)
+    // complete add product tokped & shopee a , b , c and setup save as draft
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi success)
+    // complete add product tokped & shopee a, b complete the setup and lanjutkan
+    // verify popup and click lanjutkan & back to page view
+    // search for draft tokped & shopee partial success , and click lanjutkan draft
+    // click lanjutkan in add product page
+    // verify popup and click lanjutkan & back to page view
+    // verify email for partial success creation discount
+    // search for partial success creation discount and delete the discount
+    // search for created tokped & shopee success , and delete the discount promotion
 });
