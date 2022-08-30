@@ -801,6 +801,42 @@ async validateStep2Draft() {
     // klik simpan sebagai draft    
 }
 
+async addProductTokopediaDiscountNominal() {
+    await this.addProductsTokped();
+    await this.bulkSetDiscountNominal();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductTokopediaDiscountPercentage() {
+    await this.addProductsTokped();
+    await this.bulkSetDiscountPercentage();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductShopeeDiscountNominal() {
+    await this.addProductsShopee();
+    await this.bulkSetDiscountNominal();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductShopeeDiscountPercentage() {
+    await this.addProductsShopee();
+    await this.bulkSetDiscountPercentage();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductMultiDiscountNominal() {
+    await this.addProductsMulti();
+    await this.bulkSetDiscountNominal();
+    await this.page.click(this.lanjutkan_button);
+}
+
+async addProductMultiDiscountNominal() {
+    await this.addProductsMulti();
+    await this.bulkSetDiscountPercentage();
+    await this.page.click(this.lanjutkan_button);
+}
+
 async addProductClickDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
 }

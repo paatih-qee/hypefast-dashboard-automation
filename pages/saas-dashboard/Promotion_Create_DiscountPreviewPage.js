@@ -51,6 +51,30 @@ async previewClickDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
+async previewCompleteTokopediaDiscount() {
+    //validate tokopedia basic info section
+    //validate tokopedia add product section
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
+async previewCompleteShopeeDiscount() {
+    //validate shopee basic info section
+    //validate shopee add product section
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
+async previewCompleteMultiDiscount() {
+    //validate multi basic info section
+    //validate multi add product section
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
 async validatePreviewPage() {
     // validate basic information
     // validate promotion name
