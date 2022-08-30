@@ -969,6 +969,21 @@ async addProductMultiSingleSettingChangeByBulk() {
     await this.page.click(this.lanjutkan_button);
 }
 
+async validatePopUpAddProduct() {
+    await this.page.click(this.tambah_produk_button);
+    await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
+    await this.page.click(this.pilih_produk_popup_batalkan_button);
+    await expect(this.page.locator(this.header_add_product_txt)).toHaveText('Buat Diskon Baru');
+    await this.page.click(this.tambah_produk_button);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_checklist+">> nth=0");
+    await this.page.click(this.pilih_produk_popup_pilih_produk_checklist+">> nth=1");
+    await expect(this.page.locator(this.pilih_produk_popup_produk_terpilih_txt)).toHaveText('2 produk terpilih');
+    await this.page.click(this.pilih_produk_popup_batalkan_button);
+    await this.page.click(this.tambah_produk_button);
+    await this.page.fill(this.pilih_produk_popup_keyword_search,"rrrrrr");
+    //assert empty search result
+}
+
 async addProductClickDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
 }

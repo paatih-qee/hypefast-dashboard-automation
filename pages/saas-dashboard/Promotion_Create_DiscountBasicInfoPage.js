@@ -80,11 +80,11 @@ async validatePromotionName(){
     //validate length name is 150
 }
 
-async createBasicInfoShopee() {
+async createBasicInfoShopee(discount_promotion_name) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    // enter discount promotion name
+    await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
     // click date picker field
     // click start time
     // click end time 
@@ -101,19 +101,19 @@ async createBasicInfoTokopedia(discount_promotion_name) {
     // click end time 
 }
 
-async createBasicInfoMulti() {
+async createBasicInfoMulti(discount_promotion_name) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    // enter discount promotion name
+    await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
     // click date picker field
     // click start time
     // click end time 
 }
 
-async createTokpedThenLanjutkan() {
-    await this.createBasicInfoTokopedia();
+async createTokpedThenLanjutkan(discount_data) {
+    await this.createBasicInfoTokopedia(await discount_data.discount_promotion_name);
     await this.page.click(this.lanjutkan_button);
 }
 
@@ -122,23 +122,23 @@ async createTokpedThenDraft(discount_data) {
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async createShopeeThenLanjutkan() {
-    await this.createBasicInfoShopee();
+async createShopeeThenLanjutkan(discount_data) {
+    await this.createBasicInfoShopee(await discount_data.discount_promotion_name);
     await this.page.click(this.lanjutkan_button);
 }
 
-async createShopeeThenDraft() {
-    await this.createBasicInfoShopee();
+async createShopeeThenDraft(discount_data) {
+    await this.createBasicInfoShopee(await discount_data.discount_promotion_name);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async createMultiThenLanjutkan() {
-    await this.createBasicInfoMulti();
+async createMultiThenLanjutkan(discount_data) {
+    await this.createBasicInfoMulti(await discount_data.discount_promotion_name);
     await this.page.click(this.lanjutkan_button);
 }
 
-async createMultiThenDraft() {
-    await this.createBasicInfoMulti();
+async createMultiThenDraft(discount_data) {
+    await this.createBasicInfoMulti(await discount_data.discount_promotion_name);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
