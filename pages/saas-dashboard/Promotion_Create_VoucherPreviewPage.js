@@ -43,8 +43,8 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDisco
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -66,8 +66,8 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscoun
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -88,8 +88,8 @@ async verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -110,8 +110,8 @@ async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximum
    await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
    await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
    await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-   await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-   await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+   await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
    await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
    await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
    await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -133,8 +133,8 @@ async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDi
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -155,8 +155,8 @@ async verifyCreateShopVoucherWithDisplayVoucherEarly(shop_voucher_data) {
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('Waktu tampil voucher');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -177,8 +177,8 @@ async verifyCreateShopWithGeneralDisplayVoucherPage(shop_voucher_data) {
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -200,8 +200,8 @@ async verifyCreateShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data) {
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Privat');
@@ -223,8 +223,8 @@ async verifyCreateShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Channel Spesifik');
@@ -246,8 +246,8 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDi
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Produk');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -269,8 +269,8 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDisc
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Produk');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -291,8 +291,8 @@ async VerifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data) {
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Produk');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -313,8 +313,8 @@ async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaxi
    await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
    await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.shop_voucher_name);
    await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
-   await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-   await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+   await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
    await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
    await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Produk');
    await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -336,8 +336,8 @@ async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximu
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Produk');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -358,8 +358,8 @@ async verifyCreateProductVoucherWithDisplayVoucherEarly(product_voucher_data) {
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.product_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('Waktu tampil voucher');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Produk');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -380,8 +380,8 @@ async verifyCreateProductVoucherWithGeneralDisplayVoucherPage(product_voucher_da
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.product_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Produk');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
@@ -403,8 +403,8 @@ async verifyCreateProductVoucherWithPrivateDisplayVoucherPage(product_voucher_da
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.product_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Produk');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Privat');
@@ -426,8 +426,8 @@ async verifyCreateProductVoucherWithSpesificChannelDislpayVoucherPage(shop_vouch
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText('start time');
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText('end time');
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Channel Spesifik');
@@ -440,6 +440,16 @@ async verifyCreateProductVoucherWithSpesificChannelDislpayVoucherPage(shop_vouch
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText('5');
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+}
+
+async clickSaveAsDraftButton() {
+    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+}
+
+async searchProductBasedOnProductNameOnPreviewPage() {
+    await this.page.fill(this.cari_nama_produk_field, 'Nama Product');
+    await this.page.locator(this.cari_nama_produk_field).press('Enter');
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toContainText('Nama Product');   
 }
 
 }
