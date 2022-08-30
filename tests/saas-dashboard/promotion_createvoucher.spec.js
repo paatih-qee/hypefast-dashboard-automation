@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
 test.skip('Voucher - Create new shop voucher with discount by percentage and set amount for maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {shop_voucher_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode()}
+    shop_voucher_data = {shop_voucher_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), start_time:'', end_time:''}
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
