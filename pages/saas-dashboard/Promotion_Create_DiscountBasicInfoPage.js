@@ -128,7 +128,7 @@ async createTokpedThenLanjutkan(discount_data) {
     await this.page.click(this.lanjutkan_button);
 }
 
-async createTokpedThenDraft(discount_data,prod_satu) {
+async createTokpedThenDraft(discount_data) {
     await this.createBasicInfoTokopedia(await discount_data.discount_promotion_name, await discount_data.start_time, await discount_data.end_time);
     await this.page.click(this.keluar_simpan_draft_button);
 }
