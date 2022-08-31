@@ -18,6 +18,9 @@ test.beforeEach(async({page}, testInfo)=>
 
 test.skip('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
+    //testdata
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -28,7 +31,7 @@ test.skip('Discount - Create tokopedia discount and save to draft from basic inf
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia discount and save to draft from basic info page
-    await discountBasicInfoPage.createTokpedThenDraft();
+    await discountBasicInfoPage.createTokpedThenDraft(discount_data);
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.searchAndDraftDetail();
     // Verify the data 
@@ -38,6 +41,9 @@ test.skip('Discount - Create tokopedia discount and save to draft from basic inf
 
 test.skip('Discount - Create shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -48,7 +54,7 @@ test.skip('Discount - Create shopee discount and save to draft from basic info t
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create shopee discount and save to draft from basic info page
-    await discountBasicInfoPage.createShopeeThenDraft();
+    await discountBasicInfoPage.createShopeeThenDraft(discount_data);
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.searchAndDraftDetail();
     // Verify the data 
@@ -58,6 +64,9 @@ test.skip('Discount - Create shopee discount and save to draft from basic info t
 
 test.skip('Discount - Create tokped & shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -68,7 +77,7 @@ test.skip('Discount - Create tokped & shopee discount and save to draft from bas
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia & shopee discount and save to draft from basic info page
-    await discountBasicInfoPage.createMultiThenDraft();
+    await discountBasicInfoPage.createMultiThenDraft(discount_data);
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.searchAndDraftDetail();
     // Verify the data 
@@ -78,6 +87,9 @@ test.skip('Discount - Create tokped & shopee discount and save to draft from bas
 
 test.skip('Discount - Create tokopedia discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -88,7 +100,7 @@ test.skip('Discount - Create tokopedia discount and click lanjutkan and save as 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia discount and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan();
+    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data);
     // click save as draft from add product page
     await discountAddProductPage.addProductClickDraft();
     // search and select the promotion , and click lanjutkan draft
@@ -100,6 +112,9 @@ test.skip('Discount - Create tokopedia discount and click lanjutkan and save as 
 
 test.skip('Discount - Create shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -110,7 +125,7 @@ test.skip('Discount - Create shopee discount and click lanjutkan and save as dra
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create shopee discount and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan();
+    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data);
     // click save as draft from add product page
     await discountAddProductPage.addProductClickDraft();
     // search and select the promotion , and click lanjutkan draft
@@ -122,6 +137,9 @@ test.skip('Discount - Create shopee discount and click lanjutkan and save as dra
 
 test.skip('Discount - Create tokped & shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -132,7 +150,7 @@ test.skip('Discount - Create tokped & shopee discount and click lanjutkan and sa
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokped & shopee discount and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan();
+    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data);
     // click save as draft from add product page
     await discountAddProductPage.addProductClickDraft();
     // search and select the promotion , and click lanjutkan draft
@@ -142,8 +160,11 @@ test.skip('Discount - Create tokped & shopee discount and click lanjutkan and sa
     // search selected promotion, click delete
 });
 
-test.skip('Discount - verify negative cases in basic info page( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test.skip('Discount - verify basic info page( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -154,12 +175,12 @@ test.skip('Discount - verify negative cases in basic info page( tags: @melaka-cr
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // verify negative cases for discount promotion name
-    await promotionPage.validatePeriodName();
+    await discountBasicInfoPage.validatePeriodName();
     // verify negative cases for date period
-    await promotionPage.validateDatePeriod();
+    await discountBasicInfoPage.validateDatePeriod();
     // verify negative cases for toko online selection
-    await promotionPage.validateEmptyOnlineShop();
-    await promotionPage.validateOnlineshopSelection();
+    await discountBasicInfoPage.validateEmptyOnlineShop();
+    await discountBasicInfoPage.validateOnlineshopSelection();
     // check untuk koneksi ke marketplace, jika user ini cuma connect ke shopee apakah tokopedia akan hilang atau apakah tetap muncul?
 });
 

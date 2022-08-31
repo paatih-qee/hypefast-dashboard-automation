@@ -66,70 +66,79 @@ async validateDatePeriod(){
     //validate >180d
 }
 
-async validatePeriodName(){
-    //validate empty
-    //validate more than 150 karakter
-    //validate cannot input by special character
-}
-
-async createBasicInfoShopee() {
+async validatePromotionName(){
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    // enter discount promotion name
+    //select start date
+    await this.page.click(this.waktu_mulai_field);
+    //select End date
+    await this.page.click(this.waktu_berakhir_field);
+    //validate button lanjutkan is disabled
+    //validate button simpan as draft is disabled
+    //input npromotion name with >150 karakter
+    //validate length name is 150
+}
+
+async createBasicInfoShopee(discount_promotion_name) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
     // click date picker field
     // click start time
     // click end time 
 }
 
-async createBasicInfoTokopedia() {
+async createBasicInfoTokopedia(discount_promotion_name) {
+    console.log(discount_promotion_name);
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
-    // enter discount promotion name
+    await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
     // click date picker field
     // click start time
     // click end time 
 }
 
-async createBasicInfoMulti() {
+async createBasicInfoMulti(discount_promotion_name) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    // enter discount promotion name
+    await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
     // click date picker field
     // click start time
     // click end time 
 }
 
-async createTokpedThenLanjutkan() {
-    await this.createBasicInfoTokopedia();
+async createTokpedThenLanjutkan(discount_data) {
+    await this.createBasicInfoTokopedia(await discount_data.discount_promotion_name);
     await this.page.click(this.lanjutkan_button);
 }
 
-async createTokpedThenDraft() {
-    await this.createBasicInfoTokopedia();
+async createTokpedThenDraft(discount_data) {
+    await this.createBasicInfoTokopedia(await discount_data.discount_promotion_name);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async createShopeeThenLanjutkan() {
-    await this.createBasicInfoShopee();
+async createShopeeThenLanjutkan(discount_data) {
+    await this.createBasicInfoShopee(await discount_data.discount_promotion_name);
     await this.page.click(this.lanjutkan_button);
 }
 
-async createShopeeThenDraft() {
-    await this.createBasicInfoShopee();
+async createShopeeThenDraft(discount_data) {
+    await this.createBasicInfoShopee(await discount_data.discount_promotion_name);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async createMultiThenLanjutkan() {
-    await this.createBasicInfoMulti();
+async createMultiThenLanjutkan(discount_data) {
+    await this.createBasicInfoMulti(await discount_data.discount_promotion_name);
     await this.page.click(this.lanjutkan_button);
 }
 
-async createMultiThenDraft() {
-    await this.createBasicInfoMulti();
+async createMultiThenDraft(discount_data) {
+    await this.createBasicInfoMulti(await discount_data.discount_promotion_name);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
@@ -147,6 +156,32 @@ async basicInfoAddProductProgressBar() {
 
 async basicInfoPreviewProgressbar() {
     await this.page.click(this.pratinjau_progress_txt);
+}
+
+async basicInfoChangeTokpedToShopee() {
+    //assert channel selection have tokped selected
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    //assert channel sellection already chane to shopee
+}
+
+async basicInfoChangeShopeeToTokped() {
+    //assert channel selection have shopee selected
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    //assert channel sellection already change to tokped
+}
+
+async basicInfoChangeMultiToTokped() {
+    //assert channel selection have 2 channel selected
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    //assert channel sellection already change to tokped
 }
 
 async validateBasicInfoTokped() {
