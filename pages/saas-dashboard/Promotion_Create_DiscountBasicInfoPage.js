@@ -1,3 +1,4 @@
+const { expect } = require("@playwright/test");
 
 class DiscountBasicInfoPage {
 
@@ -86,19 +87,27 @@ async createBasicInfoShopee(discount_promotion_name) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
     // click date picker field
-    // click start time
-    // click end time 
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
+    //get period time value
+    
 }
 
-async createBasicInfoTokopedia(discount_promotion_name) {
+async createBasicInfoTokopedia(discount_promotion_name, start_time, end_time) {
     console.log(discount_promotion_name);
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
     await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
-    // click date picker field
-    // click start time
-    // click end time 
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
+    //get period value
+    start_time = await this.page.inputValue(this.waktu_mulai_field);
+    end_time = await this.page.inputValue(this.waktu_berakhir_field);
 }
 
 async createBasicInfoMulti(discount_promotion_name) {
@@ -108,8 +117,10 @@ async createBasicInfoMulti(discount_promotion_name) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
     // click date picker field
-    // click start time
-    // click end time 
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
 }
 
 async createTokpedThenLanjutkan(discount_data) {
@@ -117,8 +128,8 @@ async createTokpedThenLanjutkan(discount_data) {
     await this.page.click(this.lanjutkan_button);
 }
 
-async createTokpedThenDraft(discount_data) {
-    await this.createBasicInfoTokopedia(await discount_data.discount_promotion_name);
+async createTokpedThenDraft(discount_data,prod_satu) {
+    await this.createBasicInfoTokopedia(await discount_data.discount_promotion_name, await discount_data.start_time, await discount_data.end_time);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
@@ -164,30 +175,92 @@ async basicInfoChangeTokpedToShopee() {
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    //assert channel sellection already chane to shopee
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Shopee');
 }
 
 async basicInfoChangeShopeeToTokped() {
-    //assert channel selection have shopee selected
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Shopee');
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
-    //assert channel sellection already change to tokped
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Tokopedia');
 }
 
 async basicInfoChangeMultiToTokped() {
-    //assert channel selection have 2 channel selected
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('2 toko online terpilih');
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
-    //assert channel sellection already change to tokped
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Tokopedia');
 }
 
-async validateBasicInfoTokped() {
+async validateBasicInfoTokped(discount_promotion_name, start_time, end_time) {
     // assert promotion name
-    // assert period
-    // assert online shop selection
+    await expect(this.page.locator(this.nama_promosi_diskon_field)).toHaveValue(discount_promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue(start_time);
+    await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue(end_time);
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Tokopedia');
+}
+
+async createBasicInfoTokopedia1(discount_data) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await discount_data.discount_promotion_name);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
+    //get period value
+    discount_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
+    discount_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
+}
+
+async createBasicInfoTokopedia2(discount_data2) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await discount_data2.discount_promotion_name2);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
+    //get period value
+    discount_data2.start_time2 = await this.page.inputValue(this.waktu_mulai_field);
+    discount_data2.end_time2 = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
+}
+
+async createBasicInfoShopee1(discount_data) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await discount_data.discount_promotion_name);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
+    //get period value
+    discount_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
+    discount_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
+}
+
+async createBasicInfoShopee2(discount_data2) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await discount_data2.discount_promotion_name2);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
+    //get period value
+    discount_data2.start_time2 = await this.page.inputValue(this.waktu_mulai_field);
+    discount_data2.end_time2 = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
 }
 
 async validateBasicInfoShopee() {
@@ -202,6 +275,22 @@ async validateBasicInfoMulti() {
     // assert online shop selection
 }
 
+async setDateAndTime(date, time='') {
+    // set date
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const start_date = new Date();
+    start_date.setDate(start_date.getDate() + date);
+    const dd = String(start_date.getDate()).padStart(1, '0');
+    const mm = String(start_date.getMonth() + 1).padStart(1, '0');
+    const month_name = monthNames[start_date.getMonth()];
+    const yyyy = start_date.getFullYear();
+    const set_date = `${dd} ${month_name} ${yyyy}`;
+    // set time
+    const set_time = time == "" ? "" : ` - ${time}`;
+    // set date and time format
+    const set_date_time = `${set_date}${set_time}`;
+    return set_date_time
+}
 
 }
 

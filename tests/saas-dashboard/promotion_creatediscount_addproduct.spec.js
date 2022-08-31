@@ -723,8 +723,8 @@ test.skip('Discount - Create tokopedia discount and verify bulk setting negative
     await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data);
     // Complete add tokopedia products
     await discountAddProductPage.addProductsTokped();
-    // verify setup using bulk setting using negative value
-    // verify failed popup
+    // verify setup using bulk setting using negative value and popup failed
+    await discountAddProductPage.bulkSetNegativeValue();
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete
@@ -748,8 +748,8 @@ test.skip('Discount - Create shopee discount and verify bulk setting negative ( 
     await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data);
     // Complete add shopee products
     await discountAddProductPage.addProductsShopee();
-    // verify setup using bulk setting using negative value
-    // verify failed popup
+    // verify setup using bulk setting using negative value and popup failed
+    await discountAddProductPage.bulkSetNegativeValue();
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete
@@ -773,8 +773,8 @@ test.skip('Discount - Create tokped & shopee discount and verify bulk setting ne
     await discountBasicInfoPage.createMultiThenLanjutkan(discount_data);
     // Complete add tokped & shopee products
     await discountAddProductPage.addProductsMulti();
-    // verify setup using bulk setting using negative value
-    // verify failed popup
+    // verify setup using bulk setting using negative value and popup failed
+    await discountAddProductPage.bulkSetMultiNegativeValue();
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion, click delete

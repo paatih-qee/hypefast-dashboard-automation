@@ -623,7 +623,8 @@ test.skip('Discount - Create tokped & shopee single setting, then change with bu
 test.skip('Discount - Create tokopedia discount - failed( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName(),start_time:'',end_time:''}
+    const discount_data2 = {discount_promotion_name2:randomizer.RandomDiscountName(),start_time2:'',end_time2:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -634,16 +635,21 @@ test.skip('Discount - Create tokopedia discount - failed( tags: @melaka-create-d
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
-    // Complete create tokped discount basic info page and klik lanjutkan (discount name : tokopedia failed)
-    // complete add product tokped a , b  and setup save as draft
+    // Complete create tokped discount basic info page and klik lanjutkan (discount name : tokopedia partial success)
+    await discountBasicInfoPage.createBasicInfoTokopedia1(discount_data);
+    // complete add product tokped a , b , c and setup save as draft
+    await discountAddProductPage.addProductsTokpedComplete1();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan (discount name : tokopedia success)
-    // complete add product tokped a, b , complete the setup and lanjutkan
-    // verify popup and click lanjutkan & back to page view
-    // search for draft tokopedia failed , and click lanjutkan draft
-    // click lanjutkan in add product page
-    // verify popup and click lanjutkan & back to page view
+    await discountBasicInfoPage.createBasicInfoTokopedia2(discount_data2);
+    // complete add product tokped a, b , c complete the setup and lanjutkan
+    await discountAddProductPage.addProductsTokpedComplete2failed();
+    // verify preview page and click lanjutkan & back to page list view
+    await discountPreviewPage.completeTokped2(discount_data2);
+    // search for draft tokopedia partial success , and click lanjutkan draft
+    // verify preview page and click lanjutkan & back to page
+    await discountPreviewPage.completeTokped1(discount_data);
     // verify email for failed creation discount
     // search for created tokopedia success , and delete the discount promotion
 });
@@ -659,16 +665,21 @@ test.skip('Discount - Create shopee discount - failed ( tags: @melaka-create-dis
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
-    // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee failed)
-    // complete add product shopee a , b  and setup save as draft
+    // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee partial success)
+    await discountBasicInfoPage.createBasicInfoShopee1(discount_data);
+    // complete add product shopee a , b , c and setup save as draft
+    await discountAddProductPage.addProductsShopeeComplete1();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee success)
-    // complete add product shopee a, b , complete the setup and lanjutkan
-    // verify popup and click lanjutkan & back to page view
-    // search for draft shopee failed , and click lanjutkan draft
-    // click lanjutkan in add product page
-    // verify popup and click lanjutkan & back to page view
+    await discountBasicInfoPage.createBasicInfoShopee2(discount_data2);
+    // complete add product shopee a, b , c complete the setup and lanjutkan
+    await discountAddProductPage.addProductsShopeeComplete2Failed();
+    // verify preview page and click lanjutkan & back to page list view
+    await discountPreviewPage.completeShopee2(discount_data2);
+    // search for draft tokopedia partial success , and click lanjutkan draft
+    // verify preview page and click lanjutkan & back to page
+    await discountPreviewPage.completeShopee1(discount_data);
     // verify email for failed creation discount
     // search for created shopee success , and delete the discount promotion
 });
@@ -700,6 +711,9 @@ test.skip('Discount - Create tokped & shopee discount - failed ( tags: @melaka-c
 
 test.skip('Discount - Create tokopedia discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName(),start_time:'',end_time:''}
+    const discount_data2 = {discount_promotion_name2:randomizer.RandomDiscountName(),start_time2:'',end_time2:''}
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -710,15 +724,20 @@ test.skip('Discount - Create tokopedia discount partial success ( tags: @melaka-
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped discount basic info page and klik lanjutkan (discount name : tokopedia partial success)
+    await discountBasicInfoPage.createBasicInfoTokopedia1(discount_data);
     // complete add product tokped a , b , c and setup save as draft
+    await discountAddProductPage.addProductsTokpedComplete1();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan (discount name : tokopedia success)
+    await discountBasicInfoPage.createBasicInfoTokopedia2(discount_data2);
     // complete add product tokped a, b complete the setup and lanjutkan
-    // verify popup and click lanjutkan & back to page view
+    await discountAddProductPage.addProductsTokpedComplete2Partial();
+    // verify preview page and click lanjutkan & back to page list view
+    await discountPreviewPage.completeTokped2(discount_data2);
     // search for draft tokopedia partial success , and click lanjutkan draft
-    // click lanjutkan in add product page
-    // verify popup and click lanjutkan & back to page view
+    // verify preview page and click lanjutkan & back to page
+    await discountPreviewPage.completeTokped1(discount_data);
     // verify email for partial success creation discount
     // search for partial success creation discount and delete the discount
     // search for created tokopedia success , and delete the discount promotion
@@ -727,8 +746,8 @@ test.skip('Discount - Create tokopedia discount partial success ( tags: @melaka-
 test.skip('Discount - Create shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
-    const discount_data2 = {discount_promotion_name2:randomizer.RandomDiscountName()}
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName(),start_time:'',end_time:''}
+    const discount_data2 = {discount_promotion_name2:randomizer.RandomDiscountName(),start_time2:'',end_time2:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -740,17 +759,20 @@ test.skip('Discount - Create shopee discount partial success ( tags: @melaka-cre
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee partial success)
-    // disini gw pake random name 1
+    await discountBasicInfoPage.createBasicInfoShopee1(discount_data);
     // complete add product shopee a , b , c and setup save as draft
+    await discountAddProductPage.addProductsShopeeComplete1();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee success)
-    //disini gw pake random name untuk nama ke 2
+    await discountBasicInfoPage.createBasicInfoShopee2(discount_data2);
     // complete add product shopee a, b complete the setup and lanjutkan
-    // verify popup and click lanjutkan & back to page view
-    // search for draft shopee partial success , and click lanjutkan draft
-    // click lanjutkan in add product page
-    // verify popup and click lanjutkan & back to page view
+    await discountAddProductPage.addProductsShopeeComplete2Partial();
+    // verify preview page and click lanjutkan & back to page list view
+    await discountPreviewPage.completeShopee2(discount_data2);
+    // search for draft tokopedia partial success , and click lanjutkan draft
+    // verify preview page and click lanjutkan & back to page
+    await discountPreviewPage.completeShopee1(discount_data);
     // verify email for partial success creation discount
     // search for partial success creation discount and delete the discount
     // search for created shopee success , and delete the discount promotion
