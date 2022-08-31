@@ -81,7 +81,7 @@ async validatePromotionName(){
     //validate length name is 150
 }
 
-async createBasicInfoShopee(discount_promotion_name) {
+async createBasicInfoShopee(discount_promotion_name,start_time, end_time) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
@@ -92,7 +92,8 @@ async createBasicInfoShopee(discount_promotion_name) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period time value
-    
+    start_time = await this.page.inputValue(this.waktu_mulai_field);
+    end_time = await this.page.inputValue(this.waktu_berakhir_field);
 }
 
 async createBasicInfoTokopedia(discount_promotion_name, start_time, end_time) {
