@@ -20,7 +20,6 @@ test.skip('Discount - Create tokopedia discount and save to draft from basic inf
 {
     //testdata
     const discount_data = {discount_promotion_name:randomizer.RandomDiscountName(), start_time : '', end_time: ''}
-    const prod_satu = {nama:'', sku:'', harga_original:''};
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
