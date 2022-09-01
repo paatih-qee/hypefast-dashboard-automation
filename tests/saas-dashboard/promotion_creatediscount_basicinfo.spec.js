@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
 test.skip('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //testdata
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName(), start_time : '', end_time: ''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -31,11 +31,11 @@ test.skip('Discount - Create tokopedia discount and save to draft from basic inf
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia discount and save to draft from basic info page
-    await discountBasicInfoPage.createTokpedThenDraft(discount_data);
+    await discountBasicInfoPage.createTokpedThenDraft(discount_data,prod_satu);
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.searchAndDraftDetail();
     // Verify the data 
-    await discountBasicInfoPage.validateTokopediaDraft();
+    await discountBasicInfoPage.validateBasicInfoTokped();
     // search selected promotion, click delete
 });
 
