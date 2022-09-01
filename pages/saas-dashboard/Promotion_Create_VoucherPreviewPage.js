@@ -34,6 +34,7 @@ constructor(page) {
     this.popup_promosi_barumu_sedang_diproses_txt = '[data-testid="create-voucher-preview__text__header-popup"]';
     this.popup_kembali_ke_daftar_promosi_button = '[data-testid="create-voucher-preview__button__back_to_promotion_list-popup"]';
     this.popup_buat_promosi_baru_button = '[data-testid="create-voucher-preview__button__create-new-promotion-popup"]';
+    this.snackbar_voucher_code_telah_digunakan_error = '[data-testid="create-voucher-preview__snackbar__voucher_code_already_exist_error"]';
 }
 
 async verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data) {
@@ -239,7 +240,7 @@ async verifyCreateShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
 }
 
-async verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data) {
+async verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data) {
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
@@ -258,6 +259,18 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDi
     await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('10000');
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('50000');
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText('5');
+    // Assert product list
+    // Assert first product list
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(await first_product_data.get_popup_first_list_product_name);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(await first_product_data.get_popup_first_list_product_price);
+    await expect(this.page.locator(this.product_list_jumlah_stok_txt+">> nth=0")).toHaveText(await first_product_data.get_popup_first_list_total_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveText(await first_product_data.get_popup_first_list_variant);
+    // Assert second product list
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=1")).toHaveText(await first_product_data.get_popup_second_list_product_name);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=1")).toHaveText(await first_product_data.get_popup_second_list_product_price);
+    await expect(this.page.locator(this.product_list_jumlah_stok_txt+">> nth=1")).toHaveText(await first_product_data.get_popup_second_list_total_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=1")).toHaveText(await first_product_data.get_popup_second_list_variant);
+    // Click lanjutkan button
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
 }
@@ -452,6 +465,28 @@ async searchProductBasedOnProductNameOnPreviewPage() {
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toContainText('Nama Product');   
 }
 
+async verifyErrorDuplicateVoucherCode(shop_voucher_data) {
+    // Assert header
+    await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
+    // Assert rincian dasar
+    await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
+    await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
+    await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
+    await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
+    await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText('Voucher Toko');
+    await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText('Umum');
+    // Assert Pengaturan Reward
+    await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText('Diskon');
+    await expect(this.page.locator(this.tipe_reward_txt)).toHaveText('Jumlah Pasti');
+    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('10000');
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('5000');
+    await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText('5');
+    await this.page.click(this.lanjutkan_button);
+    // Error message or snackbar will be displayed
+    await expect(this.page.locator(this.snackbar_voucher_code_telah_digunakan_error)).toBeVisible();
+}
 }
 
 module.exports = {VoucherPreviewPage};
