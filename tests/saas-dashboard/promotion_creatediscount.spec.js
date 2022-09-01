@@ -18,49 +18,788 @@ test.beforeEach(async({page}, testInfo)=>
     discountPreviewPage = saasDashboard.getDiscountPreviewPage();
 });
 
-test.skip('Discount - Create tokopedia discount and validate the data ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.skip('Discount - Create tokopedia discount with discount nominal ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
     // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
     // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount page
+    await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    // Complete add tokopedia product and complete the setup and klik lanjutkan
-    // Click Lanjutkan button
+    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data); 
+    // Complete add tokopedia with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductTokopediaDiscountNominal();
     // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteTokopediaDiscount();
     // search selected promotion, click lihat detail
     // verify promotion detail
     // search selected promotion, click delete
 });
 
-test.skip('Discount - Create shopee discount ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.skip('Discount - Create tokopedia discount with discount percentage ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
     // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
     // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokopedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data); 
+    // Complete add tokopedia with discount percentage and klik lanjutkan
+    await discountAddProductPage.addProductTokopediaDiscountPercentage();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteTokopediaDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create shopee discount with discount nominal ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    // Complete add shopee product and complete the setup and klik lanjutkan
-    // Click Lanjutkan button
+    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data); 
+    // Complete add shopee with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductShopeeDiscountNominal();
     // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteShopeeDiscount();
     // search selected promotion, click lihat detail
     // verify promotion detail
     // search selected promotion, click delete
 });
 
-test.skip('Discount - Create tokped & shopee discount ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.skip('Discount - Create shopee discount with discount percentage ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
     // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
     // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount page
-    // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    // Complete add tokped & shopee product and complete the setup and klik lanjutkan
-    // Click Lanjutkan button
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data); 
+    // Complete add shopee with discount percentage and klik lanjutkan
+    await discountAddProductPage.addProductShopeeDiscountPercentage();
     // verify popup and click lanjutkan & back to page view
-    // search selected promotion, click lihat detail tokopedia product
-    // verify promotion detail
-    // search selected promotion, click lihat detail shopee product
+    await discountPreviewPage.previewCompleteShopeeDiscount();
+    // search selected promotion, click lihat detail
     // verify promotion detail
     // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee discount with discount nominal ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data); 
+    // Complete add shopee with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductMultiDiscountNominal();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteMultiDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee discount with discount percentage ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data); 
+    // Complete add shopee with discount percentage and klik lanjutkan
+    await discountAddProductPage.addProductMultiDiscountPercentage();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteMultiDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokopedia discount with discount nominal single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokopedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data); 
+    // Complete add tokopedia with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductTokpedSingleSetting();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteTokopediaDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create shopee discount with discount nominal single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data); 
+    // Complete add tokopedia with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductShopeeSingleSetting();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteShopeeDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee discount with discount nominal single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data); 
+    // Complete add tokopedia with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductMultiSingleSetting();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteMultiDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokopedia discount - add and remove product ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokopedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data); 
+    // Complete tokopedia and remove product then click lanjutkan
+    await discountAddProductPage.addProductAddAndRemoveTokpedComplete();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteTokopediaDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create shopee discount - add and remove product ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data); 
+    // Complete shopee and remove product then click lanjutkan
+    await discountAddProductPage.addProductAddAndRemoveShopeeComplete();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteShopeeDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee discount - add and remove product ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data); 
+    // Complete shopee add tokopedia and remove product then click lanjutkan
+    await discountAddProductPage.addProductAddAndRemoveMultiComplete();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteMultiDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokopedia discount with discount nominal & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokopedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data); 
+    // Complete add tokopedia with bulk setting discount nominal and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductTokpedBulkSettingNominalNoLimit();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteTokopediaDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokopedia discount with discount percentage & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokopedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data); 
+    // Complete add tokopedia with bulk setting discount percentage and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductTokpedBulkSettingPercentageNoLimit();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteTokopediaDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create shopee discount with discount nominal & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data); 
+    // Complete add shopee with bulk setting discount nominal and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductShopeeBulkSettingNominalNoLimit();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteShopeeDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create shopee discount with discount percentage & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data); 
+    // Complete add shopee with bulk setting discount percentage and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductShopeeBulkSettingPercentageNoLimit();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteShopeeDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee discount with discount nominal & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data); 
+    // Complete add tokopedia & shopee with bulk setting discount nominal and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductMultiBulkSettingNominalNoLimit();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteMultiDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee discount with discount percentage & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data); 
+    // Complete add tokopedia & shopee with bulk setting discount percentage and no limit stock then click lanjutkan
+    await discountAddProductPage.addProductMultiBulkSettingPercentageNoLimit();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteMultiDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokopedia discount setting with bulk then change the value with single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokopedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data); 
+    // Complete add tokopedia setting with bulk then change the value with single setting
+    await discountAddProductPage.addProductTokpedSingleSettingChangeByBulk();
+    // verify popup and click lanjutkan & back to page view
+    await discountAddProductPage.addProductTokpedBulkChangeBySingle();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteTokopediaDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokopedia discount with single setting, then change with bulk setting ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokopedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data); 
+    // Complete add tokopedia with single setting, then change with bulk setting
+    await discountAddProductPage.addProductTokpedSingleSettingChangeByBulk();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteTokopediaDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create shopee discount setting with bulk then change the value with single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data); 
+    // Complete add shopee setting with bulk then change the value with single setting
+    await discountAddProductPage.addProductShopeeBulkChangeBySingle();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteShopeeDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create shopee discount with single setting, then change with bulk setting ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data); 
+    // Complete add shopee with single setting, then change with bulk setting
+    await discountAddProductPage.addProductShopeeSingleSettingChangeByBulk();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteShopeeDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee discount setting with bulk then change the value with single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data); 
+    // Complete add tokopedia & shopee setting with bulk then change the value with single setting
+    await discountAddProductPage.addProductMultiBulkChangeBySingle();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteMultiDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokped & shopee single setting, then change with bulk setting ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data); 
+    // Complete add tokopedia & shopee single setting, then change with bulk setting
+    await discountAddProductPage.addProductMultiSingleSettingChangeByBulk();
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteMultiDiscount();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokopedia discount - failed( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName(),start_time:'',end_time:''}
+    const discount_data2 = {discount_promotion_name2:randomizer.RandomDiscountName(),start_time2:'',end_time2:''}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped discount basic info page and klik lanjutkan (discount name : tokopedia partial success)
+    await discountBasicInfoPage.createBasicInfoTokopedia1(discount_data);
+    // complete add product tokped a , b , c and setup save as draft
+    await discountAddProductPage.addProductsTokpedComplete1();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokpedia discount basic info page and klik lanjutkan (discount name : tokopedia success)
+    await discountBasicInfoPage.createBasicInfoTokopedia2(discount_data2);
+    // complete add product tokped a, b , c complete the setup and lanjutkan
+    await discountAddProductPage.addProductsTokpedComplete2failed();
+    // verify preview page and click lanjutkan & back to page list view
+    await discountPreviewPage.completeTokped2(discount_data2);
+    // search for draft tokopedia partial success , and click lanjutkan draft
+    // verify preview page and click lanjutkan & back to page
+    await discountPreviewPage.completeTokped1(discount_data);
+    // verify email for failed creation discount
+    // search for created tokopedia success , and delete the discount promotion
+});
+
+test.skip('Discount - Create shopee discount - failed ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee partial success)
+    await discountBasicInfoPage.createBasicInfoShopee1(discount_data);
+    // complete add product shopee a , b , c and setup save as draft
+    await discountAddProductPage.addProductsShopeeComplete1();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee success)
+    await discountBasicInfoPage.createBasicInfoShopee2(discount_data2);
+    // complete add product shopee a, b , c complete the setup and lanjutkan
+    await discountAddProductPage.addProductsShopeeComplete2Failed();
+    // verify preview page and click lanjutkan & back to page list view
+    await discountPreviewPage.completeShopee2(discount_data2);
+    // search for draft tokopedia partial success , and click lanjutkan draft
+    // verify preview page and click lanjutkan & back to page
+    await discountPreviewPage.completeShopee1(discount_data);
+    // verify email for failed creation discount
+    // search for created shopee success , and delete the discount promotion
+});
+
+test.skip('Discount - Create tokped & shopee discount - failed ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi failed)
+    // complete add product tokped a , b  and setup save as draft
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi success)
+    // complete add product tokped a, b , complete the setup and lanjutkan
+    // verify popup and click lanjutkan & back to page view
+    // search for draft tokped & shopee failed , and click lanjutkan draft
+    // click lanjutkan in add product page
+    // verify popup and click lanjutkan & back to page view
+    // verify email for failed creation discount
+    // search for created tokped & shopee success , and delete the discount promotion
+});
+
+test.skip('Discount - Create tokopedia discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName(),start_time:'',end_time:''}
+    const discount_data2 = {discount_promotion_name2:randomizer.RandomDiscountName(),start_time2:'',end_time2:''}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped discount basic info page and klik lanjutkan (discount name : tokopedia partial success)
+    await discountBasicInfoPage.createBasicInfoTokopedia1(discount_data);
+    // complete add product tokped a , b , c and setup save as draft
+    await discountAddProductPage.addProductsTokpedComplete1();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokpedia discount basic info page and klik lanjutkan (discount name : tokopedia success)
+    await discountBasicInfoPage.createBasicInfoTokopedia2(discount_data2);
+    // complete add product tokped a, b complete the setup and lanjutkan
+    await discountAddProductPage.addProductsTokpedComplete2Partial();
+    // verify preview page and click lanjutkan & back to page list view
+    await discountPreviewPage.completeTokped2(discount_data2);
+    // search for draft tokopedia partial success , and click lanjutkan draft
+    // verify preview page and click lanjutkan & back to page
+    await discountPreviewPage.completeTokped1(discount_data);
+    // verify email for partial success creation discount
+    // search for partial success creation discount and delete the discount
+    // search for created tokopedia success , and delete the discount promotion
+});
+
+test.skip('Discount - Create shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName(),start_time:'',end_time:''}
+    const discount_data2 = {discount_promotion_name2:randomizer.RandomDiscountName(),start_time2:'',end_time2:''}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee partial success)
+    await discountBasicInfoPage.createBasicInfoShopee1(discount_data);
+    // complete add product shopee a , b , c and setup save as draft
+    await discountAddProductPage.addProductsShopeeComplete1();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee success)
+    await discountBasicInfoPage.createBasicInfoShopee2(discount_data2);
+    // complete add product shopee a, b complete the setup and lanjutkan
+    await discountAddProductPage.addProductsShopeeComplete2Partial();
+    // verify preview page and click lanjutkan & back to page list view
+    await discountPreviewPage.completeShopee2(discount_data2);
+    // search for draft tokopedia partial success , and click lanjutkan draft
+    // verify preview page and click lanjutkan & back to page
+    await discountPreviewPage.completeShopee1(discount_data);
+    // verify email for partial success creation discount
+    // search for partial success creation discount and delete the discount
+    // search for created shopee success , and delete the discount promotion
+});
+
+test.skip('Discount - Create tokped & shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>  
+{
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi partial success)
+    // complete add product tokped & shopee a , b , c and setup save as draft
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi success)
+    // complete add product tokped & shopee a, b complete the setup and lanjutkan
+    // verify popup and click lanjutkan & back to page view
+    // search for draft tokped & shopee partial success , and click lanjutkan draft
+    // click lanjutkan in add product page
+    // verify popup and click lanjutkan & back to page view
+    // verify email for partial success creation discount
+    // search for partial success creation discount and delete the discount
+    // search for created tokped & shopee success , and delete the discount promotion
 });

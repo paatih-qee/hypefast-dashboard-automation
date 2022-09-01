@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
 });
 
-test.skip('Voucher - Create new product voucher and save to draft status from add product page then verify the data ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test.skip('Voucher - Create new product voucher and save to draft status from review page then verify the data ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -34,7 +34,51 @@ test.skip('Voucher - Create new product voucher and save to draft status from ad
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
     // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndClickSaveasDraft();
+    await voucherAddProductPage.addProductInPromotionAndclickContinueButton();
+    // Click save as draft on review page
+    await voucherAddProductPage.clickSaveAsDraftButton();
     // Verify data and status on promotion list page
     // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Create new shop voucher and save to draft status from review page then verify the data ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
+    // Click save as draft on review page
+    await voucherAddProductPage.clickSaveAsDraftButton();
+    // Verify data and status on promotion list page
+    // Delete voucher on promotion list page
+});
+
+test.skip('Voucher - Search product list based on product name on review page ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
+    // Add product in promotion
+    await voucherAddProductPage.addProductInPromotionAndclickContinueButton();
+    // Search based on product in promotion
+    await voucherAddProductPage.searchProductBasedOnProductName();
 });

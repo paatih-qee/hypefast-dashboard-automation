@@ -63,9 +63,10 @@ test.skip('Voucher - Verify minimum and maximum length voucher name value ( tags
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Verify minimum and maximum length voucher name value
+    await voucherBasicInfoPage.verifyInputMaximumLengthVoucherName();
 });
 
-test.skip('Voucher - Verify minimum and maximum length voucher code value ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test.skip('Voucher - Verify maximum length voucher code value ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -77,6 +78,7 @@ test.skip('Voucher - Verify minimum and maximum length voucher code value ( tags
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Verify minimum and maximum length voucher code value
+    await voucherBasicInfoPage.verifyMaximumLengthvoucherCode();
 });
 
 test.skip('Voucher - Select start date is greater than end date ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
@@ -147,6 +149,7 @@ test.skip('Voucher - Input discount percentage value with alfabet and special ch
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input discount percentage value with alfabet and special characters
+    await voucherBasicInfoPage.verifyInputSpecialCharacterAndAlphabetvoucherCode();
 });
 
 test.skip('Voucher - Set discount by percentage and input maximum and minimum length number ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
@@ -161,6 +164,7 @@ test.skip('Voucher - Set discount by percentage and input maximum and minimum le
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Set discount by percentage and input maximum and minimum length number
+    await voucherBasicInfoPage.verifyMaxAndMinLengthNumberDiscountPercentageField();
 });
 
 test.skip('Voucher - Set discount by percentage and input maximum discount price amount with alphabet and special characters ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
@@ -175,6 +179,7 @@ test.skip('Voucher - Set discount by percentage and input maximum discount price
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Set discount by percentage and input maximum discount price amount with alphabet and special characters
+    await voucherBasicInfoPage.verifyInputAlphabetAndSpecialCharacterMaximumDiscountField();
 });
 
 test.skip('Voucher - Input minimum Pembelian (Jumlah Pasti) <= Jumlah Pasti ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
@@ -189,6 +194,7 @@ test.skip('Voucher - Input minimum Pembelian (Jumlah Pasti) <= Jumlah Pasti ( ta
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input minimum Pembelian (Jumlah Pasti) <= Jumlah Pasti
+    await voucherBasicInfoPage.verifyInputMinimumBasketPriceLessThanFixAmountField();
 });
 
 test.skip('Voucher - Set tampilkan Voucher Lebih Awal date in product voucher and make sure default display setting radio button active is Display on all pages ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
@@ -216,7 +222,8 @@ test.skip('Voucher - Set discount by persentase and input Maksimum Jumlah Diskon
     await homePage.goToMyPromotionMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
-    // Set discount by persentase and input Maksimum Jumlah Diskon amount < 1
+    // Set discount by persentase and input minimum Jumlah Diskon amount < 1
+    await voucherBasicInfoPage.verifyInputMinumumOfMaximumDiscountPrice();
 });
 
 test.skip('Voucher - Set discount by persentase and input Minimum Pembelian > Maksimum Diskon ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
@@ -231,4 +238,5 @@ test.skip('Voucher - Set discount by persentase and input Minimum Pembelian > Ma
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Set discount by persentase and input Maksimum Jumlah Diskon amount < 1
+    await voucherBasicInfoPage.verifyInputMaximumOfMaximumDiscountPriceMoreThanMaximumDiscountPrice();
 });

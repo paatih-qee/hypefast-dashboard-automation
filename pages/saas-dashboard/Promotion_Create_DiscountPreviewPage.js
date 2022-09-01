@@ -1,3 +1,4 @@
+const { expect } = require("@playwright/test");
 
 class DiscountPreviewPage {
 
@@ -46,6 +47,71 @@ constructor(page) {
     this.popup_create_process_buat_promosi_baru_button = '[data-testid="create-discount-preview__button__create-new-promotion"]';
 }
     
+
+async previewClickDraft() {
+    await this.page.click(this.keluar_simpan_draft_button);
+}
+
+async previewCompleteTokopediaDiscount() {
+    //validate tokopedia basic info section
+    //validate tokopedia add product section
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
+async previewCompleteShopeeDiscount() {
+    //validate shopee basic info section
+    //validate shopee add product section
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
+async previewCompleteMultiDiscount() {
+    //validate multi basic info section
+    //validate multi add product section
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
+async completeTokped1(discount_data){
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await discount_data.discount_promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await discount_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await discount_dat.end_time2);
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
+async completeTokped2(discount_data2){
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await discount_data2.discount_promotion_name2);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await discount_data2.start_time2);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await discount_data2.end_time2);
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
+async completeShopee1(discount_data){
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await discount_data.discount_promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await discount_data.start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await discount_dat.end_time2);
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
+async completeShopee2(discount_data2){
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await discount_data2.discount_promotion_name2);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await discount_data2.start_time2);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await discount_data2.end_time2);
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
 async validatePreviewPage() {
     // validate basic information
     // validate promotion name
