@@ -35,7 +35,7 @@ test.skip('Discount - Create tokopedia discount and save to draft from basic inf
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.searchAndDraftDetail();
     // Verify the data 
-    await discountBasicInfoPage.validateBasicInfoTokped();
+    await discountBasicInfoPage.validateBasicInfoTokped(discount_data);
     // search selected promotion, click delete
 });
 
