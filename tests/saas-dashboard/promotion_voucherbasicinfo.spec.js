@@ -240,3 +240,18 @@ test.skip('Voucher - Set discount by persentase and input Minimum Pembelian > Ma
     // Set discount by persentase and input Maksimum Jumlah Diskon amount < 1
     await voucherBasicInfoPage.verifyInputMaximumOfMaximumDiscountPriceMoreThanMaximumDiscountPrice();
 });
+
+test.skip('Voucher - Verify processing save as draft error when online shop and voucher name is empty ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Verify processing save as draft error when online shop and voucher name is empty
+    await voucherBasicInfoPage.verifyProcessingSaveAsDraftErrorWhenOnlineShopAndVoucherNameIsEmpty();
+});
