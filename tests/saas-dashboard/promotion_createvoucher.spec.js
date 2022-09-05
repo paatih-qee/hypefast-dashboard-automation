@@ -35,8 +35,8 @@ test.skip('Voucher - Create new shop voucher with discount by percentage and set
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
+    // Verify data and status on promotion list page & delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
 test.skip('Voucher - Create new shop voucher with discount by percentage and no limit for maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
@@ -57,8 +57,8 @@ test.skip('Voucher - Create new shop voucher with discount by percentage and no 
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
+    // Verify data and status on promotion list page & delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
 test.skip('Voucher - Create new shop voucher with discount & by fix amount ( tags: @melaka-create-voucher-trx )', async ({page})=>
@@ -79,8 +79,8 @@ test.skip('Voucher - Create new shop voucher with discount & by fix amount ( tag
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
+    // Verify data and status on promotion list page & delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
 test.skip('Voucher - Create new shop voucher with coins cashback by percentage and set amount for maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
@@ -101,8 +101,8 @@ test.skip('Voucher - Create new shop voucher with coins cashback by percentage a
     await voucherBasicInfoPage.createShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
+    // Verify data and status on promotion list page & delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
 test.skip('Voucher - Create new shop voucher with coins cashback by percentage and no limit for maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
@@ -123,8 +123,8 @@ test.skip('Voucher - Create new shop voucher with coins cashback by percentage a
     await voucherBasicInfoPage.createShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
+    // Verify data and status on promotion list page & delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
 test.skip('Voucher - Create new shop voucher with display voucher early ( tags: @melaka-create-voucher-trx )', async ({page})=>
@@ -145,8 +145,8 @@ test.skip('Voucher - Create new shop voucher with display voucher early ( tags: 
     await voucherBasicInfoPage.createShopVoucherWithDisplayVoucherEarly(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDisplayVoucherEarly(shop_voucher_data);
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
+    // Verify data and status on promotion list page & delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
 test.skip('Voucher - Create new shop voucher with general display voucher page ( tags: @melaka-create-voucher-trx )', async ({page})=>
@@ -167,8 +167,8 @@ test.skip('Voucher - Create new shop voucher with general display voucher page (
     await voucherBasicInfoPage.createShopWithGeneralDisplayVoucherPage(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopWithGeneralDisplayVoucherPage(shop_voucher_data);
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
+    // Verify data and status on promotion list page & delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
 test.skip('Voucher - Create new shop voucher with private display voucher page ( tags: @melaka-create-voucher-trx )', async ({page})=>
@@ -189,8 +189,8 @@ test.skip('Voucher - Create new shop voucher with private display voucher page (
     await voucherBasicInfoPage.createShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data);
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
+    // Verify data and status on promotion list page & delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
 test.skip('Voucher - Create new shop voucher with spesific channel display voucher page ( tags: @melaka-create-voucher-trx )', async ({page})=>
@@ -211,8 +211,10 @@ test.skip('Voucher - Create new shop voucher with spesific channel display vouch
     await voucherBasicInfoPage.createShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data);
-    // Verify data and status on promotion list page
-    // Delete voucher on promotion list page
+    // Verify data and status on promotion list page & 
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(await shop_voucher_data.shop_voucher_name, 'Shopee');
 });
 
 test.skip('Voucher - Create new shop voucher with same voucher code ( tags: @melaka-create-voucher-trx )', async ({page})=>
