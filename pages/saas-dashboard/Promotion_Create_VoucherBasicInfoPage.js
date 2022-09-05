@@ -49,6 +49,7 @@ constructor(page) {
     this.maksimal_pemakaian_voucher_field_error = '[data-testid="create-voucher-basic-info__field__usage-quantity__error"]';
     this.tampilkan_voucher_lebih_awal_datepicker_error = '[data-testid="create-voucher-basic-info__datepicker__display-voucher-early__error"]';
     this.jumlah_diskon_maksimum_field_error = '[data-testid="create-voucher-basic-info__field__maximum-discount-amount__error"]';
+    this.snackbar_error = '[data-testid="create-voucher-basic-info__snackbar__error"]';
 }
 
 async createShopVoucherAndSavetoDraftStatus(shop_voucher_data) {
@@ -61,9 +62,9 @@ async createShopVoucherAndSavetoDraftStatus(shop_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -95,9 +96,9 @@ async createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPri
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -126,9 +127,9 @@ async createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -156,9 +157,9 @@ async createShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -184,9 +185,9 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscou
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -214,9 +215,9 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscount
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -244,15 +245,15 @@ async createShopVoucherWithDisplayVoucherEarly(shop_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
     // Choose display voucher early time
     await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
-    await this.page.click(this.tampilkan_voucher_lebih_awal_datepicker);
+    await this.page.fill(this.tampilkan_voucher_lebih_awal_datepicker, await this.setDateAndTime(1, '09:00'));
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as jumlah pasti
     await this.page.click(this.tipe_voucher_diskon);
@@ -275,9 +276,9 @@ async createShopWithGeneralDisplayVoucherPage(shop_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -305,9 +306,9 @@ async createShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_privat_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -337,12 +338,9 @@ async createShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data) 
     await this.page.click(this.channel_spesifik_shopee_live_checkbox);
     await this.page.click(this.channel_spesifik_shopee_feed_checkbox);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
-    // Get period time value
-    shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -370,9 +368,9 @@ async createProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscount
     await this.page.fill(this.kode_voucher_field, product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -401,9 +399,9 @@ async createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPr
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -434,9 +432,9 @@ async createProductVoucherWithDiscountbyFixAmount(product_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -462,9 +460,9 @@ async createProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDis
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -492,9 +490,9 @@ async createProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDisco
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -522,9 +520,9 @@ async createProductVoucherWithDisplayVoucherEarly(product_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -553,9 +551,9 @@ async createProductVoucherWithGeneralDisplayVoucherPage(product_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -583,9 +581,9 @@ async createProductVoucherWithPrivateDisplayVoucherPage(product_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_privat_radio_btn);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -615,9 +613,9 @@ async createProductVoucherWithSpesificChannelDislpayVoucherPage(product_voucher_
     await this.page.click(this.channel_spesifik_shopee_live_checkbox);
     await this.page.click(this.channel_spesifik_shopee_feed_checkbox);
     // choose start time
-    await this.page.click(this.waktu_mulai_datepicker);
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
     // choose end time
-    await this.page.click(this.waktu_berakhir_datepicker);
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
     shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -736,7 +734,8 @@ async verifyInputMinimumBasketPriceLessThanFixAmountField() {
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, '5000');
     await this.page.click(this.lanjutkan_btn);
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Minimum pembelian tidak boleh lebih kecil dari nominal reward');
+    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('- Tidak boleh sama dengan jumlah diskon.');
+    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('- Tidak boleh kurang dari jumlah diskon.');
 }
 
 async verifyInputMinumumOfMaximumDiscountPrice() {
@@ -763,6 +762,30 @@ async verifyInputMaximumLengthVoucherName() {
     await this.page.fill(this.nama_voucher_field, 'Create promotion create promotion create promotion create promotion create promotion create 123456789');
     const get_percentage_discount_value = await this.page.inputValue(this.nama_voucher_field);
     expect(get_percentage_discount_value.length).toBeLessThan('99');
+}
+
+async verifyProcessingSaveAsDraftErrorWhenOnlineShopAndVoucherNameIsEmpty() {
+    await this.page.click(this.keluar_dan_simpan_sebagai_draft_btn);
+    await expect(this.page.locator(this.toko_online_field_error)).toContainText('Wajib dipilih.');
+    await expect(this.page.locator(this.nama_voucher_field_error)).toContainText('Wajib diisi.');
+    await expect(this.page.locator(this.snackbar_error)).toContainText('Isi Toko Online dan Nama Voucher untuk simpan promosi sebagai draft.');   
+}
+
+async setDateAndTime(date, time='') {
+    // set date
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const start_date = new Date();
+    start_date.setDate(start_date.getDate() + date);
+    const dd = String(start_date.getDate()).padStart(1, '0');
+    const mm = String(start_date.getMonth() + 1).padStart(1, '0');
+    const month_name = monthNames[start_date.getMonth()];
+    const yyyy = start_date.getFullYear();
+    const set_date = `${dd} ${month_name} ${yyyy}`;
+    // set time
+    const set_time = time == "" ? "" : ` - ${time}`;
+    // set date and time format
+    const set_date_time = `${set_date}${set_time}`;
+    return set_date_time
 }
 
 }
