@@ -224,7 +224,7 @@ async addProductsMulti(product_name, product_sku, product_stock, product_price, 
     product_stocka2 = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok+">> nth=1");
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
-    await this.page.fill(this.pilih_produk_popup_keyword_search, product_name2``);
+    await this.page.fill(this.keyword_search_field, product_name2);
     await this.page.keyboard.press('Enter');
     //expand tokopedia list
     await this.page.click(this.expand_icon+">> nth=0");
