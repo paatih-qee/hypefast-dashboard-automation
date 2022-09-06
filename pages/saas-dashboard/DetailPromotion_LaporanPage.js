@@ -124,108 +124,106 @@ async viewDetailPromotionDiscount(promotion) {
     await this.verifyDetailPromotionPageFromLihatDetail();
     // verify detail discount
     await expect(this.page.locator(this.toko_online_label)).toContainText("Toko Online");
-    await expect(this.page.locator(this.toko_online_value)).toContainText(await promotion.marketplace_name);
+    await expect(this.page.locator(this.toko_online_value)).toContainText(await promotion_data.marketplace_name);
     await expect(this.page.locator(this.tipe_promosi_label)).toContainText("Tipe Promosi");
     await expect(this.page.locator(this.tipe_promosi_value)).toContainText("Diskon");
     await expect(this.page.locator(this.status_promosi_label)).toContainText("Status Promosi");
-    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion.status);
+    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion_data.promotion_status);
     await expect(this.page.locator(this.nama_diskon_label)).toContainText("Nama Diskon");
-    await expect(this.page.locator(this.nama_diskon_value)).toContainText(await promotion_data.name);
+    await expect(this.page.locator(this.nama_diskon_value)).toContainText(await promotion_data.promotion_name);
     await expect(this.page.locator(this.waktu_mulai_label)).toContainText("Waktu Mulai");
-    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion_data.start_time);
+    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion_data.promotion_start_time);
     await expect(this.page.locator(this.waktu_berakhir_label)).toContainText("Waktu Berakhir");
-    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion_data.end_time);
+    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion_data.promotion_end_time);
 }
 
-async viewDetailPromotionVoucherBasicInfo(promotion, promotion_voucher_type) {
+async viewDetailPromotionVoucherBasicInfo(promotion_data) {
     // Rincian Dasar - row 1 (Toko Online, Tipe Promosi, Status Promosi)
     await expect(this.page.locator(this.toko_online_label)).toContainText("Toko Online");
-    await expect(this.page.locator(this.toko_online_value)).toContainText(await promotion.marketplace_name);
+    await expect(this.page.locator(this.toko_online_value)).toContainText(await promotion_data.marketplace_name);
     await expect(this.page.locator(this.tipe_promosi_label)).toContainText("Tipe Promosi");
-    await expect(this.page.locator(this.tipe_promosi_value)).toContainText(promotion_voucher_type);
+    await expect(this.page.locator(this.tipe_promosi_value)).toContainText(await promotion_data.promotion_type);
     await expect(this.page.locator(this.status_promosi_label)).toContainText("Status Promosi");
-    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion.status);
+    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion_data.promotion_status);
     // Rincian Dasar - row 2 (Nama Voucher, Kode Voucher, Pengaturan Tampilan)
     await expect(this.page.locator(this.nama_voucher_label)).toContainText("Nama Voucher");
-    await expect(this.page.locator(this.nama_voucher_value)).toContainText(await promotion_data.name);
+    await expect(this.page.locator(this.nama_voucher_value)).toContainText(await promotion_data.promotion_name);
     await expect(this.page.locator(this.kode_voucher_label)).toContainText("Kode Voucher");
     await expect(this.page.locator(this.kode_voucher_value)).toContainText(await promotion_data.voucher_code);
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_label)).toContainText("Pengaturan Tampilan Voucher");
-    await expect(this.page.locator(this.pengaturan_tampilan_voucher_value)).toContainText(await promotion_data.display_setting);
-    await this.checkTooltip(await promotion_data.display_setting);
+    await expect(this.page.locator(this.pengaturan_tampilan_voucher_value)).toContainText(await promotion_data.displayVoucherSetting);
+    await this.checkTooltip(await promotion_data.displayVoucherSetting);
     // Rincian Dasar - row 3 (Waktu Mulai, Waktu Berakhir, Waktu Tampil)
     await expect(this.page.locator(this.waktu_mulai_label)).toContainText("Waktu Mulai");
-    await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.start_time);
+    await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time);
     await expect(this.page.locator(this.waktu_berakhir_label)).toContainText("Waktu Berakhir");
-    await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.end_time);
+    await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time);
     await expect(this.page.locator(this.waktu_tampil_label)).toContainText("Waktu Tampil Voucher");
-    await expect(this.page.locator(this.waktu_tampil_value)).toContainText(await promotion_data.display_time);
+    await expect(this.page.locator(this.waktu_tampil_value)).toContainText(await promotion_data.promotion_display_voucher_early);
 }
 
-async viewDetailVoucherDiscountPercentage(promotion, promotion_voucher_type){
+async viewDetailVoucherDiscountPercentage(promotion_data){
     // verify detail promotion page
     await this.verifyDetailPromotionPageFromLihatDetail();
     // verify detail promotion voucher (Voucher Toko | Voucher Produk)
-    await this.viewDetailPromotionVoucherBasicInfo(promotion, promotion_voucher_type);
+    await this.viewDetailPromotionVoucherBasicInfo(promotion_data, promotion_voucher_type);
     // Pengaturan Reward - row 1 (Tipe Diskon, Tipe Reward, Presentase Diskon)
     await expect(this.page.locator(this.tipe_voucher_label)).toContainText("Tipe Voucher");
-    await expect(this.page.locator(this.tipe_voucher_value)).toContainText("Diskon");
+    await expect(this.page.locator(this.tipe_voucher_value)).toContainText(await promotion_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_label)).toContainText("Tipe Reward");
     await expect(this.page.locator(this.tipe_reward_value)).toContainText(await promotion_data.reward_type);
     await expect(this.page.locator(this.presentase_discount_label)).toContainText("Persentase Diskon");
-    await expect(this.page.locator(this.presentase_discount_value)).toContainText(await promotion_data.discount_percentage);
+    await expect(this.page.locator(this.presentase_discount_value)).toContainText(await promotion_data.discount_amount);
     // Pengaturan Reward - row 2 (Maksimal Jumlah Diskon, Minimum Pembelian, Kuota Maksimal Voucher)
     await expect(this.page.locator(this.maksimal_jumlah_discount_label)).toContainText("Maksimal Jumlah Diskon");
-    await expect(this.page.locator(this.maksimal_jumlah_discount_value)).toContainText(await promotion_data.max_discount_amount);
+    await expect(this.page.locator(this.maksimal_jumlah_discount_value)).toContainText(await promotion_data.maximum_discount_price);
     await expect(this.page.locator(this.minimal_pembelian_label)).toContainText("Minimum Pembelian");
-    await expect(this.page.locator(this.minimal_pembelian_value)).toContainText(await promotion_data.min_transaction);
+    await expect(this.page.locator(this.minimal_pembelian_value)).toContainText(await promotion_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_voucher_label)).toContainText("Kuota Maksimal Voucher");
-    await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.voucher_quota);
+    await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.usage_quantity);
 }
 
-async viewDetailPromotionVoucherDiscountNominal(promotion, promotion_voucher_type){
+async viewDetailPromotionVoucherDiscountNominal(promotion_data){
     // verify detail promotion page
     await this.verifyDetailPromotionPageFromLihatDetail();
     // verify detail promotion voucher (Voucher Toko | Voucher Produk)
-    await this.viewDetailPromotionVoucherBasicInfo(promotion, promotion_voucher_type);
+    await this.viewDetailPromotionVoucherBasicInfo(promotion_data, promotion_voucher_type);
     // Pengaturan Reward - row 1 (Tipe Diskon, Tipe Reward, Presentase Diskon)
     await expect(this.page.locator(this.tipe_voucher_label)).toContainText("Tipe Voucher");
-    await expect(this.page.locator(this.tipe_voucher_value)).toContainText(await promotion_data.name);
+    await expect(this.page.locator(this.tipe_voucher_value)).toContainText(await promotion_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_label)).toContainText("Tipe Reward");
     await expect(this.page.locator(this.tipe_reward_value)).toContainText(await promotion_data.reward_type);
     await expect(this.page.locator(this.nominal_discount_label)).toContainText("Nominal Diskon");
-    await expect(this.page.locator(this.nominal_discount_value)).toContainText(await promotion_data.nominal_amount);
-    // Pengaturan Reward - row 2 (Maksimal Jumlah Diskon, Minimum Pembelian, Kuota Maksimal Voucher)
-    await expect(this.page.locator(this.maksimal_jumlah_discount_label)).toContainText("Maksimal Jumlah Diskon");
-    await expect(this.page.locator(this.maksimal_jumlah_discount_value)).toContainText(await promotion_data.max_discount_amount);
+    await expect(this.page.locator(this.nominal_discount_value)).toContainText(await promotion_data.nominal_reward);
+    // Pengaturan Reward - row 2 (Minimum Pembelian, Kuota Maksimal Voucher)
     await expect(this.page.locator(this.minimal_pembelian_label)).toContainText("Minimum Pembelian");
-    await expect(this.page.locator(this.minimal_pembelian_value)).toContainText(await promotion_data.min_transaction);
+    await expect(this.page.locator(this.minimal_pembelian_value)).toContainText(await promotion_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_voucher_label)).toContainText("Kuota Maksimal Voucher");
-    await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.voucher_quota);
+    await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.usage_quantity);
 }
 
-async viewDetailPromotionVoucherCashback(promotion, promotion_voucher_type){
+async viewDetailPromotionVoucherCashback(promotion_data, promotion_voucher_type){
     // verify detail promotion page
     await this.verifyDetailPromotionPageFromLihatDetail();
     // verify detail promotion voucher (Voucher Toko | Voucher Produk)
-    await this.viewDetailPromotionVoucherBasicInfo(promotion, promotion_voucher_type);
+    await this.viewDetailPromotionVoucherBasicInfo(promotion_data, promotion_voucher_type);
     // Pengaturan Reward - row 1 (Nama Voucher, Kode Voucher, Pengaturan Tampilan)
     await expect(this.page.locator(this.tipe_voucher_label)).toContainText("Tipe Voucher");
-    await expect(this.page.locator(this.tipe_voucher_value)).toContainText(await promotion_data.name);
+    await expect(this.page.locator(this.tipe_voucher_value)).toContainText(await promotion_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_label)).toContainText("Tipe Reward");
     await expect(this.page.locator(this.tipe_reward_value)).toContainText(await promotion_data.reward_type);
     await expect(this.page.locator(this.presentase_cashback_label)).toContainText("Cashback Koin");
-    await expect(this.page.locator(this.presentase_cashback_value)).toContainText(await promotion_data.cashback_percentage);
+    await expect(this.page.locator(this.presentase_cashback_value)).toContainText(await promotion_data.discount_amount);
     // Pengaturan Reward - row 2 (Waktu Mulai, Waktu Berakhir, Waktu Tampil)
     await expect(this.page.locator(this.maksimal_jumlah_discount_label)).toContainText("Maksimal Jumlah Diskon");
-    await expect(this.page.locator(this.maksimal_jumlah_discount_value)).toContainText(await promotion_data.max_discount_amount);
+    await expect(this.page.locator(this.maksimal_jumlah_discount_value)).toContainText(await promotion_data.maximum_discount_price);
     await expect(this.page.locator(this.minimal_pembelian_label)).toContainText("Minimum Pembelian");
-    await expect(this.page.locator(this.minimal_pembelian_value)).toContainText(await promotion_data.min_transaction);
+    await expect(this.page.locator(this.minimal_pembelian_value)).toContainText(await promotion_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_voucher_label)).toContainText("Kuota Maksimal Voucher");
-    await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.voucher_quota);
+    await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.usage_quantity);
 }
 
-async checkTooltip(display_setting){
+async checkTooltip(displayVoucherSetting){
     switch (menu) {
         case 'Umum':
             await this.page.click(this.pengaturan_tampilan_voucher_tooltip_icon);
@@ -242,18 +240,18 @@ async checkTooltip(display_setting){
 
 async checkShopeeChannel(){
     //confirm object
-    channel = await promotion.shopee_channel
+    channel = await promotion_data.shopee_channel
     if (channel.length == 2){
-        await expect(this.page.locator(this.this.pengaturan_tampilan_voucher_tooltip_text_shopee_live)).toBeVisible();
-        await expect(this.page.locator(this.this.pengaturan_tampilan_voucher_tooltip_text_shopee_feed)).toBeVisible();
+        await expect(this.page.locator(this.this.pengaturan_tampilan_voucher_tooltip_text_shopee_live)).toContainText('Shopee Live');
+        await expect(this.page.locator(this.this.pengaturan_tampilan_voucher_tooltip_text_shopee_feed)).toContainText('Shopee Feed');
         await this.checkTooltipShopeeLiveAndFeed();
     } else if (channel == 'Shopee Live'){
-        await expect(this.page.locator(this.this.pengaturan_tampilan_voucher_tooltip_text_shopee_live)).toBeVisible();
+        await expect(this.page.locator(this.this.pengaturan_tampilan_voucher_tooltip_text_shopee_live)).toContainText('Shopee Live');
         await expect(this.page.locator(this.this.pengaturan_tampilan_voucher_tooltip_text_shopee_feed)).not.toBeVisible();
         await this.checkTooltipShopeeLive();
     } else if (channel == 'Shopee Feed'){
         await expect(this.page.locator(this.this.pengaturan_tampilan_voucher_tooltip_text_shopee_live)).not.toBeVisible();
-        await expect(this.page.locator(this.this.pengaturan_tampilan_voucher_tooltip_text_shopee_feed)).toBeVisible();
+        await expect(this.page.locator(this.this.pengaturan_tampilan_voucher_tooltip_text_shopee_feed)).toContainText('Shopee Feed');
         await this.checkTooltipShopeeFeed();
     }
 }
@@ -278,7 +276,6 @@ async checkTooltipShopeeFeed(){
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_value_shopee_live)).not.toBeVisible();
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_icon_shopee_live)).not.toBeVisible();
 }
-
 // --- Edit Promotion --- //
 }
 
