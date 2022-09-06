@@ -47,6 +47,7 @@ constructor(page) {
     this.number_first_page_text = '[data-testid="promotion__text__number-first-page"]';
     this.number_last_page_text = '[data-testid="promotion__text__number-last-page"]';
     this.jumlah_toko_online_text = '[data-testid="promotion__text__total-marketplace"]'
+    this.lanjutkan_draft_button = '[data-testid="promotion__button__continue-draft"]'
     // Popup delete promotion confirmation
     this.popup_header_hapus_promosi_text = '[data-testid="promotion-popup__text__delete-promotion-popup"]'
     this.popup_hapus_promosi_button = '[data-testid="promotion-popup__button__delete-promotion"]'
@@ -140,6 +141,10 @@ async deleteShopeeFromMultiMarketplacePromotion(promotion_name) {
     // Assert marketplace
     const get_promotion_marketplace = await this.page(this.promotion_list_marketplace_name_text+">> nth=0");
     expect(get_promotion_marketplace+">> nth=0").toHaveText('Tokopedia');
+}
+
+async filterDraftStatus() {
+    await this.page.click(this.draft_status_chips);
 }
 
 async searchAndDraftDetail () {

@@ -32,8 +32,13 @@ test.skip('Voucher - Create voucher toko and save to draft status from basic inf
     await promotionPage.createNewShopVoucher();
     // Create shop voucher and save to draft from basic info page
     await voucherBasicInfoPage.createShopVoucherAndSavetoDraftStatus(shop_voucher_data);
-    // Verify data and status on promotion list page
+    // Filter draft status on promotion list page
+    await promotionPage.filterDraftStatus()
+    // Verify draft basic info voucher data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion()
+    
 });
 
 test.skip('Voucher - Validate blank field error on create voucher form page ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
