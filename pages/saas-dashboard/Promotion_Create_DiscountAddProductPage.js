@@ -1437,7 +1437,7 @@ async addProductAndVerifyListShopee(product1,product2,product3) {
     await expect(this.page.locator(this.expand_varian_txt)).toHaveValue(product3.product_variant);
 }
 
-async addProductAndVerifyListMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee, product3_tokped, product3_tokped) {
+async addProductAndVerifyListMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee, product3_tokped, product3_shopee) {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     //add 1st product
