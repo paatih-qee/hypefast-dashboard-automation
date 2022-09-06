@@ -243,7 +243,7 @@ async createBasicInfoTokopedia2(discount_data2) {
 
 async createBasicInfoShopee1(discount_data) {
     await this.page.click(this.toko_online_dropdown);
-    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
     await this.page.fill(this.nama_promosi_diskon_field, await discount_data.discount_promotion_name);
     // choose start time
@@ -259,6 +259,38 @@ async createBasicInfoShopee1(discount_data) {
 async createBasicInfoShopee2(discount_data2) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await discount_data2.discount_promotion_name2);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
+    //get period value
+    discount_data2.start_time2 = await this.page.inputValue(this.waktu_mulai_field);
+    discount_data2.end_time2 = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
+}
+
+async createBasicInfoMulti1(discount_data) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await discount_data.discount_promotion_name);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
+    //get period value
+    discount_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
+    discount_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
+}
+
+async createBasicInfoMulti2(discount_data2) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
     await this.page.fill(this.nama_promosi_diskon_field, await discount_data2.discount_promotion_name2);
     // choose start time
