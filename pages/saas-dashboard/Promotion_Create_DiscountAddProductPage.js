@@ -1091,11 +1091,11 @@ async addProductAndVerifyList(product1, product2, product3) {
     await this.page.fill(this.pilih_produk_popup_keyword_search, product1);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
-    const product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
-    const product_sku = await this.page.textContent(this.pilih_produk_popup_expanded_sku);
-    const product_price = await this.page.textContent(this.pilih_produk_popup_expanded_harga_produk);
-    const product_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok);
-    const total_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
+    product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
+    product_sku = await this.page.textContent(this.pilih_produk_popup_expanded_sku);
+    product_price = await this.page.textContent(this.pilih_produk_popup_expanded_harga_produk);
+    product_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok);
+    product_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
