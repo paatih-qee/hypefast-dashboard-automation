@@ -23,7 +23,7 @@ test.skip('Discount - Create tokopedia discount and validate basic info in previ
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2 ={product_name2:'', product_sku2:'', product_stock2:'',product_price2:'', product_variant2:'', product_promotion_stock2:'', product_nominal_discount2:''}
+    const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -76,8 +76,11 @@ test.skip('Discount - Create tokped & shopee discount and validate basic info in
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_namea:'', product_skua:'', product_stocka:'',product_pricea:'', product_varianta:'', product_promotion_stocka:'', product_nominal_discounta:''}
-    const product2 ={product_name2:'', product_sku2:'', product_stock2:'',product_price2:'', product_variant2:'', product_promotion_stock2:'', product_nominal_discount2:'', product_namea2:'', product_skua2:'', product_stocka2:'',product_pricea2:'',  product_varianta2:'', product_promotion_stocka2:'', product_nominal_discounta2:''}
+    const product1_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -91,9 +94,9 @@ test.skip('Discount - Create tokped & shopee discount and validate basic info in
     // Complete create tokpedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1,product2);
+    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify basic info section in preview page
-    await discountPreviewPage.previewValidateMulti(promotion_data, product1, product2);
+    await discountPreviewPage.previewValidateMulti(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // click save as draft in page review
     await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
@@ -104,7 +107,7 @@ test.skip('Discount - Create tokopedia discount and validate progress bar for ea
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2 ={product_name2:'', product_sku2:'', product_stock2:'',product_price2:'', product_variant2:'', product_promotion_stock2:'', product_nominal_discount2:''}
+    const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -138,7 +141,7 @@ test.skip('Discount - Create shopee discount and validate progress bar for each 
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2 ={product_name2:'', product_sku2:'', product_stock2:'',product_price2:'', product_variant2:'', product_promotion_stock2:'', product_nominal_discount2:''}
+    const product2 ={product_name:'', product_sku:'', product_stock2:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -171,8 +174,10 @@ test.skip('Discount - Create tokped & shopee discount and validate progress bar 
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_namea:'', product_skua:'', product_stocka:'',product_pricea:'', product_varianta:'', product_promotion_stocka:'', product_nominal_discounta:''}
-    const product2 ={product_name2:'', product_sku2:'', product_stock2:'',product_price2:'', product_variant2:'', product_promotion_stock2:'', product_nominal_discount2:'', product_namea2:'', product_skua2:'', product_stocka2:'',product_pricea2:'',  product_varianta2:'', product_promotion_stocka2:'', product_nominal_discounta2:''}
+    const product1_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -186,7 +191,7 @@ test.skip('Discount - Create tokped & shopee discount and validate progress bar 
     // Complete create tokpedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1,product2);
+    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // click basic info page progress bar
     await discountPreviewPage.previewBasicInfoProgressBar();
     // verify basic info page
@@ -205,8 +210,8 @@ test.skip('Discount - Create tokopedia discount and validate product list in pre
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2 ={product_name2:'', product_sku2:'', product_stock2:'',product_price2:'', product_variant2:'', product_promotion_stock2:'', product_nominal_discount2:''}
+    const product1 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -232,8 +237,8 @@ test.skip('Discount - Create shopee discount and validate product list in previe
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2 ={product_name2:'', product_sku2:'', product_stock2:'',product_price2:'', product_variant2:'', product_promotion_stock2:'', product_nominal_discount2:''}
+    const product1 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -259,8 +264,10 @@ test.skip('Discount - Create tokped & shopee discount and validate product list 
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_namea:'', product_skua:'', product_stocka:'',product_pricea:'', product_varianta:'', product_promotion_stocka:'', product_nominal_discounta:''}
-    const product2 ={product_name2:'', product_sku2:'', product_stock2:'',product_price2:'', product_variant2:'', product_promotion_stock2:'', product_nominal_discount2:'', product_namea2:'', product_skua2:'', product_stocka2:'',product_pricea2:'',  product_varianta2:'', product_promotion_stocka2:'', product_nominal_discounta2:''}
+    const product1_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -274,9 +281,9 @@ test.skip('Discount - Create tokped & shopee discount and validate product list 
     // Complete create tokpedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1, product2);
+    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // validate search product in product list, and validate the data
-    await discountPreviewPage.validatePreviewProductListMulti(product1,product2);
+    await discountPreviewPage.validatePreviewProductListMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // click save as draft
     await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
@@ -286,8 +293,8 @@ test.skip('Discount - Create discount & validate empty search in preview page ( 
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_namea:'', product_skua:'', product_stocka:'',product_pricea:'', product_varianta:'', product_promotion_stocka:'', product_nominal_discounta:''}
-    const product2 ={product_name2:'', product_sku2:'', product_stock2:'',product_price2:'', product_variant2:'', product_promotion_stock2:'', product_nominal_discount2:'', product_namea2:'', product_skua2:'', product_stocka2:'',product_pricea2:'',  product_varianta2:'', product_promotion_stocka2:'', product_nominal_discounta2:''}
+    const product1 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_namea:'', product_skua:'', product_stocka:'',product_pricea:'', product_varianta:'', product_promotion_stocka:'', product_nominal_discounta:''}
+    const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_namea:'', product_skua:'', product_stocka:'',product_pricea:'', product_varianta:'', product_promotion_stocka:'', product_nominal_discounta:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();

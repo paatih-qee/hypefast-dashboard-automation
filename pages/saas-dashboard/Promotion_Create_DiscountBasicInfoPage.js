@@ -88,7 +88,7 @@ async validatePromotionName(){
     //validate length name is 150
 }
 
-async createBasicInfoShopee(promotion_name, promotion_start_time, promotion_end_time, marketplace_name, promotion_type) {
+async createBasicInfoShopee(promotion_data) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
@@ -99,13 +99,13 @@ async createBasicInfoShopee(promotion_name, promotion_start_time, promotion_end_
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period time value
-    promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
-    promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
-    promotion_type = "Diskon"
-    marketplace_name = await this.page.inputValue(this.toko_online_dropdown);
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_type = "Diskon"
+    promotion_data.marketplace_name = await this.page.inputValue(this.toko_online_dropdown);
 }
 
-async createBasicInfoTokopedia(promotion_name, promotion_start_time, promotion_end_time, marketplace_name, promotion_type) {
+async createBasicInfoTokopedia(promotion_data) {
     console.log(discount_promotion_name);
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
@@ -116,13 +116,13 @@ async createBasicInfoTokopedia(promotion_name, promotion_start_time, promotion_e
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
-    promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
-    promotion_type = "Diskon"
-    marketplace_name = await this.page.inputValue(this.toko_online_dropdown);
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_type = "Diskon"
+    promotion_data.marketplace_name = await this.page.inputValue(this.toko_online_dropdown);
 }
 
-async createBasicInfoMulti(promotion_name, promotion_start_time, promotion_end_time, marketplace_name, promotion_type) {
+async createBasicInfoMulti(promotion_data) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.shopee_checklist);
@@ -133,10 +133,10 @@ async createBasicInfoMulti(promotion_name, promotion_start_time, promotion_end_t
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
-    promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
-    promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
-    promotion_type = "Diskon"
-    marketplace_name = await this.page.inputValue(this.toko_online_dropdown);
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_type = "Diskon"
+    promotion_data.marketplace_name = await this.page.inputValue(this.toko_online_dropdown);
 }
 
 async createTokpedThenLanjutkan(promotion_data) {
@@ -150,22 +150,22 @@ async createTokpedThenDraft(promotion_data) {
 }
 
 async createShopeeThenLanjutkan(promotion_data) {
-    await this.createBasicInfoShopee(await promotion_data.promotion_name, await promotion_data.promotion_start_time, await promotion_data.promotion_end_time, await promotion_data.marketplace_name, await promotion_data.promotion_type);
+    await this.createBasicInfoShopee(await promotion_data);
     await this.page.click(this.lanjutkan_button);
 }
 
 async createShopeeThenDraft(promotion_data) {
-    await this.createBasicInfoShopee(await promotion_data.promotion_name, await promotion_data.promotion_start_time, await promotion_data.promotion_end_time, await promotion_data.marketplace_name, await promotion_data.promotion_type);
+    await this.createBasicInfoShopee(await promotion_data);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
 async createMultiThenLanjutkan(promotion_data) {
-    await this.createBasicInfoMulti(await promotion_data.promotion_name, await promotion_data.promotion_start_time, await promotion_data.promotion_end_time, await promotion_data.marketplace_name, await promotion_data.promotion_type);
+    await this.createBasicInfoMulti(await promotion_data);
     await this.page.click(this.lanjutkan_button);
 }
 
 async createMultiThenDraft(promotion_data) {
-    await this.createBasicInfoMulti(await promotion_data.promotion_name, await promotion_data.promotion_start_time, await promotion_data.promotion_end_time, await promotion_data.marketplace_name, await promotion_data.promotion_type);
+    await this.createBasicInfoMulti(await promotion_data);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
@@ -211,7 +211,7 @@ async basicInfoChangeMultiToTokped() {
     await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Tokopedia');
 }
 
-async createBasicInfoTokopedia1(discount_data) {
+async createBasicInfoTokopedia1(promotion_data) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
@@ -221,12 +221,14 @@ async createBasicInfoTokopedia1(discount_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    discount_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
-    discount_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_type = "Diskon";
+    promotion_data.marketplace_name = "Tokopedia";
     await this.page.click(this.lanjutkan_button);
 }
 
-async createBasicInfoTokopedia2(discount_data2) {
+async createBasicInfoTokopedia2(promotion_data2) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
@@ -236,12 +238,14 @@ async createBasicInfoTokopedia2(discount_data2) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    discount_data2.start_time2 = await this.page.inputValue(this.waktu_mulai_field);
-    discount_data2.end_time2 = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data2.start_time2 = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data2.end_time2 = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_type = "Diskon";
+    promotion_data.marketplace_name = "Tokopedia";
     await this.page.click(this.lanjutkan_button);
 }
 
-async createBasicInfoShopee1(discount_data) {
+async createBasicInfoShopee1(promotion_data) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
@@ -251,12 +255,12 @@ async createBasicInfoShopee1(discount_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    discount_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
-    discount_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
     await this.page.click(this.lanjutkan_button);
 }
 
-async createBasicInfoShopee2(discount_data2) {
+async createBasicInfoShopee2(promotion_data2) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
@@ -266,12 +270,12 @@ async createBasicInfoShopee2(discount_data2) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    discount_data2.start_time2 = await this.page.inputValue(this.waktu_mulai_field);
-    discount_data2.end_time2 = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data2.start_time2 = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data2.end_time2 = await this.page.inputValue(this.waktu_berakhir_field);
     await this.page.click(this.lanjutkan_button);
 }
 
-async createBasicInfoMulti1(discount_data) {
+async createBasicInfoMulti1(promotion_data) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.shopee_checklist);
@@ -282,24 +286,28 @@ async createBasicInfoMulti1(discount_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    discount_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
-    discount_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_type = "Diskon";
+    promotion_data.marketplace_name = ("Tokopedia", "Shopee");
     await this.page.click(this.lanjutkan_button);
 }
 
-async createBasicInfoMulti2(discount_data2) {
+async createBasicInfoMulti2(promotion_data2) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await this.page.fill(this.nama_promosi_diskon_field, await discount_data2.discount_promotion_name2);
+    await this.page.fill(this.nama_promosi_diskon_field, await promotion_data2.promotion_name);
     // choose start time
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    discount_data2.start_time2 = await this.page.inputValue(this.waktu_mulai_field);
-    discount_data2.end_time2 = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data2.start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data2.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_type = "Diskon";
+    promotion_data.marketplace_name = ("Tokopedia", "Shopee");
     await this.page.click(this.lanjutkan_button);
 }
 
