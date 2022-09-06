@@ -32,39 +32,46 @@ constructor(page) {
     this.lanjutkan_button = '[data-testid="create-discount-basic-info__button__continue"]';
 }   
 
-async validateErrorBasicInfo() {
-    // validate channel selection
-    // validate discount promotion name
-    // validate discount period
+async validatePeriodName(){
+    //validate empty name, button lanjutkan is disabled
+    //validate empty name, button save as draft is disabled
+    //input name more than 150 character
+    await this.page.fill(this.nama_promosi_diskon_field, 'create promotion discount 123 create promotion discount 123 create promotion discount 123 create promotion discount 123 create promotion discount 123 1');
+    const get_nama_diskon = await this.page.inputValue(this.nama_promosi_diskon_field);
+    expect(get_nama_diskon.length).toBeLessThan('150');
 }
 
-async validateOnlineshopSelectio(){
-    //click online shop selection
-    //click cheklist tokped
-    //click online shope selection
-    //validate online shop field tokopedia has been selected
-    //click online shop selection
-    //click tokopedia checklist
-    //click shopee checklist
-    //click online shop selection
-    //validate online shop field shopee has been selected
-    //click online shop selection
-    //click tokopedia checklist
-    //click online shope selection 
-    //validate online shop field  tokopedia and shopee has been selected
+async validateOnlineShopSelection(){
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Shopee');
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Tokopedia');
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('2 toko online terpilih');
 }
 
 async validateEmptyOnlineShop(){
-    //validate empty online shop selection
+    //validate empty start date, button lanjutkan is disabled
+    //validate empty start date, button save as draft is disabled
 }
 
 async validateDatePeriod(){
     //valiedate error macam2 period
-    //validate empty start
-    //validate empty end
-    //validate end < start
-    //validate start < curent
-    //validate >180d
+    //validate empty start date, button lanjutkan is disabled
+    //validate empty start date, button save as draft is disabled
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '10:00'));
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(2, '08:00'));
+    //assert error message for end < start
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '10:00'));
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(181, '12:00'));
+    //assert error message for period > 180days
 }
 
 async validatePromotionName(){
@@ -81,78 +88,84 @@ async validatePromotionName(){
     //validate length name is 150
 }
 
-async createBasicInfoShopee(discount_promotion_name,start_time, end_time) {
+async createBasicInfoShopee(promotion_name, promotion_start_time, promotion_end_time, marketplace_name, promotion_type) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
+    await this.page.fill(this.nama_promosi_diskon_field, promotion_name);
     // click date picker field
     // choose start time
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period time value
-    start_time = await this.page.inputValue(this.waktu_mulai_field);
-    end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_type = "Diskon"
+    marketplace_name = await this.page.inputValue(this.toko_online_dropdown);
 }
 
-async createBasicInfoTokopedia(discount_promotion_name, start_time, end_time) {
+async createBasicInfoTokopedia(promotion_name, promotion_start_time, promotion_end_time, marketplace_name, promotion_type) {
     console.log(discount_promotion_name);
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
+    await this.page.fill(this.nama_promosi_diskon_field, promotion_name);
     // choose start time
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    start_time = await this.page.inputValue(this.waktu_mulai_field);
-    end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_type = "Diskon"
+    marketplace_name = await this.page.inputValue(this.toko_online_dropdown);
 }
 
-async createBasicInfoMulti(discount_promotion_name, start_time, end_time) {
+async createBasicInfoMulti(promotion_name, promotion_start_time, promotion_end_time, marketplace_name, promotion_type) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await this.page.fill(this.nama_promosi_diskon_field, discount_promotion_name);
+    await this.page.fill(this.nama_promosi_diskon_field, promotion_name);
     // click date picker field
     // choose start time
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
-    start_time = await this.page.inputValue(this.waktu_mulai_field);
-    end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_type = "Diskon"
+    marketplace_name = await this.page.inputValue(this.toko_online_dropdown);
 }
 
-async createTokpedThenLanjutkan(discount_data) {
-    await this.createBasicInfoTokopedia(await discount_data.discount_promotion_name, await discount_data.start_time, await discount_data.end_time);
+async createTokpedThenLanjutkan(promotion_data) {
+    await this.createBasicInfoTokopedia(await promotion_data.promotion_name, await promotion_data.promotion_start_time, await promotion_data.promotion_end_time, await promotion_data.marketplace_name, await promotion_data.promotion_type);
     await this.page.click(this.lanjutkan_button);
 }
 
-async createTokpedThenDraft(discount_data) {
-    await this.createBasicInfoTokopedia(await discount_data.discount_promotion_name, await discount_data.start_time, await discount_data.end_time);
+async createTokpedThenDraft(promotion_data) {
+    await this.createBasicInfoTokopedia(await promotion_data.promotion_name, await promotion_data.promotion_start_time, await promotion_data.promotion_end_time, await promotion_data.marketplace_name, await promotion_data.promotion_type);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async createShopeeThenLanjutkan(discount_data) {
-    await this.createBasicInfoShopee(await discount_data.discount_promotion_name, await discount_data.start_time, await discount_data.end_time);
+async createShopeeThenLanjutkan(promotion_data) {
+    await this.createBasicInfoShopee(await promotion_data.promotion_name, await promotion_data.promotion_start_time, await promotion_data.promotion_end_time, await promotion_data.marketplace_name, await promotion_data.promotion_type);
     await this.page.click(this.lanjutkan_button);
 }
 
-async createShopeeThenDraft(discount_data) {
-    await this.createBasicInfoShopee(await discount_data.discount_promotion_name);
+async createShopeeThenDraft(promotion_data) {
+    await this.createBasicInfoShopee(await promotion_data.promotion_name, await promotion_data.promotion_start_time, await promotion_data.promotion_end_time, await promotion_data.marketplace_name, await promotion_data.promotion_type);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async createMultiThenLanjutkan(discount_data) {
-    await this.createBasicInfoMulti(await discount_data.discount_promotion_name, await discount_data.start_time, await discount_data.end_time);
+async createMultiThenLanjutkan(promotion_data) {
+    await this.createBasicInfoMulti(await promotion_data.promotion_name, await promotion_data.promotion_start_time, await promotion_data.promotion_end_time, await promotion_data.marketplace_name, await promotion_data.promotion_type);
     await this.page.click(this.lanjutkan_button);
 }
 
-async createMultiThenDraft(discount_data) {
-    await this.createBasicInfoMulti(await discount_data.discount_promotion_name);
+async createMultiThenDraft(promotion_data) {
+    await this.createBasicInfoMulti(await promotion_data.promotion_name, await promotion_data.promotion_start_time, await promotion_data.promotion_end_time, await promotion_data.marketplace_name, await promotion_data.promotion_type);
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
