@@ -119,7 +119,7 @@ async verifyDetailPromotionPageFromEditAction() {
     await expect(this.page.locator(this.simpan_btn)).toBeVisible();
 }
 
-async viewDetailPromotionDiscount(promotion) {
+async viewDetailPromotionDiscount(promotion_data) {
     // verify detail promotion page
     await this.verifyDetailPromotionPageFromLihatDetail();
     // verify detail discount
@@ -224,7 +224,7 @@ async viewDetailPromotionVoucherCashback(promotion_data, promotion_voucher_type)
 }
 
 async checkTooltip(displayVoucherSetting){
-    switch (menu) {
+    switch (displayVoucherSetting) {
         case 'Umum':
             await this.page.click(this.pengaturan_tampilan_voucher_tooltip_icon);
             await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_icon)).toContainText("tooltip umum");
