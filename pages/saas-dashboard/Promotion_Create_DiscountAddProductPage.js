@@ -1319,7 +1319,7 @@ async addProductAndVerifyListTokped(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
-    await this.page.fill(this.keyword_search_field,product1);
+    await this.page.fill(this.keyword_search_field,product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product1.product_name);
@@ -1330,7 +1330,7 @@ async addProductAndVerifyListTokped(product1,product2,product3) {
     //add 2nd product
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
-    await this.page.fill(this.pilih_produk_popup_keyword_search,product2);
+    await this.page.fill(this.pilih_produk_popup_keyword_search,product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -1341,7 +1341,7 @@ async addProductAndVerifyListTokped(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
-    await this.page.fill(this.keyword_search_field,product2);
+    await this.page.fill(this.keyword_search_field,product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product2.product_name);
@@ -1363,7 +1363,7 @@ async addProductAndVerifyListTokped(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
-    await this.page.fill(this.keyword_search_field,product3);
+    await this.page.fill(this.keyword_search_field,product3.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product3.product_name);
@@ -1388,7 +1388,7 @@ async addProductAndVerifyListShopee(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
-    await this.page.fill(this.keyword_search_field,product1);
+    await this.page.fill(this.keyword_search_field,product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product1.product_name);
@@ -1410,7 +1410,7 @@ async addProductAndVerifyListShopee(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
-    await this.page.fill(this.keyword_search_field,product2);
+    await this.page.fill(this.keyword_search_field,product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product2.product_name);
@@ -1432,7 +1432,7 @@ async addProductAndVerifyListShopee(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
-    await this.page.fill(this.keyword_search_field,product3);
+    await this.page.fill(this.keyword_search_field,product3.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product3.product_name);
@@ -1494,7 +1494,7 @@ async addProductAndVerifyListMulti(product1_tokped, product1_shopee, product2_to
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
-    await this.page.fill(this.keyword_search_field,product2);
+    await this.page.fill(this.keyword_search_field,product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(product2_tokped.product_name);
@@ -1526,7 +1526,7 @@ async addProductAndVerifyListMulti(product1_tokped, product1_shopee, product2_to
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
-    await this.page.fill(this.keyword_search_field,product3);
+    await this.page.fill(this.keyword_search_field,product3.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(product3_tokped.product_name);
