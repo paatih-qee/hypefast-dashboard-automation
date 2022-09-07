@@ -21,7 +21,9 @@ test.beforeEach(async({page}, testInfo)=>
 test.skip('Discount - Create tokopedia discount and validate basic info in preview page( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -33,18 +35,22 @@ test.skip('Discount - Create tokopedia discount and validate basic info in previ
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data);
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductTokpedThenLanjutkan();
+    await discountAddProductPage.completeAddProductTokpedThenLanjutkan(product1,product2);
     // verify basic info section in preview page
+    await discountPreviewPage.previewValidateTokped(promotion_data,product1,product2)
     // click save as draft in page review
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - Create shopee discount and validate basic info in preview page( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -56,18 +62,25 @@ test.skip('Discount - Create shopee discount and validate basic info in preview 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data);
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductShopeeThenLanjutkan();
+    await discountAddProductPage.completeAddProductShopeeThenLanjutkan(product1,product2);
     // verify basic info section in preview page
+    await discountPreviewPage.previewValidateShopee(promotion_data,product1,product2);
     // click save as draft in page review
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - Create tokped & shopee discount and validate basic info in preview page ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -79,18 +92,22 @@ test.skip('Discount - Create tokped & shopee discount and validate basic info in
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data);
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductMultiThenLanjutkan();
+    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify basic info section in preview page
+    await discountPreviewPage.previewValidateMulti(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // click save as draft in page review
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - Create tokopedia discount and validate progress bar for each page ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -102,22 +119,29 @@ test.skip('Discount - Create tokopedia discount and validate progress bar for ea
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data);
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductTokpedThenLanjutkan();
+    await discountAddProductPage.completeAddProductTokpedThenLanjutkan(product1,product2);
     // click basic info page progress bar
+    await discountPreviewPage.previewBasicInfoProgressBar();
     // verify basic info page
+    await discountBasicInfoPage.validateBasicInfoTokped(promotion_data);
+    await discountBasicInfoPage.basicInfoPreviewProgressbar();
     // click add product progress bar
-    // verify add product page
+    await discountPreviewPage.previewAddProductProgressbar();
     // click preview page progress bar
+    await discountAddProductPage.addProductPreviewProgressbar();
     // click save as draft
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - Create shopee discount and validate progress bar for each page ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -129,22 +153,31 @@ test.skip('Discount - Create shopee discount and validate progress bar for each 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data);
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductShopeeThenLanjutkan();
+    await discountAddProductPage.completeAddProductShopeeThenLanjutkan(product1,product2);
     // click basic info page progress bar
+    await discountPreviewPage.previewBasicInfoProgressBar();
     // verify basic info page
+    await discountBasicInfoPage.validateBasicInfoShopee(promotion_data);
+    await discountBasicInfoPage.basicInfoPreviewProgressbar();
     // click add product progress bar
-    // verify add product page
+    await discountPreviewPage.previewAddProductProgressbar();
     // click preview page progress bar
+    await discountAddProductPage.addProductPreviewProgressbar();
     // click save as draft
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - Create tokped & shopee discount and validate progress bar for each page ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -156,22 +189,29 @@ test.skip('Discount - Create tokped & shopee discount and validate progress bar 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data);
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductMultiThenLanjutkan();
+    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // click basic info page progress bar
+    await discountPreviewPage.previewBasicInfoProgressBar();
     // verify basic info page
+    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data);
+    await discountBasicInfoPage.basicInfoPreviewProgressbar();
     // click add product progress bar
-    // verify add product page
+    await discountPreviewPage.previewAddProductProgressbar();
     // click preview page progress bar
+    await discountAddProductPage.addProductPreviewProgressbar();
     // click save as draft
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - Create tokopedia discount and validate product list in preview page ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -183,18 +223,22 @@ test.skip('Discount - Create tokopedia discount and validate product list in pre
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data);
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductTokpedThenLanjutkan();
+    await discountAddProductPage.completeAddProductTokpedThenLanjutkan(product1,product2);
     // validate search product in product list, and validate the data
+    await discountPreviewPage.validatePreviewProductList(product1,product2);
     // click save as draft
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - Create shopee discount and validate product list in preview page ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -206,18 +250,24 @@ test.skip('Discount - Create shopee discount and validate product list in previe
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(discount_data);
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductShopeeThenLanjutkan();
+    await discountAddProductPage.completeAddProductShopeeThenLanjutkan(product1,product2);
     // validate search product in product list, and validate the data
+    await discountPreviewPage.validatePreviewProductList(product1,product2);
     // click save as draft
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - Create tokped & shopee discount and validate product list in preview page ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -229,27 +279,40 @@ test.skip('Discount - Create tokped & shopee discount and validate product list 
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(discount_data);
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductMultiThenLanjutkan();
+    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // validate search product in product list, and validate the data
+    await discountPreviewPage.validatePreviewProductListMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // click save as draft
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
 });
 
 test.skip('Discount - Create discount & validate empty search in preview page ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const discount_data = {discount_promotion_name:randomizer.RandomDiscountName()}
-    
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_namea:'', product_skua:'', product_stocka:'',product_pricea:'', product_varianta:'', product_promotion_stocka:'', product_nominal_discounta:''}
+    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_namea:'', product_skua:'', product_stocka:'',product_pricea:'', product_varianta:'', product_promotion_stocka:'', product_nominal_discounta:''}
+
     // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
     // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Access to Create discount page
-    // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    // Complete add tokped & shopee product and complete the setup and klik lanjutkan
-    // validate search product in product list, and validate the data
+    await promotionPage.createNewDiscount();
+    // Complete create tokpedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
+    // Complete add tokpedia product and complete the setup and klik lanjutkan
+    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1, product2);
+    // validate empty search on the preview product list
+    await discountPreviewPage.validatePreviewProductListNotFound();
     // click save as draft
+    await discountPreviewPage.previewClickDraft();
     // search selected promotion, click delete
 });
 
