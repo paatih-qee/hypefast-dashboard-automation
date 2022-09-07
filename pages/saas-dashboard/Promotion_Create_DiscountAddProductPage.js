@@ -1084,11 +1084,9 @@ async validateSingleSettingTokpedNegative() {
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     //input nominal diskon with letter , validate it cant be filled with that
-    //input nominal diskon with negative value , -1000, validate it cant be filled with that
-    await this.page.fill(this.persentase_diskon_field, '2$#A0')
-    // Assert value maximum length voucher code
-    const get_percentage_discount_value = await this.page.inputValue(this.persentase_diskon_field);
-    expect(get_percentage_discount_value).toHaveText('20');
+    await this.page.fill(this.expanded_nominal_diskon_field, '10#?000')
+    const get_nominal_diskon_value = await this.page.inputValue(this.persentase_diskon_field);
+    expect(get_nominal_diskon_value).toHaveText('10000');
     //input nominal diskon with value more than original price, validate it cant be filled with that
     //input stok promosi with letter, validate it cant be filled with that
     //input stok promosi with negative value, validate it cant be filled with that
