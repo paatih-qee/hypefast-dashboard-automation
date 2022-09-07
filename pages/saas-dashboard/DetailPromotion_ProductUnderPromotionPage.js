@@ -95,6 +95,46 @@ constructor(page) {
     this.popup_gagal_tambah_kembali_button = '[data-testid="failed-add-product-popup__button__back"]';
 }
 
+// --- View Detail Produk Dalam Promosi --- //
+async verifyDetailProdukDalamPromosiVoucherToko() {
+    await expect(this.page.locator(this.detail_promotion_title)).toContainText("Detail Promosi");
+    await expect(this.page.locator(this.tab_laporan)).toContainText("Laporan");
+    await expect(this.page.locator(this.tab_produk_dalam_promosi)).toContainText("Produk Dalam Promosi");
+    await expect(this.page.locator(this.section_produk_dalam_promosi_title )).toContainText("Produk Dalam Promosi");
+    await expect(this.page.locator(this.section_produk_dalam_promosi_content_lable)).toContainText("Total Produk");
+    await expect(this.page.locator(this.section_produk_dalam_promosi_content_text)).toContainText("Semua produk dalam toko sudah termasuk dalam promosi.");
+}
+
+async verifyDetailProdukDalamPromosiVoucherProduct() {
+    await expect(this.page.locator(this.detail_promotion_title)).toContainText("Detail Promosi");
+    await expect(this.page.locator(this.tab_laporan)).toContainText("Laporan");
+    await expect(this.page.locator(this.tab_produk_dalam_promosi)).toContainText("Produk Dalam Promosi");
+    await expect(this.page.locator(this.section_produk_dalam_promosi_title)).toContainText("Produk Dalam Promosi");
+    await expect(this.page.locator(this.search_field)).toBeVisible();
+    await expect(this.page.locator(this.edit_btn)).toBeVisible();
+    await expect(this.page.locator(this.hapus_btn)).toBeVisible();
+    await expect(this.page.locator(this.daftar_product_text)).toContainText("Daftar Produk");
+    await expect(this.page.locator(this.total_product_text)).toContainText("Total produk:" + total_product);
+    await expect(this.page.locator(this.parent_product_checkbox)).toBeVisible();
+}
+
+async verifyProductInList(...products) {
+    //get product name in list
+    const product_names = []
+    productNumbers = await this.page.locator(this.product_nama_txt).count();
+    for (let i = 0; i < productNumbers; i++)  {
+        product_names.push(await this.page.locator(this.product_nama_txt).nth(i).textContent());
+    }
+    // verify products
+    for (let x = 0; x < products.length; x++)  {
+        let index = product_names.indexOf(products[x].promotion_name);
+        await expect(this.page.locator(this.product_nama_txt).nth(index).textContent()).toContainText(products[x].product_name);
+        await expect(this.page.locator(this.product_sku_id_txt).nth(index).textContent()).toContainText(products[x].product_sku);
+        await expect(this.page.locator(this.product_harga_awal_txt).nth(index).textContent()).toContainText(products[x].product_price);
+        await expect(this.page.locator(this.product_stok_sku_txt).nth(index).textContent()).toContainText(products[x].product_stock);
+        await expect(this.page.locator(this.product_jumlah_varian_txt).nth(index).textContent()).toContainText(products[x].product_variant);
+    }
+}
 }
 
 module.exports = {DetailPromotion_ProductUnderPromotionPage};
