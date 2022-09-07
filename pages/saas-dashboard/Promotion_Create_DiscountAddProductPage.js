@@ -327,8 +327,132 @@ async bulkSetDiscountNominal(product1, product2) {
     await this.page.click(this.update_sekaligus_popup_batal_button);
     await this.page.click(this.update_sekaligus_button);
     await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_persentase_diskon_radio_button);
+    await this.page.fill(this.update_sekaligus_popup_persentase_diskon_field,"20");
+    await this.page.fill(this.update_sekaligus_popup_stok_promosi_field, "3");
+    await this.page.fill(this.update_sekaligus_popup_batas_transaksi_field, "3");
+    await this.page.click(this.update_sekaligus_popup_terapkan_button);
+    //search di list untuk get data produk ke1
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
+    product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
+    product1_shopee.product_promotion_stocka = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product1_shopee.product_nominal_discounta = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    await this.page.click(this.expand_icon);
+    //search di list untuk get data produk ke2
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
+    product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
+    product2_shopee.product_promotion_stocka2 = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product2_shopee.product_nominal_discounta2 = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    await this.page.click(this.expand_icon);
+}
+
+async bulkSetDiscountNominal(product1, product2) {
+    await this.page.click(this.pilih_semua_checklist);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_close_icon);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_batal_button);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_persentase_diskon_radio_button);
+    await this.page.fill(this.update_sekaligus_popup_persentase_diskon_field,"20");
+    await this.page.fill(this.update_sekaligus_popup_stok_promosi_field, "3");
+    await this.page.fill(this.update_sekaligus_popup_batas_transaksi_field, "3");
+    await this.page.click(this.update_sekaligus_popup_terapkan_button);
+    //search di list untuk get data produk ke1
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
+    product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
+    product1_shopee.product_promotion_stocka = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product1_shopee.product_nominal_discounta = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    await this.page.click(this.expand_icon);
+    //search di list untuk get data produk ke2
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
+    product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
+    product2_shopee.product_promotion_stocka2 = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product2_shopee.product_nominal_discounta2 = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    await this.page.click(this.expand_icon);
+}
+
+async bulkSetDiscountNominal(product1, product2) {
+    await this.page.click(this.pilih_semua_checklist);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_close_icon);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_batal_button);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_persentase_diskon_radio_button);
+    await this.page.fill(this.update_sekaligus_popup_persentase_diskon_field,"20");
+    await this.page.fill(this.update_sekaligus_popup_stok_promosi_field, "3");
+    await this.page.fill(this.update_sekaligus_popup_batas_transaksi_field, "3");
+    await this.page.click(this.update_sekaligus_popup_terapkan_button);
+    //search di list untuk get data produk ke1
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+<<<<<<< HEAD
+    product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
+    product1.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
+=======
+    product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
+    product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
+    product1_shopee.product_promotion_stocka = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product1_shopee.product_nominal_discounta = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+>>>>>>> 6eede814aa4ad52de4c3ed023b0edd385e7d64b9
+    await this.page.click(this.expand_icon);
+    //search di list untuk get data produk ke2
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+<<<<<<< HEAD
+    product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
+    product2.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
+    await this.page.click(this.expand_icon);
+}
+
+async bulkSetDiscountPercentageMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
+=======
+    product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
+    product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
+    product2_shopee.product_promotion_stocka2 = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product2_shopee.product_nominal_discounta2 = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    await this.page.click(this.expand_icon);
+}
+
+async bulkSetDiscountNominal(product1, product2) {
+>>>>>>> 6eede814aa4ad52de4c3ed023b0edd385e7d64b9
+    await this.page.click(this.pilih_semua_checklist);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_close_icon);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+    await this.page.click(this.update_sekaligus_popup_batal_button);
+    await this.page.click(this.update_sekaligus_button);
+    await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
+<<<<<<< HEAD
+    await this.page.click(this.update_sekaligus_popup_persentase_diskon_radio_button);
+    await this.page.fill(this.update_sekaligus_popup_persentase_diskon_field,"20");
+=======
     await this.page.click(this.update_sekaligus_popup_nominal_diskon_radio_button);
     await this.page.fill(this.update_sekaligus_popup_nominal_diskon_field,"10000");
+>>>>>>> 6eede814aa4ad52de4c3ed023b0edd385e7d64b9
     await this.page.fill(this.update_sekaligus_popup_stok_promosi_field, "3");
     await this.page.fill(this.update_sekaligus_popup_batas_transaksi_field, "3");
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
