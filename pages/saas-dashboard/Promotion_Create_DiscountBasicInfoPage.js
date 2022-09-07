@@ -61,18 +61,21 @@ async validateDatePeriod(){
     //assert error message for end < start
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '10:00'));
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(181, '12:00'));
-    //assert error message for period > 180days
+    //assert error message for period > 180days , cant select the date if more than 180 days
 }
 
 async validatePromotionName(){
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    //select start date
-    await this.page.click(this.waktu_mulai_field);
-    //select End date
-    await this.page.click(this.waktu_berakhir_field);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     await this.buttonDraftAndSaveIsDisabled();
+    await this.page.fill(this.nama_promosi_diskon_field, 'a#$%bc');
+    const get_nama_promosi = await this.page.inputValue(this.nama_promosi_diskon_field);
+    expect(get_nama_promosi).toHaveText('abc');
     await this.page.fill(this.nama_promosi_diskon_field, 'create promotion discount 123 create promotion discount 123 create promotion discount 123 create promotion discount 123 create promotion discount 123 1');
     const get_nama_diskon = await this.page.inputValue(this.nama_promosi_diskon_field);
     expect(get_nama_diskon.length).toBeLessThan('150');

@@ -406,37 +406,23 @@ async bulkSetDiscountNominal(product1, product2) {
     await this.page.fill(this.keyword_search_field, await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-<<<<<<< HEAD
     product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
     product1.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
-=======
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
     product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
     product1_shopee.product_promotion_stocka = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
     product1_shopee.product_nominal_discounta = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
->>>>>>> 6eede814aa4ad52de4c3ed023b0edd385e7d64b9
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-<<<<<<< HEAD
     product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
     product2.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
     await this.page.click(this.expand_icon);
 }
 
-async bulkSetDiscountPercentageMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
-=======
-    product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
-    product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
-    product2_shopee.product_promotion_stocka2 = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
-    product2_shopee.product_nominal_discounta2 = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
-    await this.page.click(this.expand_icon);
-}
-
 async bulkSetDiscountNominal(product1, product2) {
->>>>>>> 6eede814aa4ad52de4c3ed023b0edd385e7d64b9
     await this.page.click(this.pilih_semua_checklist);
     await this.page.click(this.update_sekaligus_button);
     await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
@@ -446,13 +432,8 @@ async bulkSetDiscountNominal(product1, product2) {
     await this.page.click(this.update_sekaligus_popup_batal_button);
     await this.page.click(this.update_sekaligus_button);
     await expect(this.page.locator(this.update_sekaligus_popup_header)).toHaveValue("Update Sekaligus");
-<<<<<<< HEAD
-    await this.page.click(this.update_sekaligus_popup_persentase_diskon_radio_button);
-    await this.page.fill(this.update_sekaligus_popup_persentase_diskon_field,"20");
-=======
     await this.page.click(this.update_sekaligus_popup_nominal_diskon_radio_button);
     await this.page.fill(this.update_sekaligus_popup_nominal_diskon_field,"10000");
->>>>>>> 6eede814aa4ad52de4c3ed023b0edd385e7d64b9
     await this.page.fill(this.update_sekaligus_popup_stok_promosi_field, "3");
     await this.page.fill(this.update_sekaligus_popup_batas_transaksi_field, "3");
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
@@ -670,76 +651,36 @@ async completeAddProductMultiThenDraft(product1_tokped, product1_shopee, product
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async validateCreateTokpedThenDraft() {
+async validateCreateTokpedThenDraft(product1,product2) {
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name 
-    //validate sku
-    //validate stok
-    //validate original price
-    //validate nominal diskon = 10000
     await this.page.click(this.expand_icon);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name
-    //validate sku
-    //validate stok
-    //validate original price
-    //validate nominal diskon = 10000
     await this.page.click(this.expand_icon);
 }
 
-async validateCreateShopeeThenDraft() {
+async validateCreateShopeeThenDraft(product1,product2) {
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name +"nth"
-    //validate sku
-    //validate stok
-    //validate original price
-    //validate nominal diskon 20% * original price
     await this.page.click(this.expand_icon);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name
-    //validate sku
-    //validate stok
-    //validate original price
-    //validate nominal diskon 20% * original price
     await this.page.click(this.expand_icon);
 }
 
-async validateCreateMultiThenDraft() {
-    await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
+async validateCreateMultiThenDraft(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
+    await this.page.fill(this.pilih_produk_popup_keyword_search,await product1_tokped.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name+">> nth=0" 
-    //validate sku+">> nth=0"
-    //validate stok+">> nth=0"
-    //validate original price+">> nth=0"
-    //validate nominal diskon = 10000+">> nth=0"
-    //validate name+">> nth=1" 
-    //validate sku+">> nth=1"
-    //validate stok+">> nth=1"
-    //validate original price+">> nth=1"
-    //validate nominal diskon = 10000 +">> nth=1"
     await this.page.click(this.expand_icon);
-    await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
+    await this.page.fill(this.pilih_produk_popup_keyword_search,await product2_tokped.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name+">> nth=0" 
-    //validate sku+">> nth=0"
-    //validate stok+">> nth=0"
-    //validate original price+">> nth=0"
-    //validate nominal diskon = 10000 +">> nth=0"
-    //validate name+">> nth=1" 
-    //validate sku+">> nth=1"
-    //validate stok+">> nth=1"
-    //validate original price+">> nth=1"
-    //validate nominal diskon = 10000 +">> nth=1"
     await this.page.click(this.expand_icon);
 }
 
@@ -761,55 +702,25 @@ async completeAddProductMultiThenLanjutkan(product1_tokped,product1_shopee,produ
     await this.page.click(this.lanjutkan_button);
 }
 
-async validateCreateMultiThenLanjutkan() {
-    await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
+async validateCreateMultiThenLanjutkan(product1_tokped,product1_shopee,product2_tokped,product2_shopee) {
+    await this.page.fill(this.pilih_produk_popup_keyword_search,await product1_tokped.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name+">> nth=0" 
-    //validate sku+">> nth=0"
-    //validate stok+">> nth=0"
-    //validate original price+">> nth=0"
-    //validate nominal diskon 20% * original price+">> nth=0"
-    //validate name+">> nth=1" 
-    //validate sku+">> nth=1"
-    //validate stok+">> nth=1"
-    //validate original price+">> nth=1"
-    //validate nominal diskon 20% * original price+">> nth=1"
     await this.page.click(this.expand_icon);
-    await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
+    await this.page.fill(this.pilih_produk_popup_keyword_search,await product2_shopee.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name+">> nth=0" 
-    //validate sku+">> nth=0"
-    //validate stok+">> nth=0"
-    //validate original price+">> nth=0"
-    //validate nominal diskon 20% * original price+">> nth=0"
-    //validate name+">> nth=1" 
-    //validate sku+">> nth=1"
-    //validate stok+">> nth=1"
-    //validate original price+">> nth=1"
-    //validate nominal diskon 20% * original price+">> nth=1"
     await this.page.click(this.expand_icon);
 }
 
-async validateCreateShopeeThenLanjutkan() {
+async validateCreateShopeeThenLanjutkan(product1, product2) {
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name
-    //validate sku
-    //validate stok
-    //validate original price
-    //validate nominal diskon = 10000
     await this.page.click(this.expand_icon);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name
-    //validate sku
-    //validate stok
-    //validate original price
-    //validate nominal diskon = 10000
     await this.page.click(this.expand_icon);
 }
 
@@ -817,20 +728,10 @@ async validateCreateTokpedThenLanjutkan() {
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name +"nth"
-    //validate sku
-    //validate stok
-    //validate original price
-    //validate nominal diskon 20% * original price
     await this.page.click(this.expand_icon);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //validate name
-    //validate sku
-    //validate stok
-    //validate original price
-    //validate nominal diskon 20% * original price
     await this.page.click(this.expand_icon);
 }
 
@@ -1203,58 +1104,99 @@ async validateSingleSettingMulti(product1_tokped, product1_shopee, product2_tokp
     await this.page.click(this.expand_icon);
 }
 
-async validateSingleSettingTokpedNegative() {
-    await this.page.fill(this.keyword_search_field,product1.product_name);
+async validateSingleSettingNegative(product1) {
+    await this.page.fill(this.keyword_search_field,await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     //input nominal diskon with special character 
     await this.page.fill(this.expanded_nominal_diskon_field, '10#?000')
-    const get_nominal_diskon_value = await this.page.inputValue(this.persentase_diskon_field);
+    const get_nominal_diskon_value = await this.page.inputValue(this.expanded_nominal_diskon_field);
     expect(get_nominal_diskon_value).toHaveText('10000');
     //diskon nominal input letter
     await this.page.fill(this.expanded_nominal_diskon_field, '10ABD000')
-    get_nominal_diskon_value = await this.page.inputValue(this.persentase_diskon_field);
+    get_nominal_diskon_value = await this.page.inputValue(this.expanded_nominal_diskon_field);
     expect(get_nominal_diskon_value).toHaveText('10000');
     //dikon nominal less than 0
     await this.page.fill(this.expanded_nominal_diskon_field, '-10000')
-    get_nominal_diskon_value = await this.page.inputValue(this.persentase_diskon_field);
+    get_nominal_diskon_value = await this.page.inputValue(this.expanded_nominal_diskon_field);
     expect(get_nominal_diskon_value).toHaveText('10000');
-    //input stok promosi with value more than stock, validate it cant be filled with that
-    //input batas transaksi with letter, validate it cant be filled with that
-    //input batas transaksi with negative value, validate it cant be filled with that
-    //input batas transaksi with value more than stock, validate it cant be filled with that
+    await this.page.fill(this.expanded_nominal_diskon_field, await product1.product_price);
+    get_nominal_diskon_value = await this.page.inputValue(this.expanded_nominal_diskon_field);
+    expect(get_nominal_diskon_value).toHaveText('');
+    //stok promosi
+    await this.page.fill(this.expanded_stok_promosi_field, '-1');
+    const get_stok_promosi_value = await this.page.inputValue(this.expanded_stok_promosi_field);
+    expect(get_stok_promosi_value).toHaveText('1');
+    await this.page.fill(this.expanded_stok_promosi_field, '1A2');
+    get_stok_promosi_value = await this.page.inputValue(this.expanded_stok_promosi_field);
+    expect(get_stok_promosi_value).toHaveText('12');
+    await this.page.fill(this.expanded_stok_promosi_field, '1#$2');
+    get_stok_promosi_value = await this.page.inputValue(this.expanded_stok_promosi_field);
+    expect(get_stok_promosi_value).toHaveText('12');
+    await this.page.fill(this.expanded_stok_promosi_field, product1.product_stock);
+    get_stok_promosi_value = await this.page.inputValue(this.expanded_stok_promosi_field);
+    expect(get_stok_promosi_value).toHaveText('');
+    //batas transaksi
+    await this.page.fill(this.expanded_batas_transaksi_field, '-1');
+    const get_batas_transaksi_value = await this.page.inputValue(this.expanded_batas_transaksi_field);
+    expect(get_batas_transaksi_value).toHaveText('1');
+    await this.page.fill(this.expanded_batas_transaksi_field, '1A2');
+    get_batas_transaksi_value = await this.page.inputValue(this.expanded_batas_transaksi_field);
+    expect(get_batas_transaksi_value).toHaveText('12');
+    await this.page.fill(this.expanded_batas_transaksi_field, '1#$2');
+    get_batas_transaksi_value = await this.page.inputValue(this.expanded_batas_transaksi_field);
+    expect(get_batas_transaksi_value).toHaveText('12');
+    await this.page.fill(this.expanded_stok_promosi_field, product1.product_stock);
+    get_batas_transaksi_value = await this.page.inputValue(this.expanded_batas_transaksi_field);
+    expect(get_batas_transaksi_value).toHaveText('');
     await this.page.click(this.expand_icon);
 }
 
-async validateSingleSettingShopeeNegative() {
-    await this.page.fill(this.keyword_search_field,product1.product_name);
+async validateSingleSettingMultiNegative(product1_tokped,product1_shopee) {
+    await this.page.fill(this.keyword_search_field,await product1_tokped.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //input nominal diskon with letter , validate it cant be filled with that
-    //input nominal diskon with negative value , -1000, validate it cant be filled with that
-    //input nominal diskon with value more than original price, validate it cant be filled with that
-    //input stok promosi with letter, validate it cant be filled with that
-    //input stok promosi with negative value, validate it cant be filled with that
-    //input stok promosi with value more than stock, validate it cant be filled with that
-    //input batas transaksi with letter, validate it cant be filled with that
-    //input batas transaksi with negative value, validate it cant be filled with that
-    //input batas transaksi with value more than stock, validate it cant be filled with that
-    await this.page.click(this.expand_icon);
-}
-
-async validateSingleSettingMultiNegative() {
-    await this.page.fill(this.keyword_search_field,product1.product_name);
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    //input nominal diskon with letter , validate it cant be filled with that
-    //input nominal diskon with negative value , -1000, validate it cant be filled with that
-    //input nominal diskon with value more than original price, validate it cant be filled with that
-    //input stok promosi with letter, validate it cant be filled with that
-    //input stok promosi with negative value, validate it cant be filled with that
-    //input stok promosi with value more than stock, validate it cant be filled with that
-    //input batas transaksi with letter, validate it cant be filled with that
-    //input batas transaksi with negative value, validate it cant be filled with that
-    //input batas transaksi with value more than stock, validate it cant be filled with that
+    //input nominal diskon with special character 
+    await this.page.fill(this.expanded_nominal_diskon_field+">> nth=0", '10#?000')
+    const get_nominal_diskon_value = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
+    expect(get_nominal_diskon_value).toHaveText('10000');
+    //diskon nominal input letter
+    await this.page.fill(this.expanded_nominal_diskon_field+">> nth=0", '10ABD000')
+    get_nominal_diskon_value = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
+    expect(get_nominal_diskon_value).toHaveText('10000');
+    //dikon nominal less than 0
+    await this.page.fill(this.expanded_nominal_diskon_field+">> nth=0", '-10000')
+    get_nominal_diskon_value = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
+    expect(get_nominal_diskon_value).toHaveText('10000');
+    await this.page.fill(this.expanded_nominal_diskon_field+">> nth=0", await product1.product_price);
+    get_nominal_diskon_value = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
+    expect(get_nominal_diskon_value).toHaveText('');
+    //stok promosi
+    await this.page.fill(this.expanded_stok_promosi_field+">> nth=0", '-1');
+    const get_stok_promosi_value = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
+    expect(get_stok_promosi_value).toHaveText('1');
+    await this.page.fill(this.expanded_stok_promosi_field+">> nth=0", '1A2');
+    get_stok_promosi_value = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
+    expect(get_stok_promosi_value).toHaveText('12');
+    await this.page.fill(this.expanded_stok_promosi_field+">> nth=0", '1#$2');
+    get_stok_promosi_value = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
+    expect(get_stok_promosi_value).toHaveText('12');
+    await this.page.fill(this.expanded_stok_promosi_field+">> nth=0", await product1.product_stock);
+    get_stok_promosi_value = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
+    expect(get_stok_promosi_value).toHaveText('');
+    //batas transaksi
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=0", '-1');
+    const get_batas_transaksi_value = await this.page.inputValue(this.expanded_batas_transaksi_field+">> nth=0");
+    expect(get_batas_transaksi_value).toHaveText('1');
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=0", '1A2');
+    get_batas_transaksi_value = await this.page.inputValue(this.expanded_batas_transaksi_field+">> nth=0");
+    expect(get_batas_transaksi_value).toHaveText('12');
+    await this.page.fill(this.expanded_batas_transaksi_field+">> nth=0", '1#$2');
+    get_batas_transaksi_value = await this.page.inputValue(this.expanded_batas_transaksi_field+">> nth=0");
+    expect(get_batas_transaksi_value).toHaveText('12');
+    await this.page.fill(this.expanded_stok_promosi_field+">> nth=0", await product1.product_stock);
+    get_batas_transaksi_value = await this.page.inputValue(this.expanded_batas_transaksi_field+">> nth=0");
+    expect(get_batas_transaksi_value).toHaveText('');
     await this.page.click(this.expand_icon);
 }
 
@@ -1428,7 +1370,7 @@ async validatePopUpAddProduct() {
     await this.page.click(this.pilih_produk_popup_batalkan_button);
     await this.page.click(this.tambah_produk_button);
     await this.page.fill(this.pilih_produk_popup_keyword_search,"rrrrrr");
-    //assert empty search result
+    await expect(this.page.locator(this.pilih_produk_popup_expand_nama_produk)).toHaveText('Produk tidak ditemukan');
 }
 
 async addProductAndVerifyListTokped(product1,product2,product3) {
@@ -1990,6 +1932,70 @@ async addProductsMultiComplete2Partial(product1_tokped, product1_shopee, product
 
 async addProductClickDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
+}
+
+async addProductTokpedVariant(product1) {
+    await this.page.click(this.tambah_produk_button);
+    await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
+    //add 1st product
+    await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
+    await this.page.click(this.pilih_produk_popup_pilih_produk_button);
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await this.setProductVarian(await product1.product_variant_list);
+    await this.getProductVarian(await product1.product_variant_list);
+}
+
+async deactiveVariantAndValidate(product1){
+    await this.page.click(this.expanded_status_radio_button+">> nth=3");
+    await this.page.click(this.expanded_status_radio_button+">> nth=2");
+    await this.getProductVarian(await product1.product_variant_list);
+    await this.page.click(this.lanjutkan_button);
+}
+
+async deleteVariantAndValidate(product1){
+    await this.page.click(this.expanded_hapus_icon+">> nth=3");
+    await this.page.click(this.expanded_hapus_icon+">> nth=2");
+    await this.getProductVarian(await product1.product_variant_list);
+    await this.page.click(this.lanjutkan_button);
+}
+
+async getProductVarian(...varian_product){
+    const product_varian_names = []
+    // get urutan di display asli
+    varianNumbers = await this.page.locator(this.product_varian_name_txt).count();
+    for (let i = 0; i < varianNumbers; i++)  {
+        product_varian_names.push(await this.page.locator(this.product_varian_name_txt).nth(i).textContent());
+    }
+    product_varian_names = ['varian1','varian2']
+    for (let x = 0; x < varian_product.length; x++)  {
+        let index =  product_varian_names.indexOf(varian_product[x].promotion_name);
+        varian_product[x].product_name = await this.page.inputValue(this.expanded_nama_produk_txt+">> nth="+index);
+        varian_product[x].product_sku = await this.page.inputValue(this.expanded_sku_txt+">> nth="+index);
+        varian_product[x].product_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth="+index);
+        varian_product[x].product_price = await this.page.inputValue(this.expanded_harga_awal_txt+">> nth="+index);
+        varian_product[x].product_nominal_discount = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth="+index);
+        varian_product[x].product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth="+index);
+        varian_product[x].product_limit_transaction = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth="+index);
+        varian_product[x].product_status = await this.page.inputValue(this.expanded_status_radio_button+">> nth="+index);
+    }
+}
+async setProductVarian(...varian_product){
+    const product_varian_names = []
+    varianNumbers = await this.page.locator(this.product_varian_name_txt).count();
+    for (let i = 0; i < varianNumbers; i++)  {
+        product_varian_names.push(await this.page.locator(this.product_varian_name_txt).nth(i).textContent());
+    }
+    //product_varian_names = ['varian1','varian2']
+    for (let x = 0; x < varian_product.length; x++)  {
+        let index =  product_varian_names.indexOf(varian_product[x].promotion_name);
+        await this.page.fill(this.expanded_nominal_diskon_field+">> nth="+index, varian_product[x].product_nominal_discount);
+        await this.page.fill(this.expanded_stok_promosi_field+">> nth="+index, varian_product[x].product_promotion_stock);
+        await this.page.fill(this.expanded_batas_transaksi_field+">> nth="+index, varian_product[x].product_limit_transaction);
+    }
 }
     
 }

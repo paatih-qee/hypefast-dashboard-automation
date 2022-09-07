@@ -912,3 +912,67 @@ test.skip('Discount - Create tokped & shopee discount partial success ( tags: @m
     // search for partial success creation discount and delete the discount
     // search for created tokped & shopee success , and delete the discount promotion
 });
+
+test.skip('Discount - Create tokopedia discount with variant and then deactive variant ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 = {product_name:'Product tokped Variant A',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_variant_list:[varian1_product1,varian2_product1,varian3_product1,varian4_product1]}
+    const varian1_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
+    const varian2_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
+    const varian3_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
+    const varian4_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
+    
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokopedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    // Complete add tokopedia with variant
+    await discountAddProductPage.addProductTokpedVariant(product1);
+    // deactive some of variant
+    await discountAddProductPage.deactiveVariantAndValidate(product1);
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewTokpedWithVariant(promotion_data);
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
+
+test.skip('Discount - Create tokopedia discount with variant and then delete variant ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 = {product_name:'Product tokped Variant A',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_variant_list:[varian1_product1,varian2_product1,varian3_product1,varian4_product1]}
+    const varian1_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
+    const varian2_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
+    const varian3_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
+    const varian4_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
+    
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokopedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    // Complete add tokopedia with variant
+    await discountAddProductPage.addProductTokpedVariant(product1);
+    // deactive some of variant
+    await discountAddProductPage.deleteVariantAndValidate(product1);
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewTokpedWithVariant();
+    // search selected promotion, click lihat detail
+    // verify promotion detail
+    // search selected promotion, click delete
+});
