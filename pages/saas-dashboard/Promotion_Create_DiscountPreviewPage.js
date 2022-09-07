@@ -123,7 +123,7 @@ async previewValidateTokped(promotion_data, product1, product2) {
     await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product1.product_stock);
     await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product1.product_price);
     await this.page.click(this.expand_icon);
-    await this.page.fill(this.keyword_search_field, await product2.product_name2);
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(await product2.product_name);
@@ -146,7 +146,7 @@ async previewValidateShopee(promotion_data, product1, product2) {
     await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product1.product_stock);
     await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product1.product_price);
     await this.page.click(this.expand_icon);
-    await this.page.fill(this.keyword_search_field, await product2.product_name2);
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(await product2.product_name);
@@ -173,7 +173,7 @@ async previewValidateMulti(promotion_data, product1_tokped, product1_shopee, pro
     await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(await product1_shopee.product_stock);
     await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=1")).toHaveValue(await product1_shopee.product_price);
     await this.page.click(this.expand_icon);
-    await this.page.fill(this.keyword_search_field, await product2.product_name2);
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(await product2_tokped.product_name);
@@ -196,13 +196,13 @@ async validatePreviewProductList(product1, product2){
     await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product1.product_stock);
     await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product1.product_price);
     await this.page.click(this.expand_icon);
-    await this.page.fill(this.keyword_search_field, await product2.product_name2);
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(await product2.product_name2);
-    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(await product2.product_sku2);
-    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product2.product_stock2);
-    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product2.product_price2);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(await product2.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(await product2.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product2.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product2.product_price);
     await this.page.click(this.expand_icon);
 }
 
@@ -219,13 +219,13 @@ async validatePreviewProductListMulti(product1, product2){
     await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(await product1.product_stocka);
     await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=1")).toHaveValue(await product1.product_pricea);
     await this.page.click(this.expand_icon);
-    await this.page.fill(this.keyword_search_field, await product2.product_name2);
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(await product2.product_name2);
-    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveValue(await product2.product_sku2);
-    await expect(this.page.locator(this.expanded_stok_txt+">> nth=0")).toHaveValue(await product2.product_stock2);
-    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=0")).toHaveValue(await product2.product_price2);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(await product2.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveValue(await product2.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=0")).toHaveValue(await product2.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=0")).toHaveValue(await product2.product_price);
     await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=1")).toHaveValue(await product2.product_namea2);
     await expect(this.page.locator(this.expanded_sku_txt+">> nth=1")).toHaveValue(await product2.product_skua2);
     await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(await product2.product_stocka2);

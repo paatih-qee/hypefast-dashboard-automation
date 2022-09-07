@@ -48,15 +48,14 @@ async validateOnlineShopSelection(){
     await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('2 toko online terpilih');
 }
 
-async validateEmptyOnlineShop(){
-    //validate empty start date, button lanjutkan is disabled
-    //validate empty start date, button save as draft is disabled
+async buttonDraftAndSaveIsDisabled(){
+    await expect(this.page.locator(this.keluar_simpan_draft_button)).isDisabled();
+    await expect(this.page.locator(this.lanjutkan_button)).isDisabled(); 
 }
 
 async validateDatePeriod(){
     //valiedate error macam2 period
-    //validate empty start date, button lanjutkan is disabled
-    //validate empty start date, button save as draft is disabled
+    await this.buttonDraftAndSaveIsDisabled();
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '10:00'));
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(2, '08:00'));
     //assert error message for end < start
@@ -73,8 +72,7 @@ async validatePromotionName(){
     await this.page.click(this.waktu_mulai_field);
     //select End date
     await this.page.click(this.waktu_berakhir_field);
-    //validate button lanjutkan is disabled
-    //validate button simpan as draft is disabled
+    await this.buttonDraftAndSaveIsDisabled();
     await this.page.fill(this.nama_promosi_diskon_field, 'create promotion discount 123 create promotion discount 123 create promotion discount 123 create promotion discount 123 create promotion discount 123 1');
     const get_nama_diskon = await this.page.inputValue(this.nama_promosi_diskon_field);
     expect(get_nama_diskon.length).toBeLessThan('150');
