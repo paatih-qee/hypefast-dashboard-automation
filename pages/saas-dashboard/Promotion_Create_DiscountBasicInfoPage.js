@@ -162,8 +162,8 @@ async createBasicInfoTokopedia(promotion_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    promotion_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
-    promotion_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
     await this.page.click(this.lanjutkan_button);
 }
 
@@ -177,8 +177,8 @@ async createBasicInfoShopee(promotion_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    promotion_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
-    promotion_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
     await this.page.click(this.lanjutkan_button);
 }
 
@@ -193,29 +193,29 @@ async createBasicInfoMulti(promotion_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get period value
-    promotion_data.start_time = await this.page.inputValue(this.waktu_mulai_field);
-    promotion_data.end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
     await this.page.click(this.lanjutkan_button);
 }
 
 async validateBasicInfoTokped(promotion_data) {
     await expect(this.page.locator(this.nama_promosi_diskon_field)).toHaveValue(await promotion_data.promotion_name);
-    await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue(await promotion_data.start_time);
-    await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue(await promotion_data.end_time);
+    await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue(await promotion_data.promotion_end_time);
     await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Tokopedia');
 }
 
 async validateBasicInfoShopee(promotion_data) {
     await expect(this.page.locator(this.nama_promosi_diskon_field)).toHaveValue(await promotion_data.promotion_name);
-    await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue(await promotion_data.start_time);
-    await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue(await promotion_data.end_time);
+    await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue(await promotion_data.promotion_end_time);
     await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Shopee');
 }
 
 async validateBasicInfoMulti() {
     await expect(this.page.locator(this.nama_promosi_diskon_field)).toHaveValue(await promotion_data.promotion_name);
-    await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue(await promotion_data.start_time);
-    await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue(await promotion_data.end_time);
+    await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue(await promotion_data.promotion_end_time);
     await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('2 toko online terpilih');
 }
 
