@@ -224,14 +224,16 @@ async viewDetailPromotionVoucherCashback(promotion_data, promotion_voucher_type)
 }
 
 async checkTooltip(displayVoucherSetting){
+    let tooltip_umum = "Voucher ditampilkan untuk semua pengunjung tokomu."
+    let tooltip_private = "Voucher tidak ditampilkan di toko, hanya dibagikan melalui kode voucher."
     switch (displayVoucherSetting) {
         case 'Umum':
             await this.page.click(this.pengaturan_tampilan_voucher_tooltip_icon);
-            await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_icon)).toContainText("tooltip umum");
+            await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_icon)).toContainText(tooltip_umum);
             break;
         case 'Privat':
             await this.page.click(this.pengaturan_tampilan_voucher_tooltip_icon);
-            await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_icon)).toContainText("tooltip privat");
+            await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_icon)).toContainText(tooltip_private);
             break;
         case 'Channel Spesifik':
             await this.checkShopeeChannel();
@@ -257,22 +259,26 @@ async checkShopeeChannel(){
 }
 
 async checkTooltipShopeeLiveAndFeed(){
+    let tooltip_shopee_live = "Kamu dapat menampilkan voucher ini ketika streaming di Shopee Live"
+    let tooltip_shopee_feed = "Kamu dapat memilih untuk menampilkan voucher saat meng-upload video."
     await this.page.click(this.pengaturan_tampilan_voucher_tooltip_icon_shopee_live);
-    await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_text_shopee_live)).toContainText("tooltip shopee live");
+    await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_text_shopee_live)).toContainText(tooltip_shopee_live);
     await this.page.click(this.pengaturan_tampilan_voucher_tooltip_icon_shopee_feed);
-    await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_text_shopee_feed)).toContainText("tooltip shopee feed");
+    await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_text_shopee_feed)).toContainText(tooltip_shopee_feed);
 }
 
 async checkTooltipShopeeLive(){
+    let tooltip_shopee_live = "Kamu dapat menampilkan voucher ini ketika streaming di Shopee Live"
     await this.page.click(this.pengaturan_tampilan_voucher_tooltip_icon_shopee_live);
-    await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_text_shopee_live)).toContainText("tooltip shopee live");
+    await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_text_shopee_live)).toContainText(tooltip_shopee_live);
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_value_shopee_feed)).not.toBeVisible();
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_icon_shopee_feed)).not.toBeVisible();
 }
 
 async checkTooltipShopeeFeed(){
+    let tooltip_shopee_feed = "Kamu dapat memilih untuk menampilkan voucher saat meng-upload video."
     await this.page.click(this.pengaturan_tampilan_voucher_tooltip_icon_shopee_feed);
-    await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_text_shopee_feed)).toContainText("tooltip shopee live");
+    await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_text_shopee_feed)).toContainText(tooltip_shopee_feed);
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_value_shopee_live)).not.toBeVisible();
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_tooltip_icon_shopee_live)).not.toBeVisible();
 }
