@@ -33,10 +33,11 @@ test.skip('Discount - Create tokopedia discount and save to draft from basic inf
     // Create tokopedia discount and save to draft from basic info page
     await discountBasicInfoPage.createTokpedThenDraft(promotion_data);
     // search and select the promotion , and click lanjutkan draft
-    await promotionPage.searchAndDraftDetail();
+    await promotionPage.filterDraftStatus();
     // Verify the data 
-    await discountBasicInfoPage.validateBasicInfoTokped(promotion_data);
+    await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
+    await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
 test.skip('Discount - Create shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
@@ -56,10 +57,11 @@ test.skip('Discount - Create shopee discount and save to draft from basic info t
     // Create shopee discount and save to draft from basic info page
     await discountBasicInfoPage.createShopeeThenDraft(promotion_data);
     // search and select the promotion , and click lanjutkan draft
-    await promotionPage.searchAndDraftDetail();
+    await promotionPage.filterDraftStatus();
     // Verify the data 
-    await discountBasicInfoPage.validateShopeeDraft();
+    await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
+    await promotionPage.deleteSinglePromotion(promotion_data); 
 });
 
 test.skip('Discount - Create tokped & shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
