@@ -1083,13 +1083,18 @@ async validateSingleSettingTokpedNegative() {
     await this.page.fill(this.keyword_search_field,product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
-    //input nominal diskon with letter , validate it cant be filled with that
+    //input nominal diskon with special character 
     await this.page.fill(this.expanded_nominal_diskon_field, '10#?000')
     const get_nominal_diskon_value = await this.page.inputValue(this.persentase_diskon_field);
     expect(get_nominal_diskon_value).toHaveText('10000');
-    //input nominal diskon with value more than original price, validate it cant be filled with that
-    //input stok promosi with letter, validate it cant be filled with that
-    //input stok promosi with negative value, validate it cant be filled with that
+    //diskon nominal input letter
+    await this.page.fill(this.expanded_nominal_diskon_field, '10ABD000')
+    get_nominal_diskon_value = await this.page.inputValue(this.persentase_diskon_field);
+    expect(get_nominal_diskon_value).toHaveText('10000');
+    //dikon nominal less than 0
+    await this.page.fill(this.expanded_nominal_diskon_field, '-10000')
+    get_nominal_diskon_value = await this.page.inputValue(this.persentase_diskon_field);
+    expect(get_nominal_diskon_value).toHaveText('10000');
     //input stok promosi with value more than stock, validate it cant be filled with that
     //input batas transaksi with letter, validate it cant be filled with that
     //input batas transaksi with negative value, validate it cant be filled with that
