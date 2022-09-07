@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
 test.skip('Discount - Create tokopedia discount and save to draft from add product then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -49,7 +49,7 @@ test.skip('Discount - Create tokopedia discount and save to draft from add produ
 test.skip('Discount - Create shopee discount and save to draft from add product then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -77,7 +77,7 @@ test.skip('Discount - Create shopee discount and save to draft from add product 
 test.skip('Discount - Create tokped & shopee discount and save to draft from add product then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -105,7 +105,7 @@ test.skip('Discount - Create tokped & shopee discount and save to draft from add
 test.skip('Discount - Create tokopedia discount and save to draft from preview page then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -135,7 +135,7 @@ test.skip('Discount - Create tokopedia discount and save to draft from preview p
 test.skip('Discount - Create shopee discount and save to draft from preview page then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -165,7 +165,7 @@ test.skip('Discount - Create shopee discount and save to draft from preview page
 test.skip('Discount - Create tokped & shopee discount and save to draft from preview page then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -195,7 +195,7 @@ test.skip('Discount - Create tokped & shopee discount and save to draft from pre
 test.skip('Discount - Complete create tokopedia discount until add product and then verify progres bar ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -226,7 +226,7 @@ test.skip('Discount - Complete create tokopedia discount until add product and t
 test.skip('Discount - Complete create shopee discount until add product and then verify progres bar ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -257,7 +257,7 @@ test.skip('Discount - Complete create shopee discount until add product and then
 test.skip('Discount - Complete create tokped & shopee discount until add product and then verify progres bar ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -288,7 +288,7 @@ test.skip('Discount - Complete create tokped & shopee discount until add product
 test.skip('Discount - Complete create tokopedia discount until add product and then change channel selection in basic info ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -320,7 +320,7 @@ test.skip('Discount - Complete create tokopedia discount until add product and t
 test.skip('Discount - Complete create shopee discount until add product and then change channel selection in basic info ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -352,7 +352,7 @@ test.skip('Discount - Complete create shopee discount until add product and then
 test.skip('Discount - Complete create tokped & shopee discount until add product and then change channel selection in basic info ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -384,7 +384,7 @@ test.skip('Discount - Complete create tokped & shopee discount until add product
 test.skip('Discount - Complete create tokopedia discount until add product and then change promotion period in basic info ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -415,7 +415,7 @@ test.skip('Discount - Complete create tokopedia discount until add product and t
 test.skip('Discount - Complete create shopee discount until add product and then change promotion period in basic info ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -446,7 +446,7 @@ test.skip('Discount - Complete create shopee discount until add product and then
 test.skip('Discount - Complete create tokped & shopee discount until add product and then change promotion period in basic info ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -477,7 +477,7 @@ test.skip('Discount - Complete create tokped & shopee discount until add product
 test.skip('Discount - Create tokopedia discount and verify add and remove product ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -509,7 +509,7 @@ test.skip('Discount - Create tokopedia discount and verify add and remove produc
 test.skip('Discount - Create shopee discount and verify add and remove product ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -541,7 +541,7 @@ test.skip('Discount - Create shopee discount and verify add and remove product (
 test.skip('Discount - Create tokped & shopee discount and verify add and remove product ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -573,7 +573,7 @@ test.skip('Discount - Create tokped & shopee discount and verify add and remove 
 test.skip('Discount - Create tokopedia discount and verify add product popup page ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -593,7 +593,7 @@ test.skip('Discount - Create tokopedia discount and verify add product popup pag
 test.skip('Discount - Create shopee discount and verify negative cases for add product popup ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -613,7 +613,7 @@ test.skip('Discount - Create shopee discount and verify negative cases for add p
 test.skip('Discount - Create tokped & shopee discount and verify negative cases for add product popup ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -633,7 +633,7 @@ test.skip('Discount - Create tokped & shopee discount and verify negative cases 
 test.skip('Discount - Create tokopedia discount and verify bulk setting ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -658,7 +658,7 @@ test.skip('Discount - Create tokopedia discount and verify bulk setting ( tags: 
 test.skip('Discount - Create shopee discount and verify bulk setting ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -683,7 +683,7 @@ test.skip('Discount - Create shopee discount and verify bulk setting ( tags: @me
 test.skip('Discount - Create tokped & shopee discount and verify bulk setting ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -708,7 +708,7 @@ test.skip('Discount - Create tokped & shopee discount and verify bulk setting ( 
 test.skip('Discount - Create tokopedia discount and verify bulk setting negative ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -733,7 +733,7 @@ test.skip('Discount - Create tokopedia discount and verify bulk setting negative
 test.skip('Discount - Create shopee discount and verify bulk setting negative ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -758,7 +758,7 @@ test.skip('Discount - Create shopee discount and verify bulk setting negative ( 
 test.skip('Discount - Create tokped & shopee discount and verify bulk setting negative ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -783,7 +783,7 @@ test.skip('Discount - Create tokped & shopee discount and verify bulk setting ne
 test.skip('Discount - Create tokopedia discount and verify single setting ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -808,7 +808,7 @@ test.skip('Discount - Create tokopedia discount and verify single setting ( tags
 test.skip('Discount - Create shopee discount and verify single setting ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -833,7 +833,7 @@ test.skip('Discount - Create shopee discount and verify single setting ( tags: @
 test.skip('Discount - Create tokped & shopee discount and verify single setting ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -858,7 +858,7 @@ test.skip('Discount - Create tokped & shopee discount and verify single setting 
 test.skip('Discount - Create tokopedia discount and verify single setting negative value ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -883,7 +883,7 @@ test.skip('Discount - Create tokopedia discount and verify single setting negati
 test.skip('Discount - Create shopee discount and verify single setting negative value ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -908,7 +908,7 @@ test.skip('Discount - Create shopee discount and verify single setting negative 
 test.skip('Discount - Create tokped & shopee discount and verify single setting negative value ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();

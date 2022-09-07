@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
 test.skip('Discount - Create tokopedia discount with discount nominal ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -48,7 +48,7 @@ test.skip('Discount - Create tokopedia discount with discount nominal ( tags: @m
 test.skip('Discount - Create tokopedia discount with discount percentage ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -75,7 +75,7 @@ test.skip('Discount - Create tokopedia discount with discount percentage ( tags:
 test.skip('Discount - Create shopee discount with discount nominal ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -102,7 +102,7 @@ test.skip('Discount - Create shopee discount with discount nominal ( tags: @mela
 test.skip('Discount - Create shopee discount with discount percentage ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -129,7 +129,7 @@ test.skip('Discount - Create shopee discount with discount percentage ( tags: @m
 test.skip('Discount - Create tokped & shopee discount with discount nominal ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -158,7 +158,7 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal ( ta
 test.skip('Discount - Create tokped & shopee discount with discount percentage ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -187,7 +187,7 @@ test.skip('Discount - Create tokped & shopee discount with discount percentage (
 test.skip('Discount - Create tokopedia discount with discount nominal single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -214,7 +214,7 @@ test.skip('Discount - Create tokopedia discount with discount nominal single set
 test.skip('Discount - Create shopee discount with discount nominal single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -241,7 +241,7 @@ test.skip('Discount - Create shopee discount with discount nominal single settin
 test.skip('Discount - Create tokped & shopee discount with discount nominal single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -270,7 +270,7 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal sing
 test.skip('Discount - Create tokopedia discount - add and remove product ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product3 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -298,7 +298,7 @@ test.skip('Discount - Create tokopedia discount - add and remove product ( tags:
 test.skip('Discount - Create shopee discount - add and remove product ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product3 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -326,7 +326,7 @@ test.skip('Discount - Create shopee discount - add and remove product ( tags: @m
 test.skip('Discount - Create tokped & shopee discount - add and remove product ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -357,7 +357,7 @@ test.skip('Discount - Create tokped & shopee discount - add and remove product (
 test.skip('Discount - Create tokopedia discount with discount nominal & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -384,7 +384,7 @@ test.skip('Discount - Create tokopedia discount with discount nominal & no limit
 test.skip('Discount - Create tokopedia discount with discount percentage & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -411,7 +411,7 @@ test.skip('Discount - Create tokopedia discount with discount percentage & no li
 test.skip('Discount - Create shopee discount with discount nominal & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -438,7 +438,7 @@ test.skip('Discount - Create shopee discount with discount nominal & no limit st
 test.skip('Discount - Create shopee discount with discount percentage & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -465,7 +465,7 @@ test.skip('Discount - Create shopee discount with discount percentage & no limit
 test.skip('Discount - Create tokped & shopee discount with discount nominal & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -494,7 +494,7 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal & no
 test.skip('Discount - Create tokped & shopee discount with discount percentage & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -523,7 +523,7 @@ test.skip('Discount - Create tokped & shopee discount with discount percentage &
 test.skip('Discount - Create tokopedia discount setting with bulk then change the value with single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -550,7 +550,7 @@ test.skip('Discount - Create tokopedia discount setting with bulk then change th
 test.skip('Discount - Create tokopedia discount with single setting, then change with bulk setting ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -577,7 +577,7 @@ test.skip('Discount - Create tokopedia discount with single setting, then change
 test.skip('Discount - Create shopee discount setting with bulk then change the value with single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -604,7 +604,7 @@ test.skip('Discount - Create shopee discount setting with bulk then change the v
 test.skip('Discount - Create shopee discount with single setting, then change with bulk setting ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
@@ -631,7 +631,7 @@ test.skip('Discount - Create shopee discount with single setting, then change wi
 test.skip('Discount - Create tokped & shopee discount setting with bulk then change the value with single setting ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -660,7 +660,7 @@ test.skip('Discount - Create tokped & shopee discount setting with bulk then cha
 test.skip('Discount - Create tokped & shopee single setting, then change with bulk setting ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -689,8 +689,8 @@ test.skip('Discount - Create tokped & shopee single setting, then change with bu
 test.skip('Discount - Create tokopedia discount - failed( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product3 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -705,13 +705,13 @@ test.skip('Discount - Create tokopedia discount - failed( tags: @melaka-create-d
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped discount basic info page and klik lanjutkan (discount name : tokopedia partial success)
-    await discountBasicInfoPage.createBasicInfoTokopedia1(promotion_data);
+    await discountBasicInfoPage.createBasicInfoTokopedia(promotion_data);
     // complete add product tokped a , b , c and setup save as draft
     await discountAddProductPage.addProductsTokpedComplete1(product1,product2,product3);
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan (discount name : tokopedia success)
-    await discountBasicInfoPage.createBasicInfoTokopedia2(promotion_data2);
+    await discountBasicInfoPage.createBasicInfoTokopedia(promotion_data2);
     // complete add product tokped a, b , c complete the setup and lanjutkan
     await discountAddProductPage.addProductsTokpedComplete2failed(product1,product2,product3);
     // verify preview page and click lanjutkan & back to page list view
@@ -725,8 +725,8 @@ test.skip('Discount - Create tokopedia discount - failed( tags: @melaka-create-d
 
 test.skip('Discount - Create shopee discount - failed ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product3 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -741,13 +741,13 @@ test.skip('Discount - Create shopee discount - failed ( tags: @melaka-create-dis
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee partial success)
-    await discountBasicInfoPage.createBasicInfoShopee1(promotion_data);
+    await discountBasicInfoPage.createBasicInfoShopee(promotion_data);
     // complete add product shopee a , b , c and setup save as draft
     await discountAddProductPage.addProductsShopeeComplete1(product1,product2,product3);
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee success)
-    await discountBasicInfoPage.createBasicInfoShopee2(promotion_data2);
+    await discountBasicInfoPage.createBasicInfoShopee(promotion_data2);
     // complete add product shopee a, b , c complete the setup and lanjutkan
     await discountAddProductPage.addProductsShopeeComplete2Failed(product1,product2,product3);
     // verify preview page and click lanjutkan & back to page list view
@@ -761,8 +761,8 @@ test.skip('Discount - Create shopee discount - failed ( tags: @melaka-create-dis
 
 test.skip('Discount - Create tokped & shopee discount - failed ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:['Tokopedia','Shopee'], promotion_type:'Diskon', promotion_status:''}
+    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:['Tokopedia','Shopee'], promotion_type:'Diskon', promotion_status:''}
     const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -780,13 +780,13 @@ test.skip('Discount - Create tokped & shopee discount - failed ( tags: @melaka-c
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi failed)
-    await discountBasicInfoPage.createBasicInfoMulti1(promotion_data);
+    await discountBasicInfoPage.createBasicInfoMulti(promotion_data);
     // complete add product tokped a , b  and setup save as draft
     await discountAddProductPage.addProductsMultiComplete1(product1_tokped, product1_shopee, product2_tokped, product2_shopee, product3_tokped, product3_shopee);
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi success)
-    await discountBasicInfoPage.createBasicInfoMulti2(promotion_data2);
+    await discountBasicInfoPage.createBasicInfoMulti(promotion_data2);
     // complete add product tokped & shopee a, b , complete the setup and lanjutkan
     await discountAddProductPage.addProductsMultiComplete2Failed(product1_tokped, product1_shopee, product2_tokped, product2_shopee, product3_tokped, product3_shopee);
     // verify popup and click lanjutkan & back to page view
@@ -800,8 +800,8 @@ test.skip('Discount - Create tokped & shopee discount - failed ( tags: @melaka-c
 
 test.skip('Discount - Create tokopedia discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product3 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -816,13 +816,13 @@ test.skip('Discount - Create tokopedia discount partial success ( tags: @melaka-
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped discount basic info page and klik lanjutkan (discount name : tokopedia partial success)
-    await discountBasicInfoPage.createBasicInfoTokopedia1(promotion_data);
+    await discountBasicInfoPage.createBasicInfoTokopedia(promotion_data);
     // complete add product tokped a , b , c and setup save as draft
     await discountAddProductPage.addProductsTokpedComplete1(product1, product2, product3);
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan (discount name : tokopedia success)
-    await discountBasicInfoPage.createBasicInfoTokopedia2(promotion_data2);
+    await discountBasicInfoPage.createBasicInfoTokopedia(promotion_data2);
     // complete add product tokped a, b complete the setup and lanjutkan
     await discountAddProductPage.addProductsTokpedComplete2Partial(product1,product2);
     // verify preview page and click lanjutkan & back to page list view
@@ -838,8 +838,8 @@ test.skip('Discount - Create tokopedia discount partial success ( tags: @melaka-
 test.skip('Discount - Create shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product3 ={product_name:'', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -854,13 +854,13 @@ test.skip('Discount - Create shopee discount partial success ( tags: @melaka-cre
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee partial success)
-    await discountBasicInfoPage.createBasicInfoShopee1(promotion_data);
+    await discountBasicInfoPage.createBasicInfoShopee(promotion_data);
     // complete add product shopee a , b , c and setup save as draft
     await discountAddProductPage.addProductsShopeeComplete1(product1, product2, product3);
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan (discount name : shopee success)
-    await discountBasicInfoPage.createBasicInfoShopee2(promotion_data2);
+    await discountBasicInfoPage.createBasicInfoShopee(promotion_data2);
     // complete add product shopee a, b complete the setup and lanjutkan
     await discountAddProductPage.addProductsShopeeComplete2Partial(product1,product2);
     // verify preview page and click lanjutkan & back to page list view
@@ -875,8 +875,8 @@ test.skip('Discount - Create shopee discount partial success ( tags: @melaka-cre
 
 test.skip('Discount - Create tokped & shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>  
 {
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
-    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:['Tokopedia','Shopee'], promotion_type:'Diskon', promotion_status:''}
+    const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:['Tokopedia','Shopee'], promotion_type:'Diskon', promotion_status:''}
     const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
@@ -894,13 +894,13 @@ test.skip('Discount - Create tokped & shopee discount partial success ( tags: @m
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi partial success)
-    await discountBasicInfoPage.createBasicInfoMulti1(promotion_data);
+    await discountBasicInfoPage.createBasicInfoMulti(promotion_data);
     // complete add product tokped & shopee a , b , c and setup save as draft
     await discountAddProductPage.addProductsMultiComplete1(product1_tokped, product1_shopee, product2_tokped, product2_shopee, product3_tokped, product3_shopee);
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan (discount name : multi success)
-    await discountBasicInfoPage.addProductsMultiomplete2(promotion_data2);
+    await discountBasicInfoPage.createBasicInfoMulti(promotion_data2);
     // complete add product tokped & shopee a, b complete the setup and lanjutkan
     await discountAddProductPage.addProductsMultiComplete2Partial(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify popup and click lanjutkan & back to page view
