@@ -15,6 +15,8 @@ test.beforeEach(async({page}, testInfo)=>
     voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
     voucherAddProductPage = saasDashboard.getVoucherAddProductPage();
     voucherPreviewPage = saasDashboard.getVoucherPreviewPage();
+    detailPromoLaporan = saasDashboard.getDetailPromotionLaporan();
+    detailPromoProduct = saasDashboard.getDetailPromotionProduct();
 });
 
 test.skip('Voucher - Create new shop voucher with discount by percentage and set amount for maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
@@ -36,7 +38,15 @@ test.skip('Voucher - Create new shop voucher with discount by percentage and set
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -61,6 +71,14 @@ test.skip('Voucher - Create new shop voucher with discount by percentage and no 
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -84,7 +102,15 @@ test.skip('Voucher - Create new shop voucher with discount & by fix amount ( tag
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionVoucherDiscountFixAmount(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -108,7 +134,15 @@ test.skip('Voucher - Create new shop voucher with coins cashback by percentage a
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionVoucherCashback(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -132,7 +166,15 @@ test.skip('Voucher - Create new shop voucher with coins cashback by percentage a
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionVoucherCashback(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -156,7 +198,15 @@ test.skip('Voucher - Create new shop voucher with display voucher early ( tags: 
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDisplayVoucherEarly(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionVoucherCashback(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -180,7 +230,15 @@ test.skip('Voucher - Create new shop voucher with general display voucher page (
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopWithGeneralDisplayVoucherPage(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -204,7 +262,15 @@ test.skip('Voucher - Create new shop voucher with private display voucher page (
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -227,10 +293,18 @@ test.skip('Voucher - Create new shop voucher with spesific channel display vouch
     await voucherBasicInfoPage.createShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data);
-    // Verify data and status on promotion list page & 
+    // Verify data and status on promotion list page &
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -254,17 +328,13 @@ test.skip('Voucher - Create new shop voucher with same voucher code ( tags: @mel
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
-    // Verify data on promotion list page
-    await promotionPage.verifyErrorDuplicateVoucherCode(shop_voucher_data)
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(shop_voucher_data);;
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
 test.skip('Voucher - Create new product voucher with discount by percentage and set amount for maximum discount price ( tags: @melaka-create-voucher-trx )', async ({page})=>
@@ -290,7 +360,15 @@ test.skip('Voucher - Create new product voucher with discount by percentage and 
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -318,7 +396,15 @@ test.skip('Voucher - Create new product voucher with discount by percentage and 
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -346,7 +432,15 @@ test.skip('Voucher - Create new product voucher with discount & by fix amount ( 
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionVoucherDiscountFixAmount(product_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -374,7 +468,15 @@ test.skip('Voucher - Create new product voucher with coins cashback by percentag
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionVoucherCashback(product_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -402,7 +504,15 @@ test.skip('Voucher - Create new product voucher with coins cashback by percentag
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionVoucherCashback(product_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -430,7 +540,15 @@ test.skip('Voucher - Create new product voucher with display voucher early ( tag
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithDisplayVoucherEarly(product_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionVoucherCashback(product_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -458,7 +576,15 @@ test.skip('Voucher - Create new product voucher with general display voucher pag
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithGeneralDisplayVoucherPage(product_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -486,7 +612,15 @@ test.skip('Voucher - Create new product voucher with private display voucher pag
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithPrivateDisplayVoucherPage(product_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -514,7 +648,15 @@ test.skip('Voucher - Create new product voucher with spesific channel display vo
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithSpesificChannelDislpayVoucherPage(product_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });

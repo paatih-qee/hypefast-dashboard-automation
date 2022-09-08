@@ -88,7 +88,7 @@ async verifySinglePromotionDataWithStatus(promotion_data, status) {
     await expect(await promotion_data.promotion_name).toContainText(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0"));
     await expect(await promotion_data.promotion_start_time).toContainText(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=0"));
     await expect(await promotion_data.promotion_end_time).toContainText(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0"));
-    await expect(status).toHaveText(this.page.locator(this.promotion_list_status_promosi_text+">> nth=0"));    
+    await expect(status).toHaveText(this.page.locator(this.promotion_list_status_promosi_text+">> nth=0"));
 }
 
 async verifyPromotionStatusAlreadyChangedAndGoneFromList(promotion_data) {
@@ -185,6 +185,10 @@ async deleteShopeeFromMultiMarketplacePromotion(promotion_name) {
 
 async filterDraftStatus() {
     await this.page.click(this.draft_status_chips);
+}
+
+async clickLihatDetail() {
+    await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0");
 }
 
 async clickResetButton() {
@@ -294,17 +298,6 @@ async searchAndDraftDetail () {
     // search
     // click lihat detail on selected project
 }
-
-// async validatePromotionCard(promotion,index) {
-
-//     index = searchPromotionIndex(promotion.name)
-//     await expect(this.page.locator(this.toko_online_txt.nth(0))).toHaveText('Shopee');
-//     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
-//     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-//     await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
-//     await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
-//     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
-// }
 
 async searchPromotionIndex(promotion_name) {
     // index

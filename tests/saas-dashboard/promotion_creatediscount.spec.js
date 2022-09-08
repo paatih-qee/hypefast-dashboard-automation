@@ -35,13 +35,21 @@ test.skip('Discount - Create tokopedia discount with discount nominal ( tags: @m
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductTokopediaDiscountNominal(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // verify promotion detail on promotion list page
-    await promotionPage.verifySinglePromotionData(promotion_data)
+    await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion()
 });
@@ -63,13 +71,21 @@ test.skip('Discount - Create tokopedia discount with discount percentage ( tags:
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia with discount percentage and klik lanjutkan
     await discountAddProductPage.addProductTokopediaDiscountPercentage(product1, product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -91,13 +107,21 @@ test.skip('Discount - Create shopee discount with discount nominal ( tags: @mela
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add shopee with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductShopeeDiscountNominal(product1, product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -119,13 +143,21 @@ test.skip('Discount - Create shopee discount with discount percentage ( tags: @m
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add shopee with discount percentage and klik lanjutkan
     await discountAddProductPage.addProductShopeeDiscountPercentage(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -149,15 +181,31 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal ( ta
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add shopee with discount nominal and klik lanjutkan
-    await discountAddProductPage.addProductMultiDiscountNominal(product1_tokped,product1_shopee, product2_tokped, product2_shopee);
+    await discountAddProductPage.addProductMultiDiscountNominal(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // verify promotion detail for multi
     await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete tokped from list
     await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete the other marketplace from bundle
     await promotionPage.deleteSinglePromotion();
 });
@@ -181,13 +229,21 @@ test.skip('Discount - Create tokped & shopee discount with discount percentage (
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add shopee with discount percentage and klik lanjutkan
     await discountAddProductPage.addProductMultiDiscountPercentage(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // verify promotion detail for multi
     await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete tokped from list
     await promotionPage.deleteShopeeFromMultiMarketplacePromotion(promotion_data);
     // delete the other marketplace from bundle
@@ -211,13 +267,21 @@ test.skip('Discount - Create tokopedia discount with discount nominal single set
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductTokpedSingleSetting(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -239,13 +303,21 @@ test.skip('Discount - Create shopee discount with discount nominal single settin
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add tokopedia with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductShopeeSingleSetting(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -269,15 +341,31 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal sing
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokopedia with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductMultiSingleSetting(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // verify promotion detail for multi
     await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete tokped from list
     await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete the other marketplace from bundle
     await promotionPage.deleteSinglePromotion();
 });
@@ -300,13 +388,21 @@ test.skip('Discount - Create tokopedia discount - add and remove product ( tags:
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete tokopedia and remove product then click lanjutkan
     await discountAddProductPage.addProductAddAndRemoveTokpedComplete(product1,product2,product3);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2, product3);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -329,13 +425,21 @@ test.skip('Discount - Create shopee discount - add and remove product ( tags: @m
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete shopee and remove product then click lanjutkan
     await discountAddProductPage.addProductAddAndRemoveShopeeComplete(product1, product2, product3);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2, product3);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -361,14 +465,33 @@ test.skip('Discount - Create tokped & shopee discount - add and remove product (
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete shopee add tokopedia and remove product then click lanjutkan
     await discountAddProductPage.addProductAddAndRemoveMultiComplete(product1_tokped, product1_shopee, product2_tokped, product2_shopee, product3_tokped, product3_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
-    // search selected promotion, click lihat detail
-    // verify promotion detail
-    // search selected promotion, click delete
+    // verify promotion detail for multi
+    await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped, product3_tokped);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
+    // delete tokped from list
+    await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee, product3_shopee);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
+    // delete the other marketplace from bundle
+    await promotionPage.deleteSinglePromotion();
 });
 
 test.skip('Discount - Create tokopedia discount with discount nominal & no limit stock ( tags: @melaka-create-discount-trx )', async ({page})=>
@@ -388,13 +511,21 @@ test.skip('Discount - Create tokopedia discount with discount nominal & no limit
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia with bulk setting discount nominal and no limit stock then click lanjutkan
     await discountAddProductPage.addProductTokpedBulkSettingNominalNoLimit(product1, product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -416,13 +547,21 @@ test.skip('Discount - Create tokopedia discount with discount percentage & no li
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia with bulk setting discount percentage and no limit stock then click lanjutkan
     await discountAddProductPage.addProductTokpedBulkSettingPercentageNoLimit(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -444,13 +583,21 @@ test.skip('Discount - Create shopee discount with discount nominal & no limit st
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add shopee with bulk setting discount nominal and no limit stock then click lanjutkan
     await discountAddProductPage.addProductShopeeBulkSettingNominalNoLimit(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -472,13 +619,21 @@ test.skip('Discount - Create shopee discount with discount percentage & no limit
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add shopee with bulk setting discount percentage and no limit stock then click lanjutkan
     await discountAddProductPage.addProductShopeeBulkSettingPercentageNoLimit(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -502,15 +657,31 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal & no
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokopedia & shopee with bulk setting discount nominal and no limit stock then click lanjutkan
     await discountAddProductPage.addProductMultiBulkSettingNominalNoLimit(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // verify promotion detail for multi
     await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete tokped from list
     await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete the other marketplace from bundle
     await promotionPage.deleteSinglePromotion();
 });
@@ -523,7 +694,7 @@ test.skip('Discount - Create tokped & shopee discount with discount percentage &
     const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -534,15 +705,31 @@ test.skip('Discount - Create tokped & shopee discount with discount percentage &
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokopedia & shopee with bulk setting discount percentage and no limit stock then click lanjutkan
     await discountAddProductPage.addProductMultiBulkSettingPercentageNoLimit(product1_tokped, product1_shopee, product2_tokped,product2_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     // verify promotion detail for multi
     await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete tokped from list
     await promotionPage.deleteShopeeFromMultiMarketplacePromotion(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete the other marketplace from bundle
     await promotionPage.deleteSinglePromotion();
 });
@@ -564,13 +751,21 @@ test.skip('Discount - Create tokopedia discount setting with bulk then change th
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia setting with bulk then change the value with single setting
     await discountAddProductPage.addProductTokpedBulkChangeBySingle(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -592,13 +787,21 @@ test.skip('Discount - Create tokopedia discount with single setting, then change
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia with single setting, then change with bulk setting
     await discountAddProductPage.addProductTokpedSingleSettingChangeByBulk(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -620,13 +823,21 @@ test.skip('Discount - Create shopee discount setting with bulk then change the v
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add shopee setting with bulk then change the value with single setting
     await discountAddProductPage.addProductShopeeBulkChangeBySingle(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -648,13 +859,21 @@ test.skip('Discount - Create shopee discount with single setting, then change wi
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add shopee with single setting, then change with bulk setting
     await discountAddProductPage.addProductShopeeSingleSettingChangeByBulk(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount();
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -678,15 +897,31 @@ test.skip('Discount - Create tokped & shopee discount setting with bulk then cha
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokopedia & shopee setting with bulk then change the value with single setting
     await discountAddProductPage.addProductMultiBulkChangeBySingle(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     /// verify promotion detail for multi
     await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete tokped from list
     await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete the other marketplace from bundle
     await promotionPage.deleteSinglePromotion();
 });
@@ -710,15 +945,31 @@ test.skip('Discount - Create tokped & shopee single setting, then change with bu
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // Complete add tokopedia & shopee single setting, then change with bulk setting
     await discountAddProductPage.addProductMultiSingleSettingChangeByBulk(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
     /// verify promotion detail for multi
     await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete tokped from list
     await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete the other marketplace from bundle
     await promotionPage.deleteSinglePromotion();
 });
@@ -797,9 +1048,9 @@ test.skip('Discount - Create shopee discount - failed ( tags: @melaka-create-dis
     await discountPreviewPage.completeShopee1(promotion_data);
     // verify email for failed creation discount
     // verify promotion detail promotion data 2
-    await promotionPage.verifySinglePromotionData(promotion_data2);
+    await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion();    
+    await promotionPage.deleteSinglePromotion();
 });
 
 test.skip('Discount - Create tokped & shopee discount - failed ( tags: @melaka-create-discount-trx )', async ({page})=>
@@ -881,12 +1132,28 @@ test.skip('Discount - Create tokopedia discount partial success ( tags: @melaka-
     // verify email for partial success creation discount
     // verify promotion detail promotion data
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product3);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion();    
+    await promotionPage.deleteSinglePromotion();
     // verify promotion detail promotion data 2
     await promotionPage.verifySinglePromotionData(promotion_data2);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data2);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1,product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion();    
+    await promotionPage.deleteSinglePromotion();
 });
 
 test.skip('Discount - Create shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
@@ -897,7 +1164,7 @@ test.skip('Discount - Create shopee discount partial success ( tags: @melaka-cre
     const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product3 = {product_name:'Produk C', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -925,15 +1192,31 @@ test.skip('Discount - Create shopee discount partial success ( tags: @melaka-cre
     // verify email for partial success creation discount
     // verify promotion detail promotion data
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product3);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion();    
+    await promotionPage.deleteSinglePromotion();
     // verify promotion detail promotion data 2
     await promotionPage.verifySinglePromotionData(promotion_data2);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data2);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1,product2);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion();   
+    await promotionPage.deleteSinglePromotion();
 });
 
-test.skip('Discount - Create tokped & shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>  
+test.skip('Discount - Create tokped & shopee discount partial success ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:['Tokopedia','Shopee'], promotion_type:'Diskon', promotion_status:''}
     const promotion_data2 = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:['Tokopedia','Shopee'], promotion_type:'Diskon', promotion_status:''}
@@ -971,14 +1254,46 @@ test.skip('Discount - Create tokped & shopee discount partial success ( tags: @m
     // verify email for partial success creation discount
     // verify promotion detail for multi
     await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_tokped,product2_tokped);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete tokped from list
     await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_shopee,product2_shopee);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete the other marketplace from bundle
     await promotionPage.deleteSinglePromotion();
     // verify promotion detail for multi
     await promotionPage.verifyMultiplePromotionData(promotion_data2);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data2);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_tokped,product2_tokped);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete tokped from list
     await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data2);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1_shopee,product2_shopee);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // delete the other marketplace from bundle
     await promotionPage.deleteSinglePromotion();
 });
@@ -992,7 +1307,7 @@ test.skip('Discount - Create tokopedia discount with variant and then deactive v
     const varian2_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
     const varian3_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
     const varian4_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
-    
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -1003,7 +1318,7 @@ test.skip('Discount - Create tokopedia discount with variant and then deactive v
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia with variant
     await discountAddProductPage.addProductTokpedVariant(product1);
     // deactive some of variant
@@ -1012,6 +1327,14 @@ test.skip('Discount - Create tokopedia discount with variant and then deactive v
     await discountPreviewPage.previewTokpedWithVariant(promotion_data);
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -1025,7 +1348,7 @@ test.skip('Discount - Create tokopedia discount with variant and then delete var
     const varian2_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
     const varian3_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
     const varian4_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'5', product_nominal_discount:'10000',product_limit_transaction:'10', product_status:true}
-    
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -1036,7 +1359,7 @@ test.skip('Discount - Create tokopedia discount with variant and then delete var
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data); 
+    await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia with variant
     await discountAddProductPage.addProductTokpedVariant(product1);
     // deactive some of variant
@@ -1045,6 +1368,14 @@ test.skip('Discount - Create tokopedia discount with variant and then delete var
     await discountPreviewPage.previewTokpedWithVariant();
     /// verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyProductDicountInList(product1);
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion();
 });
@@ -1066,7 +1397,7 @@ test.skip('Discount - Create tokopedia discount for ended cases ( tags: @melaka-
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createForEndedBasicInfoTokopedia(promotion_data); 
+    await discountBasicInfoPage.createForEndedBasicInfoTokopedia(promotion_data);
     // Complete add tokopedia with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductTokopediaDiscountNominal(product1,product2);
     // verify popup and click lanjutkan & back to page view
@@ -1092,7 +1423,7 @@ test.skip('Discount - Create shopee discount for ended cases ( tags: @melaka-cre
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createForEndedBasicInfoMulti(promotion_data); 
+    await discountBasicInfoPage.createForEndedBasicInfoMulti(promotion_data);
     // Complete add shopee with discount percentage and klik lanjutkan
     await discountAddProductPage.addProductShopeeDiscountPercentage(product1,product2);
     // verify popup and click lanjutkan & back to page view
@@ -1120,7 +1451,7 @@ test.skip('Discount - Create tokped & shopee for ended cases( tags: @melaka-crea
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createForEndedBasicInfoMulti(promotion_data); 
+    await discountBasicInfoPage.createForEndedBasicInfoMulti(promotion_data);
     // Complete add shopee with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductMultiDiscountNominal(product1_tokped,product1_shopee, product2_tokped, product2_shopee);
     // verify popup and click lanjutkan & back to page view

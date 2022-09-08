@@ -166,7 +166,7 @@ async viewDetailVoucherDiscountPercentage(promotion_data){
     // verify detail promotion page
     await this.verifyDetailPromotionPageFromLihatDetail();
     // verify detail promotion voucher (Voucher Toko | Voucher Produk)
-    await this.viewDetailPromotionVoucherBasicInfo(promotion_data, promotion_voucher_type);
+    await this.viewDetailPromotionVoucherBasicInfo(await promotion_data);
     // Pengaturan Reward - row 1 (Tipe Diskon, Tipe Reward, Presentase Diskon)
     await expect(this.page.locator(this.tipe_voucher_label)).toContainText("Tipe Voucher");
     await expect(this.page.locator(this.tipe_voucher_value)).toContainText(await promotion_data.voucher_type);
@@ -183,11 +183,11 @@ async viewDetailVoucherDiscountPercentage(promotion_data){
     await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.usage_quantity);
 }
 
-async viewDetailPromotionVoucherDiscountNominal(promotion_data){
+async viewDetailPromotionVoucherDiscountFixAmount(promotion_data){
     // verify detail promotion page
     await this.verifyDetailPromotionPageFromLihatDetail();
     // verify detail promotion voucher (Voucher Toko | Voucher Produk)
-    await this.viewDetailPromotionVoucherBasicInfo(promotion_data, promotion_voucher_type);
+    await this.viewDetailPromotionVoucherBasicInfo(await promotion_data);
     // Pengaturan Reward - row 1 (Tipe Diskon, Tipe Reward, Presentase Diskon)
     await expect(this.page.locator(this.tipe_voucher_label)).toContainText("Tipe Voucher");
     await expect(this.page.locator(this.tipe_voucher_value)).toContainText(await promotion_data.voucher_type);
@@ -202,11 +202,11 @@ async viewDetailPromotionVoucherDiscountNominal(promotion_data){
     await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.usage_quantity);
 }
 
-async viewDetailPromotionVoucherCashback(promotion_data, promotion_voucher_type){
+async viewDetailPromotionVoucherCashback(promotion_data){
     // verify detail promotion page
     await this.verifyDetailPromotionPageFromLihatDetail();
     // verify detail promotion voucher (Voucher Toko | Voucher Produk)
-    await this.viewDetailPromotionVoucherBasicInfo(promotion_data, promotion_voucher_type);
+    await this.viewDetailPromotionVoucherBasicInfo(await promotion_data);
     // Pengaturan Reward - row 1 (Nama Voucher, Kode Voucher, Pengaturan Tampilan)
     await expect(this.page.locator(this.tipe_voucher_label)).toContainText("Tipe Voucher");
     await expect(this.page.locator(this.tipe_voucher_value)).toContainText(await promotion_data.voucher_type);
