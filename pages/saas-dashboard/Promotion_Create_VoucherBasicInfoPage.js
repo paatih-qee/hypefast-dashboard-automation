@@ -19,6 +19,17 @@ constructor(page) {
     this.pengaturan_tampilan_voucher_channel_spesifik_radio_btn = '[data-testid="create-voucher-basic-info__radio-button__spesific-channel-display-voucher"]';
     this.channel_spesifik_shopee_live_checkbox = '[data-testid="create-voucher-basic-info__checkbox__shopee-live"]';
     this.channel_spesifik_shopee_feed_checkbox = '[data-testid="create-voucher-basic-info__checkbox__shopee-feed"]';
+    this.pengaturan_tampilan_voucher_umum_icon= '[data-testid="create-voucher-basic-info__icon__general-voucher-display-setting"]';
+    this.pengaturan_tampilan_voucher_privat_icon= '[data-testid="create-voucher-basic-info__icon__private-voucher-display-setting"]';
+    // this.tipe_voucher_cashback_koin_icon= '[data-testid="create-voucher-basic-info__icon__voucher-type-coins-cashback"]';
+    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_icon= '[data-testid="create-voucher-basic-info__icon__spesific-channel-shopee-feed-voucher-display-setting"]';
+    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_live_icon= '[data-testid="create-voucher-basic-info__icon__spesific-channel-shopee-live-voucher-display-setting"]';
+    this.pengaturan_tampilan_voucher_umum_icon_description= '[data-testid="create-voucher-basic-info__icon__general-description-voucher-display-setting"]';
+    this.pengaturan_tampilan_voucher_privat_icon_description= '[data-testid="create-voucher-basic-info__icon__private-description-voucher-display-setting"]';
+    // this.tipe_voucher_cashback_koin_icon_description= '[data-testid="create-voucher-basic-info__icon__voucher-type-coins-cashback-description"]';
+
+    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_description= '[data-testid="create-voucher-basic-info__icon__spesific-channel-shopee-feed-description-voucher-display-setting"]';
+    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_live_description= '[data-testid="create-voucher-basic-info__icon__spesific-channel-shopee-live-description-voucher-display-setting"]';
     this.waktu_mulai_datepicker = '[data-testid="create-voucher-basic-info__datepicker__start-time"]';
     this.waktu_berakhir_datepicker = '[data-testid="create-voucher-basic-info__datepicker__end-time"]';
     this.tampilkan_voucher_lebih_awal_radio_button = '[data-testid="create-voucher-basic-info__radio-button__display-voucher-early"]';
@@ -96,9 +107,9 @@ async createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPri
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(170, '09:00'));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(171, '12:00'));
     // Get period time value
     shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -804,6 +815,51 @@ async verifyProcessingSaveAsDraftErrorWhenOnlineShopAndVoucherNameIsEmpty() {
     await expect(this.page.locator(this.snackbar_error)).toContainText('Isi Toko Online dan Nama Voucher untuk simpan promosi sebagai draft.');   
 }
 
+async verifyTooltipOnSettingDisplayVoucher() {
+    // Verify general setting display voucher tooltip
+    await this.page.click(this.pengaturan_tampilan_voucher_umum_icon);
+    expect(pengaturan_tampilan_voucher_umum_icon_description).toContainText('Voucher ditampilkan untuk semua pengunjung tokomu.');
+    // Verify private setting display voucher tooltip
+    await this.page.click(this.pengaturan_tampilan_voucher_privat_icon);
+    expect(pengaturan_tampilan_voucher_privat_icon_description).toContainText('Voucher tidak ditampilkan di toko, hanya dibagikan melalui kode voucher.');
+    // Verify spesific channel shopee feed setting display voucher tooltip
+    await this.page.click(this.pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_icon);
+    expect(pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_description).toContainText('Kamu dapat menampilkan voucher ini ketika streaming di Shopee Live');
+    // Verify spesific channel shopee live setting display voucher tooltip
+    await this.page.click(this.pengaturan_tampilan_voucher_spesifik_channel_shopee_live_icon);
+    expect(pengaturan_tampilan_voucher_spesifik_channel_shopee_live_description).toContainText('Kamu dapat memilih untuk menampilkan Voucher saat meng-upload video.');
+    // Verify coins cashback tooltip
+    await this.page.click(this.tipe_voucher_cashback_koin_icon);
+    expect(tipe_voucher_cashback_koin_icon_description).toContainText('Pembeli yang menggunakan voucher Koin Cashback akan mendapatkan Koin Shopee. Biaya koin akan ditanggung oleh Penjual.');
+}
+
+async createShopVoucherForEndedStatus(shop_voucher_data) {
+    await expect(this.page.locator(this.header_buat_voucher_toko_baru_txt)).toHaveText('Buat Voucher Toko Baru');
+    // Input rincian dasar
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_dropdownlist);
+    await this.page.fill(this.nama_voucher_field, await shop_voucher_data.promotion_name);
+    await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
+    await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(0, 45));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
+    // Get period time value
+    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Input pengaturan reward
+    // Choose tipe voucher and choose tipe reward as jumlah pasti
+    await this.page.click(this.tipe_voucher_diskon);
+    await this.page.click(this.tipe_reward_dropdown);
+    await this.page.click(this.jumlah_pasti_dropdown_list);
+    await this.page.fill(this.nominal_reward_field, await shop_voucher_data.nominal_reward);
+    // Input minimum pembelian and usage quantity
+    await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
+    await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
+    await this.page.click(this.lanjutkan_btn);
+}
+
 async setDateAndTime(date, time='') {
     // set date
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -817,8 +873,36 @@ async setDateAndTime(date, time='') {
     // set time
     const set_time = time == "" ? "" : ` - ${time}`;
     // set date and time format
+    const set_date_time = `${set_date}${setTime}`;
+    return set_date_time
+}
+
+async setDateAndTimeNew(date, time='') {
+    // set date
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const start_date = new Date();
+    start_date.setDate(start_date.getDate() + date);
+    const dd = String(start_date.getDate()).padStart(1, '0');
+    const mm = String(start_date.getMonth() + 1).padStart(1, '0');
+    const month_name = monthNames[start_date.getMonth()];
+    const yyyy = start_date.getFullYear();
+    const set_date = `${dd} ${month_name} ${yyyy}`;
+    // set time
+    const set_time = time == "" ? "" : ` - ${await this.setTime(time)}`;
+    // set date and time format
     const set_date_time = `${set_date}${set_time}`;
     return set_date_time
+}
+
+async setTime(minutes) {
+    var currentTime = new Date();
+    var Time = currentTime.setTime(currentTime.getTime() + (60000 * minutes));
+    var date = new Date(Time);
+    var hours = date.getHours();
+    var minutes = "0" + date.getMinutes();
+    var seconds = "0" + date.getSeconds();
+    var formattedTime = hours + ':' + minutes.substr(-2);
+    return formattedTime
 }
 
 }

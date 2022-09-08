@@ -260,3 +260,18 @@ test.skip('Voucher - Verify processing save as draft error when online shop and 
     // Verify processing save as draft error when online shop and voucher name is empty
     await voucherBasicInfoPage.verifyProcessingSaveAsDraftErrorWhenOnlineShopAndVoucherNameIsEmpty();
 });
+
+test.skip('Voucher - Verify tooltip on setting display voucher ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Verify processing save as draft error when online shop and voucher name is empty
+    await voucherBasicInfoPage.verifyTooltipOnSettingDisplayVoucher();
+});

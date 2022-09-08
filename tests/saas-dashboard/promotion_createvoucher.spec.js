@@ -253,12 +253,16 @@ test.skip('Voucher - Create new shop voucher with same voucher code ( tags: @mel
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    await promotionPage.verifyErrorDuplicateVoucherCode(shop_voucher_data)
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);;
 });
