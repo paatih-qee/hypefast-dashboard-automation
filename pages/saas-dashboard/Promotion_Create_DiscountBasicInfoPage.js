@@ -220,6 +220,52 @@ async validateBasicInfoMulti() {
     await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('2 toko online terpilih');
 }
 
+async createForEndedBasicInfoTokopedia(promotion_data) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await promotion_data.promotion_name);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(0, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(1, '12:00'));
+    //get period value
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
+}
+
+async createForEndedBasicInfoShopee(promotion_data) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await promotion_data.promotion_name);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(0, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(1, '12:00'));
+    //get period value
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
+}
+
+async createForEndedBasicInfoMulti(promotion_data) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await promotion_data.promotion_name);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(0, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(1, '12:00'));
+    //get period value
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
+}
+
 async setDateAndTime(date, time='') {
     // set date
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

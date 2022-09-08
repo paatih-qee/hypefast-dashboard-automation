@@ -40,8 +40,6 @@ test.skip('Discount - Create tokopedia discount with discount nominal ( tags: @m
     await discountAddProductPage.addProductTokopediaDiscountNominal(product1,product2);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount();
-    // search selected promotion
-    await promotionPage.filterDraftStatus();
     // verify promotion detail on promotion list page
     await promotionPage.verifySinglePromotionData(promotion_data)
     // search selected promotion, click delete
@@ -685,9 +683,12 @@ test.skip('Discount - Create tokped & shopee discount setting with bulk then cha
     await discountAddProductPage.addProductMultiBulkChangeBySingle(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
-    // search selected promotion, click lihat detail
-    // verify promotion detail
-    // search selected promotion, click delete
+    /// verify promotion detail for multi
+    await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // delete tokped from list
+    await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data);
+    // delete the other marketplace from bundle
+    await promotionPage.deleteSinglePromotion();
 });
 
 test.skip('Discount - Create tokped & shopee single setting, then change with bulk setting ( tags: @melaka-create-discount-trx )', async ({page})=>
@@ -714,9 +715,12 @@ test.skip('Discount - Create tokped & shopee single setting, then change with bu
     await discountAddProductPage.addProductMultiSingleSettingChangeByBulk(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteMultiDiscount();
-    // search selected promotion, click lihat detail
-    // verify promotion detail
-    // search selected promotion, click delete
+    /// verify promotion detail for multi
+    await promotionPage.verifyMultiplePromotionData(promotion_data);
+    // delete tokped from list
+    await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data);
+    // delete the other marketplace from bundle
+    await promotionPage.deleteSinglePromotion();
 });
 
 test.skip('Discount - Create tokopedia discount - failed( tags: @melaka-create-discount-trx )', async ({page})=>
@@ -1006,9 +1010,10 @@ test.skip('Discount - Create tokopedia discount with variant and then deactive v
     await discountAddProductPage.deactiveVariantAndValidate(product1);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewTokpedWithVariant(promotion_data);
-    // search selected promotion, click lihat detail
     // verify promotion detail
+    await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
+    await promotionPage.deleteSinglePromotion();
 });
 
 test.skip('Discount - Create tokopedia discount with variant and then delete variant ( tags: @melaka-create-discount-trx )', async ({page})=>
@@ -1038,7 +1043,88 @@ test.skip('Discount - Create tokopedia discount with variant and then delete var
     await discountAddProductPage.deleteVariantAndValidate(product1);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewTokpedWithVariant();
-    // search selected promotion, click lihat detail
-    // verify promotion detail
+    /// verify promotion detail
+    await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
+    await promotionPage.deleteSinglePromotion();
+});
+
+test.skip('Discount - Create tokopedia discount for ended cases ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const promotion_data = {promotion_name:'Diskon tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokopedia discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createForEndedBasicInfoTokopedia(promotion_data); 
+    // Complete add tokopedia with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductTokopediaDiscountNominal(product1,product2);
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteTokopediaDiscount();
+    // verify promotion detail on promotion list page
+    await promotionPage.verifySinglePromotionData(promotion_data)
+});
+
+test.skip('Discount - Create shopee discount for ended cases ( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const promotion_data = {promotion_name:'Diskon Shopee for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createForEndedBasicInfoMulti(promotion_data); 
+    // Complete add shopee with discount percentage and klik lanjutkan
+    await discountAddProductPage.addProductShopeeDiscountPercentage(product1,product2);
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteShopeeDiscount();
+    // verify promotion detail
+    await promotionPage.verifySinglePromotionData(promotion_data);
+});
+
+test.skip('Discount - Create tokped & shopee for ended cases( tags: @melaka-create-discount-trx )', async ({page})=>
+{
+    //test data
+    const promotion_data = {promotion_name:'Diskon Multi for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create tokped & shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createForEndedBasicInfoMulti(promotion_data); 
+    // Complete add shopee with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductMultiDiscountNominal(product1_tokped,product1_shopee, product2_tokped, product2_shopee);
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteMultiDiscount();
+    // verify promotion detail for multi
+    await promotionPage.verifyMultiplePromotionData(promotion_data);
 });

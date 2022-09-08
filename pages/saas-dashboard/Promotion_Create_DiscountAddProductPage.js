@@ -303,8 +303,8 @@ async bulkSetDiscountPercentageMulti(product1_tokped, product1_shopee, product2_
     await this.page.click(this.expand_icon);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
     product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
-    product1_shopee.product_promotion_stocka = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
-    product1_shopee.product_nominal_discounta = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    product1_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product1_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
@@ -312,8 +312,8 @@ async bulkSetDiscountPercentageMulti(product1_tokped, product1_shopee, product2_
     await this.page.click(this.expand_icon);
     product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
     product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
-    product2_shopee.product_promotion_stocka2 = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
-    product2_shopee.product_nominal_discounta2 = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    product2_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product2_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
     await this.page.click(this.expand_icon);
 }
 
@@ -338,8 +338,8 @@ async bulkSetDiscountNominal(product1, product2) {
     await this.page.click(this.expand_icon);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
     product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
-    product1_shopee.product_promotion_stocka = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
-    product1_shopee.product_nominal_discounta = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    product1_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product1_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
@@ -347,8 +347,8 @@ async bulkSetDiscountNominal(product1, product2) {
     await this.page.click(this.expand_icon);
     product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
     product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
-    product2_shopee.product_promotion_stocka2 = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
-    product2_shopee.product_nominal_discounta2 = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    product2_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product2_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
     await this.page.click(this.expand_icon);
 }
 
@@ -373,8 +373,8 @@ async bulkSetDiscountNominal(product1, product2) {
     await this.page.click(this.expand_icon);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
     product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
-    product1_shopee.product_promotion_stocka = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
-    product1_shopee.product_nominal_discounta = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    product1_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product1_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
@@ -382,8 +382,8 @@ async bulkSetDiscountNominal(product1, product2) {
     await this.page.click(this.expand_icon);
     product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
     product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
-    product2_shopee.product_promotion_stocka2 = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
-    product2_shopee.product_nominal_discounta2 = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    product2_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product2_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
     await this.page.click(this.expand_icon);
 }
 
@@ -410,8 +410,8 @@ async bulkSetDiscountNominal(product1, product2) {
     product1.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
     product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
-    product1_shopee.product_promotion_stocka = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
-    product1_shopee.product_nominal_discounta = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
+    product1_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
+    product1_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
@@ -1970,7 +1970,6 @@ async getProductVarian(...varian_product){
     for (let i = 0; i < varianNumbers; i++)  {
         product_varian_names.push(await this.page.locator(this.product_varian_name_txt).nth(i).textContent());
     }
-    product_varian_names = ['varian1','varian2']
     for (let x = 0; x < varian_product.length; x++)  {
         let index =  product_varian_names.indexOf(varian_product[x].promotion_name);
         varian_product[x].product_name = await this.page.inputValue(this.expanded_nama_produk_txt+">> nth="+index);
@@ -1989,7 +1988,6 @@ async setProductVarian(...varian_product){
     for (let i = 0; i < varianNumbers; i++)  {
         product_varian_names.push(await this.page.locator(this.product_varian_name_txt).nth(i).textContent());
     }
-    //product_varian_names = ['varian1','varian2']
     for (let x = 0; x < varian_product.length; x++)  {
         let index =  product_varian_names.indexOf(varian_product[x].promotion_name);
         await this.page.fill(this.expanded_nominal_diskon_field+">> nth="+index, varian_product[x].product_nominal_discount);
