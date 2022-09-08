@@ -59,24 +59,30 @@ async previewClickDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async previewCompleteTokopediaDiscount() {
-    //validate tokopedia basic info section
+async previewCompleteTokopediaDiscount(promotion_data) {
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
     //validate tokopedia add product section
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
 
-async previewCompleteShopeeDiscount() {
-    //validate shopee basic info section
+async previewCompleteShopeeDiscount(promotion_data) {
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
     //validate shopee add product section
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
 
-async previewCompleteMultiDiscount() {
-    //validate multi basic info section
+async previewCompleteMultiDiscount(promotion_data) {
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
     //validate multi add product section
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
@@ -237,6 +243,16 @@ async validatePreviewProductListNotFound(product1){
     await this.page.fill(this.keyword_search_field, await product1.product_name);
     await this.page.keyboard.press('Enter');
     //assert list produk show info product not found
+}
+
+async previewTokpedWithVariant(promotion_data) {
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
+    //validate multi add product section
+    await this.page.click(this.lanjutkan_button);
+    await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
+    await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
     
 }
