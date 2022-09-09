@@ -19,28 +19,6 @@ test.beforeEach(async({page}, testInfo)=>
     voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
 });
 
-test.skip('Voucher - Create voucher toko and save to draft status from basic info page then verify the data ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
-{
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewShopVoucher();
-    // Create shop voucher and save to draft from basic info page
-    await voucherBasicInfoPage.createShopVoucherAndSavetoDraftStatus(shop_voucher_data);
-    // Filter draft status on promotion list page
-    await promotionPage.filterDraftStatus()
-    // Verify draft basic info voucher data on promotion list page
-    await promotionPage.verifySinglePromotionData(shop_voucher_data)
-    // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion()
-    
-});
-
 test.skip('Voucher - Validate blank field error on create voucher form page ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
