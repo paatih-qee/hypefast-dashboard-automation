@@ -46,38 +46,38 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     // Get first product list data
     await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
     await this.page.click(this.popup_produk_arrow+">> nth=0");
-    first_product_data.get_popup_first_list_product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
-    first_product_data.get_popup_first_list_sku_number = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
-    first_product_data.get_popup_first_list_product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
-    first_product_data.get_popup_first_list_total_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=0");
-    first_product_data.get_popup_first_list_variant = await this.page.textContent(this.popup_varian_txt+">> nth=0");
+    first_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
+    first_product_data.product_sku = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
+    first_product_data.product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
+    first_product_data.product_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=0");
+    first_product_data.total_variant = await this.page.textContent(this.popup_varian_txt+">> nth=0");
     await this.page.click(this.popup_produk_checkbox+">> nth=0");
     // Get second product list data
     await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
     await this.page.click(this.popup_produk_arrow+">> nth=0");
-    second_product_data.get_popup_second_list_product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
-    second_product_data.get_popup_second_list_sku_number = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
-    second_product_data.get_popup_second_list_product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
-    second_product_data.get_popup_second_list_total_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=0");
-    second_product_data.get_popup_second_list_variant = await this.page.textContent(this.popup_varian_txt+">> nth=0");
+    second_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
+    second_product_data.product_sku = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
+    second_product_data.product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
+    second_product_data.product_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=0");
+    second_product_data.total_variant = await this.page.textContent(this.popup_varian_txt+">> nth=0");
     await this.page.click(this.popup_produk_checkbox+">> nth=0");
     // Click add product button
     await this.page.click(this.pilih_produk_btn);
     // Verify data and total product list after add product
     // Verify first product list data
     await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
-    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(get_popup_first_list_product_name);
-    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(get_popup_first_list_sku_number);
-    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(get_popup_first_list_product_price);
-    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(get_popup_first_list_total_stock);
-    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(get_popup_first_list_variant);
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(product_name);
+    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(product_sku);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(product_price);
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(product_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(total_variant);
     // Verify second product list data
     await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
-    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(get_popup_second_list_product_name);
-    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(get_popup_second_list_sku_number);
-    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(get_popup_second_list_product_price);
-    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(get_popup_second_list_total_stock);
-    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(get_popup_second_list_variant);
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(product_name);
+    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(product_sku);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(product_price);
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(product_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(total_variant);
 }
 
 async addProductInPromotionAndclickContinueButton(first_product_data, second_product_data) {

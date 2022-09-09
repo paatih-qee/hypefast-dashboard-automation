@@ -13,6 +13,8 @@ constructor(page) {
     this.tipe_promosi_diskon_dropdownlist = '[data-testid="promotion__dropdownlist__discount-promotion-type"]';
     this.tipe_promosi_voucher_toko_dropdownlist = '[data-testid="promotion__dropdownlist__shop-voucher-promotion-type"]';
     this.tipe_promosi_voucher_produk_dropdownlist = '[data-testid="promotion__dropdownlist__product-voucher-promotion-type"]';
+    this.waktu_mulai_datepicker = '[data-testid="promotion__datepicker__start-time"]';
+    this.waktu_berakhir_datepicker = '[data-testid="promotion__datepicker__end-time"]';
     this.atur_ulang_filter_base_button_text = '[data-testid="promotion__base_button_text__reset-filter"]';
     this.terapkan_button = '[data-testid="promotion__button__apply"]';
     this.semua_status_chips = '[data-testid="promotion__chips__all-status"]';
@@ -47,6 +49,7 @@ constructor(page) {
     this.number_first_page_text = '[data-testid="promotion__text__number-first-page"]';
     this.number_last_page_text = '[data-testid="promotion__text__number-last-page"]';
     this.jumlah_toko_online_text = '[data-testid="promotion__text__total-marketplace"]'
+    this.lanjutkan_draft_button = '[data-testid="promotion__button__continue-draft"]'
     // Popup delete promotion confirmation
     this.popup_header_hapus_promosi_text = '[data-testid="promotion-popup__text__delete-promotion-popup"]'
     this.popup_hapus_promosi_button = '[data-testid="promotion-popup__button__delete-promotion"]'
@@ -71,17 +74,29 @@ async createNewDiscount() {
     await this.page.click(this.popup_tipe_pilih_dan_lanjutkan_btn);
 }
 
-async filterPromotionListBasedOnOnlineShop(marketplace_name) {
-    await this.page.click(this.toko_online_dropdown);
-    await this.page.locator(`"text='${marketplace_name}'"`).click();
+async verifySinglePromotionData(promotion_data) {
+    await expect(await promotion_data.marketplace_name).toContainText(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0"));
+    await expect(await promotion_data.marketplace_name).toContainText(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=0"));
+    await expect(await promotion_data.promotion_name).toContainText(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0"));
+    await expect(await promotion_data.promotion_start_time).toContainText(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=0"));
+    await expect(await promotion_data.promotion_end_time).toContainText(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0"));
 }
 
-async verifySinglePromotionData(promotion_data) {
-    await expect(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0")).toHaveText(await promotion_data.marketplace_name);
-    await expect(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_type);
-    await expect(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_name);
-    await expect(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_start_time);
-    await expect(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_end_time);
+async verifySinglePromotionDataWithStatus(promotion_data, status) {
+    await expect(await promotion_data.marketplace_name).toContainText(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0"));
+    await expect(await promotion_data.marketplace_name).toContainText(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=0"));
+    await expect(await promotion_data.promotion_name).toContainText(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0"));
+    await expect(await promotion_data.promotion_start_time).toContainText(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=0"));
+    await expect(await promotion_data.promotion_end_time).toContainText(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0"));
+    await expect(status).toHaveText(this.page.locator(this.promotion_list_status_promosi_text+">> nth=0"));
+}
+
+async verifyPromotionStatusAlreadyChangedAndGoneFromList(promotion_data) {
+    await expect(await promotion_data.marketplace_name).not.toContainText(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0"));
+    await expect(await promotion_data.marketplace_name).not.toContainText(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=0"));
+    await expect(await promotion_data.promotion_name).not.toContainText(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0"));
+    await expect(await promotion_data.promotion_start_time).not.toContainText(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=0"));
+    await expect(await promotion_data.promotion_end_time).not.toContainText(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0"));
 }
 
 async deleteSinglePromotion(promotion_name) {
@@ -92,7 +107,33 @@ async deleteSinglePromotion(promotion_name) {
     // Assert snackbar success delete
     // Assert that promotion gone from promotion list
     const get_promotion_name = await this.page.inputValue(this.promotion_list_marketplace_name_text+">> nth=0");
-    expect(get_voucher_online_shop).not.toHaveText(promotion_name);
+    expect(get_promotion_name).not.toHaveText(promotion_name);
+}
+
+async editSinglePromotion() {
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await expect(this.page.locator(this.promotion_list_edit_dropdownItemProps+">> nth=0")).toBeVisible();
+}
+
+async endSinglePromotion() {
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await expect(this.page.locator(this.promotion_list_ended_dropdownItemProps+">> nth=0")).toBeVisible();
+    await this.page.click(this.promotion_list_ended_dropdownItemProps+">> nth=0");
+}
+
+async verifyDeleteButtonNotVisible() {
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await expect(this.page.locator(this.promotion_list_delete_dropdownItemProps+">> nth=0")).not.toBeVisible();
+}
+
+async verifyEndButtonNotVisible() {
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await expect(this.page.locator(this.promotion_list_ended_dropdownItemProps+">> nth=0")).not.toBeVisible();
+}
+
+async verifyPromotionDateUpdatedToCurrentDate() {
+    const end_date = await this.setDate(0);
+    await expect(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0")).toHaveText(end_date);
 }
 
 async verifyMultiplePromotionData(promotion_data) {
@@ -142,22 +183,121 @@ async deleteShopeeFromMultiMarketplacePromotion(promotion_name) {
     expect(get_promotion_marketplace+">> nth=0").toHaveText('Tokopedia');
 }
 
+async filterDraftStatus() {
+    await this.page.click(this.draft_status_chips);
+}
+
+async clickLihatDetail() {
+    await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0");
+}
+
+async clickResetButton() {
+    // Click reset button
+    await this.page.click(this.atur_ulang_filter_base_button_text);
+    // Verify all value back to the default
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveText('Semua');
+    await expect(this.page.locator(this.tipe_promosi_dropdown)).toHaveText('Semua');
+}
+
+async verifyDefaultDateRange() {
+    // Get date
+    const start_date = await this.setDate(0)
+    const end_date = await this.setDate(-30)
+    // Assert datepicker default value
+    await expect(this.page.locator(this.waktu_mulai_datepicker)).toHaveText(start_date);
+    await expect(this.page.locator(this.waktu_berakhir_datepicker)).toHaveText(end_date);
+}
+
+async filterBasedOnPeriodTimeAndverifyListPromotion() {
+    // Define promotion period time
+    const start_time = await this.setDate(170)
+    const end_time = await this.setDate(170)
+    // Input date
+    await this.page.fill(this.waktu_mulai_datepicker, start_time);
+    await this.page.fill(this.waktu_berakhir_datepicker, end_time);
+    // Click apply button
+    await this.page.click(this.terapkan_button);
+    // Assert promotion list after filter based on online shop
+    for (let x = 0; x < promotion_list_start_time_promosi_text.length; x++)  {
+        await expect(this.page.locator(this.promotion_list_start_time_promosi_text).nth(x).textContent()).toHaveText(start_time);
+    }
+}
+
+async filterBasedOnOnOnlineShopAndverifyListPromotion(online_shop) {
+    // Click online shop dropdown
+    await this.page.click(this.toko_online_dropdown);
+    // Select online shop in dropdown list
+    if (online_shop == 'Shopee') {
+        await this.page.click(this.toko_online_shopee_dropdown_list);
+    } else if (online_shop == 'Tokopedia'){
+        await this.page.click(this.toko_online_tokopedia_dropdown_list);
+    }
+    // Click apply button
+    await this.page.click(this.terapkan_button);
+    // Assert promotion list after filter based on online shop
+    for (let x = 0; x < promotion_list_marketplace_name_text.length; x++)  {
+        await expect(this.page.locator(this.promotion_list_marketplace_name_text).nth(x).textContent()).toHaveText(online_shop);
+    }
+}
+
+async filterBasedOnPromotionTypeAndverifyListPromotion(promotion_type) {
+    // Click promotion type dropdown
+    await this.page.click(this.tipe_promosi_dropdown);
+    if (promotion_type == 'Diskon') {
+        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
+    } else if (promotion_type == 'Voucher Toko'){
+        await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
+    } else if (promotion_type == 'Voucher Produk'){
+        await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
+    }
+    // Click apply button
+    await this.page.click(this.terapkan_button);
+    // Assert promotion list after filter based on promotion type
+    for (let x = 0; x < promotion_list_status_promosi_text.length; x++)  {
+        await expect(this.page.locator(this.promotion_list_status_promosi_text).nth(x).textContent()).toHaveText(status);
+    }
+}
+
+async filterBasedOnStatusAndverifyListPromotion(status) {
+    // Click filter status
+    if (status == 'Semua') {
+        await this.page.click(this.semua_status_chips);
+    } else if (status == 'Dalam Proses'){
+        await this.page.click(this.dalam_proses_status_chips);
+    } else if (status == 'Dijadwalkan'){
+        await this.page.click(this.sedang_berlangsung_status_chips);
+    } else if (status == 'Sedang Berlangsung'){
+        await this.page.click(this.sedang_berlangsung_status_chips);
+    } else if (status == 'Selesai'){
+        await this.page.click(this.selesai_status_chips);
+    } else if (status == 'Draft'){
+        await this.page.click(this.draft_status_chips);
+    }
+    // Click apply button
+    await this.page.click(this.terapkan_button);
+    // Assert promotion list after filter based on promotion status
+    for (let x = 0; x < promotion_list_status_promosi_text.length; x++)  {
+        await expect(this.page.locator(this.promotion_list_status_promosi_text).nth(x).textContent()).toHaveText(status);
+    }
+}
+
+async setDate(date) {
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const start_date = new Date();
+    start_date.setDate(start_date.getDate() - date);
+    const dd = String(start_date.getDate()).padStart(1, '0');
+    const mm = String(start_date.getMonth() + 1).padStart(1, '0');
+    const month_name = monthNames[start_date.getMonth()];
+    const yyyy = start_date.getFullYear();
+    const set_date = `${dd} ${month_name} ${yyyy}`;
+    return set_date
+}
+
 async searchAndDraftDetail () {
     // input keyword
     // search
     // click lihat detail on selected project
 }
-
-// async validatePromotionCard(promotion,index) {
-
-//     index = searchPromotionIndex(promotion.name)
-//     await expect(this.page.locator(this.toko_online_txt.nth(0))).toHaveText('Shopee');
-//     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.shop_voucher_name);
-//     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
-//     await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
-//     await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
-//     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).toHaveText('-');
-// }
 
 async searchPromotionIndex(promotion_name) {
     // index

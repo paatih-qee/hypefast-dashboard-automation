@@ -15,6 +15,8 @@ const {MailtrapPage} = require('../../helper/MailtrapPage');
 const {DiscountBasicInfoPage} = require('./Promotion_Create_DiscountBasicInfoPage');
 const {DiscountAddProductPage} = require('./Promotion_Create_DiscountAddProductPage');
 const {DiscountPreviewPage} = require('./Promotion_Create_DiscountPreviewPage');
+const {DetailPromotion_LaporanPage} = require('./DetailPromotion_LaporanPage');
+const {DetailPromotion_ProductUnderPromotionPage} = require('./DetailPromotion_ProductUnderPromotionPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -28,14 +30,16 @@ constructor(page) {
     this.homePage = new HomePage(this.page);
     this.forgotPasswordPage = new ForgotPasswordPage(this.page);
     this.resetPasswordPage = new ResetPasswordPage(this.page);
-    this.mailtrapPage = new MailtrapPage(this.page)
-    this.promotionPage = new PromotionPage(this.page)
-    this.voucherBasicInfoPage = new VoucherBasicInfoPage(this.page)
-    this.voucherAddProductPage = new VoucherAddProductPage(this.page)
-    this.voucherPreviewPage = new VoucherPreviewPage(this.page)
-    this.discountBasicInfo = new DiscountBasicInfoPage(this.page)
-    this.discountAddProduct = new DiscountAddProductPage(this.page)
-    this.discountPreview = new DiscountPreviewPage(this.page)
+    this.mailtrapPage = new MailtrapPage(this.page);
+    this.promotionPage = new PromotionPage(this.page);
+    this.voucherBasicInfoPage = new VoucherBasicInfoPage(this.page);
+    this.voucherAddProductPage = new VoucherAddProductPage(this.page);
+    this.voucherPreviewPage = new VoucherPreviewPage(this.page);
+    this.discountBasicInfo = new DiscountBasicInfoPage(this.page);
+    this.discountAddProduct = new DiscountAddProductPage(this.page);
+    this.discountPreview = new DiscountPreviewPage(this.page);
+    this.detailPromotionLaporan = new DetailPromotion_LaporanPage(this.page);
+    this.detailPromotionProduct = new DetailPromotion_ProductUnderPromotionPage(this.page);
 }
 
 getLandingPage(){
@@ -104,6 +108,14 @@ getDiscountAddProductPage(){
 
 getDiscountPreviewPage(){
     return this.discountPreview;
+}
+
+getDetailPromotionLaporan(){
+    return this.detailPromotionLaporan;
+}
+
+getDetailPromotionProduct(){
+    return this.detailPromotionProduct;
 }
 
 }

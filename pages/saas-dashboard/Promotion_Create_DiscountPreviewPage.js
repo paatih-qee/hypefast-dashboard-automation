@@ -47,87 +47,212 @@ constructor(page) {
     this.popup_create_process_buat_promosi_baru_button = '[data-testid="create-discount-preview__button__create-new-promotion"]';
 }
     
+async previewBasicInfoProgressBar() {
+    await this.page.click(this.isi_informasi_promosi_progress_txt);
+}
+
+async previewAddProductProgressbar() {
+    await this.page.click(this.tambahkan_produk_progress_txt);
+}
 
 async previewClickDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async previewCompleteTokopediaDiscount() {
-    //validate tokopedia basic info section
+async previewCompleteTokopediaDiscount(promotion_data) {
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
     //validate tokopedia add product section
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
 
-async previewCompleteShopeeDiscount() {
-    //validate shopee basic info section
+async previewCompleteShopeeDiscount(promotion_data) {
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
     //validate shopee add product section
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
 
-async previewCompleteMultiDiscount() {
-    //validate multi basic info section
+async previewCompleteMultiDiscount(promotion_data) {
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
     //validate multi add product section
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
 
-async completeTokped1(discount_data){
-    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await discount_data.discount_promotion_name);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await discount_data.start_time);
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await discount_dat.end_time2);
+async completeTokped(promotion_data){
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
 
-async completeTokped2(discount_data2){
-    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await discount_data2.discount_promotion_name2);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await discount_data2.start_time2);
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await discount_data2.end_time2);
+async completeShopee(promotion_data){
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
 
-async completeShopee1(discount_data){
-    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await discount_data.discount_promotion_name);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await discount_data.start_time);
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await discount_dat.end_time2);
+async completeMulti(promotion_data){
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
 
-async completeShopee2(discount_data2){
-    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await discount_data2.discount_promotion_name2);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await discount_data2.start_time2);
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await discount_data2.end_time2);
+async previewValidateTokped(promotion_data, product1, product2) {
+    await expect(this.page.locator(this.toko_online_txt)).toHaveText("Tokopedia");
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.promotion_end_time);
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(await product1.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(await product1.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product1.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product1.product_price);
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(await product2.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(await product2.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product2.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product2.product_price);
+    await this.page.click(this.expand_icon);
+}
+
+async previewValidateShopee(promotion_data, product1, product2) {
+    await expect(this.page.locator(this.toko_online_txt)).toHaveText("Shopee");
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.promotion_end_time);
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(await product1.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(await product1.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product1.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product1.product_price);
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(await product2.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(await product2.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product2.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product2.product_price);
+    await this.page.click(this.expand_icon);
+}
+
+async previewValidateMulti(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
+    await expect(this.page.locator(this.toko_online_txt)).toHaveText("Shopee");
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.promotion_end_time);
+    await this.page.fill(this.keyword_search_field, await promotion_data.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(await product1_tokped.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveValue(await product1_tokped.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=0")).toHaveValue(await product1_tokped.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=0")).toHaveValue(await product1_tokped.product_price);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=1")).toHaveValue(await product1_shopee.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=1")).toHaveValue(await product1_shopee.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(await product1_shopee.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=1")).toHaveValue(await product1_shopee.product_price);
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(await product2_tokped.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveValue(await product2_tokped.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=0")).toHaveValue(await product2_tokped.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=0")).toHaveValue(await product2_tokped.product_price);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=1")).toHaveValue(await product2_shopee.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=1")).toHaveValue(await product2_shopee.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(await product2_shopee.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=1")).toHaveValue(await product2_shopee.product_price);
+    await this.page.click(this.expand_icon);
+}
+
+async validatePreviewProductList(product1, product2){
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(await product1.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(await product1.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product1.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product1.product_price);
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(await product2.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(await product2.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(await product2.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(await product2.product_price);
+    await this.page.click(this.expand_icon);
+}
+
+async validatePreviewProductListMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee){
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(await product1_tokped.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveValue(await product1_tokped.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=0")).toHaveValue(await product1_tokped.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=0")).toHaveValue(await product1_tokped.product_price);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=1")).toHaveValue(await product1_shopee.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=1")).toHaveValue(await product1_shopee.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(await product1_shopee.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=1")).toHaveValue(await product1_shopee.product_price);
+    await this.page.click(this.expand_icon);
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.expand_icon);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(await product2_tokped.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveValue(await product2_tokped.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=0")).toHaveValue(await product2_tokped.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=0")).toHaveValue(await product2_tokped.product_price);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=1")).toHaveValue(await product2_shopee.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=1")).toHaveValue(await product2_shopee.product_sku);
+    await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(await product2_shopee.product_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=1")).toHaveValue(await product2_shopee.product_price);
+    await this.page.click(this.expand_icon);
+}
+
+async validatePreviewProductListNotFound(product1){
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    //assert list produk show info product not found
+}
+
+async previewTokpedWithVariant(promotion_data) {
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
+    //validate multi add product section
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
-}
-
-async validatePreviewPage() {
-    // validate basic information
-    // validate promotion name
-    // validate prmotion type
-    // validate promotion period 
-    // validate product
-}
-    
-async validatePreviewDraft() {
-    //klik keluar dan save as draft
-}
-
-async validateSavePreview() {
-    //klik lanjutkan
-    //validate pop up 
-    //klik kembali ke daftar
 }
     
 }
