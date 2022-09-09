@@ -191,6 +191,10 @@ async clickLihatDetail() {
     await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0");
 }
 
+async clickLanjutkanDraft() {
+    await this.page.click(this.lanjutkan_draft_button+">> nth=0");
+}
+
 async clickResetButton() {
     // Click reset button
     await this.page.click(this.atur_ulang_filter_base_button_text);

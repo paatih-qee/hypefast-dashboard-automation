@@ -59,31 +59,22 @@ async previewClickDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
-async previewCompleteTokopediaDiscount(promotion_data) {
-    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
-    //validate tokopedia add product section
+async previewCompleteTokopediaDiscount(promotion_data, product1, product2) {
+    await this.previewValidateTokped(promotion_data, product1,product2);
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
 
-async previewCompleteShopeeDiscount(promotion_data) {
-    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
-    //validate shopee add product section
+async previewCompleteShopeeDiscount(promotion_data, product1, product2) {
+    await this.previewValidateTokped(promotion_data, product1,product2);
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
 
-async previewCompleteMultiDiscount(promotion_data) {
-    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveValue(await promotion_data.promotion_name);
-    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveValue(await promotion_data.promotion_start_time);
-    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveValue(await promotion_data.end_time);
-    //validate multi add product section
+async previewCompleteMultiDiscount(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
+    await this.previewValidateMulti(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);

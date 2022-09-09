@@ -165,7 +165,6 @@ async createBasicInfoTokopedia(promotion_data) {
     //get period value
     promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
     promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
-    await this.page.click(this.lanjutkan_button);
 }
 
 async createBasicInfoTokopediaForFilterValidate(promotion_data) {
