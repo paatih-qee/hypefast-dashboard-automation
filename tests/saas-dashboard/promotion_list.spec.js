@@ -206,7 +206,7 @@ test.skip('Voucher - Create voucher for on going and ended status purpose ( tags
     // Validate end promotion button should be disabled for scheduled voucher
 });
 
-test.skip('Voucher - Promotion with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test.skip('Voucher - Promotion with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @test-precondition )', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:'Automation voucher for validate ongoing status', voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:await voucherBasicInfoPage.setDateAndTime(0), promotion_end_time:await voucherBasicInfoPage.setDateAndTime(1), discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}

@@ -577,6 +577,11 @@ async verifyErrorDuplicateVoucherCode(shop_voucher_data) {
     await expect(this.page.locator(this.snackbar_voucher_code_telah_digunakan_error)).toBeVisible();
 }
 
+async duplicateVoucherCodeError() {
+    // Error message or snackbar will be displayed
+    await expect(this.page.locator(this.snackbar_voucher_code_telah_digunakan_error)).toBeVisible();
+}
+
 async verifyCreateShopVoucherForEndedStatus(shop_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
