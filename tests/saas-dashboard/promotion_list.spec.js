@@ -49,7 +49,7 @@ test.skip('Voucher - Search voucher and discount based on promotion period, onli
     await homePage.goToMyPromotionMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
-    // Input basic info and click lanjutkan button on basic info page 
+    // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data); // 170-171
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
@@ -58,7 +58,7 @@ test.skip('Voucher - Search voucher and discount based on promotion period, onli
     // Create discount
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopediaForFilterValidate(promotion_data); 
+    await discountBasicInfoPage.createBasicInfoTokopediaForFilterValidate(promotion_data);
     // Complete add tokopedia with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductTokopediaDiscountNominal(product1,product2);
     // verify popup and click lanjutkan & back to page view

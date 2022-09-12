@@ -121,7 +121,7 @@ async deleteProductAndVerifyProductDeleted() {
     // Delete product and verify deleted from product list
     await this.page.click(this.product_list_delete_button+">> nth=0");
     await this.page.click(this.product_list_delete_button+">> nth=0");
-    await expect(this.page.locator(this.tambah_produk_dalam_promosi_button)).toBeVisible();   
+    await expect(this.page.locator(this.tambah_produk_dalam_promosi_button)).toBeVisible();
 }
 
 async click_stepper_one(){
@@ -131,9 +131,8 @@ async click_stepper_one(){
 async searchProductBasedOnProductName() {
     await this.page.fill(this.cari_nama_produk_field, 'Nama Product');
     await this.page.locator(this.cari_nama_produk_field).press('Enter');
-    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toContainText('Nama Product');   
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toContainText('Nama Product');
 }
-
 }
 
 module.exports = {VoucherAddProductPage};

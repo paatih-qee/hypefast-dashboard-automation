@@ -160,7 +160,7 @@ async getProductNameInList(){
     return product_names
 }
 
-async getProductNameInList(){
+async getProductVarianNameInList(){
     let product_varian_names = [];
     // get product varian name in list
     let productVarianNumbers = await this.page.locator(this.product_varian_nama_txt).count();
@@ -189,7 +189,7 @@ async verifyProductDicountInList(...products) {
     // expand product with varian in list
     await this.expandAllProductWithVarian();
     // get product varian name in list
-    let product_varian_names = await this.getProductNameInList();
+    let product_varian_names = await this.getProductVarianNameInList();
     // verify products
     for (let x = 0; x < products.length; x++)  {
         let index = product_names.indexOf(await products[x].promotion_name);

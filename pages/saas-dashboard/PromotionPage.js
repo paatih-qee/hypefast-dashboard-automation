@@ -121,6 +121,12 @@ async endSinglePromotion() {
     await this.page.click(this.promotion_list_ended_dropdownItemProps+">> nth=0");
 }
 
+async clickDuplicatePromotion() {
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await expect(this.page.locator(this.promotion_list_duplicate_dropdownItemProps+">> nth=0")).toBeVisible();
+    await this.page.click(this.promotion_list_duplicate_dropdownItemProps+">> nth=0");
+}
+
 async verifyDeleteButtonNotVisible() {
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
     await expect(this.page.locator(this.promotion_list_delete_dropdownItemProps+">> nth=0")).not.toBeVisible();

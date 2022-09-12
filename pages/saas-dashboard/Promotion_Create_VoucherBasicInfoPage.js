@@ -813,7 +813,7 @@ async verifyProcessingSaveAsDraftErrorWhenOnlineShopAndVoucherNameIsEmpty() {
     await this.page.click(this.keluar_dan_simpan_sebagai_draft_btn);
     await expect(this.page.locator(this.toko_online_field_error)).toContainText('Wajib dipilih.');
     await expect(this.page.locator(this.nama_voucher_field_error)).toContainText('Wajib diisi.');
-    await expect(this.page.locator(this.snackbar_error)).toContainText('Isi Toko Online dan Nama Voucher untuk simpan promosi sebagai draft.');   
+    await expect(this.page.locator(this.snackbar_error)).toContainText('Isi Toko Online dan Nama Voucher untuk simpan promosi sebagai draft.');
 }
 
 async verifyTooltipOnSettingDisplayVoucher() {
@@ -1109,7 +1109,6 @@ async setTime(minutes) {
     var formattedTime = hours + ':' + minutes.substr(-2);
     return formattedTime
 }
-
 }
 
 module.exports = {VoucherBasicInfoPage};
