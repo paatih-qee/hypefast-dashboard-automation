@@ -1,0 +1,540 @@
+const {test} = require('@playwright/test');
+const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+
+test.beforeEach(async({page}, testInfo)=>
+{
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    saasDashboard = new SaaSDashboard(page);
+    landingPage = saasDashboard.getLandingPage();
+    loginPage = saasDashboard.getLoginPage();
+    homePage = saasDashboard.getHomePage();
+    mailtrapPage = saasDashboard.getMailtrapPage();
+    promotionPage = saasDashboard.getPromotionPage();
+    voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
+    voucherAddProductPage = saasDashboard.getVoucherAddProductPage();
+    voucherPreviewPage = saasDashboard.getVoucherPreviewPage();
+    detailPromoLaporan = saasDashboard.getDetailPromotionLaporan();
+    detailPromoProduct = saasDashboard.getDetailPromotionProduct();
+});
+
+
+test.skip('Voucher Toko - Create shop voucher dicount fix amount for on going and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Test data
+    shop_voucher_data = {promotion_name:'VT discount fix amount ongoing ended', voucher_code:'VTFA', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherForEndedStatus(shop_voucher_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(shop_voucher_data);
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+});
+
+test.skip('Voucher Toko - Duplicate Promotion shop voucher dicount fix amount with status dijadwalkan ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    promotion_data = {promotion_name:'VT discount fix amount ongoing ended', voucher_code:'VTFA', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+    new_promotion_data = {promotion_name:'NEW VT discount fix amount duplicate', voucher_code:'VTFAX', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'400', minimum_basket_price:'5000', usage_quantity:'3', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on created status and assert promotion list only scheduled status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(promotion_data, 'Dijadwalkan');
+    // Duplicate ongoing discount promotion - basic info
+    await promotionPage.clickDuplicatePromotion();
+    await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(promotion_data);
+    await voucherBasicInfoPage.changeDuplicatedPrefilledVoucherBasicInfoValue(new_promotion_data);
+    // Preview duplicated discount promotion
+    await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(new_promotion_data);
+    // verify promotion detail
+    await promotionPage.verifySinglePromotionData(new_promotion_data);
+    // Delete promotion duplicated from ongoing
+    await promotionPage.deleteSinglePromotion();
+});
+
+test.skip('Voucher Toko - Create new shop voucher with discount by percentage for on going and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Test data
+    shop_voucher_data = {promotion_name:'VT discount percentage ongoing ended', voucher_code:'VTDP', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+});
+
+test.skip('Voucher Toko - Duplicate Promotion shop voucher with discount by percentage with status dijadwalkan ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    promotion_data = {promotion_name:'VT discount percentage ongoing ended', voucher_code:'VTDP', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+    new_promotion_data = {promotion_name:'NEWVT discount percentage duplicate', voucher_code:'VTDPX', promotion_start_time:'', promotion_end_time:'', discount_amount:'10', maximum_discount_price:'100', minimum_basket_price:'5000', usage_quantity:'3', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on created status and assert promotion list only scheduled status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(promotion_data, 'Dijadwalkan');
+    // Duplicate ongoing discount promotion - basic info
+    await promotionPage.clickDuplicatePromotion();
+    await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(promotion_data);
+    await voucherBasicInfoPage.changeDuplicatedPrefilledVoucherBasicInfoValue(new_promotion_data);
+    // Preview duplicated discount promotion
+    await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(new_promotion_data);
+    // verify promotion detail
+    await promotionPage.verifySinglePromotionData(new_promotion_data);
+    // Delete promotion duplicated from ongoing
+    await promotionPage.deleteSinglePromotion();
+});
+
+test.skip('Voucher Toko - Create new shop voucher with coins cashback by percentage for on going and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Test data
+    shop_voucher_data = {promotion_name:'VT discount cashback ongoing ended', voucher_code:'VTCC', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+});
+
+test.skip('Voucher Toko - Duplicate Promotion shop voucher with coins cashback by percentage with status dijadwalkan ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    promotion_data = {promotion_name:'VT discount cashback ongoing ended', voucher_code:'VTCC', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase'}
+    new_promotion_data = {promotion_name:'NEWVT discount cashback duplicate', voucher_code:'VTCCX', promotion_start_time:'', promotion_end_time:'', discount_amount:'10', maximum_discount_price:'100', minimum_basket_price:'500', usage_quantity:'3', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on created status and assert promotion list only scheduled status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(promotion_data, 'Dijadwalkan');
+    // Duplicate ongoing discount promotion - basic info
+    await promotionPage.clickDuplicatePromotion();
+    await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(promotion_data);
+    await voucherBasicInfoPage.changeDuplicatedPrefilledVoucherBasicInfoValue(new_promotion_data);
+    // Preview duplicated discount promotion
+    await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(new_promotion_data);
+    // verify promotion detail
+    await promotionPage.verifySinglePromotionData(new_promotion_data);
+    // Delete promotion duplicated from ongoing
+    await promotionPage.deleteSinglePromotion();
+});
+
+test.skip('Voucher Produk - Create new product voucher with discount by percentage for on going and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Test data
+    product_voucher_data = {promotion_name:'VP discount percentage ongoing ended', voucher_code:'VPDP', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+    // Add product in promotion
+    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+});
+
+test.skip('Voucher Produk - Create new product voucher with discount fix amount for on going and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Test data
+    product_voucher_data = {promotion_name:'VP discount fix amount ongoing ended', voucher_code:'VPFA', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyFixAmount(product_voucher_data);
+    // Add product in promotion
+    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data);
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+});
+
+test.skip('Voucher Produk - Create new product voucher with coins cashback by percentage for on going and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Test data
+    product_voucher_data = {promotion_name:'VP discount cashback ongoing ended', voucher_code:'VPCC', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase'}
+    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+    // Add product in promotion
+    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+});
+
+test.skip('Voucher Toko - Duplicate Promotion shop voucher dicount fix amount with status sedang berlangsung( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    promotion_data = {promotion_name:'VT discount fix amount ongoing ended', voucher_code:'VTFA', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+    new_promotion_data = {promotion_name:'NEW VT discount fix amount duplicate', voucher_code:'VTFAX', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'400', minimum_basket_price:'5000', usage_quantity:'3', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on ongoing status and assert promotion list only ongoing status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(promotion_data, 'Sedang Berlangsung');
+    // Assert promotion list with ongoing status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Duplicate ongoing discount promotion - basic info
+    await promotionPage.clickDuplicatePromotion();
+    await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(promotion_data);
+    await voucherBasicInfoPage.changeDuplicatedPrefilledVoucherBasicInfoValue(new_promotion_data);
+    // Preview duplicated discount promotion
+    await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(new_promotion_data);
+    // verify promotion detail
+    await promotionPage.verifySinglePromotionData(new_promotion_data);
+    // Delete promotion duplicated from ongoing
+    await promotionPage.deleteSinglePromotion();
+});
+
+test.skip('Voucher Toko - Promotion shop voucher dicount fix amount with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    shop_voucher_data = {promotion_name:'VT discount fix amount ongoing ended', voucher_code:'VTFA', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on ongoing status and assert promotion list only ongoing status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(shop_voucher_data, 'Sedang Berlangsung');
+    // Assert promotion list with ongoing status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Change ongoing status to be ended status
+    await promotionPage.endSinglePromotion();
+    // Assert promotion status already changed to ended status
+    await promotionPage.verifyPromotionStatusAlreadyChangedAndGoneFromList(shop_voucher_data);
+    // Filter promotion based on ended status and assert promotion list only ended status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(shop_voucher_data, 'Selesai');
+    // Assert promotion list with ended status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Validate end promotion button should be disabled for ended voucher
+    await promotionPage.verifyEndButtonNotVisible();
+    // Verify end date will be updated with current datetime
+    await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
+});
+
+test.skip('Voucher Toko - Duplicate Promotion shop voucher dicount fix amount with status selesai( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    promotion_data = {promotion_name:'VT discount fix amount ongoing ended', voucher_code:'VTFA', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+    new_promotion_data = {promotion_name:'NEW VT discount fix amount duplicate', voucher_code:'VTFAX', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'400', minimum_basket_price:'5000', usage_quantity:'3', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on ongoing status and assert promotion list only ongoing status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(promotion_data, 'Selesai');
+    // Assert promotion list with ended status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Duplicate ongoing discount promotion - basic info
+    await promotionPage.clickDuplicatePromotion();
+    await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(promotion_data);
+    await voucherBasicInfoPage.changeDuplicatedPrefilledVoucherBasicInfoValue(new_promotion_data);
+    // Preview duplicated discount promotion
+    await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(new_promotion_data);
+    // verify promotion detail
+    await promotionPage.verifySinglePromotionData(new_promotion_data);
+    // Delete promotion duplicated from ongoing
+    await promotionPage.deleteSinglePromotion();
+
+});
+
+test.skip('Voucher Toko - Duplicate Promotion shop voucher with discount by percentage with status sedang berlangsung( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    promotion_data = {promotion_name:'VT discount percentage ongoing ended', voucher_code:'VTDP', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+    new_promotion_data = {promotion_name:'NEWVT discount percentage duplicate', voucher_code:'VTDPX', promotion_start_time:'', promotion_end_time:'', discount_amount:'10', maximum_discount_price:'100', minimum_basket_price:'5000', usage_quantity:'3', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on ongoing status and assert promotion list only ongoing status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(promotion_data, 'Sedang Berlangsung');
+    // Assert promotion list with ongoing status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Duplicate ongoing discount promotion - basic info
+    await promotionPage.clickDuplicatePromotion();
+    await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(promotion_data);
+    await voucherBasicInfoPage.changeDuplicatedPrefilledVoucherBasicInfoValue(new_promotion_data);
+    // Preview duplicated discount promotion
+    await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(new_promotion_data);
+    // verify promotion detail
+    await promotionPage.verifySinglePromotionData(new_promotion_data);
+    // Delete promotion duplicated from ongoing
+    await promotionPage.deleteSinglePromotion();
+});
+
+test.skip('Voucher Toko - Promotion shop voucher with discount by percentage with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    shop_voucher_data = {promotion_name:'VT discount percentage ongoing ended', voucher_code:'VTDP', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on ongoing status and assert promotion list only ongoing status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(shop_voucher_data, 'Sedang Berlangsung');
+    // Assert promotion list with ongoing status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Change ongoing status to be ended status
+    await promotionPage.endSinglePromotion();
+    // Assert promotion status already changed to ended status
+    await promotionPage.verifyPromotionStatusAlreadyChangedAndGoneFromList(shop_voucher_data);
+    // Filter promotion based on ended status and assert promotion list only ended status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(shop_voucher_data, 'Selesai');
+    // Assert promotion list with ended status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Validate end promotion button should be disabled for ended voucher
+    await promotionPage.verifyEndButtonNotVisible();
+    // Verify end date will be updated with current datetime
+    await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
+});
+
+test.skip('Voucher Toko - Duplicate Promotion shop voucher with discount by percentage with status selesai( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    promotion_data = {promotion_name:'VT discount percentage ongoing ended', voucher_code:'VTDP', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+    new_promotion_data = {promotion_name:'NEWVT discount percentage duplicate', voucher_code:'VTDPX', promotion_start_time:'', promotion_end_time:'', discount_amount:'10', maximum_discount_price:'100', minimum_basket_price:'5000', usage_quantity:'3', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on ongoing status and assert promotion list only ongoing status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(promotion_data, 'Selesai');
+    // Assert promotion list with ended status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Duplicate ongoing discount promotion - basic info
+    await promotionPage.clickDuplicatePromotion();
+    await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(promotion_data);
+    await voucherBasicInfoPage.changeDuplicatedPrefilledVoucherBasicInfoValue(new_promotion_data);
+    // Preview duplicated discount promotion
+    await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(new_promotion_data);
+    // verify promotion detail
+    await promotionPage.verifySinglePromotionData(new_promotion_data);
+    // Delete promotion duplicated from ongoing
+    await promotionPage.deleteSinglePromotion();
+});
+
+test.skip('Voucher Toko - Duplicate shop voucher with coins cashback by percentage with status sedang berlangsung( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    promotion_data = {promotion_name:'VT discount cashback ongoing ended', voucher_code:'VTCC', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase'}
+    new_promotion_data = {promotion_name:'NEWVT discount cashback duplicate', voucher_code:'VTCCX', promotion_start_time:'', promotion_end_time:'', discount_amount:'10', maximum_discount_price:'100', minimum_basket_price:'500', usage_quantity:'3', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on ongoing status and assert promotion list only ongoing status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(shop_voucher_data, 'Sedang Berlangsung');
+    // Assert promotion list with ongoing status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Duplicate ongoing discount promotion - basic info
+    await promotionPage.clickDuplicatePromotion();
+    await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(promotion_data);
+    await voucherBasicInfoPage.changeDuplicatedPrefilledVoucherBasicInfoValue(new_promotion_data);
+    // Preview duplicated discount promotion
+    await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(new_promotion_data);
+    // verify promotion detail
+    await promotionPage.verifySinglePromotionData(new_promotion_data);
+    // Delete promotion duplicated from ongoing
+    await promotionPage.deleteSinglePromotion();
+});
+
+test.skip('Voucher Toko - Promotion shop voucher with coins cashback by percentage with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    shop_voucher_data = {promotion_name:'VT discount cashback ongoing ended', voucher_code:'VTCC', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on ongoing status and assert promotion list only ongoing status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(shop_voucher_data, 'Sedang Berlangsung');
+    // Assert promotion list with ongoing status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Change ongoing status to be ended status
+    await promotionPage.endSinglePromotion();
+    // Assert promotion status already changed to ended status
+    await promotionPage.verifyPromotionStatusAlreadyChangedAndGoneFromList(shop_voucher_data);
+    // Filter promotion based on ended status and assert promotion list only ended status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(shop_voucher_data, 'Selesai');
+    // Assert promotion list with ended status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Validate end promotion button should be disabled for ended voucher
+    await promotionPage.verifyEndButtonNotVisible();
+    // Verify end date will be updated with current datetime
+    await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
+});
+
+test.skip('Voucher Toko - Duplicate Promotion shop voucher with coins cashback by percentage with status selesai( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+{
+    // Test data
+    promotion_data = {promotion_name:'VT discount cashback ongoing ended', voucher_code:'VTCC', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase'}
+    new_promotion_data = {promotion_name:'NEWVT discount cashback duplicate', voucher_code:'VTCCX', promotion_start_time:'', promotion_end_time:'', discount_amount:'10', maximum_discount_price:'100', minimum_basket_price:'500', usage_quantity:'3', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter promotion based on ongoing status and assert promotion list only ongoing status
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
+    // Assert first card data and status after filter
+    await promotionPage.verifySinglePromotionDataWithStatus(shop_voucher_data, 'Selesai');
+    // Assert promotion list with ended status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
+    // Duplicate ongoing discount promotion - basic info
+    await promotionPage.clickDuplicatePromotion();
+    await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(promotion_data);
+    await voucherBasicInfoPage.changeDuplicatedPrefilledVoucherBasicInfoValue(new_promotion_data);
+    // Preview duplicated discount promotion
+    await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(new_promotion_data);
+    // verify promotion detail
+    await promotionPage.verifySinglePromotionData(new_promotion_data);
+    // Delete promotion duplicated from ongoing
+    await promotionPage.deleteSinglePromotion();
+});

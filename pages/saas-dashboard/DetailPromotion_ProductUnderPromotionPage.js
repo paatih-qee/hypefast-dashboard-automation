@@ -160,7 +160,7 @@ async getProductNameInList(){
     return product_names
 }
 
-async getProductNameInList(){
+async getProductVarianNameInList(){
     let product_varian_names = [];
     // get product varian name in list
     let productVarianNumbers = await this.page.locator(this.product_varian_nama_txt).count();
@@ -178,6 +178,11 @@ async expandAllProductWithVarian(){
     }
 }
 
+async verifyProductFailed(product, total_failed_product, total_product) {
+    await expect(this.page.locator(this.notifikasi_default_bar)).toHaveValue(total_failed_product + "  dari " + total_product + " gagal dimasukkan dalam promo") ;
+    await expect(this.page.locator(this.notifikasi_default_product_txt)).toHaveValue("Failed " + product.product_name + "(" + product.product_sku + ")");
+}
+
 async verifyProductDicountInList(...products) {
     // Open tab produk dalam promosi
     await this.clickTabProdukDalamPromosi();
@@ -189,7 +194,7 @@ async verifyProductDicountInList(...products) {
     // expand product with varian in list
     await this.expandAllProductWithVarian();
     // get product varian name in list
-    let product_varian_names = await this.getProductNameInList();
+    let product_varian_names = await this.getProductVarianNameInList();
     // verify products
     for (let x = 0; x < products.length; x++)  {
         let index = product_names.indexOf(await products[x].promotion_name);

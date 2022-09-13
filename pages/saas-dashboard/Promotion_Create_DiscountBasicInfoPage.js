@@ -18,19 +18,19 @@ constructor(page) {
     this.nama_promosi_diskon_field = '[data-testid="create-discount-basic-info__field__promotion-discount-name"]';
     this.toko_online_dropdown = '[data-testid="create-discount-basic-info__dropdown__online-shop-name"]';
     this.tokopedia_checklist = '[data-testid="create-discount-basic-info__checklist__tokopedia"]';
-    this.shopee_checklist = '[data-testid="create-discount-basic-info__checklist__shopee"]';   
-    this.waktu_mulai_field = '[data-testid="create-discount-basic-info__datepicker__start-time"]'; 
+    this.shopee_checklist = '[data-testid="create-discount-basic-info__checklist__shopee"]';
+    this.waktu_mulai_field = '[data-testid="create-discount-basic-info__datepicker__start-time"]';
     this.waktu_berakhir_field = '[data-testid="create-discount-basic-info__datepicker__end-time"]';
-    //locator untuk tanggal dan waktu di date picker 
+    //locator untuk tanggal dan waktu di date picker
     //error
     this.pilih_toko_online_error_message = '[data-testid="create-discount-basic-info__text-field__choose-online-shop__error"]';
     this.nama_promosi_diskon_error_message = '[data-testid="create-discount-basic-info__text-field__promotion-discount-name__error"]';
     this.waktu_mulai_error_message = '[data-testid="create-discount-basic-info__text-field__start-time__error"]';
-    this.waktu_berakhir_error_message = '[data-testid="create-discount-basic-info__text-field__end-time__error"]';  
+    this.waktu_berakhir_error_message = '[data-testid="create-discount-basic-info__text-field__end-time__error"]';
     //save button
     this.keluar_simpan_draft_button = '[data-testid="create-discount-basic-info__button__save-as-draft"]';
     this.lanjutkan_button = '[data-testid="create-discount-basic-info__button__continue"]';
-}   
+}
 
 async validateOnlineShopSelection(){
     await this.page.click(this.toko_online_dropdown);
@@ -50,7 +50,7 @@ async validateOnlineShopSelection(){
 
 async buttonDraftAndSaveIsDisabled(){
     await expect(this.page.locator(this.keluar_simpan_draft_button)).isDisabled();
-    await expect(this.page.locator(this.lanjutkan_button)).isDisabled(); 
+    await expect(this.page.locator(this.lanjutkan_button)).isDisabled();
 }
 
 async validateDatePeriod(){
@@ -165,7 +165,6 @@ async createBasicInfoTokopedia(promotion_data) {
     //get period value
     promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
     promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
-    await this.page.click(this.lanjutkan_button);
 }
 
 async createBasicInfoTokopediaForFilterValidate(promotion_data) {
@@ -192,6 +191,20 @@ async createBasicInfoShopee(promotion_data) {
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
+    //get period value
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+}
+
+async createBasicInfoShopeeDiffDate(promotion_data) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await promotion_data.promotion_name);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(12, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(13, '12:00'));
     //get period value
     promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
     promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
@@ -296,6 +309,77 @@ async setDateAndTime(date, time='') {
     // set date and time format
     const set_date_time = `${set_date}${set_time}`;
     return set_date_time
+}
+
+async setDateAndTimeNew(date, time='') {
+    // set date
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const start_date = new Date();
+    start_date.setDate(start_date.getDate() + date);
+    const dd = String(start_date.getDate()).padStart(1, '0');
+    const mm = String(start_date.getMonth() + 1).padStart(1, '0');
+    const month_name = monthNames[start_date.getMonth()];
+    const yyyy = start_date.getFullYear();
+    const set_date = `${dd} ${month_name} ${yyyy}`;
+    // set time
+    const set_time = time == "" ? "" : ` - ${await this.setTime(time)}`;
+    // set date and time format
+    const set_date_time = `${set_date}${set_time}`;
+    return set_date_time
+}
+
+async setTime(minutes) {
+    var currentTime = new Date();
+    var Time = currentTime.setTime(currentTime.getTime() + (60000 * minutes));
+    var date = new Date(Time);
+    var hours = date.getHours();
+    var minutes = "0" + date.getMinutes();
+    var seconds = "0" + date.getSeconds();
+    var formattedTime = hours + ':' + minutes.substr(-2);
+    return formattedTime
+}
+
+// - Duplicated Cases - //
+async verifyDuplicatedPrefilledDiscountBasicInfo(promotion_data) {
+    // define default datetime
+    let default_start_date = await this.setDateAndTimeNew(0);
+    let default_end_date = await this.setDateAndTimeNew(0, 30);
+    // verify detail discount
+    await expect(this.page.locator('this.toko_online_value')).toContainText(await promotion_data.marketplace_name);
+    await expect(this.page.locator('this.nama_diskon_value')).toContainText(await promotion_data.promotion_name);
+    await expect(this.page.locator('this.status_promosi_value')).toContainText(default_start_date);
+    await expect(this.page.locator('this.status_promosi_value')).toContainText(default_end_date);
+}
+
+async changeDuplicatedPrefilledDiscountBasicInfoValue(new_promotion_data) {
+    // change marketplace
+    let marketplace = new_promotion_data.marketplace_name == 'Tokopedia' ? this.tokopedia_checklist : this.shopee_checklist
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.locator(this.tokopedia_checklist).uncheck({ force: true })
+    await this.page.locator(this.shopee_checklist).uncheck({ force: true });
+    await this.page.locator(marketplace).check({ force: true });
+    // change promotion name
+    await this.page.fill(this.nama_promosi_diskon_field, await new_promotion_data.promotion_name);
+    // change start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
+    // change end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
+    //get new period value
+    new_promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    new_promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
+}
+async changeDuplicatedPrefilledDiscountDateToOverlaped(new_promotion_data) {
+    // change promotion name
+    await this.page.fill(this.nama_promosi_diskon_field, await new_promotion_data.promotion_name);
+    // change start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(0));
+    // change end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(1));
+    //get new period value
+    new_promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    new_promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    await this.page.click(this.lanjutkan_button);
 }
 
 }

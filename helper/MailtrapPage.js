@@ -1,8 +1,10 @@
 const { expect } = require("@playwright/test");
+const {LoginPage} = require('./../pages/saas-dashboard/LoginPage');
 
 class MailtrapPage {
 
 constructor(page) {
+    this.loginPage = new LoginPage(this.page);
     this.page = page;
     this.url = process.env.MAILTRAP_URL;
     // Login Page
@@ -22,6 +24,11 @@ constructor(page) {
     // Button verification
     this.verifiy_email_button = '[data-testid="email__button__verifikasi-email"]'
     this.reset_password_button = '//a[contains(@href,"https://hypefast-saas-app-staging.hypefast.id/api/.ory/self-service/recovery?")]/span'
+    // Marketing dashboard adaptation - email notif
+    this.promotion_type = '[data-testid="email__text__promotion-type"]';
+    this.promotion_name = '[data-testid="email__text__promotion-name"]';
+    this.promotion_status = '[data-testid="email__text__promotion-status"]';
+    this.product_detail_button = '[data-testid="email__button__product-detail"]';    
 }
 
 async loginToMailtrap() {
@@ -52,6 +59,25 @@ async verifyEmail(email) {
     ]);
     await newPage.waitForLoadState();
     await newPage.close();
+}
+
+async verifyPromotionCreation(email,promotion_data,creation_status) {
+    await this.loginToMailtrap();
+    await this.searchEmailonInbox(email);
+    await this.page.waitForSelector(this.message_list);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    //verify isi email
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_type)).toHaveText(await promotion_data.promotion_type);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_name)).toHaveText(await promotion_data.promotion_name);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_status)).toHaveText(creation_status);  
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button).click()
+    ]);
+    await newPage.waitForLoadState();
+    await newPage.close();
+    await this.loginPage.goToLoginPage();
 }
 
 async verifyGetTwoInbox(email) {
