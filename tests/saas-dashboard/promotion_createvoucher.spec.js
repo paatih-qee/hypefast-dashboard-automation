@@ -47,6 +47,7 @@ test.skip('Voucher - Create new shop voucher with discount by percentage and set
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Duplicate voucher discount percentage scheduled
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });

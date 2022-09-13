@@ -172,8 +172,73 @@ async deleteAllProduct() {
     await expect(this.page.locator(this.product_list_delete_button+">> nth=0")).toBeVisible();
 }
 
+// - Duplicated Cases - //
+async changeDuplicatedPrefilledVoucherProductsValue(products1,products2) {
+    // change duplicated product list
+    await this.deleteAllProduct();
+    await this.addProductforDuplicate(products1,products2)
+}
 
+async addProductforDuplicate(first_product_data,second_product_data){
+    // Add product
+    await this.page.click(this.tambah_produk_button);
+    // Assert header popup add product
+    await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
+    // Get first product list data
+    await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
+    await this.page.click(this.popup_produk_arrow+">> nth=0");
+    first_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
+    first_product_data.product_sku = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
+    first_product_data.product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
+    first_product_data.product_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=0");
+    first_product_data.total_variant = await this.page.textContent(this.popup_varian_txt+">> nth=0");
+    await this.page.click(this.popup_produk_checkbox+">> nth=0");
+    // Get second product list data
+    await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
+    await this.page.click(this.popup_produk_arrow+">> nth=0");
+    second_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
+    second_product_data.product_sku = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
+    second_product_data.product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
+    second_product_data.product_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=0");
+    second_product_data.total_variant = await this.page.textContent(this.popup_varian_txt+">> nth=0");
+    await this.page.click(this.popup_produk_checkbox+">> nth=0");
+    // Click add product button
+    await this.page.click(this.pilih_produk_btn);
+    // Verify data and total product list after add product
+    // Verify first product list data
+    await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_name);
+    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(first_product_data.product_sku);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_price);
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(first_product_data.total_variant);
+    // Verify second product list data
+    await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_name);
+    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(second_product_data.product_sku);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_price);
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(second_product_data.total_variant);
+    // Click continue button
+    await this.page.click(this.lanjutkan_btn);
+}
 
+async verifyDuplicatedPrefilledVoucherProducts(...products) {
+    // verify detail produk dalam promosi page
+    let productNumbers = await this.page.locator(this.product_nama_txt).count();
+    await this.verifyDetailProdukDalamPromosiVoucherProductOrDiscount(productNumbers);
+    // get product name in list
+    let product_names = await this.getProductNameInList();
+    // verify products
+    for (let x = 0; x < products.length; x++)  {
+        let index = product_names.indexOf(await products[x].promotion_name);
+        let total_varian = await products[x].product_variant;
+        await expect(this.page.locator(this.product_nama_txt).nth(index).textContent()).toContainText(await products[x].product_name);
+        await expect(this.page.locator(this.product_sku_id_txt).nth(index).textContent()).toContainText(await products[x].product_sku);
+        await expect(this.page.locator(this.product_harga_awal_txt).nth(index).textContent()).toContainText(await products[x].product_price);
+        await expect(this.page.locator(this.product_stok_sku_txt).nth(index).textContent()).toContainText(await products[x].product_stock);
+    }
+}
 }
 
 module.exports = {VoucherAddProductPage};
