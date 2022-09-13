@@ -178,6 +178,11 @@ async expandAllProductWithVarian(){
     }
 }
 
+async verifyProductFailed(product, total_failed_product, total_product) {
+    await expect(this.page.locator(this.notifikasi_default_bar)).toHaveValue(total_failed_product + "  dari " + total_product + " gagal dimasukkan dalam promo") ;
+    await expect(this.page.locator(this.notifikasi_default_product_txt)).toHaveValue("Failed " + product.product_name + "(" + product.product_sku + ")");
+}
+
 async verifyProductDicountInList(...products) {
     // Open tab produk dalam promosi
     await this.clickTabProdukDalamPromosi();

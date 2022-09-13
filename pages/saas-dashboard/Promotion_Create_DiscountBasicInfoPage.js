@@ -194,6 +194,20 @@ async createBasicInfoShopee(promotion_data) {
     //get period value
     promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
     promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+}
+
+async createBasicInfoShopeeDiffDate(promotion_data) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await promotion_data.promotion_name);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(12, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(13, '12:00'));
+    //get period value
+    promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
     await this.page.click(this.lanjutkan_button);
 }
 

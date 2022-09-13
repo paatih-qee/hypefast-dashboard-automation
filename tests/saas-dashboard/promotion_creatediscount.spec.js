@@ -16,6 +16,8 @@ test.beforeEach(async({page}, testInfo)=>
     discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
     discountAddProductPage = saasDashboard.getDiscountAddProductPage();
     discountPreviewPage = saasDashboard.getDiscountPreviewPage();
+    detailPromoProduct = saasDashboard.getDetailPromotionProduct();
+    detailPromoLaporan = saaSDashboard.getDetailPromotionLaporan();
 });
 
 test.skip('Discount - Create tokopedia discount with discount nominal ( tags: @melaka-create-discount-trx )', async ({page})=>
