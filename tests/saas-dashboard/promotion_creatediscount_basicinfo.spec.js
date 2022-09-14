@@ -196,7 +196,7 @@ test.skip('Discount - verify basic info page( tags: @melaka-create-discount-nont
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // verify negative cases for discount promotion name
-    await discountBasicInfoPage.validatePeriodName();
+    await discountBasicInfoPage.validatePromotionName();
     // verify negative cases for date period
     await discountBasicInfoPage.validateDatePeriod();
     // verify negative cases for toko online selection
@@ -222,6 +222,36 @@ test.skip('Discount - verify basic info progress bar after complete input basic 
     await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // klik progress bar basic info
     await discountAddProductPage.addProductBasicInfoProgressBar();
+});
+
+test.skip('Discount - verify basic info validate save as draft with empty period ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+{
+    //test data
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'-', promotion_end_time:'-', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+
+    // access to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount 
+    await promotionPage.createNewDiscount();
+    // complete basic info with empty period and click save as draft
+    await discountBasicInfoPage.createBasicInfoEmptyPeriod();
+    // search the promotion on the list
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // validate card in promotion list
+    await promotionPage.verifySinglePromotionData(promotion_data);
+    // klik lanjutkan draft
+    await promotionPage.clickLanjutkanDraft();
+    // validate basic info page and click save as draft
+    await discountBasicInfoPage.validateBasicInfoEmptyPeriod();
+    // search the promotion on the list
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // delete draft 
+    await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
 //tambahan case untuk di validate lagi ke 
