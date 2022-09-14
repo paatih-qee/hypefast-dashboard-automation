@@ -37,6 +37,8 @@ test.skip('Voucher - Create new shop voucher with discount by percentage and set
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -69,6 +71,8 @@ test.skip('Voucher - Create new shop voucher with discount by percentage and no 
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // See details promotion
@@ -79,14 +83,17 @@ test.skip('Voucher - Create new shop voucher with discount by percentage and no 
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
-test.skip('Voucher - Create new shop voucher with discount & by fix amount ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test.skip('Voucher - Create new shop voucher with discount & by fix amount and check success email notification ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+    const subject_email = "Melaka " + await shop_voucher_data.markeplace_name + " promosi " + await shop_voucher_data.promotion_name;
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -101,6 +108,14 @@ test.skip('Voucher - Create new shop voucher with discount & by fix amount ( tag
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // Check email create voucher success notification
+    await mailtrapPage.verifyPromotionCreation(subject_email, shop_voucher_data, 'Berhasil');
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -111,6 +126,8 @@ test.skip('Voucher - Create new shop voucher with discount & by fix amount ( tag
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -133,6 +150,8 @@ test.skip('Voucher - Create new shop voucher with coins cashback by percentage a
     await voucherBasicInfoPage.createShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -143,6 +162,8 @@ test.skip('Voucher - Create new shop voucher with coins cashback by percentage a
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -165,6 +186,8 @@ test.skip('Voucher - Create new shop voucher with coins cashback by percentage a
     await voucherBasicInfoPage.createShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -175,6 +198,8 @@ test.skip('Voucher - Create new shop voucher with coins cashback by percentage a
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -197,6 +222,8 @@ test.skip('Voucher - Create new shop voucher with display voucher early ( tags: 
     await voucherBasicInfoPage.createShopVoucherWithDisplayVoucherEarly(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDisplayVoucherEarly(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -207,6 +234,8 @@ test.skip('Voucher - Create new shop voucher with display voucher early ( tags: 
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -229,6 +258,8 @@ test.skip('Voucher - Create new shop voucher with general display voucher page (
     await voucherBasicInfoPage.createShopWithGeneralDisplayVoucherPage(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopWithGeneralDisplayVoucherPage(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -239,6 +270,8 @@ test.skip('Voucher - Create new shop voucher with general display voucher page (
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -261,6 +294,8 @@ test.skip('Voucher - Create new shop voucher with private display voucher page (
     await voucherBasicInfoPage.createShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -271,6 +306,8 @@ test.skip('Voucher - Create new shop voucher with private display voucher page (
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -293,8 +330,8 @@ test.skip('Voucher - Create new shop voucher with spesific channel display vouch
     await voucherBasicInfoPage.createShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data);
-    // Verify data and status on promotion list page &
-    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -305,14 +342,17 @@ test.skip('Voucher - Create new shop voucher with spesific channel display vouch
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
-test.skip('Voucher - Create new shop voucher with same voucher code ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test.skip('Voucher - Create new shop voucher with same voucher code and check failed email notification ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {shop_voucher_name:randomizer.RandomShopVoucherName(), voucher_code:'E5DS', start_time:'', end_time:''}
+    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'E5DS', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+    const subject_email = "Melaka " + await shop_voucher_data.markeplace_name + " promosi " + await shop_voucher_data.promotion_name;
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -327,12 +367,26 @@ test.skip('Voucher - Create new shop voucher with same voucher code ( tags: @mel
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // Check email create voucher success notification
+    // await mailtrapPage.verifyPromotionCreation(subject_email, shop_voucher_data, 'Berhasil');
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
+    // Verify error duplicate voucher code
+    await voucherPreviewPage.duplicateVoucherCodeError();
+    // Check email create voucher success notification
+    // await mailtrapPage.verifyPromotionCreation(subject_email, shop_voucher_data, 'Gagal');
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -359,6 +413,8 @@ test.skip('Voucher - Create new product voucher with discount by percentage and 
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -369,6 +425,8 @@ test.skip('Voucher - Create new product voucher with discount by percentage and 
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -395,6 +453,8 @@ test.skip('Voucher - Create new product voucher with discount by percentage and 
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -405,16 +465,19 @@ test.skip('Voucher - Create new product voucher with discount by percentage and 
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
 
-test.skip('Voucher - Create new product voucher with discount & by fix amount ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test.skip('Voucher - Create new product voucher with discount & by fix amount and check success email notification ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    const subject_email = "Melaka " + await product_voucher_data.markeplace_name + " promosi " + await product_voucher_data.promotion_name;
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -431,8 +494,16 @@ test.skip('Voucher - Create new product voucher with discount & by fix amount ( 
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
+    // Check email create voucher success notification
+    await mailtrapPage.verifyPromotionCreation(subject_email, product_voucher_data, 'Berhasil');
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
@@ -441,6 +512,8 @@ test.skip('Voucher - Create new product voucher with discount & by fix amount ( 
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -467,6 +540,8 @@ test.skip('Voucher - Create new product voucher with coins cashback by percentag
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -477,6 +552,8 @@ test.skip('Voucher - Create new product voucher with coins cashback by percentag
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -503,6 +580,8 @@ test.skip('Voucher - Create new product voucher with coins cashback by percentag
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -513,6 +592,8 @@ test.skip('Voucher - Create new product voucher with coins cashback by percentag
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -539,6 +620,8 @@ test.skip('Voucher - Create new product voucher with display voucher early ( tag
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithDisplayVoucherEarly(product_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -549,6 +632,8 @@ test.skip('Voucher - Create new product voucher with display voucher early ( tag
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -575,6 +660,8 @@ test.skip('Voucher - Create new product voucher with general display voucher pag
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithGeneralDisplayVoucherPage(product_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -585,6 +672,8 @@ test.skip('Voucher - Create new product voucher with general display voucher pag
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -611,6 +700,8 @@ test.skip('Voucher - Create new product voucher with private display voucher pag
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithPrivateDisplayVoucherPage(product_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -621,6 +712,8 @@ test.skip('Voucher - Create new product voucher with private display voucher pag
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -647,6 +740,8 @@ test.skip('Voucher - Create new product voucher with spesific channel display vo
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithSpesificChannelDislpayVoucherPage(product_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -657,6 +752,63 @@ test.skip('Voucher - Create new product voucher with spesific channel display vo
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(product_voucher_data);
+});
+
+test.skip('Voucher - Create new product voucher with same voucher code and check failed email notification ( tags: @melaka-create-voucher-trx )', async ({page})=>
+{
+    // Test data
+    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'AADC', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    const subject_email = "Melaka " + await product_voucher_data.markeplace_name + " promosi " + await product_voucher_data.promotion_name;
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyFixAmount(product_voucher_data);
+    // Add product in promotion
+    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
+    // Check email create voucher success notification
+    // await mailtrapPage.verifyPromotionCreation(subject_email, shop_voucher_data, 'Berhasil');
+    // Filter dijadwalkan promotion
+    // await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Verify data on promotion list page
+    // await promotionPage.verifySinglePromotionData(product_voucher_data);
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyFixAmount(product_voucher_data);
+    // Add product in promotion
+    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data);
+    // Verify error duplicate voucher code
+    await voucherPreviewPage.duplicateVoucherCodeError();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Check email create voucher success notification
+    // await mailtrapPage.verifyPromotionCreation(subject_email, shop_voucher_data, 'Gagal');
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
