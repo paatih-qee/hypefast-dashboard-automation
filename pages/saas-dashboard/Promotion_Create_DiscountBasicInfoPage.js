@@ -294,6 +294,23 @@ async createForEndedBasicInfoMulti(promotion_data) {
     await this.page.click(this.lanjutkan_button);
 }
 
+async createBasicInfoEmptyPeriod(promotion_data) {
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_promosi_diskon_field, await promotion_data.promotion_name);
+    await expect(this.page.locator(this.lanjutkan_button)).isDisabled();
+    await this.page.click(this.keluar_simpan_draft_button);
+}
+
+async validateBasicInfoEmptyPeriod(promotion_data) {
+    await expect(this.page.locator(this.nama_promosi_diskon_field)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Tokopedia');
+    await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue("");
+    await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue("");
+    await this.page.click(this.keluar_simpan_draft_button);
+}
+
 async setDateAndTime(date, time='') {
     // set date
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
