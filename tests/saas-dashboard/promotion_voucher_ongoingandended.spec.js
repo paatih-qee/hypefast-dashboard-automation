@@ -260,7 +260,7 @@ test.skip('Voucher Produk - Create new product voucher with discount fix amount 
     await promotionPage.verifySinglePromotionData(product_voucher_data);
 });
 
-test.skip('Voucher Produk - Duplicate Promotion product voucher with discount fix amount with status sedang berlangsung( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test.skip('Voucher Produk - Duplicate Promotion product voucher with discount fix amount with status dijadwalkan( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Test data
     promotion_data = {promotion_name:'VP discount fix amount ongoing ended', voucher_code:'VPFA', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
@@ -322,7 +322,7 @@ test.skip('Voucher Produk - Create new product voucher with coins cashback by pe
     await promotionPage.verifySinglePromotionData(product_voucher_data);
 });
 
-test.skip('Voucher Produk - Duplicate product voucher with coins cashback by percentage with status sedang berlangsung( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test.skip('Voucher Produk - Duplicate product voucher with coins cashback by percentage with status dijadwalkan( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Test data
     promotion_data = {promotion_name:'VP discount cashback ongoing ended', voucher_code:'VPCC', promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase'}
