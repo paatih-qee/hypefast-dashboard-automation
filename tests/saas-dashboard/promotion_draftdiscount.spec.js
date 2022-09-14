@@ -646,30 +646,30 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create Shopee discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data2);
+    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data2);
     // complete add product and setup and click lanjutkan
-    await discountAddProductPage.completeAddProductShopeeThenLanjutkan(product1_tokped_updated,product1_shopee_updated, product2_tokped_updated, product2_shopee_updated);
+    await discountAddProductPage.completeAddProductMultiThenLanjutkan(product1_tokped_updated,product1_shopee_updated, product2_tokped_updated, product2_shopee_updated);
     // complete the discount
-    await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data2, product1_tokped_updated,product1_shopee_updated, product2_tokped_updated, product2_shopee_updated);
+    await discountPreviewPage.previewCompleteMultiDiscount(promotion_data2, product1_tokped_updated,product1_shopee_updated, product2_tokped_updated, product2_shopee_updated);
     // Filter based on promotion status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
-    // validate discount Shopee 2 in promotion list
+    // validate discount Multi 2 in promotion list
     await promotionPage.verifyMultiplePromotionData(promotion_data2);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     await promotionPage.verifySinglePromotionData(promotion_data);
     // click lanjutkan draft from promotion list
     await promotionPage.clickLanjutkanDraft();
-    // validate basic info page Shopee discount
-    await discountBasicInfoPage.validateBasicInfoShopee(promotion_data);
+    // validate basic info page Multi discount
+    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data);
     // Click Lanjutkan Button from basic info page
     await discountBasicInfoPage.basicInfoClickLanjutkan();
-    //validate add product shopee discount
-    await discountAddProductPage.validateAddProductSingleMarketplace(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
+    //validate add product Multi discount
+    await discountAddProductPage.validateAddProductMultiMarketplace(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // complete the discount
-    await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
+    await discountPreviewPage.previewCompleteMultiDiscount(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // validate email for tokopedia discount partial success
     await mailtrapPage.verifyPromotionCreation(email_tokopedia, promotion_data, creation_status_tokopedia);
     // Verify data in promotion list
