@@ -1040,7 +1040,7 @@ test.skip('Discount - Create tokopedia discount - failed( tags: @melaka-create-d
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on shopee online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tokopedia');
     // verify promotion detail promotion data 2
     await promotionPage.verifySinglePromotionData(promotion_data2);
     // search selected promotion, click delete
@@ -1110,7 +1110,7 @@ test.skip('Discount - Create shopee discount - failed ( tags: @melaka-create-dis
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on shopee online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
     // verify data promotion2 in promotion list
     await promotionPage.verifySinglePromotionData(promotion_data2);
     // Delete promotion2

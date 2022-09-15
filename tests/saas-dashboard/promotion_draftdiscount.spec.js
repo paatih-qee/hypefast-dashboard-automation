@@ -285,7 +285,7 @@ test.skip('Discount - Create discount Tokopedia - Continue Draft when product al
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tokopedia');
     // verify data promotion2 in promotion list
     await promotionPage.verifySinglePromotionData(promotion_data2);
     // Delete promotion2
@@ -356,7 +356,7 @@ test.skip('Discount - Create discount Shopee - Continue Draft when product alrea
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on shopee online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
     // verify data promotion2 in promotion list
     await promotionPage.verifySinglePromotionData(promotion_data2);
     // Delete promotion2
@@ -515,7 +515,7 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tokopedia');
     //delete tokopedia discount promotion 1
     await promotionPage.deleteSinglePromotion(promotion_data);
     // filter data by status 
@@ -523,7 +523,7 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tokopedia');
     // verify data promotion2 in promotion list
     await promotionPage.verifySinglePromotionData(promotion_data2);
     // Delete promotion2
@@ -599,7 +599,7 @@ test.skip('Discount - Create discount Shopee partial success-failed - Continue D
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on shopee online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
     // verify data promotion2 in promotion list
     await promotionPage.verifySinglePromotionData(promotion_data2);
     // Delete promotion2
@@ -691,7 +691,7 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tokopedia');
     //delete draft promotion 1
     await promotionPage.deleteSinglePromotion(promotion_data);
     // validate email for Shopee creation failed
@@ -786,7 +786,7 @@ test.skip('Discount - Create discount Shopee - Continue Draft when product alrea
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
     //delete discount promotion 1 shopee
     await promotionPage.deleteSinglePromotion(promotion_data);
     // filter data by status 
@@ -794,7 +794,7 @@ test.skip('Discount - Create discount Shopee - Continue Draft when product alrea
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on shopee online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
     // verify data promotion2 in promotion list
     await promotionPage.verifySinglePromotionData(promotion_data2);
     // Delete promotion2

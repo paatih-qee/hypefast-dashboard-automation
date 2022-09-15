@@ -63,7 +63,7 @@ test.skip('Discount - Duplicate tokopedia scheduled promotion ( tags: @melaka-cr
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('tokopedia');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with scheduled status cant be delete (delete button not show)
@@ -130,7 +130,7 @@ test.skip('Discount - Duplicate scheduled shopee promotion ( tags: @melaka-creat
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('shopee');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with scheduled status cant be delete (delete button not show)
@@ -199,7 +199,7 @@ test.skip('Discount - Duplicate tokopedia ongoing promotion ( tags: @melaka-crea
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('tokopedia');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with ongoing status cant be delete (delete button not show)
@@ -237,7 +237,7 @@ test.skip('Discount - Tokopedia discount End promotion ( tags: @melaka-create-di
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('tokopedia');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with ongoing status cant be delete (delete button not show)
@@ -273,7 +273,7 @@ test.skip('Discount - Duplicate tokopedia ended promotion ( tags: @melaka-create
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('tokopedia');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with ended status cant be delete (delete button not show)
@@ -314,7 +314,7 @@ test.skip('Discount - Duplicate ongoing shopee promotion ( tags: @melaka-create-
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('shopee');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with ongoing status cant be delete (delete button not show)
@@ -352,7 +352,7 @@ test.skip('Discount - Shopee discount End promotion ( tags: @melaka-create-disco
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('shopee');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with ongoing status cant be delete (delete button not show)
@@ -389,7 +389,7 @@ test.skip('Discount - Duplicate ended shopee promotion ( tags: @melaka-create-di
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('shopee');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with ended status cant be delete (delete button not show)
@@ -423,7 +423,7 @@ test.skip('Discount - Multi discount End promotion ( tags: @melaka-create-discou
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tokopedia');
     // End tokopedia from multi
     await promotionPage.endSinglePromotion();
     // Verify tokopedia end date will be updated with current datetime
@@ -432,7 +432,7 @@ test.skip('Discount - Multi discount End promotion ( tags: @melaka-create-discou
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
     // end shopee from multi
     await promotionPage.endSinglePromotion();
     // Verify shopee end date will be updated with current datetime
@@ -458,7 +458,7 @@ test.skip('Discount - Duplicate with overlaped product from bundle tokopedia ong
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('tokopedia');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with ongoing status cant be delete (delete button not show)
@@ -483,7 +483,7 @@ test.skip('Discount - Duplicate with overlaped product from bundle tokopedia ong
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('shopee');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Duplicate ongoing discount promotion - basic info

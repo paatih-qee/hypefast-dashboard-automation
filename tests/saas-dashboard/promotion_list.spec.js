@@ -68,13 +68,13 @@ test.skip('Voucher - Search voucher and discount based on promotion period, onli
     // Filter promotion based on scheduled status and assert promotion list only scheduled status
     await homePage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on shopee online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Shopee');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
     // Filter based on shop voucher promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Voucher Toko');
     // Delete discount promotion
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
     // Filter based on shopee online shop
-    await promotionPage.filterBasedOnOnOnlineShopAndverifyListPromotion('Tokopedia');
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tokopedia');
     // Filter based on discount promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Delete voucher toko promotion
