@@ -1432,7 +1432,6 @@ test.skip('Discount - Create tokped & shopee discount partial success and valida
     await discountAddProductPage.addProductsMultiComplete2Partial(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.completeMulti2(promotion_data2);
-
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     await promotionPage.verifyMultiPromotionData(promotion_data);
@@ -1449,7 +1448,7 @@ test.skip('Discount - Create tokped & shopee discount partial success and valida
     // validate email for tokopedia discount partial success
     await mailtrapPage.verifyPromotionCreation(subject_email_tokopedia, promotion_data, creation_status_tokopedia);
     // validate email for Shopee creation failed
-    await mailtrapPage.verifyPromotionCreation(email_shopee, promotion_data, creation_status_shopee);
+    await mailtrapPage.verifyPromotionCreation(subject_email_shopee, promotion_data, creation_status_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter based on status
