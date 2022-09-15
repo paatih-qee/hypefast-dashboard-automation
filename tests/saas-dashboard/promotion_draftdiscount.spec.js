@@ -659,7 +659,7 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     await promotionPage.verifyMultiplePromotionData(promotion_data2);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifyMultiPromotionData(promotion_data);
     // click lanjutkan draft from promotion list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info page Multi discount
@@ -672,7 +672,9 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     await discountPreviewPage.previewCompleteMultiDiscount(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // validate email for tokopedia discount partial success
     await mailtrapPage.verifyPromotionCreation(email_tokopedia, promotion_data, creation_status_tokopedia);
-    // Verify data in promotion list
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter based on status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
