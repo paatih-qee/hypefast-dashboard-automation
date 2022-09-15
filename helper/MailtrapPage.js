@@ -61,9 +61,9 @@ async verifyEmail(email) {
     await newPage.close();
 }
 
-async verifyPromotionCreation(email,promotion_data,creation_status) {
+async verifyPromotionCreation(subejct_email,promotion_data,creation_status) {
     await this.loginToMailtrap();
-    await this.searchEmailonInbox(email);
+    await this.searchEmailonInbox(subject_email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
     await this.page.waitForSelector(this.body_email_html);
