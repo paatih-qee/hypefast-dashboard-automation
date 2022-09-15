@@ -449,7 +449,7 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     const total_failed_product = '1';
     const total_product = '2';
     const creation_status = 'Berhasil Sebagian';
-    const email = '';
+    const subject_email = '';
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -495,7 +495,7 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     // complete the discount
     await discountPreviewPage.previewCompleteTokopediaDiscount(product1, product2);
     // validate email for creation partial success
-    await mailtrapPage.verifyPromotionCreation(email, promotion_data, creation_status);
+    await mailtrapPage.verifyPromotionCreation(subject_email, promotion_data, creation_status);
     // Verify data in promotion list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
@@ -539,7 +539,7 @@ test.skip('Discount - Create discount Shopee partial success-failed - Continue D
     const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product1_updated = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2_updated = {product_name:'Produk C', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const email = '';
+    const subject_email = '';
     const creation_status = 'Gagal';
 
     // access to login page from landing page
@@ -586,7 +586,7 @@ test.skip('Discount - Create discount Shopee partial success-failed - Continue D
     // complete the discount
     await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1, product2);
     // validate email for creation failed
-    await mailtrapPage.verifyPromotionCreation(email, promotion_data, creation_status);
+    await mailtrapPage.verifyPromotionCreation(subject_email, promotion_data, creation_status);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Verify data in draft list and validate data is moved to draft
@@ -622,9 +622,9 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     const total_failed_product = '1';
     const total_product = '2';
     const creation_status_tokopedia = 'Berhasil Sebagian';
-    const email_tokopedia = '';
+    const subject_email_tokopedia = '';
     const creation_status_shopee = 'Gagal';
-    const email_shopee = '';
+    const subject_email_shopee = '';
 
 
     // access to login page from landing page
@@ -659,7 +659,7 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     await promotionPage.verifyMultiplePromotionData(promotion_data2);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifyMultiPromotionData(promotion_data);
     // click lanjutkan draft from promotion list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info page Multi discount
@@ -671,8 +671,10 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     // complete the discount
     await discountPreviewPage.previewCompleteMultiDiscount(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // validate email for tokopedia discount partial success
-    await mailtrapPage.verifyPromotionCreation(email_tokopedia, promotion_data, creation_status_tokopedia);
-    // Verify data in promotion list
+    await mailtrapPage.verifyPromotionCreation(subject_email_tokopedia, promotion_data, creation_status_tokopedia);
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Filter based on status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -695,7 +697,7 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     //delete draft promotion 1
     await promotionPage.deleteSinglePromotion(promotion_data);
     // validate email for Shopee creation failed
-    await mailtrapPage.verifyPromotionCreation(email_shopee, promotion_data, creation_status_shopee);
+    await mailtrapPage.verifyPromotionCreation(subject_email_shopee, promotion_data, creation_status_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Verify data in draft list and validate data is moved to draft
@@ -721,7 +723,7 @@ test.skip('Discount - Create discount Shopee - Continue Draft when product alrea
     const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product1_updated = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2_updated = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const email = '';
+    const subject_email = '';
     const creation_status = 'Berhasil';
 
     // access to login page from landing page
@@ -768,7 +770,7 @@ test.skip('Discount - Create discount Shopee - Continue Draft when product alrea
     // complete the discount
     await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1, product2);
     // validate email for shopee creation success 
-    await mailtrapPage.verifyPromotionCreation(email, promotion_data, creation_status);
+    await mailtrapPage.verifyPromotionCreation(subject_email, promotion_data, creation_status);
     // Verify data in promotion list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
