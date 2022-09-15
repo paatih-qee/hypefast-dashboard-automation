@@ -233,7 +233,7 @@ async filterBasedOnPeriodTimeAndverifyListPromotion() {
     }
 }
 
-async filterBasedOnOnOnlineShopAndverifyListPromotion(online_shop) {
+async filterBasedOnOnlineShopAndverifyListPromotion(online_shop) {
     // Click online shop dropdown
     await this.page.click(this.toko_online_dropdown);
     // Select online shop in dropdown list
