@@ -43,6 +43,7 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDisco
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
@@ -66,6 +67,7 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscoun
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
@@ -88,6 +90,7 @@ async verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
@@ -110,6 +113,7 @@ async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximum
    // Assert header
    await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
    // Assert rincian dasar
+   await this.page.waitForTimeout(3000);
    await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
    await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
    await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
@@ -133,6 +137,7 @@ async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDi
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
@@ -155,6 +160,7 @@ async verifyCreateShopVoucherWithDisplayVoucherEarly(shop_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
@@ -177,6 +183,7 @@ async verifyCreateShopWithGeneralDisplayVoucherPage(shop_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
@@ -199,6 +206,7 @@ async verifyCreateShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
@@ -221,6 +229,7 @@ async verifyCreateShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
@@ -245,6 +254,7 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDi
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
@@ -280,6 +290,7 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDisc
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
@@ -314,6 +325,7 @@ async VerifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, fi
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
@@ -348,6 +360,7 @@ async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaxi
     // Assert header
    await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
    // Assert rincian dasar
+   await this.page.waitForTimeout(3000);
    await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
    await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.shop_voucher_name);
    await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
@@ -381,6 +394,7 @@ async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximu
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
@@ -414,6 +428,7 @@ async verifyCreateProductVoucherWithDisplayVoucherEarly(product_voucher_data, fi
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
@@ -447,6 +462,7 @@ async verifyCreateProductVoucherWithGeneralDisplayVoucherPage(product_voucher_da
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
@@ -480,6 +496,7 @@ async verifyCreateProductVoucherWithPrivateDisplayVoucherPage(product_voucher_da
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
@@ -513,6 +530,7 @@ async verifyCreateProductVoucherWithSpesificChannelDislpayVoucherPage(product_vo
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.shop_voucher_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.voucher_code);
@@ -551,6 +569,7 @@ async clickSaveAsDraftButton() {
 async searchProductBasedOnProductNameOnPreviewPage() {
     await this.page.fill(this.cari_nama_produk_field, 'Nama Product');
     await this.page.locator(this.cari_nama_produk_field).press('Enter');
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toContainText('Nama Product');   
 }
 
@@ -558,6 +577,7 @@ async verifyErrorDuplicateVoucherCode(shop_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);
@@ -579,6 +599,7 @@ async verifyErrorDuplicateVoucherCode(shop_voucher_data) {
 
 async duplicateVoucherCodeError() {
     // Error message or snackbar will be displayed
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.snackbar_voucher_code_telah_digunakan_error)).toBeVisible();
 }
 
@@ -586,6 +607,7 @@ async verifyCreateShopVoucherForEndedStatus(shop_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_pratinjau_txt)).toHaveText('Pratinjau');
     // Assert rincian dasar
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.voucher_code);

@@ -75,6 +75,7 @@ async createNewDiscount() {
 }
 
 async verifySinglePromotionData(promotion_data) {
+    await this.page.waitForTimeout(3000);
     await expect(await promotion_data.marketplace_name).toContainText(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0"));
     await expect(await promotion_data.marketplace_name).toContainText(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=0"));
     await expect(await promotion_data.promotion_name).toContainText(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0"));
@@ -83,6 +84,7 @@ async verifySinglePromotionData(promotion_data) {
 }
 
 async verifySinglePromotionDataWithStatus(promotion_data, status) {
+    await this.page.waitForTimeout(3000);
     await expect(await promotion_data.marketplace_name).toContainText(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0"));
     await expect(await promotion_data.marketplace_name).toContainText(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=0"));
     await expect(await promotion_data.promotion_name).toContainText(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0"));
@@ -92,6 +94,7 @@ async verifySinglePromotionDataWithStatus(promotion_data, status) {
 }
 
 async verifyPromotionStatusAlreadyChangedAndGoneFromList(promotion_data) {
+    await this.page.waitForTimeout(3000);
     await expect(await promotion_data.marketplace_name).not.toContainText(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0"));
     await expect(await promotion_data.marketplace_name).not.toContainText(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=0"));
     await expect(await promotion_data.promotion_name).not.toContainText(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0"));
@@ -106,43 +109,51 @@ async deleteSinglePromotion(promotion_name) {
     await this.page.click(this.popup_hapus_promosi_button);
     // Assert snackbar success delete
     // Assert that promotion gone from promotion list
+    await this.page.waitForTimeout(3000);
     const get_promotion_name = await this.page.inputValue(this.promotion_list_marketplace_name_text+">> nth=0");
     expect(get_promotion_name).not.toHaveText(promotion_name);
 }
 
 async editSinglePromotion() {
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.promotion_list_edit_dropdownItemProps+">> nth=0")).toBeVisible();
 }
 
 async endSinglePromotion() {
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.promotion_list_ended_dropdownItemProps+">> nth=0")).toBeVisible();
     await this.page.click(this.promotion_list_ended_dropdownItemProps+">> nth=0");
 }
 
 async clickDuplicatePromotion() {
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.promotion_list_duplicate_dropdownItemProps+">> nth=0")).toBeVisible();
     await this.page.click(this.promotion_list_duplicate_dropdownItemProps+">> nth=0");
 }
 
 async verifyDeleteButtonNotVisible() {
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.promotion_list_delete_dropdownItemProps+">> nth=0")).not.toBeVisible();
 }
 
 async verifyEndButtonNotVisible() {
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.promotion_list_ended_dropdownItemProps+">> nth=0")).not.toBeVisible();
 }
 
 async verifyPromotionDateUpdatedToCurrentDate() {
     const end_date = await this.setDate(0);
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0")).toHaveText(end_date);
 }
 
 async verifyMultiplePromotionData(promotion_data) {
+    await this.page.waitForTimeout(3000);
     // Verify total marketplace
     await expect(this.page.locator(this.jumlah_toko_online_text+">> nth=0")).toHaveText('2 toko online');
     // Verify data tokopedia
@@ -166,6 +177,7 @@ async deleteTokopediaFromMultiMarketplacePromotion(promotion_name) {
     // Delete popup confirmation
     await this.page.click(this.popup_hapus_promosi_button);
     // Assert promotion name
+    await this.page.waitForTimeout(3000);
     const get_promotion_name = await this.page(this.promotion_list_nama_promosi_text+">> nth=0");
     expect(get_promotion_name+">> nth=0").toHaveText(promotion_name);
     expect(get_promotion_name+">> nth=1").not.toHaveText(promotion_name);
@@ -175,22 +187,20 @@ async deleteTokopediaFromMultiMarketplacePromotion(promotion_name) {
 }
 
 async deleteShopeeFromMultiMarketplacePromotion(promotion_name) {
+    await this.page.waitForTimeout(3000);
     // Delete shopee promotion
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=1");
     await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=1");
     // Delete popup confirmation
     await this.page.click(this.popup_hapus_promosi_button);
     // Assert promotion name
+    await this.page.waitForTimeout(3000);
     const get_promotion_name = await this.page(this.promotion_list_nama_promosi_text+">> nth=0");
     expect(get_promotion_name+">> nth=0").toHaveText(promotion_name);
     expect(get_promotion_name+">> nth=1").not.toHaveText(promotion_name);
     // Assert marketplace
     const get_promotion_marketplace = await this.page(this.promotion_list_marketplace_name_text+">> nth=0");
     expect(get_promotion_marketplace+">> nth=0").toHaveText('Tokopedia');
-}
-
-async filterDraftStatus() {
-    await this.page.click(this.draft_status_chips);
 }
 
 async clickLihatDetail() {
@@ -205,6 +215,7 @@ async clickResetButton() {
     // Click reset button
     await this.page.click(this.atur_ulang_filter_base_button_text);
     // Verify all value back to the default
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.toko_online_dropdown)).toHaveText('Semua');
     await expect(this.page.locator(this.tipe_promosi_dropdown)).toHaveText('Semua');
 }
@@ -214,6 +225,7 @@ async verifyDefaultDateRange() {
     const start_date = await this.setDate(0)
     const end_date = await this.setDate(-30)
     // Assert datepicker default value
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.waktu_mulai_datepicker)).toHaveText(start_date);
     await expect(this.page.locator(this.waktu_berakhir_datepicker)).toHaveText(end_date);
 }
@@ -228,6 +240,7 @@ async filterBasedOnPeriodTimeAndverifyListPromotion() {
     // Click apply button
     await this.page.click(this.terapkan_button);
     // Assert promotion list after filter based on online shop
+    await this.page.waitForTimeout(3000);
     for (let x = 0; x < promotion_list_start_time_promosi_text.length; x++)  {
         await expect(this.page.locator(this.promotion_list_start_time_promosi_text).nth(x).textContent()).toHaveText(start_time);
     }
@@ -245,6 +258,7 @@ async filterBasedOnOnlineShopAndverifyListPromotion(online_shop) {
     // Click apply button
     await this.page.click(this.terapkan_button);
     // Assert promotion list after filter based on online shop
+    await this.page.waitForTimeout(3000);
     for (let x = 0; x < promotion_list_marketplace_name_text.length; x++)  {
         await expect(this.page.locator(this.promotion_list_marketplace_name_text).nth(x).textContent()).toHaveText(online_shop);
     }
@@ -263,6 +277,7 @@ async filterBasedOnPromotionTypeAndverifyListPromotion(promotion_type) {
     // Click apply button
     await this.page.click(this.terapkan_button);
     // Assert promotion list after filter based on promotion type
+    await this.page.waitForTimeout(3000);
     for (let x = 0; x < promotion_list_status_promosi_text.length; x++)  {
         await expect(this.page.locator(this.promotion_list_status_promosi_text).nth(x).textContent()).toHaveText(status);
     }
@@ -286,6 +301,7 @@ async filterBasedOnStatusAndverifyListPromotion(status) {
     // Click apply button
     await this.page.click(this.terapkan_button);
     // Assert promotion list after filter based on promotion status
+    await this.page.waitForTimeout(3000);
     for (let x = 0; x < promotion_list_status_promosi_text.length; x++)  {
         await expect(this.page.locator(this.promotion_list_status_promosi_text).nth(x).textContent()).toHaveText(status);
     }
@@ -303,14 +319,9 @@ async setDate(date) {
     return set_date
 }
 
-async searchAndDraftDetail () {
-    // input keyword
-    // search
-    // click lihat detail on selected project
-}
-
 async searchPromotionIndex(promotion_name) {
     // index
+    await this.page.waitForTimeout(3000);
     const elementsCount = await this.promotion_name.count();
     const pagesCount = await this.lastPage.textContent(); // 10
     for (let i = 0; i < pagesCount; i++)  {
