@@ -1282,7 +1282,7 @@ test.skip('Discount - Create tokopedia discount partial success and validate ema
     // complete the discount
     await discountPreviewPage.previewCompleteTokopediaDiscount(product1, product2);
     // validate email for creation partial success
-    await mailtrapPage.verifyPromotionCreation(email, promotion_data, creation_status);
+    await mailtrapPage.verifyPromotionCreation(subject_email, promotion_data, creation_status);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // filter data by status 
@@ -1366,7 +1366,7 @@ test.skip('Discount - Create shopee discount partial success and validate email 
     // complete the discount
     await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1, product2);
     // validate email for creation failed
-    await mailtrapPage.verifyPromotionCreation(email, promotion_data, creation_status);
+    await mailtrapPage.verifyPromotionCreation(subject_email, promotion_data, creation_status);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Verify data in draft list and validate data is moved to draft
