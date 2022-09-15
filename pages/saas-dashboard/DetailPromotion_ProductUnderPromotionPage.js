@@ -103,6 +103,7 @@ constructor(page) {
 // --- View Detail Produk Dalam Promosi --- //
 async clickTabProdukDalamPromosi() {
     await this.page.click(this.tab_produk_dalam_promosi);
+    await this.page.waitForTimeout(3000);
 }
 
 async verifyDetailProdukDalamPromosiVoucherToko() {

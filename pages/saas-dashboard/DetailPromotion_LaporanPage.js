@@ -103,6 +103,7 @@ constructor(page) {
 
 // --- View Detail Promotion --- //
 async verifyDetailPromotionPageFromLihatDetail() {
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.detail_promotion_title)).toContainText("Detail Promosi");
     await expect(this.page.locator(this.tab_laporan)).toContainText("Laporan");
     await expect(this.page.locator(this.tab_produk_dalam_promosi)).toContainText("Produk Dalam Promosi");
@@ -111,6 +112,7 @@ async verifyDetailPromotionPageFromLihatDetail() {
 }
 
 async verifyDetailPromotionPageFromEditAction() {
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.detail_promotion_title)).toContainText("Detail Promosi");
     await expect(this.page.locator(this.tab_laporan)).toContainText("Laporan");
     await expect(this.page.locator(this.tab_produk_dalam_promosi)).toContainText("Produk Dalam Promosi");
