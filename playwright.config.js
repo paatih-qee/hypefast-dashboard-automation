@@ -69,6 +69,10 @@ const config = {
         viewport : {width:390,height:844},
       },
     },
+    {
+      name: 'api',
+      use: {},
+    }
   ],
 };
 

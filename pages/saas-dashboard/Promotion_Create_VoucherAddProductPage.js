@@ -46,8 +46,10 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     // Assert header popup add product
     await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
     // Get first product list data
+    await this.page.waitForTimeout(3000);
     await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
     await this.page.click(this.popup_produk_arrow+">> nth=0");
+    await this.page.waitForTimeout(3000);
     first_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
     first_product_data.product_sku = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
     first_product_data.product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
@@ -55,8 +57,10 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     first_product_data.total_variant = await this.page.textContent(this.popup_varian_txt+">> nth=0");
     await this.page.click(this.popup_produk_checkbox+">> nth=0");
     // Get second product list data
+    await this.page.waitForTimeout(3000);
     await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
     await this.page.click(this.popup_produk_arrow+">> nth=0");
+    await this.page.waitForTimeout(3000);
     second_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
     second_product_data.product_sku = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
     second_product_data.product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
@@ -67,6 +71,7 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     await this.page.click(this.pilih_produk_btn);
     // Verify data and total product list after add product
     // Verify first product list data
+    await this.page.waitForTimeout(3000);
     await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_name);
     await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(first_product_data.product_sku);
@@ -74,6 +79,7 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_stock);
     await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(first_product_data.total_variant);
     // Verify second product list data
+    await this.page.waitForTimeout(3000);
     await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_name);
     await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(second_product_data.product_sku);
@@ -133,6 +139,7 @@ async click_stepper_one(){
 async searchProductBasedOnProductName() {
     await this.page.fill(this.cari_nama_produk_field, 'Nama Product');
     await this.page.locator(this.cari_nama_produk_field).press('Enter');
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toContainText('Nama Product');
 }
 
@@ -148,6 +155,8 @@ async verifyAddProductInPromotionAndclickSaveAsDraftButton(first_product_data, s
     // Verify data and total product list after add product
     // Verify first product list data
     await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
+    await this.page.locator(this.cari_nama_produk_field).press('Enter');
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_name);
     await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(first_product_data.product_sku);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_price);
@@ -155,6 +164,8 @@ async verifyAddProductInPromotionAndclickSaveAsDraftButton(first_product_data, s
     await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(first_product_data.total_variant);
     // Verify second product list data
     await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
+    await this.page.locator(this.cari_nama_produk_field).press('Enter');
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_name);
     await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(second_product_data.product_sku);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_price);
@@ -169,6 +180,7 @@ async deleteAllProduct() {
         await this.page.click(this.product_list_delete_button);
     }
     // Verify all product already deleted
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.product_list_delete_button+">> nth=0")).toBeVisible();
 }
 
@@ -187,6 +199,7 @@ async addProductforDuplicate(first_product_data,second_product_data){
     // Get first product list data
     await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
     await this.page.click(this.popup_produk_arrow+">> nth=0");
+    await this.page.waitForTimeout(3000);
     first_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
     first_product_data.product_sku = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
     first_product_data.product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
@@ -196,6 +209,7 @@ async addProductforDuplicate(first_product_data,second_product_data){
     // Get second product list data
     await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
     await this.page.click(this.popup_produk_arrow+">> nth=0");
+    await this.page.waitForTimeout(3000);
     second_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
     second_product_data.product_sku = await this.page.textContent(this.popup_sku_number_txt+">> nth=0");
     second_product_data.product_price = await this.page.textContent(this.popup_harga_produk_txt+">> nth=0");
@@ -207,6 +221,8 @@ async addProductforDuplicate(first_product_data,second_product_data){
     // Verify data and total product list after add product
     // Verify first product list data
     await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
+    await this.page.locator(this.cari_nama_produk_field).press('Enter');
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_name);
     await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(first_product_data.product_sku);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_price);
@@ -214,6 +230,8 @@ async addProductforDuplicate(first_product_data,second_product_data){
     await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(first_product_data.total_variant);
     // Verify second product list data
     await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
+    await this.page.locator(this.cari_nama_produk_field).press('Enter');
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_name);
     await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(second_product_data.product_sku);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_price);
@@ -230,6 +248,7 @@ async verifyDuplicatedPrefilledVoucherProducts(...products) {
     // get product name in list
     let product_names = await this.getProductNameInList();
     // verify products
+    await this.page.waitForTimeout(3000);
     for (let x = 0; x < products.length; x++)  {
         let index = product_names.indexOf(await products[x].promotion_name);
         let total_varian = await products[x].product_variant;
