@@ -54,6 +54,13 @@ constructor(page) {
     this.popup_header_hapus_promosi_text = '[data-testid="promotion-popup__text__delete-promotion-popup"]'
     this.popup_hapus_promosi_button = '[data-testid="promotion-popup__button__delete-promotion"]'
     this.popup_batalkan_button = '[data-testid="promotion-popup__button__cancel"]'
+    // Popup Koneksikan Toko Online
+    this.popup_marketplace_connection_close_icon = '[data-testid="promotion-marketplace-connection-popup__icon__close"]';
+    this.popup_marketplace_connection_title = '[data-testid="promotion-marketplace-connection-popup__text__title"]';
+    this.popup_marketplace_connection_content = '[data-testid="promotion-marketplace-connection-popup__text__content"]';
+    this.popup_marketplace_connection_kembali_button = '[data-testid="promotion-marketplace-connection-popup__button__back"]';
+    this.popup_marketplace_connection_koneksikan_toko_button = '[data-testid="promotion-marketplace-connection-popup__button__connect-marketplace"]';
+
 }
 
 async createNewShopVoucher() {

@@ -17,6 +17,7 @@ const {DiscountAddProductPage} = require('./Promotion_Create_DiscountAddProductP
 const {DiscountPreviewPage} = require('./Promotion_Create_DiscountPreviewPage');
 const {DetailPromotion_LaporanPage} = require('./DetailPromotion_LaporanPage');
 const {DetailPromotion_ProductUnderPromotionPage} = require('./DetailPromotion_ProductUnderPromotionPage');
+const { MarketplaceConnectionPage } = require('./Marketplace_ConnectionPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -40,6 +41,7 @@ constructor(page) {
     this.discountPreview = new DiscountPreviewPage(this.page);
     this.detailPromotionLaporan = new DetailPromotion_LaporanPage(this.page);
     this.detailPromotionProduct = new DetailPromotion_ProductUnderPromotionPage(this.page);
+    this.marketplaceConnection = new MarketplaceConnectionPage(this.page);
 }
 
 getLandingPage(){
@@ -116,6 +118,10 @@ getDetailPromotionLaporan(){
 
 getDetailPromotionProduct(){
     return this.detailPromotionProduct;
+}
+
+getMarketplaceConnection(){
+    return this.marketplaceConnection;
 }
 
 }
