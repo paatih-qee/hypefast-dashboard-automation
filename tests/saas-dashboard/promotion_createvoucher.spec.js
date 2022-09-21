@@ -45,6 +45,9 @@ test.skip('Voucher - Create new shop voucher with discount by percentage and set
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
@@ -79,6 +82,9 @@ test.skip('Voucher - Create new shop voucher with discount by percentage and no 
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
@@ -122,6 +128,9 @@ test.skip('Voucher - Create new shop voucher with discount & by fix amount and c
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionVoucherDiscountFixAmount(shop_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
@@ -158,6 +167,9 @@ test.skip('Voucher - Create new shop voucher with coins cashback by percentage a
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionVoucherCashback(shop_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
@@ -194,6 +206,9 @@ test.skip('Voucher - Create new shop voucher with coins cashback by percentage a
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionVoucherCashback(shop_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
@@ -230,6 +245,9 @@ test.skip('Voucher - Create new shop voucher with display voucher early ( tags: 
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionVoucherCashback(shop_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
@@ -266,6 +284,9 @@ test.skip('Voucher - Create new shop voucher with general display voucher page (
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
@@ -302,6 +323,9 @@ test.skip('Voucher - Create new shop voucher with private display voucher page (
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
@@ -338,6 +362,9 @@ test.skip('Voucher - Create new shop voucher with spesific channel display vouch
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
@@ -421,6 +448,9 @@ test.skip('Voucher - Create new product voucher with discount by percentage and 
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
@@ -461,6 +491,9 @@ test.skip('Voucher - Create new product voucher with discount by percentage and 
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
@@ -508,6 +541,9 @@ test.skip('Voucher - Create new product voucher with discount & by fix amount an
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionVoucherDiscountFixAmount(product_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
@@ -548,6 +584,9 @@ test.skip('Voucher - Create new product voucher with coins cashback by percentag
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionVoucherCashback(product_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
@@ -588,6 +627,9 @@ test.skip('Voucher - Create new product voucher with coins cashback by percentag
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionVoucherCashback(product_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
@@ -628,6 +670,9 @@ test.skip('Voucher - Create new product voucher with display voucher early ( tag
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionVoucherCashback(product_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
@@ -668,6 +713,9 @@ test.skip('Voucher - Create new product voucher with general display voucher pag
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
@@ -708,6 +756,9 @@ test.skip('Voucher - Create new product voucher with private display voucher pag
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
@@ -748,6 +799,9 @@ test.skip('Voucher - Create new product voucher with spesific channel display vo
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list

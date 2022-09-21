@@ -48,7 +48,7 @@ test.skip('Discount - Create tokopedia discount with discount nominal and valida
     await mailtrapPage.verifyPromotionCreation(subject_email, promotion_data, creation_status);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -60,6 +60,9 @@ test.skip('Discount - Create tokopedia discount with discount nominal and valida
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -96,6 +99,9 @@ test.skip('Discount - Create tokopedia discount with discount percentage ( tags:
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -127,12 +133,12 @@ test.skip('Discount - Create shopee discount with discount nominal and validate 
     // Complete add shopee with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductShopeeDiscountNominal(product1, product2);
     // verify popup and click lanjutkan & back to page view
-    await discountPreviewPage.previewCompleteShopeeDiscount(); 
+    await discountPreviewPage.previewCompleteShopeeDiscount();
     // validate email success for shopee
     await mailtrapPage.verifyPromotionCreation(subject_email, promotion_data, creation_status);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -144,6 +150,9 @@ test.skip('Discount - Create shopee discount with discount nominal and validate 
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -178,6 +187,9 @@ test.skip('Discount - Create shopee discount with discount percentage ( tags: @m
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
     await promotionPage.clickLihatDetail();
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
     // View details promotion product list
@@ -232,6 +244,9 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal and 
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
     // Back to promotion list
@@ -280,6 +295,9 @@ test.skip('Discount - Create tokped & shopee discount with discount percentage (
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
     // Back to promotion list
@@ -318,6 +336,9 @@ test.skip('Discount - Create tokopedia discount with discount nominal single set
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -354,6 +375,9 @@ test.skip('Discount - Create shopee discount with discount nominal single settin
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -392,6 +416,9 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal sing
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
     // Back to promotion list
@@ -439,6 +466,9 @@ test.skip('Discount - Create tokopedia discount - add and remove product ( tags:
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2, product3);
     // Back to promotion list
@@ -476,6 +506,9 @@ test.skip('Discount - Create shopee discount - add and remove product ( tags: @m
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2, product3);
     // Back to promotion list
@@ -516,6 +549,9 @@ test.skip('Discount - Create tokped & shopee discount - add and remove product (
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped, product3_tokped);
     // Back to promotion list
@@ -526,6 +562,9 @@ test.skip('Discount - Create tokped & shopee discount - add and remove product (
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee, product3_shopee);
     // Back to promotion list
@@ -562,6 +601,9 @@ test.skip('Discount - Create tokopedia discount with discount nominal & no limit
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -598,6 +640,9 @@ test.skip('Discount - Create tokopedia discount with discount percentage & no li
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -634,6 +679,9 @@ test.skip('Discount - Create shopee discount with discount nominal & no limit st
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -670,6 +718,9 @@ test.skip('Discount - Create shopee discount with discount percentage & no limit
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -718,6 +769,9 @@ test.skip('Discount - Create tokped & shopee discount with discount nominal & no
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee);
     // Back to promotion list
@@ -766,6 +820,9 @@ test.skip('Discount - Create tokped & shopee discount with discount percentage &
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee);
     // Back to promotion list
@@ -802,6 +859,9 @@ test.skip('Discount - Create tokopedia discount setting with bulk then change th
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -838,6 +898,9 @@ test.skip('Discount - Create tokopedia discount with single setting, then change
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -874,6 +937,9 @@ test.skip('Discount - Create shopee discount setting with bulk then change the v
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -910,6 +976,9 @@ test.skip('Discount - Create shopee discount with single setting, then change wi
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
@@ -948,6 +1017,9 @@ test.skip('Discount - Create tokped & shopee discount setting with bulk then cha
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
     // Back to promotion list
@@ -958,6 +1030,9 @@ test.skip('Discount - Create tokped & shopee discount setting with bulk then cha
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee);
     // Back to promotion list
@@ -996,6 +1071,9 @@ test.skip('Discount - Create tokped & shopee single setting, then change with bu
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_tokped, product2_tokped);
     // Back to promotion list
@@ -1006,6 +1084,9 @@ test.skip('Discount - Create tokped & shopee single setting, then change with bu
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_shopee, product2_shopee);
     // Back to promotion list
@@ -1073,7 +1154,7 @@ test.skip('Discount - Create tokopedia discount - failed and validate email ( ta
     await promotionPage.verifySinglePromotionData(promotion_data);
     //delete draft promotion 1 shopee
     await promotionPage.deleteSinglePromotion(promotion_data);
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -1143,7 +1224,7 @@ test.skip('Discount - Create shopee discount - failed and validate email ( tags:
     await promotionPage.verifySinglePromotionData(promotion_data);
     //delete draft promotion 1 shopee
     await promotionPage.deleteSinglePromotion(promotion_data);
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -1191,9 +1272,9 @@ test.skip('Discount - Create tokped & shopee discount - failed and validate emai
     await discountAddProductPage.addProductsMultiComplete2Failed(product1_tokped, product1_shopee, product2_tokped, product2_shopee, product3_tokped, product3_shopee);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.completeMulti2(promotion_data2);
-    //validate discount multi 2 
+    //validate discount multi 2
     await promotionPage.verifyMultiplePromotionData(promotion_data2);
-    // search for draft tokped & shopee 
+    // search for draft tokped & shopee
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // validate multi promotion list
     await promotionPage.verifyMultiplePromotionData(promotion_data);
@@ -1285,7 +1366,7 @@ test.skip('Discount - Create tokopedia discount partial success and validate ema
     await mailtrapPage.verifyPromotionCreation(subject_email, promotion_data, creation_status);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -1311,6 +1392,9 @@ test.skip('Discount - Create tokopedia discount partial success and validate ema
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data2);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1,product2);
     // Back to promotion list
@@ -1374,7 +1458,7 @@ test.skip('Discount - Create shopee discount partial success and validate email 
     await promotionPage.verifySinglePromotionData(promotion_data);
     //delete draft promotion 1 shopee
     await promotionPage.deleteSinglePromotion(promotion_data);
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -1386,6 +1470,9 @@ test.skip('Discount - Create shopee discount partial success and validate email 
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data2);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1,product2);
     // Back to promotion list
@@ -1465,7 +1552,7 @@ test.skip('Discount - Create tokped & shopee discount partial success and valida
     await detailPromoProduct.verifyProductFailed(product1_tokped, total_failed_product, total_product);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -1491,6 +1578,9 @@ test.skip('Discount - Create tokped & shopee discount partial success and valida
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data2);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1_tokped,product2_tokped);
     // Back to promotion list
@@ -1542,6 +1632,9 @@ test.skip('Discount - Create tokopedia discount with variant and then deactive v
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1);
     // Back to promotion list
@@ -1583,6 +1676,9 @@ test.skip('Discount - Create tokopedia discount with variant and then delete var
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    // View details ikhtisar & grafik
+    await detailPromoLaporan.validateNoIkhtisarData();
+    await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1);
     // Back to promotion list
