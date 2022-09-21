@@ -15,6 +15,7 @@ constructor(page) {
     // akunku menu
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
+    this.koneksi_toko_online_from_akunku_menu = '[data-testid="home__dropdown-menu__koneksi-toko-online"]';
     this.keluar_from_akunku_menu = '[data-testid="home__dropdown-menu__keluar"]';
 }
 

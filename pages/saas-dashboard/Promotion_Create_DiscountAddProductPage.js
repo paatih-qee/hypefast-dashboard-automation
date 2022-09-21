@@ -93,6 +93,7 @@ constructor(page) {
 }
 
 async addProductsTokped(product1, product2) {
+    await this.page.waitForTimeout(3000);
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
@@ -139,6 +140,7 @@ async addProductsTokped(product1, product2) {
 }
 
 async addProductsShopee(product1, product2) {
+    await this.page.waitForTimeout(3000);
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     // 1st product
@@ -186,6 +188,7 @@ async addProductsShopee(product1, product2) {
 }
 
 async addProductsMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
+    await this.page.waitForTimeout(3000);
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
@@ -264,6 +267,7 @@ async addProductsMulti(product1_tokped, product1_shopee, product2_tokped, produc
 }
 
 async validateAddProductSingleMarketplace(product1, product2) {
+    await this.page.waitForTimeout(3000);
     await this.page.fill(this.keyword_search_field, product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
@@ -289,6 +293,7 @@ async validateAddProductSingleMarketplace(product1, product2) {
 }
 
 async validateAddProductMultiMarketplace(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
+    await this.page.waitForTimeout(3000);
     await this.page.fill(this.keyword_search_field, product1_tokped.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
