@@ -98,48 +98,48 @@ constructor(page) {
     this.popup_batalkan_perubahan_batalkan_perubahan_button = '[data-testid="cancel-changes-popup__button__cancel-changes"]';
     this.popup_batalkan_perubahan_batal_button = '[data-testid="cancel-changes-popup__button__cancel"]';
     // section ikhtisar (need confirm will be dynamic or not)
-    this.ikhtisar_section_title =  '[data-testid="detail_promotion_ikhtisar__text__title"]';
-    this.metric_card_ikhtisar_title = '[data-testid="detail_promotion_ikhtisar__text__title-metric"]';
-    this.metric_card_ikhtisar_value = '[data-testid="detail_promotion_ikhtisar__text__value-metric"]';
-    this.metric_card_ikhtisar_tooltip_icon = '[data-testid="detail_promotion_ikhtisar__icon__tooltip-metric"]';
-    this.metric_card_ikhtisar_tooltip_content = '[data-testid="detail_promotion_ikhtisar__text__tooltip-metric"]';
+    this.ikhtisar_section_title =  '[data-testid="detail-promotion-ikhtisar__text__title"]';
+    this.metric_card_ikhtisar_title = '[data-testid="detail-promotion-ikhtisar__text__title-metric"]';
+    this.metric_card_ikhtisar_value = '[data-testid="detail-promotion-ikhtisar__text__value-metric"]';
+    this.metric_card_ikhtisar_tooltip_icon = '[data-testid="detail-promotion-ikhtisar__icon__tooltip-metric"]';
+    this.metric_card_ikhtisar_tooltip_content = '[data-testid="detail-promotion-ikhtisar__text__tooltip-metric"]';
     // need to make sure can edit the metric or not if its on detail promotion
-    // this.metric_card_ikhtisar_action_button = '[data-testid="detail_promotion_ikhtisar__button__action-metric"]';
-    // this.metric_card_ikhtisar_action_ubah_metrik = '[data-testid="detail_promotion_ikhtisar__button__change-metric"]';
-    // this.metric_card_ikhtisar_action_hapus_metrik = '[data-testid="detail_promotion_ikhtisar__button__delete-metric"]';
+    // this.metric_card_ikhtisar_action_button = '[data-testid="detail-promotion-ikhtisar__button__action-metric"]';
+    // this.metric_card_ikhtisar_action_ubah_metrik = '[data-testid="detail-promotion-ikhtisar__button__change-metric"]';
+    // this.metric_card_ikhtisar_action_hapus_metrik = '[data-testid="detail-promotion-ikhtisar__button__delete-metric"]';
     // section grafik
-    this.grafik_section_title = '[data-testid="detail_promotion_graphic__text__title"]';
-    this.grafik_section_subtitle = '[data-testid="detail_promotion_graphic__text__subtitle"]';
-    this.grafik_metric_1_title = '[data-testid="detail_promotion_graphic__text__title-metric-1"]';
-    this.graifk_metric_2_tille = '[data-testid="detail_promotion_graphic__text__title-metric-2"]';
-    this.grafik_metric_1_line_chart = '[data-testid="detail_promotion_graphic__line-chart__metric-1"]';
-    this.graifk_metric_2_line_chart = '[data-testid="detail_promotion_graphic__line-chart__metric-2"]';
-    this.grafik_no_data_title = '[data-testid="detail_promotion_graphic__text__no-data-title"]';
-    this.graifk_no_data_subtille = '[data-testid="detail_promotion_graphic__text__no-data-subtitle"]';
+    this.grafik_section_title = '[data-testid="detail-promotion-graphic__text__title"]';
+    this.grafik_section_subtitle = '[data-testid="detail-promotion-graphic__text__subtitle"]';
+    this.grafik_metric_1_title = '[data-testid="detail-promotion-graphic__text__title-metric-1"]';
+    this.graifk_metric_2_tille = '[data-testid="detail-promotion-graphic__text__title-metric-2"]';
+    this.grafik_metric_1_line_chart = '[data-testid="detail-promotion-graphic__line-chart__metric-1"]';
+    this.graifk_metric_2_line_chart = '[data-testid="detail-promotion-graphic__line-chart__metric-2"]';
+    this.grafik_no_data_title = '[data-testid="detail-promotion-graphic__text__no-data-title"]';
+    this.graifk_no_data_subtille = '[data-testid="detail-promotion-graphic__text__no-data-subtitle"]';
     // left y axis
-    this.left_y_axis_title = '[data-testid="detail_promotion_graphic__text__left-y-axis-title]';
-    this.left_y_axis_number_1 = '[data-testid="detail_promotion_graphic__text__left-y-axis-number-1';
-    this.left_y_axis_number_2 = '[data-testid="detail_promotion_graphic__text__left-y-axis-number-2';
-    this.left_y_axis_number_3 = '[data-testid="detail_promotion_graphic__text__left-y-axis-number-3';
-    this.left_y_axis_number_4 = '[data-testid="detail_promotion_graphic__text__left-y-axis-number-4';
-    this.left_y_axis_number_5 = '[data-testid="detail_promotion_graphic__text__left-y-axis-number-5';
-    this.left_y_axis_number_6 = '[data-testid="detail_promotion_graphic__text__left-y-axis-number-6';
+    this.left_y_axis_title = '[data-testid="detail-promotion-graphic__text__left-y-axis-title]';
+    this.left_y_axis_number_1 = '[data-testid="detail-promotion-graphic__text__left-y-axis-number-1';
+    this.left_y_axis_number_2 = '[data-testid="detail-promotion-graphic__text__left-y-axis-number-2';
+    this.left_y_axis_number_3 = '[data-testid="detail-promotion-graphic__text__left-y-axis-number-3';
+    this.left_y_axis_number_4 = '[data-testid="detail-promotion-graphic__text__left-y-axis-number-4';
+    this.left_y_axis_number_5 = '[data-testid="detail-promotion-graphic__text__left-y-axis-number-5';
+    this.left_y_axis_number_6 = '[data-testid="detail-promotion-graphic__text__left-y-axis-number-6';
     // right y axis
-    this.right_y_axis_title = '[data-testid="detail_promotion_graphic__text__right-y-axis-title"]';
-    this.right_y_axis_number_1 = '[data-testid="detail_promotion_graphic__text__right-y-axis-number-1';
-    this.right_y_axis_number_2 = '[data-testid="detail_promotion_graphic__text__right-y-axis-number-2';
-    this.right_y_axis_number_3 = '[data-testid="detail_promotion_graphic__text__right-y-axis-number-3';
-    this.right_y_axis_number_4 = '[data-testid="detail_promotion_graphic__text__right-y-axis-number-4';
-    this.right_y_axis_number_5 = '[data-testid="detail_promotion_graphic__text__right-y-axis-number-5';
-    this.right_y_axis_number_6 = '[data-testid="detail_promotion_graphic__text__right-y-axis-number-6';
+    this.right_y_axis_title = '[data-testid="detail-promotion-graphic__text__right-y-axis-title"]';
+    this.right_y_axis_number_1 = '[data-testid="detail-promotion-graphic__text__right-y-axis-number-1';
+    this.right_y_axis_number_2 = '[data-testid="detail-promotion-graphic__text__right-y-axis-number-2';
+    this.right_y_axis_number_3 = '[data-testid="detail-promotion-graphic__text__right-y-axis-number-3';
+    this.right_y_axis_number_4 = '[data-testid="detail-promotion-graphic__text__right-y-axis-number-4';
+    this.right_y_axis_number_5 = '[data-testid="detail-promotion-graphic__text__right-y-axis-number-5';
+    this.right_y_axis_number_6 = '[data-testid="detail-promotion-graphic__text__right-y-axis-number-6';
     // x axis (need confirm will be dynamic or not)
-    this.x_axis_number = '[data-testid="detail_promotion_graphic__text__x-axis-number';
+    this.x_axis_number = '[data-testid="detail-promotion-graphic__text__x-axis-number';
     // tooltip apex date (need confirm will be dynamic or not)
-    this.apex_tooltip_date_value = '[data-testid="detail_promotion_graphic__text__apex_tooltip_date_value';
+    this.apex_tooltip_date_value = '[data-testid="detail-promotion-graphic__text__apex_tooltip_date_value';
     // tooltip apex metric 1 (need confirm will be dynamic or not)
-    this.apex_tooltip_metric1_value = '[data-testid="detail_promotion_graphic__text__apex-tooltip-metric1-value';
+    this.apex_tooltip_metric1_value = '[data-testid="detail-promotion-graphic__text__apex-tooltip-metric1-value';
     // tooltip apex metric 2 (need confirm will be dynamic or not)
-    this.apex_tooltip_metric2_value = '[data-testid="detail_promotion_graphic__text__apex-tooltip-metric2-value';
+    this.apex_tooltip_metric2_value = '[data-testid="detail-promotion-graphic__text__apex-tooltip-metric2-value';
 }
 
 // --- View Detail Promotion --- //
