@@ -42,6 +42,15 @@ constructor(page) {
     this.popup_delete_connection_confirmation_message = '[data-testid="marketplace-connection-delete-popup__text__delete-confirmation-message"]';
     this.popup_delete_connection_hapus_button = '[data-testid="marketplace-connection-delete-popup__button__delete"]';
     this.popup_delete_connection_cancel_button = '[data-testid="marketplace-connection-delete-popup__button__cancel"]';
+    // Koneksi toko online page
+    this.marketplace_connection_header = '[data-testid="marketplace-connection__text__header"]';
+    this.add_new_marketplace_button = '[data-testid="marketplace-connection__button__add-new-marketplace]';
+    // marketplace connection list
+    this.marketplace_connection_list_header = '[data-testid="marketplace-connection-list__text__header"]';
+    this.marketplace_connection_list_total_marketplace = '[data-testid="marketplace-connection-list__text__total-marketplace"]';
+    this.marketplace_connection_list_empty_marketplace_title = '[data-testid="marketplace-connection-list__text__empty-marketplace-info"]';
+    this.marketplace_connection_list_empty_marketplace_body = '[data-testid="marketplace-connection-list__text__empty-marketplace-body-info"]';
+    this.marketplace_connection_list_add_new_marketplace_button = '[data-testid="marketplace-connection-list__button__add-new-marketplace"]';
 }
 }
 
