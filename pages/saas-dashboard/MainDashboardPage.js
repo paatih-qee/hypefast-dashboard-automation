@@ -7,6 +7,8 @@ constructor(page) {
     // -- Laporan page filter -- //
     this.laporan_title = '[data-testid="main-dashboard__text__title"]';
     this.laporan_subtitle = '[data-testid="main-dashboard__text__subtitle"]';
+    // filter
+    this.filter_button_mobile = '[data-testid="main-dashboard__button__filter"]';
     this.toko_online_dropdown = '[data-testid="main-dashboard__dropdown__marketplace"]';
     this.toko_online_shopee_dropdown_list = '[data-testid="main-dashboard__dropdownlist__shopee"]';
     this.toko_online_tokopedia_dropdown_list = '[data-testid="main-dashboard__dropdownlist__tokopedia"]';
@@ -37,29 +39,29 @@ constructor(page) {
     this.grafik_section_subtitle = '[data-testid="main-dashboard-graphic__text__subtitle"]';
     // dropdown list metric 1
     this.grafik_metric_1_dropdown = '[data-testid="main-dashboard-graphic__dropdown__metric-1"]';
-    this.graifk_metric_1_cari_metrik_field = '[data-testid="main-dashboard-graphic__field__search-metric-1"]';
+    this.grafik_metric_1_cari_metrik_field = '[data-testid="main-dashboard-graphic__field__search-metric-1"]';
     this.grafik_metric_1_pengeluaran_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__promotion-cost-metric-1"]';
-    this.graifk_metric_1_penghasilan_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__income-from-promotion-metric-1"]';
+    this.grafik_metric_1_penghasilan_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__income-from-promotion-metric-1"]';
     this.grafik_metric_1_jumlah_pembeli_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-buyer-from-promotion-metric-1"]';
-    this.graifk_metric_1_jumlah_pembeli_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-buyer-metric-1"]';
+    this.grafik_metric_1_jumlah_pembeli_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-buyer-metric-1"]';
     this.grafik_metric_1_jumlah_pesanan_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__order-from-promotion-metric-1"]';
-    this.graifk_metric_1_jumlah_pesanan_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-order-metric-1"]';
-    this.graifk_metric_1_penghasilan_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-income-metric-1"]';
+    this.grafik_metric_1_jumlah_pesanan_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-order-metric-1"]';
+    this.grafik_metric_1_penghasilan_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-income-metric-1"]';
     // dropdown list metric 2
-    this.graifk_metric_2_dropdown = '[data-testid="main-dashboard-graphic__dropdown__metric-2"]';
-    this.graifk_metric_2_cari_metrik_field = '[data-testid="main-dashboard-graphic__field__search-metric-2"]';
+    this.grafik_metric_2_dropdown = '[data-testid="main-dashboard-graphic__dropdown__metric-2"]';
+    this.grafik_metric_2_cari_metrik_field = '[data-testid="main-dashboard-graphic__field__search-metric-2"]';
     this.grafik_metric_2_pengeluaran_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__promotion-cost-metric-2"]';
-    this.graifk_metric_2_penghasilan_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__income-from-promotion-metric-2"]';
+    this.grafik_metric_2_penghasilan_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__income-from-promotion-metric-2"]';
     this.grafik_metric_2_jumlah_pembeli_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-buyer-from-promotion-metric-2"]';
-    this.graifk_metric_2_jumlah_pembeli_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-buyer-metric-2"]';
+    this.grafik_metric_2_jumlah_pembeli_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-buyer-metric-2"]';
     this.grafik_metric_2_jumlah_pesanan_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__order-from-promotion-metric-2"]';
-    this.graifk_metric_2_jumlah_pesanan_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-order-metric-2"]';
-    this.graifk_metric_2_penghasilan_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-income-metric-2"]';
+    this.grafik_metric_2_jumlah_pesanan_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-order-metric-2"]';
+    this.grafik_metric_2_penghasilan_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-income-metric-2"]';
     // line chart
     this.grafik_metric_2_line_chart = '[data-testid="main-dashboard-graphic__line-chart__metric-1"]';
-    this.graifk_metric_2_line_chart = '[data-testid="main-dashboard-graphic__line-chart__metric-2"]';
+    this.grafik_metric_2_line_chart = '[data-testid="main-dashboard-graphic__line-chart__metric-2"]';
     this.grafik_no_data_title = '[data-testid="main-dashboard-graphic__text__no-data-title"]';
-    this.graifk_no_data_subtille = '[data-testid="main-dashboard-graphic__text__no-data-subtitle"]';
+    this.grafik_no_data_subtille = '[data-testid="main-dashboard-graphic__text__no-data-subtitle"]';
     // left y axis
     this.left_y_axis_title = '[data-testid="main-dashboard-graphic__text__left-y-axis-title]';
     this.left_y_axis_number_1 = '[data-testid="main-dashboard-graphic__text__left-y-axis-number-1';
