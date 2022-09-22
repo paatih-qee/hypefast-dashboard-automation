@@ -7,6 +7,29 @@ constructor(page) {
     this.snackbar_positive = '[data-testid="marketplace-connection__snackbar__positive"]';
     this.snackbar_negative= '[data-testid="marketplace-connection__snackbar__negative"]';
     this.snackbar_message_text= '[data-testid="marketplace-connection__text__snackbar-message"]';
+    // Koneksi toko online page
+    this.marketplace_connection_title = '[data-testid="marketplace-connection__text__title"]';
+    this.marketplace_connection_subtitle = '[data-testid="marketplace-connection__text__subtitle"]';
+    this.add_new_marketplace_button = '[data-testid="marketplace-connection__button__add-new-marketplace]';
+    // marketplace connection list section
+    this.marketplace_connection_list_title = '[data-testid="marketplace-connection-list__text__title"]';
+    this.marketplace_connection_list_total_marketplace = '[data-testid="marketplace-connection-list__text__total-marketplace"]';
+    this.marketplace_connection_list_empty_marketplace_title = '[data-testid="marketplace-connection-list__text__empty-marketplace-info-title"]';
+    this.marketplace_connection_list_empty_marketplace_subtitle = '[data-testid="marketplace-connection-list__text__empty-marketplace-info-subtitle"]';
+    this.marketplace_connection_list_add_new_marketplace_button = '[data-testid="marketplace-connection-list__button__add-new-marketplace"]';
+    // marketplace connection list header
+    this.marketplace_connection_list_toko_online_header = '[data-testid="marketplace-connection-list__text__header-marketplace"]';
+    this.marketplace_connection_list_toko_header = '[data-testid="marketplace-connection-list__text__header-marketplace-name"]';
+    this.marketplace_connection_list_url_slug_header = '[data-testid="marketplace-connection-list__text__header-shop-url-slug"]';
+    this.marketplace_connection_list_status_header = '[data-testid="marketplace-connection-list__text__header-status"]';
+    this.marketplace_connection_list_action_header = '[data-testid="marketplace-connection-list__text__header-action"]';
+    //  marketplace connection list
+    this.marketplace_connection_list_toko_online = '[data-testid="marketplace-connection-list__text__marketplace"]';
+    this.marketplace_connection_list_toko = '[data-testid="marketplace-connection-list__text__marketplace-name"]';
+    this.marketplace_connection_list_url_slug = '[data-testid="marketplace-connection-list__text__shop-url-slug"]';
+    this.marketplace_connection_list_url_slug = '[data-testid="marketplace-connection-list__icon__copy-icon"]';
+    this.marketplace_connection_list_status = '[data-testid="marketplace-connection-list__text__state"]';
+    this.marketplace_connection_list_action = '[data-testid="marketplace-connection-list__button__delete-action"]';
     // popup koneksikan toko online
     this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
     this.popup_marketplace_connection_subtitle = '[data-testid="marketplace-connection-popup__text__subtitle"]';

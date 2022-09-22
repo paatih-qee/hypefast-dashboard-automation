@@ -9,7 +9,7 @@ test.beforeAll(async()=>
     password = 'qwerty1234';
 });
 
-test.only('LoginViaAPI (@api)', async ({request})=>
+test.skip('LoginViaAPI (@api)', async ({request})=>
 {
     await api.loginViaAPI(email,password);
 });

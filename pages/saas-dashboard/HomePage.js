@@ -8,14 +8,14 @@ constructor(page) {
     this.avatar = '[data-testid="home__menu__my-account"] > span > span:visible';
     //sidebar menu
     this.home_menu = '[data-testid="home__menu__home"]';
-    this.promosi_saya_menu = '[data-testid="home__menu__promosi-saya"]';
+    this.promosi_saya_menu = '[data-testid="home__menu__promotion"]';
     this.manajemen_inventory_menu = '[data-testid="home__menu__management-inventory"]';
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]';
     // akunku menu
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
-    this.koneksi_toko_online_from_akunku_menu = '[data-testid="home__dropdown-menu__koneksi-toko-online"]';
+    this.koneksi_toko_online_from_akunku_menu = '[data-testid="home__dropdown-menu__marketplace-connection"]';
     this.keluar_from_akunku_menu = '[data-testid="home__dropdown-menu__keluar"]';
 }
 
