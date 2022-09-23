@@ -111,11 +111,11 @@ constructor(page) {
     this.grafik_section_title = '[data-testid="detail-promotion-graphic__text__title"]';
     this.grafik_section_subtitle = '[data-testid="detail-promotion-graphic__text__subtitle"]';
     this.grafik_metric_1_title = '[data-testid="detail-promotion-graphic__text__title-metric-1"]';
-    this.graifk_metric_2_tille = '[data-testid="detail-promotion-graphic__text__title-metric-2"]';
+    this.grafik_metric_2_tille = '[data-testid="detail-promotion-graphic__text__title-metric-2"]';
     this.grafik_metric_1_line_chart = '[data-testid="detail-promotion-graphic__line-chart__metric-1"]';
-    this.graifk_metric_2_line_chart = '[data-testid="detail-promotion-graphic__line-chart__metric-2"]';
+    this.grafik_metric_2_line_chart = '[data-testid="detail-promotion-graphic__line-chart__metric-2"]';
     this.grafik_no_data_title = '[data-testid="detail-promotion-graphic__text__no-data-title"]';
-    this.graifk_no_data_subtille = '[data-testid="detail-promotion-graphic__text__no-data-subtitle"]';
+    this.grafik_no_data_subtille = '[data-testid="detail-promotion-graphic__text__no-data-subtitle"]';
     // left y axis
     this.left_y_axis_title = '[data-testid="detail-promotion-graphic__text__left-y-axis-title]';
     this.left_y_axis_number_1 = '[data-testid="detail-promotion-graphic__text__left-y-axis-number-1';
