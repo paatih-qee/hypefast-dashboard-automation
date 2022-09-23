@@ -167,6 +167,97 @@ async checkMobileView() {
     }
 }
 
+async checkFilterOnMobile() {
+    const filterMobile = await this.page.locator(this.filter_button_mobile).isVisible();
+    if (filterMobile) {
+        await this.page.click(this.filter_button_mobile);
+    }
+}
+
+async verifyDefaultFilterMainDashboard() {
+    // Mobile filter check
+    await this.checkFilterOnMobile();
+    // Assert toko online default value
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveText('Semua');
+    // Assert tipe promosi default value
+    await expect(this.page.locator(this.tipe_promosi_dropdown)).toHaveText('Semua');
+    // Assert start time default value
+    const start_date = await this.setDate(-15);
+    await expect(this.page.locator(this.waktu_mulai_datepicker)).toHaveText(start_date);
+    // Assert end time default value
+    const end_date = await this.setDate(0);
+    await expect(this.page.locator(this.waktu_berakhir_datepicker)).toHaveText(end_date);
+    // Assert Hapus filter and Terapkan button
+    await expect(this.page.locator(this.hapus_filter_button)).toBeEnabled();
+    await expect(this.page.locator(this.terapkan_filter_button)).toBeEnabled();
+    // Assert last update time
+    await expect(this.page.locator(this.last_update_datetime)).toBeVisible();
+}
+
+async verifyDefaultIkhtisarMainDashboard() {
+    // Assert title ikhtisar section
+    await expect(this.page.locator(this.ikhtisar_section_title)).toHaveText('Ikhtisar');
+    // Assert subtitle ikhtisar section
+    await expect(this.page.locator(this.ikhtisar_section_subtitle)).toHaveText('Kamu dapat memilih maks. 6 metrik untuk ditampilkan dalam ikhtisar.');
+    // Assert first section default
+    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toBeVisible();
+    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_icon+">> nth=0")).toBeVisible();
+    await this.page.click(this.metric_card_ikhtisar_tooltip_icon+">> nth=0");
+    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content+">> nth=0")).toHaveText('Total diskon atau cashback dari seluruh pesanan.');
+    await this.page.click(this.metric_card_ikhtisar_action_button+">> nth=0");
+    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik+">> nth=0")).toBeVisible();
+    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik+">> nth=0")).not.toBeVisible();
+    // Assert second section default
+    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toBeVisible();
+    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_icon+">> nth=1")).toBeVisible();
+    await this.page.click(this.metric_card_ikhtisar_tooltip_icon+">> nth=1");
+    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content+">> nth=1")).toHaveText('Total pesanan yang menggunakan promosi, diluar biaya pengiriman.');
+    await this.page.click(this.metric_card_ikhtisar_action_button+">> nth=1");
+    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik+">> nth=1")).toBeVisible();
+    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik+">> nth=1")).not.toBeVisible();
+    // Assert third section default
+    await expect(this.page.locator(this.atur_metrik_iktisar_button+">> nth=1")).toBeVisible();
+}
+
+async verifyDefaultGrafikMainDashboard() {
+    // Assert title ikhtisar section
+    await expect(this.page.locator(this.grafik_section_title)).toHaveText('Grafik Laporan');
+    // Assert subtitle ikhtisar section
+    await expect(this.page.locator(this.grafik_section_subtitle)).toHaveText('Kamu dapat memilih maks. 6 metrik untuk ditampilkan dalam ikhtisar.');
+    // Assert first grafik metrics section default
+    await expect(this.page.locator(this.grafik_metric_1_dropdown)).toHaveText('Pengeluaran Promosi');
+    await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (IDR)');
+    await expect(this.page.locator(this.left_y_axis_number_1)).toHaveText('0');
+    await expect(this.page.locator(this.left_y_axis_number_2)).toHaveText('20.000 k');
+    await expect(this.page.locator(this.left_y_axis_number_3)).toHaveText('40.000 k');
+    await expect(this.page.locator(this.left_y_axis_number_4)).toHaveText('60.000 k');
+    await expect(this.page.locator(this.left_y_axis_number_5)).toHaveText('80.000 k');
+    await expect(this.page.locator(this.left_y_axis_number_6)).toHaveText('100.000 k');
+    // Assert second grafik metrics section default
+    await expect(this.page.locator(this.grafik_metric_2_dropdown)).toHaveText('Penghasilan Dari Promosi');
+    await expect(this.page.locator(this.right_y_axis_title)).toHaveText('Penghasilan Dari Promosi (IDR)');
+    await expect(this.page.locator(this.right_y_axis_number_1)).toHaveText('0');
+    await expect(this.page.locator(this.right_y_axis_number_2)).toHaveText('20.000 k');
+    await expect(this.page.locator(this.right_y_axis_number_3)).toHaveText('40.000 k');
+    await expect(this.page.locator(this.right_y_axis_number_4)).toHaveText('60.000 k');
+    await expect(this.page.locator(this.right_y_axis_number_5)).toHaveText('80.000 k');
+    await expect(this.page.locator(this.right_y_axis_number_6)).toHaveText('100.000 k');
+}
+
+async setDate(date) {
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const start_date = new Date();
+    start_date.setDate(start_date.getDate() - date);
+    const dd = String(start_date.getDate()).padStart(1, '0');
+    const mm = String(start_date.getMonth() + 1).padStart(1, '0');
+    const month_name = monthNames[start_date.getMonth()];
+    const yyyy = start_date.getFullYear();
+    const set_date = `${dd} ${month_name} ${yyyy}`;
+    return set_date
+}
+
 }
 
 module.exports = {HomePage};
