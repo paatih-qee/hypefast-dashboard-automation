@@ -1293,18 +1293,16 @@ async verifyBackdateErrorPeriodTime() {
 
 async setDateAndTime(date, time='') {
     // set date
-    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const start_date = new Date();
     start_date.setDate(start_date.getDate() + date);
     const dd = String(start_date.getDate()).padStart(1, '0');
-    const mm = String(start_date.getMonth() + 1).padStart(1, '0');
-    const month_name = monthNames[start_date.getMonth()];
+    const mm = String(start_date.getMonth() + 1).padStart(2, '0');
     const yyyy = start_date.getFullYear();
-    const set_date = `${dd} ${month_name} ${yyyy}`;
+    const set_date = `${yyyy}-${mm}-${dd}`;
     // set time
-    const set_time = time == "" ? "" : ` - ${time}`;
+    const set_time = time == "" ? "" : `T${time}`;
     // set date and time format
-    const set_date_time = `${set_date}${setTime}`;
+    const set_date_time = `${set_date}${set_time}`;
     return set_date_time
 }
 
