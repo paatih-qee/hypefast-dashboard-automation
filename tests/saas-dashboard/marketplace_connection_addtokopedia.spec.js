@@ -19,7 +19,7 @@ test.skip('Success to Add Tokopedia Connection', async ({page})=>
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addValidTokopediaConnection(shop_url);
     // await mpConnectionPage.validateTokopediaRequestConfirmationPopup();
     // need several process in background
@@ -35,7 +35,7 @@ test.skip('Failed to Add Tokopedia Connection with Incorrect Value', async ({pag
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addIncorrectURLTokopediaConnection();
 });
 
@@ -45,7 +45,7 @@ test.skip('Cancel to Add Tokopedia Connection', async ({page})=>
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.cancelAddValidTokopediaConnection(shop_url);
 });
 
@@ -54,7 +54,7 @@ test.skip('Recheck Add Tokopedia Connection with Already Used Tokopedia Shop URL
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addAndRecheckAlreadyUsedURLTokopediaConnection();
 });
 
@@ -63,7 +63,7 @@ test.skip('Cancel Add Tokopedia Connection with Already Used Tokopedia Shop URL'
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addAndCancelAlreadyUsedURLTokopediaConnection();
 });
 
@@ -74,7 +74,7 @@ test.skip('Accept to Add Tokopedia Connection', async ({page})=>
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addValidTokopediaConnection(shop_url);
     // await mpConnectionPage.validateTokopediaRequestConfirmationPopup();
     // need several process in background
@@ -92,7 +92,7 @@ test.skip('Reject to Add Tokopedia Connection', async ({page})=>
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addValidTokopediaConnection(shop_url);
     // await mpConnectionPage.validateTokopediaRequestConfirmationPopup();
     // need several process in background
@@ -111,7 +111,7 @@ test.skip('Ignore to Add Tokopedia Connection', async ({page})=>
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addValidTokopediaConnection(shop_url);
     // await mpConnectionPage.validateTokopediaRequestConfirmationPopup();
     // need several process in background

@@ -68,6 +68,11 @@ constructor(page) {
 
 }
 
+async clickCreateNewPromotionButton() {
+    await this.page.waitForSelector(this.buat_promosi_baru_btn);
+    await this.page.click(this.buat_promosi_baru_btn);
+}
+
 async createNewShopVoucher() {
     await this.page.click(this.buat_promosi_baru_btn);
     await this.page.click(this.popup_tipe_promosi_voucher_toko_btn);
@@ -357,6 +362,35 @@ async checkFilterOnMobile() {
     if (filterMobile) {
         await this.page.click(this.filter_button_mobile);
     }
+}
+
+// popup access marketplace connection
+async verifyPopupAddMarketplaceConnectionAndAccessMarketplaceConnectionPage(){
+    const popup_content = `Untuk menambahkan inventori dan data dari toko online ke Melaka, kamu perlu melakukan koneksi toko online terlebih dahulu.`
+    // verify warning
+    await expect(this.page.locator(this.popup_marketplace_connection_close_icon)).toBeVisible();
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Perlu koneksi toko online');
+    await expect(this.page.locator(this.popup_marketplace_connection_content)).toHaveText(popup_content);
+    await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_koneksikan_toko_button)).toBeEnabled();
+    // go to marketplace connection page
+    await this.page.click(this.popup_marketplace_connection_koneksikan_toko_button);
+}
+
+async verifyPopupAddMarketplaceConnectionAndStayOnPromotionPage(){
+    const popup_content = `Untuk menambahkan inventori dan data dari toko online ke Melaka, kamu perlu melakukan koneksi toko online terlebih dahulu.`
+    // verify warning
+    await expect(this.page.locator(this.popup_marketplace_connection_close_icon)).toBeVisible();
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Perlu koneksi toko online');
+    await expect(this.page.locator(this.popup_marketplace_connection_content)).toHaveText(popup_content);
+    await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_koneksikan_toko_button)).toBeEnabled();
+    // stay on promotion page
+    await this.page.click(this.popup_marketplace_connection_kembali_button);
+}
+
+async verifyPopupNoAddMarketplaceConnection(){
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).not.toBeVisible();
 }
 
 }

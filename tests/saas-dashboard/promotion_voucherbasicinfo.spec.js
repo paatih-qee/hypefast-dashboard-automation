@@ -253,4 +253,3 @@ test.skip('Voucher - Verify tooltip on setting display voucher ( tags: @melaka-c
     // Verify processing save as draft error when online shop and voucher name is empty
     await voucherBasicInfoPage.verifyTooltipOnSettingDisplayVoucher();
 });
-
