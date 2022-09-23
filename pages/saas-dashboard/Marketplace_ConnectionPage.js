@@ -47,6 +47,7 @@ constructor(page) {
     this.popup_marketplace_connection_warning_notification_bar_content = '[data-testid="marketplace-connection-popup__text__warning-content"]';
     this.popup_marketplace_connection_field_error_text = '[data-testid="marketplace-connection-popup__field__shop-url__error"]';
     this.popup_marketplace_connection_kembali_button= '[data-testid="marketplace-connection-popup__button__back]';
+    this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__icon__close]';
     this.popup_marketplace_connection_lanjutkan_button = '[data-testid="marketplace-connection-popup__button__continue-connection-process"]';
     // popup domain pernah terkoneksi
     this.popup_domain_already_connected_close_icon = '[data-testid="marketplace-connection-domain-popup__icon__domain-confirmation-close"]';
@@ -372,7 +373,22 @@ async addShopeeConnection(){
     await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
     // click lanjutkan button
-    // await this.page.click(this.popup_marketplace_connection_lanjutkan_button);
+    await this.page.click(this.popup_marketplace_connection_lanjutkan_button);
+}
+
+async verifyAddShopeeFailed(){
+    await expect(this.page.locator(this.snackbar_message_text)).toHaveText('Koneksi gagal, toko sudah terkoneksi oleh akun Melaka lainnya.');
+    await this.verifyMarketplaceNotConnected('Shopee');
+}
+
+async verifyAddShopeeFailedAlreadyUsed(){
+    await expect(this.page.locator(this.snackbar_message_text)).toHaveText('Koneksi gagal, toko sudah terkoneksi oleh akun Melaka lainnya.');
+    await this.verifyMarketplaceNotConnected('Shopee');
+}
+
+async verifyAddShopeeSuccess(marketplace){
+    await expect(this.page.locator(this.snackbar_message_text)).toHaveText('Shopee berhasil terkoneksi!');
+    await this.verifyListMarketplaceConnected(marketplace);
 }
 
 async cancelAddShopeeConnection(){
@@ -384,6 +400,87 @@ async cancelAddShopeeConnection(){
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
     // click kembali button
     await this.page.click(this.popup_marketplace_connection_kembali_button);
+}
+
+async cancelAddShopeeConnectionCloseIcon(){
+    await this.verifyFirstDisplayAddConnectionPopup();
+    await this.selectShopeeChannel();
+    await this.verifyAddShopeeInstruction();
+    // validate button enable
+    await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
+    // click kembali button
+    await this.page.click(this.popup_marketplace_connection_close_icon);
+}
+
+async deleteConnection(marketplace){
+    // count total marketplaces in list
+    let marketplace_list = await this.getMarketplaceList();
+    let total_list = marketplace_list.count();
+    let total_connected = (total_list).toString();
+    // verify marketplace connection list title
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi.');
+    let index = marketplace_list.indexOf(await marketplace.name);
+    await this.page.click(this.marketplace_connection_list_delete).nth(index);
+    // validate pop up delete
+    await this.validatePopUpDelete();
+}
+
+async clickHapusOnPopUpDelete(){
+    await this.page.click(this.popup_delete_connection_hapus_button);
+}
+
+async validateDeleteSuccess(marketplace){
+    await expect(this.page.locator(this.snackbar_message_text)).toHaveText('Toko online berhasil dihapus!');
+    await this.verifyMarketplaceNotConnected(marketplace.name);
+}
+
+async validateDeleteFailedCommon(marketplace){
+    await expect(this.page.locator(this.snackbar_message_text)).toHaveText('Toko online gagal dihapus!');
+    // validate data is not deleted
+    let index = marketplace_list.indexOf(await marketplace.name);
+    await expect(this.page.locator(this.marketplace_connection_list_toko_online).nth(index)).toHaveText(marketplace.name);
+    await expect(this.page.locator(this.marketplace_connection_list_toko_name).nth(index)).toHaveText(marketplace.shop_name);
+    await expect(this.page.locator(this.marketplace_connection_list_url_slug).nth(index)).toHaveText(marketplace.url);
+    await expect(this.page.locator(this.marketplace_connection_list_copy_icon).nth(index)).toBeEnabled();
+    await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
+    await expect(this.page.locator(this.marketplace_connection_list_delete).nth(index)).toBeEnabled();
+}
+
+async validateDeleteFailedActivePromotion(marketplace){
+    await expect(this.page.locator(this.snackbar_message_text)).toHaveText('Tidak dapat menghapus toko online dengan produk yang sedang terdaftar dalam promosi.');
+    // validate data is not deleted
+    let index = marketplace_list.indexOf(await marketplace.name);
+    await expect(this.page.locator(this.marketplace_connection_list_toko_online).nth(index)).toHaveText(marketplace.name);
+    await expect(this.page.locator(this.marketplace_connection_list_toko_name).nth(index)).toHaveText(marketplace.shop_name);
+    await expect(this.page.locator(this.marketplace_connection_list_url_slug).nth(index)).toHaveText(marketplace.url);
+    await expect(this.page.locator(this.marketplace_connection_list_copy_icon).nth(index)).toBeEnabled();
+    await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
+    await expect(this.page.locator(this.marketplace_connection_list_delete).nth(index)).toBeEnabled();
+}
+
+async validateCancelDelete(){
+    let marketplace_list = await this.page.locator(this.marketplace_connection_list_toko_name);
+    let total_list = marketplace_list.count();
+    let total_connected = (total_list).toString();
+    // verify marketplace connection list title
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi.');
+    let index = marketplace_list.indexOf(await marketplace.name);
+    await this.page.click(this.marketplace_connection_list_delete).nth(index);
+    //validate delete popup
+    await this.validatePopUpDelete();
+    await this.page.click(this.popup_delete_connection_cancel_button);
+    await this.page.click(this.marketplace_connection_list_delete).nth(index);
+    await expect(this.page.locator(this.popup_delete_connection_close_icon)).toBeEnabled();
+}
+
+async validatePopUpDelete(){
+    await expect(this.page.locator(this.popup_delete_connection_confirmation_message)).toHaveText('Pastikan produk toko online terpilih tidak termasuk dalam promosi apapun, harap diingat juga bahwa seluruh data produk dan stok akan terhapus juga dan tidak dapat dikembalikan lagi ke pengaturan awal, tetap lanjut hapus?');
+    await expect(this.page.locator(this.popup_delete_connection_hapus_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_delete_connection_close_icon)).toBeEnabled();
 }
 
 }
