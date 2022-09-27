@@ -24,12 +24,12 @@ constructor(page) {
     //locator untuk tanggal dan waktu di date picker
     //error
     this.pilih_toko_online_error_message = '[data-testid="create-discount-basic-info__text-field__choose-online-shop__error"]';
-    this.nama_promosi_diskon_error_message = '[data-testid="create-discount-basic-info__text-field__promotion-discount-name__error"]';
-    this.waktu_mulai_error_message = '[data-testid="create-discount-basic-info__text-field__start-time__error"]';
-    this.waktu_berakhir_error_message = '[data-testid="create-discount-basic-info__text-field__end-time__error"]';
+    this.nama_promosi_diskon_error_message = '[data-testid="create-discount-basic-info__field__promotion-discount-name__error"]';
+    this.waktu_mulai_error_message = '[data-testid="create-discount-basic-info__datepicker__start-time__error"]';
+    this.waktu_berakhir_error_message = '[data-testid="create-discount-basic-info__datepicker__end-time__error"]';
     //save button
     this.keluar_simpan_draft_button = '[data-testid="create-discount-basic-info__button__save-as-draft"]';
-    this.lanjutkan_button = '[data-testid="create-discount-basic-info__button__continue"]';
+    this.lanjutkan_button = '[data-testid="create-discount-basic-info__button__next-step"]';
 }
 
 async validateOnlineShopSelection(){
@@ -49,15 +49,20 @@ async validateOnlineShopSelection(){
 }
 
 async buttonDraftAndSaveIsDisabled(){
-    await expect(this.page.locator(this.keluar_simpan_draft_button)).isDisabled();
-    await expect(this.page.locator(this.lanjutkan_button)).isDisabled();
+    await expect(this.page.locator(this.keluar_simpan_draft_button)).toBeDisabled();
+    await expect(this.page.locator(this.lanjutkan_button)).toBeDisabled();
 }
 
 async validateDatePeriod(){
     //valiedate error macam2 period
     await this.buttonDraftAndSaveIsDisabled();
+    await this.page.click(this.waktu_mulai_field);
+    await this.page.click(this.waktu_berakhir_field);
+    await this.page.click(this.nama_promosi_diskon_field)
+    await expect(this.page.locator(this.waktu_mulai_error_message)).toHaveText('Wajib diisi.');
+    await expect(this.page.locator(this.waktu_berakhir_error_message)).toHaveText('Wajib diisi.');
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '10:00'));
-    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(2, '08:00'));
+    await expect(this.page.locator(this.waktu_mulai_error_message)).toHaveText('Tidak boleh kurang dari waktu sekarang.');
     //assert error message for end < start
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '10:00'));
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(181, '12:00'));
@@ -68,14 +73,21 @@ async validatePromotionName(){
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
+    await expect(this.page.locator(this.toko_online_dropdown+">button")).toHaveText('1 toko online terpilih');
     // choose start time
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     await this.buttonDraftAndSaveIsDisabled();
+    await expect(this.page.locator(this.keluar_simpan_draft_button)).toBeDisabled();
+    await this.page.click(this.nama_promosi_diskon_field);
+    await this.page.keyboard.down('Tab');
+    await expect(this.page.locator(this.nama_promosi_diskon_error_message)).toHaveText('Wajib diisi.');
     await this.page.fill(this.nama_promosi_diskon_field, 'a#$%bc');
     const get_nama_promosi = await this.page.inputValue(this.nama_promosi_diskon_field);
     expect(get_nama_promosi).toHaveText('abc');
+    await this.page.keyboard.down('Tab');
+    await expect(this.page.locator(this.nama_promosi_diskon_error_message)).toHaveText('Tidak bisa menggunakan karakter spesial');
     await this.page.fill(this.nama_promosi_diskon_field, 'create promotion discount 123 create promotion discount 123 create promotion discount 123 create promotion discount 123 create promotion discount 123 1');
     const get_nama_diskon = await this.page.inputValue(this.nama_promosi_diskon_field);
     expect(get_nama_diskon.length).toBeLessThan('150');
@@ -302,7 +314,7 @@ async createBasicInfoEmptyPeriod(promotion_data) {
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
     await this.page.fill(this.nama_promosi_diskon_field, await promotion_data.promotion_name);
-    await expect(this.page.locator(this.lanjutkan_button)).isDisabled();
+    await expect(this.page.locator(this.lanjutkan_button)).toBeDisabled();
     await this.page.click(this.keluar_simpan_draft_button);
 }
 
