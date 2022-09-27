@@ -90,7 +90,8 @@ test.skip('Shopee Delete - Cant Delete Connection if have active promotion ( tag
 
 test.skip('Validate Delete process - cancel delete ( tags: )', async ({page})=>
 {
-    const marketplace = {name:'Shopee',shop_name:'',url:''}
+    const shopee = {name:'Shopee',shop_name:'',url:''}
+    const tokopedia = {name:'Tokopedia',shop_name:'',url:''}
 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -99,7 +100,9 @@ test.skip('Validate Delete process - cancel delete ( tags: )', async ({page})=>
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
     // Validate Delete proccess and then cancel the process
-    await mpConnectionPage.validateCancelDelete();
+    await mpConnectionPage.validateCancelDelete(shopee);
+    // Validate Delete proccess and then cancel the process
+    await mpConnectionPage.validateCancelDelete(tokopedia);
 });
 
 /*test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: )', async ({page})=>

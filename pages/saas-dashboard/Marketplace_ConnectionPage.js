@@ -530,8 +530,8 @@ async validateDeleteFailedActivePromotion(marketplace){
     await expect(this.page.locator(this.marketplace_connection_list_delete).nth(index)).toBeEnabled();
 }
 
-async validateCancelDelete(){
-    let marketplace_list = await this.page.locator(this.marketplace_connection_list_toko_name);
+async validateCancelDelete(marketplace){
+    let marketplace_list = await this.getMarketplaceList();;
     let total_list = marketplace_list.count();
     let total_connected = (total_list).toString();
     // verify marketplace connection list title
@@ -543,7 +543,8 @@ async validateCancelDelete(){
     await this.validatePopUpDelete();
     await this.page.click(this.popup_delete_connection_cancel_button);
     await this.page.click(this.marketplace_connection_list_delete).nth(index);
-    await expect(this.page.locator(this.popup_delete_connection_close_icon)).toBeEnabled();
+    await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled()
+    await this.page.click(this.popup_delete_connection_close_icon);
 }
 
 async validatePopUpDelete(){
