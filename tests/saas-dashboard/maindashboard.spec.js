@@ -317,27 +317,12 @@ test.skip('Verify value of metrics without connect to marketplace ( tags: @melak
     // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
 });
 
-test.skip('Verify value of metrics without connect to marketplace ( tags: @melaka-login @melaka-parallel)', async ({page})=>
-{
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
-});
-
-test.skip('Verify value of metrics without connect to marketplace ( tags: @melaka-login @melaka-parallel)', async ({page})=>
-{
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
-});
-
 test.skip('Verify value of metrics with connect marketplace that has no order transaction data ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
     // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
 });
 
 test.skip('Verify value of metrics with connect marketplace that has transaction order data ( tags: @melaka-login @melaka-parallel)', async ({page})=>
-{
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
-});
-
-test.skip('Verify default ikhtisar metrik main dashboard total ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
     // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
 });
