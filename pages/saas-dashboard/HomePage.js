@@ -74,10 +74,10 @@ constructor(page) {
     this.grafik_metric_2_jumlah_pesanan_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-order-metric-2"]';
     this.grafik_metric_2_penghasilan_total_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-income-metric-2"]';
     // line chart
-    this.grafik_metric_2_line_chart = '[data-testid="main-dashboard-graphic__line-chart__metric-1"]';
+    this.grafik_metric_1_line_chart = '[data-testid="main-dashboard-graphic__line-chart__metric-1"]';
     this.grafik_metric_2_line_chart = '[data-testid="main-dashboard-graphic__line-chart__metric-2"]';
     this.grafik_no_data_title = '[data-testid="main-dashboard-graphic__text__no-data-title"]';
-    this.grafik_no_data_subtille = '[data-testid="main-dashboard-graphic__text__no-data-subtitle"]';
+    this.grafik_no_data_subtitle = '[data-testid="main-dashboard-graphic__text__no-data-subtitle"]';
     // left y axis
     this.left_y_axis_title = '[data-testid="main-dashboard-graphic__text__left-y-axis-title]';
     this.left_y_axis_number_1 = '[data-testid="main-dashboard-graphic__text__left-y-axis-number-1';
@@ -118,6 +118,7 @@ constructor(page) {
     // metric cards popup button
     this.popup_change_metric_card_kembali_button = '[data-testid="main-dashboard-popup-change-metric__button__back"]';
     this.popup_change_metric_card_terapkan_button = '[data-testid="main-dashboard-popup-change-metric__button__apply"]';
+    this.kirim_link_verifikasi_email_notification_bar = '[data-testid="main-dashboard__text__notification-bar"]'
 }
 
 async clickEditProfileMenu() {
@@ -160,6 +161,10 @@ async goToMyPromotionMenu() {
     await this.page.click(this.promosi_saya_menu);
 }
 
+async verifySnackbarEmailVerificationIsDisplayed() {
+    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar)).toBeVisible();
+}
+
 async checkMobileView() {
     const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
     if (mobileview) {
@@ -192,6 +197,13 @@ async verifyDefaultFilterMainDashboard() {
     await expect(this.page.locator(this.terapkan_filter_button)).toBeEnabled();
     // Assert last update time
     await expect(this.page.locator(this.last_update_datetime)).toBeVisible();
+}
+
+async goToHomepage() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to promosi saya
+    await this.page.click(this.home_menu);
 }
 
 async verifyDefaultIkhtisarMainDashboard() {
@@ -244,6 +256,122 @@ async verifyDefaultGrafikMainDashboard() {
     await expect(this.page.locator(this.right_y_axis_number_4)).toHaveText('60.000 k');
     await expect(this.page.locator(this.right_y_axis_number_5)).toHaveText('80.000 k');
     await expect(this.page.locator(this.right_y_axis_number_6)).toHaveText('100.000 k');
+}
+
+async verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace() {
+    await this.verifyDefaultFilterMainDashboard();
+    // Assert Ikhtisar metrics default value
+    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('IDR -');
+    // Assert second section default
+    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('IDR -');
+    // Assert first grafik metrics section default
+    await expect(this.page.locator(this.grafik_metric_1_dropdown)).toHaveText('Pengeluaran Promosi');
+    await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (IDR)');
+    // Assert second grafik metrics section default
+    await expect(this.page.locator(this.grafik_metric_2_dropdown)).toHaveText('Penghasilan Dari Promosi');
+    await expect(this.page.locator(this.right_y_axis_title)).toHaveText('Penghasilan Dari Promosi (IDR)');
+    // Assert grafik value
+    await expect(this.page.locator(this.grafik_no_data_title)).toHaveText('Tidak ada data');
+    await expect(this.page.locator(this.grafik_no_data_subtitle)).toHaveText('Buat dan jalankan promosi baru untuk menampilkan data.');
+}
+
+async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx() {
+    await this.verifyDefaultFilterMainDashboard();
+    // Assert Ikhtisar metrics default value
+    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('IDR 0');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('IDR -');
+    // Assert second section default
+    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('IDR 0');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('IDR -');
+    // Assert first grafik metrics section default
+    await expect(this.page.locator(this.grafik_metric_1_dropdown)).toHaveText('Pengeluaran Promosi');
+    await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (IDR)');
+    // Assert second grafik metrics section default
+    await expect(this.page.locator(this.grafik_metric_2_dropdown)).toHaveText('Penghasilan Dari Promosi');
+    await expect(this.page.locator(this.right_y_axis_title)).toHaveText('Penghasilan Dari Promosi (IDR)');
+    // Assert grafik value
+    await expect(this.page.locator(this.grafik_metric_1_line_chart)).toBeVisible();
+    await expect(this.page.locator(this.grafik_metric_2_line_chart)).toBeVisible();
+}
+
+async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData() {
+    await this.verifyDefaultFilterMainDashboard();
+    // Assert Ikhtisar metrics default value
+    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('IDR 0');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('IDR -');
+    // Assert second section default
+    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('IDR 0');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('IDR -');
+    // Assert first grafik metrics section default
+    await expect(this.page.locator(this.grafik_metric_1_dropdown)).toHaveText('Pengeluaran Promosi');
+    await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (IDR)');
+    // Assert second grafik metrics section default
+    await expect(this.page.locator(this.grafik_metric_2_dropdown)).toHaveText('Penghasilan Dari Promosi');
+    await expect(this.page.locator(this.right_y_axis_title)).toHaveText('Penghasilan Dari Promosi (IDR)');
+    // Assert grafik value
+    await expect(this.page.locator(this.grafik_metric_1_line_chart)).toBeVisible();
+    await expect(this.page.locator(this.grafik_metric_2_line_chart)).toBeVisible();
+}
+
+async filterBasedOnOnlineShop(online_shop) {
+    await this.checkFilterOnMobile();
+    await this.page.click(this.toko_online_dropdown);
+    if (online_shop == 'Shopee'){
+        await this.page.click(this.toko_online_shopee_dropdown_list);
+    } else if (online_shop == 'Tokopedia'){
+        await this.page.click(this.toko_online_tokopedia_dropdown_list);
+    }
+}
+
+async verifyFilterBasedOnOnlineShop(online_shop) {
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveText(online_shop);
+}
+
+async filterBasedOnPromotionType(promotion_type) {
+    await this.checkFilterOnMobile();
+    await this.page.click(this.tipe_promosi_dropdown);
+    if (promotion_type == 'Voucher Toko'){
+        await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
+    } else if (promotion_type == 'Voucher Produk'){
+        await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
+    } else if (promotion_type == 'Diskon'){
+        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
+    }
+}
+
+async verifyFilterBasedOnPromotionType(promotion_type) {
+    await expect(this.page.locator(this.tipe_promosi_dropdown)).toHaveText(promotion_type);
+}
+
+async clickTerapkanButton() {
+    await this.page.click(this.terapkan_filter_button);
+}
+
+async resetFilter() {
+    await this.page.click(this.hapus_filter_button);
+}
+
+async verifyAfterResetFilter() {
+    await expect(this.page.locator(this.toko_online_dropdown)).toHaveText('Semua');
+    await expect(this.page.locator(this.tipe_promosi_dropdown)).toHaveText('Semua');
+    await expect(this.page.locator(this.waktu_mulai_datepicker)).toHaveText(await this.setDate(-15));
+    await expect(this.page.locator(this.waktu_berakhir_datepicker)).toHaveText(await this.setDate(0));
+}
+
+async filterBasedOnDatePeriodAndVerifyPeriodDate() {
+    // Set date period
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDate(0));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDate(15));
+    await this.clickTerapkanButton();
+    // Verify date period
+    await expect(this.page.locator(this.waktu_mulai_datepicker)).toHaveText(await this.setDate(0));
+    await expect(this.page.locator(this.waktu_berakhir_datepicker)).toHaveText(await this.setDate(15));
 }
 
 async setDate(date) {
