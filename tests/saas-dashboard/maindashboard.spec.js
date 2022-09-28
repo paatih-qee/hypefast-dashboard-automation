@@ -64,7 +64,7 @@ test.skip('Verify load default data main dashboard with connect marketplace no o
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx();
 });
 
-test.skip('Verify load default data main dashboard with connect marketplace there is transaction order data ( tags: @melaka-login @melaka-parallel)', async ({page})=>
+/*test.skip('Verify load default data main dashboard with connect marketplace there is transaction order data ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
     const account = {email:'', password:''};
 
@@ -72,7 +72,7 @@ test.skip('Verify load default data main dashboard with connect marketplace ther
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
-});
+});*/
 
 test.skip('Login with unverified account and verify grafik and ikhtisar data ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
@@ -109,10 +109,28 @@ test.skip('Login using verified account and change email then verify grafik and 
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
 });
 
-test.skip('Connect marketplace account "marketplace account  A" then remove account "marketplace account A" and change using account "marketplace account  B" verify the grafik laporan & metrics data ( tags: @melaka-login @melaka-parallel)', async ({page})=>
+/*test.skip('Connect marketplace account "marketplace account  A" then remove account "marketplace account A" and change using account "marketplace account  B" verify the grafik laporan & metrics data ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
-});
+    const marketplace = {name:'Shopee',shop_name:'',url:''}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Access to marketplace connection page
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // Delete shopee connection
+    await mpConnectionPage.deleteConnection(marketplace);
+    await mpConnectionPage.clickHapusOnPopUpDelete();
+    // Validate Delete has been success
+    await mpConnectionPage.validateDeleteSuccess();
+    await mpConnectionPage.addShopeeConnection();
+    //authorized to shopee marketplace
+    //await mpConnectionPage.verifyAddShopeeSuccess();
+    // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
+    await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
+});*/
 
 test.skip('Login with unverified and click verified account on snackbar beranda. The data should be there again ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
@@ -271,19 +289,17 @@ test.skip('Filter main dashboard by date ( tags: @melaka-login @melaka-parallel)
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Filter based on period date
-    await homePage.filterBasedOnDatePeriodAndVerifyPeriodDate();
-    
+    await homePage.filterBasedOnDatePeriodAndVerifyPeriodDate(0, 15);
 });
 
-test.skip('Failed to filter by date before picking start time ( tags: @melaka-login @melaka-parallel)', async ({page})=>
+/*test.skip('Failed to filter by date more than 90 days ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
-});
+    const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
-test.skip('Failed to filter by date more than 90 days ( tags: @melaka-login @melaka-parallel)', async ({page})=>
-{
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
-});
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify filter range date more than 90 day is disable date
+});*/
 
 test.skip('Reset filter ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
@@ -304,65 +320,169 @@ test.skip('Reset filter ( tags: @melaka-login @melaka-parallel)', async ({page})
 
 test.skip('Delete marketplace connection and verify the data on grafik & ikhtisar ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    const marketplace = {name:'Shopee',shop_name:'',url:''}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Access to marketplace connection page
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // Delete shopee connection
+    await mpConnectionPage.deleteConnection(marketplace);
+    await mpConnectionPage.clickHapusOnPopUpDelete();
+    // Validate Delete has been success
+    await mpConnectionPage.validateDeleteSuccess();
+    // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
+    await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
 });
 
-test.skip('Verify default ikhtisar metrik main dashboard total ( tags: @melaka-login @melaka-parallel)', async ({page})=>
+test.skip('Verify default ikhtisar metrics main dashboard total ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    const account = {email:'verified@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify load default ikhtisar main dashboard
+    await homePage.verifyDefaultIkhtisarMainDashboard();
 });
 
 test.skip('Verify value of metrics without connect to marketplace ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify value default metrics ikhtisar main dashboard
+    await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
 });
 
 test.skip('Verify value of metrics with connect marketplace that has no order transaction data ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    const account = {email:'verified@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Filter based on period date
+    await homePage.filterBasedOnDatePeriodAndVerifyPeriodDate(0, 0);
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Verify value default metrics ikhtisar main dashboard
+    await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
 });
 
-test.skip('Verify value of metrics with connect marketplace that has transaction order data ( tags: @melaka-login @melaka-parallel)', async ({page})=>
+/*test.skip('Verify value of metrics with connect marketplace that has transaction order data ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
-});
+    const account = {email:'verified@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify value of metrics with connect marketplace that has transaction order data
+});*/
 
 test.skip('Verify tooltip decsription all metrics ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    const account = {email:'verified@mail.com', password:'Testingdev123!'};
+    const metric1 = {name:'Pengeluaran Promosi', description:'Total diskon atau cashback dari seluruh pesanan.'};
+    const metric2 = {name:'Penghasilan Dari Promosi', description:'Total pesanan yang menggunakan promosi, diluar biaya pengiriman.'};
+    const metric3 = {name:'Jumlah Pembeli Dari Promosi', description:'Total pembeli yang melakukan pembelian dengan promosi'};
+    const metric4 = {name:'Jumlah Pesanan Dari Promosi', description:'Total pemesanan dari pembelian yang menggunakan promosi.'};
+    const metric5 = {name:'Jumlah Pesanan Total', description:'Total dari seluruh pesanan, dengan dan tanpa promosi.'};
+    const metric6 = {name:'Jumlah Pembeli Total', description:'Total dari seluruh pembeli, dengan dan tanpa promosi.'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Add metrics
+    await homePage.addIkhtisarMetrics();
+    // Verify tooltip description
+    await homePage.verifyTooltipDescription(metric1,metric2,metric3,metric4,metric5,metric6);
 });
 
 test.skip('Verify delete button not showing when default metric total is 2 ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    const account = {email:'verified@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify delete button not showing when default metrics total is 2
+    await homePage.verifyDeleteButtonNotShowing();
 });
 
 test.skip('Verify total maximum metrik is 6 ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Add metrics
+    await homePage.addIkhtisarMetrics();
+    // Verify total maximum metric card
+    await homePage.verifyTotalMaximumMetricCard();
 });
 
 test.skip('Verify delete button appeared when total metrik > 2 ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Add metrics
+    await homePage.addIkhtisarMetrics();
+    // Verify delete button not showing when default metrics total > 2
+    await homePage.verifyDeleteButtonShowing();
 });
 
 test.skip('Add ikhtisar metrics  ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Add metrics
+    await homePage.addIkhtisarMetrics();
+    // Verify total maximum metric card
+    await homePage.verifyTotalMaximumMetricCard();
 });
 
 test.skip('Delete ikhtisar metrics ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Add metrics
+    await homePage.addIkhtisarMetrics();
+    // Delete metrics
+    await homePage.deleteMetrics();
 });
 
 test.skip('Edit ikhtisar metrics ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Edit metrics
+    await homePage.EditIhtisarMetric();
 });
 
 test.skip('Verify learn promotion hyperlink ( tags: @melaka-login @melaka-parallel)', async ({page})=>
 {
-    // Takeout from sprint 5
+    const account = {email:'verified@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Click and verify learn promotion link
+    await homePage.verifyLearnPromotionLink();
+});
+
+test.skip('Verify user search metric with invalid metrics name ( tags: @melaka-login @melaka-parallel)', async ({page})=>
+{
+    const account = {email:'verified@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Search invalid metrics
+    await homePage.searchInvalidMetricNameOnGrafikLaporanSection();
+});
+
+test.skip('Verify edit metrics in Grafik Laporan and verify title the data changed ( tags: @melaka-login @melaka-parallel)', async ({page})=>
+{
+    const account = {email:'verified@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Edit metrics and 
+    await homePage.editMetricsAndVerifyTheTitleMetrics();
 });

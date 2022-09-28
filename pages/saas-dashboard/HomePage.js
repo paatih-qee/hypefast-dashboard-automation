@@ -42,8 +42,8 @@ constructor(page) {
     this.ikhtisar_section_subtitle = '[data-testid="main-dashboard-ikhtisar__text__subtitle"]';
     this.metric_card_ikhtisar_title = '[data-testid="main-dashboard-ikhtisar__text__title-metric"]';
     this.metric_card_ikhtisar_value = '[data-testid="main-dashboard-ikhtisar__text__value-metric"]';
-    this.metric_card_ikhtisar_tooltip_icon = '[data-testid="main-dashboard-ikhtisar__icon__tooltip-metric"]';
-    this.metric_card_ikhtisar_tooltip_content = '[data-testid="main-dashboard-ikhtisar__text__tooltip-metric"]';
+    this.metric_card_ikhtisar_tooltip_icon = '[data-testid="main-dashboard-ikhtisar__metrics__tooltip]';
+    this.metric_card_ikhtisar_tooltip_content = '[data-testid="main-dashboard-ikhtisar__metrics__tooltip_message"]';
     this.metric_card_ikhtisar_action_button = '[data-testid="main-dashboard-ikhtisar__button__action-metric"]';
     this.metric_card_ikhtisar_action_ubah_metrik = '[data-testid="main-dashboard-ikhtisar__button__change-metric"]';
     this.metric_card_ikhtisar_action_hapus_metrik = '[data-testid="main-dashboard-ikhtisar__button__delete-metric"]';
@@ -56,6 +56,7 @@ constructor(page) {
     // dropdown list metric 1
     this.grafik_metric_1_dropdown = '[data-testid="main-dashboard-graphic__dropdown__metric-1"]';
     this.grafik_metric_1_cari_metrik_field = '[data-testid="main-dashboard-graphic__field__search-metric-1"]';
+    this.grafik_metric_1_cari_metrik_field_error = '[data-testid="main-dashboard-graphic__field__search-metric-1__error"]';
     this.grafik_metric_1_pengeluaran_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__promotion-cost-metric-1"]';
     this.grafik_metric_1_penghasilan_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__income-from-promotion-metric-1"]';
     this.grafik_metric_1_jumlah_pembeli_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-buyer-from-promotion-metric-1"]';
@@ -66,6 +67,7 @@ constructor(page) {
     // dropdown list metric 2
     this.grafik_metric_2_dropdown = '[data-testid="main-dashboard-graphic__dropdown__metric-2"]';
     this.grafik_metric_2_cari_metrik_field = '[data-testid="main-dashboard-graphic__field__search-metric-2"]';
+    this.grafik_metric_2_cari_metrik_field_error = '[data-testid="main-dashboard-graphic__field__search-metric-2__error"]';
     this.grafik_metric_2_pengeluaran_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__promotion-cost-metric-2"]';
     this.grafik_metric_2_penghasilan_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__income-from-promotion-metric-2"]';
     this.grafik_metric_2_jumlah_pembeli_dari_promosi_dropdown_list = '[data-testid="main-dashboard-graphic__dropdown-list__total-buyer-from-promotion-metric-2"]';
@@ -118,7 +120,10 @@ constructor(page) {
     // metric cards popup button
     this.popup_change_metric_card_kembali_button = '[data-testid="main-dashboard-popup-change-metric__button__back"]';
     this.popup_change_metric_card_terapkan_button = '[data-testid="main-dashboard-popup-change-metric__button__apply"]';
+    this.popup_setting_metric_card_tambahkan_metric_button = '[data-testid="main-dashboard-popup-change-metric__button__add-metric"]';
+    this.popup_setting_metric_card_ubah_metric_button = '[data-testid="main-dashboard-popup-change-metric__button__choose-and-update"]';
     this.kirim_link_verifikasi_email_notification_bar = '[data-testid="main-dashboard__text__notification-bar"]'
+    this.snackbar_success_update_metric = '[data-testid="main-dashboard__text__notification-bar-success-update"]'
 }
 
 async clickEditProfileMenu() {
@@ -364,14 +369,133 @@ async verifyAfterResetFilter() {
     await expect(this.page.locator(this.waktu_berakhir_datepicker)).toHaveText(await this.setDate(0));
 }
 
-async filterBasedOnDatePeriodAndVerifyPeriodDate() {
+async filterBasedOnDatePeriodAndVerifyPeriodDate(start, end) {
     // Set date period
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDate(0));
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDate(15));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDate(start));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDate(end));
     await this.clickTerapkanButton();
     // Verify date period
-    await expect(this.page.locator(this.waktu_mulai_datepicker)).toHaveText(await this.setDate(0));
-    await expect(this.page.locator(this.waktu_berakhir_datepicker)).toHaveText(await this.setDate(15));
+    await expect(this.page.locator(this.waktu_mulai_datepicker)).toHaveText(await this.setDate(start));
+    await expect(this.page.locator(this.waktu_berakhir_datepicker)).toHaveText(await this.setDate(end));
+}
+
+async addIkhtisarMetrics() {
+    await this.page.click(this.atur_metrik_iktisar_button);
+    // Select 4 metrics
+    for (let i = 0; i < 5; x++)  {
+        await this.page.click(this.popup_change_metric_card_unset_title).nth(index);
+    }
+    await this.page.click(this.popup_setting_metric_card_tambahkan_metric_button);
+}
+
+async metric() {
+    let metric_list = [];
+    let total_metric_list = await this.page.locator(this.metric_card_ikhtisar_title).count();
+    // get product name in list
+    for (let i = 0; i < total_metric_list; i++)  {
+        metric_list.push(await this.page.locator(this.metric_card_ikhtisar_title).nth(i).textContent());
+    }
+    return metric_list
+}
+
+async verifyTooltipDescription(...metrics) {
+    // count total metrics in list
+    let metrics_list = await this.metric();
+    let total_metric_list = metrics_list.count();
+    // Assert title and subtitle ikhtisar section
+    await expect(this.page.locator(this.ikhtisar_section_title)).toHaveText('Ikhtisar');
+    await expect(this.page.locator(this.ikhtisar_section_subtitle)).toHaveText('Kamu dapat memilih maks. 6 metrik untuk ditampilkan dalam ikhtisar.');
+    // verify marketplace lists
+    for (let i = 0; i < total_metric_list.length; x++)  {
+        let index = total_metric_list.indexOf(await metrics[i].name);
+        await expect(this.page.locator(this.metric_card_ikhtisar_title).nth(index)).toHaveText(await metrics[i].name);
+        await this.page.click(this.metric_card_ikhtisar_tooltip_icon).nth(index);
+        await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content).nth(index)).toHaveText(await metrics[i].description);
+    }
+}
+
+async verifyDeleteButtonNotShowingWhenMetricsTotalIsTwo() {
+    // Verify total default metrics
+    get_total_ikhtisar_metrics = await this.page.locator(this.ikhtisar_section_title).count();
+    expect(get_total_ikhtisar_metrics).toEqual(2)
+    // Verify Delete button not showing
+    for (let i = 0; i < get_total_ikhtisar_metrics; x++)  {
+        await this.page.click(this.metric_card_ikhtisar_action_button).nth(i);
+        await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik)).toBeVisible();
+        await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik)).not.toBeVisible();
+    }
+}
+
+async verifyTotalMaximumMetricCard() {
+    // Verify total maximum metrics
+    get_total_ikhtisar_metrics = await this.page.locator(this.ikhtisar_section_title).count();
+    expect(get_total_ikhtisar_metrics).toEqual(6)
+}
+
+async verifyDeleteButtonShowing() {
+    // Verify total default metrics
+    get_total_ikhtisar_metrics = await this.page.locator(this.ikhtisar_section_title).count();
+    expect(get_total_ikhtisar_metrics).toEqual(6)
+    // Verify Delete button not showing
+    for (let i = 0; i < get_total_ikhtisar_metrics; x++)  {
+        await this.page.click(this.metric_card_ikhtisar_action_button).nth(i);
+        await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik)).toBeVisible();
+        await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik)).toBeVisible();
+    }
+}
+
+async deleteMetrics() {
+    // Verify total default metrics
+    get_total_ikhtisar_metrics = await this.page.locator(this.ikhtisar_section_title).count();
+    expect(get_total_ikhtisar_metrics).toEqual(6)
+    // Delete metrics
+    for (let i = 0; i < 4; x++)  {
+        await this.page.click(this.metric_card_ikhtisar_action_button).nth(i);
+        await this.page.click(this.metric_card_ikhtisar_action_hapus_metrik).nth(i);
+    }
+    // Verify total metrics after delete metrics is 2
+    get_total_ikhtisar_metrics_after_delete = await this.page.locator(this.ikhtisar_section_title).count();
+    expect(get_total_ikhtisar_metrics_after_delete).toEqual(2)
+}
+
+async EditIhtisarMetric() {
+    await this.page.click(this.metric_card_ikhtisar_action_button+">> nth=0");
+    await this.page.click(this.metric_card_ikhtisar_action_ubah_metrik+">> nth=0");
+    // choose and get the data unselected first metrics on popup 
+    get_first_metrics_data_title = await this.page.textContent(this.popup_change_metric_card_unset_title+">> nth=0");
+    get_first_metrics_data_description = await this.page.textContent(this.popup_change_metric_card_unset_description+">> nth=0");
+    await this.page.click(this.popup_change_metric_card_unset_title+">> nth=0");
+    // Click choose and update button
+    await this.page.click(this.popup_setting_metric_card_ubah_metric_button);
+    await expect(this.page.locator(this.snackbar_success_update_metric)).toBeVisible();
+    // Verify first ikhtisar card already updated
+    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText(get_first_metrics_data_title);
+}
+
+async searchInvalidMetricNameOnGrafikLaporanSection() {
+    await this.page.click(this.grafik_metric_1_dropdown);
+    await this.page.fill(this.grafik_metric_1_cari_metrik_field, 'asasasasasa');
+    await expect(this.page.locator(this.grafik_metric_1_cari_metrik_field_error)).toHaveText('Keyword yang dipilih tidak ada! Silakan pilih keyword yang tersedia');
+}
+
+async editMetricsAndVerifyTheTitleMetrics() {
+    // Change metrics 1
+    await this.page.click(this.grafik_metric_1_dropdown);
+    await this.page.click(this.grafik_metric_1_penghasilan_total_dropdown_list);
+    // Verify metrics and title metrics 1 
+    await expect(this.page.locator(this.grafik_metric_1_dropdown)).toHaveText('Penghasilan Total');
+
+    // Change metrics 2
+    await this.page.click(this.grafik_metric_2_dropdown);
+    await this.page.click(this.grafik_metric_2_jumlah_pembeli_total_dropdown_list);
+    // Verify metrics and title metrics 1 
+    await expect(this.page.locator(this.grafik_metric_2_dropdown)).toHaveText('Jumlah Total Pembeli');
+}
+
+async verifyLearnPromotionLink() {
+    await expect(this.page.locator(this.ingin_tahu_lebih_banyak_promosi_notification_bar_text)).toBeVisible();
+    await this.page.click(this.ingin_tahu_lebih_banyak_promosi_klik_disini_link);
+    await expect(this.page).toHaveURL(/.*\/learn-promotion/);
 }
 
 async setDate(date) {
