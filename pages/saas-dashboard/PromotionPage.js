@@ -6,6 +6,8 @@ class PromotionPage {
 constructor(page) {
     this.page = page;
     this.daftar_promosi_header = '[data-testid="promotion__text__promotion-list-header"]';
+    // filter
+    this.filter_button_mobile = '[data-testid="promotion__button__filter-mobile"]'
     this.toko_online_dropdown = '[data-testid="promotion__dropdown__online-shop"]';
     this.toko_online_shopee_dropdown_list = '[data-testid="promotion__dropdownlist__shopee-online-shop"]';
     this.toko_online_tokopedia_dropdown_list = '[data-testid="promotion__dropdownlist__tokopedia-online-shop"]';
@@ -17,14 +19,17 @@ constructor(page) {
     this.waktu_berakhir_datepicker = '[data-testid="promotion__datepicker__end-time"]';
     this.atur_ulang_filter_base_button_text = '[data-testid="promotion__base_button_text__reset-filter"]';
     this.terapkan_button = '[data-testid="promotion__button__apply"]';
+    // chips
     this.semua_status_chips = '[data-testid="promotion__chips__all-status"]';
     this.dijadwalkan_status_chips = '[data-testid="promotion__chips__scheduled-status"]';
     this.dalam_proses_status_chips = '[data-testid="promotion__chips__inprogress-status"]';
     this.sedang_berlangsung_status_chips = '[data-testid="promotion__chips__ongoing-status"]';
     this.selesai_status_chips = '[data-testid="promotion__chips__ended-status"]';
     this.draft_status_chips = '[data-testid="promotion__chips__draft-status"]';
+    // sync stuff
     this.update_terakhir_pada_waktu_text = '[data-testid="promotion__text__last-update"]';
     this.sinkronisasi_data_dari_toko_online_base_button_text = '[data-testid="promotion__base_button_text__sync-data-from-online-store"]';
+    // promotion list
     this.promotion_list_marketplace_name_text = '[data-testid="promotion__text__promotion-list-mp-name"]';
     this.promotion_list_tipe_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-type"]';
     this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]';
@@ -61,6 +66,11 @@ constructor(page) {
     this.popup_marketplace_connection_kembali_button = '[data-testid="promotion-marketplace-connection-popup__button__back"]';
     this.popup_marketplace_connection_koneksikan_toko_button = '[data-testid="promotion-marketplace-connection-popup__button__connect-marketplace"]';
 
+}
+
+async clickCreateNewPromotionButton() {
+    await this.page.waitForSelector(this.buat_promosi_baru_btn);
+    await this.page.click(this.buat_promosi_baru_btn);
 }
 
 async createNewShopVoucher() {
@@ -238,6 +248,8 @@ async verifyDefaultDateRange() {
 }
 
 async filterBasedOnPeriodTimeAndverifyListPromotion() {
+    // check mobile view
+    await this.checkFilterOnMobile();
     // Define promotion period time
     const start_time = await this.setDate(170)
     const end_time = await this.setDate(170)
@@ -254,6 +266,8 @@ async filterBasedOnPeriodTimeAndverifyListPromotion() {
 }
 
 async filterBasedOnOnlineShopAndverifyListPromotion(online_shop) {
+    // check mobile view
+    await this.checkFilterOnMobile();
     // Click online shop dropdown
     await this.page.click(this.toko_online_dropdown);
     // Select online shop in dropdown list
@@ -272,6 +286,8 @@ async filterBasedOnOnlineShopAndverifyListPromotion(online_shop) {
 }
 
 async filterBasedOnPromotionTypeAndverifyListPromotion(promotion_type) {
+    // check mobile view
+    await this.checkFilterOnMobile();
     // Click promotion type dropdown
     await this.page.click(this.tipe_promosi_dropdown);
     if (promotion_type == 'Diskon') {
@@ -339,6 +355,42 @@ async searchPromotionIndex(promotion_name) {
         }
         await this.page.click(this.pagination.nth(i+1));
     }
+}
+
+async checkFilterOnMobile() {
+    const filterMobile = await this.page.locator(this.filter_button_mobile).isVisible();
+    if (filterMobile) {
+        await this.page.click(this.filter_button_mobile);
+    }
+}
+
+// popup access marketplace connection
+async verifyPopupAddMarketplaceConnectionAndAccessMarketplaceConnectionPage(){
+    const popup_content = `Untuk menambahkan inventori dan data dari toko online ke Melaka, kamu perlu melakukan koneksi toko online terlebih dahulu.`
+    // verify warning
+    await expect(this.page.locator(this.popup_marketplace_connection_close_icon)).toBeVisible();
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Perlu koneksi toko online');
+    await expect(this.page.locator(this.popup_marketplace_connection_content)).toHaveText(popup_content);
+    await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_koneksikan_toko_button)).toBeEnabled();
+    // go to marketplace connection page
+    await this.page.click(this.popup_marketplace_connection_koneksikan_toko_button);
+}
+
+async verifyPopupAddMarketplaceConnectionAndStayOnPromotionPage(){
+    const popup_content = `Untuk menambahkan inventori dan data dari toko online ke Melaka, kamu perlu melakukan koneksi toko online terlebih dahulu.`
+    // verify warning
+    await expect(this.page.locator(this.popup_marketplace_connection_close_icon)).toBeVisible();
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Perlu koneksi toko online');
+    await expect(this.page.locator(this.popup_marketplace_connection_content)).toHaveText(popup_content);
+    await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_koneksikan_toko_button)).toBeEnabled();
+    // stay on promotion page
+    await this.page.click(this.popup_marketplace_connection_kembali_button);
+}
+
+async verifyPopupNoAddMarketplaceConnection(){
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).not.toBeVisible();
 }
 
 }

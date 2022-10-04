@@ -14,21 +14,6 @@ constructor(page) {
     //locator
     this.nama_voucher_field = '[data-testid="create-voucher-basic-info__field__voucher-name"]';
     this.kode_voucher_field = '[data-testid="create-voucher-basic-info__field__voucher-code"]';
-    this.pengaturan_tampilan_voucher_umum_radio_btn = '[data-testid="create-voucher-basic-info__radio-button__general-display-voucher"]';
-    this.pengaturan_tampilan_voucher_privat_radio_btn = '[data-testid="create-voucher-basic-info__radio-button__private-display-voucher"]';
-    this.pengaturan_tampilan_voucher_channel_spesifik_radio_btn = '[data-testid="create-voucher-basic-info__radio-button__spesific-channel-display-voucher"]';
-    this.channel_spesifik_shopee_live_checkbox = '[data-testid="create-voucher-basic-info__checkbox__shopee-live"]';
-    this.channel_spesifik_shopee_feed_checkbox = '[data-testid="create-voucher-basic-info__checkbox__shopee-feed"]';
-    this.pengaturan_tampilan_voucher_umum_icon= '[data-testid="create-voucher-basic-info__icon__general-voucher-display-setting"]';
-    this.pengaturan_tampilan_voucher_privat_icon= '[data-testid="create-voucher-basic-info__icon__private-voucher-display-setting"]';
-    this.tipe_voucher_cashback_koin_icon= '[data-testid="create-voucher-basic-info__icon__voucher-type-coins-cashback"]';
-    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_icon= '[data-testid="create-voucher-basic-info__icon__spesific-channel-shopee-feed-voucher-display-setting"]';
-    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_live_icon= '[data-testid="create-voucher-basic-info__icon__spesific-channel-shopee-live-voucher-display-setting"]';
-    this.pengaturan_tampilan_voucher_umum_icon_description= '[data-testid="create-voucher-basic-info__icon__general-description-voucher-display-setting"]';
-    this.pengaturan_tampilan_voucher_privat_icon_description= '[data-testid="create-voucher-basic-info__icon__private-description-voucher-display-setting"]';
-    this.tipe_voucher_cashback_koin_icon_description= '[data-testid="create-voucher-basic-info__icon__voucher-type-coins-cashback-description"]';
-    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_description= '[data-testid="create-voucher-basic-info__icon__spesific-channel-shopee-feed-description-voucher-display-setting"]';
-    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_live_description= '[data-testid="create-voucher-basic-info__icon__spesific-channel-shopee-live-description-voucher-display-setting"]';
     this.waktu_mulai_datepicker = '[data-testid="create-voucher-basic-info__datepicker__start-time"]';
     this.waktu_berakhir_datepicker = '[data-testid="create-voucher-basic-info__datepicker__end-time"]';
     this.tampilkan_voucher_lebih_awal_radio_button = '[data-testid="create-voucher-basic-info__radio-button__display-voucher-early"]';
@@ -61,6 +46,22 @@ constructor(page) {
     this.tampilkan_voucher_lebih_awal_datepicker_error = '[data-testid="create-voucher-basic-info__datepicker__display-voucher-early__error"]';
     this.jumlah_diskon_maksimum_field_error = '[data-testid="create-voucher-basic-info__field__maximum-discount-amount__error"]';
     this.snackbar_error = '[data-testid="create-voucher-basic-info__snackbar__error"]';
+    this.pengaturan_tampilan_voucher_umum_radio_btn = '[data-testid="create-voucher-basic-info__radio-button__general-display-voucher"]';
+    this.pengaturan_tampilan_voucher_umum_icon= '[data-testid="create-voucher-basic-info__radio-button__general-display-voucher__tooltip"]';
+    this.pengaturan_tampilan_voucher_umum_icon_description= '[data-testid="create-voucher-basic-info__radio-button__general-display-voucher__tooltip__message"]';
+    this.pengaturan_tampilan_voucher_privat_radio_btn = '[data-testid="create-voucher-basic-info__radio-button__private-display-voucher"]';
+    this.pengaturan_tampilan_voucher_privat_icon= '[data-testid="create-voucher-basic-info__radio-button__private-display-voucher__tooltip"]';
+    this.pengaturan_tampilan_voucher_privat_icon_description= '[data-testid="create-voucher-basic-info__radio-button__private-display-voucher__tooltip__message"]';
+    this.pengaturan_tampilan_voucher_channel_spesifik_radio_btn = '[data-testid="create-voucher-basic-info__radio-button__spesific-channel-display-voucher"]';
+    this.channel_spesifik_shopee_live_checkbox = '[data-testid="create-voucher-basic-info__checkbox__shopee-live"]';
+    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_live_icon = '[data-testid="create-voucher-basic-info__checkbox__shopee-live__tooltip"]';
+    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_live_description= '[data-testid="create-voucher-basic-info__checkbox__shopee-live__tooltip__message"]';
+    this.channel_spesifik_shopee_feed_checkbox = '[data-testid="create-voucher-basic-info__checkbox__shopee-feed"]';
+    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_icon = '[data-testid="create-voucher-basic-info__checkbox__shopee-feed__tooltip"]';
+    this.pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_description= '[data-testid="create-voucher-basic-info__checkbox__shopee-feed__tooltip__message"]';
+    this.tipe_voucher_cashback_koin_radio_btn = '[data-testid="create-voucher-basic-info__radio-button__cashback-coin"]';
+    this.tipe_voucher_cashback_koin_icon= '[data-testid="create-voucher-basic-info__radio-button__cashback-coin__tooltip"]';
+    this.tipe_voucher_cashback_koin_icon_description= '[data-testid="create-voucher-basic-info__radio-button__cashback-coin__tooltip__message"]';
 }
 
 async createShopVoucherAndSavetoDraftStatus(shop_voucher_data) {
@@ -240,7 +241,7 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscou
     shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
-    await this.page.click(this.tipe_voucher_cashback_koin);
+    await this.page.click(this.tipe_voucher_cashback_koin_radio_btn);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
@@ -272,7 +273,7 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscount
     shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
-    await this.page.click(this.tipe_voucher_cashback_koin);
+    await this.page.click(this.tipe_voucher_cashback_koin_radio_btn);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
@@ -1293,18 +1294,16 @@ async verifyBackdateErrorPeriodTime() {
 
 async setDateAndTime(date, time='') {
     // set date
-    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const start_date = new Date();
     start_date.setDate(start_date.getDate() + date);
     const dd = String(start_date.getDate()).padStart(1, '0');
-    const mm = String(start_date.getMonth() + 1).padStart(1, '0');
-    const month_name = monthNames[start_date.getMonth()];
+    const mm = String(start_date.getMonth() + 1).padStart(2, '0');
     const yyyy = start_date.getFullYear();
-    const set_date = `${dd} ${month_name} ${yyyy}`;
+    const set_date = `${yyyy}-${mm}-${dd}`;
     // set time
-    const set_time = time == "" ? "" : ` - ${time}`;
+    const set_time = time == "" ? "" : `T${time}`;
     // set date and time format
-    const set_date_time = `${set_date}${setTime}`;
+    const set_date_time = `${set_date}${set_time}`;
     return set_date_time
 }
 
