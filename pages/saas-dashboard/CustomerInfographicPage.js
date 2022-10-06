@@ -1,0 +1,149 @@
+const { expect } = require("@playwright/test");
+
+class CustomerInfographicPage {
+
+constructor(page) {
+    this.page = page;
+    // page title
+    this.infografis_pelanggan_page_title = '[data-testid="customer-infographic__text__title"]';
+    // notification bar
+    this.notification_seller_academy_text = '[data-testid="customer-infographic__text__notification-message"]';
+    this.notification_seller_academy_text_link = '[data-testid="customer-infographic__text-link__to-seller-academy';
+    // transaction period date filter
+    this.waktu_mulai_datepicker = '[data-testid="customer-infographic__datepicker__start-time"]';
+    this.waktu_berakhir_datepicker = '[data-testid="customer-infographic__datepicker__end-time"]';
+    this.atur_ulang_filter_button_text = '[data-testid="customer-infographic__button__reset-filter"]';
+    this.terapkan_filter_button = '[data-testid="customer-infographic__button__apply"]';
+    // select marketplace checkbox
+    this.shopee_checkbox = '[data-testid="customer-infographic__checkbox__shopee"]';
+    this.tokopedia_checkbox = '[data-testid="customer-infographic__checkbox__tokopedia"]';
+    // placeholder text when no data
+    this.no_data_placeholder_heading_text = '[data-testid="customer-infographic__text__no-data-placeholder-heading-text"]';
+    this.no_data_placeholder_normal_text = '[data-testid="customer-infographic__text__no-data-placeholder-normal-text"]';
+    this.tambah_toko_online_button = '[data-testid="customer-infographic__button__add-marketplace-connection"]';
+    // popup marketplace connection
+    this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__icon__close"]';
+    this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
+    this.popup_marketplace_connection_content = '[data-testid="marketplace-connection-popup__text__content"]';
+    this.popup_marketplace_connection_kembali_button = '[data-testid="marketplace-connection-popup__button__back"]';
+    this.popup_marketplace_connection_koneksikan_toko_button = '[data-testid="marketplace-connection-popup__button__connect-marketplace"]';
+    // --  infographic section  -- //
+    // customer location section
+    this.lokasi_pelanggan_title = '[data-testid="customer-infographic__text__customer-location-title"]';
+    this.lokasi_pelanggan_subtitle = '[data-testid="customer-infographic__text__customer-location-subtitle"]';
+    this.provinces_list_text = '[data-testid="customer-infographic__text__province-name"]';
+    this.provinces_number_of_order_text = '[data-testid="customer-infographic__text__province-number-of-order"]';
+    this.cities_list_text = '[data-testid="customer-infographic__text__city-name"]';
+    this.cities_number_of_order_text = '[data-testid="customer-infographic__text__city-number-of-order"]';
+    this.lokasi_list_empty_data_placeholder_title = '[data-testid="customer-infographic__text__customer-location-empty-data__title"]';
+    this.lokasi_list_empty_data_placeholder_desc ='[data-testid="customer-infographic__text__customer-location-empty-data__description"]';
+    // customer location maps area (Indonesia)
+    this.aceh_maps_area = '[data-testid="customer-infographic__maps__aceh"]';
+    this.aceh_tooltip_info = '[data-testid="customer-infographic__maps__aceh__tooltip__message"]';
+    this.bali_maps_area = '[data-testid="customer-infographic__maps__bali"]';
+    this.bali_tooltip_info = '[data-testid="customer-infographic__maps__bali__tooltip__message"]';
+    this.bangka_belitung_maps_area = '[data-testid="customer-infographic__maps__bangka-belitung"]';
+    this.bangka_belitung_tooltip_info = '[data-testid="customer-infographic__maps__bangka-belitung__tooltip__message"]';
+    this.banten_maps_area = '[data-testid="customer-infographic__maps__banten"]';
+    this.banten_tooltip_info = '[data-testid="customer-infographic__maps__banten__tooltip__message"]';
+    this.bengkulu_maps_area = '[data-testid="customer-infographic__maps__bengkulu"]';
+    this.bengkulu_tooltip_info = '[data-testid="customer-infographic__maps__bengkulu__tooltip__message"]';
+    this.gorontalo_maps_area = '[data-testid="customer-infographic__maps__gorontalo"]';
+    this.gorontalo_tooltip_info = '[data-testid="customer-infographic__maps__gorontalo__tooltip__message"]';
+    this.irian_jaya_barat_maps_area = '[data-testid="customer-infographic__maps__irian-jaya-barat"]';
+    this.irian_jaya_barat_tooltip_info = '[data-testid="customer-infographic__maps__irian-jaya-barat__tooltip__message"]';
+    this.jakarta_raya_maps_area = '[data-testid="customer-infographic__maps__jakarta-raya"]';
+    this.jakarta_raya_tooltip_info = '[data-testid="customer-infographic__maps__jakarta-raya__tooltip__message"]';
+    this.jambi_maps_area = '[data-testid="customer-infographic__maps__jambi"]';
+    this.jambi_tooltip_info = '[data-testid="customer-infographic__maps__jambi__tooltip__message"]';
+    this.jawa_barat_maps_area = '[data-testid="customer-infographic__maps__jawa-barat"]';
+    this.jawa_barat_tooltip_info = '[data-testid="customer-infographic__maps__jawa-barat__tooltip__message"]';
+    this.jawa_tengah_maps_area = '[data-testid="customer-infographic__maps__jawa-tengah"]';
+    this.jawa_tengah_tooltip_info = '[data-testid="customer-infographic__maps__jawa-tengah__tooltip__message"]';
+    this.jawa_timur_maps_area = '[data-testid="customer-infographic__maps__jawa-timur"]';
+    this.jawa_timur_tooltip_info = '[data-testid="customer-infographic__maps__jawa-timur__tooltip__message"]';
+    this.kalimantan_barat_maps_area = '[data-testid="customer-infographic__maps__kalimantan-barat"]';
+    this.kalimantan_barat_tooltip_info = '[data-testid="customer-infographic__maps__kalimantan-barat__tooltip__message"]';
+    this.kalimantan_selatan_maps_area = '[data-testid="customer-infographic__maps__kalimantan-selatan"]';
+    this.kalimantan_selatan_tooltip_info = '[data-testid="customer-infographic__maps__kalimantan-selatan__tooltip__message"]';
+    this.kalimantan_tengah_maps_area = '[data-testid="customer-infographic__maps__kalimantan-tengah"]';
+    this.kalimantan_tengah_tooltip_info = '[data-testid="customer-infographic__maps__kalimantan-tengah__tooltip__message"]';
+    this.kalimantan_timur_maps_area = '[data-testid="customer-infographic__maps__kalimantan-timur"]';
+    this.kalimantan_timur_tooltip_info = '[data-testid="customer-infographic__maps__kalimantan-timur__tooltip__message"]';
+    this.kalimantan_utara_maps_area = '[data-testid="customer-infographic__maps__kalimantan-utara"]';
+    this.kalimantan_utara_tooltip_info = '[data-testid="customer-infographic__maps__kalimantan-utara__tooltip__message"]';
+    this.kepulauan_riau_maps_area = '[data-testid="customer-infographic__maps__kepulauan-riau"]';
+    this.kepulauan_riau_tooltip_info = '[data-testid="customer-infographic__maps__kepulauan-riau__tooltip__message"]';
+    this.lampung_maps_area = '[data-testid="customer-infographic__maps__lampung"]';
+    this.lampung_tooltip_info = '[data-testid="customer-infographic__maps__lampung__tooltip__message"]';
+    this.maluku_utara_maps_area = '[data-testid="customer-infographic__maps__maluku-utara"]';
+    this.maluku_utara_tooltip_info = '[data-testid="customer-infographic__maps__maluku-utara__tooltip__message"]';
+    this.maluku_maps_area = '[data-testid="customer-infographic__maps__maluku"]';
+    this.maluku_tooltip_info = '[data-testid="customer-infographic__maps__maluku__tooltip__message"]';
+    this.nusa_tenggara_barat_maps_area = '[data-testid="customer-infographic__maps__nusa-tenggara-barat"]';
+    this.nusa_tenggara_barat_tooltip_info = '[data-testid="customer-infographic__maps__nusa-tenggara-barat__tooltip__message"]';
+    this.nusa_tenggara_timur_maps_area = '[data-testid="customer-infographic__maps__nusa-tenggara-timur"]';
+    this.nusa_tenggara_timur_tooltip_info = '[data-testid="customer-infographic__maps__nusa-tenggara-timur__tooltip__message"]';
+    this.papua_maps_area = '[data-testid="customer-infographic__maps__papua"]';
+    this.papua_tooltip_info = '[data-testid="customer-infographic__maps__papua__tooltip__message"]';
+    this.riau_maps_area = '[data-testid="customer-infographic__maps__riau"]';
+    this.riau_tooltip_info = '[data-testid="customer-infographic__maps__riau__tooltip__message"]';
+    this.sulawesi_barat_maps_area = '[data-testid="customer-infographic__maps__sulawesi-barat"]';
+    this.sulawesi_barat_tooltip_info = '[data-testid="customer-infographic__maps__sulawesi-barat__tooltip__message"]';
+    this.sulawesi_selatan_maps_area = '[data-testid="customer-infographic__maps__sulawesi-selatan"]';
+    this.sulawesi_selatan_tooltip_info = '[data-testid="customer-infographic__maps__sulawesi-selatan__tooltip__message"]';
+    this.sulawesi_tengah_maps_area = '[data-testid="customer-infographic__maps__sulawesi-tengah"]';
+    this.sulawesi_tengah_tooltip_info = '[data-testid="customer-infographic__maps__sulawesi-tengah__tooltip__message"]';
+    this.sulawesi_tenggara_maps_area = '[data-testid="customer-infographic__maps__sulawesi-tenggara"]';
+    this.sulawesi_tenggara_tooltip_info = '[data-testid="customer-infographic__maps__sulawesi-tenggara__tooltip__message"]';
+    this.sulawesi_utara_maps_area = '[data-testid="customer-infographic__maps__sulawesi-utara"]';
+    this.sulawesi_utara_tooltip_info = '[data-testid="customer-infographic__maps__sulawesi-utara__tooltip__message"]';
+    this.sumatra_barat_maps_area = '[data-testid="customer-infographic__maps__sumatera-barat"]';
+    this.sumarta_barat_tooltip_info = '[data-testid="customer-infographic__maps__sumarta-barat__tooltip__message"]';
+    this.sumatra_selatan_maps_area = '[data-testid="customer-infographic__maps__sumatera-selatan"]';
+    this.sumarta_selatan_tooltip_info = '[data-testid="customer-infographic__maps__sumarta-selatan__tooltip__message"]';
+    this.sumatra_utara_maps_area = '[data-testid="customer-infographic__maps__sumatera-utara"]';
+    this.sumarta_utara_tooltip_info = '[data-testid="customer-infographic__maps__sumarta-utara__tooltip__message"]';
+    this.yogyakarta_maps_area = '[data-testid="customer-infographic__maps__yogyakarta"]';
+    this.yogyakarta_tooltip_info = '[data-testid="customer-infographic__maps__yogyakarta__tooltip__message"]';
+    // customer location maps area (DKI Jakarta)
+    this.jakarta_barat_maps_area = '[data-testid="customer-infographic__maps__jakarta-barat"]';
+    this.jakarta_barat_tooltip_info = '[data-testid="customer-infographic__maps__jakarta-barat__tooltip__message"]';
+    this.jakarta_pusat_maps_area = '[data-testid="customer-infographic__maps__jakarta-pusat"]';
+    this.jakarta_pusat_tooltip_info = '[data-testid="customer-infographic__maps__jakarta-pusat__tooltip__message"]';
+    this.jakarta_selatan_maps_area = '[data-testid="customer-infographic__maps__jakarta-selatan"]';
+    this.jakarta_selatan_tooltip_info = '[data-testid="customer-infographic__maps__jakarta-selatan__tooltip__message"]';
+    this.jakarta_timur_maps_area = '[data-testid="customer-infographic__maps__jakarta-timur"]';
+    this.jakarta_timur_tooltip_info = '[data-testid="customer-infographic__maps__jakarta-timur__tooltip__message"]';
+    this.jakarta_utara_maps_area = '[data-testid="customer-infographic__maps__jakarta-utara"]';
+    this.jakarta_utara_tooltip_info = '[data-testid="customer-infographic__maps__jakarta-utara__tooltip__message"]';
+    // customer average order value (AOV) section
+    this.aov_title = '[data-testid="customer-infographic__text__aov-title"]';
+    this.aov_subtitle = '[data-testid="customer-infographic__text__aov-subtitle"]';
+    this.aov_amount_text = '[data-testid="customer-infographic__text__aov-amount"]';
+    this.aov_per_trx_text = '[data-testid="customer-infographic__text__rate"]';
+    this.aov_empty_data_placeholder_title = '[data-testid="customer-infographic__text__aov-empty-data__title"]';
+    this.aov_empty_data_placeholder_desc ='[data-testid="customer-infographic__text__aov-empty-data__description"]';
+    // customer gender section
+    this.gender_title = '[data-testid="customer-infographic__text__gender-title"]';
+    this.gender_subtitle = '[data-testid="customer-infographic__text__gender-subtitle"]';
+    this.gender_pie_chart = '[data-testid="customer-infographic__pie-chart__pie-slice';
+    this.gender_pie_chart_value = '[data-testid="customer-infographic__pie-chart__pie-label';
+    this.gender_pie_chart_label = '[data-testid="customer-infographic__pie-chart__pie-legend';
+    this.gender_empty_data_placeholder_title = '[data-testid="customer-infographic__text__gender-empty-data__title"]';
+    this.gender_empty_data_placeholder_desc ='[data-testid="customer-infographic__text__gender-empty-data__description"]';
+    // customer order frequency section
+    this.order_frequency_title = '[data-testid="customer-infographic__text__order-frequency-title"]';
+    this.order_frequency_subtitle = '[data-testid="customer-infographic__text__order-frequency-subtitle"]';
+    this.order_frequency_bar_chart = '[data-testid="customer-infographic__bar-chart__bar';
+    this.order_frequency_bar_chart_value = '[data-testid="customer-infographic__bar-chart__label';
+    this.order_frequency_bar_chart_x_label = '[data-testid="customer-infographic__bar-chart__x-label';
+    this.order_frequency_empty_data_placeholder_title = '[data-testid="customer-infographic__text__order-frequency-empty-data__title"]';
+    this.order_frequency_empty_data_placeholder_desc ='[data-testid="customer-infographic__text__order-frequency-empty-data__description"]';
+    // fotter information note section
+    this.notes_total_transaction_text = '[data-testid="customer-infographic__text__notes-total-transaction"]';
+    this.notes_updated_date_text = '[data-testid="customer-infographic__text__notes-updated-date"]';
+}
+}
+
+module.exports = {CustomerInfographicPage};
