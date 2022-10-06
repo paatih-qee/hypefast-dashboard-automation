@@ -19,6 +19,7 @@ const {DetailPromotion_LaporanPage} = require('./DetailPromotion_LaporanPage');
 const {DetailPromotion_ProductUnderPromotionPage} = require('./DetailPromotion_ProductUnderPromotionPage');
 const { MarketplaceConnectionPage } = require('./Marketplace_ConnectionPage');
 const { MainDashboardPage } = require('./MainDashboardPage');
+const { CustomerInfographicPage } = require('./CustomerInfographicPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -44,6 +45,7 @@ constructor(page) {
     this.detailPromotionProduct = new DetailPromotion_ProductUnderPromotionPage(this.page);
     this.marketplaceConnection = new MarketplaceConnectionPage(this.page);
     this.mainDashboard = new MainDashboardPage(this.page);
+    this.customerInfographic = new CustomerInfographicPage(this.page);
 }
 
 getLandingPage(){
@@ -128,6 +130,10 @@ getMarketplaceConnectionPage(){
 
 getMainDashboardPage(){
     return this.mainDashboard;
+}
+
+getCustomerInfographicPage(){
+    return this.customerInfographic;
 }
 
 }
