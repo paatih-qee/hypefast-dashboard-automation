@@ -65,7 +65,10 @@ constructor(page) {
     this.popup_marketplace_connection_content = '[data-testid="promotion-marketplace-connection-popup__text__content"]';
     this.popup_marketplace_connection_kembali_button = '[data-testid="promotion-marketplace-connection-popup__button__back"]';
     this.popup_marketplace_connection_koneksikan_toko_button = '[data-testid="promotion-marketplace-connection-popup__button__connect-marketplace"]';
-
+    // Sync Product Information
+    this.default_notification_sync_product_title = '[data-testid="promotion__text__notification-bar-sync-product-title"]';
+    this.default_notification_sync_product_content = '[data-testid="promotion__text__notification-bar-sync-product-content"]';
+    this.default_notification_last_sync_product_text_info = '[data-testid="promotion__text__last-sync-product-info"]';
 }
 
 async clickCreateNewPromotionButton() {

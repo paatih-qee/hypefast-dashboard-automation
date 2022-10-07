@@ -12,6 +12,7 @@ constructor(page) {
     this.home_menu = '[data-testid="home__menu__home"]:visible';
     this.promosi_saya_menu = '[data-testid="home__menu__promotion"]:visible';
     this.manajemen_inventory_menu = '[data-testid="home__menu__management-inventory"]:visible';
+    this.daftar_produk_submenu = '[data-testid="home__submenu__product-list"]:visible';
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     // -- akunku menu -- //
@@ -461,7 +462,7 @@ async deleteMetrics() {
 async EditIhtisarMetric() {
     await this.page.click(this.metric_card_ikhtisar_action_button+">> nth=0");
     await this.page.click(this.metric_card_ikhtisar_action_ubah_metrik+">> nth=0");
-    // choose and get the data unselected first metrics on popup 
+    // choose and get the data unselected first metrics on popup
     get_first_metrics_data_title = await this.page.textContent(this.popup_change_metric_card_unset_title+">> nth=0");
     get_first_metrics_data_description = await this.page.textContent(this.popup_change_metric_card_unset_description+">> nth=0");
     await this.page.click(this.popup_change_metric_card_unset_title+">> nth=0");
@@ -482,13 +483,13 @@ async editMetricsAndVerifyTheTitleMetrics() {
     // Change metrics 1
     await this.page.click(this.grafik_metric_1_dropdown);
     await this.page.click(this.grafik_metric_1_penghasilan_total_dropdown_list);
-    // Verify metrics and title metrics 1 
+    // Verify metrics and title metrics 1
     await expect(this.page.locator(this.grafik_metric_1_dropdown)).toHaveText('Penghasilan Total');
 
     // Change metrics 2
     await this.page.click(this.grafik_metric_2_dropdown);
     await this.page.click(this.grafik_metric_2_jumlah_pembeli_total_dropdown_list);
-    // Verify metrics and title metrics 1 
+    // Verify metrics and title metrics 1
     await expect(this.page.locator(this.grafik_metric_2_dropdown)).toHaveText('Jumlah Total Pembeli');
 }
 
