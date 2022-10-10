@@ -16,29 +16,29 @@ constructor(page) {
     this.edit_btn = '[data-testid="detail-promotion-report-tab__button__edit"]';
     this.simpan_btn = '[data-testid="detail-promotion-report-tab__button__save"]';
     this.reset_btn = '[data-testid="detail-promotion_report_tab__button__reset"]';
-    this.toko_online_label = '[data-testid="detail-promotion__text__marketplace-label"]';
-    this.toko_online_value = '[data-testid="detail-promotion__text__marketplace-value"]';
-    this.tipe_promosi_label = '[data-testid="detail-promotion__text__promotion-type-label"]';
-    this.tipe_promosi_value = '[data-testid="detail-promotion__text__promotion-type-value"]';
-    this.status_promosi_label = '[data-testid="detail-promotion__text__promotion-status-label"]';
-    this.status_promosi_value = '[data-testid="detail-promotion__text__promotion-status-value"]';
+    this.toko_online_label = '[data-testid="detail-promotion__text__marketplace__label"]';
+    this.toko_online_value = '[data-testid="detail-promotion__text__marketplace__value"]';
+    this.tipe_promosi_label = '[data-testid="detail-promotion__text__promotion-type__label"]';
+    this.tipe_promosi_value = '[data-testid="detail-promotion__text__promotion-type__value"]';
+    this.status_promosi_label = '[data-testid="detail-promotion__text__promotion-status__label"]';
+    this.status_promosi_value = '[data-testid="detail-promotion__text__promotion-status__value"]';
     // discount
-    this.nama_diskon_label= '[data-testid="detail-promotion__text__discount-name-label"]';
-    this.nama_diskon_value= '[data-testid="detail-promotion__text__discount-name-value"]';
+    this.nama_diskon_label= '[data-testid="detail-promotion__text__discount-name__label"]';
+    this.nama_diskon_value= '[data-testid="detail-promotion__text__discount-name__value"]';
     // discount and voucher calendar
-    this.waktu_mulai_label= '[data-testid="detail-promotion__text__start-time-label"]';
-    this.waktu_mulai_value= '[data-testid="detail-promotion__text__start-time-value"]';
-    this.waktu_berakhir_label= '[data-testid="detail-promotion__text__end-time-label"]';
-    this.waktu_berakhir_value= '[data-testid="detail-promotion__text__end-time-value"]';
-    this.waktu_tampil_label= '[data-testid="detail-promotion__text__display-label"]';
-    this.waktu_tampil_value= '[data-testid="detail-promotion__text__display-value"]';
+    this.waktu_mulai_label= '[data-testid="detail-promotion__text__start-time__label"]';
+    this.waktu_mulai_value= '[data-testid="detail-promotion__text__start-time__value"]';
+    this.waktu_berakhir_label= '[data-testid="detail-promotion__text__end-time__label"]';
+    this.waktu_berakhir_value= '[data-testid="detail-promotion__text__end-time__value"]';
+    this.waktu_tampil_label= '[data-testid="detail-promotion__text__display__label"]';
+    this.waktu_tampil_value= '[data-testid="detail-promotion__text__display__value"]';
     // voucher
-    this.nama_voucher_label= '[data-testid="detail-promotion__text__voucher-name-label"]';
-    this.nama_voucher_value= '[data-testid="detail-promotion__text__voucher-name-value"]';
-    this.kode_voucher_label= '[data-testid="detail-promotion__text__voucher-code-label"]';
-    this.kode_voucher_value= '[data-testid="detail-promotion__text__voucher-code-value"]';
-    this.pengaturan_tampilan_voucher_label= '[data-testid="detail-promotion__text__voucher-display-settings-label"]';
-    this.pengaturan_tampilan_voucher_value= '[data-testid="detail-promotion__text__voucher-display-settings-value"]';
+    this.nama_voucher_label= '[data-testid="detail-promotion__text__voucher-name__label"]';
+    this.nama_voucher_value= '[data-testid="detail-promotion__text__voucher-name__value"]';
+    this.kode_voucher_label= '[data-testid="detail-promotion__text__voucher-code__label"]';
+    this.kode_voucher_value= '[data-testid="detail-promotion__text__voucher-code__value"]';
+    this.pengaturan_tampilan_voucher_label= '[data-testid="detail-promotion__text__voucher-display-settings__label"]';
+    this.pengaturan_tampilan_voucher_value= '[data-testid="detail-promotion__text__voucher-display-settings__value"]';
     this.pengaturan_tampilan_voucher_value_shopee_live= '[data-testid="detail-promotion__text__voucher-display-settings-value-shopee-live"]';
     this.pengaturan_tampilan_voucher_value_shopee_feed= '[data-testid="detail-promotion__text__voucher-display-settings-value-shopee-feed"]';
     this.pengaturan_tampilan_voucher_tooltip_icon= '[data-testid="detail-promotion__tooltip-icon__voucher-display-settings-tooltip"]';
@@ -48,22 +48,22 @@ constructor(page) {
     this.pengaturan_tampilan_voucher_tooltip_icon_shopee_feed= '[data-testid="detail-promotion__tooltip-icon__voucher-display-settings-tooltip-shopee-feed"]';
     this.pengaturan_tampilan_voucher_tooltip_text_shopee_feed= '[data-testid="detail-promotion__tooltip-text__voucher-display-settings-tooltip-shopee-feed"]';
     // voucher - pengaturan reward
-    this.tipe_voucher_label= '[data-testid="detail-promotion__text__voucher-type-label"]';
-    this.tipe_voucher_value= '[data-testid="detail-promotion__text__voucher-type-value"]';
-    this.tipe_reward_label= '[data-testid="detail-promotion__text__reward-type-label"]';
-    this.tipe_reward_value= '[data-testid="detail-promotion__text__reward-type-value"]';
-    this.presentase_discount_label= '[data-testid="detail-promotion__text__discount-percentage-label"]';
-    this.presentase_discount_value= '[data-testid="detail-promotion__text__discount-percentage-value"]';
-    this.nominal_discount_label= '[data-testid="detail-promotion__text__discount-nominal-label"]';
-    this.nominal_discount_value= '[data-testid="detail-promotion__text__discount-nominal-value"]';
-    this.presentase_cashback_label= '[data-testid="detail-promotion__text__cashback-percentage-value"]';
-    this.presentase_cashback_value= '[data-testid="detail-promotion__text__cashback-percentage-value"]';
-    this.maksimal_jumlah_discount_label= '[data-testid="detail-promotion__text__maximum-discount-label"]';
-    this.maksimal_jumlah_discount_value= '[data-testid="detail-promotion__text__maximum-discount-value"]';
-    this.minimal_pembelian_label= '[data-testid="detail-promotion__text__minimum-purchase-label"]';
-    this.minimal_pembelian_value= '[data-testid="detail-promotion__text__minimum-purchase-value"]';
-    this.kuota_maksimal_voucher_label= '[data-testid="detail-promotion__text__maximum-quota-label"]';
-    this.kuota_maksimal_voucher_value= '[data-testid="detail-promotion__text__maximum-quota-value"]';
+    this.tipe_voucher_label= '[data-testid="detail-promotion__text__voucher-type__label"]';
+    this.tipe_voucher_value= '[data-testid="detail-promotion__text__voucher-type__value"]';
+    this.tipe_reward_label= '[data-testid="detail-promotion__text__reward-type__label"]';
+    this.tipe_reward_value= '[data-testid="detail-promotion__text__reward-type__value"]';
+    this.presentase_discount_label= '[data-testid="detail-promotion__text__discount-percentage__label"]';
+    this.presentase_discount_value= '[data-testid="detail-promotion__text__discount-percentage__value"]';
+    this.nominal_discount_label= '[data-testid="detail-promotion__text__discount-nominal__label"]';
+    this.nominal_discount_value= '[data-testid="detail-promotion__text__discount-nominal__value"]';
+    this.presentase_cashback_label= '[data-testid="detail-promotion__text__cashback-percentage__value"]';
+    this.presentase_cashback_value= '[data-testid="detail-promotion__text__cashback-percentage__value"]';
+    this.maksimal_jumlah_discount_label= '[data-testid="detail-promotion__text__maximum-discount__label"]';
+    this.maksimal_jumlah_discount_value= '[data-testid="detail-promotion__text__maximum-discount__value"]';
+    this.minimal_pembelian_label= '[data-testid="detail-promotion__text__minimum-purchase__label"]';
+    this.minimal_pembelian_value= '[data-testid="detail-promotion__text__minimum-purchase__value"]';
+    this.kuota_maksimal_voucher_label= '[data-testid="detail-promotion__text__maximum-quota__label"]';
+    this.kuota_maksimal_voucher_value= '[data-testid="detail-promotion__text__maximum-quota__value"]';
     // edit discount
     this.nama_diskon_field= '[data-testid="detail-promotion__field__discount-name"]';
     // edit discount and voucher calendar
@@ -71,7 +71,7 @@ constructor(page) {
     this.waktu_berakhir_field= '[data-testid="detail-promotion__field__end-time"]';
     this.waktu_tampil_field= '[data-testid="detail-promotion__field__display-time"]';
     // edit voucher rincian dasar
-    this.nama_voucher_label= '[data-testid="detail-promotion__text__voucher-name-label"]';
+    this.nama_voucher_label= '[data-testid="detail-promotion__text__voucher-name__label"]';
     this.pengaturan_tampilan_voucher_dropdown = '[data-testid="detail-promotion__dropdown__voucher-display-settings"]';
     this.pengaturan_tampilan_voucher_umum_option = '[data-testid="detail-promotion__dropdown-list__general-display"]';
     this.pengaturan_tampilan_voucher_privat_option = '[data-testid="detail-promotion__dropdown-list__private-display"]';

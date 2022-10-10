@@ -17,9 +17,9 @@ constructor(page) {
     // select marketplace checkbox
     this.shopee_checkbox = '[data-testid="customer-infographic__checkbox__shopee"]';
     this.tokopedia_checkbox = '[data-testid="customer-infographic__checkbox__tokopedia"]';
-    // placeholder text when no data
-    this.no_data_placeholder_heading_text = '[data-testid="customer-infographic__text__no-data-placeholder-heading-text"]';
-    this.no_data_placeholder_normal_text = '[data-testid="customer-infographic__text__no-data-placeholder-normal-text"]';
+    // placeholder text when have no marketplace connection
+    this.no_mp_placeholder_heading_text = '[data-testid="customer-infographic__text__no-mp-placeholder-heading-text"]';
+    this.no_mp_placeholder_normal_text = '[data-testid="customer-infographic__text__no-mp-placeholder-normal-text"]';
     this.tambah_toko_online_button = '[data-testid="customer-infographic__button__add-marketplace-connection"]';
     // popup marketplace connection
     this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__icon__close"]';
