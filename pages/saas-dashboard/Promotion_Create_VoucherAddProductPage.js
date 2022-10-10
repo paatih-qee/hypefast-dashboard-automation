@@ -9,6 +9,10 @@ constructor(page) {
     this.tambah_produk_button = '[data-testid="create-promotion__button__add-product"]';
     this.cari_nama_produk_field = '[data-testid="create-promotion__field__search-product-name"]';
     this.tambah_produk_dalam_promosi_button = '[data-testid="create-promotion__button__add-product-in-promotion"]';
+    //creation progress step
+    this.isi_informasi_promosi_stepper = '[data-testid="create-promotion__text__promotion-progress__step-1"]'
+    this.tambahkan_produk_stepper = '[data-testid="create-promotion__text__promotion-progress__step-2"]';
+    this.pratinjau_stepper = '[data-testid="create-promotion__text__promotion-progress__step-3"]';
     // Popup pilih produk
     this.popup_pilih_produk_header_text = '[data-testid="create-promotion-add-product-popup__text__header"]';
     this.popup_cari_nama_produk_field = '[data-testid="create-promotion-add-product-popup__field__search-product-name"]';
@@ -30,10 +34,9 @@ constructor(page) {
     this.product_list_delete_button = '[data-testid="create-promotion-add-product__button__delete-list"]';
     this.previous_arrow = '[data-testid="create-promotion__arrow__previous"]';
     this.next_arrow = '[data-testid="create-promotion__arrow__next"]';
-    this.lanjutkan_btn = '[data-testid="create-promotion-add-product__button__continue"]';
+    this.lanjutkan_btn = '[data-testid="create-promotion__button__continue"]';
     this.keluar_dan_simpan_sebagai_draft_button = '[data-testid="create-promotion__button__save-as-draft"]';
     this.snackbar_error_empty_stock = '[data-testid="create-voucher-add-product__snackbar__empty-stock-error"]'
-    this.isi_informasi_promosi_stepper = '[data-testid="create-voucher-add-product__stepper__fill-in-promotion-information"]'
     this.popup_draft_confirmation_lihat_daftar_promosi_button = '[data-testid="create-promotion-draft-confirmation__button__see-list-promotion"]'
 }
 
