@@ -5,11 +5,11 @@ class DiscountPreviewPage {
 constructor(page) {
     this.page = page;
     //header
-    this.header_pratinjau_txt = '[data-testid="create-discount-preview__text__header"]';
+    this.header_pratinjau_txt = '[data-testid="create-promotion__text__header"]';
     //creation progress step
-    this.isi_informasi_promosi_progress_txt = '[data-testid="create-discount-preview__text__promotion-progress-information"]';
-    this.tambahkan_produk_progress_txt = '[data-testid="create-discount-preview__text__add-product-progress"]';
-    this.pratinjau_txt = '[data-testid="create-discount-preview__text__preview-progress"]';
+    this.isi_informasi_promosi_progress_txt = '[data-testid="create-promotion__text__promotion-progress__step-1"]';
+    this.tambahkan_produk_progress_txt = '[data-testid="create-promotion__text__promotion-progress__step-2"]';
+    this.pratinjau_txt = '[data-testid="create-promotion__text__promotion-progress__step-3"]';
     //basic info section
     this.rincian_dasar_title_txt = '[data-testid="create-discount-preview__text__basic-details-title"]';
     this.toko_online_txt = '[data-testid="create-discount-preview__text__online-shop"]';
@@ -39,13 +39,13 @@ constructor(page) {
     this.expanded_stok_promosi_field = '[data-testid="create-discount-preview__field__expanded-promotion-stock"]';
     this.expanded_batas_transaksi_field = '[data-testid="create-discount-preview__field__expanded-transaction-limit"]';
     //save
-    this.keluar_simpan_draft_button = '[data-testid="create-discount-preview__button__save-as-draft"]';
-    this.lanjutkan_button = '[data-testid="create-discount-preview__button__continue"]';
+    this.keluar_simpan_draft_button = '[data-testid="create-promotion__button__save-as-draft"]';
+    this.lanjutkan_button = '[data-testid="create-promotion__button__continue"]';
     //popup save
-    this.popup_create_process_title_txt = '[data-testid="create-discount-preview__text__popup-create-process-title"]';
-    this.popup_create_process_close_icon = '[data-testid="create-discount-preview__button__popup-create-process-close"]';
-    this.popup_create_process_kembali_ke_daftar_button = '[data-testid="create-discount-preview__button__popup-create-process-back-to-list"]';
-    this.popup_create_process_buat_promosi_baru_button = '[data-testid="create-discount-preview__button__create-new-promotion"]';
+    this.popup_create_process_title_txt = '[data-testid="create-promotion__text__popup-create-process-title"]';
+    this.popup_create_process_close_icon = '[data-testid="create-promotion__button__popup-create-process__close"]';
+    this.popup_create_process_kembali_ke_daftar_button = '[data-testid="create-promotion__button__popup-create-process-back-to-list"]';
+    this.popup_create_process_buat_promosi_baru_button = '[data-testid="create-promotion__button__create-new-promotion"]';
 }
     
 async previewBasicInfoProgressBar() {

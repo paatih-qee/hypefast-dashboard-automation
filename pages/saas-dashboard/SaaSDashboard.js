@@ -17,9 +17,10 @@ const {DiscountAddProductPage} = require('./Promotion_Create_DiscountAddProductP
 const {DiscountPreviewPage} = require('./Promotion_Create_DiscountPreviewPage');
 const {DetailPromotion_LaporanPage} = require('./DetailPromotion_LaporanPage');
 const {DetailPromotion_ProductUnderPromotionPage} = require('./DetailPromotion_ProductUnderPromotionPage');
-const { MarketplaceConnectionPage } = require('./Marketplace_ConnectionPage');
-const { MainDashboardPage } = require('./MainDashboardPage');
-const { CustomerInfographicPage } = require('./CustomerInfographicPage');
+const {MarketplaceConnectionPage} = require('./Marketplace_ConnectionPage');
+const {MainDashboardPage} = require('./MainDashboardPage');
+const {CustomerInfographicPage} = require('./CustomerInfographicPage');
+const {ProductListPage} = require('./ProductListPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -46,6 +47,7 @@ constructor(page) {
     this.marketplaceConnection = new MarketplaceConnectionPage(this.page);
     this.mainDashboard = new MainDashboardPage(this.page);
     this.customerInfographic = new CustomerInfographicPage(this.page);
+    this.productList = new ProductListPage(this.page);
 }
 
 getLandingPage(){
@@ -136,5 +138,8 @@ getCustomerInfographicPage(){
     return this.customerInfographic;
 }
 
+getProductListPage(){
+    return this.productList;
+}
 }
 module.exports = {SaaSDashboard}

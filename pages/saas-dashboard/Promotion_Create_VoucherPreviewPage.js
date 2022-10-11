@@ -5,12 +5,12 @@ class VoucherPreviewPage {
 constructor(page) {
     this.page = page;
     //locators
-    this.header_pratinjau_txt = '[data-testid="create-voucher-preview__text__header"]';
-    this.toko_online_txt = '[data-testid="create-voucher-preview__text__online-shop"]';
+    this.header_pratinjau_txt = '[data-testid="create-promotion__text__header"]';
+    this.toko_online_txt = '[data-testid="create-promotion-preview__text__online-shop"]';
     this.nama_voucher_txt = '[data-testid="create-voucher-preview__text__voucher-name"]';
-    this.waktu_mulai_txt = '[data-testid="create-voucher-preview__text__start-time"]';
-    this.waktu_berakhir_txt = '[data-testid="create-voucher-preview__text__end-time"]';
-    this.tipe_promosi_txt = '[data-testid="create-voucher-preview__text__promotion-type"]';
+    this.waktu_mulai_txt = '[data-testid="create-promotion-preview__text__start-time"]';
+    this.waktu_berakhir_txt = '[data-testid="create-promotion-preview__text__end-time"]';
+    this.tipe_promosi_txt = '[data-testid="create-promotion-preview__text__promotion-type"]';
     this.kode_voucher_txt = '[data-testid="create-voucher-preview__text__voucher-code"]';
     this.pengaturan_tampilan_voucher_txt = '[data-testid="create-voucher-preview__text__setting-display-voucher"]';
     this.pengaturan_tampilan_voucher_value_shopee_live= '[data-testid="create-voucher-preview__text__voucher-display-settings-value-shopee-live"]';
@@ -23,19 +23,19 @@ constructor(page) {
     this.persentase_diskon_txt = '[data-testid="create-voucher-preview__text__discount-percentage"]';
     this.minimum_pembelian_txt = '[data-testid="create-voucher-preview__text__minimum-basket-price"]';
     this.kuota_maksimal_txt = '[data-testid="create-voucher-preview__text__usage-quantity"]';
-    this.cari_nama_produk_field = '[data-testid="create-voucher-preview__field__search-product-name"]';
-    this.product_list_nama_produk_txt = '[data-testid="create-voucher-preview__text__product_name-list"]';
-    this.product_list_harga_produk_txt = '[data-testid="create-voucher-preview__text__product_price-list"]';
-    this.product_list_jumlah_stok_txt = '[data-testid="create-voucher-preview__text__total-stock-list"]';
-    this.product_list_varian_txt = '[data-testid="create-voucher-preview__text__variant-list"]';
-    this.previous_arrow = '[data-testid="create-voucher-preview__arrow__previous"]';
-    this.next_arrow = '[data-testid="create-voucher-preview__arrow__next"]';
-    this.lanjutkan_button = '[data-testid="create-voucher-preview__button__continue"]';
-    this.keluar_dan_simpan_sebagai_draft_button = '[data-testid="create-voucher-preview__button__save-as-draft"]';
+    this.cari_nama_produk_field = '[data-testid="create-promotion__field__search-product-name"]';
+    this.product_list_nama_produk_txt = '[data-testid="create-promotion__text__product_name-list"]';
+    this.product_list_harga_produk_txt = '[data-testid="create-promotion__text__product_price-list"]';
+    this.product_list_jumlah_stok_txt = '[data-testid="create-promotion__text__total-stock-list"]';
+    this.product_list_varian_txt = '[data-testid="create-promotion__text__variant-list"]';
+    this.previous_arrow = '[data-testid="create-promotion__arrow__previous"]';
+    this.next_arrow = '[data-testid="create-promotion__arrow__next"]';
+    this.buat_promosi_button = '[data-testid="create-promotion__button__create-promotion"]';
+    this.keluar_dan_simpan_sebagai_draft_button = '[data-testid="create-promotion__button__save-as-draft"]';
     // Popup your new promotion is being processed
-    this.popup_promosi_barumu_sedang_diproses_txt = '[data-testid="create-voucher-preview__text__header-popup"]';
-    this.popup_kembali_ke_daftar_promosi_button = '[data-testid="create-voucher-preview__button__back_to_promotion_list-popup"]';
-    this.popup_buat_promosi_baru_button = '[data-testid="create-voucher-preview__button__create-new-promotion-popup"]';
+    this.popup_promosi_barumu_sedang_diproses_txt = '[data-testid="create-promotion__text__popup-create-process-title"]';
+    this.popup_kembali_ke_daftar_promosi_button = '[data-testid="create-promotion__button__popup-create-process-back-to-list"]';
+    this.popup_buat_promosi_baru_button = '[data-testid="create-promotion__button__create-new-promotion"]';
     this.snackbar_voucher_code_telah_digunakan_error = '[data-testid="create-voucher-preview__snackbar__voucher_code_already_exist_error"]';
 }
 

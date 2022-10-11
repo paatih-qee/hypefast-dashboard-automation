@@ -5,8 +5,10 @@ class VoucherBasicInfoPage {
 constructor(page) {
     this.page = page;
     //locators
-    this.header_buat_voucher_toko_baru_txt = '[data-testid="create-voucher-basic-info__text__header"]';
-    this.isi_informasi_promosi_txt_link = '[data-testid="create-voucher-basic-info__text__isi-informasi-promosi"]';
+    this.header_buat_voucher_toko_baru_txt = '[data-testid="create-promotion__text__header"]';
+    this.isi_informasi_promosi_txt_link = '[data-testid="create-promotion__text__promotion-progress__step-1"]';
+    this.tambahkan_produk_progress_txt = '[data-testid="create-promotion__text__promotion-progress__step-2"]';
+    this.pratinjau_progress_txt = '[data-testid="create-promotion__text__promotion-progress__step-3"]';
     // Dropdown list toko online
     this.toko_online_dropdown = '[data-testid="create-voucher-basic-info__dropdown__online-shop"]';
     this.shopee_dropdownlist = '[data-testid="create-voucher-basic-info__dropdown-list__shopee"]';
@@ -31,9 +33,9 @@ constructor(page) {
     this.jumlah_diskon_maksimum_field = '[data-testid="create-voucher-basic-info__field__maximum-discount-amount"]';
     this.minimum_pembelian_field = '[data-testid="create-voucher-basic-info__field__minimum-basket-price"]';
     this.maksimal_pemakaian_voucher_field = '[data-testid="create-voucher-basic-info__field__usage-quantity"]';
-    this.lanjutkan_btn = '[data-testid="create-voucher-basic-info__button__continue"]';
-    this.keluar_dan_simpan_sebagai_draft_btn = '[data-testid="create-voucher-basic-info__button__save-as-draft"]';
-    this.popup_draft_confirmation_lihat_daftar_promosi_button = '[data-testid="create-voucher-basic-info-draft-confirmation__button__see-list-promotion"]'
+    this.lanjutkan_btn = '[data-testid="create-promotion__button__continue"]';
+    this.keluar_dan_simpan_sebagai_draft_btn = '[data-testid="create-promotion__button__save-as-draft"]';
+    this.popup_draft_confirmation_lihat_daftar_promosi_button = '[data-testid="create-promotion-draft-confirmation__button__see-list-promotion"]'
     // Error field
     this.toko_online_field_error = '[data-testid="create-voucher-basic-info__field__online-shop__error"]';
     this.nama_voucher_field_error = '[data-testid="create-voucher-basic-info__field__voucher-name__error"]';
@@ -364,7 +366,7 @@ async createShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
-    https://bitbucket.org/hypefast-tech/hypefast-dashboard-automation/src/master/pages/saas-dashboard/PromotionPage.js
+    await this.page.waitForTimeout(3000);
     shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
     // Input pengaturan reward
