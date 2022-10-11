@@ -366,7 +366,7 @@ async createShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
-    https://bitbucket.org/hypefast-tech/hypefast-dashboard-automation/src/master/pages/saas-dashboard/PromotionPage.js
+    await this.page.waitForTimeout(3000);
     shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
     // Input pengaturan reward

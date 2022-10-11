@@ -15,6 +15,7 @@ constructor(page) {
     this.daftar_produk_submenu = '[data-testid="home__submenu__product-list"]:visible';
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
+    this.infografis_pembeli_menu = '[data-testid="home__menu__customer_infographic"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -497,6 +498,17 @@ async verifyLearnPromotionLink() {
     await expect(this.page.locator(this.ingin_tahu_lebih_banyak_promosi_notification_bar_text)).toBeVisible();
     await this.page.click(this.ingin_tahu_lebih_banyak_promosi_klik_disini_link);
     await expect(this.page).toHaveURL(/.*\/learn-promotion/);
+}
+
+async customerInfographicMenuHidden() {
+    await expect(this.page.locator(this.infografis_pembeli_menu)).not.toBeVisible();
+}
+
+async clickCustomerInfographiceMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to promosi saya
+    await this.page.click(this.infografis_pembeli_menu);
 }
 
 async setDate(date) {
