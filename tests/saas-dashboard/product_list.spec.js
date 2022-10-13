@@ -108,6 +108,3 @@ test.skip('Search and view detail on grouped product shopee and tokopedia with n
     await productList.viewDetailGroupedProductwithNoVariant(shopee_product);
     await productList.viewDetailGroupedProductwithNoVariant(tokped_product);
 });
-
-
-
