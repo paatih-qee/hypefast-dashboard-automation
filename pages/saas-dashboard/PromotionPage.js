@@ -68,7 +68,7 @@ constructor(page) {
     // Sync Product Information
     this.default_notification_sync_product_title = '[data-testid="promotion__text__notification-bar-sync-product-title"]';
     this.default_notification_sync_product_content = '[data-testid="promotion__text__notification-bar-sync-product-content"]';
-    this.default_notification_last_sync_product_text_info = '[data-testid="promotion__text__last-sync-product-info"]';
+    this.notification_last_sync_product_text_info = '[data-testid="promotion__text__last-sync-product-info"]';
 }
 
 async clickCreateNewPromotionButton() {
@@ -396,6 +396,32 @@ async verifyPopupNoAddMarketplaceConnection(){
     await expect(this.page.locator(this.popup_marketplace_connection_title)).not.toBeVisible();
 }
 
+// -- redirection from master data product -- //
+async validateNotificationBarProductDataSync(){
+    const title = 'Perlu sinkronisasi produk ke toko online';
+    const desc = 'Harap pastikan data master produk telah dilakukan sinkronisasi dengan toko online sebelum memulai pembuatan promosi.';
+    // validate default notification bar
+    await expect(this.page.locator(this.default_notification_sync_product_title)).toHaveText(title);
+    await expect(this.page.locator(this.default_notification_sync_product_content)).toHaveText(desc);
+}
+
+async validateLastSyncLessThanOneHourAgo(){
+    const message = 'Kamu telah update produk kurang dari 1 jam yang lalu.';
+    await expect(this.page.locator(this.notification_last_sync_product_text_info)).toHaveText(message);
+}
+
+async validateLastSyncLessThanOneDayAgo(){
+    const lastSyncInfo = await this.notification_last_sync_product_text_info.textContent();
+    await expect(lastSyncInfo).toContainText('Kamu telah update produk')
+    await expect(lastSyncInfo).toContainText('jam')
+    await expect(lastSyncInfo).toContainText('menit yang lalu.')
+}
+
+async validateLastSyncMoreThanOneDayAgo(){
+    const lastSyncInfo = await this.notification_last_sync_product_text_info.textContent();
+    await expect(lastSyncInfo).toContainText('Kamu telah update produk')
+    await expect(lastSyncInfo).toContainText('hari')
+    await expect(lastSyncInfo).toContainText('jam yang lalu.')}
 }
 
 module.exports = {PromotionPage};
