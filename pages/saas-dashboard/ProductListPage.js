@@ -9,6 +9,7 @@ constructor(page) {
     this.product_list_subtitle = '[data-testid="product-list__text__subtitle"]';
     // filter product list section
     this.toko_online_dropdown = '[data-testid="product-list__dropdown__online-shop"]';
+    this.toko_online_semua_dropdown_list = '[data-testid="product-list__dropdownlist__all-online-shop"]';
     this.toko_online_shopee_dropdown_list = '[data-testid="product-list__dropdownlist__shopee-online-shop"]';
     this.toko_online_tokopedia_dropdown_list = '[data-testid="product-list__dropdownlist__tokopedia-online-shop"]';
     this.jumlah_stok_minimal_field = '[data-testid="create-discount-basic-info__field__minimum-stock"]';
@@ -155,6 +156,7 @@ async verifyProductListPage(){
 }
 
 async validateTotalProduct(total){
+    total = total.toString();
     await expect(this.page.locator(this.total_product_label)).toHaveText('Total Produk');
     await expect(this.page.locator(this.total_product_value)).toHaveText(total);
 }
@@ -183,6 +185,89 @@ async searchByProductName(product_name){
     await this.page.click(this.searchbox_field);
     await this.page.fill(this.searchbox_field, product_name);
     await this.page.locator(this.search_field).press('Enter');
+}
+
+async filterByMarketplace(marketplace){
+    // select marketplaces filter
+    await this.page.click(this.toko_online_dropdown);
+    if (marketplace.toLowerCase() == 'semua'){
+        await this.page.click(this.toko_online_semua_dropdown_list);
+
+    } else if (marketplace.toLowerCase() == 'shopee'){
+        await this.page.click(this.toko_online_shopee_dropdown_list);
+    } else if (marketplace.toLowerCase() == 'tokopedia'){
+        await this.page.click(this.toko_online_tokopedia_dropdown_list);
+    } else {
+        console.error('your keyword is invalid, please input "shopee", "tokopedia" or "semua"')
+    }
+    // click apply button
+    await this.page.click(this.terapkan_button);
+}
+
+async filterByMinimumStock(min_stock){
+    // input minimum stock
+    await this.page.click(this.jumlah_stok_minimal_field);
+    await this.page.fill(this.jumlah_stok_minimal_field, min_stock);
+    await this.page.locator(this.jumlah_stok_minimal_field).press('Enter');
+    // click apply button
+    await this.page.click(this.terapkan_button);
+}
+
+async filterByMaximumStock(max_stock){
+    // input minimum stock
+    await this.page.click(this.jumlah_stok_maksimal_field);
+    await this.page.fill(this.jumlah_stok_maksimal_field, max_stock);
+    await this.page.locator(this.jumlah_stok_maksimal_field).press('Enter');
+    // click apply button
+    await this.page.click(this.terapkan_button);
+}
+
+async validateNoMarketplaceConnection(){
+    await this.validateNoProductData();
+    await expect(this.page.locator(this.toko_online_tersinkronisasi_text)).toHaveText('Toko Online Tersinkronisasi (0):');
+}
+
+async validateNoProductData(){
+    const desc = 'Sinkronisasi ke toko online atau tambah produk untuk menampilkan produkmu.'
+    await this.verifyProductListPage();
+    await this.validateTotalProduct(0);
+    await expect(this.page.locator(this.placeholder_no_product_title)).toHaveText('Belum ada produk');
+    await expect(this.page.locator(this.placeholder_no_product_desc)).toHaveText(desc);
+    await expect(this.page.locator(this.syncronize_product_data_button)).toBeEnabled();
+}
+
+async clickSyncronizeProductDataLink(){
+    await expect(this.page.locator(this.update_sync_product_data_link)).toBeEnabled();
+    await this.page.click(this.update_sync_product_data_link);
+}
+
+async clickSyncronizeProductDataButton(){
+    // only appears when have no product data
+    await expect(this.page.locator(this.syncronize_product_data_button)).toBeEnabled();
+    await this.page.click(this.syncronize_product_data_button);
+}
+
+async validateSyncProductInProgress(){
+    const title = 'Proses sinkronisasi data sedang berlangsung.'
+    const desc = 'Data masih bisa bertambah. Harap lakukan refresh halaman berkala untuk meng-update daftar produk.'
+    // validate sync product data link is disable
+    await expect(this.page.locator(this.update_sync_product_data_link)).toBeDisabled();
+    // validate warning notification bar
+    await expect(this.page.locator(this.terakir_sinkronisasi_date)).toHaveText('-');
+    await expect(this.page.locator(this.warning_notification_sync_product_title)).toHaveText(title);
+    await expect(this.page.locator(this.warning_notification_sync_product_message)).toHaveText(desc);
+    await this.page.waitForTimeout(10000);
+}
+
+async validateSyncProductFinished(){
+    const title = 'Proses sinkronisasi data sudah selesai!.'
+    const desc = 'Produk dengan nama atau kode SKU yang sama dari toko online berbeda akan ditampilkan dalam satu grup. Pastikan stok sama dengan stok fisik.'
+    // validate sync product data link is enable
+    await expect(this.page.locator(this.update_sync_product_data_link)).toBeEnabled();
+    // validate success notification bar
+    await expect(this.page.locator(this.terakir_sinkronisasi_date)).not.toHaveText('-');
+    await expect(this.page.locator(this.success_notification_sync_product_title)).toHaveText(title);
+    await expect(this.page.locator(this.success_notification_sync_product_message)).toHaveText(desc);
 }
 
 async verifySingleProductwithNoVariantList(product){
@@ -463,6 +548,36 @@ async verifyDetailProductVariant(...variant){
         await expect(this.page.locator(this.popup_detail_variant_price).nth(index)).toHaveText(variant[1].price);
         await expect(this.page.locator(this.popup_detail_variant_stock).nth(index)).toHaveText(variant[1].stock);
     }
+}
+
+// popup access marketplace connection
+async verifyPopupAddMarketplaceConnectionAndAccessMarketplaceConnectionPage(){
+    const popup_content = `Untuk menambahkan inventori dan data dari toko online ke Melaka, kamu perlu melakukan koneksi toko online terlebih dahulu.`
+    // verify warning
+    await expect(this.page.locator(this.popup_marketplace_connection_close_icon)).toBeVisible();
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Perlu koneksi toko online');
+    await expect(this.page.locator(this.popup_marketplace_connection_content)).toHaveText(popup_content);
+    await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_koneksikan_toko_button)).toBeEnabled();
+    // go to marketplace connection page
+    await this.page.click(this.popup_marketplace_connection_koneksikan_toko_button);
+}
+
+async verifyPopupAddMarketplaceConnectionAndStayOnProductListPage(){
+    const popup_content = `Untuk menambahkan inventori dan data dari toko online ke Melaka, kamu perlu melakukan koneksi toko online terlebih dahulu.`
+    // verify warning
+    await expect(this.page.locator(this.popup_marketplace_connection_close_icon)).toBeVisible();
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Perlu koneksi toko online');
+    await expect(this.page.locator(this.popup_marketplace_connection_content)).toHaveText(popup_content);
+    await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_koneksikan_toko_button)).toBeEnabled();
+    // stay on promotion page
+    await this.page.click(this.popup_marketplace_connection_kembali_button);
+}
+
+async validateNoPopupMarketplaceConnection(){
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).not.toBeVisible();
 }
 }
 

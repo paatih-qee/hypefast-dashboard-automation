@@ -15,7 +15,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Valid Login as verified user SAAS Dashboard ( tags: @melaka-login @melaka-parallel)', async ({page})=>
+test('Valid Login as verified user SAAS Dashboard ( tags: @melaka-login @melaka-parallel @pr-check)', async ({page})=>
 {
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.verifyAvatar(verified_account.name);

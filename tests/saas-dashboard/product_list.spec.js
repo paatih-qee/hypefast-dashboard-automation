@@ -10,7 +10,7 @@ test.beforeEach(async({page}, testInfo)=>
     homePage = saaSDashboard.getHomePage();
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
     promotionPage = saasDashboard.getPromotionPage();
-    productList = saasDashboard.getProductListPage();
+    productListPage = saasDashboard.getProductListPage();
     await loginPage.goToLoginPage();
 });
 
@@ -22,11 +22,11 @@ test.skip('Search and view detail on product tokopedia only with variant ( tags:
     const variant2 = {name:'',sku:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToProductList();
-    await productList.validateMarketplaceConnection('tokopedia');
-    await productList.validateProductIsExist();
-    await productList.searchByProductName(product.name);
-    await productList.verifySingleProductwithVariantList(product,variant1,variant2);
-    await productList.viewDetailSingleProductwithVariant(product,variant1,variant2);
+    await productListPage.validateMarketplaceConnection('tokopedia');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(product.name);
+    await productListPage.verifySingleProductwithVariantList(product,variant1,variant2);
+    await productListPage.viewDetailSingleProductwithVariant(product,variant1,variant2);
 });
 
 test.skip('Search and view detail on product shopee only with variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
@@ -37,11 +37,11 @@ test.skip('Search and view detail on product shopee only with variant ( tags: @m
     const variant2 = {name:'',sku:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToProductList();
-    await productList.validateMarketplaceConnection('shopee');
-    await productList.validateProductIsExist();
-    await productList.searchByProductName(product.name);
-    await productList.verifySingleProductwithVariantList(product,variant1,variant2);
-    await productList.viewDetailSingleProductwithVariant(product,variant1,variant2);
+    await productListPage.validateMarketplaceConnection('shopee');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(product.name);
+    await productListPage.verifySingleProductwithVariantList(product,variant1,variant2);
+    await productListPage.viewDetailSingleProductwithVariant(product,variant1,variant2);
 });
 
 test.skip('Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
@@ -55,14 +55,14 @@ test.skip('Search and view detail on grouped product shopee and tokopedia with v
     const varian_tokped2 = {name:'',sku:''}
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToProductList();
-    await productList.validateMarketplaceConnection('shopee','tokopedia');
-    await productList.validateProductIsExist();
-    await productList.searchByProductName(shopee_product.name);
-    await productList.verifyGroupedProductwithVariantList(shopee_product, tokped_product);
-    await productList.verifyGroupedProductVariantShopee(shopee_product,varian_shopee1,varian_shopee2);
-    await productList.verifyGroupedProductVariantTokopedia(tokped_product,varian_tokped1,varian_tokped2);
-    await productList.viewDetailGroupedProductwithVariant(shopee_product,varian_shopee1,varian_shopee2);
-    await productList.viewDetailGroupedProductwithVariant(tokped_product,varian_tokped1,varian_tokped2);
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(shopee_product.name);
+    await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product);
+    await productListPage.verifyGroupedProductVariantShopee(shopee_product,varian_shopee1,varian_shopee2);
+    await productListPage.verifyGroupedProductVariantTokopedia(tokped_product,varian_tokped1,varian_tokped2);
+    await productListPage.viewDetailGroupedProductwithVariant(shopee_product,varian_shopee1,varian_shopee2);
+    await productListPage.viewDetailGroupedProductwithVariant(tokped_product,varian_tokped1,varian_tokped2);
 });
 
 test.skip('Search and view detail on product tokopedia only with no variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
@@ -71,11 +71,11 @@ test.skip('Search and view detail on product tokopedia only with no variant ( ta
     const product = {name:'',sku:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToProductList();
-    await productList.validateMarketplaceConnection('tokopedia');
-    await productList.validateProductIsExist();
-    await productList.searchByProductName(product.name);
-    await productList.verifySingleProductwithNoVariantList(product);
-    await productList.viewDetailSingleProductwithNoVariant(product);
+    await productListPage.validateMarketplaceConnection('tokopedia');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(product.name);
+    await productListPage.verifySingleProductwithNoVariantList(product);
+    await productListPage.viewDetailSingleProductwithNoVariant(product);
 });
 
 test.skip('Search and view detail on product shopee only with no variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
@@ -86,11 +86,11 @@ test.skip('Search and view detail on product shopee only with no variant ( tags:
     const variant2 = {name:'',sku:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToProductList();
-    await productList.validateMarketplaceConnection('shopee');
-    await productList.validateProductIsExist();
-    await productList.searchByProductName(product.name);
-    await productList.verifySingleProductwithNoVariantList(product);
-    await productList.viewDetailSingleProductwithNoVariant(product);
+    await productListPage.validateMarketplaceConnection('shopee');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(product.name);
+    await productListPage.verifySingleProductwithNoVariantList(product);
+    await productListPage.viewDetailSingleProductwithNoVariant(product);
 
 });
 
@@ -101,10 +101,118 @@ test.skip('Search and view detail on grouped product shopee and tokopedia with n
     const tokped_product = {name:'',sku:'', marketplace:'tokopedia'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToProductList();
-    await productList.validateMarketplaceConnection('shopee','tokopedia');
-    await productList.validateProductIsExist();
-    await productList.searchByProductName(shopee_product.name);
-    await productList.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product)
-    await productList.viewDetailGroupedProductwithNoVariant(shopee_product);
-    await productList.viewDetailGroupedProductwithNoVariant(tokped_product);
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(shopee_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product)
+    await productListPage.viewDetailGroupedProductwithNoVariant(shopee_product);
+    await productListPage.viewDetailGroupedProductwithNoVariant(tokped_product);
+});
+
+test.skip('Already connected with shopee and have no data from marketplace ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee');
+    await productListPage.filterByMarketplace('shopee');
+    await productListPage.validateNoProductData();
+});
+
+test.skip('Already connected with tokopedia and have no data from marketplace ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('tokopedia');
+    await productListPage.filterByMarketplace('tokopedia');
+    await productListPage.validateNoProductData();
+});
+
+test.skip('Already connected with shopee and tokopedia and have no data from marketplace ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
+    await productListPage.filterByMarketplace('semua');
+    await productListPage.validateNoProductData();
+});
+
+test.skip('Sync product data when already connected to shopee ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee');
+    await productListPage.clickSyncronizeProductDataLink();
+    await productListPage.validateSyncProductInProgress();
+    await productListPage.validateSyncProductFinished();
+});
+
+test.skip('Sync product data when already connected to tokopedia ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('tokopedia');
+    await productListPage.clickSyncronizeProductDataLink();
+    await productListPage.validateNoPopupMarketplaceConnection();
+    await productListPage.validateSyncProductInProgress();
+    await productListPage.validateSyncProductFinished();
+});
+
+test.skip('Sync product data when already connected to shopee and tokopedia ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
+    await productListPage.clickSyncronizeProductDataLink();
+    await productListPage.validateSyncProductInProgress();
+    await productListPage.validateSyncProductFinished();
+});
+
+test.skip('Access to Marketplace Connection form Product List Page and Check notification on Promotion List ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToProductList();
+    await productListPage.validateNoMarketplaceConnection();
+    await productListPage.verifyPopupAddMarketplaceConnectionAndStayOnProductListPage();
+    await productListPage.verifyPopupAddMarketplaceConnectionAndAccessMarketplaceConnectionPage();
+    await mpConnectionPage.verifyNoMarketplaceConnected();
+    await homePage.goToMyPromotionMenu();
+    await promotionPage.validateNotificationBarProductDataSync();
+});
+
+test.skip('Validate last sync notification on Promotion List more than 1 hour ago ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    // need to setup unsyncronized jobs to check this scenario
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await promotionPage.validateLastSyncLessThanOneDayAgo();
+});
+
+test.skip('Validate last sync notification on Promotion List more than 1 day ago ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    // need to setup unsyncronized jobs to check this scenario
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await promotionPage.validateLastSyncMoreThanOneDayAgo();
+});
+
+test.skip('Validate last sync notification on Promotion List less than 1 day ago ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
+    await productListPage.clickSyncronizeProductDataLink();
+    await productListPage.validateSyncProductInProgress();
+    await productListPage.validateSyncProductFinished();
+    await homePage.goToMyPromotionMenu();
+    await promotionPage.validateLastSyncLessThanOneHourAgo();
 });
