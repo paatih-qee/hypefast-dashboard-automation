@@ -13,7 +13,9 @@ constructor(page) {
     this.toko_online_shopee_dropdown_list = '[data-testid="product-list__dropdownlist__shopee-online-shop"]';
     this.toko_online_tokopedia_dropdown_list = '[data-testid="product-list__dropdownlist__tokopedia-online-shop"]';
     this.jumlah_stok_minimal_field = '[data-testid="create-discount-basic-info__field__minimum-stock"]';
+    this.jumlah_stok_minimal_field_error_text = '[data-testid="create-discount-basic-info__field__minimum-stock__error"]';
     this.jumlah_stok_maksimal_field = '[data-testid="create-discount-basic-info__field__maximal-stock"]';
+    this.jumlah_stok_maksimal_field_error_text = '[data-testid="create-discount-basic-info__field__maximal-stock__error"]';
     this.atur_ulang_filter_base_button = '[data-testid="product-list__button__reset-filter"]';
     this.terapkan_button = '[data-testid="product-list__button__apply"]';
     // product list section
@@ -87,6 +89,9 @@ constructor(page) {
     this.grouped_product_tokped_varian_sku = '[data-testid="product-list__text__grouped-product-tokopedia-variant-sku"]';
     this.grouped_product_tokped_varian_price = '[data-testid="product-list__text__grouped-product-tokopedia-variant-price]';
     this.grouped_product_tokped_varian_stock = '[data-testid="product-list__text__grouped-product-tokopedia-variant-stock"]';
+    // when seacrh and no data found
+    this.search_filter_not_found_title = '[data-testid="product-list__text__product-not-found__title"]';
+    this.search_filter_not_found_desc = '[data-testid="product-list__text__product-not-found__description"]';
     // Popup Sinkronisasi Data Toko Online Confirmation
     this.popup_sync_product_confirmation_close_icon = '[data-testid="product-list-sync-popup__icon__close"]';
     this.popup_sync_product_confirmation_title = '[data-testid="product-list-sync-popup__text__title"]';
@@ -182,6 +187,10 @@ async validateMarketplaceConnection(...marketplace){
 }
 
 async searchByProductName(product_name){
+    // clear search
+    await this.page.click(this.searchbox_field);
+    await this.page.fill(this.searchbox_field, '');
+    //search
     await this.page.click(this.searchbox_field);
     await this.page.fill(this.searchbox_field, product_name);
     await this.page.locator(this.search_field).press('Enter');
@@ -214,12 +223,35 @@ async filterByMinimumStock(min_stock){
 }
 
 async filterByMaximumStock(max_stock){
-    // input minimum stock
+    // input maximum stock
     await this.page.click(this.jumlah_stok_maksimal_field);
     await this.page.fill(this.jumlah_stok_maksimal_field, max_stock);
     await this.page.locator(this.jumlah_stok_maksimal_field).press('Enter');
     // click apply button
     await this.page.click(this.terapkan_button);
+}
+
+async filterByInvalidStockRange(min_stock, max_stock){
+    // input minimum stock
+    await this.page.click(this.jumlah_stok_minimal_field);
+    await this.page.fill(this.jumlah_stok_minimal_field, max_stock);
+    await this.page.locator(this.jumlah_stok_minimal_field).press('Enter');
+    // input maximum stock
+    await this.page.click(this.jumlah_stok_maksimal_field);
+    await this.page.fill(this.jumlah_stok_maksimal_field, min_stock);
+    await this.page.locator(this.jumlah_stok_maksimal_field).press('Enter');
+    await expect(this.page.locator(this.jumlah_stok_maksimal_field_error_text)).toHaveText('Harus lebih dari min. stok.');
+}
+
+async clickAturUlangFilter(){
+    await expect(this.page.locator(this.this.atur_ulang_filter_base_button)).toBeEnabled();
+    await this.page.click(this.this.atur_ulang_filter_base_button);
+}
+
+async validateProductNotFound(){
+    await this.page.waitForSelector(this.search_filter_not_found_title);
+    await expect(this.page.locator(this.search_filter_not_found_title)).toHaveText('Maaf, tidak ada hasil sesuai filter.');
+    await expect(this.page.locator(this.search_filter_not_found_desc)).toHaveText('Ubah filtermu untuk menampilkan data.');
 }
 
 async validateNoMarketplaceConnection(){
@@ -236,6 +268,15 @@ async validateNoProductData(){
     await expect(this.page.locator(this.syncronize_product_data_button)).toBeEnabled();
 }
 
+async validateProductListPageForUnverifiedUser(){
+    const desc = 'Sinkronisasi ke toko online atau tambah produk untuk menampilkan produkmu.'
+    await this.verifyProductListPage();
+    await this.validateTotalProduct(0);
+    await expect(this.page.locator(this.placeholder_no_product_title)).toHaveText('Belum ada produk');
+    await expect(this.page.locator(this.placeholder_no_product_desc)).toHaveText(desc);
+    await expect(this.page.locator(this.syncronize_product_data_button)).toBeDisabled();
+}
+
 async clickSyncronizeProductDataLink(){
     await expect(this.page.locator(this.update_sync_product_data_link)).toBeEnabled();
     await this.page.click(this.update_sync_product_data_link);
@@ -245,6 +286,11 @@ async clickSyncronizeProductDataButton(){
     // only appears when have no product data
     await expect(this.page.locator(this.syncronize_product_data_button)).toBeEnabled();
     await this.page.click(this.syncronize_product_data_button);
+}
+
+async validateSyncronizeProductDataLinkIsDisabled(){
+    await expect(this.page.locator(this.update_sync_product_data_link)).toBeDisabled();
+    await this.page.click(this.update_sync_product_data_link);
 }
 
 async validateSyncProductInProgress(){
