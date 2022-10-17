@@ -28,7 +28,7 @@ constructor(page) {
     this.promotion_type = '[data-testid="email__text__promotion-type"]';
     this.promotion_name = '[data-testid="email__text__promotion-name"]';
     this.promotion_status = '[data-testid="email__text__promotion-status"]';
-    this.product_detail_button = '[data-testid="email__button__product-detail"]';
+    this.product_detail_button = '[data-testid="email__button__see-promotion"]';
     // Marketplace Connection - email notif to admin
     this.marketplace_connection_email_message= '[data-testid="email__text__email-message"]';
     this.marketplace_connection_user_id= '[data-testid="email__text__user-id"]';
