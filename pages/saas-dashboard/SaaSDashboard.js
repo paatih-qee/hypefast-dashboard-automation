@@ -21,6 +21,8 @@ const {MarketplaceConnectionPage} = require('./Marketplace_ConnectionPage');
 const {MainDashboardPage} = require('./MainDashboardPage');
 const {CustomerInfographicPage} = require('./CustomerInfographicPage');
 const {ProductListPage} = require('./ProductListPage');
+const {EventsListPage} = require('./Events_ListPage');
+const {EventsDetailsPage} = require('./Events_DetailsPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -48,6 +50,8 @@ constructor(page) {
     this.mainDashboard = new MainDashboardPage(this.page);
     this.customerInfographic = new CustomerInfographicPage(this.page);
     this.productList = new ProductListPage(this.page);
+    this.eventList = new EventsListPage(this.page);
+    this.detailEvents = new EventsDetailsPage(this.page);
 }
 
 getLandingPage(){
@@ -140,6 +144,14 @@ getCustomerInfographicPage(){
 
 getProductListPage(){
     return this.productList;
+}
+
+getEventListPage(){
+    return this.eventList;
+}
+
+getDetailEventPage(){
+    return this.detailEvents;
 }
 }
 module.exports = {SaaSDashboard}

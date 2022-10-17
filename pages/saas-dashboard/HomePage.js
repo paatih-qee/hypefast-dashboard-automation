@@ -16,12 +16,13 @@ constructor(page) {
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.infografis_pembeli_menu = '[data-testid="home__menu__customer_infographic"]:visible'
+    this.daftar_webinar_menu = '[data-testid="home__menu__events-list"]:visible'
+    this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
     this.koneksi_toko_online_from_akunku_menu = '[data-testid="home__dropdown-menu__marketplace-connection"]';
     this.keluar_from_akunku_menu = '[data-testid="home__dropdown-menu__keluar"]';
-
     // -- Laporan page filter -- //
     this.laporan_title = '[data-testid="main-dashboard__text__title"]';
     this.laporan_subtitle = '[data-testid="main-dashboard__text__subtitle"]';
@@ -509,6 +510,20 @@ async clickCustomerInfographiceMenu() {
     await this.checkMobileView();
     // Go to promosi saya
     await this.page.click(this.infografis_pembeli_menu);
+}
+
+async clickDaftarWebinarMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to promosi saya
+    await this.page.click(this.daftar_webinar_menu);
+}
+
+async clickPusatBantuanMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to promosi saya
+    await this.page.click(this.pusat_bantuan_menu);
 }
 
 async setDate(date) {

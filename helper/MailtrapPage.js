@@ -35,6 +35,19 @@ constructor(page) {
     this.marketplace_connection_toko_online = '[data-testid="email__text__marketplace-name"]';
     this.marketplace_connection_waktu_permintaan = '[data-testid="email__text__request-datetime"]';
     this.marketplace_connection_shop_url= '[data-testid="email__text__shop_url"]';
+    // Success Participate Events
+    this.details_events_email_title = '[data-testid="email__text__events-title"]';
+    this.details_events_banner_img = '[data-testid="email__img__events-banner"]';
+    this.details_events_title = '[data-testid="email__text__events-title"]';
+    this.details_events_description_title = '[data-testid="email__text__events-description__title"]';
+    this.details_events_description = '[data-testid="email__text__events-description"]';
+    this.details_events_location_title = '[data-testid="email__text__events-location__title"]';
+    this.details_events_zoom_link = '[data-testid="email__text-link__events-zoom-link"]';
+    this.details_events_datetime_title = '[data-testid="email__text__events-datetime__title"]';
+    this.details_events_date = '[data-testid="email__text__events-date"]';
+    this.details_events_time = '[data-testid="email__text__events-time"]';
+    this.details_events_add_to_calendar_button = '[data-testid="email__button__add-events-to-calendar"]';
+    this.details_events_share_link = '[data-testid="email__text-link__share-events"]';
 }
 
 async loginToMailtrap() {

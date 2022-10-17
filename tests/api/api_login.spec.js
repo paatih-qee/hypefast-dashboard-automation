@@ -1,5 +1,5 @@
 const {test, expect, request} = require('@playwright/test');
-const {SaasAPIBase} = require('./../../utils/api-utils/SaasAPIBase');
+const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 
 test.beforeAll(async()=>
 {

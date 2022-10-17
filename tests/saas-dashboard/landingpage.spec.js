@@ -19,13 +19,13 @@ test('Landingpage - Verify click home text link on header ( tags: @melaka-landin
 
 test('Landingpage - Verify click join our event text link from edukasi dropdown list on header ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
-    await landingPage.goToJoinEventPageFromEdukasiDroplist();
+    await landingPage.goToEventPageFromEdukasiDroplist();
     // wait join our event page file for assert already move to event page after click join our event text link from dropdown list edukasi
 });
 
 test('Landingpage - Verify click learning centre text link from edukasi dropdown list on header ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
-    await landingPage.goToLearningCentrePageFromEdukasiDroplist();
+    await landingPage.goToSellerAcademyPageFromEdukasiDroplist();
     // wait learning centre page file for assert already move to event page after click learning central text link from dropdown list edukasi
 });
 
@@ -113,7 +113,7 @@ test('Landingpage - Verify click join our event text link on footer ( tags: @mel
 
 test('Landingpage - Verify click learning centre text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
-    await landingPage.goToLearningCenterPage();
+    await landingPage.goToSellerAcademyPage();
     // wait learning centre page file for assert already move to event page after click learning central text link from footer
 });
 
