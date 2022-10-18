@@ -1,5 +1,6 @@
 const { expect } = require("@playwright/test");
 const {LoginPage} = require('./../pages/saas-dashboard/LoginPage');
+const dateFormater = require('./../../helper/dateFormater');
 
 class MailtrapPage {
 
@@ -47,7 +48,7 @@ constructor(page) {
     this.details_events_date = '[data-testid="email__text__events-date"]';
     this.details_events_time = '[data-testid="email__text__events-time"]';
     this.details_events_add_to_calendar_button = '[data-testid="email__button__add-events-to-calendar"]';
-    this.details_events_share_link = '[data-testid="email__text-link__share-events"]';
+    this.details_events_detail_link = '[data-testid="email__text-link__detail-events"]';
 }
 
 async loginToMailtrap() {
@@ -137,5 +138,41 @@ async verifyNewEmail(email) {
     await newPage.waitForLoadState();
     await newPage.close();
 }
+
+async verifyParticipateEvents(subject_email,events) {
+    var start_time = dateFormater.formatTime(data_events.start_time);
+    var end_time = dateFormater.formatTime(data_events.end_time);
+    var date = dateFormater.formatDate(data_events.start_time);
+    var time = start_time + ' - ' + end_time;
+    // open email
+    await this.loginToMailtrap();
+    await this.searchEmailonInbox(subject_email);
+    await this.page.waitForSelector(this.message_list);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    //verify success participating events email contents
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_email_title)).toHaveText('Selamat! Kamu telah terdaftar sebagai peserta.');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_banner_img)).toBeVisible();
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_title)).toHaveText(await events.title);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_description_title)).toHaveText('Tentang Webinar');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_description)).toHaveText(await events.description);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_location_title)).toHaveText('Lokasi');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_zoom_link)).toHaveText('Zoom Link: ' + events.link);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_datetime_title)).toHaveText('Tanggal & Waktu');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_date)).toHaveText(date);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_time )).toHaveText(time);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_add_to_calendar_button)).toBeEnabled();
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_detail_link)).toBeVisible();
+}
+async addToCalendarFromEmail(){
+    await this.page.click(this.details_events_add_to_calendar_button);
+    await expect(this.page).toHaveURL(/.*\/calendar/);
+}
+
+async openDetailsEventFromEmail(){
+    await this.page.click(this.details_events_add_to_calendar_button);
+    await expect(this.page).toHaveURL(/.*\/calendar/);
+}
+
 }
 module.exports = {MailtrapPage};

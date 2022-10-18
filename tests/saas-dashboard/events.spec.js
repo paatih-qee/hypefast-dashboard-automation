@@ -27,6 +27,7 @@ test.beforeEach(async({page}, testInfo)=>
     eventListPage = saaSDashboard.getEventListPage();
     detailEventPage = saaSDashboard.getDetailEventPage();
     landingPage = SaasDashboard.getLandingPage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
 });
 
 test.skip('View no event in list as a Guest User ( tags: @melaka-events @melaka-jobs)', async ({page})=>
@@ -188,6 +189,29 @@ test.skip('Participate to an Events as an Unregistered User ( tags: @melaka-even
     await detailEventPage.registerToParticipatingEvents(user);
     await detailEventPage.validateSnackbarSuccessParticipating();
     await detailEventPage.validateEventDetailsAsParticipant(data_events[0]);
+});
+
+test.skip('Receive email notification when success participate an events( tags: @melaka-events @melaka-jobs)', async ({page})=>
+{
+    const data_events = await api.getEventsLists(cookies,'ongoing');
+    const subject_email = 'Pendaftaran webinar berhasil!'
+    await mailtrapPage.verifyParticipateEvents(subject_email,data_events);
+});
+
+test.skip('Add to calendar from email notification ( tags: @melaka-events @melaka-jobs)', async ({page})=>
+{
+    const data_events = await api.getEventsLists(cookies,'ongoing');
+    const subject_email = 'Pendaftaran webinar berhasil!'
+    await mailtrapPage.verifyParticipateEvents(subject_email,data_events);
+    await mailtrapPage.addToCalendarFromEmail();
+});
+
+test.skip('Open detail events from email notification ( tags: @melaka-events @melaka-jobs)', async ({page})=>
+{
+    const data_events = await api.getEventsLists(cookies,'ongoing');
+    const subject_email = 'Pendaftaran webinar berhasil!'
+    await mailtrapPage.verifyParticipateEvents(subject_email,data_events);
+    await mailtrapPage.openDetailsEventFromEmail();
 });
 
 test.skip('Share via WhatsApp as a Guest User ( tags: @melaka-events @melaka-jobs)', async ({page})=>
