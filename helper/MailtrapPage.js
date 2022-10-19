@@ -1,6 +1,6 @@
 const { expect } = require("@playwright/test");
 const {LoginPage} = require('./../pages/saas-dashboard/LoginPage');
-const dateFormater = require('./../../helper/dateFormater');
+const dateFormater = require('./dateFormater');
 
 class MailtrapPage {
 
