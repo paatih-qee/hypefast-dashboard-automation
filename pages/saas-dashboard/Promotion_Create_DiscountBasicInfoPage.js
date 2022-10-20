@@ -17,10 +17,12 @@ constructor(page) {
     this.periode_promosi_txt = '[data-testid="create-discount-basic-info__text__promotion-period"]';
     this.nama_promosi_diskon_field = '[data-testid="create-discount-basic-info__field__promotion-discount-name"]';
     this.toko_online_dropdown = '[data-testid="create-discount-basic-info__dropdown__online-shop-name"]';
-    this.tokopedia_checklist = '[data-testid="create-discount-basic-info__checklist__tokopedia"]';
-    this.shopee_checklist = '[data-testid="create-discount-basic-info__checklist__shopee"]';
-    this.waktu_mulai_field = '[data-testid="create-discount-basic-info__datepicker__start-time"]';
-    this.waktu_berakhir_field = '[data-testid="create-discount-basic-info__datepicker__end-time"]';
+    this.tokopedia_checklist = '[data-testid="create-voucher-basic-info__dropdown-list__tokopedia"]';
+    this.shopee_checklist = '[data-testid="create-ucher-basic-info__dropdown-list__shopee"]';
+    //this.waktu_mulai_field = '[data-testid="create-discount-basic-info__datepicker__start-time"]';
+    this.waktu_mulai_field = '[id="create-discount-basic-info__datepicker__start-time"]';
+    //this.waktu_berakhir_field = '[data-testid="create-discount-basic-info__datepicker__end-time"]';
+    this.waktu_berakhir_field = '[id="create-discount-basic-info__datepicker__end-time"]';
     //locator untuk tanggal dan waktu di date picker
     //error
     this.pilih_toko_online_error_message = '[data-testid="create-discount-basic-info__text-field__choose-online-shop__error"]';

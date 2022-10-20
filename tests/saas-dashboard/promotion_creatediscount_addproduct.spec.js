@@ -2,6 +2,7 @@ const {test} = require('@playwright/test');
 const { DiscountAddProductPage } = require('../../pages/saas-dashboard/Promotion_Create_DiscountAddProductPage');
 const { DiscountPreviewPage } = require('../../pages/saas-dashboard/Promotion_Create_DiscountPreviewPage');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas')
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -22,8 +23,8 @@ test.skip('Discount - Create tokopedia discount and save to draft from add produ
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -37,7 +38,7 @@ test.skip('Discount - Create tokopedia discount and save to draft from add produ
     // Complete create tokopedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia product and complete the setup and klik save as draft from add product page
-    await discountAddProductPage.completeAddProductTokpedThenDraft();
+    await discountAddProductPage.completeAddProductTokpedThenDraft(product1,product2);
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
     await discountBasicInfoPage.validateBasicInfoTokped();
@@ -57,8 +58,8 @@ test.skip('Discount - Create shopee discount and save to draft from add product 
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -72,7 +73,7 @@ test.skip('Discount - Create shopee discount and save to draft from add product 
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add shopee product and complete the setup and klik save as draft from add product page
-    await discountAddProductPage.completeAddProductShopeeThenDraft();
+    await discountAddProductPage.completeAddProductShopeeThenDraft(product1, product2);
     // search selected promotion and click lihat detail
     // Verify the data in page basic info
     await discountBasicInfoPage.validateBasicInfoShopee();
@@ -127,8 +128,8 @@ test.skip('Discount - Create tokopedia discount and save to draft from preview p
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -142,7 +143,7 @@ test.skip('Discount - Create tokopedia discount and save to draft from preview p
     // Complete create tokpedia discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokpedia product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductTokpedThenLanjutkan();
+    await discountAddProductPage.completeAddProductTokpedThenLanjutkan(product1,product2);
     // click save as draft from preview page
     await discountPreviewPage.previewClickDraft();
     // search selected promotion and click lihat detail
@@ -164,8 +165,8 @@ test.skip('Discount - Create shopee discount and save to draft from preview page
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -179,7 +180,7 @@ test.skip('Discount - Create shopee discount and save to draft from preview page
     // Complete create shopee discount basic info page and klik lanjutkan
     await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
     // Complete add shopee product and complete the setup and klik lanjutkan
-    await discountAddProductPage.completeAddProductShopeeThenLanjutkan();
+    await discountAddProductPage.completeAddProductShopeeThenLanjutkan(product1,product2);
     // click save as draft from preview page
     await discountPreviewPage.previewClickDraft();
     // search selected promotion and click lihat detail

@@ -46,6 +46,10 @@ constructor(page) {
     this.popup_create_process_close_icon = '[data-testid="create-promotion__button__popup-create-process__close"]';
     this.popup_create_process_kembali_ke_daftar_button = '[data-testid="create-promotion__button__popup-create-process-back-to-list"]';
     this.popup_create_process_buat_promosi_baru_button = '[data-testid="create-promotion__button__create-new-promotion"]';
+    //draft confirmation popup
+    this.draft_confirmation_back_to_promotion = '[data-testid="create-promotion-draft-confirmation__button__see-list-promotion"]';
+    this.draft_confirmation_cancel = '//html/body/div[2]/div/div/div/div/div[2]/div/div/button[2]'; 
+    this.draft_confirmation_close_icon = '[data-testid="__close"]';
 }
     
 async previewBasicInfoProgressBar() {
@@ -58,6 +62,7 @@ async previewAddProductProgressbar() {
 
 async previewClickDraft() {
     await this.page.click(this.keluar_simpan_draft_button);
+    await this.page.click(this.draft_confirmation_back_to_promotion);
 }
 
 async previewCompleteTokopediaDiscount(promotion_data, product1, product2) {
