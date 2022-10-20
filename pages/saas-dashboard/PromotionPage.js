@@ -345,19 +345,42 @@ async setDate(date) {
     return set_date
 }
 
-async searchPromotionIndex(promotion_name) {
-    // index
-    await this.page.waitForTimeout(3000);
-    const elementsCount = await this.promotion_name.count();
-    const pagesCount = await this.lastPage.textContent(); // 10
-    for (let i = 0; i < pagesCount; i++)  {
-        for(let i = 0; i < elementsCount; i++) {
-            if ((this.promotion_name.nth(i).textContent() == promo_name)){
-                return i
-            }
-        }
-        await this.page.click(this.pagination.nth(i+1));
+async getPromotionNameInList(){
+    await this.page.locator(this.promotion_list_nama_promosi_text).first().waitFor();
+    let promotion_list = [];
+    let total_list = await this.page.locator(this.promotion_list_nama_promosi_text).count();
+    // get promotion name in list
+    for (let i = 0; i < total_list; i++)  {
+        promotion_list.push(await this.page.locator(this.promotion_list_nama_promosi_text).nth(i).textContent());
     }
+    return promotion_list
+}
+
+async searchPromotionbyName(promotion_name) {
+    const pagesCount = parseInt(await this.page.locator(this.number_last_page_text).textContent());
+    // const pageCount = await this.page.locator(this.page_number).count(); -> if not provided fisrt and last page number
+    const pageFoundIndex = 0;
+    const promotion_list = [];
+    const firstPageList = await this.page.getPromotionNameInList();
+    promotion_list.push(firstPageList);
+
+    for (let i = 0; i < pagesCount; i++)  {
+        const index = promotion_list.indexOf(await promotion_name);
+        if (index != -1) {
+            pageFoundIndex = i;
+            break;
+        } else if ((index === -1) && (i < pagesCount)){
+            promotion_list = [];
+            await this.page.click(this.next_page_arrow);
+            const promotionOnPageList = await this.page.getPromotionNameInList();
+            promotion_list.push(promotionOnPageList);
+        } else {
+            console.log('Promotion Name Not Found')
+        }
+    }
+
+    return index
+    // if need to return page number --> return {index: index, page:pageFoundIndex}
 }
 
 async checkFilterOnMobile() {
