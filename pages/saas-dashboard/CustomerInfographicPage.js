@@ -226,7 +226,7 @@ async verifyAllsectionNoOrderData() {
     await this.page.click(this.shopee_checkbox);
     await this.page.click(this.tokopedia_checkbox);
     await this.page.waitForTimeout(3000);
-    await this.assertAllsectionNoData();    
+    await this.assertAllsectionNoData();
 }
 
 async assertAllsectionNoData() {
@@ -265,6 +265,8 @@ async setDate(date) {
     const set_date = `${yyyy}/${mm}/${dd}`;
     return set_date
 }
+
+// TO DO
 
 }
 
