@@ -377,8 +377,52 @@ async setDate(date) {
     return set_date
 }
 
-// TO DO
+async filterByMarketplace(marketplace){
+    switch (marketplace) {
+        case 'all marketplace':
+            await this.validateCheckboxNotChecked('shopee');
+            await this.validateCheckboxNotChecked('tokopedia');
+            await this.page.click(this.shopee_checkbox);
+            await this.page.click(this.tokopedia_checkbox);
+            break;
+        case 'shopee':
+            await this.validateCheckboxNotChecked('shopee');
+            await this.page.click(this.shopee_checkbox);
+            break;
+        case 'tokopedia':
+            await this.page.click(this.tokopedia_checkbox);
+            await this.validateCheckboxNotChecked('tokopedia');
+            break;
+        case 'no marketplace':
+            await this.validateCheckboxNotChecked('shopee');
+            await this.validateCheckboxNotChecked('tokopedia');
+            break;
+    }
+}
 
+async filterByDate(start_time, end_time){
+ // TO DO
+}
+
+async validateCheckboxNotChecked(checkbox){
+    const isSelected = false;
+    switch (checkbox) {
+        case 'shopee':
+            isSelected = await this.page.locator(this.shopee_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.shopee_checkbox).uncheck();
+            } else {
+                break;
+            }
+        case 'tokopedia':
+            isSelected = await this.page.locator(this.tokopedia_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.tokopedia_checkbox).uncheck();
+            } else {
+                break;
+            }
+    }
+}
 }
 
 module.exports = {CustomerInfographicPage};
