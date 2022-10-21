@@ -11,10 +11,11 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saasDashboard.getLoginPage();
     editProfileChangeEmailPage = saasDashboard.getChangeEmailPage();
     homePage = saasDashboard.getHomePage();
+    mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
     customerInfographicPage = saasDashboard.getCustomerInfographicPage();
 });
 
-test('Customer Infographic - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -59,7 +60,7 @@ test('Customer Infographic - Login using verified Melaka account and change emai
     await homePage.customerInfographicMenuHidden();
 });
 
-test('Customer Infographic - User not login and directly access to the Demography overview menu url ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - User not login and directly access to the customer infographic menu url ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to Melaka landing page
     await landingPage.goToLandingpage();
@@ -67,16 +68,16 @@ test('Customer Infographic - User not login and directly access to the Demograph
     await customerInfographicPage.hitDirectUrlCustomerInfographic();
 });
 
-test('Customer Infographic - Connect to a new marketplace where there is no order data and verify all customer infographic section ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Login with User that already connected to marketplace but have no customer infographic data ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
-    verified_account = {email:'verified@mail.com', password:'Testingdev123!'}
+    account = {email:'', password:''}
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographiceMenu();
     // Verify customer infografic overview page
