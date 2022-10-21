@@ -15,7 +15,7 @@ test.beforeEach(async({page}, testInfo)=>
     customerInfographicPage = saasDashboard.getCustomerInfographicPage();
 });
 
-test('Customer Infographic - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -60,7 +60,7 @@ test('Customer Infographic - Login using verified Melaka account and change emai
     await homePage.customerInfographicMenuHidden();
 });
 
-test('Customer Infographic - User not login and directly access to the customer infographic menu url ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - User not login and directly access to the customer infographic menu url ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to Melaka landing page
     await landingPage.goToLandingpage();
@@ -68,7 +68,7 @@ test('Customer Infographic - User not login and directly access to the customer 
     await customerInfographicPage.hitDirectUrlCustomerInfographic();
 });
 
-test('Customer Infographic - Login with User that already connected to marketplace but have no customer infographic data ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Login with User that already connected to marketplace but have no customer infographic data ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     account = {email:'', password:''}
@@ -84,12 +84,12 @@ test('Customer Infographic - Login with User that already connected to marketpla
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Login with unverified user ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Login with unverified user ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // TO DO
 });
 
-test('Customer Infographic - User have no marketplace connection can access to marketplace connection from customer infographic ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - User have no marketplace connection can access to marketplace connection from customer infographic ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'}
@@ -109,7 +109,7 @@ test('Customer Infographic - User have no marketplace connection can access to m
     await mpConnectionPage.verifyNoMarketplaceConnected()
 });
 
-test('Customer Infographic - Verify customer infographic with user that only connected to shopee ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Verify customer infographic with user that only connected to shopee ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     account = {email:'', password:''}
@@ -126,7 +126,7 @@ test('Customer Infographic - Verify customer infographic with user that only con
     // TO DO visibility
 });
 
-test('Customer Infographic - Verify customer infographic with user that only connected to tokopedia ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Verify customer infographic with user that only connected to tokopedia ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     account = {email:'', password:''}
@@ -143,7 +143,7 @@ test('Customer Infographic - Verify customer infographic with user that only con
     // TO DO visibility
 });
 
-test('Customer Infographic - Verify customer infographic with user that connected to both shopee and tokopedia ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Verify customer infographic with user that connected to both shopee and tokopedia ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     account = {email:'', password:''}
@@ -160,7 +160,7 @@ test('Customer Infographic - Verify customer infographic with user that connecte
     // TO DO visibility
 });
 
-test('Customer Infographic - Filter data by marketplaces( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Filter data by marketplaces( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     account = {email:'', password:''}
@@ -177,7 +177,7 @@ test('Customer Infographic - Filter data by marketplaces( tags: @melaka-edit-pro
     // TO DO specific
 });
 
-test('Customer Infographic - Filter data by date range ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Filter data by date range ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Test data
     account = {email:'verified@mail.com', password:'Testingdev123!'}
@@ -194,7 +194,7 @@ test('Customer Infographic - Filter data by date range ( tags: @melaka-edit-prof
     // TO DO specific
 });
 
-test('Customer Infographic - Verify customer infographic locations( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Verify customer infographic locations( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // TO DO specific see the city
 });
