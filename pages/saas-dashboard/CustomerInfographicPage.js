@@ -226,32 +226,143 @@ async verifyAllsectionNoOrderData() {
     await this.page.click(this.shopee_checkbox);
     await this.page.click(this.tokopedia_checkbox);
     await this.page.waitForTimeout(3000);
-    await this.assertAllsectionNoData();    
+    await this.assertAllsectionNoData();
 }
 
 async assertAllsectionNoData() {
+    await this.assertCustomerLocationSectionHaveNoData();
+    await this.assertNominalTransactionValueSectionHaveNoData();
+    await this.assertOrderFrequenciesSectionHaveNoData();
+    await this.assertGenderSectionHaveNoData();
+    await this.assertFooterSectionWhenHaveNoData();
+}
+
+async assertCustomerLocationSectionHaveNoData() {
     // Assert Customer Location section
     await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
     await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
     await expect(this.page.locator(this.lokasi_list_empty_data_placeholder_title)).toHaveText("Tidak ada data");
     await expect(this.page.locator(this.lokasi_list_empty_data_placeholder_desc)).toHaveText("Kamu belum memiliki data transaksi untuk melihat lokasi pelanggan.");
+}
+
+async assertNominalTransactionValueSectionHaveNoData() {
     // Assert Nominal Transaction Value section
     await expect(this.page.locator(this.aov_title)).toHaveText("Nominal Transaksi");
     await expect(this.page.locator(this.aov_subtitle)).toHaveText("Jumlah rata - rata nominal pertransaksi yang ada di tokomu.");
     await expect(this.page.locator(this.aov_empty_data_placeholder_title)).toHaveText("Tidak ada data");
     await expect(this.page.locator(this.aov_empty_data_placeholder_desc)).toHaveText("Kamu belum memiliki data transaksi untuk rata - rata nominal pertransaksi.");
+}
+
+async assertOrderFrequenciesSectionHaveNoData() {
     // Assert Order Frequencies section
     await expect(this.page.locator(this.order_frequency_title)).toHaveText("Frekuensi Pembelian");
     await expect(this.page.locator(this.order_frequency_subtitle)).toHaveText("Jumlah pembelian dari transaksi yang telah dilakukan pelanggan.");
     await expect(this.page.locator(this.order_frequency_empty_data_placeholder_title)).toHaveText("Tidak ada data");
     await expect(this.page.locator(this.order_frequency_empty_data_placeholder_desc)).toHaveText("Kamu belum memiliki data transaksi untuk frekuensi pembelian.");
+}
+
+async assertGenderSectionHaveNoData() {
     // Assert Gender section
     await expect(this.page.locator(this.gender_title)).toHaveText("Jenis Kelamin");
     await expect(this.page.locator(this.gender_subtitle)).toHaveText("Persentase informasi jenis kelamin pelanggan yang bertransaksi di tokomu.");
     await expect(this.page.locator(this.gender_empty_data_placeholder_title)).toHaveText("Tidak ada data");
     await expect(this.page.locator(this.gender_empty_data_placeholder_desc)).toHaveText("Kamu belum memiliki data transaksi untuk jenis kelamin.");
+}
+
+async assertFooterSectionWhenHaveNoData() {
     // Assert footer no data
     await expect(this.page.locator(this.gender_empty_data_placeholder_title)).toHaveText("Keterangan: Data dihitung berdasarkan 0 transaksi.");
+    await expect(this.page.locator(this.notes_updated_date_text)).toBeVisible();
+}
+
+async verifyAddMarketplaceConnectionButton(){
+    await this.page.click(this.tambah_toko_online_button);
+    await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/)
+}
+
+async verifyCustomerLocationProvinceDataVisible(){
+    await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
+    await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
+    // TO DO
+}
+
+async verifyCustomerLocationCityDataVisible(){
+    await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
+    await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
+    // TO DO
+}
+
+async verifyCustomerLocationProvinceDataSpecificValue(provinces){
+    await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
+    await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
+    // TO DO Specific
+}
+
+async verifyCustomerLocationCityDataSpecificValue(cities){
+    await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
+    await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
+    // TO DO Specific
+}
+
+async verifyNominalTransactionDataVisible(){
+    await expect(this.page.locator(this.aov_title)).toHaveText("Nominal Transaksi");
+    await expect(this.page.locator(this.aov_subtitle)).toHaveText("Jumlah rata - rata nominal pertransaksi yang ada di tokomu.");
+    await expect(this.page.locator(this.aov_title)).toBeVisible();
+    await expect(this.page.locator(this.aov_title)).toHaveText("/ transaksi");
+}
+
+async verifyNominalTransactionWithSpecificValue(value){
+    value = await value.toString();
+    await expect(this.page.locator(this.aov_title)).toHaveText("Nominal Transaksi");
+    await expect(this.page.locator(this.aov_subtitle)).toHaveText("Jumlah rata - rata nominal pertransaksi yang ada di tokomu.");
+    await expect(this.page.locator(this.aov_title)).toHaveText(value);
+    await expect(this.page.locator(this.aov_title)).toHaveText("/ transaksi");
+}
+
+async verifyOrderFrequenciesDataVisible(){
+    const x_label = ['1x','2x','3x','>4x'];
+    await expect(this.page.locator(this.order_frequency_title)).toHaveText("Frekuensi Pembelian");
+    await expect(this.page.locator(this.order_frequency_subtitle)).toHaveText("Jumlah pembelian dari transaksi yang telah dilakukan pelanggan.");
+    for (var i = 0; i < 4; i++){
+        await expect(this.page.locator(this.order_frequency_bar_chart).nth(i)).toBeVisible();
+        await expect(this.page.locator(this.order_frequency_bar_chart_value).nth(i)).toBeVisible();
+        await expect(this.page.locator(this.order_frequency_bar_chart_x_label).nth(i)).toHaveText(x_label[i]);
+    }
+}
+
+async verifyOrderFrequenciesDataSpecificValue(frequencies){
+    await expect(this.page.locator(this.order_frequency_title)).toHaveText("Frekuensi Pembelian");
+    await expect(this.page.locator(this.order_frequency_subtitle)).toHaveText("Jumlah pembelian dari transaksi yang telah dilakukan pelanggan.");
+    for (var i = 0; i < 4; i++){
+        await expect(this.page.locator(this.order_frequency_bar_chart).nth(i)).toBeVisible();
+        await expect(this.page.locator(this.order_frequency_bar_chart_value).nth(i)).toHaveText(frequencies[i][1]);
+        await expect(this.page.locator(this.order_frequency_bar_chart_x_label).nth(i)).toHaveText(frequencies[i][0]);
+    }
+}
+
+async verifyGenderDataVisible(){
+    const legend = ['Wanita','Pria','Tidak Diketahui'];
+    await expect(this.page.locator(this.gender_title)).toHaveText("Jenis Kelamin");
+    await expect(this.page.locator(this.gender_subtitle)).toHaveText("Persentase informasi jenis kelamin pelanggan yang bertransaksi di tokomu.");
+    for (var i = 0; i < 3; i++){
+        await expect(this.page.locator(this.gender_pie_chart).nth(i)).toBeVisible();
+        await expect(this.page.locator(this.gender_pie_chart_value).nth(i)).toBeVisible();
+        await expect(this.page.locator(this.gender_pie_chart_label).nth(i)).toHaveText(legend[i]);
+    }
+}
+
+async verifyGenderDataSpecificValue(gender){
+    await expect(this.page.locator(this.gender_title)).toHaveText("Jenis Kelamin");
+    await expect(this.page.locator(this.gender_subtitle)).toHaveText("Persentase informasi jenis kelamin pelanggan yang bertransaksi di tokomu.");
+    for (var i = 0; i < 3; i++){
+        await expect(this.page.locator(this.gender_pie_chart).nth(i)).toBeVisible();
+        await expect(this.page.locator(this.gender_pie_chart_value).nth(i)).toBeVisible(gender[i][1]);
+        await expect(this.page.locator(this.gender_pie_chart_label).nth(i)).toHaveText(gender[i][0]);
+    }
+}
+
+async verifyFooterData(){
+    await expect(this.page.locator(this.gender_empty_data_placeholder_title)).not.toHaveText("Keterangan: Data dihitung berdasarkan 0 transaksi.");
     await expect(this.page.locator(this.notes_updated_date_text)).toBeVisible();
 }
 
@@ -266,6 +377,52 @@ async setDate(date) {
     return set_date
 }
 
+async filterByMarketplace(marketplace){
+    switch (marketplace) {
+        case 'all marketplace':
+            await this.validateCheckboxNotChecked('shopee');
+            await this.validateCheckboxNotChecked('tokopedia');
+            await this.page.click(this.shopee_checkbox);
+            await this.page.click(this.tokopedia_checkbox);
+            break;
+        case 'shopee':
+            await this.validateCheckboxNotChecked('shopee');
+            await this.page.click(this.shopee_checkbox);
+            break;
+        case 'tokopedia':
+            await this.page.click(this.tokopedia_checkbox);
+            await this.validateCheckboxNotChecked('tokopedia');
+            break;
+        case 'no marketplace':
+            await this.validateCheckboxNotChecked('shopee');
+            await this.validateCheckboxNotChecked('tokopedia');
+            break;
+    }
+}
+
+async filterByDate(start_time, end_time){
+ // TO DO
+}
+
+async validateCheckboxNotChecked(checkbox){
+    const isSelected = false;
+    switch (checkbox) {
+        case 'shopee':
+            isSelected = await this.page.locator(this.shopee_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.shopee_checkbox).uncheck();
+            } else {
+                break;
+            }
+        case 'tokopedia':
+            isSelected = await this.page.locator(this.tokopedia_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.tokopedia_checkbox).uncheck();
+            } else {
+                break;
+            }
+    }
+}
 }
 
 module.exports = {CustomerInfographicPage};
