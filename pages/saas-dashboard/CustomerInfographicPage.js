@@ -21,12 +21,6 @@ constructor(page) {
     this.no_mp_placeholder_heading_text = '[data-testid="customer-infographic__text__no-mp-placeholder-heading-text"]';
     this.no_mp_placeholder_normal_text = '[data-testid="customer-infographic__text__no-mp-placeholder-normal-text"]';
     this.tambah_toko_online_button = '[data-testid="customer-infographic__button__add-marketplace-connection"]';
-    // popup marketplace connection
-    this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__icon__close"]';
-    this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
-    this.popup_marketplace_connection_content = '[data-testid="marketplace-connection-popup__text__content"]';
-    this.popup_marketplace_connection_kembali_button = '[data-testid="marketplace-connection-popup__button__back"]';
-    this.popup_marketplace_connection_koneksikan_toko_button = '[data-testid="marketplace-connection-popup__button__connect-marketplace"]';
     // --  infographic section  -- //
     // customer location section
     this.lokasi_pelanggan_title = '[data-testid="customer-infographic__text__customer-location-title"]';
@@ -37,6 +31,7 @@ constructor(page) {
     this.cities_number_of_order_text = '[data-testid="customer-infographic__text__city-number-of-order"]';
     this.lokasi_list_empty_data_placeholder_title = '[data-testid="customer-infographic__text__customer-location-empty-data__title"]';
     this.lokasi_list_empty_data_placeholder_desc ='[data-testid="customer-infographic__text__customer-location-empty-data__description"]';
+    this.back_to_province_button = '[data-testid="customer-infographic__button__back-to-province]';
     // customer location maps area (Indonesia)
     this.aceh_maps_area = '[data-testid="customer-infographic__maps__aceh"]';
     this.aceh_tooltip_info = '[data-testid="customer-infographic__maps__aceh__tooltip__message"]';
@@ -280,28 +275,87 @@ async verifyAddMarketplaceConnectionButton(){
     await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/)
 }
 
-async verifyCustomerLocationProvinceDataVisible(){
-    await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
-    await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
-    // TO DO
+async getProvincesNameInList(){
+    let provinces_names = [];
+    await this.page.locator(this.provinces_list_text).first().waitFor();
+    // get provinces name in list
+    let total_province = await this.page.locator(this.provinces_list_text).count();
+    for (let i = 0; i < total_province; i++)  {
+        provinces_names.push(await this.page.locator(this.provinces_list_text).nth(i).textContent());
+    }
+    return provinces_names
 }
 
-async verifyCustomerLocationCityDataVisible(){
-    await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
-    await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
-    // TO DO
+async getCitiesNameInList(){
+    let cities_names = [];
+    await this.page.locator(this.cities_list_text).first().waitFor();
+    // get cities name in list
+    let total_cities = await this.page.locator(this.cities_list_text).count();
+    for (let i = 0; i < total_cities; i++)  {
+        cities_names.push(await this.page.locator(this.cities_list_text).nth(i).textContent());
+    }
+    return cities_names
 }
 
-async verifyCustomerLocationProvinceDataSpecificValue(provinces){
+async verifyCustomerInfographyVisibleWithData(){
+    await this.verifyHeaderCustomerInfographicPage();
+    await this.verifySellerAcademyTextLink();
+    await this.verifyDefaultTransactionPeriodFilter();
+    await this.verifyCustomerLocationProvincesDataVisible();
+    await this.verifyNominalTransactionDataVisible();
+    await this.verifyOrderFrequenciesDataVisible();
+    await this.verifyGenderDataVisible();
+    await this.verifyFooterData();
+}
+
+async verifyCustomerLocationProvincesDataVisible(){
     await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
     await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
-    // TO DO Specific
+    await this.validateIndonesiaMapsVisible();
+    // validate provinces list visible
+    await this.page.locator(this.provinces_list_text).first().waitFor();
+    let total_provinces = await this.page.locator(this.provinces_list_text).count();
+    for (let i = 0; i < total_provinces; i++)  {
+        await expect(this.page.locator(this.provinces_list_text).nth(i)).toBeVisible();
+        await expect(this.page.locator(this.provinces_number_of_order_text).nth(i)).toBeVisible();
+    }
+}
+
+async verifyCustomerLocationCitiesDataVisible(){
+    await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
+    await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
+    // validate cities list visible
+    await this.page.locator(this.cities_list_text).first().waitFor();
+    let total_cities = await this.page.locator(this.cities_list_text).count();
+    for (let i = 0; i < total_cities; i++)  {
+        await expect(this.page.locator(this.cities_list_text).nth(i)).toBeVisible();
+        await expect(this.page.locator(this.cities_number_of_order_text).nth(i)).toBeVisible();
+    }
+}
+
+async verifyCustomerLocationProvinceDataSpecificValue(...provinces){
+    await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
+    await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
+    await this.validateIndonesiaMapsVisible();
+    // validate provinces list data
+    let provinces_name = await this.getProvincesNameInList();
+    for (let i = 0; i < provinces.length; i++)  {
+        let index = provinces_name.indexOf(provinces[i].name);
+        await expect(this.page.locator(this.provinces_list_text).nth(index)).toHaveText(provinces[i].name);
+        await expect(this.page.locator(this.provinces_number_of_order_text).nth(index)).toHaveText(provinces[i].order);
+    }
 }
 
 async verifyCustomerLocationCityDataSpecificValue(cities){
     await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
     await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
-    // TO DO Specific
+    // validate provinces list data
+    let cities_name = await this.getCitiesNameInList();
+    for (let i = 0; i < cities.length; i++)  {
+        let index = cities_name.indexOf(cities[i].name);
+        await expect(this.page.locator(this.cities_list_text).nth(index)).toHaveText(cities[i].name);
+        await expect(this.page.locator(this.cities_number_of_order_text).nth(index)).toHaveText(cities[i].order);
+    }
 }
 
 async verifyNominalTransactionDataVisible(){
@@ -356,13 +410,16 @@ async verifyGenderDataSpecificValue(gender){
     await expect(this.page.locator(this.gender_subtitle)).toHaveText("Persentase informasi jenis kelamin pelanggan yang bertransaksi di tokomu.");
     for (var i = 0; i < 3; i++){
         await expect(this.page.locator(this.gender_pie_chart).nth(i)).toBeVisible();
-        await expect(this.page.locator(this.gender_pie_chart_value).nth(i)).toBeVisible(gender[i][1]);
+        await expect(this.page.locator(this.gender_pie_chart_value).nth(i)).toHaveText(gender[i][1]);
         await expect(this.page.locator(this.gender_pie_chart_label).nth(i)).toHaveText(gender[i][0]);
     }
 }
 
 async verifyFooterData(){
     await expect(this.page.locator(this.gender_empty_data_placeholder_title)).not.toHaveText("Keterangan: Data dihitung berdasarkan 0 transaksi.");
+    await expect(this.page.locator(this.gender_empty_data_placeholder_title)).toContainText("Keterangan: Data dihitung berdasarkan");
+    await expect(this.page.locator(this.gender_empty_data_placeholder_title)).toContainText("transaksi.");
+    await expect(this.page.locator(this.gender_empty_data_placeholder_title)).not.toContainText("0");
     await expect(this.page.locator(this.notes_updated_date_text)).toBeVisible();
 }
 
@@ -379,21 +436,21 @@ async setDate(date) {
 
 async filterByMarketplace(marketplace){
     switch (marketplace) {
-        case 'all marketplace':
+        case 'All Marketplace':
             await this.validateCheckboxNotChecked('shopee');
             await this.validateCheckboxNotChecked('tokopedia');
             await this.page.click(this.shopee_checkbox);
             await this.page.click(this.tokopedia_checkbox);
             break;
-        case 'shopee':
+        case 'Shopee':
             await this.validateCheckboxNotChecked('shopee');
             await this.page.click(this.shopee_checkbox);
             break;
-        case 'tokopedia':
+        case 'Tokopedia':
             await this.page.click(this.tokopedia_checkbox);
             await this.validateCheckboxNotChecked('tokopedia');
             break;
-        case 'no marketplace':
+        case 'No Marketplace':
             await this.validateCheckboxNotChecked('shopee');
             await this.validateCheckboxNotChecked('tokopedia');
             break;
@@ -401,7 +458,137 @@ async filterByMarketplace(marketplace){
 }
 
 async filterByDate(start_time, end_time){
- // TO DO
+  // reset date filter
+  await this.page.click(this.atur_ulang_filter_button_text);
+  // filter by date
+  await this.page.fill(this.waktu_mulai_datepicker, start_time);
+  await this.page.fill(this.waktu_berakhir_datepicker, end_time);
+  await this.page.click(this.terapkan_filter_button);
+}
+
+async validateCheckboxNotChecked(checkbox){
+    const isSelected = false;
+    switch (checkbox) {
+        case 'shopee':
+            isSelected = await this.page.locator(this.shopee_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.shopee_checkbox).uncheck();
+            } else {
+                break;
+            }
+        case 'tokopedia':
+            isSelected = await this.page.locator(this.tokopedia_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.tokopedia_checkbox).uncheck();
+            } else {
+                break;
+            }
+    }
+}
+
+async validateDKIData(data){
+    let provinces_name = await this.getProvincesNameInList();
+    let index = provinces_name.indexOf("DKI Jakarta");
+    // validate location section title
+    await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
+    await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
+    // validate DKI Jakarta in Province List
+    await expect(this.page.locator(this.provinces_list_text).nth(index)).toHaveText(data.name);
+    await expect(this.page.locator(this.provinces_number_of_order_text).nth(index)).toHaveText(data.order);
+    // validate DKI Jakarta areas on map view
+    await expect(this.page.locator(this.jakarta_raya_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_raya_maps_area)).toHaveAttribute('class', /bg-blue-B700/);
+    await this.page.hover(this.jakarta_raya_maps_area);
+    await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toContainText('DKI Jakarta');
+    await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toContainText('Jumlah: '+data.order);
+    // Validate DKI Jakarta Cities Data
+    await this.page.click(this.jakarta_raya_maps_area);
+    await this.validateDKICitiesData(data);
+    await this.page.click(this.back_to_province_button);
+}
+
+async validateDKICitiesData(data){
+    // validate location section title
+    await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
+    await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
+    // validate DKI Jakarta cities list
+    let cities_name = await this.getCitiesNameInList();
+    let total_cities = data.cities.length;
+    for (let i = 0; i < total_province; i++)  {
+        let index = cities_name.indexOf(data.cities[i].name);
+        await expect(this.page.locator(this.cities_list_text).nth(index)).toHaveText(data.cities[i].name);
+        await expect(this.page.locator(this.cities_number_of_order_text).nth(index)).toHaveText(data.cities[cities_name.indexOf(data.cities[i].name)].order);
+    }
+    // validate DKI Jakarta areas on map view
+    await expect(this.page.locator(this.jakarta_barat_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_pusat_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_selata_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_timur_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_utara_maps_area)).toBeVisible();
+    // validate DKI Jakarta cities on map view - Jakarta Barat
+    await this.page.hover(this.jakarta_barat_maps_area);
+    await expect(this.page.locator(this.jakarta_barat_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_barat_tooltip_info)).toContainText('Jakarta Barat');
+    await expect(this.page.locator(this.jakarta_barat_tooltip_info)).toContainText('Jumlah: '+data.cities[cities_name.indexOf('Jakarta Barat')].order);
+    // validate DKI Jakarta cities on map view - Jakarta Pusat
+    await this.page.hover(this.jakarta_pusat_maps_area);
+    await expect(this.page.locator(this.jakarta_pusat_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_pusat_tooltip_info)).toContainText('Jakarta Pusat');
+    await expect(this.page.locator(this.jakarta_pusat_tooltip_info)).toContainText('Jumlah: '+data.cities[cities_name.indexOf('Jakarta Pusat')].order);
+    // validate DKI Jakarta cities on map view - Jakarta Selatan
+    await this.page.hover(this.jakarta_selatan_maps_area);
+    await expect(this.page.locator(this.jakarta_selatan_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_selatan_tooltip_info)).toContainText('Jakarta Selatan');
+    await expect(this.page.locator(this.jakarta_selatan_tooltip_info)).toContainText('Jumlah: '+data.cities[cities_name.indexOf('Jakarta Selatan')].order);
+    // validate DKI Jakarta cities on map view - Jakarta Timur
+    await this.page.hover(this.jakarta_timur_maps_area);
+    await expect(this.page.locator(this.jakarta_timur_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_timur_tooltip_info)).toContainText('Jakarta Timur');
+    await expect(this.page.locator(this.jakarta_timur_tooltip_info)).toContainText('Jumlah: '+data.cities[cities_name.indexOf('Jakarta Timur')].order);
+    // validate DKI Jakarta cities on map view - Jakarta Utara
+    await this.page.hover(this.jakarta_utara_maps_area);
+    await expect(this.page.locator(this.jakarta_utara_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_utara_tooltip_info)).toContainText('Jakarta Utara');
+    await expect(this.page.locator(this.jakarta_utara_tooltip_info)).toContainText('Jumlah: '+data.cities[cities_name.indexOf('Jakarta Utara')].order);
+}
+
+async validateIndonesiaMapsVisible(){
+    // customer location maps area (Indonesia)
+    await expect(this.page.locator(this.aceh_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.bali_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.bangka_belitung_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.banten_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.bengkulu_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.gorontalo_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.irian_jaya_barat_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_raya_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jambi_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jawa_barat_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jawa_tengah_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jawa_timur_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.kalimantan_barat_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.kalimantan_selatan_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.kalimantan_tengah_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.kalimantan_timur_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.kalimantan_utara_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.kepulauan_riau_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.lampung_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.maluku_utara_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.maluku_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.nusa_tenggara_barat_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.nusa_tenggara_timur_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.papua_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.riau_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.sulawesi_barat_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.sulawesi_selatan_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.sulawesi_tengah_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.sulawesi_tenggara_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.sulawesi_utara_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.sumatra_barat_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.sumatra_selatan_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.sumatra_utara_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.yogyakarta_maps_area)).toBeVisible();
 }
 
 async validateCheckboxNotChecked(checkbox){
