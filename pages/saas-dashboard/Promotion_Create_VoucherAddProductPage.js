@@ -6,8 +6,10 @@ constructor(page) {
     this.page = page;
     //locators
     this.header_tambahkan_produk_dalam_promosi_txt = '[data-testid="create-promotion__text__header"]';
-    this.tambah_produk_button = '[data-testid="create-promotion__button__add-product"]';
-    this.cari_nama_produk_field = '[data-testid="create-promotion__field__search-product-name"]';
+    // this.tambah_produk_button = '[data-testid="create-voucher-add-product__button__add-product-list"]';
+    this.tambah_produk_button = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[1]/div[3]/div/div[4]/button';
+    // this.cari_nama_produk_field = '[data-testid="create-promotion__field__search-product-name"]';
+    this.cari_nama_produk_field = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[1]/div[3]/div/div[3]/div[1]/div[2]/input';
     this.tambah_produk_dalam_promosi_button = '[data-testid="create-promotion__button__add-product-in-promotion"]';
     //creation progress step
     this.isi_informasi_promosi_stepper = '[data-testid="create-promotion__text__promotion-progress__step-1"]'
@@ -15,7 +17,8 @@ constructor(page) {
     this.pratinjau_stepper = '[data-testid="create-promotion__text__promotion-progress__step-3"]';
     // Popup pilih produk
     this.popup_pilih_produk_header_text = '[data-testid="create-promotion-add-product-popup__text__header"]';
-    this.popup_cari_nama_produk_field = '[data-testid="create-promotion-add-product-popup__field__search-product-name"]';
+    // this.popup_cari_nama_produk_field = '[data-testid="create-promotion-add-product-popup__field__search-product-name"]';
+    this.popup_cari_nama_produk_field = '//html/body/div[2]/div/div/div/div/div[2]/div[4]/div/input';
     this.popup_pilih_semua_checkbox = '[data-testid="create-promotion-add-product-popup__checkbox__select-all"]';
     this.popup_produk_checkbox = '[data-testid="create-promotion-add-product-popup__checkbox__product"]';
     this.popup_produk_arrow = '[data-testid="create-promotion-add-product-popup__arrow__product"]';
@@ -24,7 +27,8 @@ constructor(page) {
     this.popup_harga_produk_txt = '[data-testid="create-promotion-add-product-popup__text__product-price"]';
     this.popup_jumlah_stok_txt = '[data-testid="create-promotion-add-product-popup__text__total-stock"]';
     this.popup_varian_txt = '[data-testid="create-promotion-add-product-popup__text__variant"]';
-    this.popup_pilih_produk_btn = '[data-testid="create-promotion-add-product-popup__button__choose_product"]';
+    // this.popup_pilih_produk_btn = '[data-testid="create-promotion-add-product-popup__button__choose_product"]';
+    this.popup_pilih_produk_btn = '//html/body/div[2]/div/div/div/div/div[2]/div[7]/div/button[2]';
     this.popup_batalkan_button = '[data-testid="create-promotion-add-product-popup__button__cancel"]';
     this.product_list_nama_produk_txt = '[data-testid="create-promotion-add-product__text__product-name-list"]';
     this.product_list_sku_number_txt = '[data-testid="create-promotion-add-product__text__sku-number-list"]';
@@ -49,7 +53,7 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
     // Get first product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
+    await this.page.fill(this.popup_cari_nama_produk_field, '2010 walkman')
     await this.page.click(this.popup_produk_arrow+">> nth=0");
     await this.page.waitForTimeout(3000);
     first_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
@@ -60,7 +64,7 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     await this.page.click(this.popup_produk_checkbox+">> nth=0");
     // Get second product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
+    await this.page.fill(this.popup_cari_nama_produk_field, '2010 Shopee TV')
     await this.page.click(this.popup_produk_arrow+">> nth=0");
     await this.page.waitForTimeout(3000);
     second_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
@@ -69,25 +73,23 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     second_product_data.product_stock = await this.page.textContent(this.popup_jumlah_stok_txt+">> nth=0");
     second_product_data.total_variant = await this.page.textContent(this.popup_varian_txt+">> nth=0");
     await this.page.click(this.popup_produk_checkbox+">> nth=0");
+    await this.page.click(this.popup_pilih_produk_btn);
     // Click add product button
-    await this.page.click(this.pilih_produk_btn);
     // Verify data and total product list after add product
     // Verify first product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
-    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_name);
-    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(first_product_data.product_sku);
-    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_price);
-    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_stock);
-    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(first_product_data.total_variant);
+    await this.page.fill(this.cari_nama_produk_field, '2010 walkman')
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(first_product_data.product_name);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(first_product_data.product_price); 
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(first_product_data.product_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveText(first_product_data.total_variant);
     // Verify second product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
-    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_name);
-    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(second_product_data.product_sku);
-    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_price);
-    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_stock);
-    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(second_product_data.total_variant);
+    await this.page.fill(this.cari_nama_produk_field, '2010 Shopee TV')
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(second_product_data.product_name);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(second_product_data.product_price);
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(second_product_data.product_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveText(second_product_data.total_variant);
 }
 
 async addProductInPromotionAndclickContinueButton(first_product_data, second_product_data) {

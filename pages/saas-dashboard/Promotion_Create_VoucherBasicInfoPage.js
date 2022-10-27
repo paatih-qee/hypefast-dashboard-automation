@@ -21,7 +21,9 @@ constructor(page) {
     this.tampilkan_voucher_lebih_awal_radio_button = '[data-testid="create-voucher-basic-info__radio-button__display-voucher-early"]';
     this.tampilkan_voucher_lebih_awal_datepicker = '[data-testid="create-voucher-basic-info__datepicker__display-voucher-early"]';
     this.tipe_voucher_diskon = '[data-testid="create-voucher-basic-info__radio-button__discount"]';
-    this.tipe_voucher_cashback_koin = '[data-testid="create-voucher-basic-info__radio-button__coins-cashback"]';
+    this.tipe_voucher_cashback_koin = '[data-testid="create-voucher-basic-info__radio-button__voucher-type-coins-cashback"]';
+    this.tipe_voucher_cashback_koin_tooltip = '[data-testid="create-voucher-basic-info__radio-button__voucher-type-coins-cashback__tooltip"]';
+    this.tipe_voucher_cashback_koin_tooltip_message = '[data-testid="create-voucher-basic-info__radio-button__voucher-type-coins-cashback__tooltip_message"]';
     // Dropdown list tipe diskon
     this.tipe_reward_dropdown = '[data-testid="create-voucher-basic-info__radio-button__reward-type"]';
     this.persentase_dropdown_list = '[data-testid="create-voucher-basic-info__dropdown-list__percentage"]';
@@ -37,14 +39,14 @@ constructor(page) {
     this.keluar_dan_simpan_sebagai_draft_btn = '[data-testid="create-promotion__button__save-as-draft"]';
     this.popup_draft_confirmation_lihat_daftar_promosi_button = '[data-testid="create-promotion-draft-confirmation__button__see-list-promotion"]'
     // Error field
-    this.toko_online_field_error = '[data-testid="create-voucher-basic-info__field__online-shop__error"]';
+    this.toko_online_field_error = '[data-testid="create-voucher-basic-info__dropdown__online-shop__error"]';
     this.nama_voucher_field_error = '[data-testid="create-voucher-basic-info__field__voucher-name__error"]';
     this.kode_voucher_field_error = '[data-testid="create-voucher-basic-info__field__voucher-code__error"]';
     this.waktu_mulai_datepicker_error = '[data-testid="create-voucher-basic-info__datepicker__start-time__error"]';
     this.waktu_berakhir_datepicker_error = '[data-testid="create-voucher-basic-info__datepicker__end-time__error"]';
     this.persentase_diskon_field_error = '[data-testid="create-voucher-basic-info__field__discount-percentage__error"]';
     this.minimum_pembelian_field_error = '[data-testid="create-voucher-basic-info__field__minimum-basket-price__error"]';
-    this.maksimal_pemakaian_voucher_field_error = '[data-testid="create-voucher-basic-info__field__usage-quantity__error"]';
+    this.maksimal_pemakaian_voucher_field_error = '[data-testid="create-voucher-basic-info__field__maximum-discount-amount__error"]';
     this.tampilkan_voucher_lebih_awal_datepicker_error = '[data-testid="create-voucher-basic-info__datepicker__display-voucher-early__error"]';
     this.jumlah_diskon_maksimum_field_error = '[data-testid="create-voucher-basic-info__field__maximum-discount-amount__error"]';
     this.snackbar_error = '[data-testid="create-voucher-basic-info__snackbar__error"]';
@@ -61,9 +63,12 @@ constructor(page) {
     this.channel_spesifik_shopee_feed_checkbox = '[data-testid="create-voucher-basic-info__checkbox__shopee-feed"]';
     this.pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_icon = '[data-testid="create-voucher-basic-info__checkbox__shopee-feed__tooltip"]';
     this.pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_description= '[data-testid="create-voucher-basic-info__checkbox__shopee-feed__tooltip__message"]';
-    this.tipe_voucher_cashback_koin_radio_btn = '[data-testid="create-voucher-basic-info__radio-button__cashback-coin"]';
-    this.tipe_voucher_cashback_koin_icon= '[data-testid="create-voucher-basic-info__radio-button__cashback-coin__tooltip"]';
-    this.tipe_voucher_cashback_koin_icon_description= '[data-testid="create-voucher-basic-info__radio-button__cashback-coin__tooltip__message"]';
+    this.tipe_voucher_cashback_koin_radio_btn = '[data-testid="create-voucher-basic-info__radio-button__voucher-type-coins-cashback"]';
+    this.tipe_voucher_cashback_koin_icon = '[data-testid="create-voucher-basic-info__radio-button__voucher-type-coins-cashback__tooltip"]';
+    this.tipe_voucher_cashback_koin_icon_description = '[data-testid="create-voucher-basic-info__radio-button__voucher-type-coins-cashback__tooltip__message"]';
+    this.lihat_pengaturan_khusus_toggle = '[data-testid="create-voucher-basic-info__toggle__see-custom-setting"]'
+    this.produk_dalam_promosi_deskripsi = '[data-testid="create-voucher-basic-info__text__product-in-promotion"]'
+    this.prefix_code_text = '[data-testid="create-voucher-basic-info__text__prefix-code"]'
 }
 
 async createShopVoucherAndSavetoDraftStatus(shop_voucher_data) {
@@ -92,11 +97,14 @@ async createShopVoucherAndSavetoDraftStatus(shop_voucher_data) {
     // Choose no limit and input the maximum discount field
     await this.page.click(this.atur_diskon_maksimum_radio_btn);
     await this.page.fill(this.jumlah_diskon_maksimum_field, await shop_voucher_data.maximum_discount_price);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
     await this.page.click(this.keluar_dan_simpan_sebagai_draft_btn);
     await this.page.click(this.popup_draft_confirmation_lihat_daftar_promosi_button);
+    
 }
 
 async createProductVoucherAndSavetoDraftStatus(product_voucher_data) {
@@ -125,6 +133,8 @@ async createProductVoucherAndSavetoDraftStatus(product_voucher_data) {
     // Choose no limit and input the maximum discount field
     await this.page.click(this.atur_diskon_maksimum_radio_btn);
     await this.page.fill(this.jumlah_diskon_maksimum_field, await product_voucher_data.maximum_discount_price);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await product_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await product_voucher_data.usage_quantity);
@@ -146,18 +156,24 @@ async createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPri
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
-    // Ihoose tipe voucher and choose tipe reward as persentase
+    // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
+    await this.page.click(this.tipe_reward_dropdown);
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.atur_diskon_maksimum_radio_btn);
     await this.page.fill(this.jumlah_diskon_maksimum_field, await shop_voucher_data.maximum_discount_price);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
+    await this.page.waitForTimeout(1000);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
@@ -178,9 +194,11 @@ async createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -189,9 +207,12 @@ async createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.tanpa_batas_radio_btn);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
+    // https://hypefast-it.atlassian.net/browse/SAAS-838
     await this.page.click(this.lanjutkan_btn);
 }
 
@@ -205,19 +226,23 @@ async createShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(0, 45));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(3, 45));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(4, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as jumlah pasti
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.jumlah_pasti_dropdown_list);
     await this.page.fill(this.nominal_reward_field, await shop_voucher_data.nominal_reward);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
@@ -238,9 +263,11 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscou
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_cashback_koin_radio_btn);
@@ -250,6 +277,8 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscou
     // Choose set amount and input the maximum discount field
     await this.page.click(this.atur_diskon_maksimum_radio_btn);
     await this.page.fill(this.jumlah_diskon_maksimum_field, await shop_voucher_data.maximum_discount_price);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
@@ -270,9 +299,11 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscount
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_cashback_koin_radio_btn);
@@ -281,6 +312,8 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscount
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.tanpa_batas_radio_btn);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
@@ -293,7 +326,7 @@ async createShopVoucherWithDisplayVoucherEarly(shop_voucher_data) {
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, await shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.nama_voucher_field, await shop_voucher_data.promotion_name);
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
@@ -301,20 +334,25 @@ async createShopVoucherWithDisplayVoucherEarly(shop_voucher_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Choose display voucher early time
     await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
     await this.page.fill(this.tampilkan_voucher_lebih_awal_datepicker, await this.setDateAndTime(1, '09:00'));
     // Get display voucher early time
-    shop_voucher_data.promotion_display_voucher_early = await this.page.inputValue(this.tampilkan_voucher_lebih_awal_datepicker);
+    const promotion_display_voucher_early = await this.page.inputValue(this.tampilkan_voucher_lebih_awal_datepicker);
+    shop_voucher_data.promotion_display_voucher_early = await this.convertFormatDateForPreviewPage(promotion_display_voucher_early);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as jumlah pasti
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.jumlah_pasti_dropdown_list);
     await this.page.fill(this.nominal_reward_field, await shop_voucher_data.nominal_reward);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
@@ -331,21 +369,28 @@ async createShopWithGeneralDisplayVoucherPage(shop_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(0, 45));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
-    // Ihoose tipe voucher and choose tipe reward as persentase
+    // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
+    await this.page.click(this.tipe_reward_dropdown);
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
-    await this.page.click(this.tanpa_batas_radio_btn);
+    await this.page.click(this.atur_diskon_maksimum_radio_btn);
+    await this.page.fill(this.jumlah_diskon_maksimum_field, await shop_voucher_data.maximum_discount_price);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
+    await this.page.waitForTimeout(1000);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
@@ -360,23 +405,30 @@ async createShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data) {
     await this.page.click(this.shopee_dropdownlist);
     await this.page.fill(this.nama_voucher_field, await shop_voucher_data.promotion_name);
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
-    await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
+    await this.page.click(this.pengaturan_tampilan_voucher_privat_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(0, 45));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
-    // Ihoose tipe voucher and choose tipe reward as persentase
+    // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
+    await this.page.click(this.tipe_reward_dropdown);
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
-    await this.page.click(this.tanpa_batas_radio_btn);
+    await this.page.click(this.atur_diskon_maksimum_radio_btn);
+    await this.page.fill(this.jumlah_diskon_maksimum_field, await shop_voucher_data.maximum_discount_price);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
+    await this.page.waitForTimeout(1000);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
@@ -399,9 +451,11 @@ async createShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data) 
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time)
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time)
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -410,6 +464,8 @@ async createShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data) 
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.tanpa_batas_radio_btn);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
@@ -462,17 +518,22 @@ async createProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscount
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    product_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    product_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
+    await this.page.click(this.tipe_reward_dropdown);
     await this.page.fill(this.persentase_diskon_field, await product_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.atur_diskon_maksimum_radio_btn);
     await this.page.fill(this.jumlah_diskon_maksimum_field, await product_voucher_data.maximum_discount_price);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await product_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await product_voucher_data.usage_quantity);
@@ -493,17 +554,22 @@ async createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPr
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    product_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    product_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
+    await this.page.click(this.tipe_reward_dropdown);
     await this.page.fill(this.persentase_diskon_field, await product_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.tanpa_batas_radio_btn);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await product_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await product_voucher_data.usage_quantity);
@@ -524,15 +590,20 @@ async createProductVoucherWithDiscountbyFixAmount(product_voucher_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    product_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    product_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as jumlah pasti
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.jumlah_pasti_dropdown_list);
+    await this.page.click(this.tipe_reward_dropdown);
     await this.page.fill(this.nominal_reward_field, await product_voucher_data.nominal_reward);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await product_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await product_voucher_data.usage_quantity);
@@ -553,17 +624,20 @@ async createProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDis
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    product_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    product_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_cashback_koin);
-    await this.page.click(this.tipe_reward_dropdown);
-    await this.page.click(this.persentase_dropdown_list);
     await this.page.fill(this.persentase_diskon_field, await product_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
-    await this.page.click(this.tanpa_batas_radio_btn);
+    await this.page.click(this.atur_diskon_maksimum_radio_btn);
+    await this.page.fill(this.jumlah_diskon_maksimum_field, await product_voucher_data.maximum_discount_price);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await product_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await product_voucher_data.usage_quantity);
@@ -572,7 +646,7 @@ async createProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDis
 
 async createProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data) {
     // Assert header
-    await expect(this.page.locator(this.header_buat_voucher_toko_baru_txt)).toHaveText('Buat Voucher Toko Baru');
+    await expect(this.page.locator(this.header_buat_voucher_toko_baru_txt)).toHaveText('Buat Voucher Produk Baru');
     // Input rincian dasar
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
@@ -584,17 +658,19 @@ async createProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDisco
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    product_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    product_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_cashback_koin);
-    await this.page.click(this.tipe_reward_dropdown);
-    await this.page.click(this.persentase_dropdown_list);
     await this.page.fill(this.persentase_diskon_field, await product_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.tanpa_batas_radio_btn);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await product_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await product_voucher_data.usage_quantity);
@@ -615,20 +691,25 @@ async createProductVoucherWithDisplayVoucherEarly(product_voucher_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    product_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    product_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Choose display voucher early time
     await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
-    await this.page.click(this.tampilkan_voucher_lebih_awal_datepicker);
+    await this.page.fill(this.tampilkan_voucher_lebih_awal_datepicker, await this.setDateAndTime(1, '09:00'));
+    // Get display voucher early time
+    const promotion_display_voucher_early = await this.page.inputValue(this.tampilkan_voucher_lebih_awal_datepicker);
+    product_voucher_data.promotion_display_voucher_early = await this.convertFormatDateForPreviewPage(promotion_display_voucher_early);
     // Input pengaturan reward
-    // Choose tipe voucher and choose tipe reward as persentase
-    await this.page.click(this.tipe_voucher_cashback_koin);
+    // Choose tipe voucher and choose tipe reward as jumlah pasti
+    await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
-    await this.page.click(this.persentase_dropdown_list);
-    await this.page.fill(this.persentase_diskon_field, await product_voucher_data.discount_amount);
-    // Choose no limit and input the maximum discount field
-    await this.page.click(this.tanpa_batas_radio_btn);
+    await this.page.click(this.jumlah_pasti_dropdown_list);
+    await this.page.fill(this.nominal_reward_field, await product_voucher_data.nominal_reward);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await product_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await product_voucher_data.usage_quantity);
@@ -649,17 +730,22 @@ async createProductVoucherWithGeneralDisplayVoucherPage(product_voucher_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    product_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    product_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
+    await this.page.click(this.tipe_reward_dropdown);
     await this.page.fill(this.persentase_diskon_field, await product_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.tanpa_batas_radio_btn);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await product_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await product_voucher_data.usage_quantity);
@@ -674,23 +760,28 @@ async createProductVoucherWithPrivateDisplayVoucherPage(product_voucher_data) {
     await this.page.click(this.shopee_dropdownlist);
     await this.page.fill(this.nama_voucher_field, await product_voucher_data.promotion_name);
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
-    await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
+    await this.page.click(this.pengaturan_tampilan_voucher_privat_radio_btn);
     // choose start time
     await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    product_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    product_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
+    await this.page.click(this.tipe_reward_dropdown);
     await this.page.fill(this.persentase_diskon_field, await product_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.tanpa_batas_radio_btn);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await product_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await product_voucher_data.usage_quantity);
@@ -713,17 +804,22 @@ async createProductVoucherWithSpesificChannelDislpayVoucherPage(product_voucher_
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    product_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    product_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    await this.page.waitForTimeout(1000);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
+    await this.page.click(this.tipe_reward_dropdown);
     await this.page.fill(this.persentase_diskon_field, await product_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.tanpa_batas_radio_btn);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await product_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await product_voucher_data.usage_quantity);
@@ -731,30 +827,47 @@ async createProductVoucherWithSpesificChannelDislpayVoucherPage(product_voucher_
 }
 
 async validateErrorCreateVoucherOnBasicInfoPage() {
-    await this.page.click(this.lanjutkan_btn);
-    // Validate blank field error
+    // Online shop empty validation
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_dropdownlist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_dropdownlist);
     await expect(this.page.locator(this.toko_online_field_error)).toContainText('Wajib dipilih.');
+    // Online shop empty validation
+    await this.page.fill(this.nama_voucher_field, 'test');
+    await this.page.fill(this.nama_voucher_field, '');
     await expect(this.page.locator(this.nama_voucher_field_error)).toContainText('Wajib diisi.');
+    // Voucher code empty validation
+    await this.page.fill(this.kode_voucher_field, 'test');
+    await this.page.fill(this.kode_voucher_field, '');
     await expect(this.page.locator(this.kode_voucher_field_error)).toContainText('Wajib diisi.');
-    await expect(this.page.locator(this.waktu_mulai_datepicker_error)).toContainText('Wajib diisi.');
-    await expect(this.page.locator(this.waktu_berakhir_datepicker_error)).toContainText('Wajib diisi.');
+    // Discount percentage empty validation
+    await this.page.fill(this.persentase_diskon_field, '20');
+    await this.page.fill(this.persentase_diskon_field, '');
     await expect(this.page.locator(this.persentase_diskon_field_error)).toContainText('Wajib diisi.');
+    // Total maximum discount empty validation
+    await this.page.fill(this.jumlah_diskon_maksimum_field, '20000');
+    await this.page.fill(this.jumlah_diskon_maksimum_field, '');
+    // await expect(this.page.locator(this.jumlah_diskon_maksimum_field_error)).toContainText('Wajib diisi.'); #https://hypefast-it.atlassian.net/browse/SAAS-561
+    // Turn on toggle lihat pengaturan khusus
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
+    // Change default value to empty
+    // Minimum basket empty validation
+    await this.page.fill(this.minimum_pembelian_field, '');
     await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Wajib diisi.');
+    // Usage quantity empty validation
+    await this.page.fill(this.maksimal_pemakaian_voucher_field, '');
     await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Wajib diisi.');
-    // Validate blank display voucher early datepicker
-    await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
-    await this.page.click(this.lanjutkan_btn);
-    await expect(this.page.locator(this.tampilkan_voucher_lebih_awal_datepicker_error)).toContainText('Wajib diisi.');
     // Validate input minimum value discount percentage
     await this.page.fill(this.persentase_diskon_field, '0');
-    await expect(this.page.locator(this.persentase_diskon_field_error)).toContainText('Minimum persentase diskon adalah 1');
-    // Validate input minimum value jumlah diskon maksimum
-    await this.page.fill(this.jumlah_diskon_maksimum_field, '0');
-    await expect(this.page.locator(this.jumlah_diskon_maksimum_field_error)).toContainText('Minimum jumlah diskon maksimum adalah 1');
+    // await expect(this.page.locator(this.persentase_diskon_field_error)).toContainText('Harap isi antara 1-99%.'); #https://hypefast-it.atlassian.net/browse/SAAS-583
+    await this.page.fill(this.persentase_diskon_field, '100');
+    // await expect(this.page.locator(this.persentase_diskon_field_error)).toContainText('Harap isi antara 1-99%.'); #https://hypefast-it.atlassian.net/browse/SAAS-583
     // Validate input minimum value usage quantity
     await this.page.fill(this.maksimal_pemakaian_voucher_field, '0');
-    await this.page.click(this.lanjutkan_btn);
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Masukkan kuota diantara 1 sampai 200000');
+    // await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Masukkan kuota diantara 1 sampai 200000'); #https://hypefast-it.atlassian.net/browse/SAAS-1037
+    await this.page.fill(this.maksimal_pemakaian_voucher_field, '2000001');
+    // await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Masukkan kuota diantara 1 sampai 200000'); #https://hypefast-it.atlassian.net/browse/SAAS-1037
 }
 
 async verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data) {
@@ -795,33 +908,32 @@ async verifyMaximumLengthvoucherCode() {
     // Input value maximum length voucher code
     await this.page.fill(this.kode_voucher_field, 'ABCDEF')
     // Assert value maximum length voucher code
-    const get_voucher_code_value = await this.page.inputValue(this.kode_voucher_field);
-    expect(get_voucher_code_value).toHaveText('ABCDE');
+    await expect(this.page.locator(this.kode_voucher_field)).toHaveValue("ABCDE");
 }
 
 async verifyInputSpecialCharacterAndAlphabetvoucherCode() {
     // Input special character and letter voucher code
     await this.page.fill(this.persentase_diskon_field, '2$#A0')
     // Assert value maximum length voucher code
-    const get_percentage_discount_value = await this.page.inputValue(this.persentase_diskon_field);
-    expect(get_percentage_discount_value).toHaveText('20');
+    await expect(this.page.locator(this.persentase_diskon_field)).toHaveValue("20");
 }
 
 async verifyMaxAndMinLengthNumberDiscountPercentageField() {
     // Input minimum value on percentage discount field
+    // https://hypefast-it.atlassian.net/browse/SAAS-583
     await this.page.fill(this.persentase_diskon_field, '0')
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Minimum persentase diskon adalah 1');
+    await expect(this.page.locator(this.persentase_diskon_field_error)).toContainText('Harap isi antara 1-99%.');
     // Input maximum value on percentage discount field
     await this.page.fill(this.persentase_diskon_field, '100')
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Maksimal persentase diskon adalah 99');
+    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Harap isi antara 1-99%.');
 }
 
 async verifyInputAlphabetAndSpecialCharacterMaximumDiscountField() {
     // Input special character and letter maximum discount
+    // https://hypefast-it.atlassian.net/browse/SAAS-579
     await this.page.fill(this.jumlah_diskon_maksimum_field, '2$#A0')
     // Assert value maximum length voucher code
-    const get_maximum_discount_value = await this.page.inputValue(this.jumlah_diskon_maksimum_field);
-    expect(get_maximum_discount_value).toHaveText('20');
+    await expect(this.page.locator(this.jumlah_diskon_maksimum_field)).toHaveValue("20");
 }
 
 async verifyInputMinimumBasketPriceLessThanFixAmountField() {
@@ -829,62 +941,59 @@ async verifyInputMinimumBasketPriceLessThanFixAmountField() {
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.jumlah_pasti_dropdown_list);
     await this.page.fill(this.nominal_reward_field, '10000');
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
+    // get default and verify default minimum basket price value
+    await expect(this.page.locator(this.minimum_pembelian_field)).toHaveValue("10001");
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, '5000');
-    await this.page.click(this.lanjutkan_btn);
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('- Tidak boleh sama dengan jumlah diskon.');
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('- Tidak boleh kurang dari jumlah diskon.');
+    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Harus lebih dari nominal diskon.');
 }
 
 async verifyInputMinumumOfMaximumDiscountPrice() {
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.jumlah_diskon_maksimum_field, '0');
-    await this.page.click(this.lanjutkan_btn);
-    await expect(this.page.locator(this.jumlah_diskon_maksimum_field_error)).toContainText('Minimum jumlah diskon maksimum tidak boleh lebih kecil dari 1');
+    await expect(this.page.locator(this.jumlah_diskon_maksimum_field_error)).toContainText('Wajib diisi.')
 }
 
 async verifyInputMaximumOfMaximumDiscountPriceMoreThanMaximumDiscountPrice() {
     // Validate discount by percentage and input Minimum Pembelian > Maksimum Diskon
+    // https://hypefast-it.atlassian.net/browse/SAAS-562
     await this.page.fill(this.persentase_diskon_field, '20');
     await this.page.fill(this.jumlah_diskon_maksimum_field, '10000');
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
+    // get default and verify default minimum basket price value
+    await expect(this.page.locator(this.minimum_pembelian_field)).toHaveValue("10001");
+    // Input value for negative case
     await this.page.fill(this.minimum_pembelian_field, '130000');
-    await this.page.click(this.lanjutkan_btn);
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Pengguna tidak dapat menggunakan diskon sepenuhnya, mohon atur seperti langkah berikut:');
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('1. Kurangi min. pembelian menjadi Rp650.000');
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('2. Kurangi persentase diskon menjadi 0%');
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('3. Tingkatkan maks. diskon menjadi Rp20.000.000');
+    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Pengguna tidak dapat menggunakan diskon sepenuhnya, mohon atur seperti langkah berikut:Kurangi min. pembelian menjadi IDR 50.000Kurangi persentase diskon menjadi 7%Tingkatkan maks. diskon menjadi IDR 26.000');
 }
 
 async verifyInputMaximumLengthVoucherName() {
     // Input 99 length voucher name
     await this.page.fill(this.nama_voucher_field, 'Create promotion create promotion create promotion create promotion create promotion create 123456789');
-    const get_percentage_discount_value = await this.page.inputValue(this.nama_voucher_field);
-    expect(get_percentage_discount_value.length).toBeLessThan('99');
+    await expect(this.page.locator(this.nama_voucher_field_error)).toContainText('Maks. 99 karakter.');   
 }
 
-async verifyProcessingSaveAsDraftErrorWhenOnlineShopAndVoucherNameIsEmpty() {
-    await this.page.click(this.keluar_dan_simpan_sebagai_draft_btn);
-    await expect(this.page.locator(this.toko_online_field_error)).toContainText('Wajib dipilih.');
-    await expect(this.page.locator(this.nama_voucher_field_error)).toContainText('Wajib diisi.');
-    await expect(this.page.locator(this.snackbar_error)).toContainText('Isi Toko Online dan Nama Voucher untuk simpan promosi sebagai draft.');
+async verifySaveAsDraftButtonDisableWhenOnlineShopAndVoucherNameIsEmpty() {
+    await expect(this.page.locator(this.keluar_dan_simpan_sebagai_draft_btn)).toBeDisabled();
 }
 
 async verifyTooltipOnSettingDisplayVoucher() {
     // Verify general setting display voucher tooltip
     await this.page.click(this.pengaturan_tampilan_voucher_umum_icon);
-    expect(pengaturan_tampilan_voucher_umum_icon_description).toContainText('Voucher ditampilkan untuk semua pengunjung tokomu.');
+    expect(this.page.locator(this.pengaturan_tampilan_voucher_umum_icon_description)).toContainText('Voucher ditampilkan untuk semua pengunjung tokomu.');
     // Verify private setting display voucher tooltip
     await this.page.click(this.pengaturan_tampilan_voucher_privat_icon);
-    expect(pengaturan_tampilan_voucher_privat_icon_description).toContainText('Voucher tidak ditampilkan di toko, hanya dibagikan melalui kode voucher.');
-    // Verify spesific channel shopee feed setting display voucher tooltip
-    await this.page.click(this.pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_icon);
-    expect(pengaturan_tampilan_voucher_spesifik_channel_shopee_feed_description).toContainText('Kamu dapat menampilkan voucher ini ketika streaming di Shopee Live');
-    // Verify spesific channel shopee live setting display voucher tooltip
-    await this.page.click(this.pengaturan_tampilan_voucher_spesifik_channel_shopee_live_icon);
-    expect(pengaturan_tampilan_voucher_spesifik_channel_shopee_live_description).toContainText('Kamu dapat memilih untuk menampilkan Voucher saat meng-upload video.');
+    expect(this.page.locator(this.pengaturan_tampilan_voucher_privat_icon_description)).toContainText('Voucher tidak ditampilkan di toko, hanya dibagikan melalui kode voucher.');
     // Verify coins cashback tooltip
     await this.page.click(this.tipe_voucher_cashback_koin_icon);
-    expect(tipe_voucher_cashback_koin_icon_description).toContainText('Pembeli yang menggunakan voucher Koin Cashback akan mendapatkan Koin Shopee. Biaya koin akan ditanggung oleh Penjual.');
+    expect(this.page.locator(this.tipe_voucher_cashback_koin_icon_description)).toContainText('Pembeli yang menggunakan voucher Koin Cashback akan mendapatkan Koin Shopee. Biaya koin akan ditanggung oleh Penjual.');
+}
+
+async verifyPrefixCode() {
+    await expect(this.page.locator(this.prefix_code_text)).toBeVisible();
 }
 
 async createShopVoucherForEndedStatus(shop_voucher_data) {
@@ -1294,6 +1403,35 @@ async verifyBackdateErrorPeriodTime() {
     await expect(this.page.locator(this.waktu_berakhir_datepicker_error)).toContainText('Tidak boleh kurang dari waktu sekarang.');
 }
 
+async verifyOnlineShopDropdownlistValue() {
+    await this.page.click(this.toko_online_dropdown);
+    await expect(this.page.locator(this.shopee_dropdownlist)).toBeEnabled();
+    await expect(this.page.locator(this.tokopedia_dropdownlist)).toBeDisabled();
+}
+
+async verifyDefaultDisplaySettingWhenSetDisplayVoucherEarly(shop_voucher_data) {
+    // Input rincian dasar
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_dropdownlist);
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.fill(this.nama_voucher_field, await shop_voucher_data.shop_voucher_name);
+    await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
+    // await this.page.click(this.pengaturan_tampilan_voucher_privat_radio_btn);
+    // choose start time
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
+    // Get period time value
+    await this.page.waitForTimeout(3000);
+    shop_voucher_data.start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    shop_voucher_data.end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Choose display voucher early time
+    await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
+    await this.page.fill(this.tampilkan_voucher_lebih_awal_datepicker, await this.setDateAndTime(1, '09:00'));
+    // Verify default display setting is umum
+    await expect(this.page.locator(this.pengaturan_tampilan_voucher_umum_radio_btn).isChecked()).toBeTruthy();
+}
+
 async setDateAndTime(date, time='') {
     // set date
     const start_date = new Date();
@@ -1311,18 +1449,32 @@ async setDateAndTime(date, time='') {
 
 async setDateAndTimeNew(date, time='') {
     // set date
-    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const start_date = new Date();
     start_date.setDate(start_date.getDate() + date);
     const dd = String(start_date.getDate()).padStart(1, '0');
-    const mm = String(start_date.getMonth() + 1).padStart(1, '0');
-    const month_name = monthNames[start_date.getMonth()];
+    const mm = String(start_date.getMonth() + 1).padStart(2, '0');
     const yyyy = start_date.getFullYear();
-    const set_date = `${dd} ${month_name} ${yyyy}`;
+    const set_date = `${yyyy}-${mm}-${dd}`;
     // set time
-    const set_time = time == "" ? "" : ` - ${await this.setTime(time)}`;
+    const set_time = time == "" ? "" : `T${await this.setTime(time)}`;
     // set date and time format
     const set_date_time = `${set_date}${set_time}`;
+    return set_date_time
+}
+
+async convertFormatDateForPreviewPage(ori_date_and_time) {
+    // Convert date
+    const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const split_ori_date_and_time = ori_date_and_time.split("T");
+    const date = split_ori_date_and_time[0];
+    const split_date = date.split("-");
+    const month_name = monthNames[(split_date[1]) - 1];
+    const set_date = `${split_date[2]} ${month_name} ${split_date[0]}`;
+    // Convert time
+    const ori_time = split_ori_date_and_time[1];
+    const set_time = ori_time.replace(":", ".");
+    // Combine convert date and time
+    const set_date_time = `${set_date} - ${set_time}`;
     return set_date_time
 }
 
@@ -1330,10 +1482,10 @@ async setTime(minutes) {
     var currentTime = new Date();
     var Time = currentTime.setTime(currentTime.getTime() + (60000 * minutes));
     var date = new Date(Time);
-    var hours = date.getHours();
+    var hours = "0" + date.getHours();
     var minutes = "0" + date.getMinutes();
     var seconds = "0" + date.getSeconds();
-    var formattedTime = hours + ':' + minutes.substr(-2);
+    var formattedTime = hours.substr(-2) + ':' + minutes.substr(-2);
     return formattedTime
 }
 
@@ -1427,6 +1579,7 @@ async checkVoucherSettingBasedOnReward(promotion_data){
         console.error('voucher reward not found');
     }
 }
+
 async checkVoucherSettingBasedOnMaximumDiscount(promotion_data){
     await this.page.waitForTimeout(3000);
     if (promotion_data.maximum_discount_price == 'Tanpa Batas'){

@@ -72,24 +72,24 @@ constructor(page) {
 }
 
 async clickCreateNewPromotionButton() {
-    await this.page.waitForSelector(this.buat_promosi_baru_btn);
+    await this.page.waitForTimeout(2000);
     await this.page.click(this.buat_promosi_baru_btn);
 }
 
 async createNewShopVoucher() {
-    await this.page.click(this.buat_promosi_baru_btn);
+    await this.clickCreateNewPromotionButton();
     await this.page.click(this.popup_tipe_promosi_voucher_toko_btn);
     await this.page.click(this.popup_tipe_pilih_dan_lanjutkan_btn);
 }
 
 async createNewProductVoucher() {
-    await this.page.click(this.buat_promosi_baru_btn);
+    await this.clickCreateNewPromotionButton();
     await this.page.click(this.popup_tipe_promosi_voucher_produk_btn);
     await this.page.click(this.popup_tipe_pilih_dan_lanjutkan_btn);
 }
 
 async createNewDiscount() {
-    await this.page.click(this.buat_promosi_baru_btn);
+    await this.clickCreateNewPromotionButton();
     await this.page.click(this.popup_tipe_promosi_diskon_btn);
     await this.page.click(this.popup_tipe_pilih_dan_lanjutkan_btn);
 }
