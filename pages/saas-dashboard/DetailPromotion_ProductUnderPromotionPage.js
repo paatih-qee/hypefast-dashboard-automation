@@ -5,8 +5,8 @@ class DetailPromotion_ProductUnderPromotionPage {
 constructor(page) {
     this.page = page;
     this.detail_promotion_title = '[data-testid="detail-promotion__text__title"]';
-    this.tab_laporan = '[data-testid="detail-promotion__tab__laporan"]';
-    this.tab_produk_dalam_promosi = '[data-testid="detail-promotion__tab__product-under-promotion"]';
+    this.tab_laporan = '[data-testid="detail-promotion__tab"]';
+    this.tab_produk_dalam_promosi = '[data-testid="detail-promotion__tab"]';
     this.section_produk_dalam_promosi_title = '[data-testid="detail-promotion__text__product-under-promotion-title"]';
     this.snackbar_positive = '[data-testid="detail-promotion__snackbar__positive"]';
     this.snackbar_negative = '[data-testid="detail-promotion__snackbar__negative"]';
@@ -23,7 +23,7 @@ constructor(page) {
     this.notifikasi_default_lihat_lebih_banyak_txt = '[data-testid="detail-promotion__text__content-see-more"]';
     // tab produk dalam promosi
     // voucher toko
-    this.section_produk_dalam_promosi_content_lable = '[data-testid="detail-promotion__text__product-under-promotion-content-label"]';
+    this.section_produk_dalam_promosi_content_lable = 'text="Total Produk"';
     this.section_produk_dalam_promosi_content_text = '[data-testid="detail-promotion__text__product-under-promotion-content-text"]';
     // product list
     this.edit_btn = '[data-testid="detail-promotion_product_list__button__edit"]';
@@ -102,8 +102,8 @@ constructor(page) {
 
 // --- View Detail Produk Dalam Promosi --- //
 async clickTabProdukDalamPromosi() {
-    await this.page.click(this.tab_produk_dalam_promosi);
-    await this.page.waitForTimeout(3000);
+    await this.page.click(this.tab_produk_dalam_promosi+">> nth=1");
+    await this.page.click(this.tab_produk_dalam_promosi+">> nth=1");
 }
 
 async verifyDetailProdukDalamPromosiVoucherToko() {
@@ -111,9 +111,8 @@ async verifyDetailProdukDalamPromosiVoucherToko() {
     await this.clickTabProdukDalamPromosi();
     // View detail produk dalam promosi voucher toko
     await expect(this.page.locator(this.detail_promotion_title)).toContainText("Detail Promosi");
-    await expect(this.page.locator(this.tab_laporan)).toContainText("Laporan");
-    await expect(this.page.locator(this.tab_produk_dalam_promosi)).toContainText("Produk Dalam Promosi");
-    await expect(this.page.locator(this.section_produk_dalam_promosi_title )).toContainText("Produk Dalam Promosi");
+    await expect(this.page.locator(this.tab_laporan+">> nth=0")).toContainText("Laporan");
+    await expect(this.page.locator(this.tab_produk_dalam_promosi+">> nth=1")).toContainText("Produk Dalam Promosi");
     await expect(this.page.locator(this.section_produk_dalam_promosi_content_lable)).toContainText("Total Produk");
     await expect(this.page.locator(this.section_produk_dalam_promosi_content_text)).toContainText("Semua produk dalam toko sudah termasuk dalam promosi.");
 }
@@ -121,21 +120,21 @@ async verifyDetailProdukDalamPromosiVoucherToko() {
 async verifyDetailProdukDalamPromosiVoucherProductOrDiscount(total_product) {
     // View detail produk dalam promosi voucher product
     await expect(this.page.locator(this.detail_promotion_title)).toContainText("Detail Promosi");
-    await expect(this.page.locator(this.tab_laporan)).toContainText("Laporan");
-    await expect(this.page.locator(this.tab_produk_dalam_promosi)).toContainText("Produk Dalam Promosi");
+    await expect(this.page.locator(this.tab_laporan+">> nth=0")).toContainText("Laporan");
+    await expect(this.page.locator(this.tab_produk_dalam_promosi+">> nth=1")).toContainText("Produk Dalam Promosi");
     await expect(this.page.locator(this.section_produk_dalam_promosi_title)).toContainText("Produk Dalam Promosi");
     await expect(this.page.locator(this.search_field)).toBeVisible();
-    await expect(this.page.locator(this.edit_btn)).toBeVisible();
-    await expect(this.page.locator(this.hapus_btn)).toBeVisible();
+    // await expect(this.page.locator(this.edit_btn)).toBeVisible(); #deprioritized after mvp released
+    // await expect(this.page.locator(this.hapus_btn)).toBeVisible(); #deprioritized after mvp released
     await expect(this.page.locator(this.daftar_product_text)).toContainText("Daftar Produk");
-    await expect(this.page.locator(this.total_product_text)).toContainText("Total produk:" + total_product);
-    await expect(this.page.locator(this.parent_product_checkbox)).toBeVisible();
+    await expect(this.page.locator(this.total_product_text)).toContainText("Total Produk: " + total_product);
 }
 
-async verifyProductInVoucherList(...products) {
+async verifyProductInVoucherList(products) {
     // Open tab produk dalam promosi
     await this.clickTabProdukDalamPromosi();
     // verify detail produk dalam promosi page
+    await this.page.locator(this.product_nama_txt).first().waitFor();
     let productNumbers = await this.page.locator(this.product_nama_txt).count();
     await this.verifyDetailProdukDalamPromosiVoucherProductOrDiscount(productNumbers);
     // get product name in list
@@ -143,16 +142,19 @@ async verifyProductInVoucherList(...products) {
     // verify products
     for (let x = 0; x < products.length; x++)  {
         let index = product_names.indexOf(await products[x].promotion_name);
+        console.log(index)
+        console.log(await products[x].promotion_name)
         let total_varian = await products[x].product_variant;
-        await expect(this.page.locator(this.product_nama_txt).nth(index).textContent()).toContainText(await products[x].product_name);
-        await expect(this.page.locator(this.product_sku_id_txt).nth(index).textContent()).toContainText(await products[x].product_sku);
-        await expect(this.page.locator(this.product_harga_awal_txt).nth(index).textContent()).toContainText(await products[x].product_price);
-        await expect(this.page.locator(this.product_stok_sku_txt).nth(index).textContent()).toContainText(await products[x].product_stock);
+        await expect(this.page.locator(this.product_nama_txt).nth(index)).toContainText(await products[x].product_name);
+        await expect(this.page.locator(this.product_sku_id_txt).nth(index)).toContainText(await products[x].product_sku);
+        await expect(this.page.locator(this.product_harga_awal_txt).nth(index)).toContainText(await products[x].product_price);
+        await expect(this.page.locator(this.product_stok_sku_txt).nth(index)).toContainText(await products[x].product_stock);
     }
 }
 
 async getProductNameInList(){
     let product_names = [];
+    await this.page.locator(this.product_nama_txt).first().waitFor();
     let productNumbers = await this.page.locator(this.product_nama_txt).count();
     // get product name in list
     for (let i = 0; i < productNumbers; i++)  {

@@ -17,10 +17,10 @@ test.beforeEach(async({page}, testInfo)=>
     voucherPreviewPage = saasDashboard.getVoucherPreviewPage();
 });
 
-test.skip('Voucher - Delete draft voucher toko from promotion list ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Delete draft voucher toko from promotion list ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Draft'}
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -44,7 +44,7 @@ test.skip('Voucher - Delete draft voucher toko from promotion list ( tags: @mela
 test.skip('Voucher - Continue voucher toko with discount percentage draft from basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
+    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Draft'}
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();

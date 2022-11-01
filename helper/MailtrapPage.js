@@ -28,8 +28,9 @@ constructor(page) {
     // Marketing dashboard adaptation - email notif
     this.promotion_type = '[data-testid="email__text__promotion-type"]';
     this.promotion_name = '[data-testid="email__text__promotion-name"]';
-    this.promotion_status = '[data-testid="email__text__promotion-status"]';
-    this.product_detail_button = '[data-testid="email__button__see-promotion"]';
+    this.promotion_status = '[data-testid="email__text__status-proses"]';
+    // this.product_detail_button = '[data-testid="email__button__lihat-promosi"]';
+    this.product_detail_button = 'text="Lihat Promosi"'
     // Marketplace Connection - email notif to admin
     this.marketplace_connection_email_message= '[data-testid="email__text__email-message"]';
     this.marketplace_connection_user_id= '[data-testid="email__text__user-id"]';
@@ -49,6 +50,7 @@ constructor(page) {
     this.details_events_time = '[data-testid="email__text__events-time"]';
     this.details_events_add_to_calendar_button = '[data-testid="email__button__add-events-to-calendar"]';
     this.details_events_detail_link = '[data-testid="email__text-link__detail-events"]';
+    this.dev_environment_inbox = 'text="Dev Environtment"'
 }
 
 async loginToMailtrap() {
@@ -63,6 +65,8 @@ async loginToMailtrap() {
     await this.page.click(this.password_text_field);
     await this.page.fill(this.password_text_field, process.env.MAILTRAP_USER_PASSWORD);
     await this.page.click(this.login_button);
+    await this.page.waitForSelector(this.dev_environment_inbox);
+    await this.page.click(this.dev_environment_inbox);
     await this.page.waitForSelector(this.inbox_menu);
     await expect(this.page).toHaveURL(/.*\/inboxes/);
 }
@@ -81,23 +85,22 @@ async verifyEmail(email) {
     await newPage.close();
 }
 
-async verifyPromotionCreation(subejct_email,promotion_data,creation_status) {
+async verifyPromotionCreation(subject_email,promotion_data,creation_status) {
     await this.loginToMailtrap();
     await this.searchEmailonInbox(subject_email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
     await this.page.waitForSelector(this.body_email_html);
     //verify isi email
-    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_type)).toHaveText(await promotion_data.promotion_type);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_type)).toContainText(await promotion_data.promotion_type);
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_name)).toHaveText(await promotion_data.promotion_name);
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_status)).toHaveText(creation_status);
     const [newPage] = await Promise.all([
         this.page.waitForEvent('popup'),
         await this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button).click()
     ]);
-    await newPage.waitForLoadState();
+    await newPage.waitForLoadState();    
     await newPage.close();
-    await this.loginPage.goToLoginPage();
 }
 
 async verifyGetTwoInbox(email) {
@@ -119,7 +122,7 @@ async resetPassword(email) {
 }
 
 async searchEmailonInbox(email) {
-    await this.page.click(this.inbox_name_link);
+    // await this.page.click(this.inbox_name_link);
     await this.page.click(this.search_field);
     await this.page.fill(this.search_field, email);
     await this.page.locator(this.search_field).press('Enter');

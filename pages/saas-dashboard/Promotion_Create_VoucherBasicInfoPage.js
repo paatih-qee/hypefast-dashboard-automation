@@ -81,18 +81,24 @@ async createShopVoucherAndSavetoDraftStatus(shop_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(170, '09:00'));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(14, 1));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(171, '12:00'));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(15, 1));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
     await this.page.click(this.tipe_reward_dropdown);
     await this.page.click(this.persentase_dropdown_list);
+    await this.page.click(this.tipe_reward_dropdown);
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.atur_diskon_maksimum_radio_btn);
@@ -104,7 +110,6 @@ async createShopVoucherAndSavetoDraftStatus(shop_voucher_data) {
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
     await this.page.click(this.keluar_dan_simpan_sebagai_draft_btn);
     await this.page.click(this.popup_draft_confirmation_lihat_daftar_promosi_button);
-    
 }
 
 async createProductVoucherAndSavetoDraftStatus(product_voucher_data) {
@@ -117,13 +122,18 @@ async createProductVoucherAndSavetoDraftStatus(product_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(170, '09:00'));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(2, 1));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(171, '12:00'));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(3, 1));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    product_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    product_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
+    product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    product_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    product_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -152,15 +162,18 @@ async createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPri
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(0, 45));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(1, 1));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(2, 1));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -173,7 +186,6 @@ async createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPri
     await this.page.fill(this.jumlah_diskon_maksimum_field, await shop_voucher_data.maximum_discount_price);
     // Turn on see custom setting toggle
     await this.page.click(this.lihat_pengaturan_khusus_toggle);
-    await this.page.waitForTimeout(1000);
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
@@ -190,15 +202,18 @@ async createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(0, 45));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(1, 45));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(2, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -212,7 +227,6 @@ async createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
-    // https://hypefast-it.atlassian.net/browse/SAAS-838
     await this.page.click(this.lanjutkan_btn);
 }
 
@@ -226,15 +240,18 @@ async createShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(3, 45));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(1, 1));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(4, 60));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(2, 1));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as jumlah pasti
     await this.page.click(this.tipe_voucher_diskon);
@@ -263,16 +280,17 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscou
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_cashback_koin_radio_btn);
-    await this.page.click(this.tipe_reward_dropdown);
-    await this.page.click(this.persentase_dropdown_list);
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
     // Choose set amount and input the maximum discount field
     await this.page.click(this.atur_diskon_maksimum_radio_btn);
@@ -299,16 +317,17 @@ async createShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscount
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_cashback_koin_radio_btn);
-    await this.page.click(this.tipe_reward_dropdown);
-    await this.page.click(this.persentase_dropdown_list);
     await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
     // Choose no limit and input the maximum discount field
     await this.page.click(this.tanpa_batas_radio_btn);
@@ -330,18 +349,21 @@ async createShopVoucherWithDisplayVoucherEarly(shop_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(2, 45));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(3, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Choose display voucher early time
     await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
-    await this.page.fill(this.tampilkan_voucher_lebih_awal_datepicker, await this.setDateAndTime(1, '09:00'));
+    await this.page.fill(this.tampilkan_voucher_lebih_awal_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get display voucher early time
     const promotion_display_voucher_early = await this.page.inputValue(this.tampilkan_voucher_lebih_awal_datepicker);
     shop_voucher_data.promotion_display_voucher_early = await this.convertFormatDateForPreviewPage(promotion_display_voucher_early);
@@ -373,11 +395,14 @@ async createShopWithGeneralDisplayVoucherPage(shop_voucher_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -411,11 +436,14 @@ async createShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -470,38 +498,6 @@ async createShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data) 
     await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_btn);
-
-
-    // Assert header
-    await expect(this.page.locator(this.header_buat_voucher_toko_baru_txt)).toHaveText('Buat Voucher Toko Baru');
-    // Input rincian dasar
-    await this.page.click(this.toko_online_dropdown);
-    await this.page.click(this.shopee_dropdownlist);
-    await this.page.fill(this.nama_voucher_field, await shop_voucher_data.promotion_name);
-    await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
-    await this.page.click(this.pengaturan_tampilan_voucher_channel_spesifik_radio_btn);
-    await this.page.click(this.channel_spesifik_shopee_live_checkbox);
-    await this.page.click(this.channel_spesifik_shopee_feed_checkbox);
-    // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
-    // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
-    // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
-    // Input pengaturan reward
-    // Ihoose tipe voucher and choose tipe reward as persentase
-    await this.page.click(this.tipe_voucher_diskon);
-    await this.page.click(this.tipe_reward_dropdown);
-    await this.page.click(this.persentase_dropdown_list);
-    await this.page.fill(this.persentase_diskon_field, await shop_voucher_data.discount_amount);
-    // Choose no limit and input the maximum discount field
-    await this.page.click(this.tanpa_batas_radio_btn);
-    // Input minimum pembelian and usage quantity
-    await this.page.fill(this.minimum_pembelian_field, await shop_voucher_data.minimum_basket_price);
-    await this.page.fill(this.maksimal_pemakaian_voucher_field, await shop_voucher_data.usage_quantity);
-    await this.page.click(this.lanjutkan_btn);
 }
 
 async createProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data) {
@@ -520,8 +516,12 @@ async createProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscount
     // Get period time value
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    product_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    product_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -555,10 +555,15 @@ async createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPr
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
     await this.page.waitForTimeout(1000);
+    // Get period time value
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    product_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    product_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -590,11 +595,14 @@ async createProductVoucherWithDiscountbyFixAmount(product_voucher_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    product_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    product_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as jumlah pasti
     await this.page.click(this.tipe_voucher_diskon);
@@ -624,11 +632,14 @@ async createProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDis
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    product_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    product_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_cashback_koin);
@@ -658,11 +669,14 @@ async createProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDisco
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    product_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    product_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_cashback_koin);
@@ -687,18 +701,21 @@ async createProductVoucherWithDisplayVoucherEarly(product_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(2, '09:00'));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(2, 45));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(3, '12:00'));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(3, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    product_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    product_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Choose display voucher early time
     await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
-    await this.page.fill(this.tampilkan_voucher_lebih_awal_datepicker, await this.setDateAndTime(1, '09:00'));
+    await this.page.fill(this.tampilkan_voucher_lebih_awal_datepicker, await this.setDateAndTimeNew(1, 60));
     // Get display voucher early time
     const promotion_display_voucher_early = await this.page.inputValue(this.tampilkan_voucher_lebih_awal_datepicker);
     product_voucher_data.promotion_display_voucher_early = await this.convertFormatDateForPreviewPage(promotion_display_voucher_early);
@@ -726,15 +743,18 @@ async createProductVoucherWithGeneralDisplayVoucherPage(product_voucher_data) {
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '09:00'));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(2, 45));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(3, 60));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    product_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    product_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -766,11 +786,14 @@ async createProductVoucherWithPrivateDisplayVoucherPage(product_voucher_data) {
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '12:00'));
     // Get period time value
-    await this.page.waitForTimeout(1000);
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
     product_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
     product_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    product_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    product_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -945,6 +968,12 @@ async verifyInputMinimumBasketPriceLessThanFixAmountField() {
     await this.page.click(this.lihat_pengaturan_khusus_toggle);
     // get default and verify default minimum basket price value
     await expect(this.page.locator(this.minimum_pembelian_field)).toHaveValue("10001");
+    // Turn off see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
+    // Turn on see custom setting toggle
+    await this.page.click(this.lihat_pengaturan_khusus_toggle);
+    // get default and verify default minimum basket price value
+    await expect(this.page.locator(this.minimum_pembelian_field)).toHaveValue("10001");
     // Input minimum pembelian and usage quantity
     await this.page.fill(this.minimum_pembelian_field, '5000');
     await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Harus lebih dari nominal diskon.');
@@ -1038,9 +1067,14 @@ async createDraftShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscou
     // choose end time
     await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(171, '12:00'));
     // Get period time value
-    await this.page.waitForTimeout(3000);
-    shop_voucher_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
-    shop_voucher_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
+    // Convert format for preview page
+    shop_voucher_data.promotion_start_time = await this.convertFormatDateForPreviewPage(promotion_start_time);
+    shop_voucher_data.promotion_end_time = await this.convertFormatDateForPreviewPage(promotion_end_time);
+    // Convert format for promotion list
+    shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -1451,7 +1485,7 @@ async setDateAndTimeNew(date, time='') {
     // set date
     const start_date = new Date();
     start_date.setDate(start_date.getDate() + date);
-    const dd = String(start_date.getDate()).padStart(1, '0');
+    const dd = String(start_date.getDate()).padStart(2, '0');
     const mm = String(start_date.getMonth() + 1).padStart(2, '0');
     const yyyy = start_date.getFullYear();
     const set_date = `${yyyy}-${mm}-${dd}`;
@@ -1476,6 +1510,23 @@ async convertFormatDateForPreviewPage(ori_date_and_time) {
     // Combine convert date and time
     const set_date_time = `${set_date} - ${set_time}`;
     return set_date_time
+}
+
+async convertFormatDateForPromotionListPage(ori_date_and_time) {
+    // Convert date
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sept", "Okt", "Nov", "Des"];
+    const split_ori_date_and_time = ori_date_and_time.split("T");
+    const ori_date = split_ori_date_and_time[0];
+    const split_date = ori_date.split("-");
+    const month_name = monthNames[(split_date[1]) - 1];
+    let date
+    if (split_date[2] < 10){
+        date = split_date[2].replace('0','');
+    } else {
+        date = split_date[2];
+    }
+    const set_date = `${date} ${month_name} ${split_date[0]}`;
+    return set_date
 }
 
 async setTime(minutes) {
