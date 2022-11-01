@@ -109,8 +109,8 @@ async verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
     // await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('IDR'+ await shop_voucher_data.minimum_basket_price); #https://hypefast-it.atlassian.net/browse/SAAS-1095
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
-    // await this.page.click(this.lanjutkan_button);
-    // await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    await this.page.click(this.lanjutkan_button);
+    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
 }
 
 async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data) {
