@@ -303,6 +303,7 @@ async validateSyncProductInProgress(){
     await expect(this.page.locator(this.warning_notification_sync_product_title)).toHaveText(title);
     await expect(this.page.locator(this.warning_notification_sync_product_message)).toHaveText(desc);
     await this.page.waitForTimeout(10000);
+    await this.page.reload();
 }
 
 async validateSyncProductFinished(){
