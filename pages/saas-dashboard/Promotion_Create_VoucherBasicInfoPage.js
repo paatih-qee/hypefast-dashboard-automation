@@ -1533,10 +1533,16 @@ async setTime(minutes) {
     var currentTime = new Date();
     var Time = currentTime.setTime(currentTime.getTime() + (60000 * minutes));
     var date = new Date(Time);
-    var hours = "0" + date.getHours();
+    var get_hours = date.getHours();
+    let hours
+    if (get_hours < 10){
+        hours = "0" + date.getHours();
+    } else {
+        hours = date.getHours();
+    }
     var minutes = "0" + date.getMinutes();
     var seconds = "0" + date.getSeconds();
-    var formattedTime = hours.substr(-2) + ':' + minutes.substr(-2);
+    var formattedTime = hours + ':' + minutes.substr(-2);
     return formattedTime
 }
 
