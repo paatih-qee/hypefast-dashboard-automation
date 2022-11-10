@@ -15,7 +15,7 @@ constructor(page) {
     this.daftar_produk_submenu = '[data-testid="home__submenu__product-list"]:visible';
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
-    this.infografis_pembeli_menu = '[data-testid="home__menu__customer_infographic"]:visible'
+    this.infografis_pembeli_menu = '[data-testid="home__menu__demographics"]:visible'
     this.daftar_webinar_menu = '[data-testid="home__menu__events-list"]:visible'
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
     // -- akunku menu -- //
