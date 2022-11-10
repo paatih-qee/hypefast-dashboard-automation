@@ -5,8 +5,8 @@ test.beforeAll(async()=>
 {
     const apiContext = await request.newContext();
     api = new SaasAPIBase(apiContext);
-    email = 'geyof36738@upshopt.com';
-    password = 'qwerty1234';
+    email = 'seller_shopee@mail.com';
+    password = 'Testingdev123!';
 });
 
 test.skip('LoginViaAPI (@api)', async ({request})=>

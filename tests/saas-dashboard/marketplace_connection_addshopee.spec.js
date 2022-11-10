@@ -12,44 +12,56 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test.skip('Success to Add Shopee Connection', async ({page})=>
-{   
-    
-    await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+test.skip('(-) Success to Add Shopee Connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addShopeeConnection();
     //authorized to shopee marketplace
     //await mpConnectionPage.verifyAddShopeeSuccess();
 });
 
-test.skip('Failed add Shopee Connection because already used in another Connection', async ({page})=>
+test.skip('(-) Failed add Shopee Connection because already used in another Connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
-    await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     //authorized to shopee marketplace
     //await mpConnectionPage.verifyAddShopeeFailedAlreadyUsed();
 });
 
-test.skip('Failed add Shopee Connection failed login', async ({page})=>
+test.skip('(-) Failed add Shopee Connection failed login ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
-    await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     //authorized to shopee marketplace
     //await mpConnectionPage.verifyAddShopeeFailed();
 });
 
-test.skip('Add shopee - validate pop up add shopee', async ({page})=>
+test('Add shopee - validate pop up add shopee( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
-    await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
+    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
-    await mpConnectionPage.clickBuatPromosiSaya();
+    await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.cancelAddShopeeConnection();
+    await homePage.clickKeluarMenu()
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
+    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.cancelAddShopeeConnectionCloseIcon();
 });
-

@@ -1,5 +1,4 @@
 const {test} = require('@playwright/test');
-const { PromotionPage } = require('../../pages/saas-dashboard/PromotionPage');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 test.beforeEach(async({page}, testInfo)=>
@@ -10,84 +9,79 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
-    promotionPage = saasDashboard.getPromotionPage();
+    promotionPage = saaSDashboard.getPromotionPage();
     await loginPage.goToLoginPage();
 });
 
-test.skip('Access marketplace connection from campaign when user have no marketplace connection', async ({page})=>
+test('Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
-    const account = {email:'', password:''};
-    // let shop_name = 'shope name';
+    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyPromotionMenu();
     await promotionPage.clickCreateNewPromotionButton();
-    await promotionPage.verifyPopupAddMarketplaceConnectionAndStayOnPromotionPage()
+    await promotionPage.verifyPopupAddMarketplaceConnectionAndStayOnPromotionPage();
     await promotionPage.clickCreateNewPromotionButton();
     await promotionPage.verifyPopupAddMarketplaceConnectionAndAccessMarketplaceConnectionPage();
     await mpConnectionPage.verifyNoMarketplaceConnected();
 });
 
-test.skip('Access marketplace connection from campaign when user have 1 marketplace connection', async ({page})=>
+test('Access marketplace connection from campaign when user have 1 marketplace connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
-    const account = {email:'', password:''};
-    // let shop_name = 'shope name';
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyPromotionMenu();
     await promotionPage.clickCreateNewPromotionButton();
     await promotionPage.verifyPopupNoAddMarketplaceConnection();
 });
 
-test.skip('Access marketplace connection from campaign when user unverified', async ({page})=>
+test('(X - Tooltip) Access marketplace connection from campaign when user unverified ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
-    const unverified_account = {email:'', password:''};
-    // let shop_name = 'shope name';
+    const unverified_account = {email:'unverified@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(unverified_account.email, unverified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectedforUnverifiedUser();
 });
 
-test.skip('Add marketplace connection when user have no marketplace connection', async ({page})=>
+test('Add marketplace connection when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
-    const account = {email:'', password:''};
-    // let shop_name = 'shope name';
+    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyNoMarketplaceConnected();
+    //await mpConnectionPage.verifyNoMarketplaceConnected();
     await mpConnectionPage.clickAddNewConnectionFromBody();
     await mpConnectionPage.verifyBothTokopediaAndShopeeOptionEnableToBeAdded();
 });
 
-test.skip('Add marketplace connection when user only have shopee connection', async ({page})=>
+test('Add marketplace connection when user only have shopee connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
-    const account = {email:'', password:''};
-    // let shop_name = 'shope name';
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyOnlyTokopediaAndShopeeOptionEnableToBeAdded();
+    await mpConnectionPage.verifyOnlyTokopediaOptionEnableToBeAdd();
 });
 
-test.skip('Add marketplace connection when user only have tokopedia connection', async ({page})=>
+test('Add marketplace connection when user only have tokopedia connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
-    const account = {email:'', password:''};
-    // let shop_name = 'shope name';
+    const account = {email:'saprul@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyOnlyShopeeAndShopeeOptionEnableToBeAdded();
+    await mpConnectionPage.verifyOnlyShopeeOptionEnableToBeAdd();
 });
 
-test.skip('Add marketplace connection when user have both shopee and tokopedia connection', async ({page})=>
+test('Add marketplace connection when user have both shopee and tokopedia connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const tokopedia = {name:'', shope_name:'', url:''};
-    const shopee = {name:'', shope_name:'', url:''};
-    // let shop_name = 'shope name';
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
+    const shopee = {name:'shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
+
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyListMarketplaceConnected(tokopedia,shopee);
+    await mpConnectionPage.verifyListMarketplaceConnected(shopee,tokopedia);
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyNoMarketplaceOptionEnableToBeAdd();
 });

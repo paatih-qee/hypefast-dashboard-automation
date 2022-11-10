@@ -47,7 +47,7 @@ constructor(page) {
     this.promotion_list_delete_dropdownItemProps = '[data-testid="promotion__promotion_list_dropdownItemProps__promotion-list-delete"]';
     this.promotion_list_duplicate_dropdownItemProps = '[data-testid="promotion__promotion_list_dropdownItemProps__promotion-list-duplicate"]';
     this.promotion_list_ended_dropdownItemProps = '[data-testid="promotion__promotion_list_dropdownItemProps__promotion-list-ended"]';
-    this.buat_promosi_baru_btn = '[data-testid="promotion__button__buat_promosi_baru"]';
+    this.buat_promosi_baru_btn = '[data-testid="promotion__button__buat_promosi_baru"] > span';
     this.popup_tipe_promosi_voucher_toko_btn = '[data-testid="promotion__button__voucher-toko"]';
     this.popup_tipe_promosi_voucher_produk_btn = '[data-testid="promotion__button__voucher-produk"]';
     this.popup_tipe_promosi_diskon_btn = '[data-testid="promotion__button__diskon"]';
@@ -63,11 +63,11 @@ constructor(page) {
     this.popup_hapus_promosi_button = '[data-testid="promotion-popup__button__delete-promotion"]'
     this.popup_batalkan_button = '[data-testid="promotion-popup__button__cancel"]'
     // Popup Koneksikan Toko Online
-    this.popup_marketplace_connection_close_icon = '[data-testid="promotion-marketplace-connection-popup__icon__close"]';
-    this.popup_marketplace_connection_title = '[data-testid="promotion-marketplace-connection-popup__text__title"]';
-    this.popup_marketplace_connection_content = '[data-testid="promotion-marketplace-connection-popup__text__content"]';
-    this.popup_marketplace_connection_kembali_button = '[data-testid="promotion-marketplace-connection-popup__button__back"]';
-    this.popup_marketplace_connection_koneksikan_toko_button = '[data-testid="promotion-marketplace-connection-popup__button__connect-marketplace"]';
+    this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__icon__close__close"]';
+    this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
+    this.popup_marketplace_connection_content = '[data-testid="marketplace-connection-popup__text__content"]';
+    this.popup_marketplace_connection_kembali_button = '[data-testid="marketplace-connection-popup__button__back"]';
+    this.popup_marketplace_connection_koneksikan_toko_button = '[data-testid="marketplace-connection-popup__button__connect-marketplace"]';
     // Sync Product Information
     this.default_notification_sync_product_title = '[data-testid="promotion__text__notification-bar-sync-product-title"]';
     this.default_notification_sync_product_content = '[data-testid="promotion__text__notification-bar-sync-product-content"]';
@@ -75,7 +75,8 @@ constructor(page) {
 }
 
 async clickCreateNewPromotionButton() {
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(3000);
+    await this.page.waitForSelector(this.buat_promosi_baru_btn);
     await this.page.click(this.buat_promosi_baru_btn);
 }
 
@@ -410,6 +411,7 @@ async verifyPopupAddMarketplaceConnectionAndAccessMarketplaceConnectionPage(){
 async verifyPopupAddMarketplaceConnectionAndStayOnPromotionPage(){
     const popup_content = `Untuk menambahkan inventori dan data dari toko online ke Melaka, kamu perlu melakukan koneksi toko online terlebih dahulu.`
     // verify warning
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.popup_marketplace_connection_close_icon)).toBeVisible();
     await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Perlu koneksi toko online');
     await expect(this.page.locator(this.popup_marketplace_connection_content)).toHaveText(popup_content);
