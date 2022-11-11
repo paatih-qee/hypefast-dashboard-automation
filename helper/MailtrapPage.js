@@ -51,9 +51,10 @@ constructor(page) {
     this.details_events_add_to_calendar_button = '[data-testid="email__button__add-events-to-calendar"]';
     this.details_events_detail_link = '[data-testid="email__text-link__detail-events"]';
     this.dev_environment_inbox = 'text="Dev Environtment"'
+    this.my_inbox = '[title="My Inbox"]'
 }
 
-async loginToMailtrap() {
+async loginToMailtrap(inbox) {
     await this.page.goto(this.url);
     await this.page.waitForSelector(this.email_text_field);
     // input email
@@ -65,14 +66,27 @@ async loginToMailtrap() {
     await this.page.click(this.password_text_field);
     await this.page.fill(this.password_text_field, process.env.MAILTRAP_USER_PASSWORD);
     await this.page.click(this.login_button);
-    await this.page.waitForSelector(this.dev_environment_inbox);
-    await this.page.click(this.dev_environment_inbox);
+    if (inbox == 'my inbox'){
+        await this.goToMyInbox();
+    } else {
+        await this.goToDevEnvironmentInbox();
+    }
     await this.page.waitForSelector(this.inbox_menu);
     await expect(this.page).toHaveURL(/.*\/inboxes/);
 }
 
+async goToDevEnvironmentInbox(){
+    await this.page.waitForSelector(this.dev_environment_inbox);
+    await this.page.click(this.dev_environment_inbox);
+}
+
+async goToMyInbox(){
+    await this.page.waitForSelector(this.my_inbox);
+    await this.page.click(this.my_inbox);
+}
+
 async verifyEmail(email) {
-    await this.loginToMailtrap();
+    await this.loginToMailtrap('my inbox');
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
@@ -86,7 +100,7 @@ async verifyEmail(email) {
 }
 
 async verifyPromotionCreation(subject_email,promotion_data,creation_status) {
-    await this.loginToMailtrap();
+    await this.loginToMailtrap('dev env');
     await this.searchEmailonInbox(subject_email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
@@ -99,12 +113,12 @@ async verifyPromotionCreation(subject_email,promotion_data,creation_status) {
         this.page.waitForEvent('popup'),
         await this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button).click()
     ]);
-    await newPage.waitForLoadState();    
+    await newPage.waitForLoadState();
     await newPage.close();
 }
 
 async verifyGetTwoInbox(email) {
-    await this.loginToMailtrap();
+    await this.loginToMailtrap('my inbox');
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
@@ -114,7 +128,7 @@ async verifyGetTwoInbox(email) {
 }
 
 async resetPassword(email) {
-    await this.loginToMailtrap();
+    await this.loginToMailtrap('my inbox');
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);

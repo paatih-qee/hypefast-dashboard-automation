@@ -24,12 +24,13 @@ test('Go to Landing page from Forgot Password page ( tags: @melaka-forgot-passwo
     await forgotPasswordPage.goToHomeFromForgotPasswordPage();
 });
 
-test('Go to Events page from Forgot Password page ( tags: @melaka-forgot-password @melaka-parallel )', async ({page})=>
-{
-    await forgotPasswordPage.goToEventsPageFromForgotPasswordPage();
-});
+// not handle notion link
+// test.skip('Go to Events page from Forgot Password page ( tags: @melaka-forgot-password @melaka-parallel )', async ({page})=>
+// {
+//     await forgotPasswordPage.goToEventsPageFromForgotPasswordPage();
+// });
 
-test('Go to Learning Center page from Forgot Password page ( tags: @melaka-forgot-password @melaka-parallel )', async ({page})=>
-{
-    await forgotPasswordPage.goToLearningPageFromForgotPasswordPage();
-});
+// test.skip('Go to Learning Center page from Forgot Password page ( tags: @melaka-forgot-password @melaka-parallel )', async ({page})=>
+// {
+//     await forgotPasswordPage.goToLearningPageFromForgotPasswordPage();
+// });

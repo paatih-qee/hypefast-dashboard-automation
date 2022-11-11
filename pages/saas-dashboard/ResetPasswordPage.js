@@ -1,6 +1,4 @@
 const { expect } = require("@playwright/test");
-const {MailtrapPage} = require('../../helper/MailtrapPage');
-
 
 class ResetPasswordPage {
 
@@ -24,7 +22,7 @@ constructor(page) {
     // mailtrap
     this.body_email_iframe = '[data-test-id="message_view_iframe"]';
     // Button verification
-    this.reset_password_button = '//a[contains(@href,"https://hypefast-saas-app-staging.hypefast.id/api/.ory/self-service/recovery?")]/span'
+    this.reset_password_button = '//a[contains(@href,"https://hypefast-saas-dashboard-staging.hypefast.id/api/accounts/self-service/recovery?")]/span'
     // avatar homepage
     this.avatar = '[data-testid="home__menu__my-account"] > span > span:visible';
 }
@@ -32,7 +30,7 @@ constructor(page) {
 async validateResetPasswordForm() {
     const [newPage] = await Promise.all([
         this.page.waitForEvent('popup'),
-        await this.page.frameLocator(this.body_email_iframe).locator(this.reset_password_button).click()
+        await this.page.frameLocator(this.body_email_iframe).locator(this.reset_password_button).click(),
     ]);
     await newPage.waitForLoadState();
     // form title
@@ -42,9 +40,9 @@ async validateResetPasswordForm() {
     // #1
     // validate empty form
     await newPage.click(this.ubah_kata_sandi_button);
-    await expect(newPage.locator(this.kata_sandi_error_message)).toContainText("Wajib diisi.");
+    await expect(newPage.locator(this.kata_sandi_error_message)).toContainText("Wajib Diisi.");
     await expect(newPage.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(newPage.locator(this.konfirmasi_kata_sandi_error_message)).toContainText("Wajib diisi.");
+    await expect(newPage.locator(this.konfirmasi_kata_sandi_error_message)).toContainText("Wajib Diisi.");
     await expect(newPage.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
     // #2
     // validate wrong format
@@ -116,8 +114,8 @@ async inputValidPassword(password) {
     await expect(newPage.locator(this.success_reset_password_subtitle_text)).toContainText('Kata sandi lamamu sudah berhasil diganti dengan kata sandi yang baru.');
     await newPage.click(this.back_to_login_button);
     await newPage.waitForSelector(this.avatar);
-    const avatar = await newPage.locator(this.avatar).first().textContent();
-    await expect(newPage.avatar).toEqual("TA");
+    const avatars = await newPage.locator(this.avatar).first().textContent();
+    await expect(avatars).toEqual("TA");
 }
 }
 module.exports = {ResetPasswordPage};

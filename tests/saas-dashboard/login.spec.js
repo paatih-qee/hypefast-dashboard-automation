@@ -58,12 +58,14 @@ test('Go to Landing page from Login page ( tags: @melaka-login @melaka-parallel 
     await loginPage.goToHomeFromLoginPage();
 });
 
-test('Go to Events page from Login page ( tags: @melaka-login @melaka-parallel )', async ({page})=>
-{
-    await loginPage.goToEventsPageFromLoginPage();
-});
+// not handle notion link
 
-test('Go to Learning Center page from Login page ( tags: @melaka-login @melaka-parallel )', async ({page})=>
-{
-    await loginPage.goToLearningPageFromLoginPage();
-});
+// test.skip('Go to Events page from Login page ( tags: @melaka-login @melaka-parallel )', async ({page})=>
+// {
+//     await loginPage.goToEventsPageFromLoginPage();
+// });
+
+// test.skip('Go to Learning Center page from Login page ( tags: @melaka-login @melaka-parallel )', async ({page})=>
+// {
+//     await loginPage.goToLearningPageFromLoginPage();
+// });
