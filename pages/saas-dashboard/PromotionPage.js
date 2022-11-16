@@ -72,6 +72,9 @@ constructor(page) {
     this.default_notification_sync_product_title = '[data-testid="promotion__text__notification-bar-sync-product-title"]';
     this.default_notification_sync_product_content = '[data-testid="promotion__text__notification-bar-sync-product-content"]';
     this.notification_last_sync_product_text_info = '[data-testid="promotion__text__last-sync-product-info"]';
+    this.no_data_information = 'text="Maaf, tidak ada hasil sesuai filter."';
+    this.popup_duplicate_promotion = '[data-testid="promotion-popup__text__copy-promotion-popup"]';
+    this.duplicate_promotion_btn = '[data-testid="promotion-popup__button__copy-promotion"]';
 }
 
 async clickCreateNewPromotionButton() {
@@ -103,7 +106,6 @@ async verifySinglePromotionData(promotion_data) {
     await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.promotion_list_marketplace_name_text).nth(0)).toHaveText(await promotion_data.marketplace_name);
     await expect(this.page.locator(this.promotion_list_tipe_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_type);
-    await expect(this.page.locator(this.promotion_list_status_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_status);
     await expect(this.page.locator(this.promotion_list_nama_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_name);
     await expect(this.page.locator(this.promotion_list_start_time_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_list_start_time+' - ');
     await expect(this.page.locator(this.promotion_list_end_time_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_list_end_time);
@@ -136,7 +138,11 @@ async deleteSinglePromotion(promotion_name) {
     // Assert snackbar success delete
     // Assert that promotion gone from promotion list
     await this.page.waitForTimeout(2000);
-    await expect(this.page.locator(this.promotion_list_nama_promosi_text).nth(0)).not.toHaveText(await promotion_name.promotion_name);
+    const noDataInformation = await this.page.locator(this.no_data_information).isVisible();
+    if (noDataInformation) {
+        await expect(this.page.locator(this.no_data_information)).toBeVisible();
+    } else
+        await expect(this.page.locator(this.promotion_list_nama_promosi_text).nth(0)).not.toHaveText(await promotion_name.promotion_name);
 }
 
 async editSinglePromotion() {
@@ -157,6 +163,8 @@ async clickDuplicatePromotion() {
     await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.promotion_list_duplicate_dropdownItemProps+">> nth=0")).toBeVisible();
     await this.page.click(this.promotion_list_duplicate_dropdownItemProps+">> nth=0");
+    await expect(this.page.locator(this.popup_duplicate_promotion)).toBeVisible();
+    await this.page.click(this.duplicate_promotion_btn);
 }
 
 async verifyDeleteButtonNotVisible() {

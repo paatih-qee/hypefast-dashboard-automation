@@ -3,7 +3,9 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
 
 // Test data
-const product_voucher_data = {product_voucher_name:randomizer.RandomProductVoucherName(), voucher_code:randomizer.RandomVoucherCode()}
+const product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Draft'}
+const first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+const second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -16,9 +18,10 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saasDashboard.getMailtrapPage();
     promotionPage = saasDashboard.getPromotionPage();
     voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
+    voucherAddProductPage = saasDashboard.getVoucherAddProductPage();
 });
 
-test.skip('Voucher - Create new product voucher and save to draft status from add product page then verify the data ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Create new product voucher and save to draft status from add product page then verify the data ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -34,12 +37,16 @@ test.skip('Voucher - Create new product voucher and save to draft status from ad
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
     // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndClickSaveasDraft();
-    // Verify data and status on promotion list page
+    await voucherAddProductPage.addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data);
+    // Filter draft promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Verify draft basic info voucher data on promotion list page
+    await promotionPage.verifySinglePromotionData(product_voucher_data)
     // Delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(product_voucher_data)
 });
 
-test.skip('Voucher - Create new product voucher without add product ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Create new product voucher without add product ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -56,9 +63,11 @@ test.skip('Voucher - Create new product voucher without add product ( tags: @mel
     await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
     // Add product in promotion
     await voucherAddProductPage.verifyCreateProductVoucherWithoutAddProduct();
+    // Add product in promotion
+    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
 });
 
-test.skip('Voucher - Create new product voucher with empty stock product selected ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Create new product voucher with empty stock product selected ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -77,7 +86,7 @@ test.skip('Voucher - Create new product voucher with empty stock product selecte
     await voucherAddProductPage.verifyAddProductWithEmptyProductSelected();
 });
 
-test.skip('Voucher - Verify add multiple product ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Verify add multiple product ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -93,10 +102,10 @@ test.skip('Voucher - Verify add multiple product ( tags: @melaka-create-voucher-
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
     // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndVerifyProductlist();
+    await voucherAddProductPage.addProductInPromotionAndVerifyProductlist(first_product_data, second_product_data);
 });
 
-test.skip('Voucher - Verify delete product from list ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Verify delete product from list ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -111,13 +120,11 @@ test.skip('Voucher - Verify delete product from list ( tags: @melaka-create-vouc
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
-    // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndVerifyProductlist();
     // Delete one product
-    await voucherAddProductPage.deleteProductAndVerifyProductDeleted();
+    await voucherAddProductPage.deleteProductAndVerifyProductDeleted(first_product_data, second_product_data);
 });
 
-test.skip('Voucher - Click Isi Informasi Promosi text link from tambahkan produk page ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Product Voucher - Click Isi Informasi Promosi text link from tambahkan produk page ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -126,19 +133,19 @@ test.skip('Voucher - Click Isi Informasi Promosi text link from tambahkan produk
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
+    // Add product in promotion
+    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data,second_product_data);
     // Click stepper 1
     await voucherAddProductPage.click_stepper_one();
     // Verify previous data still exist
-    await voucherBasicInfoPage.verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
+    await voucherBasicInfoPage.verifyPrefilledDataCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
 });
 
-test.skip('Voucher - Search product list based on product name ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Search product list based on product name ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -153,8 +160,6 @@ test.skip('Voucher - Search product list based on product name ( tags: @melaka-c
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
-    // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndVerifyProductlist();
-    // Search based on product in promotion
-    await voucherAddProductPage.searchProductBasedOnProductName();
+    // Add product in promotion and search product by name
+    await voucherAddProductPage.addProductInPromotionAndVerifyProductlist(first_product_data,second_product_data);
 });

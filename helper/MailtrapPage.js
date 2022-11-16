@@ -15,7 +15,7 @@ constructor(page) {
     this.login_button = '[value = "Log In"]';
     // Sandbox - Inbox
     this.inbox_menu = '[data-test-id="Inboxes"]';
-    this.inbox_name_link = '//span[text()="My Inbox"]';
+    this.inbox_name_link = '//*[text()="My Inbox"]';
     this.search_field = '[name="quick_filter"]';
     this.message_list = '[data-test-id="messages_list"] > ul >li'
     this.to_email_list = '.to_email';
@@ -118,7 +118,8 @@ async verifyPromotionCreation(subject_email,promotion_data,creation_status) {
 }
 
 async verifyGetTwoInbox(email) {
-    await this.loginToMailtrap('my inbox');
+    await this.loginToMailtrap();
+    await this.page.waitForTimeout(3000);
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
@@ -136,7 +137,7 @@ async resetPassword(email) {
 }
 
 async searchEmailonInbox(email) {
-    // await this.page.click(this.inbox_name_link);
+    await this.page.click(this.inbox_name_link);
     await this.page.click(this.search_field);
     await this.page.fill(this.search_field, email);
     await this.page.locator(this.search_field).press('Enter');

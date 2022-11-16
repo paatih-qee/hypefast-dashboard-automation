@@ -10,7 +10,7 @@ constructor(page) {
     this.tambah_produk_button = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[1]/div[3]/div/div[4]/button';
     // this.cari_nama_produk_field = '[data-testid="create-promotion__field__search-product-name"]';
     this.cari_nama_produk_field = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[1]/div[3]/div/div[3]/div[1]/div[2]/input';
-    this.tambah_produk_dalam_promosi_button = '[data-testid="create-promotion__button__add-product-in-promotion"]';
+    this.tambah_produk_dalam_promosi_button = '[data-testid="create-voucher-add-product__button__add-product-list"]';
     //creation progress step
     this.isi_informasi_promosi_stepper = '[data-testid="create-promotion__text__promotion-progress__step-1"]'
     this.tambahkan_produk_stepper = '[data-testid="create-promotion__text__promotion-progress__step-2"]';
@@ -42,6 +42,8 @@ constructor(page) {
     this.keluar_dan_simpan_sebagai_draft_button = '[data-testid="create-promotion__button__save-as-draft"]';
     this.snackbar_error_empty_stock = '[data-testid="create-voucher-add-product__snackbar__empty-stock-error"]'
     this.popup_draft_confirmation_lihat_daftar_promosi_button = '[data-testid="create-promotion-draft-confirmation__button__see-list-promotion"]'
+    this.keluar_dan_simpan_sebagai_draft_btn = '[data-testid="create-promotion__button__save-as-draft"]';
+    this.total_product_list = '[data-testid="create-promotion-add-product__text__choose-product-popup-selected-product"]'
 }
 
 async addProductInPromotionAndVerifyProductlist(first_product_data, second_product_data) {
@@ -53,7 +55,7 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
     // Get first product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.popup_cari_nama_produk_field, '2010 walkman')
+    await this.page.fill(this.popup_cari_nama_produk_field, 'Auto voucher baju kemeja')
     await this.page.click(this.popup_produk_arrow+">> nth=0");
     await this.page.waitForTimeout(3000);
     first_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
@@ -64,7 +66,7 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     await this.page.click(this.popup_produk_checkbox+">> nth=0");
     // Get second product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.popup_cari_nama_produk_field, '2010 Shopee TV')
+    await this.page.fill(this.popup_cari_nama_produk_field, 'Auto voucher earphone hardcase')
     await this.page.click(this.popup_produk_arrow+">> nth=0");
     await this.page.waitForTimeout(3000);
     second_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
@@ -78,14 +80,14 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     // Verify data and total product list after add product
     // Verify first product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, '2010 walkman')
+    await this.page.fill(this.cari_nama_produk_field, 'Auto voucher baju kemeja')
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(first_product_data.product_name);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(first_product_data.product_price); 
     await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(first_product_data.product_stock);
     await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveText(first_product_data.total_variant);
     // Verify second product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, '2010 Shopee TV')
+    await this.page.fill(this.cari_nama_produk_field, 'Auto voucher earphone hardcase')
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(second_product_data.product_name);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(second_product_data.product_price);
     await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(second_product_data.product_stock);
@@ -95,6 +97,8 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
 async addProductInPromotionAndclickContinueButton(first_product_data, second_product_data) {
     // Add product and verify product list
     await this.addProductInPromotionAndVerifyProductlist(first_product_data, second_product_data);
+    // verify continue button is enable
+    await expect(this.page.locator(this.lanjutkan_btn)).toBeEnabled();
     // Click continue button
     await this.page.click(this.lanjutkan_btn);
 }
@@ -108,7 +112,7 @@ async addProductInPromotionAndClickSaveasDraft(first_product_data, second_produc
 
 async verifyCreateProductVoucherWithoutAddProduct() {
     // Assert lanjutkan button should be disable
-    await expect(this.page.locator(this.lanjutkan_btn)).not.toBeVisible();
+    await expect(this.page.locator(this.lanjutkan_btn)).toBeDisabled();
 }
 
 async verifyAddProductWithEmptyProductSelected() {
@@ -117,23 +121,38 @@ async verifyAddProductWithEmptyProductSelected() {
     // Assert header popup add product
     await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
     // Search empty stock product
-    await this.page.fill(this.cari_nama_produk_field, 'Empty product test');
-    await this.page.click(this.popup_produk_checkbox+">> nth=0");
-    await this.page.click(this.popup_pilih_produk_btn);
+    await this.page.fill(this.popup_cari_nama_produk_field, 'Gelas Kaca')
     // Assert lanjutkan button should be disable
-    await expect(this.page.locator(this.lanjutkan_btn)).not.toBeVisible();
+    // await expect(this.page.locator(this.lanjutkan_btn)).not.toBeVisible(); #https://hypefast-it.atlassian.net/browse/SAAS-763
     // Assert error message will be displayed
-    await this.page.click(this.lanjutkan_btn);
-    await expect(this.page.locator(this.snackbar_error_empty_stock)).toBeVisible();
+    await expect(this.page.locator(this.total_product_list)).toContainText("0 Produk terpilih");
 }
 
 async deleteProductAndVerifyProductDeleted() {
     // Add product and verify product list
-    await this.addProductInPromotionAndVerifyProductlist();
+    // Assert header
+    await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Voucher Produk Baru');
+    // Add product
+    await this.page.click(this.tambah_produk_button);
+    // Assert header popup add product
+    await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
+    // Get first product list data
+    await this.page.waitForTimeout(3000);
+    await this.page.fill(this.popup_cari_nama_produk_field, 'Auto voucher baju kemeja')
+    await this.page.click(this.popup_produk_arrow+">> nth=0");
+    await this.page.waitForTimeout(3000);
+    await this.page.click(this.popup_produk_checkbox+">> nth=0");
+    // Get second product list data
+    await this.page.waitForTimeout(3000);
+    await this.page.fill(this.popup_cari_nama_produk_field, 'Auto voucher earphone hardcase')
+    await this.page.click(this.popup_produk_arrow+">> nth=0");
+    await this.page.waitForTimeout(3000);
+    await this.page.click(this.popup_produk_checkbox+">> nth=0");
+    await this.page.click(this.popup_pilih_produk_btn);
     // Delete product and verify deleted from product list
     await this.page.click(this.product_list_delete_button+">> nth=0");
     await this.page.click(this.product_list_delete_button+">> nth=0");
-    await expect(this.page.locator(this.tambah_produk_dalam_promosi_button)).toBeVisible();
+    await expect(this.page.locator(this.tambah_produk_dalam_promosi_button)).toBeEnabled();
 }
 
 async click_stepper_one(){
@@ -155,26 +174,22 @@ async addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_
     await this.page.click(this.popup_draft_confirmation_lihat_daftar_promosi_button);
 }
 
-async verifyAddProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data) {
+async verifyAddProductInPromotionAndclickContinueButton(first_product_data, second_product_data) {
     // Verify data and total product list after add product
     // Verify first product list data
-    await this.page.fill(this.cari_nama_produk_field, 'Product name 1')
-    await this.page.locator(this.cari_nama_produk_field).press('Enter');
     await this.page.waitForTimeout(3000);
-    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_name);
-    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(first_product_data.product_sku);
-    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_price);
-    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(first_product_data.product_stock);
-    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(first_product_data.total_variant);
+    await this.page.fill(this.cari_nama_produk_field, 'Auto voucher baju kemeja')
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(first_product_data.product_name);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(first_product_data.product_price); 
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(first_product_data.product_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveText(first_product_data.total_variant);
     // Verify second product list data
-    await this.page.fill(this.cari_nama_produk_field, 'Product name 2')
-    await this.page.locator(this.cari_nama_produk_field).press('Enter');
     await this.page.waitForTimeout(3000);
-    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_name);
-    await expect(this.page.locator(this.product_list_sku_number_txt+">> nth=0")).toHaveValue(second_product_data.product_sku);
-    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_price);
-    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveValue(second_product_data.product_stock);
-    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveValue(second_product_data.total_variant);
+    await this.page.fill(this.cari_nama_produk_field, 'Auto voucher earphone hardcase')
+    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(second_product_data.product_name);
+    await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(second_product_data.product_price);
+    await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(second_product_data.product_stock);
+    await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveText(second_product_data.total_variant);
     // Click continue button
     await this.page.click(this.lanjutkan_btn);
 }

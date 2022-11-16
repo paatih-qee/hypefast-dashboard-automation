@@ -52,6 +52,8 @@ test('Voucher - Create new shop voucher with discount by percentage and set amou
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
@@ -336,7 +338,7 @@ test('Voucher - Create new shop voucher with private display voucher page ( tags
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
-test.skip('Voucher - Create new shop voucher with spesific channel display voucher page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+/*test.skip('Voucher - Create new shop voucher with spesific channel display voucher page ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'-', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Spesifik Channel', voucher_type:'Diskon', reward_type:'Persentase', shopee_channel:['Shopee Feed', 'Shopee Live']}
@@ -373,7 +375,7 @@ test.skip('Voucher - Create new shop voucher with spesific channel display vouch
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
-});
+});*/
 
 test('Voucher - Create new shop voucher with same voucher code and check failed email notification ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
@@ -768,7 +770,7 @@ test('Voucher - Create new product voucher with private display voucher page ( t
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
 
-test.skip('Voucher - Create new product voucher with spesific channel display voucher page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+/*test.skip('Voucher - Create new product voucher with spesific channel display voucher page ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'-', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Spesifik Channel', voucher_type:'Diskon', reward_type:'Persentase', shopee_channel:['Shopee Feed', 'Shopee Live']}
@@ -809,7 +811,7 @@ test.skip('Voucher - Create new product voucher with spesific channel display vo
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
-});
+});*/
 
 test('Voucher - Create new product voucher with same voucher code and check failed email notification ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {

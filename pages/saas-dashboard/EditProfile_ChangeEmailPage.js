@@ -12,7 +12,7 @@ constructor(page) {
     this.error_message_email_baru_field = '[data-testid="edit-profile-change-email__field__new-email__error"]';
     //Notification success ubah email section
     this.success_message_notif_text = '[data-testid="edit-profile-change-email__text__email-success-updated"]';
-    this.email_baru_text = '[data-testid="edit-profile-change-email__text__new-email"]';
+    this.email_baru_text = '[data-testid="edit-profile-change-email__text__new-email"]>div>span';
     this.information_text = '[data-testid="edit-profile-change-email__text__information"]';
     this.kembali_ke_edit_profile_button = '[data-testid="edit-profile-change-email__button__back-to-edit-profile"]';
     //Popup input kata sandi
