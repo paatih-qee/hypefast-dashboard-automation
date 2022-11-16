@@ -147,8 +147,8 @@ async clickKeluarMenu() {
     // Click akunku menu
     await this.page.click(this.akunku_menu);
     // Click keluar menu
-    await this.page.waitForSelector(this.keluar_from_akunku_menu);
-    await this.page.click(this.keluar_from_akunku_menu);
+    await this.page.waitForTimeout(2000);
+    await this.page.dblclick(this.keluar_from_akunku_menu);
 }
 
 async verifySuccessLogin() {

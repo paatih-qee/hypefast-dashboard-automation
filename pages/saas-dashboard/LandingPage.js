@@ -4,7 +4,8 @@ class LandingPage {
 
 constructor(page) {
     this.page = page;
-    this.url = process.env.SAAS_LANDINGPAGE_STAGING_URL;
+    this.env = process.env.ENV;
+    this.url = process.env[this.env+'_SAAS_LANDINGPAGE_URL'];
     // Locators
     // Header
     this.hamburger_menu = '[data-testid="landing__icon__hamburger-menu"]';
@@ -49,7 +50,7 @@ async goToLandingpage() {
 async goToHomePage() {
     await this.checkMobileView();
     await this.page.click(this.home_txt_link);
-    await expect(this.page).toHaveURL(process.env.SAAS_LANDINGPAGE_STAGING_URL);
+    await expect(this.page).toHaveURL(process.env.SAAS_LANDINGPAGE_URL);
 }
 
 async goToEventPageFromEdukasiDroplist() {

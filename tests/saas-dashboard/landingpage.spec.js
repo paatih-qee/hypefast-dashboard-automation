@@ -12,118 +12,118 @@ test.beforeEach(async({page}, testInfo)=>
     await landingPage.goToLandingpage();
 });
 
-test('Landingpage - Verify click home text link on header ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click home text link on header ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToHomePage();
 });
 
-test('Landingpage - Verify click join our event text link from edukasi dropdown list on header ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click join our event text link from edukasi dropdown list on header ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToEventPageFromEdukasiDroplist();
     // wait join our event page file for assert already move to event page after click join our event text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click learning centre text link from edukasi dropdown list on header ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click learning centre text link from edukasi dropdown list on header ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToSellerAcademyPageFromEdukasiDroplist();
     // wait learning centre page file for assert already move to event page after click learning central text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click masuk button on header ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click masuk button on header ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToLoginPage();
     // wait login page file for assert already move to login page after click masuk button
 });
 
-test('Landingpage - Verify click daftar sekarang button on header ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click daftar sekarang button on header ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToRegisterPage();
     // wait register page file for assert already move to login page after click masuk button
 });
 
-test('Landingpage - Verify click daftar sekarang link from banner ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click daftar sekarang link from banner ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToRegisterPageFromBanner();
     // wait register page file for assert already move to login page after click masuk button
 });
 
-test('Landingpage - Verify click pelajari lebih lanjut button from body ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click pelajari lebih lanjut button from body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToPelajariLebihLanjutPage();
 });
 
-test('Landingpage - Verify testimonials section card should be displayed on body ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify testimonials section card should be displayed on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.verifyTestimonialsSectionCard();
 });
 
-test('Landingpage - Verify click mulai ceritamu button on body ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click mulai ceritamu button on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToMulaiCeritamuPage();
     // wait register page file for assert already move to login page after click masuk button
 });
 
-test('Landingpage - Verify click manajemen promosi text link on body ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click manajemen promosi text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToManajemenPromosiPage();
     // wait learning centre page file for assert already move to learning centre page after click manajemen promosi text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click hubungkan toko online text link on body ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click hubungkan toko online text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToHubungkanTokoOnlinePage();
     // wait learning centre page file for assert already move to learning centre page after click hubungkan toko online text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click manajemen stok text link on body ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click manajemen stok text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToManajemenStokPage();
     // wait learning centre page file for assert already move to learning centre page after click manajemen stok text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click evaluasi kinerja text link on body ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click evaluasi kinerja text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToEvaluasiKinerjaPage();
     // wait learning centre page file for assert already move to learning centre page after click evaluasi kinerja text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click manajemen pesanan text link on body ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click manajemen pesanan text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToManajemenPesananPage();
     // wait learning centre page file for assert already move to learning centre page after click manajemen pesanan text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click interaksi pelanggan text link on body ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click interaksi pelanggan text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToInteraksiPelangganPage();
     // wait learning centre page file for assert already move to learning centre page after click interaksi pelanggan text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click hubungi kami button on footer ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click hubungi kami button on footer ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToHubungiKamiPage();
     // wait hubungi kami page / chat box file for assert already move to login page after click hubungi kami button
 });
 
-test('Landingpage - Verify click join our event text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click join our event text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToEventPage();
     // wait join our event page file for assert already move to event page after click join our event text link from footer
 });
 
-test('Landingpage - Verify click learning centre text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click learning centre text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToSellerAcademyPage();
     // wait learning centre page file for assert already move to event page after click learning central text link from footer
 });
 
-test('Landingpage - Verify click privasi dan keamanan data text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click privasi dan keamanan data text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToPrivasiPage();
     // wait privasi dan keamanan data page file for assert already move to event page after click privasi dan keamanan data text link from footer
 });
 
-test('Landingpage - Verify click syarat dan ketentuan text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Verify click syarat dan ketentuan text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
 {
     await landingPage.goToSyaratDanKetentuanPage();
     // wait syarat dan ketentuan page file for assert already move to event page after click syarat dan ketentuan text link from footer

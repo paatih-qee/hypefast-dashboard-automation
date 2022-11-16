@@ -6,7 +6,8 @@ class EventsDetailsPage {
 
 constructor(page) {
     this.page = page;
-    this.url = process.env.SAAS_DASHBOARD_STAGING_URL;
+    this.env = process.env.ENV;
+    this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     this.header = new LandingPage(this.page);
     // link back to webinar
     this.link_back_to_webinar = '[data-testid="details-event__text-link__back-to-webinar"]';

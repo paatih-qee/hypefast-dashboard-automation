@@ -5,7 +5,8 @@ class LoginPage {
 
 constructor(page) {
     this.page = page;
-    this.url = process.env.SAAS_DASHBOARD_STAGING_URL;
+    this.env = process.env.ENV;
+    this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     this.header = new LandingPage(this.page);
     // headers
     this.home_menu = '[data-testid="landing__menu__home"]:visible';
@@ -32,18 +33,18 @@ async goToLoginPage() {
 
 async loginWithVerifiedAccountToSaaSDashboard() {
     await this.page.click(this.email_text_field);
-    await this.page.fill(this.email_text_field, process.env.SAAS_DASHBOARD_VERIFIED_USER_EMAIL);
+    await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
-    await this.page.fill(this.kata_sandi_text_field, process.env.SAAS_DASHBOARD_VERIFIED_USER_PASSWORD);
+    await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD']);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
 }
 
 async loginWithUnverifiedAccountToSaaSDashboard() {
     await this.page.click(this.email_text_field);
-    await this.page.fill(this.email_text_field, process.env.SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL);
+    await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
-    await this.page.fill(this.kata_sandi_text_field, process.env.SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD);
+    await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD']);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
 }
@@ -80,7 +81,7 @@ async failedLoginWithInvalidData() {
 
 async failedLoginWithInvalidPassword() {
     // assert unmatch email and password
-    await this.page.fill(this.email_text_field, process.env.SAAS_DASHBOARD_VERIFIED_USER_EMAIL);
+    await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']);
     await this.page.fill(this.kata_sandi_text_field, "inva");
     await this.page.click(this.login_button);
     await expect(this.page.locator(this.email_error_message)).toContainText("Email atau kata sandi tidak valid.");

@@ -5,7 +5,8 @@ class RegisterPage {
 
 constructor(page) {
     this.page = page;
-    this.url = process.env.SAAS_DASHBOARD_STAGING_URL;
+    this.env = process.env.ENV;
+    this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     this.header = new LandingPage(this.page);
     // headers
     this.home_menu = '[data-testid="landing__menu__home"]:visible';
@@ -39,6 +40,7 @@ constructor(page) {
 }
 
 async goToRegisterPage() {
+
     const pageUrl = this.url + '/register';
     await this.page.goto(pageUrl);
 }
@@ -146,12 +148,13 @@ async registerNewUserToSAASDashboard(user) {
 }
 
 async failedToAddRegisteredEmail(user) {
+    const registered_user = process.env[this.env+'_REGISTERED_EMAIL'];
     // fill registration form
     await this.page.click(this.nama_text_field);
     console.log(await user.name);
     await this.page.fill(this.nama_text_field, await user.name);
     await this.page.click(this.email_text_field);
-    await this.page.fill(this.email_text_field, 'test_autoku@email.com');
+    await this.page.fill(this.email_text_field, registered_user);
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field, await user.phone);
     await this.page.click(this.kata_sandi_text_field);
@@ -165,11 +168,12 @@ async failedToAddRegisteredEmail(user) {
 }
 
 async goToHomeFromRegisterPage() {
+    const home_url = process.env[this.env+'_SAAS_LANDINGPAGE_URL'];
     await this.page.waitForTimeout(3000);
     await this.header.checkMobileView();
     await this.page.click(this.home_menu);
     await this.page.waitForTimeout(3000);
-    await expect(this.page).toHaveURL(/.*\//);
+    await expect(this.page).toHaveURL(home_url);
 }
 
 async goToEvenPageFromRegisterPage() {
@@ -197,6 +201,7 @@ async goToLoginPageFromRegisterPage(){
 
 async goToSyaratdanKentuanPageFromRegisterPage(){
     await this.page.click(this.syarat_dan_ketentuan_link);
+    await this.page.waitForTimeout(2000);
     await expect(this.page).toHaveURL(/.*\/term-condition/);
 }
 

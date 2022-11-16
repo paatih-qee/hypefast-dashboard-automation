@@ -172,6 +172,30 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-production-user-onboarding
+      name: 'Production E2E Test Melaka Dashboard - User Onboarding'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @melaka-production-onb --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-production-landing
+      name: 'Production E2E Test Melaka Dashboard - Landing Page'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @melaka-production-landing --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 
 pipelines:
   default:
@@ -212,6 +236,11 @@ pipelines:
         - step: *e2e-test-saas-landing-page-mobile-tablet
         - step: *e2e-test-saas-dashboard-mobile-tablet-parallel
         - step: *e2e-test-saas-dashboard-mobile-tablet
+    melaka-production-automation-test:
+      - step: *install-dependencies
+      - parallel:
+        - step: *e2e-production-landing
+        - step: *e2e-production-user-onboarding
 
 definitions:
   caches:

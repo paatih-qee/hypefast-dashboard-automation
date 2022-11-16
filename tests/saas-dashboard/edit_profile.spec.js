@@ -335,7 +335,7 @@ test('Edit Profile - User successfully edit password using current password ( ta
     // Click ubah password button
     await editProfilePage.clickUbahPasswordButton();
     // Update new password using current password
-    await editProfileChangePasswordPage.successUpdateNewPassword(process.env.SAAS_DASHBOARD_VERIFIED_USER_PASSWORD);
+    await editProfileChangePasswordPage.successUpdateNewPassword(process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD']);
     // Click logout button
     await editProfilePage.clickLogoutButton();
     // Login using verified email

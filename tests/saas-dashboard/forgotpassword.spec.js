@@ -13,13 +13,13 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Invalid email to reset password ( tags: @melaka-forgot-password @melaka-parallel )', async ({page})=>
+test('Invalid email to reset password ( tags: @melaka-forgot-password @melaka-parallel @melaka-production-onb)', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.validateForgotPasswordForm();
 });
 
-test('Go to Landing page from Forgot Password page ( tags: @melaka-forgot-password @melaka-parallel )', async ({page})=>
+test('Go to Landing page from Forgot Password page ( tags: @melaka-forgot-password @melaka-parallel @melaka-production-onb)', async ({page})=>
 {
     await forgotPasswordPage.goToHomeFromForgotPasswordPage();
 });

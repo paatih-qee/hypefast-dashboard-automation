@@ -4,6 +4,8 @@ class CustomerInfographicPage {
 
 constructor(page) {
     this.page = page;
+    this.env = process.env.ENV;
+    this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     // page title
     this.infografis_pelanggan_page_title = '[data-testid="demographics__text__title"]';
     // notification bar
@@ -190,7 +192,7 @@ async verifyNoMarketplacConnection() {
 }
 
 async hitDirectUrlCustomerInfographic() {
-    await this.page.goto(process.env.SAAS_DASHBOARD_STAGING_URL + '/demographics');
+    await this.page.goto(this.url + '/demographics');
     // User redirect to login page
     await expect(page).toHaveURL(/.*\/login/);
 }
