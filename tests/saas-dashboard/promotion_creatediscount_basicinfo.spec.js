@@ -17,10 +17,10 @@ test.beforeEach(async({page}, testInfo)=>
     discountAddProductPage = saasDashboard.getDiscountAddProductPage();
 });
 
-test.skip('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //testdata
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -41,10 +41,10 @@ test.skip('Discount - Create tokopedia discount and save to draft from basic inf
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test.skip('Discount - Create shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -65,10 +65,10 @@ test.skip('Discount - Create shopee discount and save to draft from basic info t
     await promotionPage.deleteSinglePromotion(promotion_data); 
 });
 
-test.skip('Discount - Create tokped & shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create tokped & shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -82,24 +82,22 @@ test.skip('Discount - Create tokped & shopee discount and save to draft from bas
     // Create tokopedia & shopee discount and save to draft from basic info page
     await discountBasicInfoPage.createMultiThenDraft(promotion_data);
     // search and select the promotion , and click lanjutkan draft
-    await promotionPage.searchAndDraftDetail();
+    //await promotionPage.searchAndDraftDetail();       // draft not done yet
     // Verify the data 
-    await discountBasicInfoPage.validateMultiDraft();
+    //await discountBasicInfoPage.validateMultiDraft();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
-    await promotionPage.verifyMultiplePromotionData(promotion_data);
-    // delete tokped from the list
-    await promotionPage.deleteTokopediaFromMultiMarketplacePromotion();
+    await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
     
 });
 
-test.skip('Discount - Create tokopedia discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create tokopedia discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -122,10 +120,10 @@ test.skip('Discount - Create tokopedia discount and click lanjutkan and save as 
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test.skip('Discount - Create shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -148,10 +146,10 @@ test.skip('Discount - Create shopee discount and click lanjutkan and save as dra
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test.skip('Discount - Create tokped & shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create tokped & shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
     
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -166,12 +164,6 @@ test.skip('Discount - Create tokped & shopee discount and click lanjutkan and sa
     await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
     // click save as draft from add product page
     await discountAddProductPage.addProductClickDraft();
-    // search and select the promotion , and click lanjutkan draft
-    await promotionPage.searchAndDraftDetail();
-    // Verify the data 
-    await discountBasicInfoPage.validateMultiDraft(promotion_data);
-    //click draft from basic info page
-    await discountBasicInfoPage.basicInfoClickDraft();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -200,11 +192,10 @@ test('Discount - verify basic info page( tags: @melaka-create-discount-nontrx )'
     // verify negative cases for date period
     await discountBasicInfoPage.validateDatePeriod();
     // verify negative cases for toko online selection
-    await discountBasicInfoPage.validateEmptyOnlineShop();
     await discountBasicInfoPage.validateOnlineShopSelection();
 });
 
-test.skip('Discount - verify basic info progress bar after complete input basic info( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - verify basic info progress bar after complete input basic info( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
@@ -224,7 +215,7 @@ test.skip('Discount - verify basic info progress bar after complete input basic 
     await discountAddProductPage.addProductBasicInfoProgressBar();
 });
 
-test.skip('Discount - verify basic info validate save as draft with empty period ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - verify basic info validate save as draft with empty period ( tags: @melaka-create-discount-nontrx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'-', promotion_end_time:'-', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
@@ -239,17 +230,15 @@ test.skip('Discount - verify basic info validate save as draft with empty period
     // Access to Create discount 
     await promotionPage.createNewDiscount();
     // complete basic info with empty period and click save as draft
-    await discountBasicInfoPage.createBasicInfoEmptyPeriod();
+    await discountBasicInfoPage.createBasicInfoEmptyPeriod(promotion_data);
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // validate card in promotion list
-    await promotionPage.verifySinglePromotionData(promotion_data);
     // klik lanjutkan draft
-    await promotionPage.clickLanjutkanDraft();
+    //await promotionPage.clickLanjutkanDraft(); // lanjutkan draft not done
     // validate basic info page and click save as draft
-    await discountBasicInfoPage.validateBasicInfoEmptyPeriod();
+    //await discountBasicInfoPage.validateBasicInfoEmptyPeriod();
     // search the promotion on the list
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    //await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // delete draft 
     await promotionPage.deleteSinglePromotion(promotion_data);
 });

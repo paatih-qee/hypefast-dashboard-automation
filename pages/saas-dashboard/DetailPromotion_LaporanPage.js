@@ -23,8 +23,8 @@ constructor(page) {
     this.status_promosi_label = '[data-testid="detail-promotion__text__promotion-status__label"]';
     this.status_promosi_value = '[data-testid="detail-promotion__text__promotion-status__value"]';
     // discount
-    this.nama_diskon_label= '[data-testid="detail-promotion__text__discount-name__label"]';
-    this.nama_diskon_value= '[data-testid="detail-promotion__text__discount-name__value"]';
+    this.nama_diskon_label= '[data-testid="detail-promotion__text__voucher-name__label"]';
+    this.nama_diskon_value= '[data-testid="detail-promotion__text__voucher-name__value"]';
     // discount and voucher calendar
     this.waktu_mulai_label= '[data-testid="detail-promotion__text__start-time__label"]';
     this.waktu_mulai_value= '[data-testid="detail-promotion__text__start-time__value"]';
@@ -175,9 +175,9 @@ async viewDetailPromotionDiscount(promotion_data) {
     await expect(this.page.locator(this.nama_diskon_label)).toContainText("Nama Diskon");
     await expect(this.page.locator(this.nama_diskon_value)).toContainText(await promotion_data.promotion_name);
     await expect(this.page.locator(this.waktu_mulai_label)).toContainText("Waktu Mulai");
-    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion_data.promotion_start_time);
+    //await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time);
     await expect(this.page.locator(this.waktu_berakhir_label)).toContainText("Waktu Berakhir");
-    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion_data.promotion_end_time);
+    //await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time);
 }
 
 async viewDetailPromotionVoucherBasicInfo(promotion_data) {

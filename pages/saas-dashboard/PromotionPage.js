@@ -41,8 +41,8 @@ constructor(page) {
     this.promotion_list_penjualan_dari_promosi_text = '[data-testid="promotion__text__promotion-list-sales-from-promotion"]';
     this.promotion_list_pengeluaran_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-expenses"]';
     this.promotion_list_lihat_detail_button = '[data-testid="promotion__button__promotion-list-see_detail"]';
-    // this.promotion_list_dropdownMobileDrawer = '[data-testid="promotion__promotion_list_dropdownMobileDrawer__promotion-list"]';
-    this.promotion_list_dropdownMobileDrawer = '(//button[contains(@id, "headlessui-menu-button")])[2]';
+    this.promotion_list_dropdownMobileDrawer = '[data-testid="promotion__promotion_list_dropdownMobileDrawer__promotion-list"]';
+    //this.promotion_list_dropdownMobileDrawer = '(//button[contains(@id, "headlessui-menu-button")])[2]';
     this.promotion_list_edit_dropdownItemProps = '[data-testid="promotion__promotion_list_dropdownItemProps__promotion-list-edit"]';
     this.promotion_list_delete_dropdownItemProps = '[data-testid="promotion__promotion_list_dropdownItemProps__promotion-list-delete"]';
     this.promotion_list_duplicate_dropdownItemProps = '[data-testid="promotion__promotion_list_dropdownItemProps__promotion-list-duplicate"]';
@@ -95,6 +95,7 @@ async createNewProductVoucher() {
 async createNewDiscount() {
     await this.clickCreateNewPromotionButton();
     await this.page.click(this.popup_tipe_promosi_diskon_btn);
+    await this.page.waitForTimeout(2000);
     await this.page.click(this.popup_tipe_pilih_dan_lanjutkan_btn);
 }
 
@@ -180,13 +181,14 @@ async verifyMultiplePromotionData(promotion_data) {
     await this.page.waitForTimeout(3000);
     // Verify total marketplace
     await expect(this.page.locator(this.jumlah_toko_online_text+">> nth=0")).toHaveText('2 toko online');
-    // Verify data tokopedia
+    await this.page.click(this.jumlah_toko_online_text+">> nth=0");
+    // Verify data shopee
     await expect(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0")).toHaveText(await promotion_data.marketplace_name[0]);
     await expect(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_type);
     await expect(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_name);
     await expect(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_start_time);
     await expect(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_end_time);
-    // Verify data shopee
+    // Verify data tokopedia
     await expect(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=1")).toHaveText(await promotion_data.marketplace_name[1]);
     await expect(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_type);
     await expect(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_name);
@@ -213,18 +215,20 @@ async deleteTokopediaFromMultiMarketplacePromotion(promotion_name) {
 async deleteShopeeFromMultiMarketplacePromotion(promotion_name) {
     await this.page.waitForTimeout(3000);
     // Delete shopee promotion
-    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=1");
-    await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=1");
+    await this.page.click(this.jumlah_toko_online_text+">> nth=0");
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.click(this.promotion_list_delete_dropdownItemProps);
     // Delete popup confirmation
     await this.page.click(this.popup_hapus_promosi_button);
     // Assert promotion name
     await this.page.waitForTimeout(3000);
-    const get_promotion_name = await this.page(this.promotion_list_nama_promosi_text+">> nth=0");
+    /*const get_promotion_name = await this.page(this.promotion_list_nama_promosi_text+">> nth=0");
     expect(get_promotion_name+">> nth=0").toHaveText(promotion_name);
-    expect(get_promotion_name+">> nth=1").not.toHaveText(promotion_name);
+    expect(get_promotion_name+">> nth=1").not.toHaveText(promotion_name);*/
+    await expect(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0")).toHaveText('Tokopedia');
     // Assert marketplace
-    const get_promotion_marketplace = await this.page(this.promotion_list_marketplace_name_text+">> nth=0");
-    expect(get_promotion_marketplace+">> nth=0").toHaveText('Tokopedia');
+    /*const get_promotion_marketplace = await this.page(this.promotion_list_marketplace_name_text+">> nth=0");
+    expect(get_promotion_marketplace+">> nth=0").toHaveText('Tokopedia');*/
 }
 
 async clickLihatDetail() {
