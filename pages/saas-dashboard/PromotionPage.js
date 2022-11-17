@@ -78,7 +78,7 @@ constructor(page) {
 }
 
 async clickCreateNewPromotionButton() {
-    await this.page.waitForTimeout(3000);
+    await this.page.waitForTimeout(5000);
     await this.page.waitForSelector(this.buat_promosi_baru_btn);
     await this.page.click(this.buat_promosi_baru_btn);
 }

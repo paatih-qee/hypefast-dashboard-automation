@@ -98,14 +98,15 @@ test('Discount - Create tokped & shopee discount and save to draft from add prod
     // Complete add tokped & shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductMultiThenDraft(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
     // search selected promotion and click lihat detail
-    /*await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft'); //lanjutkan draft not done yet
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft'); //lanjutkan draft not done yet
     // lanjutkan  draft
+    await promotionPage.clickLanjutkanDraft();
     // Verify the data in page basic info
-    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data);
-    // click add product progress bar
-    await discountBasicInfoPage.basicInfoAddProductProgressBar();
+    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data); // error saas-1390
+    // click lanjutkan
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify the data in page add info product
-    await discountAddProductPage.validateCreateTokpedThenDraft();*/
+    await discountAddProductPage.validateCreateTokpedThenDraft(product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -137,12 +138,15 @@ test('Discount - Create tokopedia discount and save to draft from preview page t
     // click save as draft from preview page
     await discountPreviewPage.previewClickDraft();
     // search selected promotion and click lihat detail
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.clickLanjutkanDraft();
     // Verify the data in page basic info
-    //await discountBasicInfoPage.validateBasicInfoTokped();
-    // click add product progress bar
-    //await discountBasicInfoPage.basicInfoAddProductProgressBar();
+    await discountBasicInfoPage.validateBasicInfoTokped(promotion_data);
+    // click lanjutkan
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify the data in page add info product
-    //await discountAddProductPage.validateCreateTokpedThenLanjutkan();
+    await discountAddProductPage.validateCreateTokpedThenDraft(product1, product2);
+    await homePage.goToMyPromotionMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -174,12 +178,15 @@ test('Discount - Create shopee discount and save to draft from preview page then
     // click save as draft from preview page
     await discountPreviewPage.previewClickDraft();
     // click lanjutkan draft
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.clickLanjutkanDraft();
     // Verify the data in page basic info 
-    //await discountBasicInfoPage.validateBasicInfoShopee();
-    // click add product progress bar
-    //await discountBasicInfoPage.basicInfoAddProductProgressBar();
+    await discountBasicInfoPage.validateBasicInfoShopee(promotion_data);
+    // click lanjutkan
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify the data in page add info product
-    //await discountAddProductPage.validateCreateShopeeThenLanjutkan();
+    await discountAddProductPage.validateCreateShopeeThenDraft(product1, product2);
+    await homePage.goToMyPromotionMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -213,12 +220,16 @@ test('Discount - Create tokped & shopee discount and save to draft from preview 
     // click save as draft from preview page
     await discountPreviewPage.previewClickDraft();
     // search draft, lanjutkan draft
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft'); //lanjutkan draft not done yet
+    // lanjutkan  draft
+    await promotionPage.clickLanjutkanDraft();
     // Verify the data in page basic info
-    /*await discountBasicInfoPage.validateBasicInfoMulti(); //lanjutkan draft not done
-    // click add product progress bar
-    await discountBasicInfoPage.basicInfoAddProductProgressBar();
+    await discountBasicInfoPage.validateBasicInfoMulti(); // error saas-1390
+    // click lanjutkan
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify the data in page add info product
-    await discountAddProductPage.validateCreateMultiThenDraft();*/
+    await discountAddProductPage.validateCreateMultiThenDraft(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
+    await homePage.goToMyPromotionMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -360,17 +371,18 @@ test('Discount - Complete create tokopedia discount until add product and then c
     await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
     // Complete add tokopedia product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductTokpedThenDraft(product1,product2);
-    // search selected promotion and click lanjutkan draft //lanjutkan draft not done yet
-    // Click basic info progres bar
-    //await discountAddProductPage.addProductBasicInfoProgressBar();
+    // search selected promotion and click lanjutkan draft
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.clickLanjutkanDraft();
+    // validate info in basic info
+    await discountBasicInfoPage.validateBasicInfoTokped(promotion_data);
     // Change channel selection to shopee
-    //await discountBasicInfoPage.basicInfoChangeTokpedToShopee();
+    await discountBasicInfoPage.basicInfoChangeTokpedToShopee();
     // click Lanjutkan button
-    //await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
-    //await discountAddProductPage.validateEmptyProductList();
-    // click save as a draft
-    //await discountAddProductPage.addProductClickDraft();
+    await discountAddProductPage.validateEmptyProductList(); //error saas-1399 & saas-1401
+    await homePage.goToMyPromotionMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -400,16 +412,17 @@ test('Discount - Complete create shopee discount until add product and then chan
     // Complete add shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductShopeeThenDraft(product1,product2);
     // search selected promotion and click lanjutkan draft
-    // Click basic info progres bar
-    //await discountAddProductPage.addProductBasicInfoProgressBar(); //lanjutkan draft still not done yet
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.clickLanjutkanDraft();
+    // validate info in basic info
+    await discountBasicInfoPage.validateBasicInfoShopee(promotion_data);
     // Change channel selection to tokopedia
-    //await discountBasicInfoPage.basicInfoChangeShopeeToTokped();
+    await discountBasicInfoPage.basicInfoChangeShopeeToTokped();
     // click Lanjutkan button
-    //await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
-    //await discountAddProductPage.validateEmptyProductList();
-    // click save as a draft
-    //await discountAddProductPage.addProductClickDraft();
+    await discountAddProductPage.validateEmptyProductList(); //error saas-1399 & saas-1401
+    await homePage.goToMyPromotionMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -441,18 +454,17 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     // Complete add tokped & shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductMultiThenDraft(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
     // search selected promotion and click lanjutkan draft
-    /*await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft'); //lanjutkan draft not done yet
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft'); 
     await promotionPage.clickLanjutkanDraft();
     // Click basic info progres bar
-    await discountAddProductPage.addProductBasicInfoProgressBar();
+    await discountBasicInfoPage.validateBasicInfoMulti(); //error saas-1389
     // Change channel selection to tokopedia or shopee
     await discountBasicInfoPage.basicInfoChangeMultiToTokped();
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been seleccted before should be removed from the list
-    await discountAddProductPage.validateEmptyProductList();
-    // click save as a draft
-    await discountAddProductPage.addProductClickDraft();*/
+    await discountAddProductPage.validateEmptyProductList(); //error saas-1399 & 1401
+    await homePage.goToMyPromotionMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -482,15 +494,17 @@ test('Discount - Complete create tokopedia discount until add product and then c
     // Complete add tokopedia product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductTokpedThenDraft(product1,product2);
     // search selected promotion and click lanjutkan draft
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.clickLanjutkanDraft();
     // Click basic info progres bar
-    //await discountAddProductPage.addProductBasicInfoProgressBar();
+    await discountBasicInfoPage.validateBasicInfoTokped(promotion_data);
     // Change promotion date selection
+    await discountBasicInfoPage.basicInfoChangePeriod();
     // click Lanjutkan button
-    //await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
-    //await discountAddProductPage.validateEmptyProductList();
-    // click save as a draft
-    //await discountAddProductPage.addProductClickDraft();
+    await discountAddProductPage.validateEmptyProductList(); //error saas-1405
+    await homePage.goToMyPromotionMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -520,15 +534,17 @@ test('Discount - Complete create shopee discount until add product and then chan
     // Complete add shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductShopeeThenDraft(product1, product2);
     // search selected promotion and click lanjutkan draft
-    // Click basic info progres bar
-    //await discountAddProductPage.addProductBasicInfoProgressBar();
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.clickLanjutkanDraft();
+    // validate basic info
+    await discountBasicInfoPage.validateBasicInfoShopee(promotion_data);
     // Change promotion date selection
+    await discountBasicInfoPage.basicInfoChangePeriod();
     // click Lanjutkan button
-    //await discountBasicInfoPage.basicInfoClickLanjutkan();
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
-    //await discountAddProductPage.validateEmptyProductList();
-    // click save as a draft
-    //await discountAddProductPage.addProductClickDraft();
+    await discountAddProductPage.validateEmptyProductList();
+    await homePage.goToMyPromotionMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -560,16 +576,17 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     // Complete add tokped & shopee product and complete the setup and klik save as draft from add product page
     await discountAddProductPage.completeAddProductMultiThenDraft(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
     // search selected promotion and click lanjutkan draft
-    /*await promotionPage.clickLanjutkanDraft();    //lanjutkan draft its not done yet
-    // Click basic info progres bar
-    await discountAddProductPage.addProductBasicInfoProgressBar();
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.clickLanjutkanDraft();
+    // validate basic info
+    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data);
     // Change promotion date selection
+    await discountBasicInfoPage.basicInfoChangePeriod();
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
     await discountAddProductPage.validateEmptyProductList();
-    // click save as a draft
-    await discountAddProductPage.addProductClickDraft();*/
+    await homePage.goToMyPromotionMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
@@ -602,15 +619,16 @@ test('Discount - Create tokopedia discount and verify add and remove product ( t
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion and click lihat detail
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.clickLanjutkanDraft();
     // Verify the data in page basic info
-    //await discountBasicInfoPage.validateBasicInfoTokped();
-    // click add product progress bar 
-    //await discountBasicInfoPage.basicInfoAddProductProgressBar();
+    await discountBasicInfoPage.validateBasicInfoTokped(promotion_data);
+    // click Lanjutkan button
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify add and remove data in page add info product
-    //await discountAddProductPage.validateAddAndRemoveTokpedProduct();
-    // click save as draft
-    //await discountAddProductPage.addProductClickDraft();
+    await discountAddProductPage.validateAddAndRemoveProduct(product1,product2); //error saas-1394
     // search the promotion on the list
+    await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
     await promotionPage.verifySinglePromotionData(promotion_data);
@@ -642,15 +660,16 @@ test('Discount - Create shopee discount and verify add and remove product ( tags
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion and click lihat detail
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.clickLanjutkanDraft();
     // Verify the data in page basic info
-    //await discountBasicInfoPage.validateBasicInfoShopee();
-    // click add product progress bar 
-    //await discountBasicInfoPage.basicInfoAddProductProgressBar();
+    await discountBasicInfoPage.validateBasicInfoShopee(promotion_data);
+    // click Lanjutkan button
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify add and remove data in page add info product
-    //await discountAddProductPage.validateAddAndRemoveShopeeProduct();
-    // click save as draft
-    await discountAddProductPage.addProductClickDraft();
+    await discountAddProductPage.validateAddAndRemoveProduct(); //error saas-1394
     // search the promotion on the list
+    await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
     await promotionPage.verifySinglePromotionData(promotion_data);
@@ -685,17 +704,16 @@ test('Discount - Create tokped & shopee discount and verify add and remove produ
     // click save as draft
     await discountAddProductPage.addProductClickDraft();
     // search selected promotion and click lihat detail
-    /*await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft'); //lanjutkan draft not done yet
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft'); 
     await promotionPage.clickLanjutkanDraft();
     // Verify the data in page basic info
-    await discountBasicInfoPage.validateBasicInfoMulti();
-    // click add product progress bar 
-    await discountBasicInfoPage.basicInfoAddProductProgressBar();
+    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data);
+    // click Lanjutkan button
+    await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify add and remove data in page add info product
-    await discountAddProductPage.validateAddAndRemoveMultiProduct();
-    // click save as draft
-    await discountAddProductPage.addProductClickDraft();*/
+    //await discountAddProductPage.validateAddAndRemoveMultiProduct(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
     // search the promotion on the list
+    await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
     await promotionPage.verifySinglePromotionData(promotion_data);

@@ -162,6 +162,16 @@ async basicInfoPreviewProgressbar() {
     await this.page.click(this.pratinjau_progress_txt);
 }
 
+async basicInfoChangePeriod(){
+    await this.page.fill(this.waktu_berakhir_field, '');
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTimeNew(5, 1));
+    await this.page.fill(this.waktu_mulai_field, '');
+    // choose start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTimeNew(3, 1));
+    
+}
+
 async basicInfoChangeTokpedToShopee() {
     //assert channel selection have tokped selected
     await this.page.click(this.toko_online_dropdown);
@@ -198,10 +208,8 @@ async createBasicInfoTokopedia(promotion_data) {
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTimeNew(2, 1));
     const test_waktu = await this.setDateAndTimeNew(2, 1);
     console.log("waktu mulai " + test_waktu);
-    //await this.page.fill(this.waktu_mulai_field, '2022-11-04T09:01');
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTimeNew(3, 1));
-    //await this.page.fill(this.waktu_berakhir_field, '2022-12-04T09:01');
     //get period value
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);

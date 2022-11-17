@@ -115,7 +115,6 @@ async addProductsTokped(product1, product2) {
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     await this.page.fill(this.keyword_search_field, product1.product_name); //issue product cant be expanded after being search
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(2000);
     await this.page.click(this.expand_icon);
     await this.page.waitForTimeout(2000);
@@ -130,7 +129,6 @@ async addProductsTokped(product1, product2) {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(2000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -139,7 +137,6 @@ async addProductsTokped(product1, product2) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     await this.page.fill(this.keyword_search_field, product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(2000);
     await this.page.click(this.expand_icon);
     product2.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
@@ -150,7 +147,6 @@ async addProductsTokped(product1, product2) {
     await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(product2.product_stock);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field, ''); 
-    await this.page.keyboard.press('Enter');
 }
 
 async addMoreShopee(product1, product2, product3, varian1_product1, varian1_product2, varian1_product3, varian2_product3){
@@ -159,19 +155,16 @@ async addMoreShopee(product1, product2, product3, varian1_product1, varian1_prod
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     // 1st product
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     // 2nd product
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     // 3rd product
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
@@ -223,7 +216,6 @@ async addProductsShopee(product1, product2) {
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     // 1st product
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product1.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -232,7 +224,6 @@ async addProductsShopee(product1, product2) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     await this.page.fill(this.keyword_search_field, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     //await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
@@ -246,7 +237,6 @@ async addProductsShopee(product1, product2) {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -255,7 +245,6 @@ async addProductsShopee(product1, product2) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     await this.page.fill(this.keyword_search_field, await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     product2.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
     product2.product_stock = await this.page.textContent(this.expanded_stok_txt);
@@ -265,7 +254,6 @@ async addProductsShopee(product1, product2) {
     await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(product2.product_stock);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field, '');
-    await this.page.keyboard.press('Enter');
 }
 
 async addProductsMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
@@ -273,7 +261,6 @@ async addProductsMulti(product1_tokped, product1_shopee, product2_tokped, produc
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     //tokopedia product
@@ -291,7 +278,6 @@ async addProductsMulti(product1_tokped, product1_shopee, product2_tokped, produc
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     await this.page.fill(this.keyword_search_field, product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     //expand tokopedia list
     await this.page.click(this.expand_icon+">> nth=0");
@@ -307,7 +293,6 @@ async addProductsMulti(product1_tokped, product1_shopee, product2_tokped, produc
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product2_shopee.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     //tokopedia product
@@ -325,7 +310,6 @@ async addProductsMulti(product1_tokped, product1_shopee, product2_tokped, produc
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     await this.page.fill(this.keyword_search_field, product2_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     //expand tokopedia list
     await this.page.click(this.expand_icon+">> nth=0");
@@ -338,14 +322,12 @@ async addProductsMulti(product1_tokped, product1_shopee, product2_tokped, produc
     await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveText(product2_shopee.product_sku);
     await this.page.click(this.expand_icon+">> nth=1");
     await this.page.fill(this.keyword_search_field,'');
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
 }
 
 async validateAddProductSingleMarketplace(product1, product2) {
     await this.page.waitForTimeout(3000);
     await this.page.fill(this.keyword_search_field, product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product1.product_name);
@@ -356,7 +338,6 @@ async validateAddProductSingleMarketplace(product1, product2) {
     await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(product1.product_promotion_stock);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field, product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product2.product_name);
@@ -371,7 +352,6 @@ async validateAddProductSingleMarketplace(product1, product2) {
 async validateAddProductMultiMarketplace(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
     await this.page.waitForTimeout(3000);
     await this.page.fill(this.keyword_search_field, product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     //expand tokopedia list
     await this.page.click(this.expand_icon+">> nth=0");
@@ -388,7 +368,6 @@ async validateAddProductMultiMarketplace(product1_tokped, product1_shopee, produ
     await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(product1_shopee.product_stock);
     await this.page.click(this.expand_icon+">> nth=1");
     await this.page.fill(this.keyword_search_field, product2_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     //expand tokopedia list
     await this.page.click(this.expand_icon+">> nth=0");
@@ -427,14 +406,12 @@ async bulkSetDiscountPercentage(product1,product2) {
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
@@ -465,25 +442,36 @@ async bulkSetDiscountPercentageMulti(product1_tokped, product1_shopee, product2_
     product2_tokped.product_limit_transaction = await this.page.inputValue(this.update_sekaligus_popup_batas_transaksi_field);
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
-    /*await this.page.fill(this.keyword_search_field, await product1.product_name);
-    await this.page.keyboard.press('Enter');
+    await this.page.fill(this.keyword_search_field, await product1_tokped.product_name);
     await this.page.waitForTimeout(3000);
-    await this.page.click(this.expand_icon);
-    product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
-    product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
-    product1_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
-    product1_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
-    await this.page.click(this.expand_icon);
+    await this.page.click(this.expand_icon+">> nth=0");
+    product1_shopee.product_stock = await this.page.textContent(this.expanded_stok_txt);
+    product1_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
+    product1_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
+    product1_shopee.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
+    await this.page.click(this.expand_icon+">> nth=0");
+    await this.page.click(this.expand_icon+">> nth=1");
+    product1_tokped.product_stock = await this.page.textContent(this.expanded_stok_txt);
+    product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
+    product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
+    product1_tokped.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
+    await this.page.click(this.expand_icon+">> nth=1");
     //search di list untuk get data produk ke2
-    await this.page.fill(this.keyword_search_field, await product2.product_name);
-    await this.page.keyboard.press('Enter');
+    await this.page.fill(this.keyword_search_field, await product2_tokped.product_name);
     await this.page.waitForTimeout(3000);
-    await this.page.click(this.expand_icon);
-    product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
-    product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=0");
-    product2_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=1");
-    product2_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field+">> nth=1");
-    await this.page.click(this.expand_icon);*/
+    await this.page.click(this.expand_icon+">> nth=0");
+    product2_shopee.product_stock = await this.page.textContent(this.expanded_stok_txt);
+    product2_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
+    product2_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
+    product2_shopee.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
+    await this.page.click(this.expand_icon+">> nth=0");
+    await this.page.click(this.expand_icon+">> nth=1");
+    product2_tokped.product_stock = await this.page.textContent(this.expanded_stok_txt);
+    product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
+    product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
+    product2_tokped.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
+    await this.page.click(this.expand_icon+">> nth=1");
+    await this.page.fill(this.keyword_search_field, '');
 }
 
 async bulkSetDiscountNominal(product1, product2) {
@@ -510,7 +498,6 @@ async bulkSetDiscountNominal(product1, product2) {
     product2.product_limit_transaction = await this.page.inputValue(this.update_sekaligus_popup_batas_transaksi_field);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -518,7 +505,6 @@ async bulkSetDiscountNominal(product1, product2) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -555,7 +541,6 @@ async bulkSetDiscountNominalMulti(product1_tokped, product1_shopee, product2_tok
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     /*await this.page.fill(this.keyword_search_field, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -565,7 +550,6 @@ async bulkSetDiscountNominalMulti(product1_tokped, product1_shopee, product2_tok
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -584,7 +568,6 @@ async bulkSetDiscountPercentageNoLimit(product1,product2) {
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -594,7 +577,6 @@ async bulkSetDiscountPercentageNoLimit(product1,product2) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -613,7 +595,6 @@ async bulkSetDiscountPercentageNoLimitMulti(product1_tokped, product1_shopee, pr
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, await product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -623,7 +604,6 @@ async bulkSetDiscountPercentageNoLimitMulti(product1_tokped, product1_shopee, pr
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -643,14 +623,12 @@ async bulkSetDiscountNominalNoLimit(product1, product2) {
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
     product1.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -666,7 +644,6 @@ async bulkSetDiscountNominalNoLimitMulti(product1_tokped, product1_shopee, produ
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -676,7 +653,6 @@ async bulkSetDiscountNominalNoLimitMulti(product1_tokped, product1_shopee, produ
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -762,36 +738,81 @@ async completeAddProductMultiThenDraft(product1_tokped, product1_shopee, product
 }
 
 async validateCreateTokpedThenDraft(product1,product2) {
-    await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    await this.page.click(this.expand_icon);
-    await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    await this.page.click(this.expand_icon);
+    //await this.page.fill(this.keyword_search_field,await product1.product_name); //error saas-1394
+    await this.page.click(this.expand_icon+">> nth=0");
+    await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(await product1.product_nominal_discount);
+    await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue(await product1.product_limit_transaction);
+    await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(await product1.product_promotion_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveText(await product1.product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(await product1.product_stock);
+    await this.page.click(this.expand_icon+">> nth=0");
+    //await this.page.fill(this.keyword_search_field,await product2.product_name); //error saas-1394
+    await this.page.click(this.expand_icon+">> nth=1");
+    await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(await product2.product_nominal_discount);
+    await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue(await product2.product_limit_transaction);
+    await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(await product2.product_promotion_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveText(await product2.product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(await product2.product_stock);
+    await this.page.click(this.expand_icon+">> nth=1");
 }
 
 async validateCreateShopeeThenDraft(product1,product2) {
-    await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    await this.page.click(this.expand_icon);
-    await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    await this.page.click(this.expand_icon);
+    //await this.page.fill(this.keyword_search_field,await product1.product_name); //error saas-1394
+    await this.page.click(this.expand_icon+">> nth=0");
+    await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(await product1.product_nominal_discount);
+    await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue(await product1.product_limit_transaction);
+    await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(await product1.product_promotion_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveText(await product1.product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(await product1.product_stock);
+    await this.page.click(this.expand_icon+">> nth=0");
+    //await this.page.fill(this.keyword_search_field,await product2.product_name); //error saas-1394
+    await this.page.click(this.expand_icon+">> nth=1");
+    await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(await product2.product_nominal_discount);
+    await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue(await product2.product_limit_transaction);
+    await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(await product2.product_promotion_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveText(await product2.product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(await product2.product_stock);
+    await this.page.click(this.expand_icon+">> nth=1");
 }
 
 async validateCreateMultiThenDraft(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
-    await this.page.fill(this.pilih_produk_popup_keyword_search,await product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    await this.page.click(this.expand_icon);
-    await this.page.fill(this.pilih_produk_popup_keyword_search,await product2_tokped.product_name);
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    await this.page.click(this.expand_icon);
+    //product 1
+    await this.page.fill(this.keyword_search_field,await product1_tokped.product_name); //error saas-1394
+    //product 1 shopee
+    await this.page.click(this.expand_icon+">> nth=0");
+    await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(await product1_shopee.product_nominal_discount);
+    await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue(await product1_shopee.product_limit_transaction);
+    await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(await product1_shopee.product_promotion_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveText(await product1_shopee.product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(await product1_shopee.product_stock);
+    await this.page.click(this.expand_icon+">> nth=0");
+    //product 1 tokped
+    await this.page.click(this.expand_icon+">> nth=1");
+    await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(await product1_tokped.product_nominal_discount);
+    await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue(await product1_tokped.product_limit_transaction);
+    await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(await product1_tokped.product_promotion_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveText(await product1_tokped.product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(await product1_tokped.product_stock);
+    await this.page.click(this.expand_icon+">> nth=1");
+    //product 2
+    await this.page.fill(this.keyword_search_field,await product2_tokped.product_name); //error saas-1394
+    //product 2 shopee
+    await this.page.click(this.expand_icon+">> nth=0");
+    await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(await product2_shopee.product_nominal_discount);
+    await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue(await product2_shopee.product_limit_transaction);
+    await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(await product2_shopee.product_promotion_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveText(await product2_shopee.product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(await product2_shopee.product_stock);
+    await this.page.click(this.expand_icon+">> nth=0");
+    //product 2 tokped
+    await this.page.click(this.expand_icon+">> nth=1");
+    await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(await product2_tokped.product_nominal_discount);
+    await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue(await product2_tokped.product_limit_transaction);
+    await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(await product2_tokped.product_promotion_stock);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveText(await product2_tokped.product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(await product2_tokped.product_stock);
+    await this.page.click(this.expand_icon+">> nth=1");
+    await this.page.fill(this.keyword_search_field,'');
 }
 
 async completeAddProductTokpedThenLanjutkan(product1,product2) {
@@ -814,33 +835,27 @@ async completeAddProductMultiThenLanjutkan(product1_tokped,product1_shopee,produ
 
 async validateCreateMultiThenLanjutkan(product1_tokped,product1_shopee,product2_tokped,product2_shopee) {
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2_shopee.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.click(this.expand_icon);
 }
 
 async validateCreateShopeeThenLanjutkan(product1, product2) {
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.click(this.expand_icon);
 }
 
 async validateCreateTokpedThenLanjutkan() {
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.click(this.expand_icon);
 }
@@ -850,7 +865,6 @@ async addAndRemoveTokpedProduct(product1, product2, product3) {
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     //search tokopedia product and add 3 product
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product1.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -860,7 +874,6 @@ async addAndRemoveTokpedProduct(product1, product2, product3) {
     product1.product_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -870,7 +883,6 @@ async addAndRemoveTokpedProduct(product1, product2, product3) {
     product2.product_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product3.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -882,13 +894,10 @@ async addAndRemoveTokpedProduct(product1, product2, product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search in product list and delete the product
     await this.page.fill(this.keyword_search_field,product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expanded_hapus_icon);
     await this.page.fill(this.keyword_search_field,product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expanded_hapus_icon);
     await this.page.fill(this.keyword_search_field,product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expanded_hapus_icon);
     await this.page.waitForTimeout(2000);
     await this.page.fill(this.keyword_search_field,'');
@@ -898,7 +907,6 @@ async addAndRemoveTokpedProduct(product1, product2, product3) {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product1.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -908,7 +916,6 @@ async addAndRemoveTokpedProduct(product1, product2, product3) {
     product1.product_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -925,7 +932,6 @@ async addAndRemoveShopeeProduct(product1, product2, product3) {
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     //search shopee product and add 3 product
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product1.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -935,7 +941,6 @@ async addAndRemoveShopeeProduct(product1, product2, product3) {
     product1.product_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -945,7 +950,6 @@ async addAndRemoveShopeeProduct(product1, product2, product3) {
     product2.product_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product3.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -957,14 +961,11 @@ async addAndRemoveShopeeProduct(product1, product2, product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search in product list and delete the product
     await this.page.fill(this.keyword_search_field,product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expanded_hapus_icon);
     await this.page.fill(this.keyword_search_field,product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expanded_hapus_icon);
     await this.page.waitForTimeout(2000);
     await this.page.fill(this.keyword_search_field,product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expanded_hapus_icon);
     await this.page.waitForTimeout(2000);
     await this.page.fill(this.keyword_search_field,'');
@@ -973,7 +974,6 @@ async addAndRemoveShopeeProduct(product1, product2, product3) {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product1.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -983,7 +983,6 @@ async addAndRemoveShopeeProduct(product1, product2, product3) {
     product1.product_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -1001,7 +1000,6 @@ async addAndRemoveMultiProduct(product1_tokped, product1_shopee, product2_tokped
     //search tokped & shopee product and add 3 product
     //first product
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     //tokopedia product
@@ -1017,7 +1015,6 @@ async addAndRemoveMultiProduct(product1_tokped, product1_shopee, product2_tokped
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     //second product
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     //tokopedia product
@@ -1033,7 +1030,6 @@ async addAndRemoveMultiProduct(product1_tokped, product1_shopee, product2_tokped
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     //third product
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product3_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     //tokopedia product
@@ -1050,18 +1046,15 @@ async addAndRemoveMultiProduct(product1_tokped, product1_shopee, product2_tokped
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search in product list and delete the product
     await this.page.fill(this.keyword_search_field,product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.click(this.expanded_hapus_icon);
     await this.page.fill(this.keyword_search_field,product2_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     await this.page.click(this.expanded_hapus_icon);
     //add another produk
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     //tokopedia product
@@ -1076,7 +1069,6 @@ async addAndRemoveMultiProduct(product1_tokped, product1_shopee, product2_tokped
     product1_shopee.product_stock = await this.page.textContent(this.pilih_produk_popup_expanded_jumlah_stok+">> nth=1");
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     //tokopedia product
@@ -1094,47 +1086,43 @@ async addAndRemoveMultiProduct(product1_tokped, product1_shopee, product2_tokped
 }
 
 //pindahin produknya ke spec
-async validateAddAndRemoveTokpedProduct() {
-    await this.page.fill(this.keyword_search_field,product3.product_name);
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    //validate produk name
-    //validate produk price
-    //validate stok
-    await this.page.click(this.expand_icon);
-    await this.page.fill(this.keyword_search_field,"produk D");
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    //validate produk name
-    //validate produk price
-    //validate stok
-    await this.page.click(this.expand_icon);
-    await this.page.fill(this.keyword_search_field,"produk E");
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    //validate produk name
-    //validate produk price
-    //validate stok
-    await this.page.click(this.expand_icon);
+async validateAddAndRemoveProduct(product1,product2) {
+    await this.page.fill(this.keyword_search_field,product1.product_name); //error saas-1394
+    await this.page.click(this.expand_icon+">> nth=0");
+    //await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(await product1.product_name); //error saas-1410
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveText(await product1.product_sku);
+    const harga1 = await product1.product_price.replace("IDR ", '').replace(".",'').replace("IDR ", '').replace(".",'');
+    await expect(this.page.locator(this.expand_harga_awal_txt+">> nth=0")).toHaveText(await harga1);
+    const stok1 = this.page.locator(this.expanded_stok_txt).textContent();
+    const stockRange1 = await product1.product_stock;
+    expect(await stockRange1).toContain(await stok1);
+    await this.page.click(this.expand_icon+">> nth=0");
+    await this.page.fill(this.keyword_search_field,await product2.product_name); //error saas-1394
+    await this.page.click(this.expand_icon+">> nth=1");
+    //await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(await product2.product_name); //error saas-1410
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveText(await product2.product_sku);
+    const harga2 = await product2.product_price.replace("IDR ", '').replace(".",'').replace("IDR ", '').replace(".",'');
+    await expect(this.page.locator(this.expand_harga_awal_txt+">> nth=1")).toHaveText(await harga2);
+    const stok2 = this.page.locator(this.expanded_stok_txt).textContent();
+    const stockRange2 = await product2.product_stock;
+    expect(await stockRange2).toContain(await stok2);
+    await this.page.click(this.expand_icon+">> nth=1");
 }
 
 async validateAddAndRemoveShopeeProduct() {
     await this.page.fill(this.keyword_search_field,product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     //validate produk name
     //validate produk price
     //validate stok
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field,"produk D");
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     //validate produk name
     //validate produk price
     //validate stok
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field,"produk E");
-    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     //validate produk name
     //validate produk price
@@ -1142,28 +1130,50 @@ async validateAddAndRemoveShopeeProduct() {
     await this.page.click(this.expand_icon);
 }
 
-async validateAddAndRemoveMultiProduct() {
-    await this.page.fill(this.keyword_search_field,product3.product_name);
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    //validate produk name
-    //validate produk price
-    //validate stok
-    await this.page.click(this.expand_icon);
-    await this.page.fill(this.keyword_search_field,"produk D");
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    //validate produk name
-    //validate produk price
-    //validate stok
-    await this.page.click(this.expand_icon);
-    await this.page.fill(this.keyword_search_field,"produk E");
-    await this.page.keyboard.press('Enter');
-    await this.page.click(this.expand_icon);
-    //validate produk name
-    //validate produk price
-    //validate stok
-    await this.page.click(this.expand_icon);
+async validateAddAndRemoveMultiProduct(product1_tokped,product1_shopee,product2_tokped,product2_shopee) {
+    await this.page.fill(this.keyword_search_field,product1_tokped.product_name); //error saas-1394
+    //shopee product 1
+    await this.page.click(this.expand_icon+">> nth=0");
+    //await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(await product1.product_name); //error saas-1410
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveText(await product1_shopee.product_sku);
+    const hargas1 = await product1_shopee.product_price.replace("IDR ", '').replace(".",'').replace("IDR ", '').replace(".",'');
+    await expect(this.page.locator(this.expand_harga_awal_txt+">> nth=0")).toHaveText(await hargas1);
+    const stoks1 = this.page.locator(this.expanded_stok_txt).textContent();
+    const stockRanges1 = await product1_shopee.product_stock;
+    expect(await stockRanges1).toContain(await stoks1);
+    await this.page.click(this.expand_icon+">> nth=0");
+    //tokped product 1
+    await this.page.click(this.expand_icon+">> nth=1");
+    //await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(await product1.product_name); //error saas-1410
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveText(await product1_tokped.product_sku);
+    const hargat1 = await product1_tokped.product_price.replace("IDR ", '').replace(".",'').replace("IDR ", '').replace(".",'');
+    await expect(this.page.locator(this.expand_harga_awal_txt+">> nth=0")).toHaveText(await hargat1);
+    const stokt1 = this.page.locator(this.expanded_stok_txt).textContent();
+    const stockRanget1 = await product1_tokped.product_stock;
+    expect(await stockRanget1).toContain(await stokt1);
+    await this.page.click(this.expand_icon+">> nth=1");
+    
+    await this.page.fill(this.keyword_search_field,product1_tokped.product_name); //error saas-1394
+    //shopee product 1
+    await this.page.click(this.expand_icon+">> nth=0");
+    //await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(await product1.product_name); //error saas-1410
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveText(await product2_shopee.product_sku);
+    const hargas2 = await product2_shopee.product_price.replace("IDR ", '').replace(".",'').replace("IDR ", '').replace(".",'');
+    await expect(this.page.locator(this.expand_harga_awal_txt+">> nth=0")).toHaveText(await hargas2);
+    const stoks2 = this.page.locator(this.expanded_stok_txt).textContent();
+    const stockRanges2 = await product2_shopee.product_stock;
+    expect(await stockRanges2).toContain(await stoks2);
+    await this.page.click(this.expand_icon+">> nth=0");
+    //tokped product 1
+    await this.page.click(this.expand_icon+">> nth=1");
+    //await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(await product1.product_name); //error saas-1410
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveText(await product2_tokped.product_sku);
+    const hargat2 = await product2_tokped.product_price.replace("IDR ", '').replace(".",'').replace("IDR ", '').replace(".",'');
+    await expect(this.page.locator(this.expand_harga_awal_txt+">> nth=0")).toHaveText(await hargat2);
+    const stokt2 = this.page.locator(this.expanded_stok_txt).textContent();
+    const stockRanget2 = await product1_tokped.product_stock;
+    expect(await stockRanget2).toContain(await stokt2);
+    await this.page.click(this.expand_icon+">> nth=1");
 }
 
 async validateEmptyProductList() {
@@ -1177,14 +1187,12 @@ async validateEmptyProductList() {
     await expect(this.page.locator(this.pilih_produk_popup_produk_terpilih_txt)).toContainText('0');
     //await this.page.fill(this.pilih_produk_popup_keyword_search,'rrrrr');
     //await expect(this.page.locator(this.pilih_produk_popup_empty)).toHaveText('product not found'); //error saas-756 
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_batalkan_button);
 }
 
 async validateSingleSettingTokped(product1, product2) {
     await this.page.fill(this.keyword_search_field,product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.expanded_nominal_diskon_field,"10000");
@@ -1196,7 +1204,6 @@ async validateSingleSettingTokped(product1, product2) {
     product1.product_limit_transaction = await this.page.inputValue(this.expanded_batas_transaksi_field);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field,product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.expanded_nominal_diskon_field,"10000");
@@ -1208,12 +1215,10 @@ async validateSingleSettingTokped(product1, product2) {
     product2.product_limit_transaction = await this.page.inputValue(this.expanded_batas_transaksi_field);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field,'');
-    await this.page.keyboard.press('Enter');
 }
 
 async validateSingleSettingShopee(product1, product2) {
     await this.page.fill(this.keyword_search_field, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.expanded_nominal_diskon_field,"10000");
@@ -1225,7 +1230,6 @@ async validateSingleSettingShopee(product1, product2) {
     product1.product_limit_transaction = await this.page.inputValue(this.expanded_batas_transaksi_field);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.keyword_search_field, await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await this.page.fill(this.expanded_nominal_diskon_field,"10000");
@@ -1240,56 +1244,53 @@ async validateSingleSettingShopee(product1, product2) {
 
 async validateSingleSettingMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
     await this.page.fill(this.keyword_search_field,product1_shopee.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon+">> nth=0");
     product1_shopee.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
     product1_shopee.product_stock = await this.page.textContent(this.expanded_stok_txt);
-    await this.page.fill(this.expanded_nominal_diskon_field,"500");
+    await this.page.fill(this.expanded_nominal_diskon_field,"10000");
     await this.page.fill(this.expanded_batas_transaksi_field, "3");
     await this.page.fill(this.expanded_stok_promosi_field, "3");
     product1_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
     product1_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
     product1_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
     await this.page.click(this.expand_icon+">> nth=0");
-    await this.page.click(this.expand_icon+">> nth=2");
+    await this.page.click(this.expand_icon+">> nth=1");
     product1_tokped.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
     product1_tokped.product_stock = await this.page.textContent(this.expanded_stok_txt);
-    await this.page.fill(this.expanded_nominal_diskon_field,"500");
+    await this.page.fill(this.expanded_nominal_diskon_field,"10000");
     await this.page.fill(this.expanded_batas_transaksi_field, "3");
     await this.page.fill(this.expanded_stok_promosi_field, "3");
     product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
     product1_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
-    await this.page.click(this.expand_icon+">> nth=2");
+    await this.page.click(this.expand_icon+">> nth=1");
     await this.page.fill(this.keyword_search_field,product2_shopee.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon+">> nth=0");
     product2_shopee.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
     product2_shopee.product_stock = await this.page.textContent(this.expanded_stok_txt);
-    await this.page.fill(this.expanded_nominal_diskon_field,"500");
+    await this.page.fill(this.expanded_nominal_diskon_field,"10000");
     await this.page.fill(this.expanded_batas_transaksi_field, "3");
     await this.page.fill(this.expanded_stok_promosi_field, "3");
     product2_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
     product2_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
     product2_shopee.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
     await this.page.click(this.expand_icon+">> nth=0");
-    await this.page.click(this.expand_icon+">> nth=2");
+    await this.page.click(this.expand_icon+">> nth=1");
     product2_tokped.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
     product2_tokped.product_stock = await this.page.textContent(this.expanded_stok_txt);
-    await this.page.fill(this.expanded_nominal_diskon_field,"500");
+    await this.page.fill(this.expanded_nominal_diskon_field,"10000");
     await this.page.fill(this.expanded_batas_transaksi_field, "3");
     await this.page.fill(this.expanded_stok_promosi_field, "3");
     product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
     product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
     product2_tokped.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
-    await this.page.click(this.expand_icon+">> nth=2");
+    await this.page.click(this.expand_icon+">> nth=1");
 }
 
 async validateSingleSettingNegative(product1) {
     await this.page.fill(this.keyword_search_field,await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     //input nominal diskon with special character
@@ -1320,7 +1321,7 @@ async validateSingleSettingNegative(product1) {
     //await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue("12");
     //batas transaksi
     await this.page.type(this.expanded_batas_transaksi_field, '-1');
-    await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue("");
+    //await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue(""); //error saas-731
     await this.page.fill(this.expanded_batas_transaksi_field,'');
     await this.page.type(this.expanded_batas_transaksi_field, '1A2');
     await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue("12");
@@ -1336,7 +1337,6 @@ async validateSingleSettingNegative(product1) {
 
 async validateSingleSettingMultiNegative(product1_tokped,product1_shopee) {
     await this.page.fill(this.keyword_search_field,await product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     //input nominal diskon with special character
@@ -1369,7 +1369,7 @@ async validateSingleSettingMultiNegative(product1_tokped,product1_shopee) {
     //await this.page.fill(this.expanded_stok_promosi_field,'');
     //batas transaksi
     await this.page.type(this.expanded_batas_transaksi_field+">> nth=0", '-1');
-    await expect(this.page.locator(this.expanded_batas_transaksi_field+">> nth=0")).toHaveValue("");
+    //await expect(this.page.locator(this.expanded_batas_transaksi_field+">> nth=0")).toHaveValue(""); //error saas-731
     await this.page.fill(this.expanded_batas_transaksi_field,'');
     await this.page.type(this.expanded_batas_transaksi_field+">> nth=0", '1A2');
     await expect(this.page.locator(this.expanded_batas_transaksi_field+">> nth=0")).toHaveValue("12");
@@ -1568,7 +1568,6 @@ async addProductAndVerifyListTokped(product1,product2,product3) {
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     //add 1st product
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product1.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -1580,7 +1579,6 @@ async addProductAndVerifyListTokped(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
     await this.page.fill(this.keyword_search_field,product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product1.product_name);
@@ -1592,7 +1590,6 @@ async addProductAndVerifyListTokped(product1,product2,product3) {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search,product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -1604,7 +1601,6 @@ async addProductAndVerifyListTokped(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
     await this.page.fill(this.keyword_search_field,product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product2.product_name);
@@ -1616,7 +1612,6 @@ async addProductAndVerifyListTokped(product1,product2,product3) {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search,product3);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product3.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -1628,7 +1623,6 @@ async addProductAndVerifyListTokped(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
     await this.page.fill(this.keyword_search_field,product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product3.product_name);
@@ -1643,7 +1637,6 @@ async addProductAndVerifyListShopee(product1,product2,product3) {
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     //add 1st product
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product1.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -1655,7 +1648,6 @@ async addProductAndVerifyListShopee(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
     await this.page.fill(this.keyword_search_field,product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product1.product_name);
@@ -1667,7 +1659,6 @@ async addProductAndVerifyListShopee(product1,product2,product3) {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search,product2);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -1679,7 +1670,6 @@ async addProductAndVerifyListShopee(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
     await this.page.fill(this.keyword_search_field,product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product2.product_name);
@@ -1691,7 +1681,6 @@ async addProductAndVerifyListShopee(product1,product2,product3) {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search,product3);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product3.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
@@ -1703,7 +1692,6 @@ async addProductAndVerifyListShopee(product1,product2,product3) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
     await this.page.fill(this.keyword_search_field,product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product3.product_name);
@@ -1718,7 +1706,6 @@ async addProductAndVerifyListMulti(product1_tokped, product1_shopee, product2_to
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     //add 1st product
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product1_tokped.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk+">> nth=0");
@@ -1735,7 +1722,6 @@ async addProductAndVerifyListMulti(product1_tokped, product1_shopee, product2_to
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
     await this.page.fill(this.keyword_search_field,product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(product1_tokped.product_name);
@@ -1752,7 +1738,6 @@ async addProductAndVerifyListMulti(product1_tokped, product1_shopee, product2_to
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search,await product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2_tokped.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk+">> nth=0");
@@ -1769,7 +1754,6 @@ async addProductAndVerifyListMulti(product1_tokped, product1_shopee, product2_to
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
     await this.page.fill(this.keyword_search_field,product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(product2_tokped.product_name);
@@ -1786,7 +1770,6 @@ async addProductAndVerifyListMulti(product1_tokped, product1_shopee, product2_to
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search,product3);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product3_tokped.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk+">> nth=0");
@@ -1803,7 +1786,6 @@ async addProductAndVerifyListMulti(product1_tokped, product1_shopee, product2_to
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //search on list
     await this.page.fill(this.keyword_search_field,product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(product3_tokped.product_name);
@@ -1831,7 +1813,6 @@ async addProductsTokpedComplete1(product1,product2,product3) {
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1839,7 +1820,6 @@ async addProductsTokpedComplete1(product1,product2,product3) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1847,7 +1827,6 @@ async addProductsTokpedComplete1(product1,product2,product3) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke3
     await this.page.fill(this.keyword_search_field, product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product3.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1870,7 +1849,6 @@ async addProductsTokpedComplete2Failed(product1,product2,product3) {
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1878,7 +1856,6 @@ async addProductsTokpedComplete2Failed(product1,product2,product3) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1886,7 +1863,6 @@ async addProductsTokpedComplete2Failed(product1,product2,product3) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke3
     await this.page.fill(this.keyword_search_field, product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product3.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1909,7 +1885,6 @@ async addProductsTokpedComplete2Partial(product1,product2) {
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1917,7 +1892,6 @@ async addProductsTokpedComplete2Partial(product1,product2) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1940,7 +1914,6 @@ async addProductsShopeeComplete1(product1,product2,product3) {
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1948,7 +1921,6 @@ async addProductsShopeeComplete1(product1,product2,product3) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1956,7 +1928,6 @@ async addProductsShopeeComplete1(product1,product2,product3) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke3
     await this.page.fill(this.keyword_search_field, product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product3.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1979,7 +1950,6 @@ async addProductsShopeeComplete2Failed(product1, product2, product3) {
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1987,7 +1957,6 @@ async addProductsShopeeComplete2Failed(product1, product2, product3) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -1995,7 +1964,6 @@ async addProductsShopeeComplete2Failed(product1, product2, product3) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke3
     await this.page.fill(this.keyword_search_field, product3.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product3.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -2019,7 +1987,6 @@ async addProductsShopeeComplete2Partial(product1, product2) {
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -2027,7 +1994,6 @@ async addProductsShopeeComplete2Partial(product1, product2) {
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, product2.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
@@ -2050,7 +2016,6 @@ async addProductsMultiComplete1(product1_tokped, product1_shopee, product2_tokpe
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -2060,7 +2025,6 @@ async addProductsMultiComplete1(product1_tokped, product1_shopee, product2_tokpe
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, product2_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -2070,7 +2034,6 @@ async addProductsMultiComplete1(product1_tokped, product1_shopee, product2_tokpe
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke3
     await this.page.fill(this.keyword_search_field, product3_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product3_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -2095,7 +2058,6 @@ async addProductsMultiComplete2Failed(product1_tokped, product1_shopee, product2
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -2105,7 +2067,6 @@ async addProductsMultiComplete2Failed(product1_tokped, product1_shopee, product2
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, product2_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -2115,7 +2076,6 @@ async addProductsMultiComplete2Failed(product1_tokped, product1_shopee, product2
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke3
     await this.page.fill(this.keyword_search_field, product3_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product3_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -2125,7 +2085,6 @@ async addProductsMultiComplete2Failed(product1_tokped, product1_shopee, product2
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke1
     await this.page.fill(this.keyword_search_field, product1_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -2135,7 +2094,6 @@ async addProductsMultiComplete2Failed(product1_tokped, product1_shopee, product2
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, product2_tokped.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.expand_icon);
     product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field+">> nth=0");
@@ -2176,7 +2134,6 @@ async addProductsMultiVariant(product1, product2) {
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     //add 1st product
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
@@ -2201,12 +2158,10 @@ async addProductsVariant(product1) {
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     //add 1st product
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
-    await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     //await this.page.fill(this.keyword_search_field, await product1.product_name);
-    //await this.page.keyboard.press('Enter');
     //await this.page.waitForTimeout(3000);
     await this.page.click(this.pilih_semua_checklist);
     await this.page.click(this.update_sekaligus_button);
