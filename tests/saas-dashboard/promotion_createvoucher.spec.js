@@ -836,7 +836,7 @@ test('Voucher - Create new product voucher with same voucher code and check fail
     // Add product in promotion
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
-    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data);
+    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, first_product_data, second_product_data);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page

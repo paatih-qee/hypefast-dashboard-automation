@@ -118,7 +118,7 @@ test('Voucher - Continue voucher toko with nominal discount draft from basic inf
     // See details promotion
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
-    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    await detailPromoLaporan.viewDetailPromotionVoucherDiscountFixAmount(shop_voucher_data);
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // Back to promotion list
@@ -277,7 +277,7 @@ test('Voucher - Verify error duplicate voucher code from draft entry point on vo
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click draft button on basic info page
-    await voucherBasicInfoPage.createDraftShopVoucherDuplicateVoucherCode(shop_voucher_data);
+    await voucherBasicInfoPage.createDraftVoucherDuplicateVoucherCode(shop_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify data on promotion list page
@@ -316,397 +316,401 @@ test('Voucher - Verify error duplicate voucher code from draft entry point on vo
     await promotionPage.deleteSinglePromotion(shop_voucher_data)
 });
 
-test('Voucher - Continue voucher produk with discount percentage draft from basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-   // Test data
-   product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-   first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-   second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+// test('Voucher - Continue voucher produk with discount percentage draft from basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+// {
+//    // Test data
+//    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+//    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+//    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-   // Go to login page from landing page
-   await landingPage.goToLandingpage();
-   await landingPage.goToLoginPage();
-   // Login using verified email
-   await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-   // Select my promotion menu
-   await homePage.goToMyPromotionMenu();
-   // Click new promotion
-   await promotionPage.createNewProductVoucher();
-   // Input basic info and click lanjutkan button on basic info page
-   await voucherBasicInfoPage.createProductVoucherDraftWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
-   // Filter draft promotion
-   await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-   // Verify data on promotion list page
-   await promotionPage.verifySinglePromotionData(product_voucher_data);
-   // Click continue draft button
-   await promotionPage.clickLanjutkanDraft();
-   // Verify the data that the user has input is exist and correct
-   await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
-   // Add product in promotion
-   await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
-   // Verify basic info data on preview page
-   await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
-   // Filter scheduled promotion after create promotion
-   await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
-   // Verify data on promotion list page
-   await promotionPage.verifySinglePromotionData(product_voucher_data);
-   // See details promotion
-   await promotionPage.clickLihatDetail();
-   // View details promotion basic info
-   await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
-   // View details promotion product list
-   await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-   // Back to promotion list
-   await homePage.goToMyPromotionMenu();
-   // Delete voucher on promotion list page
-   await promotionPage.deleteSinglePromotion(product_voucher_data);
-});
+//    // Go to login page from landing page
+//    await landingPage.goToLandingpage();
+//    await landingPage.goToLoginPage();
+//    // Login using verified email
+//    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+//    // Select my promotion menu
+//    await homePage.goToMyPromotionMenu();
+//    // Click new promotion
+//    await promotionPage.createNewProductVoucher();
+//    // Input basic info and click lanjutkan button on basic info page
+//    await voucherBasicInfoPage.createProductVoucherDraftWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+//    // Filter draft promotion
+//    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//    // Verify data on promotion list page
+//    await promotionPage.verifySinglePromotionData(product_voucher_data);
+//    // Click continue draft button
+//    await promotionPage.clickLanjutkanDraft();
+//    // Verify the data that the user has input is exist and correct
+//    await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+//    // Add product in promotion
+//    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+//    // Verify basic info data on preview page
+//    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+//    // Filter scheduled promotion after create promotion
+//    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+//    // Verify data on promotion list page
+//    await promotionPage.verifySinglePromotionData(product_voucher_data);
+//    // See details promotion
+//    await promotionPage.clickLihatDetail();
+//    // View details promotion basic info
+//    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+//    // View details promotion product list
+//    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+//    // Back to promotion list
+//    await homePage.goToMyPromotionMenu();
+//    // Delete voucher on promotion list page
+//    await promotionPage.deleteSinglePromotion(product_voucher_data);
+// });
 
-test('Voucher - Continue voucher produk with nominal discount draft from basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+// test('Voucher - Continue voucher produk with nominal discount draft from basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+// {
+//     // Test data
+//     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+//     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+//     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewProductVoucher();
-    // Input basic info and click draft button on basic info page
-    await voucherBasicInfoPage.createDraftProductVoucherWithDiscountbyFixAmount(product_voucher_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data);
-    // Click continue draft button
-    await promotionPage.clickLanjutkanDraft();
-    // Verify the data that the user has input is exist and correct
-    await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithDiscountbyFixAmount(product_voucher_data);
-    // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
-    // Verify basic info data on preview page
-    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data);
-    // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data);
-    // See details promotion
-    await promotionPage.clickLihatDetail();
-    // View details promotion basic info
-    await detailPromoLaporan.viewDetailPromotionVoucherDiscountFixAmount(product_voucher_data);
-    // View details promotion product list
-    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
-    // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(product_voucher_data);
-});
+//     // Go to login page from landing page
+//     await landingPage.goToLandingpage();
+//     await landingPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Click new promotion
+//     await promotionPage.createNewProductVoucher();
+//     // Input basic info and click draft button on basic info page
+//     await voucherBasicInfoPage.createDraftProductVoucherWithDiscountbyFixAmount(product_voucher_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data);
+//     // Click continue draft button
+//     await promotionPage.clickLanjutkanDraft();
+//     // Verify the data that the user has input is exist and correct
+//     await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithDiscountbyFixAmount(product_voucher_data);
+//     // Add product in promotion
+//     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+//     // Verify basic info data on preview page
+//     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, first_product_data, second_product_data);
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data);
+//     // See details promotion
+//     await promotionPage.clickLihatDetail();
+//     // View details promotion basic info
+//     await detailPromoLaporan.viewDetailPromotionVoucherDiscountFixAmount(product_voucher_data);
+//     // View details promotion product list
+//     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+//     // Back to promotion list
+//     await homePage.goToMyPromotionMenu();
+//     // Delete voucher on promotion list page
+//     await promotionPage.deleteSinglePromotion(product_voucher_data);
+// });
 
-test('Voucher - Continue voucher produk with coins cashback draft from basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+// test('Voucher - Continue voucher produk with coins cashback draft from basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+// {
+//     // Test data
+//     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+//     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+//     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewProductVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data);
-    // Click continue draft button
-    await promotionPage.clickLanjutkanDraft();
-    // Verify the data that the user has input is exist and correct
-    await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
-    // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
-    // Verify basic info data on preview page
-    await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
-    // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data);
-    // See details promotion
-    await promotionPage.clickLihatDetail();
-    // View details promotion basic info
-    await detailPromoLaporan.viewDetailPromotionVoucherCashback(product_voucher_data);
-    // View details promotion product list
-    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
-    // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(product_voucher_data);
-});
+//     // Go to login page from landing page
+//     await landingPage.goToLandingpage();
+//     await landingPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Click new promotion
+//     await promotionPage.createNewProductVoucher();
+//     // Input basic info and click lanjutkan button on basic info page
+//     await voucherBasicInfoPage.createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data);
+//     // Click continue draft button
+//     await promotionPage.clickLanjutkanDraft();
+//     // Verify the data that the user has input is exist and correct
+//     await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+//     // Add product in promotion
+//     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+//     // Verify basic info data on preview page
+//     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data);
+//     // See details promotion
+//     await promotionPage.clickLihatDetail();
+//     // View details promotion basic info
+//     await detailPromoLaporan.viewDetailPromotionVoucherCashback(product_voucher_data);
+//     // View details promotion product list
+//     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+//     // Back to promotion list
+//     await homePage.goToMyPromotionMenu();
+//     // Delete voucher on promotion list page
+//     await promotionPage.deleteSinglePromotion(product_voucher_data);
+// });
 
-test('Voucher - Continue voucher produk draft from add product page ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+// test('Voucher - Continue voucher produk draft from add product page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+// {
+//     // Test data
+//     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+//     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+//     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewProductVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
-    // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data);
-    // Click continue draft button
-    await promotionPage.clickLanjutkanDraft();
-    // Verify the data that the user has input is exist and correct
-    await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
-    // Verify the product that the user has add is exist and correct
-    await voucherBasicInfoPage.verifyAddProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
-    // Verify basic info data on preview page
-    await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
-    // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data);
-    // See details promotion
-    await promotionPage.clickLihatDetail();
-    // View details promotion basic info
-    await detailPromoLaporan.viewDetailPromotionVoucherCashback(product_voucher_data);
-    // View details promotion product list
-    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
-    // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(product_voucher_data);
-});
+//     // Go to login page from landing page
+//     await landingPage.goToLandingpage();
+//     await landingPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Click new promotion
+//     await promotionPage.createNewProductVoucher();
+//     // Input basic info and click lanjutkan button on basic info page
+//     await voucherBasicInfoPage.createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+//     // Add product in promotion
+//     await voucherAddProductPage.addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data);
+//     // Click continue draft button
+//     await promotionPage.clickLanjutkanDraft();
+//     // Verify the data that the user has input is exist and correct
+//     await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+//     // Verify the product that the user has add is exist and correct
+//     await voucherBasicInfoPage.verifyAddProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+//     // Verify basic info data on preview page
+//     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data);
+//     // See details promotion
+//     await promotionPage.clickLihatDetail();
+//     // View details promotion basic info
+//     await detailPromoLaporan.viewDetailPromotionVoucherCashback(product_voucher_data);
+//     // View details promotion product list
+//     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+//     // Back to promotion list
+//     await homePage.goToMyPromotionMenu();
+//     // Delete voucher on promotion list page
+//     await promotionPage.deleteSinglePromotion(product_voucher_data);
+// });
 
-test('Voucher - Continue voucher produk with blank mandatory field from basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+// test('Voucher - Continue voucher produk with blank mandatory field from basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+// {
+//     // Test data
+//     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewShopVoucher();
-    // Input basic info and click draft button on basic info page
-    await voucherBasicInfoPage.createVoucherDraftByFillingInHalfTheRequiredData(product_voucher_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify draft basic info voucher data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
-    // Click continue draft button
-    await promotionPage.clickLanjutkanDraft();
-    // Verify basic info error data basic info
-    await voucherBasicInfoPage.verifyErrorCreateVoucherDraftByFillingInHalfTheRequiredData(product_voucher_data);
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify draft basic info voucher data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
-    // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(product_voucher_data)
-});
+//     // Go to login page from landing page
+//     await landingPage.goToLandingpage();
+//     await landingPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Click new promotion
+//     await promotionPage.createNewShopVoucher();
+//     // Input basic info and click draft button on basic info page
+//     await voucherBasicInfoPage.createVoucherDraftByFillingInHalfTheRequiredData(product_voucher_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify draft basic info voucher data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data)
+//     // Click continue draft button
+//     await promotionPage.clickLanjutkanDraft();
+//     // Verify basic info error data basic info
+//     await voucherBasicInfoPage.verifyErrorCreateVoucherDraftByFillingInHalfTheRequiredData(product_voucher_data);
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify draft basic info voucher data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data)
+//     // Delete voucher on promotion list page
+//     await promotionPage.deleteSinglePromotion(product_voucher_data)
+// });
 
-test('Voucher - Continue voucher produk draft from add product page then user click continue button without add product ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+// test('Voucher - Continue voucher produk draft from add product page then user click continue button without add product ( tags: @melaka-create-voucher-trx )', async ({page})=>
+// {
+//     // Test data
+//     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+//     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+//     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewProductVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
-    // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify draft basic info voucher data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
-    // Click continue draft button
-    await promotionPage.clickLanjutkanDraft();
-    // Verify the data that the user has input is exist and correct
-    await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
-    // Delete product an click continue button
-    await voucherAddProductPage.deleteAllProduct();
-    // Verify lanjutkan button disable
-    await voucherAddProductPage.verifyCreateProductVoucherWithoutAddProduct();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify draft basic info voucher data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
-    // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(product_voucher_data)
-});
+//     // Go to login page from landing page
+//     await landingPage.goToLandingpage();
+//     await landingPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Click new promotion
+//     await promotionPage.createNewProductVoucher();
+//     // Input basic info and click lanjutkan button on basic info page
+//     await voucherBasicInfoPage.createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+//     // Add product in promotion
+//     await voucherAddProductPage.addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify draft basic info voucher data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data)
+//     // Click continue draft button
+//     await promotionPage.clickLanjutkanDraft();
+//     // Verify the data that the user has input is exist and correct
+//     await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+//     // Delete product an click continue button
+//     await voucherAddProductPage.deleteAllProduct();
+//     // Verify lanjutkan button disable
+//     await voucherAddProductPage.verifyCreateProductVoucherWithoutAddProduct();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify draft basic info voucher data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data)
+//     // Delete voucher on promotion list page
+//     await promotionPage.deleteSinglePromotion(product_voucher_data)
+// });
 
-test('Voucher - Delete draft voucher produk from promotion list ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
-{
-    // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+// test('Voucher - Delete draft voucher produk from promotion list ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+// {
+//     // Test data
+//     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewProductVoucher();
-    // Create shop voucher and save to draft from basic info page
-    await voucherBasicInfoPage.createProductVoucherAndSavetoDraftStatus(product_voucher_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify draft basic info voucher data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
-    // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(product_voucher_data)
-});
+//     // Go to login page from landing page
+//     await landingPage.goToLandingpage();
+//     await landingPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Click new promotion
+//     await promotionPage.createNewProductVoucher();
+//     // Create shop voucher and save to draft from basic info page
+//     await voucherBasicInfoPage.createProductVoucherAndSavetoDraftStatus(product_voucher_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify draft basic info voucher data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data)
+//     // Delete voucher on promotion list page
+//     await promotionPage.deleteSinglePromotion(product_voucher_data)
+// });
 
-test.skip('Voucher - Create draft voucher produk for invalid date (back date) when verify period time field from basic info page ( tags: @melaka-create-voucher-non-trx @test-precondition )', async ({page})=>
-{
-    // Test data
-    product_voucher_data = {promotion_name:'Automation voucher produk', voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+// test.skip('Voucher - Create draft voucher produk for invalid date (back date) when verify period time field from basic info page ( tags: @melaka-create-voucher-non-trx @test-precondition )', async ({page})=>
+// {
+//     // Test data
+//     product_voucher_data = {promotion_name:'Automation voucher produk', voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewProductVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createDraftVoucherForVerifyErrrorBackdate(product_voucher_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Assert first card data and status after filter
-    await promotionPage.verifySinglePromotionDataWithStatus(product_voucher_data, 'Draft');
-});
+//     // Go to login page from landing page
+//     await landingPage.goToLandingpage();
+//     await landingPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Click new promotion
+//     await promotionPage.createNewProductVoucher();
+//     // Input basic info and click lanjutkan button on basic info page
+//     await voucherBasicInfoPage.createDraftVoucherForVerifyErrrorBackdate(product_voucher_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Assert first card data and status after filter
+//     await promotionPage.verifySinglePromotionDataWithStatus(product_voucher_data, 'Draft');
+// });
 
-test.skip('Voucher - Continue draft from promotion voucher produk and verify invalid date (back date) field on basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Test data
-    product_voucher_data = {promotion_name:'Automation voucher produk', voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+// test.skip('Voucher - Continue draft from promotion voucher produk and verify invalid date (back date) field on basic info page ( tags: @melaka-create-voucher-trx )', async ({page})=>
+// {
+//     // Test data
+//     product_voucher_data = {promotion_name:'Automation voucher produk', voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Assert first card data and status after filter
-    await promotionPage.verifySinglePromotionDataWithStatus(product_voucher_data, 'Draft');
-    // Click continue draft button
-    await promotionPage.clickLanjutkanDraft();
-    // Verify the data that the user has input is exist and correct
-    await voucherBasicInfoPage.verifyBackdateErrorPeriodTime();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify draft basic info voucher data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
-    // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(product_voucher_data)
-});
+//     // Go to login page from landing page
+//     await landingPage.goToLandingpage();
+//     await landingPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Assert first card data and status after filter
+//     await promotionPage.verifySinglePromotionDataWithStatus(product_voucher_data, 'Draft');
+//     // Click continue draft button
+//     await promotionPage.clickLanjutkanDraft();
+//     // Verify the data that the user has input is exist and correct
+//     await voucherBasicInfoPage.verifyBackdateErrorPeriodTime();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify draft basic info voucher data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data)
+//     // Delete voucher on promotion list page
+//     await promotionPage.deleteSinglePromotion(product_voucher_data)
+// });
 
-test('Voucher - Verify error duplicate voucher code from draft entry point on voucher produk ( tags: @melaka-create-voucher-trx )', async ({page})=>
-{
-    // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'COC5I', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    new_product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'COC5I', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+// test('Voucher - Verify error duplicate voucher code from draft entry point on voucher produk ( tags: @melaka-create-voucher-trx )', async ({page})=>
+// {
+//     // Test data
+//     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'COC5I', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+//     new_product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'COC5I', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+//     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+//     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Click new promotion
-    await promotionPage.createNewProductVoucher();
-    // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createProductVoucherWithDiscountbyFixAmount(product_voucher_data);
-    // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
-    // Verify basic info data on preview page
-    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
-    // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data);
-    // Click new promotion
-    await promotionPage.createNewProductVoucher();
-    // Input basic info and click draft button on basic info page
-    await voucherBasicInfoPage.createDraftProductVoucherWithDiscountbyFixAmount(new_product_voucher_data);
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(new_product_voucher_data);
-    // Click continue draft button
-    await promotionPage.clickLanjutkanDraft();
-    // Verify the data that the user has input is exist and correct
-    await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithDiscountbyFixAmount(product_voucher_data);
-    // Add product in promotion
-    await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
-    // Verify duplicate voucher code error
-    await voucherPreviewPage.draftDuplicateVoucherCodeError();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Filter draft promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify draft basic info voucher data on promotion list page
-    await promotionPage.verifySinglePromotionData(new_product_voucher_data)
-    // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(new_product_voucher_data)
-    // Filter dijadwalkan promotion
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
-    // Verify draft basic info voucher data on promotion list page
-    await promotionPage.verifySinglePromotionData(product_voucher_data)
-    // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(product_voucher_data)
-});
+//     // Go to login page from landing page
+//     await landingPage.goToLandingpage();
+//     await landingPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Click new promotion
+//     await promotionPage.createNewProductVoucher();
+//     // Input basic info and click draft button on basic info page
+//     await voucherBasicInfoPage.createDraftVoucherDuplicateVoucherCode(product_voucher_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data);
+//     // Click new promotion
+//     await promotionPage.createNewProductVoucher();
+//     // Input basic info and click lanjutkan button on basic info page
+//     await voucherBasicInfoPage.createProductVoucherWithDiscountbyFixAmount(new_product_voucher_data);
+//     // Add product in promotion
+//     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+//     // Verify basic info data on preview page
+//     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(new_product_voucher_data, first_product_data, second_product_data);
+//     // Filter dijadwalkan promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(new_product_voucher_data);
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data);
+//     // Click continue draft button
+//     await promotionPage.clickLanjutkanDraft();
+//     // Verify the data that the user has input is exist and correct
+//     await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithDiscountbyFixAmount(product_voucher_data);
+//     // Add product in promotion
+//     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+//     // Verify duplicate voucher code error
+//     await voucherPreviewPage.draftDuplicateVoucherCodeError();
+//     // Select my promotion menu
+//     await homePage.goToMyPromotionMenu();
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(new_product_voucher_data);
+//     // Delete voucher on promotion list page
+//     await promotionPage.deleteSinglePromotion(new_product_voucher_data)
+//     // Filter draft promotion
+//     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+//     // Verify data on promotion list page
+//     await promotionPage.verifySinglePromotionData(product_voucher_data);
+//     // Delete voucher on promotion list page
+//     await promotionPage.deleteSinglePromotion(product_voucher_data)
+// });

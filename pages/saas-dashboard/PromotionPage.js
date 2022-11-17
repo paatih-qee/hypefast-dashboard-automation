@@ -123,11 +123,14 @@ async verifySinglePromotionDataWithStatus(promotion_data, status) {
 
 async verifyPromotionStatusAlreadyChangedAndGoneFromList(promotion_data) {
     await this.page.waitForTimeout(3000);
-    await expect(await promotion_data.marketplace_name).not.toContainText(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0"));
-    await expect(await promotion_data.marketplace_name).not.toContainText(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=0"));
-    await expect(await promotion_data.promotion_name).not.toContainText(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0"));
-    await expect(await promotion_data.promotion_start_time).not.toContainText(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=0"));
-    await expect(await promotion_data.promotion_end_time).not.toContainText(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0"));
+    const noDataInformation = await this.page.locator(this.no_data_information).isVisible();
+    if (noDataInformation) {
+        await expect(this.page.locator(this.no_data_information)).toBeVisible();
+    } else
+        await expect(this.page.locator(this.promotion_name).nth(0)).not.toHaveText(await promotion_data.promotion_name);
+        await expect(this.page.locator(this.promotion_list_tipe_promosi_text).nth(0)).not.toHaveText(await promotion_data.promotion_type);
+        await expect(this.page.locator(this.promotion_list_start_time_promosi_text).nth(0)).not.toHaveText(await promotion_data.promotion_start_time);
+        await expect(this.page.locator(this.promotion_list_end_time_promosi_text).nth(0)).not.toHaveText(await promotion_data.promotion_end_time);
 }
 
 async deleteSinglePromotion(promotion_name) {

@@ -77,7 +77,7 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscoun
     await expect(this.page.locator(this.kode_voucher_txt)).toHaveText('[Toko Prefix Username] '+ await shop_voucher_data.voucher_code);
     // await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-855
     // await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-855
-    await expect(this.page.locator(this.waktu_tampil_voucher_txt)).not.toBeVisible();
+    // await expect(this.page.locator(this.waktu_tampil_voucher_txt)).not.toBeVisible();
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await shop_voucher_data.promotion_type);
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await shop_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
@@ -103,7 +103,7 @@ async verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
     await expect(this.page.locator(this.kode_voucher_txt)).toHaveText('[Toko Prefix Username] '+ await shop_voucher_data.voucher_code);
     // await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
     // await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
-    await expect(this.page.locator(this.waktu_tampil_voucher_txt)).not.toBeVisible();
+    // await expect(this.page.locator(this.waktu_tampil_voucher_txt)).not.toBeVisible();
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await shop_voucher_data.promotion_type);
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await shop_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
@@ -284,7 +284,7 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDi
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
-    await this.verifyProductListOnPreviewPage();
+    await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
     // Click lanjutkan button
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -310,7 +310,7 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDisc
     await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await product_voucher_data.maximum_discount_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
-    await this.verifyProductListOnPreviewPage();
+    await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
     // Click lanjutkan button
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -335,7 +335,7 @@ async verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, fi
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
-    await this.verifyProductListOnPreviewPage();
+    await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
     // Click lanjutkan button
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -362,7 +362,7 @@ async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaxi
    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
    await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
    // Assert product list
-   await this.verifyProductListOnPreviewPage();
+   await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
    // Click lanjutkan button
    await this.page.click(this.lanjutkan_button);
    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -389,7 +389,7 @@ async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximu
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
-    await this.verifyProductListOnPreviewPage();
+    await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
     // Click lanjutkan button
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -415,7 +415,7 @@ async verifyCreateProductVoucherWithDisplayVoucherEarly(product_voucher_data, fi
     // await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price); #https://hypefast-it.atlassian.net/browse/SAAS-886
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
-    await this.verifyProductListOnPreviewPage();
+    await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
     // Click lanjutkan button
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -441,7 +441,7 @@ async verifyCreateProductVoucherWithGeneralDisplayVoucherPage(product_voucher_da
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
-    await this.verifyProductListOnPreviewPage();
+    await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
     // Click lanjutkan button
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -467,7 +467,7 @@ async verifyCreateProductVoucherWithPrivateDisplayVoucherPage(product_voucher_da
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
-    await this.verifyProductListOnPreviewPage();
+    await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
     // Click lanjutkan button
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -495,13 +495,13 @@ async verifyCreateProductVoucherWithSpesificChannelDislpayVoucherPage(product_vo
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     // Assert product list
-    await this.verifyProductListOnPreviewPage();
+    await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
     // Click lanjutkan button
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
 }
 
-async verifyProductListOnPreviewPage() {
+async verifyProductListOnPreviewPage(first_product_data, second_product_data) {
     // Assert first product list
     await this.page.fill(this.cari_nama_produk_field, 'Auto voucher baju kemeja')
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(first_product_data.product_name);
