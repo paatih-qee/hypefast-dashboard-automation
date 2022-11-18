@@ -118,7 +118,7 @@ async verifyPromotionCreation(subject_email,promotion_data,creation_status) {
 }
 
 async verifyGetTwoInbox(email) {
-    await this.loginToMailtrap();
+    await this.loginToMailtrap('my inbox');
     await this.page.waitForTimeout(3000);
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
