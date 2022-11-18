@@ -349,7 +349,7 @@ async filterBasedOnStatusAndverifyListPromotion(status) {
     await this.page.locator(this.promotion_list_status_promosi_text).first().waitFor();
     let promotion_list_total = await this.page.locator(this.promotion_list_status_promosi_text).count();
     for (let x = 0; x < promotion_list_total; x++)  {
-        await expect(this.page.locator(this.promotion_list_status_promosi_text).nth(x)).toHaveText(status);   
+        await expect(this.page.locator(this.promotion_list_status_promosi_text).nth(x)).toHaveText(status);
     }
 }
 
@@ -445,27 +445,28 @@ async validateNotificationBarProductDataSync(){
     const title = 'Perlu sinkronisasi produk ke toko online';
     const desc = 'Harap pastikan data master produk telah dilakukan sinkronisasi dengan toko online sebelum memulai pembuatan promosi.';
     // validate default notification bar
-    await expect(this.page.locator(this.default_notification_sync_product_title)).toHaveText(title);
-    await expect(this.page.locator(this.default_notification_sync_product_content)).toHaveText(desc);
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(`text=${title}`)).toBeVisible();
+    await expect(this.page.locator(`text=${desc}`)).toBeVisible();
 }
 
 async validateLastSyncLessThanOneHourAgo(){
     const message = 'Kamu telah update produk kurang dari 1 jam yang lalu.';
-    await expect(this.page.locator(this.notification_last_sync_product_text_info)).toHaveText(message);
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.default_notification_sync_product_content)).toHaveText(message);
 }
 
 async validateLastSyncLessThanOneDayAgo(){
-    const lastSyncInfo = await this.notification_last_sync_product_text_info.textContent();
-    await expect(lastSyncInfo).toContainText('Kamu telah update produk')
-    await expect(lastSyncInfo).toContainText('jam')
-    await expect(lastSyncInfo).toContainText('menit yang lalu.')
+    await expect(this.page.locator(this.notification_last_sync_product_text_info)).toContainText('Kamu telah update produk')
+    await expect(this.page.locator(this.notification_last_sync_product_text_info)).toContainText('hari')
+    await expect(this.page.locator(this.notification_last_sync_product_text_info)).toContainText('jam yang lalu.')
 }
 
 async validateLastSyncMoreThanOneDayAgo(){
-    const lastSyncInfo = await this.notification_last_sync_product_text_info.textContent();
-    await expect(lastSyncInfo).toContainText('Kamu telah update produk')
-    await expect(lastSyncInfo).toContainText('hari')
-    await expect(lastSyncInfo).toContainText('jam yang lalu.')}
+    await expect(this.page.locator(this.notification_last_sync_product_text_info)).toContainText('Kamu telah update produk')
+    await expect(this.page.locator(this.notification_last_sync_product_text_info)).toContainText('hari')
+    await expect(this.page.locator(this.notification_last_sync_product_text_info)).toContainText('jam yang lalu.')
+}
 }
 
 module.exports = {PromotionPage};

@@ -11,7 +11,7 @@ constructor(page) {
     // -- sidebar menu -- //
     this.home_menu = '[data-testid="home__menu__home"]:visible';
     this.promosi_saya_menu = '[data-testid="home__menu__promotion"]:visible';
-    this.manajemen_inventory_menu = '[data-testid="home__menu__management-inventory"]:visible';
+    this.manajemen_inventory_menu = '[data-testid="home__menu__inventory"]:visible';
     this.daftar_produk_submenu = '[data-testid="home__submenu__product-list"]:visible';
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
@@ -153,6 +153,13 @@ async clickKeluarMenu() {
 
 async verifySuccessLogin() {
     await expect(this.page.locator(this.akunku_menu)).toBeVisible();
+}
+
+async validateUnverifiedUserAccess(){
+    await expect(this.page.locator(this.akunku_menu)).toBeVisible();
+    await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
+    await expect(this.page.locator(this.manajemen_inventory_menu)).not.toBeVisible();
+    await expect(this.page.locator(this.infografis_pembeli_menu)).not.toBeVisible();
 }
 
 async verifyAvatar(name) {
@@ -536,6 +543,13 @@ async setDate(date) {
     const yyyy = start_date.getFullYear();
     const set_date = `${dd} ${month_name} ${yyyy}`;
     return set_date
+}
+
+async goToProductList() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to promosi saya
+    await this.page.click(this.manajemen_inventory_menu);
 }
 
 }

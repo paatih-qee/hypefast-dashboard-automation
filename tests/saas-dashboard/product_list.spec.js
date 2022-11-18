@@ -8,101 +8,102 @@ test.beforeEach(async({page}, testInfo)=>
     saaSDashboard = new SaaSDashboard(page);
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
-    editProfilePage = saasDashboard.getEditProfilePage();
-    editProfileChangeEmailPage = saasDashboard.getChangeEmailPage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
+    editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
-    promotionPage = saasDashboard.getPromotionPage();
-    productListPage = saasDashboard.getProductListPage();
+    promotionPage = saaSDashboard.getPromotionPage();
+    productListPage = saaSDashboard.getProductListPage();
     await loginPage.goToLoginPage();
 });
 
-test.skip('Search and view detail on product tokopedia only with variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Search and view detail on product tokopedia only with variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const product = {name:'',sku:''};
-    const variant1 = {name:'',sku:''};
-    const variant2 = {name:'',sku:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const product = {name:'Auto Tokped Single With Varian', sku:'', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', stock:'200', desc:'Product Automation Tokped Only With Variant', preorder:'Ya', condition:'Baru', weight:'0.2 Kg', price:'Rp 80.000',min_order:'1', wholesale_price:[]};
+    const variant1 = {name:'POP',sku:'OTOTEST02A',stock:'100',price:'Rp80.000'};
+    const variant2 = {name:'JAZZ',sku:'OTOTEST02B',stock:'100',price:'Rp80.000'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('tokopedia');
+    await productListPage.validateMarketplaceConnection('tokopedia','shopee');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
     await productListPage.verifySingleProductwithVariantList(product,variant1,variant2);
     await productListPage.viewDetailSingleProductwithVariant(product,variant1,variant2);
 });
 
-test.skip('Search and view detail on product shopee only with variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Search and view detail on product shopee only with variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const product = {name:'',sku:''};
-    const variant1 = {name:'',sku:''};
-    const variant2 = {name:'',sku:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const product = {name:'Auto Shopee Single With Varian', sku:'OTOTEST06', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Auto Product Single With Variant', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 90.000',min_order:'0', stock:'200', total_variant:'2', wholesale_price:[['12','36','88.000'],['37','64','85.000']]};
+    const variant1 = {name:'POP',sku:'OTOTEST06A',stock:'100',price:'Rp90.000'};
+    const variant2 = {name:'JAZZ',sku:'OTOTEST06B',stock:'100',price:'Rp90.000'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('shopee');
+    await productListPage.validateMarketplaceConnection('tokopedia','shopee');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
     await productListPage.verifySingleProductwithVariantList(product,variant1,variant2);
     await productListPage.viewDetailSingleProductwithVariant(product,variant1,variant2);
 });
 
-test.skip('Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const shopee_product = {name:'',sku:'', marketplace:'shopee'};
-    const varian_shopee1 = {name:'',sku:''}
-    const varian_shopee2 = {name:'',sku:''}
-    const tokped_product = {name:'',sku:'', marketplace:'tokopedia'};
-    const varian_tokped1 = {name:'',sku:''}
-    const varian_tokped2 = {name:'',sku:''}
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const shopee_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Test Product Auto Grouped', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 30.000',min_order:'0', stock:'300', total_variant:'3', wholesale_price:[]};
+    const variant_shopee1 = {name:'POP',sku:'OTOTEST04A',stock:'100',price:'Rp30.000'};
+    const variant_shopee2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'100',price:'Rp30.000'};
+    const variant_shopee3 = {name:'ROCK',sku:'OTOTEST04C',stock:'100',price:'Rp30.000'};
+    const tokped_product = {name:'Auto Grouped With Varian', sku:'', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto product grouped with varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 30.000',min_order:'1', stock:'500', total_variant:'3', wholesale_price:[['120','239','20.000'],['240','10.000','18.000']]};
+    const variant_tokped1 = {name:'POP',sku:'OTOTEST04A',stock:'100',price:'Rp30.000'};
+    const variant_tokped2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'100',price:'Rp30.000'};
+    const variant_tokped3 = {name:'ROCK',sku:'OTOTEST04C',stock:'300',price:'Rp30.000'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await shopee_product.name);
     await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product);
     await productListPage.searchByProductName(await shopee_product.sku);
-    await productListPage.verifyGroupedProductVariantShopee(shopee_product,varian_shopee1,varian_shopee2);
-    await productListPage.verifyGroupedProductVariantTokopedia(tokped_product,varian_tokped1,varian_tokped2);
-    await productListPage.viewDetailGroupedProductwithVariant(shopee_product,varian_shopee1,varian_shopee2);
-    await productListPage.viewDetailGroupedProductwithVariant(tokped_product,varian_tokped1,varian_tokped2);
+    await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product);
+    await productListPage.verifyGroupedProductVariantShopee(shopee_product,variant_shopee1,variant_shopee2,variant_shopee3);
+    await productListPage.verifyGroupedProductVariantTokopedia(tokped_product,variant_tokped1,variant_tokped2,variant_tokped3);
+    await productListPage.viewDetailGroupedProductwithVariant(shopee_product,variant_shopee1,variant_shopee2);
+    await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1,variant_tokped2);
 });
 
-test.skip('Search and view detail on product tokopedia only with no variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Search and view detail on product tokopedia only with no variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const product = {name:'',sku:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const product = {name:'Auto Tokped Single No Varian', sku:'OTOTEST01', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik',desc:'Product Only On Tokopedia And Have No Varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'1', stock:'3', total_variant:'0', wholesale_price:[['20','49','45.000'],['50','99','40.000'],['100','10.000','35.000']]};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('tokopedia');
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
     await productListPage.verifySingleProductwithNoVariantList(product);
     await productListPage.viewDetailSingleProductwithNoVariant(product);
 });
 
-test.skip('Search and view detail on product shopee only with no variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Search and view detail on product shopee only with no variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const product = {name:'',sku:''};
-    const variant1 = {name:'',sku:''};
-    const variant2 = {name:'',sku:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const product = {name:'Auto Shopee Single No Varian', sku:'OTOTEST05', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', stock:'100', desc:'Auto product single no varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 80.000',min_order:'0', total_variant:'0', wholesale_price:[['12','36','78.000'],['37','64','75.000']]};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('shopee');
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
-    await productListPage.verifySingleProductwithNoVariantList(product);
-    await productListPage.viewDetailSingleProductwithNoVariant(product);
+    await productListPage.verifySingleProductwithNoVariantList(await product);
+    await productListPage.viewDetailSingleProductwithNoVariant(await product);
 
 });
 
-test.skip('Search and view detail on grouped product shopee and tokopedia with no variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Search and view detail on grouped product shopee and tokopedia with no variant ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const shopee_product = {name:'',sku:'', marketplace:'shopee'};
-    const tokped_product = {name:'',sku:'', marketplace:'tokopedia'};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const shopee_product = {name:'Auto Grouped Shopee No Varian', sku:'OTOTEST03', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Product Auto Grouped', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 100.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
+    const tokped_product = {name:'Auto Grouped No Varian', sku:'OTOTEST03', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto Grouped No Variant', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 100.000',min_order:'1', stock:'100', total_variant:'0', wholesale_price:[]};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateProductIsExist();
@@ -112,119 +113,46 @@ test.skip('Search and view detail on grouped product shopee and tokopedia with n
     await productListPage.viewDetailGroupedProductwithNoVariant(tokped_product);
 });
 
-test.skip('Already connected with shopee and have no data from marketplace ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Already connected with shopee and have no data from marketplace ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'seller_shopee@mail.com', password:'Testingdev123!'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('shopee');
-    await productListPage.filterByMarketplace('shopee');
+    await productListPage.validateMarketplaceConnection('no data');
     await productListPage.validateNoProductData();
-});
-
-test.skip('Already connected with tokopedia and have no data from marketplace ( tags: @melaka-products @melaka-parallel )', async ({page})=>
-{
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('tokopedia');
     await productListPage.filterByMarketplace('tokopedia');
-    await productListPage.validateNoProductData();
+    await productListPage.validateProductNotFound();
 });
 
-test.skip('Already connected with shopee and tokopedia and have no data from marketplace ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Access to Marketplace Connection form Product List Page and Check notification on Promotion List ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
-    await productListPage.filterByMarketplace('semua');
-    await productListPage.validateNoProductData();
-});
-
-test.skip('Sync product data when already connected to shopee ( tags: @melaka-products @melaka-parallel )', async ({page})=>
-{
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('shopee');
-    await productListPage.clickSyncronizeProductDataLink();
-    await productListPage.validateSyncProductInProgress();
-    await productListPage.validateSyncProductFinished();
-});
-
-test.skip('Sync product data when already connected to tokopedia ( tags: @melaka-products @melaka-parallel )', async ({page})=>
-{
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('tokopedia');
-    await productListPage.clickSyncronizeProductDataLink();
-    await productListPage.validateNoPopupMarketplaceConnection();
-    await productListPage.validateSyncProductInProgress();
-    await productListPage.validateSyncProductFinished();
-});
-
-test.skip('Sync product data when already connected to shopee and tokopedia ( tags: @melaka-products @melaka-parallel )', async ({page})=>
-{
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
-    await productListPage.clickSyncronizeProductDataLink();
-    await productListPage.validateSyncProductInProgress();
-    await productListPage.validateSyncProductFinished();
-});
-
-test.skip('Access to Marketplace Connection form Product List Page and Check notification on Promotion List ( tags: @melaka-products @melaka-parallel )', async ({page})=>
-{
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
     await productListPage.validateNoMarketplaceConnection();
+    await productListPage.clickSyncronizeProductDataButton();
     await productListPage.verifyPopupAddMarketplaceConnectionAndStayOnProductListPage();
+    await productListPage.clickSyncronizeProductDataButton();
     await productListPage.verifyPopupAddMarketplaceConnectionAndAccessMarketplaceConnectionPage();
     await mpConnectionPage.verifyNoMarketplaceConnected();
     await homePage.goToMyPromotionMenu();
     await promotionPage.validateNotificationBarProductDataSync();
 });
 
-test.skip('Validate last sync notification on Promotion List more than 1 hour ago ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Validate last sync notification on Promotion List less than 1 hour ago ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    // need to setup unsyncronized jobs to check this scenario
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToMyPromotionMenu();
-    await promotionPage.validateLastSyncLessThanOneDayAgo();
-});
-
-test.skip('Validate last sync notification on Promotion List more than 1 day ago ( tags: @melaka-products @melaka-parallel )', async ({page})=>
-{
-    // need to setup unsyncronized jobs to check this scenario
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToMyPromotionMenu();
-    await promotionPage.validateLastSyncMoreThanOneDayAgo();
-});
-
-test.skip('Validate last sync notification on Promotion List less than 1 day ago ( tags: @melaka-products @melaka-parallel )', async ({page})=>
-{
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
-    await productListPage.clickSyncronizeProductDataLink();
-    await productListPage.validateSyncProductInProgress();
-    await productListPage.validateSyncProductFinished();
     await homePage.goToMyPromotionMenu();
     await promotionPage.validateLastSyncLessThanOneHourAgo();
 });
 
-test.skip('Search with invalid keyword and product not found ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Search with invalid keyword and product not found ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const product = {name:'',sku:'',category:'',};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const product = {name:'Auto Tokped Single With Varian', sku:'', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', stock:'200', desc:'Product Automation Tokped Only With Variant', preorder:'Ya', condition:'Baru', weight:'0.2 Kg', price:'Rp 80.000',min_order:'1', wholesale_price:[]};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     // search by invalid keyword
@@ -245,11 +173,10 @@ test.skip('Search with invalid keyword and product not found ( tags: @melaka-pro
     await productListPage.validateProductNotFound();
 });
 
-test.skip('Filter by marketplace when no marketplace connected ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Filter by marketplace when no marketplace connected ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const product = {name:'',sku:'',category:'',};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
     await productListPage.validateNoMarketplaceConnection();
     await productListPage.filterByMarketplace('semua');
@@ -260,12 +187,13 @@ test.skip('Filter by marketplace when no marketplace connected ( tags: @melaka-p
     await productListPage.validateProductNotFound();
 });
 
-test.skip('Search and Filter by marketplace when already connected to shopee ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Search and Filter by marketplace when already connected to shopee only ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const shopee_single_product = {name:'',sku:'', marketplace:'shopee'};
-    const tokped_single_product = {name:'',sku:'', marketplace:'tokopedia'};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const tokped_single_product = {name:'Auto Tokped Single With Varian', sku:'', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', stock:'200', desc:'Product Automation Tokped Only With Variant', preorder:'Ya', condition:'Baru', weight:'0.2 Kg', price:'Rp 80.000',min_order:'1', wholesale_price:[]};
+    const shopee_single_product = {name:'Tempat Sampah Kaleng', sku:'', marketplace:'shopee', category:'Perlengkapan Rumah/Perawatan Rumah/Tempat Sampah', stock:'1.000', desc:'Tempat Sampah Kaleng Tapi Bukan Kaleng Kaleng', preorder:'Tidak', condition:'Baru', weight:'8 Kg', price:'Rp 50.000',min_order:'0', total_variant:'0', wholesale_price:[]};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
     await productListPage.validateMarketplaceConnection('shopee');
     await productListPage.filterByMarketplace('tokopedia');
@@ -277,12 +205,120 @@ test.skip('Search and Filter by marketplace when already connected to shopee ( t
     await productListPage.viewDetailSingleProductwithNoVariant(shopee_single_product);
 });
 
-test.skip('Search and Filter by marketplace when already connected to tokopedia ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test('Search and Filter by marketplace when already connected to shopee and tokopedia ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const shopee_product = {name:'Auto Grouped Shopee No Varian', sku:'OTOTEST03', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Product Auto Grouped', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 100.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
+    const tokped_product = {name:'Auto Grouped No Varian', sku:'OTOTEST03', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto Grouped No Variant', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 100.000',min_order:'1', stock:'100', total_variant:'0', wholesale_price:[]};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
+    await productListPage.validateProductIsExist();
+    await productListPage.filterByMarketplace('shopee');
+    await productListPage.searchByProductName(await shopee_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product);
+    await productListPage.filterByMarketplace('tokopedia');
+    await productListPage.searchByProductName(await tokped_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product);
+});
+
+test('Filter by product stock ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const product = {name:'Auto Tokped Single No Varian', sku:'OTOTEST01', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik',desc:'Product Only On Tokopedia And Have No Varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'1', stock:'3', wholesale_price:[['20','49','45.000'],['50','99','40.000'],['100','10.000','35.000']]};
+    const min_stock = (parseInt(product.stock) - 1).toString();
+    const max_stock = (parseInt(product.stock) + 1).toString();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
+    await productListPage.validateProductIsExist();
+    await productListPage.filterByMinimumStock(min_stock);
+    await productListPage.filterByMaximumStock(max_stock);
+    await productListPage.clickAppliedFilterButton();
+    await productListPage.verifySingleProductwithNoVariantList(product);
+    await productListPage.clickAturUlangFilter();
+    await productListPage.filterByMinimumStock(min_stock);
+    await productListPage.clickAppliedFilterButton();
+    await productListPage.validateProductFound();
+    await productListPage.clickAturUlangFilter();
+    await productListPage.filterByMaximumStock(max_stock);
+    await productListPage.clickAppliedFilterButton();
+    await productListPage.validateProductFound();
+    await productListPage.clickAturUlangFilter();
+    await productListPage.filterByInvalidStockRange(min_stock, max_stock);
+});
+
+test('Go to product list page with unverified user ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    await homePage.validateUnverifiedUserAccess();
+});
+
+test('Sync product data when already connected to shopee ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    test.slow();
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee');
+    await productListPage.clickSyncronizeProductDataLink();
+    await productListPage.validateSyncProductInProgress();
+    await productListPage.validateSyncProductFinished();
+});
+
+test('Sync product data when already connected to shopee and tokopedia ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    test.slow();
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
+    await productListPage.clickSyncronizeProductDataLink();
+    await productListPage.validateSyncProductInProgress();
+    await productListPage.validateSyncProductFinished();
+});
+
+test.skip('(X) Sync product data when already connected to tokopedia ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('tokopedia');
+    await productListPage.clickSyncronizeProductDataLink();
+    await productListPage.validateNoPopupMarketplaceConnection();
+    await productListPage.validateSyncProductInProgress();
+    await productListPage.validateSyncProductFinished();
+});
+
+test.skip('(X) Validate last sync notification on Promotion List more than 1 day ago ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    // need to setup unsyncronized jobs to check this scenario
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToMyPromotionMenu();
+    await promotionPage.validateLastSyncMoreThanOneDayAgo();
+});
+
+test.skip('(X) Validate last sync notification on Promotion List less than 1 day ago ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
+    await productListPage.clickSyncronizeProductDataLink();
+    await productListPage.validateSyncProductInProgress();
+    await productListPage.validateSyncProductFinished();
+    await homePage.goToMyPromotionMenu();
+    await promotionPage.validateLastSyncLessThanOneHourAgo();
+});
+
+test.skip('(x) Search and Filter by marketplace when already connected to tokopedia only ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
     const account = {email:'', password:''};
     const shopee_single_product = {name:'',sku:'', marketplace:'shopee'};
     const tokped_single_product = {name:'',sku:'', marketplace:'tokopedia'};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
     await productListPage.validateMarketplaceConnection('tokopedia');
     await productListPage.filterByMarketplace('shopee');
@@ -294,92 +330,30 @@ test.skip('Search and Filter by marketplace when already connected to tokopedia 
     await productListPage.viewDetailSingleProductwithNoVariant(tokped_single_product);
 });
 
-test.skip('Search and Filter by marketplace when already connected to shopee and tokopedia ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test.skip('(X) Already connected with tokopedia and have no data from marketplace ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
     const account = {email:'', password:''};
-    const shopee_product = {name:'',sku:'', marketplace:'shopee'};
-    const tokped_product = {name:'',sku:'', marketplace:'tokopedia'};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('shopee','tokopedia');
-    await productListPage.validateProductIsExist();
-    await productListPage.filterByMarketplace('shopee');
-    await productListPage.searchByProductName(shopee_product.name);
-    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product);
+    await productListPage.validateMarketplaceConnection('tokopedia');
     await productListPage.filterByMarketplace('tokopedia');
-    await productListPage.searchByProductName(tokped_product.name);
-    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product);
+    await productListPage.validateProductNotFound();
 });
 
-test.skip('Filter by product stock ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+test.skip('(X) Already connected with shopee and tokopedia and have no data from marketplace ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
     const account = {email:'', password:''};
-    const product = {name:'',sku:'', stock:100, marketplace:'shopee'};
-    const min_stock = (product.stock - 1).toString();
-    const max_stock = (product.stock + 1).toString();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
-    await productListPage.validateProductIsExist();
-    await productListPage.filterByMinimumStock(min_stock);
-    await productListPage.filterByMaximumStock(max_stock);
-    await productListPage.verifySingleProductwithNoVariantList(product);
-    await productListPage.clickAturUlangFilter();
-    await productListPage.filterByMinimumStock(min_stock);
-    await productListPage.searchByProductName(product.name);
-    await productListPage.verifySingleProductwithNoVariantList(product);
-    await productListPage.clickAturUlangFilter();
-    await productListPage.filterByMaximumStock(max_stock);
-    await productListPage.searchByProductName(product.name);
-    await productListPage.verifySingleProductwithNoVariantList(product);
-    await productListPage.clickAturUlangFilter();
-    await productListPage.filterByInvalidStockRange(min_stock, max_stock);
-});
-
-test.skip('Go to product list page with unverified user ( tags: @melaka-products @melaka-parallel )', async ({page})=>
-{
-    const unverified_account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(unverified_account.email, unverified_account.password);
-    await homePage.goToProductList();
-    await productListPage.validateProductListPageForUnverifiedUser();
-});
-
-test.skip('Already connected with shopee and change email to unverified ( tags: @melaka-products @melaka-parallel )', async ({page})=>
-{
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('shopee');
-    // change email
-    await homePage.clickEditProfileMenu();
-    await editProfilePage.clickUbahEmailButton();
-    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
-    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('shopee');
-    await productListPage.validateSyncronizeProductDataLinkIsDisabled();
-});
-
-test.skip('Already connected with tokopedia and change email to unverified ( tags: @melaka-products @melaka-parallel )', async ({page})=>
-{
-    const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('tokopedia');
-    // change email
-    await homePage.clickEditProfileMenu();
-    await editProfilePage.clickUbahEmailButton();
-    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
-    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    await homePage.goToProductList();
-    await productListPage.validateMarketplaceConnection('tokopedia');
-    await productListPage.validateSyncronizeProductDataLinkIsDisabled();
+    await productListPage.filterByMarketplace('semua');
+    await productListPage.validateNoProductData();
 });
 
 test.skip('Already connected with shopee and tokopedia and change email to unverified ( tags: @melaka-products @melaka-parallel )', async ({page})=>
 {
     const account = {email:'', password:''};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     // change email
@@ -389,5 +363,37 @@ test.skip('Already connected with shopee and tokopedia and change email to unver
     await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
     await homePage.goToProductList();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
+    await productListPage.validateSyncronizeProductDataLinkIsDisabled();
+});
+
+test.skip('(X) Already connected with tokopedia only and change email to unverified ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('tokopedia');
+    // change email
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.clickUbahEmailButton();
+    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
+    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('tokopedia');
+    await productListPage.validateSyncronizeProductDataLinkIsDisabled();
+});
+
+test.skip('Already connected with shopee only  and change email to unverified ( tags: @melaka-products @melaka-parallel )', async ({page})=>
+{
+    const account = {email:'', password:''};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee');
+    // change email
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.clickUbahEmailButton();
+    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
+    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
+    await homePage.goToProductList();
+    await productListPage.validateMarketplaceConnection('shopee');
     await productListPage.validateSyncronizeProductDataLinkIsDisabled();
 });
