@@ -290,7 +290,7 @@ async createBasicInfoMulti(promotion_data) {
 }
 
 async validateBasicInfoTokped(promotion_data) {
-    await this.page.waitForTimeout(3000);
+    await this.page.waitForTimeout(1000);
     await expect(this.page.locator(this.nama_promosi_diskon_field)).toHaveValue(await promotion_data.promotion_name);
     await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue(await promotion_data.promotion_start_time);
     await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue(await promotion_data.promotion_end_time);

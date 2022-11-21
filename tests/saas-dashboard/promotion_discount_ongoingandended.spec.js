@@ -67,7 +67,7 @@ test.skip('Discount - Duplicate tokopedia scheduled promotion ( tags: @melaka-cr
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with scheduled status cant be delete (delete button not show)
-    await promotionPage.verifyDeleteButtonNotVisible();
+    await promotionPage.verifyDeleteButtonNotVisible(); //ganti ekspektasi jadi bisa di delete, delete visible
     // Duplicate scheduled discount promotion - basic info
     await promotionPage.clickDuplicatePromotion();
     await discountBasicInfoPage.verifyDuplicatedPrefilledDiscountBasicInfo(promotion_data);
@@ -147,7 +147,7 @@ test.skip('Discount - Duplicate scheduled shopee promotion ( tags: @melaka-creat
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(new_promotion_data);
     // Delete promotion duplicated from scheduled
-    await promotionPage.deleteSinglePromotion();
+    await promotionPage.deleteSinglePromotion(new_promotion_data);
 });
 
 test.skip('Discount - Create tokped & shopee for ended cases( tags: @melaka-create-discount-trx )', async ({page})=>
@@ -293,6 +293,7 @@ test.skip('Discount - Duplicate tokopedia ended promotion ( tags: @melaka-create
     await promotionPage.deleteSinglePromotion();
 });
 
+// beda job
 test.skip('Discount - Duplicate ongoing shopee promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     const promotion_data = {promotion_name:'Diskon Shopee for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}

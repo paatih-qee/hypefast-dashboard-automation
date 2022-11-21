@@ -2,7 +2,7 @@ const {test} = require('@playwright/test');
 const { DiscountAddProductPage } = require('../../pages/saas-dashboard/Promotion_Create_DiscountAddProductPage');
 const { DiscountPreviewPage } = require('../../pages/saas-dashboard/Promotion_Create_DiscountPreviewPage');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-const randomizer = require('../../helper/randomizer_user_saas')
+const randomizer = require('../../helper/randomizer_user_saas');
 
 test.beforeEach(async({page}, testInfo)=>
 {

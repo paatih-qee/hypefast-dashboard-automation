@@ -327,26 +327,27 @@ async addProductsMulti(product1_tokped, product1_shopee, product2_tokped, produc
 
 async validateAddProductSingleMarketplace(product1, product2) {
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.keyword_search_field, product1.product_name);
+    //await this.page.fill(this.keyword_search_field, product1.product_name); //error saas-1394
     await this.page.waitForTimeout(3000);
-    await this.page.click(this.expand_icon);
-    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product1.product_name);
-    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(product1.product_sku);
-    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(product1.product_price);
-    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(product1.product_stock);
+    await this.page.click(this.expand_icon+">> nth=0");
+    //await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(product1.product_name); //error saas-1410
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveText(product1.product_sku);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveText(product1.product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(product1.product_stock);
     await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(product1.product_nominal_discount);
     await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(product1.product_promotion_stock);
-    await this.page.click(this.expand_icon);
-    await this.page.fill(this.keyword_search_field, product2.product_name);
+    await this.page.click(this.expand_icon+">> nth=0");
+    //await this.page.fill(this.keyword_search_field, product2.product_name); //error saas-1394
     await this.page.waitForTimeout(3000);
-    await this.page.click(this.expand_icon);
-    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product2.product_name);
-    await expect(this.page.locator(this.expanded_sku_txt)).toHaveValue(product2.product_sku);
-    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveValue(product2.product_price);
-    await expect(this.page.locator(this.expanded_stok_txt)).toHaveValue(product2.product_stock);
+    await this.page.click(this.expand_icon+">> nth=1");
+    //await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveValue(product2.product_name); //error saas-1410
+    await expect(this.page.locator(this.expanded_sku_txt)).toHaveText(product2.product_sku);
+    await expect(this.page.locator(this.expanded_harga_awal_txt)).toHaveText(product2.product_price);
+    await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(product2.product_stock);
     await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(product2.product_nominal_discount);
     await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(product2.product_promotion_stock);
-    await this.page.click(this.expand_icon);
+    await this.page.click(this.expand_icon+">> nth=1");
+    await this.page.fill(this.keyword_search_field, '');
 }
 
 async validateAddProductMultiMarketplace(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {

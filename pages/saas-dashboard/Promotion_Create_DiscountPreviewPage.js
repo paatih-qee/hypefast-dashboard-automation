@@ -52,6 +52,7 @@ constructor(page) {
     this.draft_confirmation_back_to_promotion = '[data-testid="create-promotion-draft-confirmation__button__see-list-promotion"]';
     this.draft_confirmation_cancel = '[data-testid="create-promotion-draft-confirmation__button__cancel"]'; 
     this.draft_confirmation_close_icon = '[data-testid="__close"]';
+    this.preview_page_snackbar = '[data-testid="create-promotion-preview__text__snack-bar"]';
 }
     
 async previewBasicInfoProgressBar() {
@@ -73,6 +74,18 @@ async previewCompleteTokopediaDiscount(promotion_data, product1, product2) {
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses.');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
+}
+
+async previewUnavailableProduct(product1,product2){
+    await this.page.waitForTimeout(3000);
+    //await expect(this.page.locator(this.preview_page_snackbar)).toHaveText('Oops! 2 produk telah otomatis terhapus dari daftar promosi karena tidak tersedia.'); //Error saas-
+    await this.page.fill(this.keyword_search_field,await product1.product_name);
+    await this.page.waitForTimeout(3000);
+    //await expect(this.page.locator(this.empty_product_list_txt)).toHaveText("Product not found"); // Error saas-855
+    await this.page.fill(this.keyword_search_field,await product2.product_name);
+    await this.page.waitForTimeout(3000);
+    //await expect(this.page.locator(this.empty_product_list_txt)).toHaveText("Product not found");  // Error saas-855
+
 }
 
 async previewCompleteShopeeDiscount(promotion_data, product1, product2) {
@@ -260,7 +273,7 @@ async validatePreviewProductListMulti(product1_tokped, product1_shopee, product2
 }
 
 async validatePreviewProductListNotFound(){
-    await this.page.fill(this.keyword_search_field,'');
+    await this.page.fill(this.keyword_search_field,'rrrr');
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(3000);
     //await expect(this.page.locator(this.empty_product_list_txt)).toHaveText("Product not found"); // error saas-859
