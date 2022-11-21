@@ -77,7 +77,7 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscoun
     await expect(this.page.locator(this.kode_voucher_txt)).toHaveText('[Toko Prefix Username] '+ await shop_voucher_data.voucher_code);
     // await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-855
     // await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-855
-    // await expect(this.page.locator(this.waktu_tampil_voucher_txt)).not.toBeVisible();
+    await expect(this.page.locator(this.waktu_tampil_voucher_txt)).not.toBeVisible();
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await shop_voucher_data.promotion_type);
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await shop_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
@@ -103,7 +103,7 @@ async verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
     await expect(this.page.locator(this.kode_voucher_txt)).toHaveText('[Toko Prefix Username] '+ await shop_voucher_data.voucher_code);
     // await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
     // await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
-    // await expect(this.page.locator(this.waktu_tampil_voucher_txt)).not.toBeVisible();
+    await expect(this.page.locator(this.waktu_tampil_voucher_txt)).not.toBeVisible();
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await shop_voucher_data.promotion_type);
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await shop_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
@@ -127,8 +127,8 @@ async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximum
    await expect(this.page.locator(this.kode_voucher_txt)).toHaveText('[Toko Prefix Username] '+ await shop_voucher_data.voucher_code);
    // await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
    // await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+   await expect(this.page.locator(this.waktu_tampil_voucher_txt)).not.toBeVisible();
    await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await shop_voucher_data.promotion_type);
-   // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await shop_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
    // Assert Pengaturan Reward
    // await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type); #https://hypefast-it.atlassian.net/browse/SAAS-881
    await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type);
@@ -503,14 +503,14 @@ async verifyCreateProductVoucherWithSpesificChannelDislpayVoucherPage(product_vo
 
 async verifyProductListOnPreviewPage(first_product_data, second_product_data) {
     // Assert first product list
-    await this.page.fill(this.cari_nama_produk_field, 'Auto voucher baju kemeja')
+    await this.page.fill(this.cari_nama_produk_field, await first_product_data.product_name)
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(first_product_data.product_name);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(first_product_data.product_price);
     await expect(this.page.locator(this.product_list_jumlah_stok_txt+">> nth=0")).toHaveText(first_product_data.product_stock);
     await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveText(first_product_data.total_variant);
     // Assert second product list
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, 'Auto voucher earphone hardcase')
+    await this.page.fill(this.cari_nama_produk_field, await second_product_data.product_name)
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(second_product_data.product_name);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(second_product_data.product_price);
     await expect(this.page.locator(this.product_list_jumlah_stok_txt+">> nth=0")).toHaveText(second_product_data.product_stock);

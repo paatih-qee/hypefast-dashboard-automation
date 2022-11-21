@@ -46,6 +46,9 @@ constructor(page) {
 }
 
 async addProductInPromotionAndVerifyProductlist(first_product_data, second_product_data) {
+    const first_product = 'Auto voucher baju kemeja'
+    const second_product = 'Auto voucher earphone hardcase'
+
     // Assert header
     await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Voucher Produk Baru');
     // Add product
@@ -54,7 +57,7 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
     // Get first product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.popup_cari_nama_produk_field, 'Auto voucher baju kemeja')
+    await this.page.fill(this.popup_cari_nama_produk_field, first_product)
     await this.page.click(this.popup_produk_arrow+">> nth=0");
     await this.page.waitForTimeout(3000);
     first_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
@@ -65,7 +68,7 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     await this.page.click(this.popup_produk_checkbox+">> nth=0");
     // Get second product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.popup_cari_nama_produk_field, 'Auto voucher earphone hardcase')
+    await this.page.fill(this.popup_cari_nama_produk_field, second_product)
     await this.page.click(this.popup_produk_arrow+">> nth=0");
     await this.page.waitForTimeout(3000);
     second_product_data.product_name = await this.page.textContent(this.popup_nama_produk_txt+">> nth=0");
@@ -79,14 +82,14 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     // Verify data and total product list after add product
     // Verify first product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, 'Auto voucher baju kemeja')
+    await this.page.fill(this.cari_nama_produk_field, first_product)
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(first_product_data.product_name);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(first_product_data.product_price); 
     await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(first_product_data.product_stock);
     await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveText(first_product_data.total_variant);
     // Verify second product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, 'Auto voucher earphone hardcase')
+    await this.page.fill(this.cari_nama_produk_field, second_product)
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(second_product_data.product_name);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(second_product_data.product_price);
     await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(second_product_data.product_stock);
@@ -128,6 +131,9 @@ async verifyAddProductWithEmptyProductSelected() {
 }
 
 async deleteProductAndVerifyProductDeleted() {
+    const first_product = 'Auto voucher baju kemeja'
+    const second_product = 'Auto voucher earphone hardcase'
+
     // Add product and verify product list
     // Assert header
     await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Voucher Produk Baru');
@@ -137,13 +143,13 @@ async deleteProductAndVerifyProductDeleted() {
     await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
     // Get first product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.popup_cari_nama_produk_field, 'Auto voucher baju kemeja')
+    await this.page.fill(this.popup_cari_nama_produk_field, first_product)
     await this.page.click(this.popup_produk_arrow+">> nth=0");
     await this.page.waitForTimeout(3000);
     await this.page.click(this.popup_produk_checkbox+">> nth=0");
     // Get second product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.popup_cari_nama_produk_field, 'Auto voucher earphone hardcase')
+    await this.page.fill(this.popup_cari_nama_produk_field, second_product)
     await this.page.click(this.popup_produk_arrow+">> nth=0");
     await this.page.waitForTimeout(3000);
     await this.page.click(this.popup_produk_checkbox+">> nth=0");
@@ -177,14 +183,14 @@ async verifyAddProductInPromotionAndclickContinueButton(first_product_data, seco
     // Verify data and total product list after add product
     // Verify first product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, 'Auto voucher baju kemeja')
+    await this.page.fill(this.cari_nama_produk_field, first_product_data.product_name)
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(first_product_data.product_name);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(first_product_data.product_price); 
     await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(first_product_data.product_stock);
     await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveText(first_product_data.total_variant);
     // Verify second product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, 'Auto voucher earphone hardcase')
+    await this.page.fill(this.cari_nama_produk_field, second_product.product_name)
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(second_product_data.product_name);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(second_product_data.product_price);
     await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(second_product_data.product_stock);
@@ -194,7 +200,8 @@ async verifyAddProductInPromotionAndclickContinueButton(first_product_data, seco
 }
 
 async deleteAllProduct() {
-    for (let x = 0; x < product_list_delete_button.length; x++)  {
+    await this.page.locator(this.product_list_delete_button).first().waitFor();
+    for (let x = 0; x <= this.product_list_delete_button.length; x++)  {
         await this.page.click(this.product_list_delete_button);
     }
     // Verify all product already deleted
