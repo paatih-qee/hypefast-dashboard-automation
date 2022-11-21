@@ -319,10 +319,14 @@ async createForEndedBasicInfoTokopedia(promotion_data) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.fill(this.nama_promosi_diskon_field, await promotion_data.promotion_name);
     // choose start time
-    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(0, '09:00'));
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTimeNew(0, 15));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(1, '12:00'));
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTimeNew(1, 1));
     //get period value
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    promotion_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    promotion_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
     promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
     await this.page.click(this.lanjutkan_button);
@@ -371,7 +375,7 @@ async createBasicInfoEmptyPeriod(promotion_data) {
 async validateBasicInfoEmptyPeriod(promotion_data) {
     await this.page.waitForTimeout(3000); 
     await expect(this.page.locator(this.nama_promosi_diskon_field)).toHaveValue(await promotion_data.promotion_name);
-    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Tokopedia');
+    await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
     await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue("");
     await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue("");
     await this.basicInfoClickDraft();
@@ -430,19 +434,20 @@ async verifyDuplicatedPrefilledDiscountBasicInfo(promotion_data) {
     let default_start_date = await this.setDateAndTimeNew(0);
     let default_end_date = await this.setDateAndTimeNew(0, 30);
     // verify detail discount
-    await expect(this.page.locator('this.toko_online_value')).toContainText(await promotion_data.marketplace_name);
-    await expect(this.page.locator('this.nama_diskon_value')).toContainText(await promotion_data.promotion_name);
-    await expect(this.page.locator('this.status_promosi_value')).toContainText(default_start_date);
-    await expect(this.page.locator('this.status_promosi_value')).toContainText(default_end_date);
+    await this.page.waitForTimeout(3000);
+    //await expect(this.page.locator('this.toko_online_value')).toContainText(await promotion_data.marketplace_name);
+    await expect(this.page.locator(this.nama_promosi_diskon_field)).toHaveValue(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue('');
+    await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue('');
 }
 
 async changeDuplicatedPrefilledDiscountBasicInfoValue(new_promotion_data) {
     // change marketplace
-    let marketplace = new_promotion_data.marketplace_name == 'Tokopedia' ? this.tokopedia_checklist : this.shopee_checklist
+    /*let marketplace = new_promotion_data.marketplace_name == 'Tokopedia' ? this.tokopedia_checklist : this.shopee_checklist
     await this.page.click(this.toko_online_dropdown);
     await this.page.locator(this.tokopedia_checklist).uncheck({ force: true })
     await this.page.locator(this.shopee_checklist).uncheck({ force: true });
-    await this.page.locator(marketplace).check({ force: true });
+    await this.page.locator(marketplace).check({ force: true });*/
     // change promotion name
     await this.page.fill(this.nama_promosi_diskon_field, await new_promotion_data.promotion_name);
     // change start time

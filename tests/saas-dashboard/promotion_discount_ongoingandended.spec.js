@@ -16,12 +16,12 @@ test.beforeEach(async({page}, testInfo)=>
     discountPreviewPage = saasDashboard.getDiscountPreviewPage();
 });
 
-test.skip('Discount - Create tokopedia discount for ended cases ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create tokopedia discount for ended cases ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
-    const promotion_data = {promotion_name:'Diskon tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const promotion_data = {promotion_name:'Diskon tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:''}
+    const product1 = {product_name:'Auto tokped ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto tokped ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -37,19 +37,19 @@ test.skip('Discount - Create tokopedia discount for ended cases ( tags: @melaka-
     // Complete add tokopedia with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductTokopediaDiscountNominal(product1,product2);
     // verify popup and click lanjutkan & back to page view
-    await discountPreviewPage.previewCompleteTokopediaDiscount();
+    await discountPreviewPage.previewCompleteTokopediaDiscount(promotion_data, product1, product2);
     // verify promotion detail on promotion list page
     await promotionPage.verifySinglePromotionData(promotion_data)
 });
 
-test.skip('Discount - Duplicate tokopedia scheduled promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Duplicate tokopedia scheduled promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    const promotion_data = {promotion_name:'Diskon Tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Sedang Berlangsung'};
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const promotion_data = {promotion_name:'Diskon tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Sedang Berlangsung'};
+    const product1 = {product_name:'Auto tokped ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const product2 = {product_name:'Auto tokped ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
     const new_promotion_data = {promotion_name:'Duplicated Scheduled Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
-    const new_product1 = {product_name:'Produk C', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const new_product2 = {product_name:'Produk D', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_product1 = {product_name:'Auto tokped ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_product2 = {product_name:'Auto tokped ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -65,30 +65,19 @@ test.skip('Discount - Duplicate tokopedia scheduled promotion ( tags: @melaka-cr
     // Filter based on tokopedia online shop
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('tokopedia');
     // verify first list data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    //await promotionPage.verifySinglePromotionData(promotion_data);
     // Assert promotion list with scheduled status cant be delete (delete button not show)
-    await promotionPage.verifyDeleteButtonNotVisible(); //ganti ekspektasi jadi bisa di delete, delete visible
+    await promotionPage.verifyDeleteButtonVisible();
     // Duplicate scheduled discount promotion - basic info
-    await promotionPage.clickDuplicatePromotion();
-    await discountBasicInfoPage.verifyDuplicatedPrefilledDiscountBasicInfo(promotion_data);
-    await discountBasicInfoPage.changeDuplicatedPrefilledDiscountBasicInfoValue(new_promotion_data);
-    // Duplicate scheduled discount promotion - products
-    await discountAddProductPage.verifyDuplicatedPrefilledDiscountProducts(product1,product2);
-    await discountAddProductPage.changeDuplicatedPrefilledDiscountProductsValue(new_product1,new_product2);
-    // Preview duplicated discount promotion
-    await discountPreviewPage.previewCompleteShopeeDiscount(new_promotion_data,new_product1,new_product2);
-    // verify promotion detail
-    await promotionPage.verifySinglePromotionData(new_promotion_data);
-    // Delete promotion duplicated from scheduled
-    await promotionPage.deleteSinglePromotion();
+    await promotionPage.clickDuplicatePromotionNotAvailable();
 });
 
 test.skip('Discount - Create shopee discount for ended cases ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:'Diskon Shopee for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto shopee ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -112,11 +101,11 @@ test.skip('Discount - Create shopee discount for ended cases ( tags: @melaka-cre
 test.skip('Discount - Duplicate scheduled shopee promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     const promotion_data = {promotion_name:'Diskon Shopee for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const new_promotion_data = {promotion_name:'Duplicated Scheduled Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
-    const new_product1 = {product_name:'Produk C', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const new_product2 = {product_name:'Produk D', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_product2 = {product_name:'Auto shopee ended 03', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -178,14 +167,14 @@ test.skip('Discount - Create tokped & shopee for ended cases( tags: @melaka-crea
     await promotionPage.verifyMultiplePromotionData(promotion_data);
 });
 
-test.skip('Discount - Duplicate tokopedia ongoing promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Duplicate tokopedia ongoing promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    const promotion_data = {promotion_name:'Diskon Tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Sedang Berlangsung'};
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const new_promotion_data = {promotion_name:'Duplicated Ongoing Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
-    const new_product1 = {product_name:'Produk C', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const new_product2 = {product_name:'Produk D', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const promotion_data = {promotion_name:'Diskon tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Sedang Berlangsung'};
+    const product1 = {product_name:'Auto tokped ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const product2 = {product_name:'Auto tokped ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_promotion_data = {promotion_name:'Duplicated ongoing Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
+    const new_product1 = {product_name:'Auto tokped ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_product2 = {product_name:'Auto tokped ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -205,23 +194,12 @@ test.skip('Discount - Duplicate tokopedia ongoing promotion ( tags: @melaka-crea
     // Assert promotion list with ongoing status cant be delete (delete button not show)
     await promotionPage.verifyDeleteButtonNotVisible();
     // Duplicate ongoing discount promotion - basic info
-    await promotionPage.clickDuplicatePromotion();
-    await discountBasicInfoPage.verifyDuplicatedPrefilledDiscountBasicInfo(promotion_data);
-    await discountBasicInfoPage.changeDuplicatedPrefilledDiscountBasicInfoValue(new_promotion_data);
-    // Duplicate ongoing discount promotion - products
-    await discountAddProductPage.verifyDuplicatedPrefilledDiscountProducts(product1,product2);
-    await discountAddProductPage.changeDuplicatedPrefilledDiscountProductsValue(new_product1,new_product2);
-    // Preview duplicated discount promotion
-    await discountPreviewPage.previewCompleteShopeeDiscount(new_promotion_data,new_product1,new_product2);
-    // verify promotion detail
-    await promotionPage.verifySinglePromotionData(new_promotion_data);
-    // Delete promotion duplicated from ongoing
-    await promotionPage.deleteSinglePromotion();
+    await promotionPage.clickDuplicatePromotionNotAvailable();
 });
 
-test.skip('Discount - Tokopedia discount End promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Tokopedia discount End promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    const promotion_data = {promotion_name:'Diskon Tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Sedang Berlangsung'}
+    const promotion_data = {promotion_name:'Diskon tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Sedang Berlangsung'}
     promotion_data.promotion_start_time = await discountBasicInfoPage.setDateAndTime(0)
     promotion_data.promotion_end_time = await discountBasicInfoPage.setDateAndTime(1)
 
@@ -239,27 +217,28 @@ test.skip('Discount - Tokopedia discount End promotion ( tags: @melaka-create-di
     // Filter based on tokopedia online shop
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('tokopedia');
     // verify first list data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionData(promotion_data); //how to passed the date from  previous test case?
     // Assert promotion list with ongoing status cant be delete (delete button not show)
     await promotionPage.verifyDeleteButtonNotVisible();
     // Change ongoing status to be ended status
     await promotionPage.endSinglePromotion();
-    // Assert promotion list with ended status cant be delete (delete button not show)
-    await promotionPage.verifyDeleteButtonNotVisible();
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
     // Validate end promotion button should be disabled for ended voucher
     await promotionPage.verifyEndButtonNotVisible();
+    // Assert promotion list with ended status cant be delete (delete button not show)
+    await promotionPage.verifyDeleteButtonNotVisible();
     // Verify end date will be updated with current datetime
     await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
 });
 
-test.skip('Discount - Duplicate tokopedia ended promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.only('Discount - Duplicate tokopedia ended promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
-    const promotion_data = {promotion_name:'Diskon Tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Sedang Berlangsung'}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const new_promotion_data = {promotion_name:'Duplicated Ended Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
-    const new_product1 = {product_name:'Produk C', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const new_product2 = {product_name:'Produk D', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const promotion_data = {promotion_name:'Diskon tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Selesai'};
+    const product1 = {product_name:'Auto tokped ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const product2 = {product_name:'Auto tokped ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_promotion_data = {promotion_name:'Duplicated ongoing Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
+    const new_product1 = {product_name:'Auto tokped ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_product2 = {product_name:'Auto tokped ended 03', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -297,11 +276,11 @@ test.skip('Discount - Duplicate tokopedia ended promotion ( tags: @melaka-create
 test.skip('Discount - Duplicate ongoing shopee promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     const promotion_data = {promotion_name:'Diskon Shopee for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto shopee ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const new_promotion_data = {promotion_name:'Duplicated Ongoing Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
-    const new_product1 = {product_name:'Produk C', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const new_product2 = {product_name:'Produk D', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_product2 = {product_name:'Auto shopee ended 03', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -371,11 +350,11 @@ test.skip('Discount - Shopee discount End promotion ( tags: @melaka-create-disco
 test.skip('Discount - Duplicate ended shopee promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     const promotion_data = {promotion_name:'Diskon Shopee for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto shopee ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const new_promotion_data = {promotion_name:'Duplicated Ended Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
-    const new_product1 = {product_name:'Produk C', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const new_product2 = {product_name:'Produk D', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
+    const new_product2 = {product_name:'Auto shopee ended 03', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
 
 
     // Go to login page from landing page
@@ -443,8 +422,8 @@ test.skip('Discount - Duplicate with overlaped product from bundle tokopedia ong
 {
     //test data
     const promotion_data = {promotion_name:'Diskon Multi for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''};
-    const product1_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''};
-    const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''};
+    const product1_tokped = {product_name:'Auto tokped ended 01',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''};
+    const product2_tokped = {product_name:'Auto tokped ended 02',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''};
     const new_promotion_data = {promotion_name:'Duplicated Ongoing Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
 
     // Go to login page from landing page

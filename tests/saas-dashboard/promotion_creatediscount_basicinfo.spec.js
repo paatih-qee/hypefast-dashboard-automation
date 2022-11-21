@@ -82,10 +82,12 @@ test('Discount - Create tokped & shopee discount and save to draft from basic in
     // Create tokopedia & shopee discount and save to draft from basic info page
     await discountBasicInfoPage.createMultiThenDraft(promotion_data);
     // search and select the promotion , and click lanjutkan draft
-    //await promotionPage.searchAndDraftDetail();       // draft not done yet
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.clickLanjutkanDraft();
     // Verify the data 
-    //await discountBasicInfoPage.validateMultiDraft();
+    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data); //error saas-1390
     // search the promotion on the list
+    await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data 
     await promotionPage.verifySinglePromotionData(promotion_data);
@@ -234,11 +236,12 @@ test('Discount - verify basic info validate save as draft with empty period ( ta
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // klik lanjutkan draft
-    //await promotionPage.clickLanjutkanDraft(); // lanjutkan draft not done
+    await promotionPage.clickLanjutkanDraft();
     // validate basic info page and click save as draft
-    //await discountBasicInfoPage.validateBasicInfoEmptyPeriod();
+    await discountBasicInfoPage.validateBasicInfoEmptyPeriod(promotion_data);
     // search the promotion on the list
-    //await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await homePage.goToMyPromotionMenu();
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // delete draft 
     await promotionPage.deleteSinglePromotion(promotion_data);
 });

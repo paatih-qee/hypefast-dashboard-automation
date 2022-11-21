@@ -59,9 +59,9 @@ constructor(page) {
     this.jumlah_toko_online_text = '[data-testid="promotion__text__total-marketplace"]'
     this.lanjutkan_draft_button = '[data-testid="promotion__button__continue-draft"]'
     // Popup delete promotion confirmation
-    this.popup_header_hapus_promosi_text = '[data-testid="promotion-popup__text__delete-promotion-popup"]'
-    this.popup_hapus_promosi_button = '[data-testid="promotion-popup__button__delete-promotion"]'
-    this.popup_batalkan_button = '[data-testid="promotion-popup__button__cancel"]'
+    this.popup_header_hapus_promosi_text = '[data-testid="promotion-popup__text__delete-promotion-popup"]';
+    this.popup_hapus_promosi_button = '[data-testid="promotion-popup__button__delete-promotion"]';
+    this.popup_batalkan_button = '[data-testid="promotion-popup__button__cancel"]';
     // Popup Koneksikan Toko Online
     this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__icon__close__close"]';
     this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
@@ -75,6 +75,11 @@ constructor(page) {
     this.no_data_information = 'text="Maaf, tidak ada hasil sesuai filter."';
     this.popup_duplicate_promotion = '[data-testid="promotion-popup__text__copy-promotion-popup"]';
     this.duplicate_promotion_btn = '[data-testid="promotion-popup__button__copy-promotion"]';
+    // popup end confirmation
+    this.popup_end_button = '[data-testid="promotion-popup__button__stop-promotion"]';
+    //snack bar
+    //this.promotion_page_snackbar = '[data-testid="promotion__text__snackbar"]';
+    this.promotion_page_snackbar = '//html/body/div/div/div[3]/div[3]/div[2]/div/div/div/span';
 }
 
 async clickCreateNewPromotionButton() {
@@ -159,6 +164,10 @@ async endSinglePromotion() {
     await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.promotion_list_ended_dropdownItemProps+">> nth=0")).toBeVisible();
     await this.page.click(this.promotion_list_ended_dropdownItemProps+">> nth=0");
+    await this.page.click(this.popup_batalkan_button);
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.click(this.promotion_list_ended_dropdownItemProps+">> nth=0");
+    await this.page.click(this.popup_end_button);
 }
 
 async clickDuplicatePromotion() {
@@ -170,10 +179,26 @@ async clickDuplicatePromotion() {
     await this.page.click(this.duplicate_promotion_btn);
 }
 
+async clickDuplicatePromotionNotAvailable() {
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.waitForTimeout(3000);
+    await expect(this.page.locator(this.promotion_list_duplicate_dropdownItemProps+">> nth=0")).toBeVisible();
+    await this.page.click(this.promotion_list_duplicate_dropdownItemProps+">> nth=0");
+    await expect(this.page.locator(this.promotion_page_snackbar)).toHaveText('Duplikasi dapat dilakukan setelah periode promosi berakhir');
+}
+
 async verifyDeleteButtonNotVisible() {
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
     await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.promotion_list_delete_dropdownItemProps+">> nth=0")).not.toBeVisible();
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+}
+
+async verifyDeleteButtonVisible() {
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.waitForTimeout(3000);
+    await expect(this.page.locator(this.promotion_list_delete_dropdownItemProps+">> nth=0")).toBeVisible();
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
 }
 
 async verifyEndButtonNotVisible() {
@@ -290,7 +315,7 @@ async filterBasedOnPeriodTimeAndverifyListPromotion() {
 
 async filterBasedOnOnlineShopAndverifyListPromotion(online_shop) {
     // check mobile view
-    await this.checkFilterOnMobile();
+    //await this.checkFilterOnMobile();
     // Click online shop dropdown
     await this.page.click(this.toko_online_dropdown);
     // Select online shop in dropdown list
@@ -310,7 +335,7 @@ async filterBasedOnOnlineShopAndverifyListPromotion(online_shop) {
 
 async filterBasedOnPromotionTypeAndverifyListPromotion(promotion_type) {
     // check mobile view
-    await this.checkFilterOnMobile();
+    //await this.checkFilterOnMobile();
     // Click promotion type dropdown
     await this.page.click(this.tipe_promosi_dropdown);
     if (promotion_type == 'Diskon') {

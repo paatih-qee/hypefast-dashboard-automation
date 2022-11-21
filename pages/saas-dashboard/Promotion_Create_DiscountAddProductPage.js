@@ -2259,15 +2259,16 @@ async getProductNameInList(){
 async getProductVarianNameInList(){
     let product_varian_names = [];
     // get product varian name in list
-    let productVarianNumbers = await this.page.locator('this.product_varian_nama_txt').count();
+    let productVarianNumbers = await this.page.locator(this.product_varian_nama_txt).count();
     for (let i = 0; i < productVarianNumbers; i++)  {
-        product_varian_names.push(await this.page.locator('this.product_varian_nama_txt').nth(i).textContent());
+        product_varian_names.push(await this.page.locator(this.product_varian_nama_txt).nth(i).textContent());
     }
     return product_varian_names
 }
 
 async expandAllProductWithVarian(){
     // expand product with varian in list
+    await this.page.locator(this.product_varian_expand).first().waitFor();
     let productWithVarian = await this.page.locator(this.product_varian_expand).count();
     for (let i = 0; j < productWithVarian; i++)  {
         await this.page.click(this.product_varian_expand);
@@ -2275,11 +2276,6 @@ async expandAllProductWithVarian(){
 }
 
 async verifyDuplicatedPrefilledDiscountProducts(...products) {
-    // Open tab produk dalam promosi
-    await this.clickTabProdukDalamPromosi();
-    // verify detail produk dalam promosi page
-    let productNumbers = await this.page.locator('this.product_nama_txt').count();
-    await this.verifyDetailProdukDalamPromosiVoucherProductOrDiscount(productNumbers);
     // get product name in list
     let product_names = await this.getProductNameInList();
     // expand product with varian in list
