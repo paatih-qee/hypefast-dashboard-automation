@@ -231,7 +231,7 @@ test('Discount - Tokopedia discount End promotion ( tags: @melaka-create-discoun
     await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
 });
 
-test.only('Discount - Duplicate tokopedia ended promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Duplicate tokopedia ended promotion ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     const promotion_data = {promotion_name:'Diskon tokopedia for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Selesai'};
     const product1 = {product_name:'Auto tokped ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};

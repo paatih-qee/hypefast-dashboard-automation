@@ -455,7 +455,7 @@ test('Voucher - Continue voucher produk with coins cashback draft from basic inf
 test('Voucher - Continue voucher produk draft from add product page ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
@@ -469,7 +469,7 @@ test('Voucher - Continue voucher produk draft from add product page ( tags: @mel
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+    await voucherBasicInfoPage.createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPriceAndClickLanjutkan(product_voucher_data);
     // Add product in promotion
     await voucherAddProductPage.addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data);
     // Filter draft promotion
@@ -481,7 +481,7 @@ test('Voucher - Continue voucher produk draft from add product page ( tags: @mel
     // Verify the data that the user has input is exist and correct
     await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
     // Verify the product that the user has add is exist and correct
-    await voucherBasicInfoPage.verifyAddProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+    await voucherAddProductPage.verifyAddProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
     // Filter draft promotion
@@ -551,7 +551,7 @@ test('Voucher - Continue voucher produk draft from add product page then user cl
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createDraftProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
+    await voucherBasicInfoPage.createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPriceAndClickLanjutkan(product_voucher_data);
     // Add product in promotion
     await voucherAddProductPage.addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data);
     // Filter draft promotion
@@ -561,7 +561,7 @@ test('Voucher - Continue voucher produk draft from add product page then user cl
     // Click continue draft button
     await promotionPage.clickLanjutkanDraft();
     // Verify the data that the user has input is exist and correct
-    await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
+    await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
     // Delete product an click continue button
     await voucherAddProductPage.deleteAllProduct();
     // Verify lanjutkan button disable

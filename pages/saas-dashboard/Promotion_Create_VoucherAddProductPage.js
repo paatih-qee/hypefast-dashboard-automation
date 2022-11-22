@@ -190,7 +190,7 @@ async verifyAddProductInPromotionAndclickContinueButton(first_product_data, seco
     await expect(this.page.locator(this.product_list_varian_txt+">> nth=0")).toHaveText(first_product_data.total_variant);
     // Verify second product list data
     await this.page.waitForTimeout(3000);
-    await this.page.fill(this.cari_nama_produk_field, second_product.product_name)
+    await this.page.fill(this.cari_nama_produk_field, second_product_data.product_name)
     await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toHaveText(second_product_data.product_name);
     await expect(this.page.locator(this.product_list_harga_produk_txt+">> nth=0")).toHaveText(second_product_data.product_price);
     await expect(this.page.locator(this.product_list_jumlah_produk_txt+">> nth=0")).toHaveText(second_product_data.product_stock);
@@ -201,7 +201,7 @@ async verifyAddProductInPromotionAndclickContinueButton(first_product_data, seco
 
 async deleteAllProduct() {
     await this.page.locator(this.product_list_delete_button).first().waitFor();
-    for (let x = 0; x <= this.product_list_delete_button.length; x++)  {
+    for (let x = 0; x < this.product_list_delete_button.length; x++)  {
         await this.page.click(this.product_list_delete_button);
     }
     // Verify all product already deleted
