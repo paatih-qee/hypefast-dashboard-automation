@@ -224,7 +224,7 @@ test('Discount - Create tokped & shopee discount and save to draft from preview 
     // lanjutkan  draft
     await promotionPage.clickLanjutkanDraft();
     // Verify the data in page basic info
-    await discountBasicInfoPage.validateBasicInfoMulti(); // error saas-1390
+    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data); // error saas-1390
     // click lanjutkan
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify the data in page add info product
@@ -417,7 +417,7 @@ test('Discount - Complete create shopee discount until add product and then chan
     // validate info in basic info
     await discountBasicInfoPage.validateBasicInfoShopee(promotion_data);
     // Change channel selection to tokopedia
-    await discountBasicInfoPage.basicInfoChangeShopeeToTokped();
+    await discountBasicInfoPage.basicInfoChangeShopeeToTokped(promotion_data);
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
@@ -457,7 +457,7 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft'); 
     await promotionPage.clickLanjutkanDraft();
     // Click basic info progres bar
-    await discountBasicInfoPage.validateBasicInfoMulti(); //error saas-1389
+    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data); //error saas-1399
     // Change channel selection to tokopedia or shopee
     await discountBasicInfoPage.basicInfoChangeMultiToTokped();
     // click Lanjutkan button
@@ -543,7 +543,7 @@ test('Discount - Complete create shopee discount until add product and then chan
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
-    await discountAddProductPage.validateEmptyProductList();
+    await discountAddProductPage.validateEmptyProductList(); //error saas-1405
     await homePage.goToMyPromotionMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
@@ -579,7 +579,7 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     await promotionPage.clickLanjutkanDraft();
     // validate basic info
-    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data);
+    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data); // error saas 1390
     // Change promotion date selection
     await discountBasicInfoPage.basicInfoChangePeriod();
     // click Lanjutkan button
@@ -667,7 +667,7 @@ test('Discount - Create shopee discount and verify add and remove product ( tags
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify add and remove data in page add info product
-    await discountAddProductPage.validateAddAndRemoveProduct(); //error saas-1394
+    await discountAddProductPage.validateAddAndRemoveProduct(product1,product2,product3); //error saas-1394
     // search the promotion on the list
     await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
@@ -707,7 +707,7 @@ test('Discount - Create tokped & shopee discount and verify add and remove produ
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft'); 
     await promotionPage.clickLanjutkanDraft();
     // Verify the data in page basic info
-    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data);
+    await discountBasicInfoPage.validateBasicInfoMulti(promotion_data); //error saas-1390
     // click Lanjutkan button
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify add and remove data in page add info product

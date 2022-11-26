@@ -178,16 +178,16 @@ async basicInfoChangeTokpedToShopee() {
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Shopee');
+    await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
 }
 
 async basicInfoChangeShopeeToTokped() {
-    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Shopee');
+    await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Tokopedia');
+    await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
 }
 
 async basicInfoChangeMultiToTokped() {
@@ -195,7 +195,7 @@ async basicInfoChangeMultiToTokped() {
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await expect(this.page.locator(this.toko_online_dropdown)).toHaveValue('Tokopedia');
+    await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
 }
 
 async createBasicInfoTokopedia(promotion_data) {
@@ -378,7 +378,7 @@ async validateBasicInfoEmptyPeriod(promotion_data) {
     await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
     await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue("");
     await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue("");
-    await this.basicInfoClickDraft();
+    //await this.basicInfoClickDraft();
 }
 
 async setDateAndTime(date, time='') {
