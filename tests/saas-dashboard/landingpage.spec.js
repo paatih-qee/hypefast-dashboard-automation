@@ -8,7 +8,10 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     SaasDashboard = new SaaSDashboard(page);
+    env = process.env.ENV;
     landingPage = SaasDashboard.getLandingPage();
+    loginPage = SaasDashboard.getLoginPage();
+    homePage = SaasDashboard.getHomePage();
     await landingPage.goToLandingpage();
 });
 
@@ -127,4 +130,27 @@ test('Landingpage - Verify click syarat dan ketentuan text link on footer ( tags
 {
     await landingPage.goToSyaratDanKetentuanPage();
     // wait syarat dan ketentuan page file for assert already move to event page after click syarat dan ketentuan text link from footer
+});
+
+test('Landingpage - User will be redirected to main dashboard if have login session ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
+{
+    // Go to landingpage
+    await landingPage.goToLandingpage();
+    // Verify redirect to landingpage
+    await landingPage.verifyOnTheLandingPage();
+    // Go to login page from landingpage
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Verify user condition is already login
+    await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME']);
+    // Go to landingpage
+    await landingPage.goToLandingpage();
+    // Verify redirect not on landingpage
+    await landingPage.verifyNotOnTheLandingPage();
+});
+
+test('Landingpage - Verify click help center text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-production-landing)', async ({page})=>
+{
+    await landingPage.goToHelpCenterPage();
 });

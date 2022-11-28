@@ -14,7 +14,7 @@ constructor(page) {
     this.masuk_btn = '[data-testid="landing__button__login"]:visible';
     this.daftar_sekarang_btn = '[data-testid="landing-header__button__sign-up"]:visible';
     // Dropdown menu list edukasi
-    this.daftar_webinar_from_edukasi_drop_list = '[data-testid="landing__dropdown-menu__join-our-event"]:visible';
+    this.daftar_webinar_from_edukasi_drop_list = '[data-testid="landing__dropdown-menu__register-for-webinar"]:visible';
     this.seller_academy_from_edukasi_drop_list = '[data-testid="landing__dropdown-menu__learning-centre"]:visible';
     // Body - Banner
     this.daftar_sekarang_banner_btn = '[data-testid="landing-banner__button__sign-up"]';
@@ -34,37 +34,50 @@ constructor(page) {
     this.testimonials_section_card = '[data-testid="landing__section-card__testimonial_0"]';
     //footer
     this.hubungi_kami_btn = '[data-testid="landing__text-link__contact-us"]';
-    this.daftar_webinar_txt_link = '[data-testid="landing-footer__text-link__join-our-event"]';
+    this.daftar_webinar_txt_link = '[data-testid="landing-footer__text-link__register-for-webinar"]';
     this.seller_academy_txt_link = '[data-testid="landing-footer__text-link__learning-centre"]';
-    this.pusat_bantuan_txt_link = '[data-testid="landing-footer__text-link__help-center"]';
+    this.pusat_bantuan_txt_link = '[data-testid="landing-footer__text-link__help-centre"]';
     this.privasi_dan_keamanan_data_txt_link = '[data-testid="landing__text-link__privacy"]';
     this.syarat_dan_ketentuan_txt_link = '[data-testid="landing__text-link__term-and-condition"]';
     this.privasi_dan_keamanan_data_title = '.prose';
     this.syarat_dan_ketentuan_txt_title = '.prose';
+    this.melaka_help_center_title_page = 'text="Melaka Help Center"';
 }
 
 async goToLandingpage() {
     await this.page.goto(this.url);
+    await this.page.waitForTimeout(2000);
+}
+
+async verifyOnTheLandingPage() {
+    await expect(this.page.locator(this.masuk_btn+">> nth=0")).toBeVisible();
+    await expect(this.page.locator(this.daftar_sekarang_btn+">> nth=0")).toBeVisible();
+}
+
+async verifyNotOnTheLandingPage() {
+    await expect(this.page.locator(this.masuk_btn+">> nth=0")).not.toBeVisible();
+    await expect(this.page.locator(this.daftar_sekarang_btn+">> nth=0")).not.toBeVisible();
 }
 
 async goToHomePage() {
     await this.checkMobileView();
     await this.page.click(this.home_txt_link);
-    await expect(this.page).toHaveURL(process.env.SAAS_LANDINGPAGE_URL);
+    await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']);
+    
 }
 
 async goToEventPageFromEdukasiDroplist() {
     await this.checkMobileView();
     await this.page.click(this.edukasi_drop_list);
     await this.page.click(this.daftar_webinar_from_edukasi_drop_list);
-    await expect(this.page).toHaveURL(/.*\/join/);
+    await expect(this.page).toHaveURL(/.*\/events/);
 }
 
 async goToSellerAcademyPageFromEdukasiDroplist() {
     await this.checkMobileView();
     await this.page.click(this.edukasi_drop_list);
     await this.page.click(this.seller_academy_from_edukasi_drop_list);
-    await expect(this.page).toHaveURL(/.*\/learn/);
+    await expect(this.page).toHaveURL(/.*\/academy.melaka.app/);
 }
 
 async goToLoginPage() {
@@ -82,6 +95,8 @@ async goToRegisterPage() {
 async goToRegisterPageFromBanner() {
     await this.page.click(this.banner_slide_first_dot);
     await this.page.click(this.daftar_sekarang_banner_btn+">> nth=1");
+    await this.page.click(this.daftar_sekarang_banner_btn+">> nth=1");
+    await this.page.waitForTimeout(5000);
     await expect(this.page).toHaveURL(/.*\/register/);
 }
 
@@ -139,12 +154,12 @@ async goToHubungiKamiPage() {
 
 async goToEventPage() {
     await this.page.click(this.daftar_webinar_txt_link);
-    await expect(this.page).toHaveURL(/.*\/join/);
+    await expect(this.page).toHaveURL(/.*\/events/);
 }
 
 async goToSellerAcademyPage() {
     await this.page.click(this.seller_academy_txt_link);
-    await expect(this.page).toHaveURL(/.*\/learn/);
+    await expect(this.page).toHaveURL(/.*\/academy.melaka.app/);
 }
 
 async goToPrivasiPage() {
@@ -159,6 +174,13 @@ async goToSyaratDanKetentuanPage() {
     await expect(this.page).toHaveURL(/.*\/term-condition/);
     await this.page.locator(this.syarat_dan_ketentuan_txt_title).isVisible();
     await expect(this.page.locator(this.syarat_dan_ketentuan_txt_title)).toContainText("Syarat dan Ketentuan");
+}
+
+async goToHelpCenterPage() {
+    await this.page.click(this.pusat_bantuan_txt_link);
+    await expect(this.page).toHaveURL(/.*\/help.melaka.app/);
+    await this.page.locator(this.melaka_help_center_title_page).isVisible();
+    await expect(this.page.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
 }
 
 async checkMobileView() {
