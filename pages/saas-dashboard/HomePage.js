@@ -512,11 +512,12 @@ async customerInfographicMenuHidden() {
     await expect(this.page.locator(this.infografis_pembeli_menu)).not.toBeVisible();
 }
 
-async clickCustomerInfographiceMenu() {
+async clickCustomerInfographicMenu() {
     // Check mobile view
     await this.checkMobileView();
     // Go to promosi saya
     await this.page.click(this.infografis_pembeli_menu);
+    await this.page.waitForTimeout(2000);
 }
 
 async clickDaftarWebinarMenu() {

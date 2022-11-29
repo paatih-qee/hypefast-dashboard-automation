@@ -462,6 +462,7 @@ async verifyPopupAddMarketplaceConnectionAndStayOnPromotionPage(){
 }
 
 async verifyPopupNoAddMarketplaceConnection(){
+    await this.page.waitForTimeout(5000);
     await expect(this.page.locator(this.popup_marketplace_connection_title)).not.toBeVisible();
 }
 

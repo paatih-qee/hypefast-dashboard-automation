@@ -1,5 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas')
+
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -7,15 +9,17 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saasDashboard = new SaaSDashboard(page);
     landingPage = saasDashboard.getLandingPage();
+    registerPage = saasDashboard.getRegisterPage();
     editProfilePage = saasDashboard.getEditProfilePage();
     loginPage = saasDashboard.getLoginPage();
     editProfileChangeEmailPage = saasDashboard.getChangeEmailPage();
     homePage = saasDashboard.getHomePage();
-    mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
+    mpConnectionPage = saasDashboard.getMarketplaceConnectionPage();
     customerInfographicPage = saasDashboard.getCustomerInfographicPage();
+    mailtrapPage = saasDashboard.getMailtrapPage();
 });
 
-test.skip('Customer Infographic - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test('Customer Infographic - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -45,7 +49,7 @@ test.skip('Customer Infographic - Login using verified Melaka account and change
     // Verify unverified icon email on edit profile page
     await editProfilePage.verifyVerifiedAccount(new_user1);
     // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographiceMenu();
+    await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
     await customerInfographicPage.verifyCustomerInfographicPageWhenNoMarketplaceConnection();
     // Click edit profile menu from akunku menu (avatar)
@@ -60,7 +64,7 @@ test.skip('Customer Infographic - Login using verified Melaka account and change
     await homePage.customerInfographicMenuHidden();
 });
 
-test.skip('Customer Infographic - User not login and directly access to the customer infographic menu url ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test('Customer Infographic - User not login and directly access to the customer infographic menu url ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
     // Go to Melaka landing page
     await landingPage.goToLandingpage();
@@ -68,33 +72,32 @@ test.skip('Customer Infographic - User not login and directly access to the cust
     await customerInfographicPage.hitDirectUrlCustomerInfographic();
 });
 
-test.skip('Customer Infographic - Login with User that already connected to marketplace but have no customer infographic data ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test('Customer Infographic - Login with User access seller academy from customer demographic( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
     // Test data
-    const account = {email:'', password:''};
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographiceMenu();
-    // Verify customer infografic overview page
-    await customerInfographicPage.verifyAllsectionNoOrderData();
+    await homePage.clickCustomerInfographicMenu();
+    // Verify access seller academy page
+    await customerInfographicPage.AccessSellerAcademyTextLink();
 });
 
-test.skip('Customer Infographic - User have no marketplace connection can access to marketplace connection from customer infographic ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test('Customer Infographic - User have no marketplace connection can access to marketplace connection from customer infographic ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
     // Test data
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographiceMenu();
+    await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
     await customerInfographicPage.verifyCustomerInfographicPageWhenNoMarketplaceConnection();
     // access to marketplace connection page
@@ -103,68 +106,51 @@ test.skip('Customer Infographic - User have no marketplace connection can access
     await mpConnectionPage.verifyNoMarketplaceConnected()
 });
 
-test.skip('Customer Infographic - Verify customer infographic with user that only connected to shopee ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that only connected to shopee and have no data ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
     // Test data
-    const account = {email:'', password:''};
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
 
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographiceMenu();
+    await homePage.clickCustomerInfographicMenu();
     // Verify marketplace source of order
-    await customerInfographicPage.verifyDefaultMarketplaceFilter('Shopee only');
-    // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    await customerInfographicPage.verifyDefaultMarketplaceFilter('Shopee');
+    // Verify customer infography visibility have no data
+    await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test.skip('Customer Infographic - Verify customer infographic with user that only connected to tokopedia ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that connected to both shopee and tokopedia ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
     // Test data
-    const account = {email:'', password:''};
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographiceMenu();
-    // Verify customer infografic overview page
-    await customerInfographicPage.verifyDefaultMarketplaceFilter('Tokopedia only');
-    // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
-});
-
-test.skip('Customer Infographic - Verify customer infographic with user that connected to both shopee and tokopedia ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
-{
-    // Test data
-    const account = {email:'', password:''};
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographiceMenu();
+    await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
     await customerInfographicPage.verifyDefaultMarketplaceFilter('All');
     // Verify customer infography visibility
     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
 });
 
-test.skip('Customer Infographic - Filter data by marketplaces( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
     // Test data
-    const account = {email:'', password:''};
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographiceMenu();
+    await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
     await customerInfographicPage.verifyDefaultMarketplaceFilter('All');
     // Filter by Shopee
@@ -176,7 +162,7 @@ test.skip('Customer Infographic - Filter data by marketplaces( tags: @melaka-edi
     // Verify customer infography visibility
     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
     // Filter by Shopee and Tokopedia
-    await customerInfographicPage.filterByMarketplace('All Marketplace');
+    await customerInfographicPage.filterByMarketplace('All');
     // Verify customer infography visibility
     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
     // Filter by Uncheck All Marketplace
@@ -185,58 +171,110 @@ test.skip('Customer Infographic - Filter data by marketplaces( tags: @melaka-edi
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test.skip('Customer Infographic - Filter data by date range ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test('Customer Infographic - Filter data by date range ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
     // Test data
-    const account = {email:'', password:''};
-    const start_date = 'yyyymmdd';
-    const end_date = 'yyyymmdd'
-    const jawabarat = {name:'Jawa Barat',order:''};
-    const dkijakarta = {name:'Jawa Barat',order:''};
-    const aov = 'Rp.XX';
-    const order_freq = [['1x',''],['2x',''],['3x',''],['>3x','']];
-    const gender = [['Wanita',''],['Pria',''],['Tidak Diketahui','']];
+    // Need to fill the data
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const start_date = '2022-11-13';
+    const end_date = '2022-11-17';
+    const ex_date = '2022-11-14';
+    const dkijakarta = {name:'DKI JAKARTA',order:'2'};
+    const sumbar = {name:'SUMATERA BARAT',order:'1'};
+    const aov = 'Rp 130.000';
+    const order_freq = [['1x','7'],['2x','1'],['3x','2'],['>3x','2']];
+    const gender = [['Wanita','25.0%'],['Pria','66.7%'],['Tidak Diketahui','8.3%']];
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographiceMenu();
+    await homePage.clickCustomerInfographicMenu();
     // Verify customer infographic pages
-    await this.verifyHeaderCustomerInfographicPage();
-    await this.verifySellerAcademyTextLink();
+    await customerInfographicPage.verifyHeaderCustomerInfographicPage();
+    await customerInfographicPage.verifySellerAcademyTextLink();
     // Filter by Date
+    await customerInfographicPage.filterByDate(start_date, ex_date);
+    await customerInfographicPage.resetFilter();
+    await customerInfographicPage.verifyDefaultTransactionPeriodFilter();
     await customerInfographicPage.filterByDate(start_date, end_date);
     // Validate specific data
-    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(jawabarat,dkijakarta);
+    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(dkijakarta,sumbar);
     await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
     await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(order_freq);
     await customerInfographicPage.verifyGenderDataSpecificValue(gender);
     await customerInfographicPage.verifyFooterData();
 });
 
-test.skip('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
+test('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
    // Test data
-   const account = {email:'', password:''};
-   const start_date = 'yyyymmdd';
-   const end_date = 'yyyymmdd'
-   const dkijakarta_data = {name:'',order:'',cities:[jakarta_barat,jakarta_pusat,jakarta_selatan,jakarta_timur,jakarta_utara]};
-   const jakarta_barat = {name:'',order:''};
-   const jakarta_pusat = {name:'',order:''};
-   const jakarta_selatan = {name:'',order:''};
-   const jakarta_timur = {name:'',order:''};
-   const jakarta_utara = {name:'',order:''};
+   // Need to fill the data
+   const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+   const start_date = '2022-11-13';
+   const end_date = '2022-11-17';
+   const jakarta_pusat = {name:'KOTA JAKARTA PUSAT',order:'1'};
+   const jakarta_selatan = {name:'KOTA JAKARTA SELATAN',order:'1'};
+   const dkijakarta_data = {name:'DKI JAKARTA',order:'2',cities:[jakarta_pusat,jakarta_selatan]};
    // Go to login page
    await loginPage.goToLoginPage();
    // Login using verified email
    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
    // Verify user can access customer infographic menu
-   await homePage.clickCustomerInfographiceMenu();
+   await homePage.clickCustomerInfographicMenu();
    // Verify customer infographic pages
-   await this.verifyHeaderCustomerInfographicPage();
-   await this.verifySellerAcademyTextLink();
+   await customerInfographicPage.verifyHeaderCustomerInfographicPage();
+   //await this.verifySellerAcademyTextLink();
    // Filter by Date
    await customerInfographicPage.filterByDate(start_date, end_date);
    await customerInfographicPage.validateDKIData(dkijakarta_data);
+});
+
+test.skip('(X - No Account) Customer Infographic - Verify customer infographic with user that only connected to tokopedia ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+{
+    // Test data
+    const account = {email:'', password:''};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify customer infografic overview page
+    await customerInfographicPage.verifyDefaultMarketplaceFilter('Tokopedia only');
+    // Verify customer infography visibility
+    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+});
+
+test.skip('(X - No account) Customer Infographic - Login with User that already connected to marketplace but have no customer infographic data ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+{
+    // Test data
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify customer infografic overview page
+    await customerInfographicPage.verifyAllsectionNoOrderData();
+});
+
+test.skip('(X - No Account) Customer Infographic - Verify customer infographic with user that only connected to shopee ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+{
+    // Test data
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify marketplace source of order
+    await customerInfographicPage.verifyDefaultMarketplaceFilter('Shopee');
+    // Verify customer infography visibility
+    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
 });

@@ -1099,7 +1099,7 @@ test.skip('Discount - Create tokped & shopee single setting, then change with bu
     await promotionPage.deleteSinglePromotion();
 });
 
-test.only('Discount - Create tokopedia discount - failed and validate email ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create tokopedia discount - failed and validate email ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //skip lanjutkan draft not done yet
     //test data
