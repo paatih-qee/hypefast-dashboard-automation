@@ -7,14 +7,16 @@ constructor(page) {
     this.page = page;
     this.daftar_promosi_header = '[data-testid="promotion__text__promotion-list-header"]';
     // filter
-    this.filter_button_mobile = '[data-testid="promotion__button__filter-mobile"]'
-    this.toko_online_dropdown = '[data-testid="promotion__dropdown__online-shop"]';
-    this.toko_online_shopee_dropdown_list = '[data-testid="promotion__dropdownlist__shopee-online-shop"]';
-    this.toko_online_tokopedia_dropdown_list = '[data-testid="promotion__dropdownlist__tokopedia-online-shop"]';
-    this.tipe_promosi_dropdown = '[data-testid="promotion__dropdown__promotion-type"]';
-    this.tipe_promosi_diskon_dropdownlist = '[data-testid="promotion__dropdownlist__discount-promotion-type"]';
-    this.tipe_promosi_voucher_toko_dropdownlist = '[data-testid="promotion__dropdownlist__shop-voucher-promotion-type"]';
-    this.tipe_promosi_voucher_produk_dropdownlist = '[data-testid="promotion__dropdownlist__product-voucher-promotion-type"]';
+    this.filter_button_mobile = '[data-testid="promotion__button__filter-mobile"]>svg:visible'
+    this.toko_online_dropdown = '[data-testid="promotion__dropdown__online-shop"] > button';
+    this.toko_online_semua_dropdownlist = '[data-testid="promotion__dropdown__online-shop"] > ul > li:nth-child(1) > div > svg';
+    this.toko_online_shopee_dropdown_list = '[data-testid="promotion__dropdown__online-shop"] > ul > li:nth-child(2) > div > svg';
+    this.toko_online_tokopedia_dropdown_list = '[data-testid="promotion__dropdown__online-shop"] > ul > li:nth-child(3) > div > svg';
+    this.tipe_promosi_dropdown = '[data-testid="promotion__dropdown__promotion-type"] > button';
+    this.tipe_promosi_semua_dropdownlist = '[data-testid="promotion__dropdown__promotion-type"] > ul > li:nth-child(1) > div > svg'
+    this.tipe_promosi_diskon_dropdownlist = '[data-testid="promotion__dropdown__promotion-type"] > ul > li:nth-child(4) > div > svg';
+    this.tipe_promosi_voucher_toko_dropdownlist = '[data-testid="promotion__dropdown__promotion-type"] > ul > li:nth-child(3) > div > svg';
+    this.tipe_promosi_voucher_produk_dropdownlist = '[data-testid="promotion__dropdown__promotion-type"] > ul > li:nth-child(2) > div > svg';
     this.waktu_mulai_datepicker = '[data-testid="promotion__datepicker__start-time"]';
     this.waktu_berakhir_datepicker = '[data-testid="promotion__datepicker__end-time"]';
     this.atur_ulang_filter_base_button_text = '[data-testid="promotion__base_button_text__reset-filter"]';
@@ -31,7 +33,7 @@ constructor(page) {
     this.sinkronisasi_data_dari_toko_online_base_button_text = '[data-testid="promotion__base_button_text__sync-data-from-online-store"]';
     // promotion list
     this.promotion_list_marketplace_name_text = '[data-testid="promotion__text__promotion-list-mp-name"]';
-    this.promotion_list_tipe_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-type"]';
+    this.promotion_list_tipe_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-type"]>span';
     // this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]';
     this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]>div>span';
     // this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]';
@@ -315,42 +317,68 @@ async filterBasedOnPeriodTimeAndverifyListPromotion() {
 
 async filterBasedOnOnlineShopAndverifyListPromotion(online_shop) {
     // check mobile view
-    //await this.checkFilterOnMobile();
+    //await this.checkFilterOnMobile(); Need to fix hidden element from FE
     // Click online shop dropdown
     await this.page.click(this.toko_online_dropdown);
     // Select online shop in dropdown list
     if (online_shop == 'Shopee') {
-        await this.page.click(this.toko_online_shopee_dropdown_list);
-    } else if (online_shop == 'Tokopedia'){
+        await this.page.click(this.toko_online_semua_dropdownlist);
         await this.page.click(this.toko_online_tokopedia_dropdown_list);
+    } else if (online_shop == 'Tokopedia'){
+        await this.page.click(this.toko_online_semua_dropdownlist);
+        await this.page.click(this.toko_online_shopee_dropdown_list);
     }
     // Click apply button
     await this.page.click(this.terapkan_button);
     // Assert promotion list after filter based on online shop
     await this.page.waitForTimeout(3000);
-    for (let x = 0; x < promotion_list_marketplace_name_text.length; x++)  {
-        await expect(this.page.locator(this.promotion_list_marketplace_name_text).nth(x).textContent()).toHaveText(online_shop);
+    let total_list = await this.page.locator(this.promotion_list_marketplace_name_text).count();
+    let total_multi_list = await this.page.locator(this.jumlah_toko_online_text).count();
+    if (total_list != 0) {
+        for (let x = 0; x < total_list; x++)  {
+            await expect(this.page.locator(this.promotion_list_marketplace_name_text).nth(x)).toHaveText(online_shop);
+        }
+    } else if (total_multi_list != 0) {
+        expect(this.page.locator(this.jumlah_toko_online_text)).toBeVisible();
+        console.log('only multi discount displayed');
+    } else {
+        expect(this.page.locator(this.no_data_information)).toBeVisible();
     }
 }
 
 async filterBasedOnPromotionTypeAndverifyListPromotion(promotion_type) {
     // check mobile view
-    //await this.checkFilterOnMobile();
+    // await this.checkFilterOnMobile(); need to fix hidden element from FE
     // Click promotion type dropdown
     await this.page.click(this.tipe_promosi_dropdown);
     if (promotion_type == 'Diskon') {
-        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
-    } else if (promotion_type == 'Voucher Toko'){
+        await this.page.click(this.tipe_promosi_semua_dropdownlist);
         await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
-    } else if (promotion_type == 'Voucher Produk'){
         await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
+    } else if (promotion_type == 'Voucher Toko'){
+        await this.page.click(this.tipe_promosi_semua_dropdownlist);
+        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
+        await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
+    } else if (promotion_type == 'Voucher Produk'){
+        await this.page.click(this.tipe_promosi_semua_dropdownlist);
+        await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
+        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
     }
     // Click apply button
     await this.page.click(this.terapkan_button);
     // Assert promotion list after filter based on promotion type
     await this.page.waitForTimeout(3000);
-    for (let x = 0; x < promotion_list_status_promosi_text.length; x++)  {
-        await expect(this.page.locator(this.promotion_list_status_promosi_text).nth(x).textContent()).toHaveText(status);
+    let total_list = await this.page.locator(this.promotion_list_tipe_promosi_text).count();
+    let total_multi_list = await this.page.locator(this.jumlah_toko_online_text).count();
+    if (total_list != 0) {
+        for (let x = 0; x < total_list; x++)  {
+            await expect(this.page.locator(this.promotion_list_tipe_promosi_text).nth(x)).toHaveText(promotion_type);
+        }
+    } else if (total_multi_list != 0) {
+        expect(this.page.locator(this.jumlah_toko_online_text)).toBeVisible();
+        console.log('only multi discount displayed');
+    } else {
+        expect(this.page.locator(this.no_data_information)).toBeVisible();
     }
 }
 
