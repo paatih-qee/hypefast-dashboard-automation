@@ -180,6 +180,7 @@ async goToHelpCenterPage() {
     await this.page.click(this.pusat_bantuan_txt_link);
     await expect(this.page).toHaveURL(/.*\/help.melaka.app/);
     await this.page.locator(this.melaka_help_center_title_page).isVisible();
+    await this.page.locator(this.melaka_help_center_title_page).first().waitFor();
     await expect(this.page.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
 }
 
