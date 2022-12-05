@@ -1672,7 +1672,7 @@ async setDateAndTime(date, time='') {
     // set date
     const start_date = new Date();
     start_date.setDate(start_date.getDate() + date);
-    const dd = String(start_date.getDate()).padStart(1, '0');
+    const dd = String(start_date.getDate()).padStart(2, '0');
     const mm = String(start_date.getMonth() + 1).padStart(2, '0');
     const yyyy = start_date.getFullYear();
     const set_date = `${yyyy}-${mm}-${dd}`;

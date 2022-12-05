@@ -200,13 +200,14 @@ async verifyAddProductInPromotionAndclickContinueButton(first_product_data, seco
 }
 
 async deleteAllProduct() {
+    await this.page.waitForTimeout(3000);
     await this.page.locator(this.product_list_delete_button).first().waitFor();
-    for (let x = 0; x < this.product_list_delete_button.length; x++)  {
+    for (let x = 0; x < 2; x++)  {
         await this.page.click(this.product_list_delete_button);
     }
     // Verify all product already deleted
     await this.page.waitForTimeout(3000);
-    await expect(this.page.locator(this.product_list_delete_button+">> nth=0")).toBeVisible();
+    await expect(this.page.locator(this.product_list_delete_button+">> nth=0")).not.toBeVisible();
 }
 
 // - Duplicated Cases - //
