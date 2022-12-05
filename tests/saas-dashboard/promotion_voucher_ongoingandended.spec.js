@@ -53,7 +53,7 @@ test.beforeEach(async({page}, testInfo)=>
 });
 
 
-test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -179,7 +179,7 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -307,7 +307,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -435,7 +435,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by per
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_data_duplicate_coinscashback_percentage);
 });
 
-test('Voucher Produk - Create new product voucher with discount by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test('Voucher Produk - Create new product voucher with discount by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -571,7 +571,7 @@ test('Voucher Produk - Duplicate promotion product voucher with discount by perc
     await promotionPage.deleteSinglePromotion(ended_product_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Produk - Create new product voucher with discount fix amount for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test('Voucher Produk - Create new product voucher with discount fix amount for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -707,7 +707,7 @@ test('Voucher Produk - Duplicate Promotion product voucher with discount fix amo
     await promotionPage.deleteSinglePromotion(ended_product_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Produk - Create new product voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test('Voucher Produk - Create new product voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();

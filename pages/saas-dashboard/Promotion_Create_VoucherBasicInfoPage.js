@@ -853,7 +853,6 @@ async validateErrorCreateVoucherOnBasicInfoPage() {
     // Online shop empty validation
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
-    await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_dropdownlist);
     await expect(this.page.locator(this.toko_online_field_error)).toContainText('Wajib dipilih.');
     // Online shop empty validation
@@ -996,13 +995,13 @@ async verifyInputMaximumOfMaximumDiscountPriceMoreThanMaximumDiscountPrice() {
     await expect(this.page.locator(this.minimum_pembelian_field)).toHaveValue("10001");
     // Input value for negative case
     await this.page.fill(this.minimum_pembelian_field, '130000');
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Pengguna tidak dapat menggunakan diskon sepenuhnya, mohon atur seperti langkah berikut:Kurangi min. pembelian menjadi IDR 50.000Kurangi persentase diskon menjadi 7%Tingkatkan maks. diskon menjadi IDR 26.000');
+    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Pengguna tidak dapat menggunakan diskon sepenuhnya, mohon atur seperti langkah berikut:Kurangi min. pembelian menjadi Rp 50.000Kurangi persentase diskon menjadi 7%Tingkatkan maks. diskon menjadi Rp 26.000');
 }
 
 async verifyInputMaximumLengthVoucherName() {
     // Input 99 length voucher name
     await this.page.fill(this.nama_voucher_field, 'Create promotion create promotion create promotion create promotion create promotion create 123456789');
-    await expect(this.page.locator(this.nama_voucher_field_error)).toContainText('Maks. 99 karakter.');   
+    await expect(this.page.locator(this.nama_voucher_field_error)).toContainText('Maks. 40 karakter.');   
 }
 
 async verifySaveAsDraftButtonDisableWhenOnlineShopAndVoucherNameIsEmpty() {
