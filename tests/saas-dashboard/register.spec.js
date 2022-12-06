@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     registerPage.goToRegisterPage();
 });
 
-test('User success register with phone number data ( tags: @melaka-register @melaka-parallel )', async ({page})=>
+test('User success register with phone number data ( tags: @melaka-register @melaka-parallel @melaka-regression)', async ({page})=>
 {
     await registerPage.registerNewUserToSAASDashboard(new_user1);
     await homePage.verifyAvatar(await new_user1.name);
@@ -27,13 +27,13 @@ test('User success register with phone number data ( tags: @melaka-register @mel
     await homePage.verifyAvatar(await new_user1.name);
 });
 
-test('User success register without phone number data ( tags: @melaka-register @melaka-parallel )', async ({page})=>
+test('User success register without phone number data ( tags: @melaka-register @melaka-parallel @melaka-regression)', async ({page})=>
 {
     await registerPage.registerNewUserToSAASDashboard(new_user2);
     await homePage.verifyAvatar(await new_user2.name);
 });
 
-test('Form register validation ( tags: @melaka-register @melaka-parallel @melaka-production-onb)', async ({page})=>
+test('Form register validation ( tags: @melaka-register @melaka-parallel @melaka-production-onb @melaka-regression)', async ({page})=>
 {
     await registerPage.failedToAddRegisteredEmail(new_user1);
     await registerPage.validateRegisterFormWithEmptyText();

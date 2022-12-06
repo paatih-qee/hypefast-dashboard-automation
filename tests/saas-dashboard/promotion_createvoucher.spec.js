@@ -75,7 +75,7 @@ test('Voucher - Create new shop voucher with discount by percentage and no limit
     // Input basic info and click lanjutkan button on basic info page
     await voucherBasicInfoPage.createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
-    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data); 
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page

@@ -79,7 +79,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-landing-page --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-landing-page --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -196,6 +196,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  # SAAS / Melaka Dashboard - Regression
+  - step: &e2e-test-saas-dashboard-regression
+      name: 'E2E Test Melaka Dashboard - Regression'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-regression --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 
 pipelines:
   default:
@@ -241,7 +253,11 @@ pipelines:
       - parallel:
         - step: *e2e-production-landing
         - step: *e2e-production-user-onboarding
-
+    melaka-regression-automation-test:
+      - step: *install-dependencies
+      - parallel:
+        - step: *e2e-test-saas-landing-page-desktop
+        - step: *e2e-test-saas-dashboard-regression
 definitions:
   caches:
     npm: $HOME/.npm

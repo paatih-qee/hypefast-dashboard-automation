@@ -12,7 +12,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test.skip('(-) Success to Add Shopee Connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test.skip('(-) Success to Add Shopee Connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
@@ -25,7 +25,7 @@ test.skip('(-) Success to Add Shopee Connection ( tags: @melaka-mp-connection @m
     //await mpConnectionPage.verifyAddShopeeSuccess();
 });
 
-test.skip('(-) Failed add Shopee Connection because already used in another Connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test.skip('(-) Failed add Shopee Connection because already used in another Connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
@@ -37,7 +37,7 @@ test.skip('(-) Failed add Shopee Connection because already used in another Conn
     //await mpConnectionPage.verifyAddShopeeFailedAlreadyUsed();
 });
 
-test.skip('(-) Failed add Shopee Connection failed login ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test.skip('(-) Failed add Shopee Connection failed login ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
@@ -49,7 +49,7 @@ test.skip('(-) Failed add Shopee Connection failed login ( tags: @melaka-mp-conn
     //await mpConnectionPage.verifyAddShopeeFailed();
 });
 
-test('Add shopee - validate pop up add shopee( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test('Add shopee - validate pop up add shopee( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 

@@ -13,7 +13,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test('Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
@@ -26,7 +26,7 @@ test('Access marketplace connection from campaign when user have no marketplace 
     await mpConnectionPage.verifyNoMarketplaceConnected();
 });
 
-test('Access marketplace connection from campaign when user have 1 marketplace connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test('Access marketplace connection from campaign when user have 1 marketplace connection ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -35,7 +35,7 @@ test('Access marketplace connection from campaign when user have 1 marketplace c
     await promotionPage.verifyPopupNoAddMarketplaceConnection();
 });
 
-test('(X - Tooltip) Access marketplace connection from campaign when user unverified ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test('(X - Tooltip) Access marketplace connection from campaign when user unverified ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
 {
     const unverified_account = {email:'unverified@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(unverified_account.email, unverified_account.password);
@@ -43,17 +43,17 @@ test('(X - Tooltip) Access marketplace connection from campaign when user unveri
     await mpConnectionPage.verifyMarketplaceConnectedforUnverifiedUser();
 });
 
-test('Add marketplace connection when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test('Add marketplace connection when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    //await mpConnectionPage.verifyNoMarketplaceConnected();
+    await mpConnectionPage.verifyNoMarketplaceConnected();
     await mpConnectionPage.clickAddNewConnectionFromBody();
     await mpConnectionPage.verifyBothTokopediaAndShopeeOptionEnableToBeAdded();
 });
 
-test('Add marketplace connection when user only have shopee connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test('Add marketplace connection when user only have shopee connection ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -63,7 +63,7 @@ test('Add marketplace connection when user only have shopee connection ( tags: @
     await mpConnectionPage.verifyOnlyTokopediaOptionEnableToBeAdd();
 });
 
-test('Add marketplace connection when user only have tokopedia connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test.skip('Add marketplace connection when user only have tokopedia connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'saprul@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -73,7 +73,7 @@ test('Add marketplace connection when user only have tokopedia connection ( tags
     await mpConnectionPage.verifyOnlyShopeeOptionEnableToBeAdd();
 });
 
-test('Add marketplace connection when user have both shopee and tokopedia connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test('Add marketplace connection when user have both shopee and tokopedia connection ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
