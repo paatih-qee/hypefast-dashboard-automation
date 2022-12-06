@@ -28,7 +28,7 @@ test('Product Voucher - Create new product voucher and save to draft status from
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu
@@ -58,7 +58,7 @@ test('Shop Voucher - Create new shop voucher and save to draft status from revie
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu
@@ -86,7 +86,7 @@ test('Shop Voucher - Click Isi Informasi Promosi text link from preview page ( t
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -110,7 +110,7 @@ test('Product Voucher - Search product list based on product name on review page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu

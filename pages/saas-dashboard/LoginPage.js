@@ -40,6 +40,15 @@ async loginWithVerifiedAccountToSaaSDashboard() {
     await expect(this.page).toHaveURL(/.*\//);
 }
 
+async loginWithPromotionAccount() {
+    await this.page.click(this.email_text_field);
+    await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_EMAIL']);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']);
+    await this.page.click(this.login_button);
+    await expect(this.page).toHaveURL(/.*\//);
+}
+
 async loginWithUnverifiedAccountToSaaSDashboard() {
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']);
