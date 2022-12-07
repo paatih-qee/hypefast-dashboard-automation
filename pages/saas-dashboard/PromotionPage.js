@@ -34,15 +34,18 @@ constructor(page) {
     // promotion list
     this.promotion_list_marketplace_name_text = '[data-testid="promotion__text__promotion-list-mp-name"]';
     this.promotion_list_tipe_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-type"]>span';
+    this.promotion_list_tipe_multi_promosi_text = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[4]/div[3]/div[1]/div/button/div[1]/div/div/span[2]';
     // this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]';
     this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]>div>span';
-    // this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]';
-    this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]>span>span';
+    this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]';
+    //this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]>span>span';
     this.promotion_list_start_time_promosi_text = '[data-testid="promotion__text__promotion-list-start-time"]';
     this.promotion_list_end_time_promosi_text = '[data-testid="promotion__text__promotion-list-end-time"]';
     this.promotion_list_penjualan_dari_promosi_text = '[data-testid="promotion__text__promotion-list-sales-from-promotion"]';
     this.promotion_list_pengeluaran_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-expenses"]';
     this.promotion_list_lihat_detail_button = '[data-testid="promotion__button__promotion-list-see_detail"]';
+    this.promotion_list_lihat_detail_multi1 = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[4]/div[3]/div[1]/div/div/div[1]/div[1]/div[1]/div[2]/button';
+    this.promotion_list_lihat_detail_multi2 = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[4]/div[3]/div[1]/div/div/div[2]/div/div[1]/div[2]/button';
     this.promotion_list_dropdownMobileDrawer = '[data-testid="promotion__promotion_list_dropdownMobileDrawer__promotion-list"]';
     //this.promotion_list_dropdownMobileDrawer = '(//button[contains(@id, "headlessui-menu-button")])[2]';
     this.promotion_list_edit_dropdownItemProps = '[data-testid="promotion__promotion_list_dropdownItemProps__promotion-list-edit"]';
@@ -58,8 +61,9 @@ constructor(page) {
     this.next_page_arrow = '[data-testid="promotion__arrow__next-page"]';
     this.number_first_page_text = '[data-testid="promotion__text__number-first-page"]';
     this.number_last_page_text = '[data-testid="promotion__text__number-last-page"]';
-    this.jumlah_toko_online_text = '[data-testid="promotion__text__total-marketplace"]'
-    this.lanjutkan_draft_button = '[data-testid="promotion__button__continue-draft"]'
+    this.jumlah_toko_online_text = '[data-testid="promotion__text__total-marketplace"]';
+    this.jumlah_toko_online_expand = '[data-testid="promotion__text__total-marketplace"]~svg';
+    this.lanjutkan_draft_button = '[data-testid="promotion__button__continue-draft"]';
     // Popup delete promotion confirmation
     this.popup_header_hapus_promosi_text = '[data-testid="promotion-popup__text__delete-promotion-popup"]';
     this.popup_hapus_promosi_button = '[data-testid="promotion-popup__button__delete-promotion"]';
@@ -75,6 +79,7 @@ constructor(page) {
     this.default_notification_sync_product_content = '[data-testid="promotion__text__notification-bar-sync-product-content"]';
     this.notification_last_sync_product_text_info = '[data-testid="promotion__text__last-sync-product-info"]';
     this.no_data_information = 'text="Maaf, tidak ada hasil sesuai filter."';
+    this.no_data_information2 = 'text="Belum ada promosi."';
     this.popup_duplicate_promotion = '[data-testid="promotion-popup__text__copy-promotion-popup"]';
     this.duplicate_promotion_btn = '[data-testid="promotion-popup__button__copy-promotion"]';
     // popup end confirmation
@@ -113,7 +118,7 @@ async verifySinglePromotionData(promotion_data) {
     await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.promotion_list_marketplace_name_text).nth(0)).toHaveText(await promotion_data.marketplace_name);
     await expect(this.page.locator(this.promotion_list_tipe_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_type);
-    await expect(this.page.locator(this.promotion_list_nama_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.promotion_list_nama_promosi_text).nth(0)).toContainText(await promotion_data.promotion_name);
     await expect(this.page.locator(this.promotion_list_start_time_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_list_start_time+' - ');
     await expect(this.page.locator(this.promotion_list_end_time_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_list_end_time);
 }
@@ -147,10 +152,13 @@ async deleteSinglePromotion(promotion_name) {
     await this.page.click(this.popup_hapus_promosi_button);
     // Assert snackbar success delete
     // Assert that promotion gone from promotion list
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(3000);
     const noDataInformation = await this.page.locator(this.no_data_information).isVisible();
+    const noDataInformation2 = await this.page.locator(this.no_data_information2).isVisible();
     if (noDataInformation) {
         await expect(this.page.locator(this.no_data_information)).toBeVisible();
+    } else if (noDataInformation2) {
+        await expect(this.page.locator(this.no_data_information2)).toBeVisible();
     } else
         await expect(this.page.locator(this.promotion_list_nama_promosi_text).nth(0)).not.toHaveText(await promotion_name.promotion_name);
 }
@@ -218,20 +226,85 @@ async verifyPromotionDateUpdatedToCurrentDate() {
 async verifyMultiplePromotionData(promotion_data) {
     await this.page.waitForTimeout(3000);
     // Verify total marketplace
+    await this.page.locator(this.jumlah_toko_online_expand+">> nth=0").first().waitFor();
     await expect(this.page.locator(this.jumlah_toko_online_text+">> nth=0")).toHaveText('2 toko online');
-    await this.page.click(this.jumlah_toko_online_text+">> nth=0");
+    await this.page.click(this.jumlah_toko_online_expand+">> nth=0");
     // Verify data shopee
-    await expect(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0")).toHaveText(await promotion_data.marketplace_name[0]);
-    await expect(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_type);
+    //await expect(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0")).toHaveText(await promotion_data.marketplace_name[0]);
+    await expect(this.page.locator(this.promotion_list_tipe_multi_promosi_text+">> nth=0")).toContainText(await promotion_data.promotion_type);
     await expect(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_name);
-    await expect(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_start_time);
-    await expect(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_end_time);
+    await expect(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_list_start_time+' - ');
+    await expect(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_list_end_time);
     // Verify data tokopedia
-    await expect(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=1")).toHaveText(await promotion_data.marketplace_name[1]);
-    await expect(this.page.locator(this.promotion_list_tipe_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_type);
+    //await expect(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=1")).toHaveText(await promotion_data.marketplace_name[1]);
+    await expect(this.page.locator(this.promotion_list_tipe_multi_promosi_text+">> nth=0")).toContainText(await promotion_data.promotion_type);
     await expect(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_name);
-    await expect(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_start_time);
-    await expect(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_end_time);
+    await expect(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_list_start_time+' - ');
+    await expect(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_list_end_time);
+}
+
+async checkDetailTokpedMulti(){
+    const marketplaceName = await this.page.textContent(this.promotion_list_marketplace_name_text+">> nth=0");
+    if (marketplaceName == "Tokopedia"){
+        //await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0"); //testid not found
+        await this.page.click(this.promotion_list_lihat_detail_multi1);
+    }
+    else {
+        //await this.page.click(this.promotion_list_lihat_detail_button+">> nth=1"); //testid not found
+        await this.page.click(this.promotion_list_lihat_detail_multi2);
+    }
+}
+
+async checkDetailShopeeMulti(){
+    const marketplaceName = await this.page.textContent(this.promotion_list_marketplace_name_text+">> nth=0");
+    if (marketplaceName == "Shopee"){
+        //await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0"); //testid not found
+        await this.page.click(this.promotion_list_lihat_detail_multi1);
+    }
+    else {
+        //await this.page.click(this.promotion_list_lihat_detail_button+">> nth=1"); //testid not found
+        await this.page.click(this.promotion_list_lihat_detail_multi2);
+    }
+}
+
+async deleteTokopediaFromMultiDiscount(){
+    const marketplaceName = await this.page.textContent(this.promotion_list_marketplace_name_text+">> nth=0");
+    if (marketplaceName == "Tokopedia"){
+        //delete tokopedia
+        await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+        await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
+        // Delete popup confirmation
+        await this.page.click(this.popup_hapus_promosi_button);
+        //expect sukses hapus
+    }
+    else {
+        //delete tokopedia
+        await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=1");
+        await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
+        // Delete popup confirmation
+        await this.page.click(this.popup_hapus_promosi_button);
+        //expect sukses hapus
+    }
+}
+
+async deleteShopeeFromMultiDiscount(){
+    const marketplaceName = await this.page.textContent(this.promotion_list_marketplace_name_text+">> nth=0");
+    if (marketplaceName == "Shopee"){
+        //delete shopee
+        await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+        await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
+        // Delete popup confirmation
+        await this.page.click(this.popup_hapus_promosi_button);
+        //expect sukses hapus
+    }
+    else {
+        //delete shopee
+        await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=1");
+        await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
+        // Delete popup confirmation
+        await this.page.click(this.popup_hapus_promosi_button);
+        //expect sukses hapus
+    }
 }
 
 async deleteTokopediaFromMultiMarketplacePromotion(promotion_name) {
@@ -248,6 +321,20 @@ async deleteTokopediaFromMultiMarketplacePromotion(promotion_name) {
     // Assert marketplace
     const get_promotion_marketplace = await this.page(this.promotion_list_marketplace_name_text+">> nth=0");
     expect(get_promotion_marketplace+">> nth=0").toHaveText('Shopee');
+}
+
+async deleteTokopediaAndThenShopee(promotion_name) {
+    //delete tokopedia
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
+    // Delete popup confirmation
+    await this.page.click(this.popup_hapus_promosi_button);
+    await this.page.waitForTimeout(3000);
+    //delete shopee
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+    await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
+    // Delete popup confirmation
+    await this.page.click(this.popup_hapus_promosi_button);
 }
 
 async deleteShopeeFromMultiMarketplacePromotion(promotion_name) {
@@ -399,7 +486,8 @@ async filterBasedOnStatusAndverifyListPromotion(status) {
         await this.page.click(this.draft_status_chips);
     }
     // Assert promotion list after filter based on promotion status
-    await this.page.locator(this.promotion_list_status_promosi_text).first().waitFor();
+    //await this.page.locator(this.promotion_list_status_promosi_text).first().waitFor(); //ga bisa pake ini , karena untuk multi discount flacky
+    await this.page.waitForTimeout(3000);
     let promotion_list_total = await this.page.locator(this.promotion_list_status_promosi_text).count();
     for (let x = 0; x < promotion_list_total; x++)  {
         await expect(this.page.locator(this.promotion_list_status_promosi_text).nth(x)).toHaveText(status);

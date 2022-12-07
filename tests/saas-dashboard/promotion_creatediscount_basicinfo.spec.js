@@ -17,7 +17,7 @@ test.beforeEach(async({page}, testInfo)=>
     discountAddProductPage = saasDashboard.getDiscountAddProductPage();
 });
 
-test('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
 {
     //testdata
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -26,7 +26,7 @@ test('Discount - Create tokopedia discount and save to draft from basic info the
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -41,7 +41,7 @@ test('Discount - Create tokopedia discount and save to draft from basic info the
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -50,7 +50,7 @@ test('Discount - Create shopee discount and save to draft from basic info then v
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -65,7 +65,7 @@ test('Discount - Create shopee discount and save to draft from basic info then v
     await promotionPage.deleteSinglePromotion(promotion_data); 
 });
 
-test('Discount - Create tokped & shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create tokped & shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -74,7 +74,7 @@ test('Discount - Create tokped & shopee discount and save to draft from basic in
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -96,7 +96,7 @@ test('Discount - Create tokped & shopee discount and save to draft from basic in
     
 });
 
-test('Discount - Create tokopedia discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create tokopedia discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -105,7 +105,7 @@ test('Discount - Create tokopedia discount and click lanjutkan and save as draft
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -122,7 +122,7 @@ test('Discount - Create tokopedia discount and click lanjutkan and save as draft
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -131,7 +131,7 @@ test('Discount - Create shopee discount and click lanjutkan and save as draft fr
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -148,7 +148,7 @@ test('Discount - Create shopee discount and click lanjutkan and save as draft fr
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create tokped & shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - Create tokped & shopee discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -157,7 +157,7 @@ test('Discount - Create tokped & shopee discount and click lanjutkan and save as
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -175,7 +175,7 @@ test('Discount - Create tokped & shopee discount and click lanjutkan and save as
     
 });
 
-test('Discount - verify basic info page( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - verify basic info page( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
@@ -184,7 +184,7 @@ test('Discount - verify basic info page( tags: @melaka-create-discount-nontrx )'
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -197,7 +197,7 @@ test('Discount - verify basic info page( tags: @melaka-create-discount-nontrx )'
     await discountBasicInfoPage.validateOnlineShopSelection();
 });
 
-test('Discount - verify basic info progress bar after complete input basic info( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - verify basic info progress bar after complete input basic info( tags: @melaka-create-discount-nontrx , @melaka-regression , @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
@@ -206,7 +206,7 @@ test('Discount - verify basic info progress bar after complete input basic info(
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount 
@@ -217,7 +217,7 @@ test('Discount - verify basic info progress bar after complete input basic info(
     await discountAddProductPage.addProductBasicInfoProgressBar();
 });
 
-test('Discount - verify basic info validate save as draft with empty period ( tags: @melaka-create-discount-nontrx )', async ({page})=>
+test('Discount - verify basic info validate save as draft with empty period ( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'-', promotion_end_time:'-', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
@@ -226,7 +226,7 @@ test('Discount - verify basic info validate save as draft with empty period ( ta
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount 

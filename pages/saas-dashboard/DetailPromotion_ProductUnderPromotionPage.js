@@ -240,26 +240,24 @@ async verifyProductDicountInList(...products) {
     for (let x = 0; x < products.length; x++)  {
         let index = product_names.indexOf(await products[x].product_name);
         let total_varian = await products[x].product_variant;
-        console.log("total product variant "+total_varian);
-        console.log("total index "+index);
-        console.log("product length "+products.length);
-        console.log(await products[x].product_name);
-        if (total_varian == 0) {
+        if (total_varian == 1) {
             // verify product without varian
             await expect(this.page.locator(this.product_nama_txt).nth(index)).toContainText(await products[x].product_name);
             await expect(this.page.locator(this.product_sku_id_txt).nth(index)).toContainText(await products[x].product_sku);
-            await expect(this.page.locator(this.product_harga_awal_txt).nth(index)).toContainText(await products[x].product_price);
+            const createNormalPrice = await products[x].product_price.replace(/\D/g, "");
+            const detailNormalPrice = this.page.locator(this.product_harga_awal_txt).nth(index).textContent;
+            expect(await createNormalPrice).toContain(await detailNormalPrice.toString().replace(/\D/g, ""));
+            //await expect(this.page.locator(this.product_harga_awal_txt).nth(index)).toContainText(await products[x].product_price);
             await expect(this.page.locator(this.product_stok_sku_txt).nth(index)).toContainText(await products[x].product_stock);
-            await expect(this.page.locator(this.product_nominal_diskon_txt).nth(index)).toContainText(await products[x].product_nominal_discount);
-            await expect(this.page.locator(this.product_stok_promosi_txt).nth(index)).toContainText(await products[x].product_promotion_stock);
-            await expect(this.page.locator(this.product_batas_transaksi_txt).nth(index)).toContainText(await products[x].product_limit_transaction);
-            await expect(this.page.locator(this.product_status_toggle).nth(index)).toContainText(await products[x].product_status);
+            //await expect(this.page.locator(this.product_nominal_diskon_txt).nth(index)).toContainText(await products[x].product_nominal_discount); //not expanded
+            //await expect(this.page.locator(this.product_stok_promosi_txt).nth(index)).toContainText(await products[x].product_promotion_stock); // not expanded
+            //await expect(this.page.locator(this.product_batas_transaksi_txt).nth(index)).toContainText(await products[x].product_limit_transaction); //not expanded
         }
         else {
             // verify product
             await expect(this.page.locator(this.product_nama_txt).nth(index)).toContainText(await products[x].product_name);
             //await expect(this.page.locator(this.product_sku_id_txt).nth(index)).toContainText(await products[x].product_sku);
-            await expect(this.page.locator(this.product_harga_awal_txt).nth(index)).toContainText(await products[x].product_price);
+            //await expect(this.page.locator(this.product_harga_awal_txt).nth(index)).toContainText(await products[x].product_price);
             await expect(this.page.locator(this.product_stok_sku_txt).nth(index)).toContainText(await products[x].product_stock);
             await expect(this.page.locator(this.product_jumlah_varian_txt).nth(index)).toContainText('0/'+total_varian);
             // verify products variant

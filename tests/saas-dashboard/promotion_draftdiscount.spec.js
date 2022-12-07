@@ -32,7 +32,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -88,7 +88,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.only('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -100,7 +100,7 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -170,7 +170,7 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -241,7 +241,7 @@ test('Discount - Create discount Tokopedia - Continue Draft when product already
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -297,7 +297,7 @@ test('Discount - Create discount Tokopedia - Continue Draft when product already
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test.skip('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with same period date ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.only('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with same period date ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -312,7 +312,7 @@ test.skip('Discount - Create discount Shopee - Continue Draft when product alrea
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -331,11 +331,11 @@ test.skip('Discount - Create discount Shopee - Continue Draft when product alrea
     // complete add product and setup and click Lanjutkan
     await discountAddProductPage.completeAddProductShopeeThenLanjutkan(product1_updated,product2_updated);
     // complete the discount
-    await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1_updated,product2_updated);
+    await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data2, product1_updated,product2_updated);
     // Filter based on promotion status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
-    await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
+    //await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // validate discount Shopee 2 in promotion list
     await promotionPage.verifySinglePromotionData(promotion_data2);
     // Verify data in draft list
@@ -349,24 +349,22 @@ test.skip('Discount - Create discount Shopee - Continue Draft when product alrea
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     //validate add product shopee discount
     await discountAddProductPage.validateAddProductSingleMarketplace(product1, product2);
+    await discountAddProductPage.addProductClickLanjutkan();
     // complete the discount
-    await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1, product2);
-    // validate email for creation failed
-    // Verify data in draft list and validate data is moved to draft
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await discountPreviewPage.previewUnavailableProduct(promotion_data, product1, product2); //change flow due to saas-1392 & story saas-1373
     //delete draft promotion 1
     await promotionPage.deleteSinglePromotion(promotion_data);
     // filter data by status 
+    await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
-    await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
+    //await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     // Filter based on shopee online shop
-    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
+    //await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
     // verify data promotion2 in promotion list
     await promotionPage.verifySinglePromotionData(promotion_data2);
     // Delete promotion2
-    await promotionPage.deleteSinglePromotion(promotion_data);
+    await promotionPage.deleteSinglePromotion(promotion_data2);
 });
 
 test.skip('Discount - Create Multi discount - Continue Draft when product already used in another discount promotion with same period date ( tags: @melaka-create-discount-trx )', async ({page})=>
@@ -388,7 +386,7 @@ test.skip('Discount - Create Multi discount - Continue Draft when product alread
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -462,7 +460,7 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -537,7 +535,7 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test.skip('Discount - Create discount Shopee partial success-failed - Continue Draft when product already used in another discount, shopee promotion will be declared as failed ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.only('Discount - Create discount Shopee partial success-failed - Continue Draft when product already used in another discount, shopee promotion will be declared as failed ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -553,7 +551,7 @@ test.skip('Discount - Create discount Shopee partial success-failed - Continue D
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -638,7 +636,7 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
@@ -721,7 +719,7 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     await promotionPage.deleteSinglePromotion();
 });
 
-test.skip('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with diffent period period date ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.only('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with diffent period period date ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -737,7 +735,7 @@ test.skip('Discount - Create discount Shopee - Continue Draft when product alrea
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page

@@ -79,10 +79,10 @@ async previewCompleteTokopediaDiscount(promotion_data, product1, product2) {
 async previewUnavailableProduct(product1,product2){
     await this.page.waitForTimeout(3000);
     //await expect(this.page.locator(this.preview_page_snackbar)).toHaveText('Oops! 2 produk telah otomatis terhapus dari daftar promosi karena tidak tersedia.'); //Error saas-
-    await this.page.fill(this.keyword_search_field,await product1.product_name);
+    //await this.page.fill(this.keyword_search_field,await product1.product_name);
     await this.page.waitForTimeout(3000);
     //await expect(this.page.locator(this.empty_product_list_txt)).toHaveText("Product not found"); // Error saas-855
-    await this.page.fill(this.keyword_search_field,await product2.product_name);
+    //await this.page.fill(this.keyword_search_field,await product2.product_name);
     await this.page.waitForTimeout(3000);
     //await expect(this.page.locator(this.empty_product_list_txt)).toHaveText("Product not found");  // Error saas-855
 
@@ -232,7 +232,7 @@ async validatePreviewProductList(product1, product2){
     await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(await product1.product_name);
     const previewSku1 = await this.page.textContent(this.expanded_sku_txt);
-    expect(await previewSku1.replace(" ", '')).toEqual(await product1.product_sku);
+    expect(await previewSku1.replace(" ", '')).toContain(await product1.product_sku);
     await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(await product1.product_stock);
     const previewProductPrice1 = await this.page.textContent(this.expanded_harga_awal_txt);
     expect(await previewProductPrice1.replace("IDR", '').replace(".",'')).toContain(await product1.product_price);
@@ -242,7 +242,7 @@ async validatePreviewProductList(product1, product2){
     await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(await product2.product_name);
     const previewSku2 = await this.page.textContent(this.expanded_sku_txt);
-    expect(await previewSku2.replace(" ", '')).toEqual(await product2.product_sku);
+    expect(await previewSku2.replace(" ", '')).toContain(await product2.product_sku);
     await expect(this.page.locator(this.expanded_stok_txt)).toHaveText(await product2.product_stock);
     const previewProductPrice2 = await this.page.textContent(this.expanded_harga_awal_txt);
     expect(await previewProductPrice2.replace("IDR", '').replace(".",'')).toContain(await product2.product_price);
