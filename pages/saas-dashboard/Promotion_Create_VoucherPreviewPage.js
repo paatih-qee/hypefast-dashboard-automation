@@ -64,7 +64,6 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDisco
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
-    await this.page.locator(this.popup_kembali_ke_daftar_promosi_button).first().waitFor();
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
 }
 
