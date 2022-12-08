@@ -1,0 +1,57 @@
+const { expect } = require("@playwright/test");
+
+class MarketplaceConnectionAPI
+{
+
+constructor(apiContext)
+{
+    this.apiContext = apiContext;
+}
+
+async getMarketplaceConnection(cookies){
+    let endpoint = '/marketplace-connections';
+    let response = await this.apiContext.get(process.env.MARKETPLACE_CONNECTION_API_BASE_URL + endpoint, {
+        headers: {
+            'Content-type':'application/json',
+            'Accept':'application/json',
+            'Cookie':cookies
+        }
+    });
+    let apiResponse =  await response.json();
+    console.log('response: '+ JSON.stringify(apiResponse));
+    expect(response.status()).toEqual(200);
+    expect(apiResponse.message).toEqual('Get marketplace connection list success!');
+
+    return apiResponse
+}
+
+async assertMarketplaceConnectionList(apiResponse){
+    // assertion data type
+    expect(typeof apiResponse.data[0].id).toEqual(typeof Number());
+    expect(typeof apiResponse.data[0].channel).toEqual(typeof String());
+    expect(typeof apiResponse.data[0].shop_id).toEqual(typeof String());
+    expect(typeof apiResponse.data[0].shop_name).toEqual(typeof String());
+    expect(typeof apiResponse.data[0].shop_url).toEqual(typeof String());
+    expect(typeof apiResponse.data[0].status).toEqual(typeof String());
+    expect(typeof apiResponse.data[0].is_notify).toEqual(typeof Boolean());
+}
+
+async assertConnectedtoMarketplace(apiResponse,shop_details){
+    let  index = -1;
+    const state = apiResponse.data.map(function(o) { return o.status; });
+    const indexes = state.reduce((r, n, i) => { n === 'connected' && r.push(i); return r;}, []);
+    for (var i=0; i<indexes.length;i++){
+        if ( apiResponse.data[indexes[i]].channel == shop_details.channel ) {
+            index = indexes[i];
+            break;
+        }
+    }
+    console.log(apiResponse.data[index]);
+    expect(apiResponse.data[index].channel).toEqual(await shop_details.channel);
+    expect(apiResponse.data[index].shop_id).toEqual(await shop_details.shop_id);
+    expect(apiResponse.data[index].shop_name).toEqual(await shop_details.shop_name);
+    expect(apiResponse.data[index].shop_url).toEqual(await shop_details.shop_url);
+    expect(apiResponse.data[index].status).toEqual(await shop_details.status);
+}
+}
+module.exports = {MarketplaceConnectionAPI};

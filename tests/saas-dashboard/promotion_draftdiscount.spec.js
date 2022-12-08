@@ -88,7 +88,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test.only('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -285,7 +285,7 @@ test('Discount - Create discount Tokopedia - Continue Draft when product already
     await promotionPage.verifySinglePromotionData(promotion_data);
     //delete draft promotion 1
     await promotionPage.deleteSinglePromotion(promotion_data);
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     //await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -354,7 +354,7 @@ test('Discount - Create discount Shopee - Continue Draft when product already us
     await discountPreviewPage.previewUnavailableProduct(promotion_data, product1, product2); //change flow due to saas-1392 & story saas-1373
     //delete draft promotion 1
     await promotionPage.deleteSinglePromotion(promotion_data);
-    // filter data by status 
+    // filter data by status
     await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
@@ -515,7 +515,7 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     await detailPromoProduct.verifyProductFailed(product1, total_failed_product, total_product);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -523,7 +523,7 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tokopedia');
     //delete tokopedia discount promotion 1
     await promotionPage.deleteSinglePromotion(promotion_data);
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -599,7 +599,7 @@ test('Discount - Create discount Shopee partial success-failed - Continue Draft 
     await promotionPage.verifySinglePromotionData(promotion_data);
     //delete draft promotion 1 shopee
     await promotionPage.deleteSinglePromotion(promotion_data);
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -693,7 +693,7 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     await detailPromoProduct.verifyProductFailed(product1_tokped, total_failed_product, total_product);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -774,7 +774,7 @@ test('Discount - Create discount Shopee - Continue Draft when product already us
     await discountAddProductPage.validateAddProductSingleMarketplace(product1, product2);
     // complete the discount
     await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1, product2);
-    // validate email for shopee creation success 
+    // validate email for shopee creation success
     await mailtrapPage.verifyPromotionCreation(subject_email, promotion_data, creation_status);
     // Verify data in promotion list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
@@ -788,7 +788,7 @@ test('Discount - Create discount Shopee - Continue Draft when product already us
     await detailPromoProduct.verifyProductDicountInList(product1,product2);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
@@ -796,7 +796,7 @@ test('Discount - Create discount Shopee - Continue Draft when product already us
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
     //delete discount promotion 1 shopee
     await promotionPage.deleteSinglePromotion(promotion_data);
-    // filter data by status 
+    // filter data by status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');

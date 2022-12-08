@@ -1,7 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const {SaasAPIBase} = require('./../../utils/api/SaasAPIBase');
-const {AdminEventManagementAPI} = require('../../utils/api-event-management/AdminEventsManagementAPI');
+const {AdminEventManagementAPI} = require('../../utils/api/api-event-management/admin_events_management');
 const randomizer = require('../../helper/randomizer_user_saas');
 let cookies;
 
