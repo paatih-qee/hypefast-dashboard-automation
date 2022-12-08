@@ -297,7 +297,7 @@ test('Discount - Create discount Tokopedia - Continue Draft when product already
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test.only('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with same period date ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with same period date ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -535,7 +535,7 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test.only('Discount - Create discount Shopee partial success-failed - Continue Draft when product already used in another discount, shopee promotion will be declared as failed ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create discount Shopee partial success-failed - Continue Draft when product already used in another discount, shopee promotion will be declared as failed ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -719,7 +719,7 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     await promotionPage.deleteSinglePromotion();
 });
 
-test.only('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with diffent period period date ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with diffent period period date ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
