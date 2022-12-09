@@ -69,9 +69,9 @@ async validateRegisterFormWithEmptyText() {
     await expect(this.page.locator(this.nama_error_message)).toHaveAttribute('class', /text-red-R700/);
     await expect(this.page.locator(this.email_error_message)).toContainText('Wajib diisi.');
     await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText('Wajib Diisi.');
+    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText('Wajib diisi.');
     await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Wajib Diisi.');
+    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Wajib diisi.');
     await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 

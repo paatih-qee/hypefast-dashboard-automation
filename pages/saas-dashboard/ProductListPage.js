@@ -273,6 +273,7 @@ async validateProductFound(){
 async validateNoMarketplaceConnection(){
     await this.validateNoProductData();
     await expect(this.page.locator(this.toko_online_tersinkronisasi_text)).toHaveText('Toko Online Tersinkronisasi (0):');
+    await expect(this.page.locator(this.terapkan_button)).toBeDisabled();
 }
 
 async validateNoProductData(){

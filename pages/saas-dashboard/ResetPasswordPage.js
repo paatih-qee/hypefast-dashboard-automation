@@ -40,9 +40,9 @@ async validateResetPasswordForm() {
     // #1
     // validate empty form
     await newPage.click(this.ubah_kata_sandi_button);
-    await expect(newPage.locator(this.kata_sandi_error_message)).toContainText("Wajib Diisi.");
+    await expect(newPage.locator(this.kata_sandi_error_message)).toContainText("Wajib diisi.");
     await expect(newPage.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(newPage.locator(this.konfirmasi_kata_sandi_error_message)).toContainText("Wajib Diisi.");
+    await expect(newPage.locator(this.konfirmasi_kata_sandi_error_message)).toContainText("Wajib diisi.");
     await expect(newPage.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
     // #2
     // validate wrong format

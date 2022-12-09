@@ -171,7 +171,7 @@ test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demograp
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Filter data by date range ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Filter data by date range ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
     // Test data
     // Need to fill the data
@@ -206,7 +206,7 @@ test('Customer Infographic - Filter data by date range ( tags: @melaka-demograph
     await customerInfographicPage.verifyFooterData();
 });
 
-test('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+test.skip('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 {
    // Test data
    // Need to fill the data

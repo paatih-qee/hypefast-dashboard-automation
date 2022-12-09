@@ -170,12 +170,6 @@ test('Filter by marketplace when no marketplace connected ( tags: @melaka-produc
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToProductList();
     await productListPage.validateNoMarketplaceConnection();
-    await productListPage.filterByMarketplace('semua');
-    await productListPage.validateProductNotFound();
-    await productListPage.filterByMarketplace('shopee');
-    await productListPage.validateProductNotFound();
-    await productListPage.filterByMarketplace('tokopedia');
-    await productListPage.validateProductNotFound();
 });
 
 test('Search and Filter by marketplace when already connected to shopee only ( tags: @melaka-products @melaka-parallel @melaka-regression)', async ({page})=>
@@ -240,12 +234,6 @@ test('Filter by product stock ( tags: @melaka-products @melaka-parallel @melaka-
     await productListPage.filterByInvalidStockRange(min_stock, max_stock);
 });
 
-test('Go to product list page with unverified user ( tags: @melaka-products @melaka-parallel @melaka-regression)', async ({page})=>
-{
-    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
-    await homePage.validateUnverifiedUserAccess();
-});
-
 test('Sync product data when already connected to shopee and tokopedia ( tags: @melaka-products @melaka-parallel @melaka-regression)', async ({page})=>
 {
     test.slow();
@@ -256,6 +244,12 @@ test('Sync product data when already connected to shopee and tokopedia ( tags: @
     await productListPage.clickSyncronizeProductDataLink();
     await productListPage.validateSyncProductInProgress();
     await productListPage.validateSyncProductFinished();
+});
+
+test('Go to product list page with unverified user ( tags: @melaka-products @melaka-parallel @melaka-regression)', async ({page})=>
+{
+    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    await homePage.validateUnverifiedUserAccess();
 });
 
 test('Validate last sync notification on Promotion List less than 1 hour ago ( tags: @melaka-products @melaka-parallel @melaka-regression)', async ({page})=>

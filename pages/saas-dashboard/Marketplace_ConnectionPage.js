@@ -112,8 +112,8 @@ async verifyMarketplaceNotConnected(marketplace_name){
         // verify marketplace connection list title
         await expect(total_list).toBeLessThanOrEqual(1);
         await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
-        await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText('1 toko online sudah terkoneksi.');
-        await expect(this.page.locator(this.marketplace_connection_list_toko_online)).toHaveText(name);
+        await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText('1 toko online sudah terkoneksi');
+        await expect(this.page.locator(this.marketplace_connection_list_toko_online)).toHaveText(name, {ignoreCase: true});
 
     } else {
         await this.verifyNoMarketplaceConnected();
@@ -201,7 +201,7 @@ async verifyTokopediaStatusInProcess(shop_name,url){
     let index = marketplaces.indexOf('Tokopedia');
     // verify marketplace connection list title
     await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
-    await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi.');
+    await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi');
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionListHeader();
     // verify tokopedia in process
