@@ -44,7 +44,7 @@ test('POST - Generate Shopee Redirect URL (tags : @api @api-get @mc-api)', async
     await api.assertInvalidPTypeShopeeRedirectURL(response);
 });
 
-test.only('GET - Validate Tokopedia URL (tags : @api @api-get @mc-api)', async ({request})=>
+test('GET - Validate Tokopedia URL (tags : @api @api-get @mc-api)', async ({request})=>
 {
     const email = 'saprul@mail.com';
     const password = 'Testingdev123!';
