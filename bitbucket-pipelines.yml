@@ -208,6 +208,29 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  # SAAS / Melaka Dashboard - Smoke Test
+  - step: &e2e-test-saas-dashboard-smoke-test-single-worker
+      name: 'E2E Test Melaka Dashboard - Smoke Test Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-serial --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-multi-worker
+      name: 'E2E Test Melaka Dashboard - Smoke Test Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-parallel --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 
 pipelines:
   default:
@@ -258,6 +281,12 @@ pipelines:
       - parallel:
         - step: *e2e-test-saas-landing-page-desktop
         - step: *e2e-test-saas-dashboard-regression
+    melaka-smoke-test-automation-test:
+      - step: *install-dependencies
+      - parallel:
+        - step: *e2e-test-saas-landing-page-desktop
+        - step: *e2e-test-saas-dashboard-smoke-test-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-multi-worker
 definitions:
   caches:
     npm: $HOME/.npm

@@ -89,7 +89,7 @@ test.skip('Shopee Delete - Cant Delete Connection if have active promotion ( tag
     await promotionPage.deleteSinglePromotion()
 });
 
-test('Validate Delete process - cancel delete ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
+test('Validate Delete process - cancel delete ( tags: @melaka-mp-connection @melaka-serial @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};

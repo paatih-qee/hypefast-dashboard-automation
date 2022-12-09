@@ -31,7 +31,7 @@ test.skip('(-) Success to Add Tokopedia Connection ( tags: @melaka-jobs)', async
     // validate snackbar
 });
 
-test('Failed to Add Tokopedia Connection with Incorrect Value ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
+test('Failed to Add Tokopedia Connection with Incorrect Value ( tags: @melaka-mp-connection @melaka-serial @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
@@ -42,7 +42,7 @@ test('Failed to Add Tokopedia Connection with Incorrect Value ( tags: @melaka-mp
     await mpConnectionPage.addIncorrectURLTokopediaConnection();
 });
 
-test('Cancel to Add Tokopedia Connection ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
+test('Cancel to Add Tokopedia Connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
     const shop_url = 'sellerapi-saasstaging'
@@ -53,7 +53,7 @@ test('Cancel to Add Tokopedia Connection ( tags: @melaka-mp-connection @melaka-j
     await mpConnectionPage.cancelAddValidTokopediaConnection(shop_url);
 });
 
-test('Recheck Add Tokopedia Connection with Already Used Tokopedia Shop URL ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
+test('Recheck Add Tokopedia Connection with Already Used Tokopedia Shop URL ( tags: @melaka-mp-connection @melaka-serial @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
     const shop_url = 'sellerapi-saasstaging'
@@ -64,7 +64,7 @@ test('Recheck Add Tokopedia Connection with Already Used Tokopedia Shop URL ( ta
     await mpConnectionPage.addAndRecheckAlreadyUsedURLTokopediaConnection(shop_url);
 });
 
-test('Cancel Add Tokopedia Connection with Already Used Tokopedia Shop URL ( tags: @melaka-mp-connection @melaka-jobs @melaka-regression)', async ({page})=>
+test('Cancel Add Tokopedia Connection with Already Used Tokopedia Shop URL ( tags: @melaka-mp-connection @melaka-serial @melaka-regression)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
     const shop_url = 'sellerapi-saasstaging'

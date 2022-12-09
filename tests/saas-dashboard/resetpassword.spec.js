@@ -17,7 +17,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Failed Reset Password with Invalid Password ( tags: @melaka-reset-password @melaka-parallel @melaka-regression)', async ({page})=>
+test('Failed Reset Password with Invalid Password ( tags: @melaka-reset-password @melaka-parallel @melaka-regression @melaka-smoke-test-parallel)', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.inputEmailToResetPassword(email);
@@ -25,7 +25,7 @@ test('Failed Reset Password with Invalid Password ( tags: @melaka-reset-password
     await resetPasswordPage.validateResetPasswordForm();
 });
 
-test('Reset Password with Valid Password ( tags: @melaka-reset-password @melaka-parallel @melaka-regression)', async ({page})=>
+test('Reset Password with Valid Password ( tags: @melaka-reset-password @melaka-parallel @melaka-regression @melaka-smoke-test-parallel)', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.inputEmailToResetPassword(email);

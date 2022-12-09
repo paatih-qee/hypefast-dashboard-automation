@@ -35,7 +35,7 @@ test('Relogin with different account SAAS Dashboard ( tags: @melaka-login @melak
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME']);
 });
 
-test('Failed login to SAAS Dashboard ( tags: @melaka-login @melaka-parallel @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Failed login to SAAS Dashboard ( tags: @melaka-login @melaka-parallel @melaka-production-onb @melaka-regression @melaka-smoke-test-parallel)', async ({page})=>
 {
     await loginPage.failedLoginWithEmptyData();
     await loginPage.failedLoginWithInvalidData();

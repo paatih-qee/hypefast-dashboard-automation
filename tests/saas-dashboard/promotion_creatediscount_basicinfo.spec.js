@@ -35,7 +35,7 @@ test('Discount - Create tokopedia discount and save to draft from basic info the
     await discountBasicInfoPage.createTokpedThenDraft(promotion_data);
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify the data 
+    // Verify the data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
@@ -59,10 +59,10 @@ test('Discount - Create shopee discount and save to draft from basic info then v
     await discountBasicInfoPage.createShopeeThenDraft(promotion_data);
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify the data 
+    // Verify the data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion(promotion_data); 
+    await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
 test('Discount - Create tokped & shopee discount and save to draft from basic info then verify the data ( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
@@ -84,16 +84,16 @@ test('Discount - Create tokped & shopee discount and save to draft from basic in
     // search and select the promotion , and click lanjutkan draft
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     await promotionPage.clickLanjutkanDraft();
-    // Verify the data 
+    // Verify the data
     await discountBasicInfoPage.validateBasicInfoMulti(promotion_data); //error saas-1390
     // search the promotion on the list
     await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify the data 
+    // Verify the data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
-    
+
 });
 
 test('Discount - Create tokopedia discount and click lanjutkan and save as draft from add product page without add product( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
@@ -116,7 +116,7 @@ test('Discount - Create tokopedia discount and click lanjutkan and save as draft
     await discountAddProductPage.addProductClickDraft();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify the data 
+    // Verify the data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
@@ -142,7 +142,7 @@ test('Discount - Create shopee discount and click lanjutkan and save as draft fr
     await discountAddProductPage.addProductClickDraft();
     /// search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify the data 
+    // Verify the data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
@@ -152,7 +152,7 @@ test('Discount - Create tokped & shopee discount and click lanjutkan and save as
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
-    
+
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -168,14 +168,14 @@ test('Discount - Create tokped & shopee discount and click lanjutkan and save as
     await discountAddProductPage.addProductClickDraft();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // Verify the data 
+    // Verify the data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
-    
+
 });
 
-test('Discount - verify basic info page( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
+test('Discount - verify basic info page( tags: @melaka-create-discount-nontrx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
@@ -209,7 +209,7 @@ test('Discount - verify basic info progress bar after complete input basic info(
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
-    // Access to Create discount 
+    // Access to Create discount
     await promotionPage.createNewDiscount();
     // Create tokopedia discount and klik lanjutkan
     await discountBasicInfoPage.createTokpedThenLanjutkan(promotion_data);
@@ -217,7 +217,7 @@ test('Discount - verify basic info progress bar after complete input basic info(
     await discountAddProductPage.addProductBasicInfoProgressBar();
 });
 
-test('Discount - verify basic info validate save as draft with empty period ( tags: @melaka-create-discount-nontrx , @melaka-regression )', async ({page})=>
+test('Discount - verify basic info validate save as draft with empty period ( tags: @melaka-create-discount-nontrx @melaka-regression @melaka-smoke-test-serial )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'-', promotion_end_time:'-', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
@@ -229,7 +229,7 @@ test('Discount - verify basic info validate save as draft with empty period ( ta
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
-    // Access to Create discount 
+    // Access to Create discount
     await promotionPage.createNewDiscount();
     // complete basic info with empty period and click save as draft
     await discountBasicInfoPage.createBasicInfoEmptyPeriod(promotion_data);
@@ -242,14 +242,14 @@ test('Discount - verify basic info validate save as draft with empty period ( ta
     // search the promotion on the list
     await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    // delete draft 
+    // delete draft
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-//tambahan case untuk di validate lagi ke 
+//tambahan case untuk di validate lagi ke
 /*
     user create sampai kelar step 1, kemudian save as draft, open selected promotion "lanjutkan draft" and klik lanjutkan button without change anything. user in step 2.[state1]
-    
+
     user a open using same browser tab 2, and do click "lanjutkan draft" for same promotion, change some field and then click "lanjutkan" button, user in page 2[state2]
     [state2] user save as draft
 
@@ -261,7 +261,7 @@ test('Discount - verify basic info validate save as draft with empty period ( ta
 /*
     open 2 browser
     ..focus on tokped
-    
+
     [browser 1]create discount A from 10sept - 10 okt 2022 klik lanjutkan
     [browser 2]create discount B from 10sept - 10 okt 2022 klik lanjutkan
     [browser 1]select product ABC
@@ -271,7 +271,7 @@ test('Discount - verify basic info validate save as draft with empty period ( ta
     expected result? whic one failed?
 */
 
-/* 
+/*
     complete promotion creation until step 2
     klik lanjutkan
     idle in step 3

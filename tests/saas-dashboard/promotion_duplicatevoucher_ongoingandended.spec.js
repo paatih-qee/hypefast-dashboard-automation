@@ -53,7 +53,7 @@ test.beforeEach(async({page}, testInfo)=>
 });
 
 
-test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
+test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -179,7 +179,7 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
+test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -307,7 +307,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
+test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -474,7 +474,7 @@ test('Voucher Produk - Create new product voucher with discount by percentage fo
     await promotionPage.deleteSinglePromotion(scheduled_product_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Produk - Duplicate promotion product voucher with discount by percentage with status sedang berlangsung ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Produk - Duplicate promotion product voucher with discount by percentage with status sedang berlangsung ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -674,7 +674,7 @@ test('Voucher Produk - Promotion product voucher with discount fix amount with s
     await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
 });
 
-test('Voucher Produk - Duplicate Promotion product voucher with discount fix amount by percentage with status selesai ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Produk - Duplicate Promotion product voucher with discount fix amount by percentage with status selesai ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -729,7 +729,7 @@ test('Voucher Produk - Create new product voucher with coins cashback by percent
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data_duplicate_coinscashback_percentage);
     // Duplicate scheduled discount promotion - basic info
-    await promotionPage.clickDuplicatePromotion();    
+    await promotionPage.clickDuplicatePromotion();
     // Verify pre-filled data
     await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(product_voucher_data_duplicate_coinscashback_percentage);
     // Change from pre-filled to new data
@@ -762,7 +762,7 @@ test('Voucher Produk - Duplicate promotion product voucher with coins cashback b
     // Assert promotion list with ongoing status cant be delete (delete button not show)
     await promotionPage.verifyDeleteButtonNotVisible();
     // Duplicate scheduled discount promotion - basic info
-    await promotionPage.clickDuplicatePromotion();    
+    await promotionPage.clickDuplicatePromotion();
     // Verify pre-filled data
     await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(product_voucher_data_duplicate_coinscashback_percentage);
     // Change from pre-filled to new data
@@ -826,7 +826,7 @@ test('Voucher Produk - Duplicate Promotion product voucher with coins cashback b
     // Assert promotion list with ended status cant be delete (delete button not show)
     await promotionPage.verifyDeleteButtonNotVisible();
     // Duplicate scheduled discount promotion - basic info
-    await promotionPage.clickDuplicatePromotion();    
+    await promotionPage.clickDuplicatePromotion();
     // Verify pre-filled data
     await voucherBasicInfoPage.verifyDuplicatedPrefilledVoucherBasicInfo(product_voucher_data_duplicate_coinscashback_percentage);
     // Change from pre-filled to new data
