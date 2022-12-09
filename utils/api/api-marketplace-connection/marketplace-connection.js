@@ -53,5 +53,31 @@ async assertConnectedtoMarketplace(apiResponse,shop_details){
     expect(apiResponse.data[index].shop_url).toEqual(await shop_details.shop_url);
     expect(apiResponse.data[index].status).toEqual(await shop_details.status);
 }
+
+async getTokopediaURLValidation(cookies, url){
+    let endpoint = '/marketplace-connections/tokopedia/validation?tokopedia_url='+url;
+    let response = await this.apiContext.get(process.env.MARKETPLACE_CONNECTION_API_BASE_URL + endpoint, {
+        headers: {
+            'Content-type':'application/json',
+            'Accept':'application/json',
+            'Cookie':cookies
+        }
+    });
+    let apiResponse =  await response.json();
+    console.log('response: '+ JSON.stringify(apiResponse));
+
+    return apiResponse
+}
+
+async assertValidTokopediaURL(apiResponse){
+    expect(apiResponse.status_code).toEqual(200);
+    expect(apiResponse.message).toEqual('Valid tokopedia shop url!');
+}
+async assertTokopediaURLAlreadyUsed(apiResponse){
+    expect(apiResponse.status_code).toEqual(409);
+    expect(apiResponse.error_code).toEqual(1024);
+    expect(apiResponse.message).toEqual('error because duplicate record in database');
+}
+
 }
 module.exports = {MarketplaceConnectionAPI};
