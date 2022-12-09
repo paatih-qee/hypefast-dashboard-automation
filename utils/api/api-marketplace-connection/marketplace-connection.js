@@ -24,7 +24,6 @@ async getMarketplaceConnection(cookies){
 
     return apiResponse
 }
-
 async assertMarketplaceConnectionList(apiResponse){
     // assertion data type
     expect(typeof apiResponse.data[0].id).toEqual(typeof Number());
@@ -54,6 +53,43 @@ async assertConnectedtoMarketplace(apiResponse,shop_details){
     expect(apiResponse.data[index].status).toEqual(await shop_details.status);
 }
 
+async generateShopeeRedirectUL(cookies,auth_type){
+    let endpoint = '/marketplace-connections/shopee/redirect-url';
+    let response = await this.apiContext.post(process.env.MARKETPLACE_CONNECTION_API_BASE_URL + endpoint, {
+        headers: {
+            'Content-type':'application/json',
+            'Accept':'application/json',
+            'Cookie':cookies
+        },
+        data: {
+            'type': auth_type
+        }
+
+    });
+    let apiResponse =  await response.json();
+    console.log('response: '+ JSON.stringify(apiResponse));
+
+    return apiResponse
+}
+
+async assertValidRedirection(apiResponse,auth_type){
+    if (auth_type.includes('cancel')){
+        expect(apiResponse.data.url.includes('https://partner.shopeemobile.com//api/v2/shop/cancel_auth_partner?partner_id=2004764&timestamp=')).toBeTruthy();
+    } else {
+        expect(apiResponse.data.url.includes('https://partner.shopeemobile.com//api/v2/shop/auth_partner?partner_id=2004764&timestamp=')).toBeTruthy();
+    }
+    expect(apiResponse.status_code).toEqual(200);
+    expect(apiResponse.message).toEqual('success generate authorization link');
+    expect(apiResponse.data.url.includes('&sign=')).toBeTruthy();
+    expect(apiResponse.data.url.includes('redirect=https://dashboard.staging.hypefast.id/account/marketplace-connections')).toBeTruthy();
+}
+
+async assertInvalidPTypeShopeeRedirectURL(apiResponse){
+    expect(apiResponse.status_code).toEqual(400);
+    expect(apiResponse.message).toEqual('cannot accept requested parameter');
+    expect(apiResponse.error_code).toEqual(1001);
+}
+
 async getTokopediaURLValidation(cookies, url){
     let endpoint = '/marketplace-connections/tokopedia/validation?tokopedia_url='+url;
     let response = await this.apiContext.get(process.env.MARKETPLACE_CONNECTION_API_BASE_URL + endpoint, {
@@ -65,7 +101,6 @@ async getTokopediaURLValidation(cookies, url){
     });
     let apiResponse =  await response.json();
     console.log('response: '+ JSON.stringify(apiResponse));
-
     return apiResponse
 }
 
@@ -73,11 +108,11 @@ async assertValidTokopediaURL(apiResponse){
     expect(apiResponse.status_code).toEqual(200);
     expect(apiResponse.message).toEqual('Valid tokopedia shop url!');
 }
+
 async assertTokopediaURLAlreadyUsed(apiResponse){
     expect(apiResponse.status_code).toEqual(409);
     expect(apiResponse.error_code).toEqual(1024);
     expect(apiResponse.message).toEqual('error because duplicate record in database');
 }
-
 }
 module.exports = {MarketplaceConnectionAPI};

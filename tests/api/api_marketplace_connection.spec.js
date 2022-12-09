@@ -9,8 +9,8 @@ test.beforeAll(async()=>
     apiContext = await request.newContext();
     login = new SaasAPIBase(apiContext);
     api = new MarketplaceConnectionAPI(apiContext);
-    let response = new Object();
     let cookies = new Object();
+    let response = new Object();
 });
 
 test('GET - User Marketplace Connection (tags : @api @api-get @mc-api)', async ({request})=>
@@ -27,7 +27,24 @@ test('GET - User Marketplace Connection (tags : @api @api-get @mc-api)', async (
     await api.assertConnectedtoMarketplace(response, tokopedia);
 });
 
-test('GET - Validate Tokopedia URL (tags : @api @api-get @mc-api)', async ({request})=>
+test('POST - Generate Shopee Redirect URL (tags : @api @api-get @mc-api)', async ({request})=>
+{
+    const email = 'saprul@mail.com';
+    const password = 'Testingdev123!';
+    const auth_type = "authorization"
+    const cancel_auth_type = "cancel_authorization"
+    const wrong_type = "saprul_authorization"
+
+    cookies = await login.loginViaAPI(email,password);
+    response = await api.generateShopeeRedirectUL(cookies, auth_type);
+    await api.assertValidRedirection(response,auth_type);
+    response = await api.generateShopeeRedirectUL(cookies, cancel_auth_type);
+    await api.assertValidRedirection(response,cancel_auth_type);
+    response = await api.generateShopeeRedirectUL(cookies, wrong_type);
+    await api.assertInvalidPTypeShopeeRedirectURL(response);
+});
+
+test.only('GET - Validate Tokopedia URL (tags : @api @api-get @mc-api)', async ({request})=>
 {
     const email = 'saprul@mail.com';
     const password = 'Testingdev123!';
@@ -38,5 +55,5 @@ test('GET - Validate Tokopedia URL (tags : @api @api-get @mc-api)', async ({requ
     response = await api.getTokopediaURLValidation(cookies, used_tokopedia_url);
     await api.assertTokopediaURLAlreadyUsed(response);
     response = await api.getTokopediaURLValidation(cookies, tokopedia_url);
-    await api.assertValidTokopediaURL(response)
+    await api.assertValidTokopediaURL(response);
 });
