@@ -67,7 +67,28 @@ test('Voucher - Create new product voucher without add product ( tags: @melaka-c
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
 });
 
-test('Voucher - Create new product voucher with empty stock product selected ( tags: @melaka-create-voucher-non-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher - Validate choose product button disable when user still not choose product yet ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
+    // Add product in promotion
+    await voucherAddProductPage.verifyCreateProductVoucherWithoutAddProduct();
+    // Add product in promotion
+    await voucherAddProductPage.verifyChooseProductButtonOnThePopupDisable();
+});
+
+test('Voucher - Create new product voucher with empty stock product selected ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();

@@ -118,7 +118,9 @@ constructor(page) {
     // this.popup_setting_metric_card_ubah_metric_button = '[data-testid="main-dashboard-popup-change-metric__button__choose-and-update"]';
     this.popup_setting_metric_card_ubah_metric_button = 'text="Pilih dan Ubah"';
     this.kirim_link_verifikasi_email_notification_bar = '[data-testid="main-dashboard__text__notification-bar"]'
-    this.snackbar_success_update_metric = '[data-testid="main-dashboard__text__notification-bar-success-update"]'
+    this.snackbar_success_update_metric = '[data-testid="main-dashboard-ikhtisar__text__notification-bar-success-update"]';
+    this.snackbar_success_add_metric = '[data-testid="main-dashboard-ikhtisar__text__notification-bar-success-add"]';
+    this.snackbar_success_delete_metric = '[data-testid="main-dashboard-ikhtisar__text__notification-bar-success-delete"]';
 }
 
 async clickEditProfileMenu() {
@@ -258,10 +260,10 @@ async verifyDefaultGrafikMainDashboard() {
 async verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace() {
     // Assert Ikhtisar metrics default value
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
-    // await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('IDR -'); #https://hypefast-it.atlassian.net/browse/SAAS-1457
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('-');
     // Assert second section default
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
-    // await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('IDR -'); #https://hypefast-it.atlassian.net/browse/SAAS-1457
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('-');
     // Assert first grafik metrics section default
     await expect(this.page.locator(this.grafik_metric_dropdown+">> nth=0")).toHaveText('Pengeluaran Promosi');
     // await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (Rp)');  #https://hypefast-it.atlassian.net/browse/SAAS-1772
@@ -276,10 +278,10 @@ async verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace() {
 async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx() {
     // Assert Ikhtisar metrics default value
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
-    // await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('-'); #https://hypefast-it.atlassian.net/browse/SAAS-1457
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('-');
     // Assert second section default
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
-    // await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('-'); #https://hypefast-it.atlassian.net/browse/SAAS-1457
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('-');
     // Assert first grafik metrics section default
     await expect(this.page.locator(this.grafik_metric_dropdown+">> nth=0")).toHaveText('Pengeluaran Promosi');
     // await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (Rp)');  #https://hypefast-it.atlassian.net/browse/SAAS-1772
@@ -293,16 +295,16 @@ async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx()
 
 async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData() {
     // Set period date
-    await this.page.fill(this.waktu_mulai_datepicker, '2022-11-21');
-    await this.page.fill(this.waktu_berakhir_datepicker, '2022-11-23');
+    await this.page.fill(this.waktu_mulai_datepicker, '2022-11-07');
+    await this.page.fill(this.waktu_berakhir_datepicker, '2022-11-15');
     await this.clickTerapkanButton();
     // Assert Ikhtisar metrics default value
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('Rp 11.436.000');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('Rp 358.000');
     await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
     // Assert second section default
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('Rp 12.591.484');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('Rp 369.000');
     await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
     // Assert first grafik metrics section default
     await expect(this.page.locator(this.grafik_metric_dropdown+">> nth=0")).toHaveText('Pengeluaran Promosi');
@@ -408,6 +410,8 @@ async addIkhtisarMetrics() {
         await this.page.click(this.popup_change_metric_card_unset_title+`>> nth=${i}`);
     }
     await this.page.click(this.popup_setting_metric_card_tambahkan_metric_button);
+    // Verify success add metrics snackbar appeared
+    await expect(this.page.locator(this.snackbar_success_add_metric)).toBeVisible();
 }
 
 async metric() {
@@ -474,6 +478,7 @@ async deleteMetrics() {
     await this.page.click(this.metric_card_ikhtisar_action_button+">> nth=0");
     for (let i = 0; i < 4; i++)  {
         await this.page.click(this.metric_card_ikhtisar_action_hapus_metrik);
+        await expect(this.page.locator(this.snackbar_success_delete_metric)).toBeVisible();
     }
     // Verify total metrics after delete metrics is 2
     await this.page.locator(this.metric_card_ikhtisar_title).first().waitFor();

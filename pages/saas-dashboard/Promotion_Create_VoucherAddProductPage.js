@@ -16,8 +16,7 @@ constructor(page) {
     this.pratinjau_stepper = '[data-testid="create-promotion__text__promotion-progress__step-3"]';
     // Popup pilih produk
     this.popup_pilih_produk_header_text = '[data-testid="create-promotion-add-product-popup__text__header"]';
-    // this.popup_cari_nama_produk_field = '[data-testid="create-promotion-add-product-popup__field__search-product-name"]';
-    this.popup_cari_nama_produk_field = '//html/body/div[2]/div/div/div/div/div[2]/div[4]/div/input';
+    this.popup_cari_nama_produk_field = '[data-testid="create-promotion-add-product-popup__field__search-product-name"]';
     this.popup_pilih_semua_checkbox = '[data-testid="create-promotion-add-product-popup__checkbox__select-all"]';
     this.popup_produk_checkbox = '[data-testid="create-promotion-add-product-popup__checkbox__product"]';
     this.popup_produk_arrow = '[data-testid="create-promotion-add-product-popup__arrow__product"]';
@@ -26,8 +25,7 @@ constructor(page) {
     this.popup_harga_produk_txt = '[data-testid="create-promotion-add-product-popup__text__product-price"]';
     this.popup_jumlah_stok_txt = '[data-testid="create-promotion-add-product-popup__text__total-stock"]';
     this.popup_varian_txt = '[data-testid="create-promotion-add-product-popup__text__variant"]';
-    // this.popup_pilih_produk_btn = '[data-testid="create-promotion-add-product-popup__button__choose_product"]';
-    this.popup_pilih_produk_btn = '//html/body/div[2]/div/div/div/div/div[2]/div[7]/div/button[2]';
+    this.popup_pilih_produk_btn = '[data-testid="create-promotion-add-product-popup__button__choose_product"]';
     this.popup_batalkan_button = '[data-testid="create-promotion-add-product-popup__button__cancel"]';
     this.product_list_nama_produk_txt = '[data-testid="create-promotion-add-product__text__product-name-list"]';
     this.product_list_sku_number_txt = '[data-testid="create-promotion-add-product__text__sku-number-list"]';
@@ -115,6 +113,13 @@ async addProductInPromotionAndClickSaveasDraft(first_product_data, second_produc
 async verifyCreateProductVoucherWithoutAddProduct() {
     // Assert lanjutkan button should be disable
     await expect(this.page.locator(this.lanjutkan_btn)).toBeDisabled();
+}
+
+async verifyChooseProductButtonOnThePopupDisable() {
+    // Add product
+    await this.page.click(this.tambah_produk_button);
+    // Assert lanjutkan button should be disable
+    await expect(this.page.locator(this.popup_pilih_produk_btn)).toBeDisabled();
 }
 
 async verifyAddProductWithEmptyProductSelected() {

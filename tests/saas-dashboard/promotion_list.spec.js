@@ -15,9 +15,14 @@ test.beforeEach(async({page}, testInfo)=>
     voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
     voucherAddProductPage = saasDashboard.getVoucherAddProductPage();
     voucherPreviewPage = saasDashboard.getVoucherPreviewPage();
+    discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
+    discountAddProductPage = saasDashboard.getDiscountAddProductPage();
+    discountPreviewPage = saasDashboard.getDiscountPreviewPage();
+    detailPromoLaporan = saasDashboard.getDetailPromotionLaporan();
+    detailPromoProduct = saasDashboard.getDetailPromotionProduct();
 });
 
-test.skip('[Out of scope] Voucher - Search voucher based on promotion name, product name & SKU ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+/*test('[Out of scope] Voucher - Search voucher based on promotion name, product name & SKU ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Karena search nya dihapus
     // Go to login page from landing page
@@ -29,15 +34,15 @@ test.skip('[Out of scope] Voucher - Search voucher based on promotion name, prod
     await homePage.goToMyPromotionMenu();
     // Search voucher based on promotion name, product name & SKU
     // Verify search result
-});
+});*/
 
-test.skip('Voucher - Search voucher and discount based on promotion period, online shop, promotion type & promotion status( tags: @melaka-create-voucher-trx )', async ({page})=>
+test('Voucher - Search voucher and discount based on online shop & promotion type & promotion status( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
     const shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
-    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
-    const product1 = {product_name:'Produk A', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const discount_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
+    const product1 = {product_name:'Auto tokped 221001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto tokped 221002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // Create voucher
     // Go to login page from landing page
@@ -58,32 +63,33 @@ test.skip('Voucher - Search voucher and discount based on promotion period, onli
     // Create discount
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
-    await discountBasicInfoPage.createBasicInfoTokopediaForFilterValidate(promotion_data);
+    await discountBasicInfoPage.createTokpedThenLanjutkan(discount_data);
     // Complete add tokopedia with discount nominal and klik lanjutkan
     await discountAddProductPage.addProductTokopediaDiscountNominal(product1,product2);
     // verify popup and click lanjutkan & back to page view
-    await discountPreviewPage.previewCompleteTokopediaDiscount();
-    // Filter based on period date
-    await promotionPage.filterBasedOnPeriodTimeAndverifyListPromotion()
+    await discountPreviewPage.previewCompleteTokopediaDiscount(discount_data,product1,product2);
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(discount_data)
     // Filter promotion based on scheduled status and assert promotion list only scheduled status
-    await homePage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
-    // Filter based on shopee online shop
-    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
-    // Filter based on shop voucher promotion type
-    await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Voucher Toko');
-    // Delete discount promotion
-    await promotionPage.deleteSinglePromotion(shop_voucher_data);
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on shopee online shop
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tokopedia');
-    // Filter based on discount promotion type
+    // Filter based on shop voucher promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
+    // Delete discount promotion
+    await promotionPage.deleteSinglePromotion(discount_data);
+    // Reset filter
+    await promotionPage.clickResetButton();
+    // Filter based on shopee online shop
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
+    // Filter based on discount promotion type
+    await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Voucher Toko');
     // Delete voucher toko promotion
-    await promotionPage.deleteSinglePromotion(promotion_data);
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
-test.skip('Voucher - Default selected for Date Range is Last 30 Days ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Verify promotion list default filter ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Mau liat datepickernya dulu
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -91,11 +97,11 @@ test.skip('Voucher - Default selected for Date Range is Last 30 Days ( tags: @me
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
-    // verify default selected for Date Range is Last 30 Days
-    await promotionPage.verifyDefaultDateRange();
+    // verify default date range is empty
+    await promotionPage.verifyDefaultFilter();
 });
 
-test.skip('[Out of scope] Voucher - Max date range can be selected is 3 months ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+/*test.skip('[Out of scope] Voucher - Max date range can be selected is 3 months ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Menunggu datepicker
     // Go to login page from landing page
@@ -106,9 +112,9 @@ test.skip('[Out of scope] Voucher - Max date range can be selected is 3 months (
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Verify max date range can be selected is 3 months
-});
+});*/
 
-test.skip('[Out of scope] Voucher - Select start date is greater than end date ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+/*test.skip('[Out of scope] Voucher - Select start date is greater than end date ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Menunggu datepicker
     // Go to login page from landing page
@@ -119,22 +125,9 @@ test.skip('[Out of scope] Voucher - Select start date is greater than end date (
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select start date is greater than end date
-});
+});*/
 
-test.skip('[Out of scope] Voucher - Select start date is less than current time ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
-{
-    // Menunggu datepicker
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
-    // Select start date is less than current time
-});
-
-test.skip('Voucher - Click atur ulang filter ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Click atur ulang filter ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -143,23 +136,97 @@ test.skip('Voucher - Click atur ulang filter ( tags: @melaka-create-voucher-non-
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
-    // Update all default field value
+    // Change online shop
+    await promotionPage.filterBasedOnOnlineShop('Shopee')
     // Change online shop value from default to shopee
-    await promotionPage.filterBasedOnOnOnlineShop('Shopee');
+    await promotionPage.verifyFilterBasedOnOnlineShop('Shopee');
+    // Change promotion type
+    await promotionPage.filterBasedOnPromotionType('Voucher Toko')
     // Change promotion type value from default to voucher toko
-    await promotionPage.filterBasedOnPromotionType('Voucher Toko');
+    await promotionPage.verifyFilterBasedOnPromotionType('1 Terpilih');
     // Click atur ulang filter button and verify default field
     await promotionPage.clickResetButton();
+    // Click atur ulang filter button and verify default field
+    await promotionPage.clickApplyButton();
+    // Verify default filter
+    await promotionPage.verifyDefaultFilter();
 });
 
-test.skip('Voucher - Only promotion with draft and secheduled status can be deleted ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Only promotion with draft can be deleted ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Already covered in create voucher case delete voucher and delete draft
-    // Voucher - Create voucher toko and save to draft status from basic info page then verify the data
-    // Voucher - Create new shop voucher with discount by percentage and set amount for maximum discount price
+    // Test data
+    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Draft'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Create shop voucher and save to draft from basic info page
+    await voucherBasicInfoPage.createShopVoucherAndSavetoDraftStatus(shop_voucher_data);
+    // Filter draft promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Verify draft basic info voucher data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    // Verify duplicate button not visible
+    await promotionPage.verifyButtonNotVisible('Duplicate');
+    // Verify end button not visible
+    await promotionPage.verifyButtonNotVisible('End');
+    // Verify delete button is visible
+    await promotionPage.verifyButtonVisible('Delete');
+    // Delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data)
 });
 
-test.skip('Voucher - Only promotion with dijadwalkan status can be edited ( tags: @melaka-create-voucher-trx )', async ({page})=>
+test('Voucher - Only promotion with secheduled status can be deleted ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+{
+    // Test data
+    shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
+    // Filter dijadwalkan promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Verify draft basic info voucher data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    // Verify duplicate button not visible
+    await promotionPage.verifyButtonVisible('Duplicate');
+    // Verify end button not visible
+    await promotionPage.verifyButtonNotVisible('End');
+    // Verify delete button is visible
+    await promotionPage.verifyButtonVisible('Delete');
+    // Delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data);
+});
+
+/*test.skip('[Out of scope] Voucher - Only promotion with dijadwalkan status can be edited ( tags: @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
@@ -181,4 +248,4 @@ test.skip('Voucher - Only promotion with dijadwalkan status can be edited ( tags
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Delete voucher on promotion list page
     await promotionPage.editSinglePromotion();
-});
+});*/

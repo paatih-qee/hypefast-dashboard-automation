@@ -7,20 +7,22 @@ constructor(page) {
     this.page = page;
     this.daftar_promosi_header = '[data-testid="promotion__text__promotion-list-header"]';
     // filter
-    this.filter_button_mobile = '[data-testid="promotion__button__filter-mobile"]>svg:visible'
-    this.toko_online_dropdown = '[data-testid="promotion__dropdown__online-shop"] > button';
-    this.toko_online_semua_dropdownlist = '[data-testid="promotion__dropdown__online-shop"] > ul > li:nth-child(1) > div > svg';
-    this.toko_online_shopee_dropdown_list = '[data-testid="promotion__dropdown__online-shop"] > ul > li:nth-child(2) > div > svg';
-    this.toko_online_tokopedia_dropdown_list = '[data-testid="promotion__dropdown__online-shop"] > ul > li:nth-child(3) > div > svg';
-    this.tipe_promosi_dropdown = '[data-testid="promotion__dropdown__promotion-type"] > button';
-    this.tipe_promosi_semua_dropdownlist = '[data-testid="promotion__dropdown__promotion-type"] > ul > li:nth-child(1) > div > svg'
-    this.tipe_promosi_diskon_dropdownlist = '[data-testid="promotion__dropdown__promotion-type"] > ul > li:nth-child(4) > div > svg';
-    this.tipe_promosi_voucher_toko_dropdownlist = '[data-testid="promotion__dropdown__promotion-type"] > ul > li:nth-child(3) > div > svg';
-    this.tipe_promosi_voucher_produk_dropdownlist = '[data-testid="promotion__dropdown__promotion-type"] > ul > li:nth-child(2) > div > svg';
-    this.waktu_mulai_datepicker = '[data-testid="promotion__datepicker__start-time"]';
-    this.waktu_berakhir_datepicker = '[data-testid="promotion__datepicker__end-time"]';
+    this.filter_button_mobile = '[data-testid="promotion__button__filter-mobile"]'
+    this.toko_online_dropdown = '[data-testid="promotion__dropdown__online-shop"]';
+    this.toko_online_shopee_dropdown_list = '(//span[@class="flex items-center gap-2 text-he"])[2]';
+    this.toko_online_tokopedia_dropdown_list = '(//span[@class="flex items-center gap-2 text-he"])[3]';
+    this.tipe_promosi_dropdown = '[data-testid="promotion__dropdown__promotion-type"]';
+    this.tipe_promosi_diskon_dropdownlist = '(//span[@class="flex items-center gap-2 text-he"])[4]';
+    this.tipe_promosi_voucher_toko_dropdownlist = '(//span[@class="flex items-center gap-2 text-he"])[3]';
+    this.tipe_promosi_voucher_produk_dropdownlist = '(//span[@class="flex items-center gap-2 text-he"])[2]';
+    // this.waktu_mulai_datepicker = '[data-testid="promotion__datepicker__start-time"]';
+    // this.waktu_berakhir_datepicker = '[data-testid="promotion__datepicker__end-time"]';
+    this.waktu_mulai_datepicker = '//input[@type="date"]//ancestor::div[@class="relative"]//label//span';
+    this.waktu_berakhir_datepicker = '//input[@type="date"]//ancestor::div[@class="relative"]//label//span';
     this.atur_ulang_filter_base_button_text = '[data-testid="promotion__base_button_text__reset-filter"]';
     this.terapkan_button = '[data-testid="promotion__button__apply"]';
+    this.toko_online_dropdown_selected = '[data-testid="promotion__dropdown__online-shop"]>button>span:nth-child(1)'
+    this.tipe_promosi_dropdown_selected = '[data-testid="promotion__dropdown__promotion-type"]>button>span:nth-child(1)'
     // chips
     this.semua_status_chips = '[data-testid="promotion__chips__all-status"]';
     this.dijadwalkan_status_chips = '[data-testid="promotion__chips__scheduled-status"]';
@@ -197,24 +199,28 @@ async clickDuplicatePromotionNotAvailable() {
     await expect(this.page.locator(this.promotion_page_snackbar)).toHaveText('Duplikasi dapat dilakukan setelah periode promosi berakhir');
 }
 
-async verifyDeleteButtonNotVisible() {
+async verifyButtonVisible(action_button) {
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
-    await this.page.waitForTimeout(3000);
-    await expect(this.page.locator(this.promotion_list_delete_dropdownItemProps+">> nth=0")).not.toBeVisible();
-    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
-}
-
-async verifyDeleteButtonVisible() {
-    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
-    await this.page.waitForTimeout(3000);
-    await expect(this.page.locator(this.promotion_list_delete_dropdownItemProps+">> nth=0")).toBeVisible();
+    if (action_button == 'End'){
+        await expect(this.page.locator(this.promotion_list_ended_dropdownItemProps+">> nth=0")).toBeVisible();
+    } else if (action_button == 'Delete'){
+        await expect(this.page.locator(this.promotion_list_delete_dropdownItemProps+">> nth=0")).toBeVisible();
+    } else if (action_button == 'Duplicate'){
+        await expect(this.page.locator(this.promotion_list_duplicate_dropdownItemProps+">> nth=0")).toBeVisible();
+    }
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
 }
 
-async verifyEndButtonNotVisible() {
+async verifyButtonNotVisible(action_button) {
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
-    await this.page.waitForTimeout(3000);
-    await expect(this.page.locator(this.promotion_list_ended_dropdownItemProps+">> nth=0")).not.toBeVisible();
+    if (action_button == 'End'){
+        await expect(this.page.locator(this.promotion_list_ended_dropdownItemProps+">> nth=0")).not.toBeVisible();
+    } else if (action_button == 'Delete'){
+        await expect(this.page.locator(this.promotion_list_delete_dropdownItemProps+">> nth=0")).not.toBeVisible();
+    } else if (action_button == 'Duplicate'){
+        await expect(this.page.locator(this.promotion_list_duplicate_dropdownItemProps+">> nth=0")).not.toBeVisible();
+    }
+    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
 }
 
 async verifyPromotionDateUpdatedToCurrentDate() {
@@ -370,18 +376,22 @@ async clickResetButton() {
     await this.page.click(this.atur_ulang_filter_base_button_text);
     // Verify all value back to the default
     await this.page.waitForTimeout(3000);
-    await expect(this.page.locator(this.toko_online_dropdown)).toHaveText('Semua');
-    await expect(this.page.locator(this.tipe_promosi_dropdown)).toHaveText('Semua');
+    await this.verifyDefaultFilter();
 }
 
-async verifyDefaultDateRange() {
-    // Get date
-    const start_date = await this.setDate(0)
-    const end_date = await this.setDate(-30)
-    // Assert datepicker default value
-    await this.page.waitForTimeout(3000);
-    await expect(this.page.locator(this.waktu_mulai_datepicker)).toHaveText(start_date);
-    await expect(this.page.locator(this.waktu_berakhir_datepicker)).toHaveText(end_date);
+async clickApplyButton() {
+    // Click reset button
+    await this.page.click(this.terapkan_button);
+}
+
+async verifyDefaultFilter() {
+    // Default filter
+    await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Semua');
+    await expect(this.page.locator(this.tipe_promosi_dropdown_selected)).toHaveText('Semua');
+    await expect(this.page.locator(this.waktu_mulai_datepicker+">> nth=0")).toBeVisible();
+    await expect(this.page.locator(this.waktu_mulai_datepicker+">> nth=0")).toHaveText("Waktu Mulai");
+    await expect(this.page.locator(this.waktu_berakhir_datepicker+">> nth=1")).toBeVisible();
+    await expect(this.page.locator(this.waktu_berakhir_datepicker+">> nth=1")).toHaveText("Waktu Berakhir");
 }
 
 async filterBasedOnPeriodTimeAndverifyListPromotion() {
@@ -409,10 +419,8 @@ async filterBasedOnOnlineShopAndverifyListPromotion(online_shop) {
     await this.page.click(this.toko_online_dropdown);
     // Select online shop in dropdown list
     if (online_shop == 'Shopee') {
-        await this.page.click(this.toko_online_semua_dropdownlist);
         await this.page.click(this.toko_online_tokopedia_dropdown_list);
     } else if (online_shop == 'Tokopedia'){
-        await this.page.click(this.toko_online_semua_dropdownlist);
         await this.page.click(this.toko_online_shopee_dropdown_list);
     }
     // Click apply button
@@ -439,15 +447,12 @@ async filterBasedOnPromotionTypeAndverifyListPromotion(promotion_type) {
     // Click promotion type dropdown
     await this.page.click(this.tipe_promosi_dropdown);
     if (promotion_type == 'Diskon') {
-        await this.page.click(this.tipe_promosi_semua_dropdownlist);
         await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
         await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
     } else if (promotion_type == 'Voucher Toko'){
-        await this.page.click(this.tipe_promosi_semua_dropdownlist);
         await this.page.click(this.tipe_promosi_diskon_dropdownlist);
         await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
     } else if (promotion_type == 'Voucher Produk'){
-        await this.page.click(this.tipe_promosi_semua_dropdownlist);
         await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
         await this.page.click(this.tipe_promosi_diskon_dropdownlist);
     }
@@ -609,6 +614,74 @@ async validateLastSyncMoreThanOneDayAgo(){
     await expect(this.page.locator(this.notification_last_sync_product_text_info)).toContainText('hari')
     await expect(this.page.locator(this.notification_last_sync_product_text_info)).toContainText('jam yang lalu.')
 }
+
+async filterBasedOnOnlineShop(online_shop) {
+    await this.page.click(this.toko_online_dropdown);
+    if (online_shop == 'Shopee'){
+        await this.page.click(this.toko_online_tokopedia_dropdown_list);
+    } else if (online_shop == 'Tokopedia'){
+        await this.page.click(this.toko_online_shopee_dropdown_list);
+    }
+}
+
+async filterBasedOnPromotionType(promotion_type) {
+    await this.page.click(this.tipe_promosi_dropdown);
+    if (promotion_type == 'Voucher Toko'){
+        await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
+        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
+    } else if (promotion_type == 'Voucher Produk'){
+        await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
+        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
+    } else if (promotion_type == 'Diskon'){
+        await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
+        await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
+    } else if (promotion_type == 'Diskon & Voucher Toko'){
+        await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
+    } else if (promotion_type == 'Voucher Toko & Voucher Produk'){
+        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
+    } else if (promotion_type == 'Diskon & Voucher Produk'){
+        await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
+    }
+}
+
+async verifyFilterBasedOnOnlineShop(online_shop) {
+    await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText(online_shop);
+    await this.page.click(this.toko_online_dropdown);
+    if (online_shop == 'Shopee'){
+        expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
+    } else if (online_shop == 'Tokopedia'){
+        expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
+    } else {
+        expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
+        expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
+    }
+}
+
+async verifyFilterBasedOnPromotionType(promotion_type) {
+    await expect(this.page.locator(this.tipe_promosi_dropdown_selected)).toHaveText(promotion_type);
+    await this.page.click(this.tipe_promosi_dropdown);
+    if (promotion_type == 'Voucher Toko'){
+        expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
+    } else if (promotion_type == 'Voucher Produk'){
+        expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
+    } else if (promotion_type == 'Diskon'){
+        expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
+    } else if (promotion_type == 'Diskon & Voucher Toko'){
+        expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
+        expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
+    } else if (promotion_type == 'Diskon & Voucher Produk'){
+        expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
+        expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
+    } else if (promotion_type == 'Voucher Toko & Voucher Produk'){
+        expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
+        expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
+    } else {
+        expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
+        expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
+        expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
+    }
+}
+
 }
 
 module.exports = {PromotionPage};

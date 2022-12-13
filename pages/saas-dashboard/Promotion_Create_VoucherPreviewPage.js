@@ -331,7 +331,7 @@ async verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, fi
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type);
     // await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await product_voucher_data.reward_type); ##https://hypefast-it.atlassian.net/browse/SAAS-997
-    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText(await product_voucher_data.nominal_reward);
+    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText(await product_voucher_data.nominal_reward); 
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
