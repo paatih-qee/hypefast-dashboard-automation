@@ -102,7 +102,10 @@ async goToRegisterPageFromBanner() {
 
 async goToPelajariLebihLanjutPage() {
     await this.page.click(this.pelajari_lebih_lanjut_btn);
-    await expect(this.page).toHaveURL(/.*\/learn/);
+    await expect(this.page).toHaveURL(/.*\/help.melaka.app/);
+    await this.page.locator(this.melaka_help_center_title_page).isVisible();
+    await this.page.locator(this.melaka_help_center_title_page).first().waitFor();
+    await expect(this.page.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
 }
 
 async verifyTestimonialsSectionCard() {
@@ -116,32 +119,32 @@ async goToMulaiCeritamuPage() {
 
 async goToManajemenPromosiPage() {
     await this.page.click(this.manajemen_promosi_txt_link);
-    await expect(this.page).toHaveURL(/.*\/learn/);
+    await expect(this.page).toHaveURL(/.*\/#/);
 }
 
 async goToHubungkanTokoOnlinePage() {
     await this.page.click(this.hubungkan_toko_online_txt_link);
-    await expect(this.page).toHaveURL(/.*\/learn/);
+    await expect(this.page).toHaveURL(/.*\/#/);
 }
 
 async goToManajemenStokPage() {
     await this.page.click(this.manajemen_stok_txt_link);
-    await expect(this.page).toHaveURL(/.*\/learn/);
+    await expect(this.page).toHaveURL(/.*\/#/);
 }
 
 async goToEvaluasiKinerjaPage() {
     await this.page.click(this.evaluasi_kinerja_txt_link);
-    await expect(this.page).toHaveURL(/.*\/learn/);
+    await expect(this.page).toHaveURL(/.*\/#/);
 }
 
 async goToManajemenPesananPage() {
     await this.page.click(this.manajemen_pesanan_txt_link);
-    await expect(this.page).toHaveURL(/.*\/learn/);
+    await expect(this.page).toHaveURL(/.*\/#/);
 }
 
 async goToInteraksiPelangganPage() {
     await this.page.click(this.interaksi_pelanggan_txt_link);
-    await expect(this.page).toHaveURL(/.*\/learn/);
+    await expect(this.page).toHaveURL(/.*\/#/);
 }
 
 async goToHubungiKamiPage() {
