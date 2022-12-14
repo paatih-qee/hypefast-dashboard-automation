@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     detailPromoProduct = saasDashboard.getDetailPromotionProduct();
 });
 
-test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -86,9 +86,12 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await promotionPage.verifySinglePromotionData(promotion_data);
     //delete promotioon from the list
     await promotionPage.deleteSinglePromotion(promotion_data);
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.verifiedDraftDeleted(promotion_data);
+
 });
 
-test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -154,9 +157,11 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await promotionPage.verifySinglePromotionData(promotion_data); //Error Saas-1389
     //delete promotioon from the list
     await promotionPage.deleteSinglePromotion(promotion_data);
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.verifiedDraftDeleted(promotion_data);
 });
 
-test('Discount - Create Multi discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create Multi discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -196,7 +201,7 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     // Click Lanjutkan Button from basic info page
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // validate from add product page
-    await discountAddProductPage.validateAddProductMultiMarketplace();
+    await discountAddProductPage.validateAddProductMultiMarketplace(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
     // Click lanjutkan button from add product page
     await discountAddProductPage.addProductClickLanjutkan();
     // verify the data in preview page
@@ -205,7 +210,7 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     await discountPreviewPage.previewClickDraft();
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifyMultiplePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionData(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info multi marketplace
@@ -213,17 +218,19 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     // Click Lanjutkan Button from basic info page
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // validate from add product page
-    await discountAddProductPage.validateAddProductMultiMarketplace();
+    await discountAddProductPage.validateAddProductMultiMarketplace(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
     // Click lanjutkan button from add product page
     await discountAddProductPage.addProductClickLanjutkan();
     // complete the discount
     await discountPreviewPage.previewCompleteMultiDiscount(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // verify promotion detail for multi
+    await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.verifyMultiplePromotionData(promotion_data);
-    // delete tokped from list
-    await promotionPage.deleteTokopediaFromMultiMarketplacePromotion(promotion_data);
-    // delete the other marketplace from bundle
-    await promotionPage.deleteSinglePromotion(promotion_data);
+    await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
+    // verified no draft with same name left
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.verifiedDraftDeleted(promotion_data);
 });
 
 test('Discount - Create discount Tokopedia - Continue Draft when product already used in another discount promotion( tags: @melaka-create-discount-trx )', async ({page})=>

@@ -1084,7 +1084,7 @@ test('Discount - Create tokped & shopee single setting, then change with bulk se
     await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
 });
 
-test('Discount - Create tokopedia discount - non available product and validate email ( tags: @melaka-create-discount-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
+test('Discount - Create tokopedia discount - failed and validate email ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -1161,7 +1161,7 @@ test('Discount - Create tokopedia discount - non available product and validate 
     await promotionPage.deleteSinglePromotion(promotion_data2);
 });
 
-test('Discount - Create shopee discount - non available product and validate email ( tags: @melaka-create-discount-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
+test('Discount - Create shopee discount - failed and validate email ( tags: @melaka-create-discount-trx )', async ({page})=>
 {
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}
     const promotion_data2 = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}

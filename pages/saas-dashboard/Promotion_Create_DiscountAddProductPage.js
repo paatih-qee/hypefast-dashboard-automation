@@ -367,33 +367,57 @@ async validateAddProductMultiMarketplace(product1_tokped, product1_shopee, produ
     await this.page.waitForTimeout(3000);
     //expand tokopedia list
     await this.page.click(this.expand_icon+">> nth=0");
-    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(product1_tokped.product_name);
-    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveValue(product1_tokped.product_sku);
-    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=0")).toHaveValue(product1_tokped.product_price);
-    await expect(this.page.locator(this.expanded_stok_txt+">> nth=0")).toHaveValue(product1_tokped.product_stock);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveText(product1_tokped.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toContainText(product1_tokped.product_sku);
+    const hargarangetokped1 = await product1_tokped.product_price.replace(/\D/g, "");
+    const hargatokped1 = this.page.locator(this.expanded_harga_awal_txt+">> nth=0").textContent();
+    expect(await hargarangetokped1).toContain(await hargatokped1.toString().replace(/\D/g, ""));
+    const stockRangeTokped1 = await product1_tokped.product_stock;
+    const stockTokped1 = this.page.locator(this.expanded_stok_txt+">> nth=0").textContent();
+    expect(await stockRangeTokped1).toContain(await stockTokped1);
+    product1_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
+    product1_tokped.product_limit_transaction = await this.page.inputValue(this.expanded_batas_transaksi_field);
     await this.page.click(this.expand_icon+">> nth=0");
     //expand shopee list
     await this.page.click(this.expand_icon+">> nth=1");
-    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=1")).toHaveValue(product1_shopee.product_name);
-    await expect(this.page.locator(this.expanded_sku_txt+">> nth=1")).toHaveValue(product1_shopee_sku);
-    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=1")).toHaveValue(product1_shopee.product_price);
-    await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(product1_shopee.product_stock);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(product1_shopee.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toContainText(product1_shopee.product_sku);
+    const hargarangeshopee1 = await product1_shopee.product_price.replace(/\D/g, "");
+    const hargashopee1 = this.page.locator(this.expanded_harga_awal_txt).textContent();
+    expect(await hargarangeshopee1).toContain(await hargashopee1.toString().replace(/\D/g, ""));
+    const stockRangeShopee1 = await product1_shopee.product_stock;
+    const stockShopee1 = this.page.locator(this.expanded_stok_txt).textContent();
+    expect(await stockRangeShopee1).toContain(await stockShopee1);
+    product1_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
+    product1_shopee.product_limit_transaction = await this.page.inputValue(this.expanded_batas_transaksi_field);
     await this.page.click(this.expand_icon+">> nth=1");
     await this.page.fill(this.keyword_search_field, product2_tokped.product_name);
     await this.page.waitForTimeout(3000);
     //expand tokopedia list
     await this.page.click(this.expand_icon+">> nth=0");
-    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveValue(product2_tokped.product_name);
-    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toHaveValue(product2_tokped.product_sku);
-    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=0")).toHaveValue(product2_tokped.product_price);
-    await expect(this.page.locator(this.expanded_stok_txt+">> nth=0")).toHaveValue(product2_tokped.product_stock);
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveText(product2_tokped.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt+">> nth=0")).toContainText(product2_tokped.product_sku);
+    const hargarangetokped2 = await product2_tokped.product_price.replace(/\D/g, "");
+    const hargatokped2 = this.page.locator(this.expanded_harga_awal_txt+">> nth=0").textContent();
+    expect(await hargarangetokped2).toContain(await hargatokped2.toString().replace(/\D/g, ""));
+    const stockRangeTokped2 = await product2_tokped.product_stock;
+    const stockTokped2 = this.page.locator(this.expanded_stok_txt+">> nth=0").textContent();
+    expect(await stockRangeTokped2).toContain(await stockTokped2);
+    product2_tokped.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
+    product2_tokped.product_limit_transaction = await this.page.inputValue(this.expanded_batas_transaksi_field);
     await this.page.click(this.expand_icon+">> nth=0");
     //expand shopee list
     await this.page.click(this.expand_icon+">> nth=1");
-    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=1")).toHaveValue(product2_shopee.product_name);
-    await expect(this.page.locator(this.expanded_sku_txt+">> nth=1")).toHaveValue(product2_shopee.product_sku);
-    await expect(this.page.locator(this.expanded_harga_awal_txt+">> nth=1")).toHaveValue(product2_shopee.product_price);
-    await expect(this.page.locator(this.expanded_stok_txt+">> nth=1")).toHaveValue(product2_shopee.product_stock);
+    await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(product2_shopee.product_name);
+    await expect(this.page.locator(this.expanded_sku_txt)).toContainText(product2_shopee.product_sku);
+    const hargarangeshopee2 = await product2_shopee.product_price.replace(/\D/g, "");
+    const hargashopee2 = this.page.locator(this.expanded_harga_awal_txt).textContent();
+    expect(await hargarangeshopee2).toContain(await hargashopee2.toString().replace(/\D/g, ""));
+    const stockRangeShopee2 = await product2_shopee.product_stock;
+    const stockShopee2 = this.page.locator(this.expanded_stok_txt).textContent();
+    expect(await stockRangeShopee2).toContain(await stockShopee2);
+    product2_shopee.product_promotion_stock = await this.page.inputValue(this.expanded_stok_promosi_field);
+    product2_shopee.product_limit_transaction = await this.page.inputValue(this.expanded_batas_transaksi_field);
     await this.page.click(this.expand_icon+">> nth=1");
 }
 
