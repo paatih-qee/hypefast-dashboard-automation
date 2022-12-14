@@ -53,7 +53,7 @@ test.beforeEach(async({page}, testInfo)=>
 });
 
 
-test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -88,7 +88,7 @@ test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and 
     await promotionPage.deleteSinglePromotion(scheduled_shop_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with status sedang berlangsung( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with status sedang berlangsung( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -117,7 +117,7 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
     await promotionPage.deleteSinglePromotion(ongoing_shop_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Toko - Promotion shop voucher dicount fix amount with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Toko - Promotion shop voucher dicount fix amount with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -148,7 +148,7 @@ test('Voucher Toko - Promotion shop voucher dicount fix amount with sedang berla
     await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
 });
 
-test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with status selesai ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with status selesai ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -179,7 +179,7 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -214,7 +214,7 @@ test('Voucher Toko - Create new shop voucher with discount by percentage for dij
     await promotionPage.deleteSinglePromotion(scheduled_shop_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Toko - Duplicate promotion shop voucher with discount by percentage with status sedang berlangsung ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Toko - Duplicate promotion shop voucher with discount by percentage with status sedang berlangsung ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -245,7 +245,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
     await promotionPage.deleteSinglePromotion(ongoing_shop_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Toko - Promotion shop voucher with discount by percentage with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Toko - Promotion shop voucher with discount by percentage with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -276,7 +276,7 @@ test('Voucher Toko - Promotion shop voucher with discount by percentage with sed
     await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
 });
 
-test('Voucher Toko - Duplicate promotion shop voucher with discount by percentage with status selesai ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Toko - Duplicate promotion shop voucher with discount by percentage with status selesai ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -307,7 +307,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -342,7 +342,7 @@ test('Voucher Toko - Create new shop voucher with coins cashback by percentage f
     await promotionPage.deleteSinglePromotion(scheduled_shop_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by percentage with status sedang berlangsung ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by percentage with status sedang berlangsung ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -373,7 +373,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by per
     await promotionPage.deleteSinglePromotion(ongoing_shop_voucher_data_duplicate_coinscashback_percentage);
 });
 
-test('Voucher Toko - Promotion shop voucher with coins cashback by percentage with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Toko - Promotion shop voucher with coins cashback by percentage with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -404,7 +404,7 @@ test('Voucher Toko - Promotion shop voucher with coins cashback by percentage wi
     await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
 });
 
-test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by percentage with status selesai ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by percentage with status selesai ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -435,7 +435,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by per
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_data_duplicate_coinscashback_percentage);
 });
 
-test('Voucher Produk - Create new product voucher with discount by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
+test('Voucher Produk - Create new product voucher with discount by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -474,7 +474,7 @@ test('Voucher Produk - Create new product voucher with discount by percentage fo
     await promotionPage.deleteSinglePromotion(scheduled_product_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Produk - Duplicate promotion product voucher with discount by percentage with status sedang berlangsung ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher Produk - Duplicate promotion product voucher with discount by percentage with status sedang berlangsung ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -507,7 +507,7 @@ test('Voucher Produk - Duplicate promotion product voucher with discount by perc
     await promotionPage.deleteSinglePromotion(ongoing_product_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Produk - Promotion product voucher with discount by percentage with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Produk - Promotion product voucher with discount by percentage with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -538,7 +538,7 @@ test('Voucher Produk - Promotion product voucher with discount by percentage wit
     await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
 });
 
-test('Voucher Produk - Duplicate promotion product voucher with discount by percentage with status selesai ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Produk - Duplicate promotion product voucher with discount by percentage with status selesai ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -571,7 +571,7 @@ test('Voucher Produk - Duplicate promotion product voucher with discount by perc
     await promotionPage.deleteSinglePromotion(ended_product_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Produk - Create new product voucher with discount fix amount for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
+test('Voucher Produk - Create new product voucher with discount fix amount for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -610,7 +610,7 @@ test('Voucher Produk - Create new product voucher with discount fix amount for d
     await promotionPage.deleteSinglePromotion(scheduled_product_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Produk - Duplicate promotion product voucher with discount fix amount with status sedang berlangsung ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Produk - Duplicate promotion product voucher with discount fix amount with status sedang berlangsung ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -643,7 +643,7 @@ test('Voucher Produk - Duplicate promotion product voucher with discount fix amo
     await promotionPage.deleteSinglePromotion(ongoing_product_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Produk - Promotion product voucher with discount fix amount with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Produk - Promotion product voucher with discount fix amount with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -674,7 +674,7 @@ test('Voucher Produk - Promotion product voucher with discount fix amount with s
     await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
 });
 
-test('Voucher Produk - Duplicate Promotion product voucher with discount fix amount by percentage with status selesai ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher Produk - Duplicate Promotion product voucher with discount fix amount by percentage with status selesai ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -707,7 +707,7 @@ test('Voucher Produk - Duplicate Promotion product voucher with discount fix amo
     await promotionPage.deleteSinglePromotion(ended_product_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Produk - Create new product voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-create-voucher-trx @melaka-regression )', async ({page})=>
+test('Voucher Produk - Create new product voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -746,7 +746,7 @@ test('Voucher Produk - Create new product voucher with coins cashback by percent
     await promotionPage.deleteSinglePromotion(scheduled_product_voucher_data_duplicate_coinscashback_percentage);
 });
 
-test('Voucher Produk - Duplicate promotion product voucher with coins cashback by percentage with status sedang berlangsung ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Produk - Duplicate promotion product voucher with coins cashback by percentage with status sedang berlangsung ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -779,7 +779,7 @@ test('Voucher Produk - Duplicate promotion product voucher with coins cashback b
     await promotionPage.deleteSinglePromotion(ongoing_product_voucher_data_duplicate_coinscashback_percentage);
 });
 
-test('Voucher Produk - Promotion product voucher with coins cashback by percentage with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Produk - Promotion product voucher with coins cashback by percentage with sedang berlangsung & selesai status cant be deleted ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -810,7 +810,7 @@ test('Voucher Produk - Promotion product voucher with coins cashback by percenta
     await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
 });
 
-test('Voucher Produk - Duplicate Promotion product voucher with coins cashback by percentage with status selesai ( tags: @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
+test('Voucher Produk - Duplicate Promotion product voucher with coins cashback by percentage with status selesai ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();

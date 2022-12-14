@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
     voucherAddProductPage = saasDashboard.getVoucherAddProductPage();
 });
 
-test('Voucher - Create new product voucher and save to draft status from add product page then verify the data ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Create new product voucher and save to draft status from add product page then verify the data ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -46,7 +46,7 @@ test('Voucher - Create new product voucher and save to draft status from add pro
     await promotionPage.deleteSinglePromotion(product_voucher_data)
 });
 
-test('Voucher - Create new product voucher without add product ( tags: @melaka-create-voucher-non-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher - Create new product voucher without add product ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -67,7 +67,7 @@ test('Voucher - Create new product voucher without add product ( tags: @melaka-c
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
 });
 
-test('Voucher - Validate choose product button disable when user still not choose product yet ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Validate choose product button disable when user still not choose product yet ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -88,7 +88,7 @@ test('Voucher - Validate choose product button disable when user still not choos
     await voucherAddProductPage.verifyChooseProductButtonOnThePopupDisable();
 });
 
-test('Voucher - Create new product voucher with empty stock product selected ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Create new product voucher with empty stock product selected ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -107,7 +107,7 @@ test('Voucher - Create new product voucher with empty stock product selected ( t
     await voucherAddProductPage.verifyAddProductWithEmptyProductSelected();
 });
 
-test('Voucher - Verify add multiple product ( tags: @melaka-create-voucher-non-trx @melaka-regression )', async ({page})=>
+test('Voucher - Verify add multiple product ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -126,7 +126,7 @@ test('Voucher - Verify add multiple product ( tags: @melaka-create-voucher-non-t
     await voucherAddProductPage.addProductInPromotionAndVerifyProductlist(first_product_data, second_product_data);
 });
 
-test('Voucher - Verify delete product from list ( tags: @melaka-create-voucher-non-trx @melaka-regression )', async ({page})=>
+test('Voucher - Verify delete product from list ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -145,7 +145,7 @@ test('Voucher - Verify delete product from list ( tags: @melaka-create-voucher-n
     await voucherAddProductPage.deleteProductAndVerifyProductDeleted(first_product_data, second_product_data);
 });
 
-test('Product Voucher - Click Isi Informasi Promosi text link from tambahkan produk page ( tags: @melaka-create-voucher-non-trx @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
+test('Product Voucher - Click Isi Informasi Promosi text link from tambahkan produk page ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -166,7 +166,7 @@ test('Product Voucher - Click Isi Informasi Promosi text link from tambahkan pro
     await voucherBasicInfoPage.verifyPrefilledDataCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
 });
 
-test('Voucher - Search product list based on product name ( tags: @melaka-create-voucher-non-trx @melaka-regression )', async ({page})=>
+test('Voucher - Search product list based on product name ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();

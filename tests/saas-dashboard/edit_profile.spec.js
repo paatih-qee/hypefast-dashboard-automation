@@ -22,7 +22,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Edit Profile - User verify verified account on profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User verify verified account on profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -35,7 +35,7 @@ test('Edit Profile - User verify verified account on profile page ( tags: @melak
     await editProfilePage.verifyVerifiedAccount(verified_account_data);
 });
 
-test('Edit Profile - User verify unverified account on profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User verify unverified account on profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -48,7 +48,7 @@ test('Edit Profile - User verify unverified account on profile page ( tags: @mel
     await editProfilePage.verifyUnverifiedAccount(unverified_account_data);
 });
 
-test('Edit Profile - User successfully update new name & phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
+test('Edit Profile - User successfully update new name & phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
 {
     // Test data
     update_general_information_data_1 = {name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()};
@@ -66,7 +66,7 @@ test('Edit Profile - User successfully update new name & phone number ( tags: @m
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('Edit Profile - User successfully update new name & empty phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User successfully update new name & empty phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Test data
     update_general_information_data_2 = {name:randomizer.RandomName(), phone:''};
@@ -84,7 +84,7 @@ test('Edit Profile - User successfully update new name & empty phone number ( ta
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('Edit Profile - User successfully update name & phone number using current name and phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User successfully update name & phone number using current name and phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -97,7 +97,7 @@ test('Edit Profile - User successfully update name & phone number using current 
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('Edit Profile - User edit informasi umum then input empty string/value in the name and nomor telepon field ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User edit informasi umum then input empty string/value in the name and nomor telepon field ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -110,7 +110,7 @@ test('Edit Profile - User edit informasi umum then input empty string/value in t
     await editProfilePage.inputEmptyStringInNameAndPhoneNumberField();
 });
 
-test('Edit Profile - User edit informasi umum then input name less than 5 char in the name field and 10 char in the nomor telepon field ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User edit informasi umum then input name less than 5 char in the name field and 10 char in the nomor telepon field ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -123,7 +123,7 @@ test('Edit Profile - User edit informasi umum then input name less than 5 char i
     await editProfilePage.inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField();
 });
 
-test('Edit Profile - User successfully edit email and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-production-onb @melaka-regression @melaka-smoke-test-parallel)', async ({page})=>
+test('Edit Profile - User successfully edit email and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-production @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -197,7 +197,7 @@ test.skip('Edit Profile - User successfully edit email with input password and l
     await homePage.verifySuccessLogin();
 });
 
-test('Edit Profile - User edit email using current email ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User edit email using current email ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -222,7 +222,7 @@ test('Edit Profile - User edit email using current email ( tags: @melaka-edit-pr
     await homePage.verifySuccessLogin();
 });
 
-test('Edit Profile - User edit email using registered email ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User edit email using registered email ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -237,7 +237,7 @@ test('Edit Profile - User edit email using registered email ( tags: @melaka-edit
     await editProfileChangeEmailPage.updateEmailWithRegisteredEmail();
 });
 
-test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -252,7 +252,7 @@ test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-pr
     await editProfileChangeEmailPage.inputInvalidEmail();
 });
 
-test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-production @melaka-regression-parallel)', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -289,7 +289,7 @@ test('Edit Profile - User edit email using new email and register using old emai
     await registerPage.registerNewUserToSAASDashboard(new_user1);
 });
 
-test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-parallel @melaka-production-onb @melaka-regression @melaka-smoke-test-parallel)', async ({page})=>
+test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-parallel @melaka-production @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -324,7 +324,7 @@ test('Edit Profile - User successfully edit password and login using old passwor
     await homePage.verifySuccessLogin();
 });
 
-test('Edit Profile - User successfully edit password using current password ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User successfully edit password using current password ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -347,7 +347,7 @@ test('Edit Profile - User successfully edit password using current password ( ta
     await editProfilePage.verifyVerifiedAccount(verified_account_data);
 });
 
-test('Edit Profile - User edit password using invalid password ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - User edit password using invalid password ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -418,7 +418,7 @@ test('Edit Profile - Change status account from unverified to verified from edit
     await mailtrapPage.verifyGetTwoInbox(await new_user1.email);
 });
 
-test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edit-profile @melaka-parallel @melaka-production-onb )', async ({page})=>
+test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edit-profile @melaka-parallel @melaka-production @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
@@ -464,7 +464,7 @@ test.skip('Edit Profile - Verify expired verification link ( tags: @melaka-edit-
     await editProfilePage.verifyUnverifiedAccount(new_user1);
 });
 
-test('Edit Profile - Logout from edit profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression)', async ({page})=>
+test('Edit Profile - Logout from edit profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -479,7 +479,7 @@ test('Edit Profile - Logout from edit profile page ( tags: @melaka-edit-profile 
     await loginPage.verifySucessLogout();
 });
 
-test('Edit Profile - Logout from avatar ( tags: @melaka-edit-profile @melaka-serial @melaka-production-onb @melaka-regression @melaka-smoke-test-serial)', async ({page})=>
+test('Edit Profile - Logout from avatar ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();

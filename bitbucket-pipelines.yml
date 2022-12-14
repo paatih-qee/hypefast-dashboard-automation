@@ -172,7 +172,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-production-user-onboarding
+  - step: &e2e-production-dashboard
       name: 'Production E2E Test Melaka Dashboard - User Onboarding'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
@@ -180,7 +180,7 @@ steps:
         - node
       script:
         - ENV="PRODUCTION"
-        - npx playwright test --grep @melaka-production-onb --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-production --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -197,14 +197,25 @@ steps:
         - playwright-report/**
         - test-results/**
   # SAAS / Melaka Dashboard - Regression
-  - step: &e2e-test-saas-dashboard-regression
-      name: 'E2E Test Melaka Dashboard - Regression'
+  - step: &e2e-test-saas-dashboard-regression-single-worker
+      name: 'E2E Test Melaka Dashboard - Regression Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-serial --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-regression-multi-worker
+      name: 'E2E Test Melaka Dashboard - Regression Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-regression-parallel --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -228,6 +239,128 @@ steps:
         - node
       script:
         - npx playwright test -g @melaka-smoke-test-parallel --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# SAAS / Melaka Dashboard - Features
+  - step: &e2e-test-saas-dashboard-register
+      name: 'E2E Test Melaka Dashboard - Register'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-register --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-login
+      name: 'E2E Test Melaka Dashboard - Login'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-login --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-reset-password
+      name: 'E2E Test Melaka Dashboard - Reset Password'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-reset-password --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-edit-profile
+      name: 'E2E Test Melaka Dashboard - Edit Profile'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-edit-profile --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-customer-demographics
+      name: 'E2E Test Melaka Dashboard - Customer Demographics'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-demographics --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-main-dashboard
+      name: 'E2E Test Melaka Dashboard - Main Dashboard'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-main-dashboard --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-marketplace-connection
+      name: 'E2E Test Melaka Dashboard - Marketplace Connection'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-mp-connection --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-master-data-inventory
+      name: 'E2E Test Melaka Dashboard - Master Data Inventory'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-inventory --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-promotion-discount
+      name: 'E2E Test Melaka Dashboard - Discount Promotion'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-discount --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-promotion-voucher
+      name: 'E2E Test Melaka Dashboard - Voucher Promotion'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-voucher --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-events-management
+      name: 'E2E Test Melaka Dashboard - Events Managements'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-events --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -275,18 +408,53 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *e2e-production-landing
-        - step: *e2e-production-user-onboarding
-    melaka-regression-automation-test:
+        - step: *e2e-production-dashboard
+    melaka-regression-test-automation-test:
       - step: *install-dependencies
       - parallel:
         - step: *e2e-test-saas-landing-page-desktop
-        - step: *e2e-test-saas-dashboard-regression
+        - step: *e2e-test-saas-dashboard-regression-single-worker
+        - step: *e2e-test-saas-dashboard-regression-multi-worker
     melaka-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
         - step: *e2e-test-saas-landing-page-desktop
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-multi-worker
+    melaka-feature-register:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-register
+    melaka-feature-login:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-login
+    melaka-feature-reset-password:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-reset-password
+    melaka-feature-edit-profile:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-edit-profile
+    melaka-feature-customer-demographics:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-customer-demographics
+    melaka-feature-main-dashboard:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-main-dashboard
+    melaka-feature-marketplace-connection:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-marketplace-connection
+    melaka-feature-master-data-inventory:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-master-data-inventory
+    melaka-feature-promotion-discount:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-promotion-discount
+    melaka-feature-promotion-voucher:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-promotion-voucher
+    melaka-feature-events-management:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-events-management
+
 definitions:
   caches:
     npm: $HOME/.npm

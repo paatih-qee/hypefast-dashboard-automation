@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     detailPromoProduct = saasDashboard.getDetailPromotionProduct();
 });
 
-test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx @melaka-regression )', async ({page})=>
+test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -91,7 +91,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
 
 });
 
-test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx @melaka-regression )', async ({page})=>
+test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -161,7 +161,7 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await promotionPage.verifiedDraftDeleted(promotion_data);
 });
 
-test('Discount - Create Multi discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-create-discount-trx @melaka-regression )', async ({page})=>
+test('Discount - Create Multi discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -233,7 +233,7 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     await promotionPage.verifiedDraftDeleted(promotion_data);
 });
 
-test('Discount - Create discount Tokopedia - Continue Draft when product already used in another discount promotion( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create discount Tokopedia - Continue Draft when product already used in another discount promotion( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -304,7 +304,7 @@ test('Discount - Create discount Tokopedia - Continue Draft when product already
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with same period date ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with same period date ( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -374,7 +374,7 @@ test('Discount - Create discount Shopee - Continue Draft when product already us
     await promotionPage.deleteSinglePromotion(promotion_data2);
 });
 
-test.skip('Discount - Create Multi discount - Continue Draft when product already used in another discount promotion with same period date ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.skip('Discount - Create Multi discount - Continue Draft when product already used in another discount promotion with same period date ( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -449,7 +449,7 @@ test.skip('Discount - Create Multi discount - Continue Draft when product alread
     await promotionPage.deleteSinglePromotion();
 });
 
-test.skip('Discount - Create discount Tokopedia partial success - Continue Draft when some of product already used in another discount promotion( tags: @melaka-create-discount-trx )', async ({page})=>
+test.skip('Discount - Create discount Tokopedia partial success - Continue Draft when some of product already used in another discount promotion( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -542,7 +542,7 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create discount Shopee partial success-failed - Continue Draft when product already used in another discount, shopee promotion will be declared as failed ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create discount Shopee partial success-failed - Continue Draft when product already used in another discount, shopee promotion will be declared as failed ( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -618,7 +618,7 @@ test('Discount - Create discount Shopee partial success-failed - Continue Draft 
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test.skip('Discount - Create Multi discount partial success - Shopee discount should be failed, and tokopedia discount should be partially success ( tags: @melaka-create-discount-trx )', async ({page})=>
+test.skip('Discount - Create Multi discount partial success - Shopee discount should be failed, and tokopedia discount should be partially success ( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:''}
@@ -726,7 +726,7 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     await promotionPage.deleteSinglePromotion();
 });
 
-test('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with diffent period period date ( tags: @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Create discount Shopee - Continue Draft when product already used in another discount promotion with diffent period period date ( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}

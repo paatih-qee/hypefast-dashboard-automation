@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
 });
 
-test('Voucher - Verify dropdown list toko online value ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Verify dropdown list toko online value ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -34,7 +34,7 @@ test('Voucher - Verify dropdown list toko online value ( tags: @melaka-create-vo
     await voucherBasicInfoPage.verifyOnlineShopDropdownlistValue();
 });
 
-test('Voucher - Validate blank field error on create voucher form page ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Validate blank field error on create voucher form page ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -49,7 +49,7 @@ test('Voucher - Validate blank field error on create voucher form page ( tags: @
     await voucherBasicInfoPage.validateErrorCreateVoucherOnBasicInfoPage();
 });
 
-test('Voucher - Verify minimum and maximum length voucher name value ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Verify minimum and maximum length voucher name value ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -64,7 +64,7 @@ test('Voucher - Verify minimum and maximum length voucher name value ( tags: @me
     await voucherBasicInfoPage.verifyInputMaximumLengthVoucherName();
 });
 
-test('Voucher - Verify maximum length voucher code value ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Verify maximum length voucher code value ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -79,7 +79,7 @@ test('Voucher - Verify maximum length voucher code value ( tags: @melaka-create-
     await voucherBasicInfoPage.verifyMaximumLengthvoucherCode();
 });
 
-test.skip('Voucher - Select start date is greater than end date ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test.skip('Voucher - Select start date is greater than end date ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -93,7 +93,7 @@ test.skip('Voucher - Select start date is greater than end date ( tags: @melaka-
     // Select start date is greater than end date
 });
 
-test.skip('Voucher - Select start date is less than current time ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test.skip('Voucher - Select start date is less than current time ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -107,7 +107,7 @@ test.skip('Voucher - Select start date is less than current time ( tags: @melaka
     // Select start date is less than current time
 });
 
-test.skip('Voucher - Validate duration period more than 90 days ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test.skip('Voucher - Validate duration period more than 90 days ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -121,7 +121,7 @@ test.skip('Voucher - Validate duration period more than 90 days ( tags: @melaka-
     // Validate duration period more than 90 days
 });
 
-test.skip('Voucher - Set display voucher early date more than start date or end date ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test.skip('Voucher - Set display voucher early date more than start date or end date ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -135,7 +135,7 @@ test.skip('Voucher - Set display voucher early date more than start date or end 
     // Set display voucher early date more than start date or end date
 });
 
-test('Voucher - Input discount percentage value with alfabet and special characters ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Input discount percentage value with alfabet and special characters ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     /// Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -150,7 +150,7 @@ test('Voucher - Input discount percentage value with alfabet and special charact
     await voucherBasicInfoPage.verifyInputSpecialCharacterAndAlphabetvoucherCode();
 });
 
-test('Voucher - Set discount by percentage and input maximum and minimum length number ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Set discount by percentage and input maximum and minimum length number ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -165,7 +165,7 @@ test('Voucher - Set discount by percentage and input maximum and minimum length 
     await voucherBasicInfoPage.verifyMaxAndMinLengthNumberDiscountPercentageField();
 });
 
-test('Voucher - Set discount by percentage and input maximum discount price amount with alphabet and special characters ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Set discount by percentage and input maximum discount price amount with alphabet and special characters ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -180,7 +180,7 @@ test('Voucher - Set discount by percentage and input maximum discount price amou
     await voucherBasicInfoPage.verifyInputAlphabetAndSpecialCharacterMaximumDiscountField();
 });
 
-test('Voucher - Input minimum Pembelian Jumlah Pasti <= Jumlah Pasti ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Input minimum Pembelian Jumlah Pasti <= Jumlah Pasti ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -195,7 +195,7 @@ test('Voucher - Input minimum Pembelian Jumlah Pasti <= Jumlah Pasti ( tags: @me
     await voucherBasicInfoPage.verifyInputMinimumBasketPriceLessThanFixAmountField();
 });
 
-test('Voucher - Set tampilkan Voucher Lebih Awal date in product voucher and make sure default display setting radio button active is Display on all pages ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Set tampilkan Voucher Lebih Awal date in product voucher and make sure default display setting radio button active is Display on all pages ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -210,7 +210,7 @@ test('Voucher - Set tampilkan Voucher Lebih Awal date in product voucher and mak
     await voucherBasicInfoPage.verifyDefaultDisplaySettingWhenSetDisplayVoucherEarly(shop_voucher_data);
 });
 
-test('Voucher - Set discount by persentase and input Maksimum Jumlah Diskon amount < 1 ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Set discount by persentase and input Maksimum Jumlah Diskon amount < 1 ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -225,7 +225,7 @@ test('Voucher - Set discount by persentase and input Maksimum Jumlah Diskon amou
     await voucherBasicInfoPage.verifyInputMinumumOfMaximumDiscountPrice();
 });
 
-test('Voucher - Set discount by persentase and input Minimum Pembelian > Maksimum Diskon ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Set discount by persentase and input Minimum Pembelian > Maksimum Diskon ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -240,7 +240,7 @@ test('Voucher - Set discount by persentase and input Minimum Pembelian > Maksimu
     await voucherBasicInfoPage.verifyInputMaximumOfMaximumDiscountPriceMoreThanMaximumDiscountPrice();
 });
 
-test('Voucher - Verify processing save as draft error when online shop and voucher name is empty ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Verify processing save as draft error when online shop and voucher name is empty ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -255,7 +255,7 @@ test('Voucher - Verify processing save as draft error when online shop and vouch
     await voucherBasicInfoPage.verifySaveAsDraftButtonDisableWhenOnlineShopAndVoucherNameIsEmpty();
 });
 
-test('Voucher - Verify tooltip on setting display voucher ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Verify tooltip on setting display voucher ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -270,7 +270,7 @@ test('Voucher - Verify tooltip on setting display voucher ( tags: @melaka-create
     await voucherBasicInfoPage.verifyTooltipOnSettingDisplayVoucher();
 });
 
-test('Voucher - Verify prefix code ( tags: @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Verify prefix code ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
