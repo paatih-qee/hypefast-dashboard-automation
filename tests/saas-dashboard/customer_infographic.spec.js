@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saasDashboard.getMailtrapPage();
 });
 
-test.only('Customer Infographic - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-demographics @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-demographics @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -106,7 +106,7 @@ test('Customer Infographic - User have no marketplace connection can access to m
     await mpConnectionPage.verifyNoMarketplaceConnected()
 });
 
-test.only('Customer Infographic - Verify customer infographic with user that only connected to shopee and have no data ( tags: @melaka-demographics @melaka-smoke-test-parallel )', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that only connected to shopee and have no data ( tags: @melaka-demographics @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
@@ -123,7 +123,7 @@ test.only('Customer Infographic - Verify customer infographic with user that onl
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test.only('Customer Infographic - Verify customer infographic with user that connected to both shopee and tokopedia ( tags: @melaka-demographics @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that connected to both shopee and tokopedia ( tags: @melaka-demographics @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
@@ -140,7 +140,7 @@ test.only('Customer Infographic - Verify customer infographic with user that con
     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
 });
 
-test.only('Customer Infographic - Filter data by marketplaces( tags: @melaka-demographics @melaka-smoke-test-parallel )', async ({page})=>
+test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demographics @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
