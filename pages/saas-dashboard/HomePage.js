@@ -38,7 +38,7 @@ constructor(page) {
     this.tipe_promosi_voucher_produk_dropdownlist = '[data-testid="main-dashboard__dropdownlist__product-voucher"]';
     this.waktu_mulai_datepicker = '[data-testid="main-dashboard__datepicker__start-time"]';
     this.waktu_berakhir_datepicker = '[data-testid="main-dashboard__datepicker__end-time"]';
-    this.hapus_filter_button = '[data-testid="main-dashboard__button__delete-filter"]';
+    this.hapus_filter_button = '[data-testid="main-dashboard__button__delete-filter"]>span';
     this.terapkan_filter_button = '[data-testid="main-dashboard__text__apply"]';
     this.last_update_datetime = '[data-testid="main-dashboard__text__last-update-datetime"]';
     // -- section ikhtisar -- //
@@ -196,11 +196,11 @@ async verifyDefaultFilterMainDashboard() {
     // Assert tipe promosi default value
     await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText('Semua');
     // Assert start time default value
-    let set_start_date = await this.setDate(-14);
+    let set_start_date = await this.setDate(-14, "00:00");
     const get_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     await expect(get_start_time).toBe(set_start_date);
     // Assert end time default value
-    let set_end_date = await this.setDate(0);
+    let set_end_date = await this.setDate(0, '23:59');
     const get_promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
     await expect(get_promotion_end_time).toBe(set_end_date);
     // Assert Hapus filter and Terapkan button
@@ -295,8 +295,8 @@ async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx()
 
 async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData() {
     // Set period date
-    await this.page.fill(this.waktu_mulai_datepicker, '2022-11-07');
-    await this.page.fill(this.waktu_berakhir_datepicker, '2022-11-15');
+    await this.page.fill(this.waktu_mulai_datepicker, '2022-11-07T00:00');
+    await this.page.fill(this.waktu_berakhir_datepicker, '2022-11-15T23:59');
     await this.clickTerapkanButton();
     // Assert Ikhtisar metrics default value
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
@@ -385,6 +385,7 @@ async verifyFilterBasedOnPromotionType(promotion_type) {
 
 async clickTerapkanButton() {
     await this.page.click(this.terapkan_filter_button);
+    await this.page.waitForTimeout(9000);
 }
 
 async resetFilter() {
@@ -393,14 +394,14 @@ async resetFilter() {
 
 async filterBasedOnDatePeriodAndVerifyPeriodDate(start, end) {
     // Set date period
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDate(start));
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDate(end));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDate(start, '00:00'));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDate(end, '23:59'));
     await this.clickTerapkanButton();
     // Verify date period
     const get_start_time_value = await this.page.inputValue(this.waktu_mulai_datepicker);
     const get_end_time_value = await this.page.inputValue(this.waktu_berakhir_datepicker);
-    expect(get_start_time_value).toBe(await this.setDate(start));
-    expect(get_end_time_value).toBe(await this.setDate(end));
+    expect(get_start_time_value).toBe(await this.setDate(start, '00:00'));
+    expect(get_end_time_value).toBe(await this.setDate(end, '23:59'));
 }
 
 async addIkhtisarMetrics() {
@@ -478,7 +479,8 @@ async deleteMetrics() {
     await this.page.click(this.metric_card_ikhtisar_action_button+">> nth=0");
     for (let i = 0; i < 4; i++)  {
         await this.page.click(this.metric_card_ikhtisar_action_hapus_metrik);
-        await expect(this.page.locator(this.snackbar_success_delete_metric)).toBeVisible();
+        // Assert snackbar success deleted
+        await expect(this.page.locator(this.snackbar_success_delete_metric+`>> nth=${i}`)).toBeVisible();
     }
     // Verify total metrics after delete metrics is 2
     await this.page.locator(this.metric_card_ikhtisar_title).first().waitFor();
@@ -498,7 +500,8 @@ async EditIhtisarMetric() {
     await this.page.click(this.popup_change_metric_card_unset_title+">> nth=1");
     // Click choose and update button
     await this.page.click(this.popup_setting_metric_card_ubah_metric_button);
-    // await expect(this.page.locator(this.snackbar_success_update_metric)).toBeVisible(); #https://hypefast-it.atlassian.net/browse/SAAS-1474
+    // Assert snackbar success update metrics
+    await expect(this.page.locator(this.snackbar_success_update_metric)).toBeVisible();
     // Verify first ikhtisar card already updated
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText(get_first_metrics_data_title);
 }
@@ -561,13 +564,13 @@ async clickPusatBantuanMenu() {
     await this.page.click(this.pusat_bantuan_menu);
 }
 
-async setDate(date) {
+async setDate(date, hours) {
     const start_date = new Date();
     start_date.setDate(start_date.getDate() + date);
     const dd = String(start_date.getDate()).padStart(2, '0');
     const mm = String(start_date.getMonth() + 1).padStart(2, '0');
     const yyyy = start_date.getFullYear();
-    const set_date = `${yyyy}-${mm}-${dd}`;
+    const set_date = `${yyyy}-${mm}-${dd}T${hours}`;
     return set_date
 }
 

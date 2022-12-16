@@ -32,6 +32,7 @@ async goToLoginPage() {
 }
 
 async loginWithVerifiedAccountToSaaSDashboard() {
+    await this.page.waitForTimeout(5000);
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
@@ -41,6 +42,7 @@ async loginWithVerifiedAccountToSaaSDashboard() {
 }
 
 async loginWithPromotionAccount() {
+    await this.page.waitForTimeout(5000);
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
@@ -50,6 +52,7 @@ async loginWithPromotionAccount() {
 }
 
 async loginWithUnverifiedAccountToSaaSDashboard() {
+    await this.page.waitForTimeout(5000);
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);

@@ -8,7 +8,7 @@ constructor(page) {
     this.header_tambahkan_produk_dalam_promosi_txt = '[data-testid="create-promotion__text__header"]';
     this.tambah_produk_button = '[data-testid="create-voucher-add-product__button__add-product"]';
     // this.cari_nama_produk_field = '[data-testid="create-promotion__field__search-product-name"]';
-    this.cari_nama_produk_field = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[1]/div[3]/div/div[3]/div[1]/div[2]/input';
+    this.cari_nama_produk_field = '//input[@placeholder="Cari nama produk"]';
     this.tambah_produk_dalam_promosi_button = '[data-testid="create-voucher-add-product__button__add-product-list"]';
     //creation progress step
     this.isi_informasi_promosi_stepper = '[data-testid="create-promotion__text__promotion-progress__step-1"]'

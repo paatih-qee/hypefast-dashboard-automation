@@ -198,9 +198,9 @@ async viewDetailPromotionVoucherBasicInfo(promotion_data) {
     await this.checkTooltip(await promotion_data.displayVoucherSetting);
     // Rincian Dasar - row 3 (Waktu Mulai, Waktu Berakhir, Waktu Tampil)
     await expect(this.page.locator(this.waktu_mulai_label)).toContainText("Waktu Mulai");
-    // await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time);
     await expect(this.page.locator(this.waktu_berakhir_label)).toContainText("Waktu Berakhir");
-    // await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time);
 }
 
 async viewDetailVoucherDiscountPercentage(promotion_data){
@@ -224,9 +224,9 @@ async viewDetailVoucherDiscountPercentage(promotion_data){
     await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.usage_quantity);
     // Rincian Dasar - row 3 (Waktu Mulai, Waktu Berakhir, Waktu Tampil)
     await expect(this.page.locator(this.waktu_mulai_label)).toContainText("Waktu Mulai");
-    // await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time);
     await expect(this.page.locator(this.waktu_berakhir_label)).toContainText("Waktu Berakhir");
-    // await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time);
     await expect(this.page.locator(this.waktu_tampil_label)).not.toBeVisible();
     await expect(this.page.locator(this.waktu_tampil_value)).not.toBeVisible();
 }
@@ -250,9 +250,9 @@ async viewDetailPromotionVoucherDiscountFixAmount(promotion_data){
     await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.usage_quantity);
     // Rincian Dasar - row 3 (Waktu Mulai, Waktu Berakhir, Waktu Tampil)
     await expect(this.page.locator(this.waktu_mulai_label)).toContainText("Waktu Mulai");
-    // await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time);
     await expect(this.page.locator(this.waktu_berakhir_label)).toContainText("Waktu Berakhir");
-    // await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time);
     await expect(this.page.locator(this.waktu_tampil_label)).not.toBeVisible();
     await expect(this.page.locator(this.waktu_tampil_value)).not.toBeVisible();
 }
@@ -279,9 +279,9 @@ async viewDetailPromotionVoucherCashback(promotion_data){
     await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.usage_quantity);
     // Rincian Dasar - row 3 (Waktu Mulai, Waktu Berakhir, Waktu Tampil)
     await expect(this.page.locator(this.waktu_mulai_label)).toContainText("Waktu Mulai");
-    // await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time);
     await expect(this.page.locator(this.waktu_berakhir_label)).toContainText("Waktu Berakhir");
-    // await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time);
     await expect(this.page.locator(this.waktu_tampil_label)).not.toBeVisible();
     await expect(this.page.locator(this.waktu_tampil_value)).not.toBeVisible();
 }
@@ -305,11 +305,11 @@ async viewDetailPromotionVoucherWithDisplayVoucherEarly(promotion_data){
     await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.usage_quantity);
     // Rincian Dasar - row 3 (Waktu Mulai, Waktu Berakhir, Waktu Tampil)
     await expect(this.page.locator(this.waktu_mulai_label)).toContainText("Waktu Mulai");
-    // await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time);
     await expect(this.page.locator(this.waktu_berakhir_label)).toContainText("Waktu Berakhir");
-    // await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    // await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time);
     await expect(this.page.locator(this.waktu_tampil_label)).toContainText("Waktu Tampil Voucher");
-    // await expect(this.page.locator(this.waktu_tampil_value)).toContainText(await promotion_data.promotion_display_voucher_early); #https://hypefast-it.atlassian.net/browse/SAAS-860
+    await expect(this.page.locator(this.waktu_tampil_value)).toContainText(await promotion_data.promotion_display_voucher_early);
 }
 
 async checkTooltip(displayVoucherSetting){

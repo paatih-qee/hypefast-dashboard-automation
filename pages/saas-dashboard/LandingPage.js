@@ -41,7 +41,7 @@ constructor(page) {
     this.syarat_dan_ketentuan_txt_link = '[data-testid="landing__text-link__term-and-condition"]';
     this.privasi_dan_keamanan_data_title = '.prose';
     this.syarat_dan_ketentuan_txt_title = '.prose';
-    this.melaka_help_center_title_page = 'text="Melaka Help Center"';
+    this.melaka_help_center_title_page = '//div[@spellcheck= "true" and (text()= "Melaka Help Center")]';
 }
 
 async goToLandingpage() {
