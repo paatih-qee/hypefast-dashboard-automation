@@ -47,7 +47,7 @@ test('Go to Register page from Login page ( tags: @melaka-login @melaka-parallel
     await loginPage.goToRegisterFromLoginPage();
 });
 
-test.only('Go to Forgot Password page from Login page ( tags: @melaka-login @melaka-parallel @melaka-production @melaka-regression-parallel )', async ({page})=>
+test('Go to Forgot Password page from Login page ( tags: @melaka-login @melaka-parallel @melaka-production @melaka-regression-parallel )', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
 });
