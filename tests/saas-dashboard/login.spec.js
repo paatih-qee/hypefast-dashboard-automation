@@ -20,7 +20,7 @@ test('Valid Login as verified user SAAS Dashboard ( tags: @pr-check @melaka-logi
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME']);
 });
 
-test.only('Valid Login as a unverified user SAAS Dashboard ( tags: @melaka-login @melaka-parallel @melaka-production @melaka-regression-parallel )', async ({page})=>
+test('Valid Login as a unverified user SAAS Dashboard ( tags: @melaka-login @melaka-parallel @melaka-production @melaka-regression-parallel )', async ({page})=>
 {
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME']);
@@ -47,7 +47,7 @@ test('Go to Register page from Login page ( tags: @melaka-login @melaka-parallel
     await loginPage.goToRegisterFromLoginPage();
 });
 
-test('Go to Forgot Password page from Login page ( tags: @melaka-login @melaka-parallel @melaka-production @melaka-regression-parallel )', async ({page})=>
+test.only('Go to Forgot Password page from Login page ( tags: @melaka-login @melaka-parallel @melaka-production @melaka-regression-parallel )', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
 });

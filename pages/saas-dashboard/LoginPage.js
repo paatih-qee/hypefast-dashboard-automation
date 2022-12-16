@@ -21,7 +21,7 @@ constructor(page) {
     this.kata_sandi_text_field = '[data-testid="login__field__password"]';
     this.kata_sandi_error_message = '[data-testid="login__field__password__error"]';
     this.kata_sandi_eye_icon = '[data-testid="login_icon__eye-password"]';
-    this.forgot_password_text_link = '[data-testid="login__link__forgot-password"]';
+    this.forgot_password_text_link = '[data-testid="login__link__forgot-password"]>a';
     this.login_button = '[data-testid="login__button__login"]';
     this.register_text_link = '[data-testid="login_text-link__register"]';
 }
