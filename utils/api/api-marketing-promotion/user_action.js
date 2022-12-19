@@ -27,7 +27,8 @@ async assertSyncProductInfoData(apiResponse,data){
     expect(apiResponse.status_code).toEqual(200);
     expect(apiResponse.message).toEqual('Successfully get sync info');
     expect(apiResponse.data.sync_status).toEqual(data.sync_status);
-    expect(apiResponse.data.last_sync_date).toEqual(data.last_sync_date);
+    expect(typeof apiResponse.data.last_sync_date).toEqual(typeof String());
+    expect(apiResponse.data.last_sync_date).not.toEqual('');
     expect(apiResponse.data.synced_product_channels).toEqual(data.synced_product_channels);
     expect(apiResponse.data.error_synced_channels.length).toEqual(0)
 }
