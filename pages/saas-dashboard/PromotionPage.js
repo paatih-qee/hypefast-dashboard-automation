@@ -36,7 +36,7 @@ constructor(page) {
     // promotion list
     this.promotion_list_marketplace_name_text = '[data-testid="promotion__text__promotion-list-mp-name"]';
     this.promotion_list_tipe_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-type"]>span';
-    this.promotion_list_tipe_multi_promosi_text = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[4]/div[3]/div[1]/div/button/div[1]/div/div/span[2]';
+    this.promotion_list_tipe_multi_promosi_text = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[4]/div/div[3]/div[1]/div/button/div[1]/div/div/span[2]';
     // this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]';
     this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]>div>span';
     this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]';
@@ -45,9 +45,7 @@ constructor(page) {
     this.promotion_list_end_time_promosi_text = '[data-testid="promotion__text__promotion-list-end-time"]';
     this.promotion_list_penjualan_dari_promosi_text = '[data-testid="promotion__text__promotion-list-sales-from-promotion"]';
     this.promotion_list_pengeluaran_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-expenses"]';
-    this.promotion_list_lihat_detail_button = '[data-testid="promotion__button__promotion-list-see_detail"]';
-    this.promotion_list_lihat_detail_multi1 = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[4]/div[3]/div[1]/div/div/div[1]/div[1]/div[1]/div[2]/button';
-    this.promotion_list_lihat_detail_multi2 = '//html/body/div/div/div[3]/div[3]/div[1]/div[2]/div[4]/div[3]/div[1]/div/div/div[2]/div/div[1]/div[2]/button';
+    this.promotion_list_lihat_detail_button = '[data-testid="promotion__button__promotion-list-see_detail"]:visible';
     this.promotion_list_dropdownMobileDrawer = '[data-testid="promotion__promotion_list_dropdownMobileDrawer__promotion-list"]';
     //this.promotion_list_dropdownMobileDrawer = '(//button[contains(@id, "headlessui-menu-button")])[2]';
     this.promotion_list_edit_dropdownItemProps = '[data-testid="promotion__promotion_list_dropdownItemProps__promotion-list-edit"]';
@@ -264,24 +262,20 @@ async verifyMultiplePromotionData(promotion_data) {
 async checkDetailTokpedMulti(){
     const marketplaceName = await this.page.textContent(this.promotion_list_marketplace_name_text+">> nth=0");
     if (marketplaceName == "Tokopedia"){
-        //await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0"); //testid not found
-        await this.page.click(this.promotion_list_lihat_detail_multi1);
+        await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0"); 
     }
     else {
-        //await this.page.click(this.promotion_list_lihat_detail_button+">> nth=1"); //testid not found
-        await this.page.click(this.promotion_list_lihat_detail_multi2);
+        await this.page.click(this.promotion_list_lihat_detail_button+">> nth=1");
     }
 }
 
 async checkDetailShopeeMulti(){
     const marketplaceName = await this.page.textContent(this.promotion_list_marketplace_name_text+">> nth=0");
     if (marketplaceName == "Shopee"){
-        //await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0"); //testid not found
-        await this.page.click(this.promotion_list_lihat_detail_multi1);
+        await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0");
     }
     else {
-        //await this.page.click(this.promotion_list_lihat_detail_button+">> nth=1"); //testid not found
-        await this.page.click(this.promotion_list_lihat_detail_multi2);
+        await this.page.click(this.promotion_list_lihat_detail_button+">> nth=1");
     }
 }
 
@@ -343,16 +337,36 @@ async deleteTokopediaFromMultiMarketplacePromotion(promotion_name) {
 
 async deleteTokopediaAndThenShopee(promotion_name) {
     //delete tokopedia
-    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
-    await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
-    // Delete popup confirmation
-    await this.page.click(this.popup_hapus_promosi_button);
+    const marketplaceName = await this.page.textContent(this.promotion_list_marketplace_name_text+">> nth=0");
+    if (marketplaceName == "Tokopedia"){
+        await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+        await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
+        // Delete popup confirmation
+        await this.page.click(this.popup_hapus_promosi_button);
+    }
+    else {
+        await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=1");
+        await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
+        // Delete popup confirmation
+        await this.page.click(this.popup_hapus_promosi_button);
+    }
     await this.page.waitForTimeout(3000);
     //delete shopee
-    await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
-    await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
-    // Delete popup confirmation
-    await this.page.click(this.popup_hapus_promosi_button);
+    const marketplaceNameShopee = await this.page.textContent(this.promotion_list_marketplace_name_text+">> nth=0");
+    if (marketplaceNameShopee == "Shopee"){
+        await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
+        await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
+        // Delete popup confirmation
+        await this.page.click(this.popup_hapus_promosi_button);
+    }
+    else {
+        await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=1");
+        await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
+        // Delete popup confirmation
+        await this.page.click(this.popup_hapus_promosi_button);
+    }
+    await this.page.waitForTimeout(3000);
+
 }
 
 async deleteShopeeFromMultiMarketplacePromotion(promotion_name) {
