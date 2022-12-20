@@ -41,6 +41,9 @@ constructor(page) {
     this.popup_draft_confirmation_lihat_daftar_promosi_button = '[data-testid="create-promotion-draft-confirmation__button__see-list-promotion"]'
     this.keluar_dan_simpan_sebagai_draft_btn = '[data-testid="create-promotion__button__save-as-draft"]';
     this.total_product_list = '[data-testid="create-promotion-add-product__text__choose-product-popup-selected-product"]'
+    // this.no_product_found_info = '[data-testid="create-promotion-add-product__text__no-product-found-info"]'
+    this.no_product_found_info = 'text="Maaf, tidak ada hasil sesuai filter."'
+    
 }
 
 async addProductInPromotionAndVerifyProductlist(first_product_data, second_product_data) {
@@ -169,11 +172,10 @@ async click_stepper_one(){
     await this.page.click(this.isi_informasi_promosi_stepper);
 }
 
-async searchProductBasedOnProductName() {
-    await this.page.fill(this.cari_nama_produk_field, 'Nama Product');
+async verifyEmptyStateNoProductFound() {
+    await this.page.fill(this.cari_nama_produk_field, 'Invalid Product Name');
     await this.page.locator(this.cari_nama_produk_field).press('Enter');
-    await this.page.waitForTimeout(3000);
-    await expect(this.page.locator(this.product_list_nama_produk_txt+">> nth=0")).toContainText('Nama Product');
+    await expect(this.page.locator(this.no_product_found_info)).toBeVisible();
 }
 
 async addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data) {

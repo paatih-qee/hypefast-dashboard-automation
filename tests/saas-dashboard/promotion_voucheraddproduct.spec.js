@@ -184,3 +184,24 @@ test('Voucher - Search product list based on product name ( tags: @melaka-vouche
     // Add product in promotion and search product by name
     await voucherAddProductPage.addProductInPromotionAndVerifyProductlist(first_product_data,second_product_data);
 });
+
+test('Voucher - Verify empty state no product found ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click lanjutkan button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
+    // Add product in promotion and search product by name
+    await voucherAddProductPage.addProductInPromotionAndVerifyProductlist(first_product_data,second_product_data);
+    // Verify empty state no product found
+    await voucherAddProductPage.verifyEmptyStateNoProductFound();
+});
