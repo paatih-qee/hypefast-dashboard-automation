@@ -53,13 +53,13 @@ test.beforeEach(async({page}, testInfo)=>
 });
 
 
-test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -94,7 +94,7 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -123,7 +123,7 @@ test('Voucher Toko - Promotion shop voucher dicount fix amount with sedang berla
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -154,7 +154,7 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on created status and assert promotion list only scheduled status
@@ -179,13 +179,13 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -220,7 +220,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -251,7 +251,7 @@ test('Voucher Toko - Promotion shop voucher with discount by percentage with sed
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -282,7 +282,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ended status and assert promotion list only ended status
@@ -307,13 +307,13 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -348,7 +348,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by per
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -379,7 +379,7 @@ test('Voucher Toko - Promotion shop voucher with coins cashback by percentage wi
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -410,7 +410,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by per
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ended status and assert promotion list only ended status
@@ -441,7 +441,7 @@ test('Voucher Produk - Create new product voucher with discount by percentage fo
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -474,13 +474,13 @@ test('Voucher Produk - Create new product voucher with discount by percentage fo
     await promotionPage.deleteSinglePromotion(scheduled_product_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Produk - Duplicate promotion product voucher with discount by percentage with status sedang berlangsung ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher Produk - Duplicate promotion product voucher with discount by percentage with status sedang berlangsung ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -513,7 +513,7 @@ test('Voucher Produk - Promotion product voucher with discount by percentage wit
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -544,7 +544,7 @@ test('Voucher Produk - Duplicate promotion product voucher with discount by perc
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ended status and assert promotion list only ended status
@@ -577,7 +577,7 @@ test('Voucher Produk - Create new product voucher with discount fix amount for d
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -616,7 +616,7 @@ test('Voucher Produk - Duplicate promotion product voucher with discount fix amo
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -649,7 +649,7 @@ test('Voucher Produk - Promotion product voucher with discount fix amount with s
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -674,13 +674,13 @@ test('Voucher Produk - Promotion product voucher with discount fix amount with s
     await promotionPage.verifyPromotionDateUpdatedToCurrentDate();
 });
 
-test('Voucher Produk - Duplicate Promotion product voucher with discount fix amount by percentage with status selesai ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher Produk - Duplicate Promotion product voucher with discount fix amount by percentage with status selesai ( tags: @melaka-voucher @melaka-create-voucher-trx @ongoing-promotion-purpose @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ended status and assert promotion list only ended status
@@ -713,7 +713,7 @@ test('Voucher Produk - Create new product voucher with coins cashback by percent
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -752,7 +752,7 @@ test('Voucher Produk - Duplicate promotion product voucher with coins cashback b
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -785,7 +785,7 @@ test('Voucher Produk - Promotion product voucher with coins cashback by percenta
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
@@ -816,7 +816,7 @@ test('Voucher Produk - Duplicate Promotion product voucher with coins cashback b
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter promotion based on ended status and assert promotion list only ended status

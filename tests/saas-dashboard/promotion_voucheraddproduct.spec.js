@@ -27,7 +27,7 @@ test('Voucher - Create new product voucher and save to draft status from add pro
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu
@@ -46,13 +46,13 @@ test('Voucher - Create new product voucher and save to draft status from add pro
     await promotionPage.deleteSinglePromotion(product_voucher_data)
 });
 
-test('Voucher - Create new product voucher without add product ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher - Create new product voucher without add product ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu
@@ -94,7 +94,7 @@ test('Voucher - Create new product voucher with empty stock product selected ( t
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu
@@ -113,7 +113,7 @@ test('Voucher - Verify add multiple product ( tags: @melaka-voucher @melaka-crea
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu
@@ -132,7 +132,7 @@ test('Voucher - Verify delete product from list ( tags: @melaka-voucher @melaka-
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu
@@ -145,13 +145,13 @@ test('Voucher - Verify delete product from list ( tags: @melaka-voucher @melaka-
     await voucherAddProductPage.deleteProductAndVerifyProductDeleted(first_product_data, second_product_data);
 });
 
-test('Product Voucher - Click Isi Informasi Promosi text link from tambahkan produk page ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Product Voucher - Click Isi Informasi Promosi text link from tambahkan produk page ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -172,7 +172,7 @@ test('Voucher - Search product list based on product name ( tags: @melaka-vouche
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu
@@ -191,7 +191,7 @@ test('Voucher - Verify empty state no product found ( tags: @melaka-voucher @mel
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu

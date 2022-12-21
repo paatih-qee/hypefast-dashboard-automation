@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     detailPromoProduct = saasDashboard.getDetailPromotionProduct();
 });
 
-test('Voucher - Delete draft voucher toko from promotion list ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Voucher - Delete draft voucher toko from promotion list ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Draft'}
@@ -28,7 +28,7 @@ test('Voucher - Delete draft voucher toko from promotion list ( tags: @melaka-vo
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -43,7 +43,7 @@ test('Voucher - Delete draft voucher toko from promotion list ( tags: @melaka-vo
     await promotionPage.deleteSinglePromotion(shop_voucher_data)
 });
 
-test('Voucher - Continue voucher toko with discount percentage draft from basic info page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial))', async ({page})=>
+test('Voucher - Continue voucher toko with discount percentage draft from basic info page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher))', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'5000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', marketplace_name:'Shopee', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
@@ -52,7 +52,7 @@ test('Voucher - Continue voucher toko with discount percentage draft from basic 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -96,7 +96,7 @@ test('Voucher - Continue voucher toko with nominal discount draft from basic inf
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -131,7 +131,7 @@ test('Voucher - Continue voucher toko with nominal discount draft from basic inf
     await promotionPage.deleteSinglePromotion(shop_voucher_data)
 });
 
-test('Voucher - Continue voucher toko with coins cashback draft from basic info page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial))', async ({page})=>
+test('Voucher - Continue voucher toko with coins cashback draft from basic info page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher))', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
@@ -140,7 +140,7 @@ test('Voucher - Continue voucher toko with coins cashback draft from basic info 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -175,7 +175,7 @@ test('Voucher - Continue voucher toko with coins cashback draft from basic info 
     await promotionPage.deleteSinglePromotion(shop_voucher_data)
 });
 
-test('Voucher - Continue voucher toko with blank mandatory field from basic info page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial))', async ({page})=>
+test('Voucher - Continue voucher toko with blank mandatory field from basic info page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher))', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
@@ -184,7 +184,7 @@ test('Voucher - Continue voucher toko with blank mandatory field from basic info
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -218,7 +218,7 @@ test('Voucher - Create draft voucher toko for back date when verify period time 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -240,7 +240,7 @@ test('Voucher - Continue draft from promotion voucher toko and verify back date 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
@@ -261,7 +261,7 @@ test('Voucher - Continue draft from promotion voucher toko and verify back date 
     await promotionPage.deleteSinglePromotion(shop_voucher_data)
 });
 
-test('Voucher - Verify error duplicate voucher code from draft entry point on voucher toko ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial))', async ({page})=>
+test('Voucher - Verify error duplicate voucher code from draft entry point on voucher toko ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher))', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'A737G', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
@@ -271,7 +271,7 @@ test('Voucher - Verify error duplicate voucher code from draft entry point on vo
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -327,7 +327,7 @@ test('Voucher - Continue voucher produk with discount percentage draft from basi
    await landingPage.goToLandingpage();
    await landingPage.goToLoginPage();
    // Login using verified email
-   await loginPage.loginWithPromotionAccount();
+   await loginPage.loginWithPromotionVoucherAccount();
    // Select my promotion menu
    await homePage.goToMyPromotionMenu();
    // Click new promotion
@@ -362,7 +362,7 @@ test('Voucher - Continue voucher produk with discount percentage draft from basi
    await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
 
-test('Voucher - Continue voucher produk with nominal discount draft from basic info page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial))', async ({page})=>
+test('Voucher - Continue voucher produk with nominal discount draft from basic info page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher))', async ({page})=>
 {
     // Test data
     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
@@ -373,7 +373,7 @@ test('Voucher - Continue voucher produk with nominal discount draft from basic i
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -417,7 +417,7 @@ test('Voucher - Continue voucher produk with coins cashback draft from basic inf
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -463,7 +463,7 @@ test('Voucher - Continue voucher produk draft from add product page ( tags: @mel
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -509,7 +509,7 @@ test('Voucher - Continue voucher produk with blank mandatory field from basic in
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -545,7 +545,7 @@ test('Voucher - Continue voucher produk draft from add product page then user cl
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -585,7 +585,7 @@ test('Voucher - Delete draft voucher produk from promotion list ( tags: @melaka-
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -609,7 +609,7 @@ test('Voucher - Create draft voucher produk for back date when verify period tim
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -631,7 +631,7 @@ test('Voucher - Continue draft from promotion voucher produk and verify back dat
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
@@ -664,7 +664,7 @@ test('Voucher - Verify error duplicate voucher code from draft entry point on vo
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion

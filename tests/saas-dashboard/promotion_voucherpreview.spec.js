@@ -28,7 +28,7 @@ test('Product Voucher - Create new product voucher and save to draft status from
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu
@@ -58,7 +58,7 @@ test('Shop Voucher - Create new shop voucher and save to draft status from revie
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu
@@ -77,7 +77,7 @@ test('Shop Voucher - Create new shop voucher and save to draft status from revie
     await promotionPage.deleteSinglePromotion(shop_voucher_data)
 });
 
-test('Shop Voucher - Click Isi Informasi Promosi text link from preview page ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-smoke-test-serial)', async ({page})=>
+test('Shop Voucher - Click Isi Informasi Promosi text link from preview page ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
@@ -86,7 +86,7 @@ test('Shop Voucher - Click Isi Informasi Promosi text link from preview page ( t
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Click new promotion
@@ -110,7 +110,7 @@ test('Product Voucher - Search product list based on product name on review page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // Select my promotion menu

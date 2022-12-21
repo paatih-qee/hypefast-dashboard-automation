@@ -364,6 +364,28 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-voucher-single-worker
+      name: 'E2E Test Melaka Dashboard - Smoke Test Voucher Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-serial-voucher --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-discount-single-worker
+      name: 'E2E Test Melaka Dashboard - Smoke Test Discount Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-serial-discount --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 
 pipelines:
   default:
@@ -421,6 +443,8 @@ pipelines:
         - step: *e2e-test-saas-landing-page-desktop
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
     melaka-feature-register:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-register

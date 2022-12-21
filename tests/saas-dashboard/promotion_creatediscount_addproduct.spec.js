@@ -765,7 +765,7 @@ test('Discount - Create shopee discount and verify negative cases for add produc
     await discountAddProductPage.validatePopUpAddProduct();
 });
 
-test('Discount - Create tokped & shopee discount and verify negative cases for add product popup ( tags: @melaka-discount @melaka-create-discount-nontrx  @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Discount - Create tokped & shopee discount and verify negative cases for add product popup ( tags: @melaka-discount @melaka-create-discount-nontrx  @melaka-regression-serial @melaka-smoke-test-serial-discount)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -1143,7 +1143,7 @@ test('Discount - Create shopee discount and verify single setting negative value
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create tokped & shopee discount and verify single setting negative value ( tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Discount - Create tokped & shopee discount and verify single setting negative value ( tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-serial @melaka-smoke-test-serial-discount)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
