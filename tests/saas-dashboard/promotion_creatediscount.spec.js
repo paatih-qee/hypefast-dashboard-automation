@@ -1602,7 +1602,7 @@ test.skip('Discount - Create tokped & shopee discount partial success and valida
     await promotionPage.deleteSinglePromotion();
 });
 
-test.skip('Discount - Create tokopedia discount with variant and then deactive variant ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Discount - Create tokopedia discount with variant and then deactive variant ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -1691,7 +1691,7 @@ test.skip('Discount - Create tokopedia discount with variant and then delete var
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test.skip('Discount - Create shopee discount with variant and then deactive variant ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Discount - Create shopee discount with variant and then deactive variant ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}

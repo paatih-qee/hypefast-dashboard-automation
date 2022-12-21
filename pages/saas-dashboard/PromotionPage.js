@@ -39,8 +39,8 @@ constructor(page) {
     this.promotion_list_tipe_multi_promosi_text = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[4]/div/div[3]/div[1]/div/button/div[1]/div/div/span[2]';
     // this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]';
     this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]>div>span';
-    this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]';
-    //this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]>span>span';
+    //this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]';
+    this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]>span>span';
     this.promotion_list_start_time_promosi_text = '[data-testid="promotion__text__promotion-list-start-time"]';
     this.promotion_list_end_time_promosi_text = '[data-testid="promotion__text__promotion-list-end-time"]';
     this.promotion_list_penjualan_dari_promosi_text = '[data-testid="promotion__text__promotion-list-sales-from-promotion"]';
@@ -366,7 +366,6 @@ async deleteTokopediaAndThenShopee(promotion_name) {
         await this.page.click(this.popup_hapus_promosi_button);
     }
     await this.page.waitForTimeout(3000);
-
 }
 
 async deleteShopeeFromMultiMarketplacePromotion(promotion_name) {

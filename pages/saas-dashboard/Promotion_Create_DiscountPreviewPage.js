@@ -72,6 +72,7 @@ async previewCompleteTokopediaDiscount(promotion_data, product1, product2) {
     await this.page.waitForTimeout(3000);
     await this.previewValidateTokped(promotion_data, product1,product2);
     await this.page.click(this.lanjutkan_button);
+    await this.page.locator(this.popup_create_process_title_txt).first().waitFor();
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses.');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
@@ -92,6 +93,7 @@ async previewCompleteShopeeDiscount(promotion_data, product1, product2) {
     await this.page.waitForTimeout(3000);
     await this.previewValidateShopee(promotion_data, product1,product2);
     await this.page.click(this.lanjutkan_button);
+    await this.page.locator(this.popup_create_process_title_txt).first().waitFor();
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses.');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
@@ -99,6 +101,7 @@ async previewCompleteShopeeDiscount(promotion_data, product1, product2) {
 async previewCompleteMultiDiscount(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
     await this.previewValidateMulti(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     await this.page.click(this.lanjutkan_button);
+    await this.page.locator(this.popup_create_process_title_txt).first().waitFor();
     await expect(this.page.locator(this.popup_create_process_title_txt)).toHaveText('Promosi barumu sedang diproses.');
     await this.page.click(this.popup_create_process_kembali_ke_daftar_button);
 }
