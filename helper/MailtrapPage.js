@@ -24,7 +24,7 @@ constructor(page) {
     this.body_email_iframe = '[data-test-id="message_view_iframe"]';
     // Button verification
     this.verifiy_email_button = '[data-testid="email__button__verifikasi-email"]'
-    this.reset_password_button = '//a[contains(@href,"https://hypefast-saas-app-staging.hypefast.id/api/.ory/self-service/recovery?")]/span'
+    this.reset_password_button = '//a[contains(@href,"https://dashboard.staging.hypefast.id/api/accounts/self-service/verification?")]/span'
     // Marketing dashboard adaptation - email notif
     this.promotion_type = '[data-testid="email__text__promotion-type"]';
     this.promotion_name = '[data-testid="email__text__promotion-name"]';
