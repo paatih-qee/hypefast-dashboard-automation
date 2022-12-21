@@ -234,7 +234,7 @@ test('Filter by product stock ( tags: @melaka-inventory @melaka-parallel @melaka
     await productListPage.filterByInvalidStockRange(min_stock, max_stock);
 });
 
-test('Sync product data when already connected to shopee and tokopedia ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Sync product data when already connected to shopee and tokopedia ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     test.slow();
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
@@ -246,13 +246,13 @@ test('Sync product data when already connected to shopee and tokopedia ( tags: @
     await productListPage.validateSyncProductFinished();
 });
 
-test('Go to product list page with unverified user ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Go to product list page with unverified user ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     await homePage.validateUnverifiedUserAccess();
 });
 
-test('Validate last sync notification on Promotion List less than 1 hour ago ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial  @melaka-smoke-test-serial)', async ({page})=>
+test('Validate last sync notification on Promotion List less than 1 hour ago ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial  @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

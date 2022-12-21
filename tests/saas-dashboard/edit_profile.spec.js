@@ -48,7 +48,7 @@ test('Edit Profile - User verify unverified account on profile page ( tags: @mel
     await editProfilePage.verifyUnverifiedAccount(unverified_account_data);
 });
 
-test('Edit Profile - User successfully update new name & phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Edit Profile - User successfully update new name & phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     // Test data
     update_general_information_data_1 = {name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()};
@@ -480,7 +480,7 @@ test('Edit Profile - Logout from edit profile page ( tags: @melaka-edit-profile 
     await loginPage.verifySucessLogout();
 });
 
-test('Edit Profile - Logout from avatar ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Edit Profile - Logout from avatar ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();

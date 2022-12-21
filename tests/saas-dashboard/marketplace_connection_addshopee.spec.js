@@ -49,7 +49,7 @@ test.skip('(-) Failed add Shopee Connection failed login ( tags: @melaka-jobs)',
     //await mpConnectionPage.verifyAddShopeeFailed();
 });
 
-test('Add shopee - validate pop up add shopee( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial)', async ({page})=>
+test('Add shopee - validate pop up add shopee( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
