@@ -149,6 +149,7 @@ async verifyPasswordSuccesUpdated() {
 
 async clickLogoutButton() {
     await this.page.click(this.keluar_button);
+    await this.page.waitForTimeout(3000);
 }
 
 async clickSendLinkVerificationNotificationBar() {

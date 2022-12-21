@@ -125,7 +125,7 @@ constructor(page) {
     this.gender_title = '[data-testid="demographics__text__gender__title"]';
     this.gender_subtitle = '[data-testid="demographics__text__gender__subtitle"]';
     this.gender_pie_chart = '.apexcharts-pie-series';
-    this.gender_pie_chart_value = '.apexcharts-datalabels > text';
+    this.gender_pie_chart_value = 'g.apexcharts-datalabels';
     this.gender_pie_chart_label = '[data-testid="demographics__pie-chart__pie-legend"]> div > span > span';
     this.gender_empty_data_placeholder_title = '[data-testid="demographics__text__gender-empty-data__title"]';
     this.gender_empty_data_placeholder_desc ='[data-testid="demographics__text__gender-empty-data__description"]';
@@ -411,7 +411,6 @@ async verifyFooterData(){
     await expect(this.page.locator(this.notes_total_transaction_text)).not.toHaveText("Keterangan: Data dihitung berdasarkan 0 transaksi.");
     await expect(this.page.locator(this.notes_total_transaction_text)).toContainText("Keterangan: Data dihitung berdasarkan");
     await expect(this.page.locator(this.notes_total_transaction_text)).toContainText("transaksi.");
-    await expect(this.page.locator(this.notes_total_transaction_text)).not.toContainText("0");
     await expect(this.page.locator(this.notes_updated_date_text)).toBeVisible();
 }
 

@@ -125,6 +125,7 @@ constructor(page) {
 
 async clickEditProfileMenu() {
     // Click akunku menu
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.akunku_menu);
     // Click edit profil menu
     await this.page.click(this.edit_profile_from_akunku_menu);
@@ -141,8 +142,8 @@ async clickKeluarMenu() {
     // Click akunku menu
     await this.page.click(this.akunku_menu);
     // Click keluar menu
-    await this.page.waitForTimeout(2000);
     await this.page.dblclick(this.keluar_from_akunku_menu);
+    await this.page.waitForTimeout(3000);
 }
 
 async verifySuccessLogin() {

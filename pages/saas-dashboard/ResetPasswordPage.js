@@ -109,6 +109,7 @@ async inputValidPassword(password) {
     await newPage.click(this.konfirmasi_kata_sandi_text_field);
     await newPage.fill(this.konfirmasi_kata_sandi_text_field, password);
     await newPage.click(this.ubah_kata_sandi_button);
+    await newPage.waitForTimeout(3000);
     await newPage.waitForSelector(this.success_reset_password_title_text);
     await expect(newPage.locator(this.success_reset_password_title_text)).toContainText('Kata Sandi Berhasil Diperbaharui!');
     await expect(newPage.locator(this.success_reset_password_subtitle_text)).toContainText('Kata sandi lamamu sudah berhasil diganti dengan kata sandi yang baru.');
