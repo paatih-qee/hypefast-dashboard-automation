@@ -32,7 +32,7 @@ async goToLoginPage() {
 }
 
 async loginWithVerifiedAccountToSaaSDashboard() {
-    await this.page.waitForTimeout(5000);
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
@@ -42,7 +42,7 @@ async loginWithVerifiedAccountToSaaSDashboard() {
 }
 
 async loginWithPromotionAccount() {
-    await this.page.waitForTimeout(5000);
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
@@ -62,7 +62,7 @@ async loginWithPromotionVoucherAccount() {
 }
 
 async loginWithUnverifiedAccountToSaaSDashboard() {
-    await this.page.waitForTimeout(5000);
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
@@ -72,6 +72,7 @@ async loginWithUnverifiedAccountToSaaSDashboard() {
 }
 
 async loginWithCertainAccountToSaaSDashboard(email, password) {
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, await email);
     await this.page.click(this.kata_sandi_text_field);

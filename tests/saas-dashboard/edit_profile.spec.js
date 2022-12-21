@@ -440,6 +440,7 @@ test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edi
 
 test.skip('Edit Profile - Verify expired verification link ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
+    // Need to split become two testcase and separate job
     //Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
