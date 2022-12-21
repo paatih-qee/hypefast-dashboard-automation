@@ -44,7 +44,7 @@ const config = {
         headless: true,
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',
-        ...devices['Desktop Chrome'],
+        viewport : {width:1440,height:786}
       },
     },
     /* Test against mobile viewports. */

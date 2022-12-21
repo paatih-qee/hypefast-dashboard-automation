@@ -133,7 +133,11 @@ async verifyMarketplaceConnectedforUnverifiedUser(){
     // await this.verifyVerificationNotifiactionBar();
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionPage();
-    await expect(this.page.locator(this.add_new_marketplace_button)).toBeDisabled();
+    // verify button is disabled
+    var hasDisabledAttribute = await this.page.$eval('[data-testid="marketplace-connection__button__add-new-marketplace"]', element => element.hasAttribute('disabled'));
+    expect(hasDisabledAttribute).toBe(true);
+    hasDisabledAttribute = await this.page.$eval('[data-testid="marketplace-connection-list__button__add-new-marketplace"]', element => element.hasAttribute('disabled'));
+    expect(hasDisabledAttribute).toBe(true);
     //await this.page.click(this.add_new_marketplace_button);
     //await expect(this.page.locator(this.add_new_marketplace_tooltip)).toHaveText('Lakukan verifikasi akun Melaka untuk menambah toko online.');
     // verify marketplace connection list title
@@ -142,7 +146,6 @@ async verifyMarketplaceConnectedforUnverifiedUser(){
     // verify no data
     await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_title)).toHaveText('Belum ada toko online terkoneksi')
     await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_subtitle)).toHaveText('Koneksikan toko online untuk menampilkan produkmu.')
-    await expect(this.page.locator(this.marketplace_connection_list_add_new_marketplace_button)).toBeDisabled();
     await expect(this.page.locator(this.marketplace_connection_list_toko_online)).not.toBeVisible();
     //await this.page.click(this.marketplace_connection_list_add_new_marketplace_button);
     //await expect(this.page.locator(this.add_new_marketplace_tooltip)).toHaveText('Lakukan verifikasi akun Melaka untuk menambah toko online.');

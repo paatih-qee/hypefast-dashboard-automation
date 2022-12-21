@@ -410,7 +410,7 @@ async verifyGroupedProductVariantShopee(shopee_product, ...variants){
         let index = product_varian_names.indexOf(await variants[i].name);
         await expect(this.page.locator(this.grouped_product_shopee_varian_name).nth(index)).toHaveText(await variants[i].name);
         await expect(this.page.locator(this.grouped_product_shopee_varian_sku).nth(index)).toHaveText(await variants[i].sku);
-        let locator_price = this.page.locator('span', {has: this.page.locator(this.grouped_product_shopee_varian_price)})
+        let locator_price = this.page.locator(this.grouped_product_shopee_varian_price);
         let price = await locator_price.nth(index).textContent();
         await expect(price.replace(/\s/g, '')).toBe(await variants[i].price);
         await expect(this.page.locator(this.grouped_product_shopee_varian_stock).nth(index)).toHaveText(await variants[i].stock);
@@ -428,7 +428,7 @@ async verifyGroupedProductVariantTokopedia(tokped_product, ...variants){
         let index = product_varian_names.indexOf(await variants[i].name);
         await expect(this.page.locator(this.grouped_product_tokped_varian_name).nth(index)).toHaveText(await variants[i].name);
         await expect(this.page.locator(this.grouped_product_tokped_varian_sku).nth(index)).toHaveText(await variants[i].sku);
-        let locator_price = this.page.locator('span', {has: this.page.locator(this.grouped_product_tokped_varian_price)})
+        let locator_price = this.page.locator(this.grouped_product_tokped_varian_price);
         let price = await locator_price.nth(index).textContent();
         await expect(price.replace(/\s/g, '')).toBe(await variants[i].price);
         await expect(this.page.locator(this.grouped_product_tokped_varian_stock).nth(index)).toHaveText(await variants[i].stock);
@@ -542,7 +542,7 @@ async verifySingleProductVariantList(variants){
     let product_varian_names = await this.getSingleProductVarianNameInList();
     for (let i = 0; i < total_variant; i++)  {
         let index = product_varian_names.indexOf(variants[i].name);
-        let locator_price = this.page.locator('span', {has: this.page.locator(this.single_product_varian_price)})
+        let locator_price = this.page.locator(this.single_product_varian_price)
         let price = await locator_price.nth(index).textContent();
         await expect(this.page.locator(this.single_product_varian_name).nth(index)).toHaveText(variants[i].name);
         await expect(this.page.locator(this.single_product_varian_sku).nth(index)).toHaveText(await variants[i].sku);
@@ -558,7 +558,7 @@ async verifyGroupedProductCardShopee(shopee_product){
     await expect(this.page.locator(this.grouped_product_shopee_see_detail_button)).toBeVisible();
     await expect(this.page.locator(this.grouped_product_shopee_name)).toHaveText(await shopee_product.name);
     await expect(this.page.locator(this.grouped_product_shopee_sku)).toHaveText(await shopee_product.sku);
-    let locator_price = this.page.locator('span', {has: this.page.locator(this.grouped_product_shopee_price)})
+    let locator_price = this.page.locator(this.grouped_product_shopee_price);
     let price = await locator_price.textContent();
     await expect(price).toBe((await shopee_product.price).replace(/\s/g, ''));
     await expect(this.page.locator(this.grouped_product_shopee_stock)).toHaveText(await shopee_product.stock);
@@ -571,7 +571,7 @@ async verifyGroupedProductCardTokopedia(tokped_product){
     await expect(this.page.locator(this.grouped_product_tokped_see_detail_button)).toBeVisible();
     await expect(this.page.locator(this.grouped_product_tokped_name)).toHaveText(await tokped_product.name);
     await expect(this.page.locator(this.grouped_product_tokped_sku)).toHaveText(await tokped_product.sku);
-    let locator_price = this.page.locator('span', {has: this.page.locator(this.grouped_product_tokped_price)})
+    let locator_price = this.page.locator(this.grouped_product_tokped_price);
     let price = await locator_price.textContent();
     await expect(price).toBe((await tokped_product.price).replace(/\s/g, ''));
     await expect(this.page.locator(this.grouped_product_tokped_stock)).toHaveText(await tokped_product.stock);

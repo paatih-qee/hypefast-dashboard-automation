@@ -69,7 +69,7 @@ constructor(page) {
     this.popup_hapus_promosi_button = '[data-testid="promotion-popup__button__delete-promotion"]';
     this.popup_batalkan_button = '[data-testid="promotion-popup__button__cancel"]';
     // Popup Koneksikan Toko Online
-    this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__icon__close__close"]';
+    this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__close"]';
     this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
     this.popup_marketplace_connection_content = '[data-testid="marketplace-connection-popup__text__content"]';
     this.popup_marketplace_connection_kembali_button = '[data-testid="marketplace-connection-popup__button__back"]';
@@ -262,7 +262,7 @@ async verifyMultiplePromotionData(promotion_data) {
 async checkDetailTokpedMulti(){
     const marketplaceName = await this.page.textContent(this.promotion_list_marketplace_name_text+">> nth=0");
     if (marketplaceName == "Tokopedia"){
-        await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0"); 
+        await this.page.click(this.promotion_list_lihat_detail_button+">> nth=0");
     }
     else {
         await this.page.click(this.promotion_list_lihat_detail_button+">> nth=1");
