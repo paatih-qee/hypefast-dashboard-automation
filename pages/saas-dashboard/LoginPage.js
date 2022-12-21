@@ -52,7 +52,6 @@ async loginWithPromotionAccount() {
 }
 
 async loginWithPromotionVoucherAccount() {
-    await this.page.waitForTimeout(5000);
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
