@@ -44,7 +44,7 @@ const config = {
         headless: true,
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',
-        viewport : {width:1440,height:786}
+        viewport : {width:1536,height:864}
       },
     },
     /* Test against mobile viewports. */

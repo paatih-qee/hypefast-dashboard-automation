@@ -488,6 +488,8 @@ test('Edit Profile - Logout from avatar ( tags: @melaka-edit-profile @melaka-ser
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Click edit profile menu from akunku menu (avatar)
     await homePage.clickKeluarMenu();
     // Verify success logout
     await loginPage.verifySucessLogout();

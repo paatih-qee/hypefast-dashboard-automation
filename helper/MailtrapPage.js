@@ -96,6 +96,7 @@ async verifyEmail(email) {
         await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click()
     ]);
     await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(/.*\/account\/profile/);
     await newPage.close();
 }
 
@@ -137,7 +138,6 @@ async resetPassword(email) {
 }
 
 async searchEmailonInbox(email) {
-    await this.page.click(this.inbox_name_link);
     await this.page.click(this.search_field);
     await this.page.fill(this.search_field, email);
     await this.page.locator(this.search_field).press('Enter');

@@ -116,7 +116,6 @@ async createNewDiscount() {
 }
 
 async verifySinglePromotionData(promotion_data) {
-    console.log(await promotion_data.promotion_name)
     await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.promotion_list_marketplace_name_text).nth(0)).toHaveText(await promotion_data.marketplace_name);
     await expect(this.page.locator(this.promotion_list_tipe_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_type);

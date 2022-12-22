@@ -48,7 +48,7 @@ constructor(page) {
 
 async addProductInPromotionAndVerifyProductlist(first_product_data, second_product_data) {
     const first_product = 'Auto voucher baju kemeja'
-    const second_product = 'Auto voucher earphone hardcase'
+    const second_product = 'Auto Voucher Earphone Hardcase'
 
     // Assert header
     await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Voucher Produk Baru');
@@ -140,7 +140,7 @@ async verifyAddProductWithEmptyProductSelected() {
 
 async deleteProductAndVerifyProductDeleted() {
     const first_product = 'Auto voucher baju kemeja'
-    const second_product = 'Auto voucher earphone hardcase'
+    const second_product = 'Auto Voucher Earphone Hardcase'
 
     // Add product and verify product list
     // Assert header

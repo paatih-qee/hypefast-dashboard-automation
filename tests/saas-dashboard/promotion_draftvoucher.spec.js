@@ -714,3 +714,93 @@ test('Voucher - Verify error duplicate voucher code from draft entry point on vo
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data)
 });
+
+test('Voucher - Fill half mandatory field then save as draft and continue create shop voucher ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher))', async ({page})=>
+{
+    // Test data
+    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'5000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', marketplace_name:'Shopee', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithPromotionVoucherAccount();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Input half mandatory field and click draft button on basic info page
+    await voucherBasicInfoPage.fillHalfMandatoryFieldAndSaveAsDraftShopVoucher(shop_voucher_data);
+    // Filter draft promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Verify draft basic info voucher data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    // Click continue draft button
+    await promotionPage.clickLanjutkanDraft();
+    // Verify the data that the user has input is exist and correct
+    await voucherBasicInfoPage.verifyFillHalfMandatoryFieldAndFillAllMandatoryField(shop_voucher_data);
+    // Verify basic info data on preview page
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
+    // Verify data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    // See details promotion
+    await promotionPage.clickLihatDetail();
+    // View details promotion basic info
+    await detailPromoLaporan.viewDetailVoucherDiscountPercentage(shop_voucher_data);
+    // View details promotion product list
+    await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
+    // Back to promotion list
+    await homePage.goToMyPromotionMenu();
+    // Filter draft promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Verify draft basic info voucher data on promotion list page
+    await promotionPage.verifySinglePromotionData(shop_voucher_data)
+    // Delete voucher on promotion list page
+    await promotionPage.deleteSinglePromotion(shop_voucher_data)
+});
+
+test('Voucher - Voucher - Fill half mandatory field then save as draft and continue create product voucher ( tags: @melaka-voucher @melaka-create-voucher-trx )', async ({page})=>
+{
+   // Test data
+   product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+   first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+   second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+
+   // Go to login page from landing page
+   await landingPage.goToLandingpage();
+   await landingPage.goToLoginPage();
+   // Login using verified email
+   await loginPage.loginWithPromotionVoucherAccount();
+   // Select my promotion menu
+   await homePage.goToMyPromotionMenu();
+   // Click new promotion
+   await promotionPage.createNewProductVoucher();
+   // Input basic info and click lanjutkan button on basic info page
+   await voucherBasicInfoPage.verifyFillHalfMandatoryFieldAndFillAllMandatoryFieldProductVoucher(product_voucher_data);
+   // Filter draft promotion
+   await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+   // Verify data on promotion list page
+   await promotionPage.verifySinglePromotionData(product_voucher_data);
+   // Click continue draft button
+   await promotionPage.clickLanjutkanDraft();
+   // Verify the data that the user has input is exist and correct
+   await voucherBasicInfoPage.verifyFillHalfMandatoryFieldAndFillAllMandatoryField(product_voucher_data);
+   // Add product in promotion
+   await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
+   // Verify basic info data on preview page
+   await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
+   // Filter scheduled promotion after create promotion
+   await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+   // Verify data on promotion list page
+   await promotionPage.verifySinglePromotionData(product_voucher_data);
+   // See details promotion
+   await promotionPage.clickLihatDetail();
+   // View details promotion basic info
+   await detailPromoLaporan.viewDetailVoucherDiscountPercentage(product_voucher_data);
+   // View details promotion product list
+   await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
+   // Back to promotion list
+   await homePage.goToMyPromotionMenu();
+   // Delete voucher on promotion list page
+   await promotionPage.deleteSinglePromotion(product_voucher_data);
+});

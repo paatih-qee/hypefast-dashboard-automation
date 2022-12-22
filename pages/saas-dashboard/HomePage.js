@@ -141,9 +141,12 @@ async clickKoneksiTokoOnlineMenu() {
 async clickKeluarMenu() {
     // Click akunku menu
     await this.page.click(this.akunku_menu);
-    // Click keluar menu
-    await this.page.dblclick(this.keluar_from_akunku_menu);
-    await this.page.waitForTimeout(3000);
+    for (let x = 0; x < 10; x++)  {
+        await this.page.click(this.keluar_from_akunku_menu);
+        await this.page.waitForTimeout(1000);
+        const not_visible_myaccount = await this.page.locator(this.akunku_menu).isVisible();
+        if (not_visible_myaccount == false) { break; }
+    }
 }
 
 async verifySuccessLogin() {
@@ -227,20 +230,28 @@ async verifyDefaultIkhtisarMainDashboard() {
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
     await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toBeVisible();
     await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_icon+">> nth=0")).toBeVisible();
+    // Assert description tooltip first metrics
     await this.page.click(this.metric_card_ikhtisar_tooltip_icon+">> nth=0");
-    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content+">> nth=0")).toHaveText('Total diskon atau cashback dari seluruh pesanan.');
+    await this.page.waitForTimeout(1000);
+    // await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content+">> nth=0")).toHaveText('Total diskon atau cashback dari seluruh pesanan.');
+    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content)).toHaveText('Total diskon atau cashback dari seluruh pesanan.');
+    // Assert action ubah metrics visible first metrics
     await this.page.click(this.metric_card_ikhtisar_action_button+">> nth=0");
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik+">> nth=0")).toBeVisible();
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik+">> nth=0")).not.toBeVisible();
+    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik)).toBeVisible();
+    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik)).not.toBeVisible();
     // Assert second section default
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
     await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toBeVisible();
     await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_icon+">> nth=1")).toBeVisible();
+    // Assert description tooltip second metrics
     await this.page.click(this.metric_card_ikhtisar_tooltip_icon+">> nth=1");
-    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content+">> nth=1")).toHaveText('Total pesanan yang menggunakan promosi, diluar biaya pengiriman.');
+    await this.page.waitForTimeout(1000);
+    // await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content+">> nth=1")).toHaveText('Total pesanan yang menggunakan promosi, diluar biaya pengiriman.');
+    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content)).toHaveText('Total pesanan yang menggunakan promosi, diluar biaya pengiriman.');
+    // Assert action ubah metrics visible second metrics
     await this.page.click(this.metric_card_ikhtisar_action_button+">> nth=1");
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik+">> nth=1")).toBeVisible();
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik+">> nth=1")).not.toBeVisible();
+    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik)).toBeVisible();
+    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik)).not.toBeVisible();
     // Assert third section default
     await expect(this.page.locator(this.atur_metrik_iktisar_button)).toBeVisible();
 }

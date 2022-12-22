@@ -34,6 +34,7 @@ constructor(page) {
 
 async verifyVerifiedAccount(verified_account_data) {
     // Assert url
+    await this.page.locator(this.header_profil_pengguna_txt).isVisible();
     await expect(this.page).toHaveURL(/.*\/account\/profile/);
     // Assert header
     await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Edit Profil');
@@ -53,6 +54,7 @@ async verifyVerifiedAccount(verified_account_data) {
 
 async verifyUnverifiedAccount(unverified_account_data) {
     // Assert url
+    await this.page.locator(this.header_profil_pengguna_txt).isVisible();
     await expect(this.page).toHaveURL(/.*\/account\/profile/);
     // Assert header
     await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Edit Profil');
@@ -119,9 +121,10 @@ async clickUbahEmailButton() {
 
 async verifyEmailSuccesUpdated(account_data) {
     // Assert url
+    await this.page.locator(this.header_profil_pengguna_txt).isVisible();
     await expect(this.page).toHaveURL(/.*\/account\/profile/);
     // Assert header
-    await this.page.waitForTimeout(4000);
+    await this.page.locator(this.header_profil_pengguna_txt).isVisible();
     await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Edit Profil');
     await expect(this.page.locator(this.profil_pengguna_txt)).toContainText('Profil Pengguna');
     // Assert new email already updated in edit profile page
@@ -139,6 +142,7 @@ async clickUbahPasswordButton() {
 
 async verifyPasswordSuccesUpdated() {
     // Assert url
+    await this.page.locator(this.header_profil_pengguna_txt).isVisible();
     await expect(this.page).toHaveURL(/.*\/edit-profil/);
     // Assert header
     await expect(this.page.locator(this.header_profil_pengguna_txt)).toContainText('Edit Profil');
@@ -164,6 +168,7 @@ async VerifyExpiredEmailVerivication() {
 
 async verifyVerifiedAccountAfterChangeEmail(new_account_data, old_account_data) {
     // Assert url
+    await this.page.locator(this.header_profil_pengguna_txt).isVisible();
     await expect(this.page).toHaveURL(/.*\/account\/profile/);
     // Assert header
     await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Edit Profil');
