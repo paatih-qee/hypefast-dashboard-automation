@@ -221,6 +221,7 @@ test('Filter by product stock ( tags: @melaka-inventory @melaka-parallel @melaka
     await productListPage.filterByMinimumStock(min_stock);
     await productListPage.filterByMaximumStock(max_stock);
     await productListPage.clickAppliedFilterButton();
+    await productListPage.searchByProductName(await product.name);
     await productListPage.verifySingleProductwithNoVariantList(product);
     await productListPage.clickAturUlangFilter();
     await productListPage.filterByMinimumStock(min_stock);

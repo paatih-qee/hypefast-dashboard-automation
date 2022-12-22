@@ -558,9 +558,7 @@ async verifyGroupedProductCardShopee(shopee_product){
     await expect(this.page.locator(this.grouped_product_shopee_see_detail_button)).toBeVisible();
     await expect(this.page.locator(this.grouped_product_shopee_name)).toHaveText(await shopee_product.name);
     await expect(this.page.locator(this.grouped_product_shopee_sku)).toHaveText(await shopee_product.sku);
-    let locator_price = this.page.locator(this.grouped_product_shopee_price);
-    let price = await locator_price.textContent();
-    await expect(price).toBe((await shopee_product.price).replace(/\s/g, ''));
+    await expect(this.page.locator(this.grouped_product_shopee_price)).toHaveText(await shopee_product.price);
     await expect(this.page.locator(this.grouped_product_shopee_stock)).toHaveText(await shopee_product.stock);
 }
 
@@ -571,9 +569,7 @@ async verifyGroupedProductCardTokopedia(tokped_product){
     await expect(this.page.locator(this.grouped_product_tokped_see_detail_button)).toBeVisible();
     await expect(this.page.locator(this.grouped_product_tokped_name)).toHaveText(await tokped_product.name);
     await expect(this.page.locator(this.grouped_product_tokped_sku)).toHaveText(await tokped_product.sku);
-    let locator_price = this.page.locator(this.grouped_product_tokped_price);
-    let price = await locator_price.textContent();
-    await expect(price).toBe((await tokped_product.price).replace(/\s/g, ''));
+    await expect(this.page.locator(this.grouped_product_tokped_price)).toHaveText(await tokped_product.price);
     await expect(this.page.locator(this.grouped_product_tokped_stock)).toHaveText(await tokped_product.stock);
 }
 
