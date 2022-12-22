@@ -39,7 +39,9 @@ constructor(page) {
     this.promotion_list_tipe_multi_promosi_text = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[4]/div/div[3]/div[1]/div/button/div[1]/div/div/span[2]';
     // this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]';
     this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]>div>span';
+    //this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]';
     this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]>span>span';
+    this.promotion_list_nama_promosi_multi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]>span';
     this.promotion_list_start_time_promosi_text = '[data-testid="promotion__text__promotion-list-start-time"]';
     this.promotion_list_end_time_promosi_text = '[data-testid="promotion__text__promotion-list-end-time"]';
     this.promotion_list_penjualan_dari_promosi_text = '[data-testid="promotion__text__promotion-list-sales-from-promotion"]';
@@ -248,13 +250,13 @@ async verifyMultiplePromotionData(promotion_data) {
     // Verify data shopee
     //await expect(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=0")).toHaveText(await promotion_data.marketplace_name[0]);
     await expect(this.page.locator(this.promotion_list_tipe_multi_promosi_text+">> nth=0")).toContainText(await promotion_data.promotion_type);
-    await expect(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.promotion_list_nama_promosi_multi_text+">> nth=0")).toHaveText(await promotion_data.promotion_name);
     await expect(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_list_start_time+' - ');
     await expect(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=0")).toHaveText(await promotion_data.promotion_list_end_time);
     // Verify data tokopedia
     //await expect(this.page.locator(this.promotion_list_marketplace_name_text+">> nth=1")).toHaveText(await promotion_data.marketplace_name[1]);
     await expect(this.page.locator(this.promotion_list_tipe_multi_promosi_text+">> nth=0")).toContainText(await promotion_data.promotion_type);
-    await expect(this.page.locator(this.promotion_list_nama_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.promotion_list_nama_promosi_multi_text+">> nth=1")).toHaveText(await promotion_data.promotion_name);
     await expect(this.page.locator(this.promotion_list_start_time_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_list_start_time+' - ');
     await expect(this.page.locator(this.promotion_list_end_time_promosi_text+">> nth=1")).toHaveText(await promotion_data.promotion_list_end_time);
 }
