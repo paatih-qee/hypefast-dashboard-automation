@@ -30,6 +30,7 @@ constructor(page) {
     this.popup_simpan_button = '[data-testid="edit-profile-popup__button__simpan"]';
     this.popup_error_message_name = '[data-testid="edit-profile-popup__field__nama__error"]';
     this.popup_error_message_nomor_telepon = '[data-testid="edit-profile-popup__field__nomor-telepon__error"]';
+    this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
 }
 
 async verifyVerifiedAccount(verified_account_data) {
