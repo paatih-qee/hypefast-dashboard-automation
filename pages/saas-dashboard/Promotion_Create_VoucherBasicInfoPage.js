@@ -204,9 +204,9 @@ async createShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice
     await this.page.fill(this.kode_voucher_field, await shop_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(1, 45));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '10:59'));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(2, 60));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '11:30'));
     // Get period time value
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -2038,8 +2038,8 @@ async checkDisplaySettingPrefilledValue(promotion_data){
 
 async verifyPrefilledDataCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(promotion_data) {
     // define default datetime
-    let default_start_date = await this.setDateAndTimeNew(1, 45);
-    let default_end_date = await this.setDateAndTimeNew(2, 60);
+    let default_start_date = await this.setDateAndTime(1, '10:59');
+    let default_end_date = await this.setDateAndTime(2, '11:30');
     // get basic Info
     await this.page.waitForTimeout(3000);
     const get_voucher_name = await this.page.inputValue(this.nama_voucher_field);

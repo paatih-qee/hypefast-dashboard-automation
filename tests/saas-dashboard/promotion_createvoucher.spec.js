@@ -121,7 +121,11 @@ test('Voucher - Create new shop voucher with discount & by fix amount and check 
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // Check email create voucher success notification
-    // await mailtrapPage.verifyPromotionCreation(subject_email, shop_voucher_data, 'Berhasil');
+    await mailtrapPage.verifyPromotionCreation(subject_email, shop_voucher_data, 'Berhasil');
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
@@ -507,10 +511,10 @@ test('Voucher - Create new product voucher with discount by percentage and no li
 test('Voucher - Create new product voucher with discount & by fix amount and check success email notification ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan',markeplace_name:'SHOPEE'}
     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    const subject_email = "Melaka " + await product_voucher_data.markeplace_name + " promosi " + await product_voucher_data.promotion_name;
+    const subject_email = "[Melaka] " + await product_voucher_data.markeplace_name + " - Promosi " + '"' +await product_voucher_data.promotion_name + '"' +" selesai diproses!";
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -532,7 +536,11 @@ test('Voucher - Create new product voucher with discount & by fix amount and che
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // Check email create voucher success notification
-    // await mailtrapPage.verifyPromotionCreation(subject_email, product_voucher_data, 'Berhasil');
+    await mailtrapPage.verifyPromotionCreation(subject_email, product_voucher_data, 'Berhasil');
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page

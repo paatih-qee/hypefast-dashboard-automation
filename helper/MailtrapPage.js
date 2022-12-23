@@ -29,8 +29,7 @@ constructor(page) {
     this.promotion_type = '[data-testid="email__text__promotion-type"]';
     this.promotion_name = '[data-testid="email__text__promotion-name"]';
     this.promotion_status = '[data-testid="email__text__status-proses"]';
-    // this.product_detail_button = '[data-testid="email__button__lihat-promosi"]';
-    this.product_detail_button = 'text="Lihat Promosi"'
+    this.product_detail_button = '[data-testid="email__button__lihat-promosi"]';
     // Marketplace Connection - email notif to admin
     this.marketplace_connection_email_message= '[data-testid="email__text__email-message"]';
     this.marketplace_connection_user_id= '[data-testid="email__text__user-id"]';
@@ -115,6 +114,7 @@ async verifyPromotionCreation(subject_email,promotion_data,creation_status) {
         await this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button).click()
     ]);
     await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(/.*\/promotion-list/);
     await newPage.close();
 }
 
@@ -138,6 +138,7 @@ async resetPassword(email) {
 }
 
 async searchEmailonInbox(email) {
+    await this.page.locator(this.search_field).isVisible();
     await this.page.click(this.search_field);
     await this.page.fill(this.search_field, email);
     await this.page.locator(this.search_field).press('Enter');
