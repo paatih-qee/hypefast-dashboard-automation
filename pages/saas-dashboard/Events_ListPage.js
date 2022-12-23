@@ -12,7 +12,7 @@ constructor(page) {
     // page title and tab
     this.event_list_page_title = '[data-testid="event-list__text__title"]';
     this.new_event_tab = '[data-testid="event-list__tab__new-event"]';
-    // this.past_event_tab = '[data-testid="event-list__tab__past-event"]';
+    this.past_event_tab = '[data-testid="event-list__tab__past-event"]';
     // no events created
     this.no_event_list_title = '[data-testid="event-list__text__no-events__title"]';
     this.no_event_list_subtitle = '[data-testid="event-list__text__no-events__subtitle"]';
@@ -39,9 +39,9 @@ async validateEventListPageAsLoginUser(){
 }
 
 async validateEventListPageAsGuest(){
-    await this.header.validateHeader();
-    await expect(this.page.locator(this.event_list_page_title)).toHaveText('Webinar Kami');
+    await expect(this.page.locator(this.event_list_page_title).nth(0)).toHaveText('Webinar Kami');
     await expect(this.page.locator(this.new_event_tab)).toHaveText('Baru');
+    await this.header.validateHeader();
 }
 
 async validateOngoingEventsList(data_events){
@@ -65,13 +65,15 @@ async validateNoOngoingEventsList(){
 }
 
 async clickLihatWebinar(events_title){
-    var events_list = await this.page.getEventsList();
+    var events_list = await this.getEventsList();
     var index = events_list.indexOf(await events_title);
+    index = index - 1
     await this.page.click(this.events_see_details_button+">> nth="+index.toString());
 }
 
 async getEventsList(){
-    var event_list = [];
+    var events_list = [];
+    await this.page.locator(this.events_title).first().waitFor();
     var total_list = await this.page.locator(this.events_title).count();
     // get product name in list
     for (let i = 0; i < total_list; i++)  {

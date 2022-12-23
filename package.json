@@ -5,17 +5,17 @@
   "main": "index.js",
   "scripts": {
     "desktop-all-test": "npx playwright test --project=desktop",
-    "desktop-so-test" : "npx playwright test --grep @so --project=desktop",
-    "desktop-marketing-test" : "npx playwright test --grep @marketing --project=desktop",
-    "desktop-saas-test" : "npx playwright test --grep @saas --project=desktop",
+    "desktop-so-test": "npx playwright test --grep @so --project=desktop",
+    "desktop-marketing-test": "npx playwright test --grep @marketing --project=desktop",
+    "desktop-saas-test": "npx playwright test --grep @saas --project=desktop",
     "mobile-phone-all-test": "npx playwright test --project=phone",
-    "mobile-phone-so-test" : "npx playwright test --grep @so --project=phone",
-    "mobile-phone-marketing-test" : "npx playwright test --grep @marketing --project=phone",
-    "mobile-phone-saas-test" : "npx playwright test --grep @saas --project=phone",
+    "mobile-phone-so-test": "npx playwright test --grep @so --project=phone",
+    "mobile-phone-marketing-test": "npx playwright test --grep @marketing --project=phone",
+    "mobile-phone-saas-test": "npx playwright test --grep @saas --project=phone",
     "mobile-tab-all-test": "npx playwright test --project=tablet",
-    "mobile-tab-so-test" : "npx playwright test --grep @so --project=tablet",
-    "mobile-tab-marketing-test" : "npx playwright test --grep @marketing --project=tablet",
-    "mobile-tab-saas-test" : "npx playwright test --grep @saas --project=tablet"
+    "mobile-tab-so-test": "npx playwright test --grep @so --project=tablet",
+    "mobile-tab-marketing-test": "npx playwright test --grep @marketing --project=tablet",
+    "mobile-tab-saas-test": "npx playwright test --grep @saas --project=tablet"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +24,8 @@
     "@playwright/test": "^1.23.1"
   },
   "dependencies": {
-    "dotenv": "^16.0.1"
+    "axios": "^1.2.1",
+    "dotenv": "^16.0.1",
+    "form-data": "^4.0.0"
   }
 }

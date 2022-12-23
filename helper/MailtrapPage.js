@@ -145,6 +145,7 @@ async searchEmailonInbox(email) {
 
 async verifyNewEmail(email) {
     await this.page.goto(this.url);
+    await this.goToMyInbox();
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
@@ -157,13 +158,15 @@ async verifyNewEmail(email) {
     await newPage.close();
 }
 
-async verifyParticipateEvents(subject_email,events) {
-    var start_time = dateFormater.formatTime(data_events.start_time);
-    var end_time = dateFormater.formatTime(data_events.end_time);
-    var date = dateFormater.formatDate(data_events.start_time);
-    var time = start_time + ' - ' + end_time;
+async verifyParticipateEvents(events) {
+    // var start_time = dateFormater.formatTime(events.start_time);
+    // var end_time = dateFormater.formatTime(events.end_time);
+    // var date = dateFormater.formatDate(events.start_time);
+    // var time = start_time + ' - ' + end_time;
+    console.log(events);
+    var subject_email = `Event ${events.title} confirmation`
     // open email
-    await this.loginToMailtrap();
+    await this.loginToMailtrap('Dev Environtment');
     await this.searchEmailonInbox(subject_email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
@@ -182,14 +185,13 @@ async verifyParticipateEvents(subject_email,events) {
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_add_to_calendar_button)).toBeEnabled();
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.details_events_detail_link)).toBeVisible();
 }
+
 async addToCalendarFromEmail(){
     await this.page.click(this.details_events_add_to_calendar_button);
-    await expect(this.page).toHaveURL(/.*\/calendar/);
 }
 
-async openDetailsEventFromEmail(){
-    await this.page.click(this.details_events_add_to_calendar_button);
-    await expect(this.page).toHaveURL(/.*\/calendar/);
+async openDetailsEventFromEmail(data_events){
+    await this.page.click(this.details_events_detail_link);
 }
 
 }

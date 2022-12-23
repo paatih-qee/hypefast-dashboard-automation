@@ -227,7 +227,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-onb --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test -g @melaka-smoke-test-serial-onb --retries=1 --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -238,7 +238,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-parallel --project=desktop --reporter=line,html
+        - npx playwright test -g @melaka-smoke-test-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -261,6 +261,17 @@ steps:
         - node
       script:
         - npx playwright test -g @melaka-smoke-test-serial-discount --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-events-single-worker
+      name: 'E2E Test Melaka Dashboard - Smoke Test Events Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-serial-events --retries=1 --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -382,7 +393,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-events --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test -g @melaka-events --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -445,6 +456,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
     melaka-feature-landing-page:
       - step: *install-dependencies
       - step: *e2e-test-saas-landing-page-desktop

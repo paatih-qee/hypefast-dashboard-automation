@@ -63,7 +63,7 @@ async goToHomePage() {
     await this.checkMobileView();
     await this.page.click(this.home_txt_link);
     await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']);
-    
+
 }
 
 async goToEventPageFromEdukasiDroplist() {
@@ -198,10 +198,22 @@ async validateHeader(){
     if (mobileview) {
         await this.page.locator(this.hamburger_menu).isVisible();
     } else {
-        await expect(this.page.locator(this.home_txt_link)).toBeVisible();
-        await expect(this.page.locator(this.edukasi_drop_list)).toBeVisible();
-        await expect(this.page.locator(this.masuk_btn)).toBeVisible();
-        await expect(this.page.locator(this.daftar_sekarang_btn)).toBeVisible();
+        await expect(this.page.locator(this.home_txt_link).nth(0)).toBeVisible();
+        await expect(this.page.locator(this.edukasi_drop_list).nth(0)).toBeVisible();
+        await expect(this.page.locator(this.masuk_btn).nth(0)).toBeVisible();
+        await expect(this.page.locator(this.daftar_sekarang_btn).nth(0)).toBeVisible();
+    }
+}
+
+async validateNoHeader(){
+    const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
+    if (mobileview) {
+        await this.page.locator(this.hamburger_menu).isVisible();
+    } else {
+        await expect(this.page.locator(this.home_txt_link).nth(0)).not.toBeVisible();
+        await expect(this.page.locator(this.edukasi_drop_list).nth(0)).not.toBeVisible();
+        await expect(this.page.locator(this.masuk_btn).nth(0)).not.toBeVisible();
+        await expect(this.page.locator(this.daftar_sekarang_btn).nth(0)).not.toBeVisible();
     }
 }
 }

@@ -16,7 +16,7 @@ constructor(page) {
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.infografis_pembeli_menu = '[data-testid="home__menu__demographics"]:visible'
-    this.daftar_webinar_menu = '[data-testid="home__menu__events-list"]:visible'
+    this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
@@ -566,6 +566,7 @@ async clickDaftarWebinarMenu() {
     // Check mobile view
     await this.checkMobileView();
     // Go to promosi saya
+    await this.page.waitForTimeout(2000);
     await this.page.click(this.daftar_webinar_menu);
 }
 
