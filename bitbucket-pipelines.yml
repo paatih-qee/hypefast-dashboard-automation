@@ -192,7 +192,7 @@ steps:
         - node
       script:
         - ENV="PRODUCTION"
-        - npx playwright test --grep @melaka-production-landing --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-lp-production --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**

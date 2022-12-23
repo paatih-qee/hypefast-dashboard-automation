@@ -4,6 +4,7 @@ class EditProfileChangeEmailPage {
 
 constructor(page) {
     this.page = page;
+    this.env = process.env.ENV;
     //locators
     this.header_ubah_email_text = '[data-testid="edit-profile-change-email__text__change-email"]';
     this.header_masukkan_email_baru_text = '[data-testid="edit-profile-change-email__text__input-new-email"]';
@@ -72,7 +73,7 @@ async inputInvalidEmail() {
 }
 
 async updateEmailWithRegisteredEmail() {
-    await this.page.fill(this.email_baru_field, 'verified@mail.com');
+    await this.page.fill(this.email_baru_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL'])
     await this.page.click(this.ubah_email_button);
     await expect(this.page.locator(this.error_message_email_baru_field)).toContainText('Email sudah terdaftar.');
 }

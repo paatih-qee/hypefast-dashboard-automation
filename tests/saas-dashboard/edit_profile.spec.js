@@ -1,10 +1,11 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
+var env = process.env.ENV;
 
 // test data
-const verified_account_data = {name:'Verified Account Name', phone:'+6281281337720', email:'verified@mail.com'};
-const unverified_account_data = {name:'Unverified Account Name', phone:'+6281281337728', email:'unverified@mail.com'};
+const verified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME'], phone:'+6281281337720', email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']};
+const unverified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME'], phone:'+6281281337728', email:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']};
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -19,7 +20,6 @@ test.beforeEach(async({page}, testInfo)=>
     homePage = saasDashboard.getHomePage();
     registerPage = saasDashboard.getRegisterPage();
     mailtrapPage = saasDashboard.getMailtrapPage();
-    env = process.env.ENV;
 });
 
 test('Edit Profile - User verify verified account on profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-production @melaka-regression-serial)', async ({page})=>
