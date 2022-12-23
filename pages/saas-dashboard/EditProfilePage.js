@@ -153,12 +153,8 @@ async verifyPasswordSuccesUpdated() {
 }
 
 async clickLogoutButton() {
-    for (let x = 0; x < 10; x++)  {
-        await this.page.click(this.keluar_button);
-        await this.page.waitForTimeout(1000);
-        const not_visible_myaccount = await this.page.locator(this.akunku_menu).isVisible();
-        if (not_visible_myaccount == false) { break; }
-    }
+    await this.page.click(this.keluar_button);
+    await this.page.waitForTimeout(3000);
 }
 
 async clickSendLinkVerificationNotificationBar() {
