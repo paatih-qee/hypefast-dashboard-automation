@@ -1,7 +1,8 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-const randomizer = require('../../helper/randomizer_user_saas')
+const randomizer = require('../../helper/randomizer_user_saas');
 
+test.describe.configure({ mode: 'parallel' });
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -171,7 +172,7 @@ test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demograp
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test.skip('Customer Infographic - Filter data by date range ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+test('Customer Infographic - Filter data by date range ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data
@@ -206,16 +207,19 @@ test.skip('Customer Infographic - Filter data by date range ( tags: @melaka-demo
     await customerInfographicPage.verifyFooterData();
 });
 
-test.skip('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+test('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
    // Test data
    // Need to fill the data
    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
    const start_date = '2022-11-13';
    const end_date = '2022-11-17';
+   const jakarta_barat = {name:'KOTA JAKARTA BARAT',order:'0'}
    const jakarta_pusat = {name:'KOTA JAKARTA PUSAT',order:'1'};
    const jakarta_selatan = {name:'KOTA JAKARTA SELATAN',order:'1'};
-   const dkijakarta_data = {name:'DKI JAKARTA',order:'2',cities:[jakarta_pusat,jakarta_selatan]};
+   const jakarta_timur = {name:'KOTA JAKARTA TIMUR',order:'0'}
+   const jakarta_utara = {name:'KOTA JAKARTA UTARA',order:'0'}
+   const dkijakarta_data = {name:'DKI JAKARTA',order:'2',cities:[jakarta_pusat,jakarta_selatan,jakarta_barat,jakarta_timur,jakarta_utara]};
    // Go to login page
    await loginPage.goToLoginPage();
    // Login using verified email
@@ -230,51 +234,51 @@ test.skip('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: 
    await customerInfographicPage.validateDKIData(dkijakarta_data);
 });
 
-test.skip('(X - No Account) Customer Infographic - Verify customer infographic with user that only connected to tokopedia ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
-{
-    // Test data
-    const account = {email:'', password:''};
+// test.skip('(X - No Account) Customer Infographic - Verify customer infographic with user that only connected to tokopedia ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+// {
+//     // Test data
+//     const account = {email:'', password:''};
 
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographicMenu();
-    // Verify customer infografic overview page
-    await customerInfographicPage.verifyDefaultMarketplaceFilter('Tokopedia only');
-    // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
-});
+//     // Go to login page
+//     await loginPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+//     // Verify user can access customer infographic menu
+//     await homePage.clickCustomerInfographicMenu();
+//     // Verify customer infografic overview page
+//     await customerInfographicPage.verifyDefaultMarketplaceFilter('Tokopedia only');
+//     // Verify customer infography visibility
+//     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+// });
 
-test.skip('(X - No account) Customer Infographic - Login with User that already connected to marketplace but have no customer infographic data ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
-{
-    // Test data
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+// test.skip('(X - No account) Customer Infographic - Login with User that already connected to marketplace but have no customer infographic data ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+// {
+//     // Test data
+//     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
 
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographicMenu();
-    // Verify customer infografic overview page
-    await customerInfographicPage.verifyAllsectionNoOrderData();
-});
+//     // Go to login page
+//     await loginPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+//     // Verify user can access customer infographic menu
+//     await homePage.clickCustomerInfographicMenu();
+//     // Verify customer infografic overview page
+//     await customerInfographicPage.verifyAllsectionNoOrderData();
+// });
 
-test.skip('(X - No Account) Customer Infographic - Verify customer infographic with user that only connected to shopee ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
-{
-    // Test data
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+// test.skip('(X - No Account) Customer Infographic - Verify customer infographic with user that only connected to shopee ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+// {
+//     // Test data
+//     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
 
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographicMenu();
-    // Verify marketplace source of order
-    await customerInfographicPage.verifyDefaultMarketplaceFilter('Shopee');
-    // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
-});
+//     // Go to login page
+//     await loginPage.goToLoginPage();
+//     // Login using verified email
+//     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+//     // Verify user can access customer infographic menu
+//     await homePage.clickCustomerInfographicMenu();
+//     // Verify marketplace source of order
+//     await customerInfographicPage.verifyDefaultMarketplaceFilter('Shopee');
+//     // Verify customer infography visibility
+//     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+// });

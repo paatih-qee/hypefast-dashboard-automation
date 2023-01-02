@@ -35,85 +35,85 @@ constructor(page) {
     this.lokasi_list_empty_data_placeholder_desc ='[data-testid="demographics__text__customer-location-empty-data__description"]';
     this.back_to_province_button = '[data-testid="demographics__button__back-to-province"]';
     // customer location maps area (Indonesia)
-    this.aceh_maps_area = '[data-testid="demographics__maps__aceh"]';
-    this.aceh_tooltip_info = '[data-testid="demographics__maps__aceh__tooltip__message"]';
-    this.bali_maps_area = '[data-testid="demographics__maps__bali"]';
-    this.bali_tooltip_info = '[data-testid="demographics__maps__bali__tooltip__message"]';
-    this.bangka_belitung_maps_area = '[data-testid="demographics__maps__bangka-belitung"]';
-    this.bangka_belitung_tooltip_info = '[data-testid="demographics__maps__bangka-belitung__tooltip__message"]';
-    this.banten_maps_area = '[data-testid="demographics__maps__banten"]';
-    this.banten_tooltip_info = '[data-testid="demographics__maps__banten__tooltip__message"]';
-    this.bengkulu_maps_area = '[data-testid="demographics__maps__bengkulu"]';
-    this.bengkulu_tooltip_info = '[data-testid="demographics__maps__bengkulu__tooltip__message"]';
-    this.gorontalo_maps_area = '[data-testid="demographics__maps__gorontalo"]';
-    this.gorontalo_tooltip_info = '[data-testid="demographics__maps__gorontalo__tooltip__message"]';
-    this.irian_jaya_barat_maps_area = '[data-testid="demographics__maps__irian-jaya-barat"]';
-    this.irian_jaya_barat_tooltip_info = '[data-testid="demographics__maps__irian-jaya-barat__tooltip__message"]';
-    this.jakarta_raya_maps_area = '[data-testid="demographics__maps__jakarta-raya"]';
-    this.jakarta_raya_tooltip_info = '[data-testid="demographics__maps__jakarta-raya__tooltip__message"]';
-    this.jambi_maps_area = '[data-testid="demographics__maps__jambi"]';
-    this.jambi_tooltip_info = '[data-testid="demographics__maps__jambi__tooltip__message"]';
-    this.jawa_barat_maps_area = '[data-testid="demographics__maps__jawa-barat"]';
-    this.jawa_barat_tooltip_info = '[data-testid="demographics__maps__jawa-barat__tooltip__message"]';
-    this.jawa_tengah_maps_area = '[data-testid="demographics__maps__jawa-tengah"]';
-    this.jawa_tengah_tooltip_info = '[data-testid="demographics__maps__jawa-tengah__tooltip__message"]';
-    this.jawa_timur_maps_area = '[data-testid="demographics__maps__jawa-timur"]';
-    this.jawa_timur_tooltip_info = '[data-testid="demographics__maps__jawa-timur__tooltip__message"]';
-    this.kalimantan_barat_maps_area = '[data-testid="demographics__maps__kalimantan-barat"]';
-    this.kalimantan_barat_tooltip_info = '[data-testid="demographics__maps__kalimantan-barat__tooltip__message"]';
-    this.kalimantan_selatan_maps_area = '[data-testid="demographics__maps__kalimantan-selatan"]';
-    this.kalimantan_selatan_tooltip_info = '[data-testid="demographics__maps__kalimantan-selatan__tooltip__message"]';
-    this.kalimantan_tengah_maps_area = '[data-testid="demographics__maps__kalimantan-tengah"]';
-    this.kalimantan_tengah_tooltip_info = '[data-testid="demographics__maps__kalimantan-tengah__tooltip__message"]';
-    this.kalimantan_timur_maps_area = '[data-testid="demographics__maps__kalimantan-timur"]';
-    this.kalimantan_timur_tooltip_info = '[data-testid="demographics__maps__kalimantan-timur__tooltip__message"]';
-    this.kalimantan_utara_maps_area = '[data-testid="demographics__maps__kalimantan-utara"]';
-    this.kalimantan_utara_tooltip_info = '[data-testid="demographics__maps__kalimantan-utara__tooltip__message"]';
-    this.kepulauan_riau_maps_area = '[data-testid="demographics__maps__kepulauan-riau"]';
-    this.kepulauan_riau_tooltip_info = '[data-testid="demographics__maps__kepulauan-riau__tooltip__message"]';
-    this.lampung_maps_area = '[data-testid="demographics__maps__lampung"]';
-    this.lampung_tooltip_info = '[data-testid="demographics__maps__lampung__tooltip__message"]';
-    this.maluku_utara_maps_area = '[data-testid="demographics__maps__maluku-utara"]';
-    this.maluku_utara_tooltip_info = '[data-testid="demographics__maps__maluku-utara__tooltip__message"]';
-    this.maluku_maps_area = '[data-testid="demographics__maps__maluku"]';
-    this.maluku_tooltip_info = '[data-testid="demographics__maps__maluku__tooltip__message"]';
-    this.nusa_tenggara_barat_maps_area = '[data-testid="demographics__maps__nusa-tenggara-barat"]';
-    this.nusa_tenggara_barat_tooltip_info = '[data-testid="demographics__maps__nusa-tenggara-barat__tooltip__message"]';
-    this.nusa_tenggara_timur_maps_area = '[data-testid="demographics__maps__nusa-tenggara-timur"]';
-    this.nusa_tenggara_timur_tooltip_info = '[data-testid="demographics__maps__nusa-tenggara-timur__tooltip__message"]';
-    this.papua_maps_area = '[data-testid="demographics__maps__papua"]';
-    this.papua_tooltip_info = '[data-testid="demographics__maps__papua__tooltip__message"]';
-    this.riau_maps_area = '[data-testid="demographics__maps__riau"]';
-    this.riau_tooltip_info = '[data-testid="demographics__maps__riau__tooltip__message"]';
-    this.sulawesi_barat_maps_area = '[data-testid="demographics__maps__sulawesi-barat"]';
-    this.sulawesi_barat_tooltip_info = '[data-testid="demographics__maps__sulawesi-barat__tooltip__message"]';
-    this.sulawesi_selatan_maps_area = '[data-testid="demographics__maps__sulawesi-selatan"]';
-    this.sulawesi_selatan_tooltip_info = '[data-testid="demographics__maps__sulawesi-selatan__tooltip__message"]';
-    this.sulawesi_tengah_maps_area = '[data-testid="demographics__maps__sulawesi-tengah"]';
-    this.sulawesi_tengah_tooltip_info = '[data-testid="demographics__maps__sulawesi-tengah__tooltip__message"]';
-    this.sulawesi_tenggara_maps_area = '[data-testid="demographics__maps__sulawesi-tenggara"]';
-    this.sulawesi_tenggara_tooltip_info = '[data-testid="demographics__maps__sulawesi-tenggara__tooltip__message"]';
-    this.sulawesi_utara_maps_area = '[data-testid="demographics__maps__sulawesi-utara"]';
-    this.sulawesi_utara_tooltip_info = '[data-testid="demographics__maps__sulawesi-utara__tooltip__message"]';
-    this.sumatra_barat_maps_area = '[data-testid="demographics__maps__sumatera-barat"]';
-    this.sumarta_barat_tooltip_info = '[data-testid="demographics__maps__sumarta-barat__tooltip__message"]';
-    this.sumatra_selatan_maps_area = '[data-testid="demographics__maps__sumatera-selatan"]';
-    this.sumarta_selatan_tooltip_info = '[data-testid="demographics__maps__sumarta-selatan__tooltip__message"]';
-    this.sumatra_utara_maps_area = '[data-testid="demographics__maps__sumatera-utara"]';
-    this.sumarta_utara_tooltip_info = '[data-testid="demographics__maps__sumarta-utara__tooltip__message"]';
-    this.yogyakarta_maps_area = '[data-testid="demographics__maps__yogyakarta"]';
-    this.yogyakarta_tooltip_info = '[data-testid="demographics__maps__yogyakarta__tooltip__message"]';
+    this.aceh_maps_area = '[data-testid="demographics-map-aceh"]';
+    this.aceh_tooltip_info = '[data-testid="demographics-map-aceh__tooltip__message"]';
+    this.bali_maps_area = '[data-testid="demographics-map-bali"]';
+    this.bali_tooltip_info = '[data-testid="demographics-map-bali__tooltip__message"]';
+    this.bangka_belitung_maps_area = '[data-testid="demographics-map-bangka_belitung"]';
+    this.bangka_belitung_tooltip_info = '[data-testid="demographics-map-bangka_belitung__tooltip__message"]';
+    this.banten_maps_area = '[data-testid="demographics-map-banten"]';
+    this.banten_tooltip_info = '[data-testid="demographics-map-banten__tooltip__message"]';
+    this.bengkulu_maps_area = '[data-testid="demographics-map-bengkulu"]';
+    this.bengkulu_tooltip_info = '[data-testid="demographics-map-bengkulu__tooltip__message"]';
+    this.gorontalo_maps_area = '[data-testid="demographics-map-gorontalo"]';
+    this.gorontalo_tooltip_info = '[data-testid="demographics-map-gorontalo__tooltip__message"]';
+    this.irian_jaya_barat_maps_area = '[data-testid="demographics-map-papua_barat"]';
+    this.irian_jaya_barat_tooltip_info = '[data-testid="demographics-maps-papua_barat__tooltip__message"]';
+    this.jakarta_raya_maps_area = '[data-testid="demographics-map-jakarta_raya"]';
+    this.jakarta_raya_tooltip_info = '[data-testid="demographics__maps__Jakarta Raya__tooltip__message"]';
+    this.jambi_maps_area = '[data-testid="demographics-map-jambi"]';
+    this.jambi_tooltip_info = '[data-testid="demographics-map-jambi__tooltip__message"]';
+    this.jawa_barat_maps_area = '[data-testid="demographics-map-jawa_barat"]';
+    this.jawa_barat_tooltip_info = '[data-testid="demographics-map-jawa_barat__tooltip__message"]';
+    this.jawa_tengah_maps_area = '[data-testid="demographics-map-jawa_tengah"]';
+    this.jawa_tengah_tooltip_info = '[data-testid="demographics-map-jawa_tengah__tooltip__message"]';
+    this.jawa_timur_maps_area = '[data-testid="demographics-map-jawa_timur"]';
+    this.jawa_timur_tooltip_info = '[data-testid="demographics-map-jawa_timur__tooltip__message"]';
+    this.kalimantan_barat_maps_area = '[data-testid="demographics-map-kalimantan_barat"]';
+    this.kalimantan_barat_tooltip_info = '[data-testid="demographics-map-kalimantan_barat__tooltip__message"]';
+    this.kalimantan_selatan_maps_area = '[data-testid="demographics-map-kalimantan_selatan"]';
+    this.kalimantan_selatan_tooltip_info = '[data-testid="demographics-map-kalimantan_selatan__tooltip__message"]';
+    this.kalimantan_tengah_maps_area = '[data-testid="demographics-map-kalimantan_tengah"]';
+    this.kalimantan_tengah_tooltip_info = '[data-testid="demographics-map-kalimantan_tengah__tooltip__message"]';
+    this.kalimantan_timur_maps_area = '[data-testid="demographics-map-kalimantan_timur"]';
+    this.kalimantan_timur_tooltip_info = '[data-testid="demographics-map-kalimantan_timur__tooltip__message"]';
+    this.kalimantan_utara_maps_area = '[data-testid="demographics-map-kalimantan_utara"]';
+    this.kalimantan_utara_tooltip_info = '[data-testid="demographics-map-kalimantan_utara__tooltip__message"]';
+    this.kepulauan_riau_maps_area = '[data-testid="demographics-map-kepulauan_riau"]';
+    this.kepulauan_riau_tooltip_info = '[data-testid="demographics-map-kepulauan_riau__tooltip__message"]';
+    this.lampung_maps_area = '[data-testid="demographics-map-lampung"]';
+    this.lampung_tooltip_info = '[data-testid="demographics-map-lampung__tooltip__message"]';
+    this.maluku_utara_maps_area = '[data-testid="demographics-map-maluku_utara"]';
+    this.maluku_utara_tooltip_info = '[data-testid="demographics-map-maluku_utara__tooltip__message"]';
+    this.maluku_maps_area = '[data-testid="demographics-map-maluku"]';
+    this.maluku_tooltip_info = '[data-testid="demographics-map-maluku__tooltip__message"]';
+    this.nusa_tenggara_barat_maps_area = '[data-testid="demographics-map-nusa_tenggara_barat"]';
+    this.nusa_tenggara_barat_tooltip_info = '[data-testid="demographics-map-nusa_tenggara_barat__tooltip__message"]';
+    this.nusa_tenggara_timur_maps_area = '[data-testid="demographics-map-nusa_tenggara_timur"]';
+    this.nusa_tenggara_timur_tooltip_info = '[data-testid="demographics-map-nusa_tenggara_timur__tooltip__message"]';
+    this.papua_maps_area = '[data-testid="demographics-map-papua"]';
+    this.papua_tooltip_info = '[data-testid="demographics-map-papua__tooltip__message"]';
+    this.riau_maps_area = '[data-testid="demographics-map-riau"]';
+    this.riau_tooltip_info = '[data-testid="demographics-map-riau__tooltip__message"]';
+    this.sulawesi_barat_maps_area = '[data-testid="demographics-map-sulawesi_barat"]';
+    this.sulawesi_barat_tooltip_info = '[data-testid="demographics-map-sulawesi_barat__tooltip__message"]';
+    this.sulawesi_selatan_maps_area = '[data-testid="demographics-map-sulawesi_selatan"]';
+    this.sulawesi_selatan_tooltip_info = '[data-testid="demographics-map-sulawesi_selatan__tooltip__message"]';
+    this.sulawesi_tengah_maps_area = '[data-testid="demographics-map-sulawesi_tengah"]';
+    this.sulawesi_tengah_tooltip_info = '[data-testid="demographics-map-sulawesi_tengah__tooltip__message"]';
+    this.sulawesi_tenggara_maps_area = '[data-testid="demographics-map-sulawesi_tenggara"]';
+    this.sulawesi_tenggara_tooltip_info = '[data-testid="demographics-map-sulawesi_tenggara__tooltip__message"]';
+    this.sulawesi_utara_maps_area = '[data-testid="demographics-map-sulawesi_utara"]';
+    this.sulawesi_utara_tooltip_info = '[data-testid="demographics-map-sulawesi_utara__tooltip__message"]';
+    this.sumatra_barat_maps_area = '[data-testid="demographics-map-sumatera_barat"]';
+    this.sumarta_barat_tooltip_info = '[data-testid="demographics-map-sumarta-barat__tooltip__message"]';
+    this.sumatra_selatan_maps_area = '[data-testid="demographics-map-sumatera_selatan"]';
+    this.sumarta_selatan_tooltip_info = '[data-testid="demographics-map-sumarta-selatan__tooltip__message"]';
+    this.sumatra_utara_maps_area = '[data-testid="demographics-map-sumatera_utara"]';
+    this.sumarta_utara_tooltip_info = '[data-testid="demographics-map-sumarta-utara__tooltip__message"]';
+    this.yogyakarta_maps_area = '[data-testid="demographics-map-yogyakarta"]';
+    this.yogyakarta_tooltip_info = '[data-testid="demographics-map-yogyakarta__tooltip__message"]';
     // customer location maps area (DKI Jakarta)
-    this.jakarta_barat_maps_area = '[data-testid="demographics__maps__jakarta-barat"]';
-    this.jakarta_barat_tooltip_info = '[data-testid="demographics__maps__jakarta-barat__tooltip__message"]';
-    this.jakarta_pusat_maps_area = '[data-testid="demographics__maps__jakarta-pusat"]';
-    this.jakarta_pusat_tooltip_info = '[data-testid="demographics__maps__jakarta-pusat__tooltip__message"]';
-    this.jakarta_selatan_maps_area = '[data-testid="demographics__maps__jakarta-selatan"]';
-    this.jakarta_selatan_tooltip_info = '[data-testid="demographics__maps__jakarta-selatan__tooltip__message"]';
-    this.jakarta_timur_maps_area = '[data-testid="demographics__maps__jakarta-timur"]';
-    this.jakarta_timur_tooltip_info = '[data-testid="demographics__maps__jakarta-timur__tooltip__message"]';
-    this.jakarta_utara_maps_area = '[data-testid="demographics__maps__jakarta-utara"]';
-    this.jakarta_utara_tooltip_info = '[data-testid="demographics__maps__jakarta-utara__tooltip__message"]';
+    this.jakarta_barat_maps_area = '[data-testid="demographics-map-jakarta_barat"]';
+    this.jakarta_barat_tooltip_info = '[data-testid="demographics__maps__Jakarta Barat__tooltip__message"]';
+    this.jakarta_pusat_maps_area = '[data-testid="demographics-map-jakarta_pusat"]';
+    this.jakarta_pusat_tooltip_info = '[data-testid="demographics__maps__Jakarta Pusat__tooltip__message"]';
+    this.jakarta_selatan_maps_area = '[data-testid="demographics-map-jakarta_selatan"]';
+    this.jakarta_selatan_tooltip_info = '[data-testid="demographics__maps__Jakarta Selatan__tooltip__message"]';
+    this.jakarta_timur_maps_area = '[data-testid="demographics-map-jakarta_timur"]';
+    this.jakarta_timur_tooltip_info = '[data-testid="demographics__maps__Jakarta Timur__tooltip__message"]';
+    this.jakarta_utara_maps_area = '[data-testid="demographics-map-jakarta_utara"]';
+    this.jakarta_utara_tooltip_info = '[data-testid="demographics__maps__Jakarta Utara__tooltip__message"]';
     // customer average order value (AOV) section
     this.aov_title = '[data-testid="demographics__text__aov__title"]';
     this.aov_subtitle = '[data-testid="demographics__text__aov__subtitle"]';
@@ -280,6 +280,7 @@ async getProvincesNameInList(){
 
 async getCitiesNameInList(){
     let cities_names = [];
+    let str = '';
     await this.page.locator(this.cities_list_text).first().waitFor();
     // get cities name in list
     let total_cities = await this.page.locator(this.cities_list_text).count();
@@ -303,7 +304,7 @@ async verifyCustomerInfographyVisibleWithData(){
 async verifyCustomerLocationProvincesDataVisible(){
     await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
     await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
-    //await this.validateIndonesiaMapsVisible();
+    await this.validateIndonesiaMapsVisible();
     // validate provinces list visible
     await this.page.locator(this.provinces_list_text).first().waitFor();
     let total_provinces = await this.page.locator(this.provinces_list_text).count();
@@ -328,7 +329,7 @@ async verifyCustomerLocationCitiesDataVisible(){
 async verifyCustomerLocationProvinceDataSpecificValue(...provinces){
     await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
     await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
-    //await this.validateIndonesiaMapsVisible();
+    await this.validateIndonesiaMapsVisible();
     // validate provinces list data
     let provinces_name = await this.getProvincesNameInList();
     for (let i = 0; i < provinces.length; i++)  {
@@ -402,7 +403,7 @@ async verifyGenderDataSpecificValue(gender){
     await expect(this.page.locator(this.gender_subtitle)).toHaveText("Persentase informasi jenis kelamin pelanggan yang bertransaksi di tokomu.");
     for (var i = 0; i < 3; i++){
         await expect(this.page.locator(this.gender_pie_chart).nth(i)).toBeVisible();
-        await expect(this.page.locator(this.gender_pie_chart_value).nth(i)).toHaveText(gender[i][1]);
+        await expect(this.page.locator(this.gender_pie_chart_value).nth(i+1)).toHaveText(gender[i][1]);
         await expect(this.page.locator(this.gender_pie_chart_label).nth(i)).toHaveText(gender[i][0]);
     }
 }
@@ -496,68 +497,105 @@ async validateDKIData(data){
     await expect(this.page.locator(this.provinces_list_text).nth(index)).toHaveText(data.name);
     await expect(this.page.locator(this.provinces_number_of_order_text).nth(index)).toHaveText(data.order);
     // validate DKI Jakarta areas on map view -> Need to wait maps
-    // await expect(this.page.locator(this.jakarta_raya_maps_area)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_raya_maps_area)).toHaveAttribute('class', /bg-blue-B700/);
-    // await this.page.hover(this.jakarta_raya_maps_area);
-    // await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toContainText('DKI Jakarta');
-    // await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toContainText('Jumlah: '+data.order);
-    // validate DKI Jakarta Cities Data
-    // await this.page.click(this.jakarta_raya_maps_area);
-    // await this.validateDKICitiesData(data);
-    // await this.page.click(this.back_to_province_button);
+    await expect(this.page.locator(this.jakarta_raya_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_raya_maps_area)).toHaveAttribute('fill', /#1154D0/);
+    await this.page.hover(this.jakarta_raya_maps_area);
+    await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toContainText('Jakarta Raya');
+    await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toContainText('Jumlah: ' + await data.order);
+    //validate DKI Jakarta Cities Data
+    await this.page.click(this.jakarta_raya_maps_area);
+    await this.validateDKICitiesData(data);
+    await this.page.click(this.back_to_province_button);
     await this.page.click(this.provinces_number_of_order_text + ">> nth=" + index);
     await this.validateDKICitiesData(data);
     await this.page.click(this.back_to_province_button);
 }
 
 async validateDKICitiesData(data){
+    var tooltip_shown = false;
     // validate location section title
     await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
     await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
     // validate DKI Jakarta cities list
     let cities_name = await this.getCitiesNameInList();
-    let total_cities = data.cities.length;
+    let total_cities = cities_name.length;
     for (let i = 0; i < total_cities; i++)  {
         let index = cities_name.indexOf(data.cities[i].name);
         await expect(this.page.locator(this.cities_list_text).nth(index)).toHaveText(data.cities[i].name);
-        await expect(this.page.locator(this.cities_number_of_order_text).nth(index)).toHaveText(data.cities[cities_name.indexOf(data.cities[i].name)].order);
+        await expect(this.page.locator(this.cities_number_of_order_text).nth(index)).toHaveText(await data.cities[cities_name.indexOf(data.cities[i].name)].order);
     }
     // validate DKI Jakarta areas on map view
-    // await expect(this.page.locator(this.jakarta_barat_maps_area)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_pusat_maps_area)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_selata_maps_area)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_timur_maps_area)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_utara_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_barat_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_pusat_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_selatan_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_timur_maps_area)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_utara_maps_area)).toBeVisible();
     // validate DKI Jakarta cities on map view - Jakarta Barat
-    // await this.page.hover(this.jakarta_barat_maps_area);
-    // await expect(this.page.locator(this.jakarta_barat_tooltip_info)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_barat_tooltip_info)).toContainText('Jakarta Barat');
-    // await expect(this.page.locator(this.jakarta_barat_tooltip_info)).toContainText('Jumlah: '+data.cities[cities_name.indexOf('Jakarta Barat')].order);
-    // validate DKI Jakarta cities on map view - Jakarta Pusat
-    // await this.page.hover(this.jakarta_pusat_maps_area);
-    // await expect(this.page.locator(this.jakarta_pusat_tooltip_info)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_pusat_tooltip_info)).toContainText('Jakarta Pusat');
-    // await expect(this.page.locator(this.jakarta_pusat_tooltip_info)).toContainText('Jumlah: '+data.cities[cities_name.indexOf('Jakarta Pusat')].order);
-    // // validate DKI Jakarta cities on map view - Jakarta Selatan
-    // await this.page.hover(this.jakarta_selatan_maps_area);
-    // await expect(this.page.locator(this.jakarta_selatan_tooltip_info)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_selatan_tooltip_info)).toContainText('Jakarta Selatan');
-    // await expect(this.page.locator(this.jakarta_selatan_tooltip_info)).toContainText('Jumlah: '+data.cities[cities_name.indexOf('Jakarta Selatan')].order);
-    // // validate DKI Jakarta cities on map view - Jakarta Timur
-    // await this.page.hover(this.jakarta_timur_maps_area);
-    // await expect(this.page.locator(this.jakarta_timur_tooltip_info)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_timur_tooltip_info)).toContainText('Jakarta Timur');
-    // await expect(this.page.locator(this.jakarta_timur_tooltip_info)).toContainText('Jumlah: '+data.cities[cities_name.indexOf('Jakarta Timur')].order);
-    // // validate DKI Jakarta cities on map view - Jakarta Utara
-    // await this.page.hover(this.jakarta_utara_maps_area);
-    // await expect(this.page.locator(this.jakarta_utara_tooltip_info)).toBeVisible();
-    // await expect(this.page.locator(this.jakarta_utara_tooltip_info)).toContainText('Jakarta Utara');
-    // await expect(this.page.locator(this.jakarta_utara_tooltip_info)).toContainText('Jumlah: '+data.cities[cities_name.indexOf('Jakarta Utara')].order);
+    await this.page.locator(this.jakarta_barat_maps_area).click();
+    await this.page.hover(this.jakarta_barat_maps_area);
+    await this.page.waitForSelector(this.jakarta_barat_tooltip_info);
+    await expect(this.page.locator(this.jakarta_barat_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_barat_tooltip_info)).toContainText('Jakarta Barat');
+    await expect(this.page.locator(this.jakarta_barat_tooltip_info)).toContainText('Jumlah: '+ await data.cities[2].order);
+    // validate DKI Jakarta cities on map view - Jakarta Timur
+    await this.page.locator(this.jakarta_timur_maps_area).click();
+    await this.page.hover(this.jakarta_timur_maps_area);
+    tooltip_shown = await this.page.waitForSelector(this.jakarta_timur_tooltip_info);
+    for (var i = 0; i<3; i++){
+        if (tooltip_shown === false ){
+            await this.page.hover(this.jakarta_timur_maps_area);
+            tooltip_shown = await this.page.waitForSelector(this.jakarta_timur_tooltip_info);
+        } else {
+            break;
+        }
+    }
+    await this.page.waitForSelector(this.jakarta_timur_tooltip_info);
+    await expect(this.page.locator(this.jakarta_timur_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_timur_tooltip_info)).toContainText('Jakarta Timur');
+    await expect(this.page.locator(this.jakarta_timur_tooltip_info)).toContainText('Jumlah: '+ await data.cities[3].order);
+    // validate DKI Jakarta cities on map view - Jakarta Utara
+    await this.page.locator(this.jakarta_utara_maps_area).click();
+    await this.page.hover(this.jakarta_utara_maps_area);
+    tooltip_shown = await this.page.waitForSelector(this.jakarta_utara_tooltip_info);
+    for (var i = 0; i<3; i++){
+        if (tooltip_shown === false ){
+            await this.page.hover(this.jakarta_utara_maps_area);
+            tooltip_shown = await this.page.waitForSelector(this.jakarta_utara_tooltip_info);
+        } else {
+            break;
+        }
+    }
+    await expect(this.page.locator(this.jakarta_utara_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_utara_tooltip_info)).toContainText('Jakarta Utara');
+    await expect(this.page.locator(this.jakarta_utara_tooltip_info)).toContainText('Jumlah: '+ await data.cities[4].order);
+    // validate DKI Jakarta cities on map view - Jakarta Selatan
+    await this.page.locator(this.jakarta_selatan_maps_area).click();
+    await this.page.hover(this.jakarta_selatan_maps_area);
+    tooltip_shown = await this.page.waitForSelector(this.jakarta_selatan_tooltip_info);
+    for (var i = 0; i<3; i++){
+        if (tooltip_shown === false ){
+            await this.page.hover(this.jakarta_selatan_maps_area);
+            tooltip_shown = await this.page.waitForSelector(this.jakarta_selatan_tooltip_info);
+        } else {
+            break;
+        }
+    }
+    await expect(this.page.locator(this.jakarta_selatan_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_selatan_tooltip_info)).toContainText('Jakarta Selatan');
+    await expect(this.page.locator(this.jakarta_selatan_tooltip_info)).toContainText('Jumlah: '+ await data.cities[1].order);
+    //validate DKI Jakarta cities on map view - Jakarta Pusat
+    await this.page.locator(this.jakarta_pusat_maps_area).click();
+    await this.page.hover(this.jakarta_pusat_maps_area);
+    await this.page.waitForSelector(this.jakarta_pusat_tooltip_info);
+    await expect(this.page.locator(this.jakarta_pusat_tooltip_info)).toBeVisible();
+    await expect(this.page.locator(this.jakarta_pusat_tooltip_info)).toContainText('Jakarta Pusat');
+    await expect(this.page.locator(this.jakarta_pusat_tooltip_info)).toContainText('Jumlah: '+ await data.cities[0].order);
 }
 
 async validateIndonesiaMapsVisible(){
     // customer location maps area (Indonesia)
+    await this.page.waitForSelector(this.bangka_belitung_maps_area);
     await expect(this.page.locator(this.aceh_maps_area)).toBeVisible();
     await expect(this.page.locator(this.bali_maps_area)).toBeVisible();
     await expect(this.page.locator(this.bangka_belitung_maps_area)).toBeVisible();
