@@ -65,8 +65,7 @@ const config = {
         headless: true,
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',
-        //...devices['Galaxy S8'],
-        viewport : {width:390,height:844},
+        ...devices['iPhone SE'],
       },
     },
     {

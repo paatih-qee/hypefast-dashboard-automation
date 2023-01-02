@@ -15,7 +15,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Verify load default filter main dashboard ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Verify load default filter main dashboard ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -25,7 +25,7 @@ test('Verify load default filter main dashboard ( tags: @melaka-main-dashboard @
     await homePage.verifyDefaultFilterMainDashboard();
 });
 
-test('Verify load default ikhtisar main dashboard ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Verify load default ikhtisar main dashboard ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -35,7 +35,7 @@ test('Verify load default ikhtisar main dashboard ( tags: @melaka-main-dashboard
     await homePage.verifyDefaultIkhtisarMainDashboard();
 });
 
-test('Verify load default grafik laporan main dashboard ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify load default grafik laporan main dashboard ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -45,7 +45,7 @@ test('Verify load default grafik laporan main dashboard ( tags: @melaka-main-das
     await homePage.verifyDefaultGrafikMainDashboard();
 });
 
-test('Verify load default data main dashboard without connect to marketplace ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify load default data main dashboard without connect to marketplace ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -57,7 +57,7 @@ test('Verify load default data main dashboard without connect to marketplace ( t
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
 });
 
-test('Verify load default data main dashboard with connect marketplace no order transaction ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify load default data main dashboard with connect marketplace no order transaction ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -69,7 +69,7 @@ test('Verify load default data main dashboard with connect marketplace no order 
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx();
 });
 
-test('Verify load default data main dashboard with connect marketplace there is transaction order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify load default data main dashboard with connect marketplace there is transaction order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -79,7 +79,7 @@ test('Verify load default data main dashboard with connect marketplace there is 
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
 });
 
-test('Login with unverified account and verify grafik and ikhtisar data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Login with unverified account and verify grafik and ikhtisar data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'unverified@mail.com', password:'Testingdev123!'};
 
@@ -160,7 +160,7 @@ test('Login with verified account and change email unverified status then check 
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
 });*/
 
-test('Filter main dashboard based on Tokopedia online shop ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Filter main dashboard based on Tokopedia online shop ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -174,7 +174,7 @@ test('Filter main dashboard based on Tokopedia online shop ( tags: @melaka-main-
     await homePage.verifyFilterBasedOnOnlineShop('Tokopedia');
 });
 
-test('Filter main dashboard based on Shopee online shop ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Filter main dashboard based on Shopee online shop ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -188,7 +188,7 @@ test('Filter main dashboard based on Shopee online shop ( tags: @melaka-main-das
     await homePage.verifyFilterBasedOnOnlineShop('Shopee');
 });
 
-test('Filter main dashboard by voucher product promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Filter main dashboard by voucher product promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -202,7 +202,7 @@ test('Filter main dashboard by voucher product promotion type ( tags: @melaka-ma
     await homePage.verifyFilterBasedOnPromotionType('1 item terpilih');
 });
 
-test('Filter main dashboard by shop voucher promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Filter main dashboard by shop voucher promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -216,7 +216,7 @@ test('Filter main dashboard by shop voucher promotion type ( tags: @melaka-main-
     await homePage.verifyFilterBasedOnPromotionType('1 item terpilih');
 });
 
-test('Filter main dashboard by discount promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Filter main dashboard by discount promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -230,7 +230,7 @@ test('Filter main dashboard by discount promotion type ( tags: @melaka-main-dash
     await homePage.verifyFilterBasedOnPromotionType('1 item terpilih');
 });
 
-test('Filter main dashboard by discount and shop voucher promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Filter main dashboard by discount and shop voucher promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -244,7 +244,7 @@ test('Filter main dashboard by discount and shop voucher promotion type ( tags: 
     await homePage.verifyFilterBasedOnPromotionType('2 item terpilih');
 });
 
-test('Filter main dashboard by discount and voucher product promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Filter main dashboard by discount and voucher product promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -258,7 +258,7 @@ test('Filter main dashboard by discount and voucher product promotion type ( tag
     await homePage.verifyFilterBasedOnPromotionType('2 item terpilih');
 });
 
-test('Filter main dashboard by shop voucher and voucher product promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Filter main dashboard by shop voucher and voucher product promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -272,7 +272,7 @@ test('Filter main dashboard by shop voucher and voucher product promotion type (
     await homePage.verifyFilterBasedOnPromotionType('2 item terpilih');
 });
 
-test('Filter main dashboard by date ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Filter main dashboard by date ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -291,7 +291,7 @@ test('Filter main dashboard by date ( tags: @melaka-main-dashboard @melaka-paral
     // Verify filter range date more than 90 day is disable date
 });*/
 
-test('Reset filter ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Reset filter ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -331,7 +331,7 @@ test('Reset filter ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regre
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
 });*/
 
-test('Verify default ikhtisar metrics main dashboard total ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify default ikhtisar metrics main dashboard total ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -353,7 +353,7 @@ test('Verify value of metrics without connect to marketplace ( tags: @melaka-mai
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
 });
 
-test('Verify value of metrics with connect marketplace that has no order transaction data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify value of metrics with connect marketplace that has no order transaction data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -377,7 +377,7 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
 });
 
-test('Verify tooltip decsription all metrics ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify tooltip decsription all metrics ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
     const metric1 = {name:'Pengeluaran Promosi', description:'Total diskon atau cashback dari seluruh pesanan.'};
@@ -395,7 +395,7 @@ test('Verify tooltip decsription all metrics ( tags: @melaka-main-dashboard @mel
     await homePage.verifyTooltipDescription(metric1,metric2,metric3,metric4,metric5,metric6);
 });
 
-test('Verify delete button not showing when default metric total is 2 ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify delete button not showing when default metric total is 2 ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -405,7 +405,7 @@ test('Verify delete button not showing when default metric total is 2 ( tags: @m
     await homePage.verifyDeleteButtonNotShowingWhenMetricsTotalIsTwo();
 });
 
-test('Verify total maximum metrik is 6 ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify total maximum metrik is 6 ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -417,7 +417,7 @@ test('Verify total maximum metrik is 6 ( tags: @melaka-main-dashboard @melaka-pa
     await homePage.verifyTotalMaximumMetricCard();
 });
 
-test('Verify delete button appeared when total metrik more than 2 ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify delete button appeared when total metrik more than 2 ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -429,7 +429,7 @@ test('Verify delete button appeared when total metrik more than 2 ( tags: @melak
     await homePage.verifyDeleteButtonShowing();
 });
 
-test('Add ikhtisar metrics  ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Add ikhtisar metrics  ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -441,7 +441,7 @@ test('Add ikhtisar metrics  ( tags: @melaka-main-dashboard @melaka-parallel @mel
     await homePage.verifyTotalMaximumMetricCard();
 });
 
-test('Delete ikhtisar metrics ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Delete ikhtisar metrics ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -453,7 +453,7 @@ test('Delete ikhtisar metrics ( tags: @melaka-main-dashboard @melaka-parallel @m
     await homePage.deleteMetrics();
 });
 
-test('Edit ikhtisar metrics ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Edit ikhtisar metrics ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -463,7 +463,7 @@ test('Edit ikhtisar metrics ( tags: @melaka-main-dashboard @melaka-parallel @mel
     await homePage.EditIhtisarMetric();
 });
 
-test('Verify learn promotion hyperlink ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Verify learn promotion hyperlink ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -473,7 +473,7 @@ test('Verify learn promotion hyperlink ( tags: @melaka-main-dashboard @melaka-pa
     await homePage.verifyLearnPromotionLink();
 });
 
-test('Verify user search metric with invalid metrics name ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify user search metric with invalid metrics name ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -483,7 +483,7 @@ test('Verify user search metric with invalid metrics name ( tags: @melaka-main-d
     await homePage.searchInvalidMetricNameOnGrafikLaporanSection();
 });
 
-test('Verify edit metrics in Grafik Laporan and verify title the data changed ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-parallel )', async ({page})=>
+test('Verify edit metrics in Grafik Laporan and verify title the data changed ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 

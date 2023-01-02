@@ -72,7 +72,7 @@ test('Customer Infographic - User not login and directly access to the customer 
     await customerInfographicPage.hitDirectUrlCustomerInfographic();
 });
 
-test('Customer Infographic - Login with User access seller academy from customer demographic( tags: @melaka-demographics @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - Login with User access seller academy from customer demographic( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
@@ -87,7 +87,7 @@ test('Customer Infographic - Login with User access seller academy from customer
     await customerInfographicPage.AccessSellerAcademyTextLink();
 });
 
-test('Customer Infographic - User have no marketplace connection can access to marketplace connection from customer infographic ( tags: @melaka-demographics @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - User have no marketplace connection can access to marketplace connection from customer infographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'}
@@ -106,7 +106,7 @@ test('Customer Infographic - User have no marketplace connection can access to m
     await mpConnectionPage.verifyNoMarketplaceConnected()
 });
 
-test('Customer Infographic - Verify customer infographic with user that only connected to shopee and have no data ( tags: @melaka-demographics @melaka-smoke-test-parallel )', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that only connected to shopee and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
@@ -123,7 +123,7 @@ test('Customer Infographic - Verify customer infographic with user that only con
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Verify customer infographic with user that connected to both shopee and tokopedia ( tags: @melaka-demographics @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that connected to both shopee and tokopedia ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
@@ -140,7 +140,7 @@ test('Customer Infographic - Verify customer infographic with user that connecte
     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
 });
 
-test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demographics @melaka-smoke-test-parallel )', async ({page})=>
+test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};

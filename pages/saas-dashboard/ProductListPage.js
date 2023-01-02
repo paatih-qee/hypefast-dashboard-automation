@@ -140,7 +140,7 @@ constructor(page) {
     this.popup_detail_variant_stock = '[data-testid="product-list__text__popup-detail-variant-stock"]';
     this.popup_detail_back_button = '[data-testid="product-list__button__popup-detail-back-to-product"]';
     // Popup Koneksikan Toko Online
-    this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__icon__close__close"]';
+    this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__close"]';
     this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
     this.popup_marketplace_connection_content = '[data-testid="marketplace-connection-popup__text__content"]';
     this.popup_marketplace_connection_kembali_button = '[data-testid="marketplace-connection-popup__button__back"]';

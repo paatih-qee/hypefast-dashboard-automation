@@ -13,13 +13,13 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Invalid email to reset password ( tags: @melaka-reset-password @melaka-parallel @melaka-production @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Invalid email to reset password ( tags: @melaka-reset-password @melaka-parallel @melaka-production @melaka-regression-reset-password-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.validateForgotPasswordForm();
 });
 
-test('Go to Landing page from Forgot Password page ( tags: @melaka-reset-password @melaka-parallel @melaka-production @melaka-regression-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Go to Landing page from Forgot Password page ( tags: @melaka-reset-password @melaka-parallel @melaka-production @melaka-regression-reset-password-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     await forgotPasswordPage.goToHomeFromForgotPasswordPage();
 });

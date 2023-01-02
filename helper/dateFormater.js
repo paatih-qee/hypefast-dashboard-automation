@@ -5,15 +5,15 @@ function formatDate(datetime){
     var eventDay = date.getDay();
     var eventYear = date.getFullYear();
     var eventMonth = date.getMonth();
-    var eventDate  = date.getDate();
+    var eventDate  = (date.getDate()<10?'0':'') + date.getDate();
     var eventDateFormat = days[eventDay] + ', ' + eventDate + ' ' + months[eventMonth] + ' ' + eventYear;
     return eventDateFormat
 }
 
 function formatTime(datetime){
     var date = new Date(datetime)
-    var hours = (date.getHours()<10?'0':'') + date.getHours()
-    var minutes = (date.getMinutes()<10?'0':'') + date.getMinutes()
+    var hours = (date.getHours()<10?'0':'') + date.getHours();
+    var minutes = (date.getMinutes()<10?'0':'') + date.getMinutes();
     var eventTimeFormat = hours+ ':' + minutes + ' WIB';
 
     return eventTimeFormat
