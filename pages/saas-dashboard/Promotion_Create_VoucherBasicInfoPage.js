@@ -1001,7 +1001,7 @@ async verifyInputMaximumOfMaximumDiscountPriceMoreThanMaximumDiscountPrice() {
 async verifyInputMaximumLengthVoucherName() {
     // Input 99 length voucher name
     await this.page.fill(this.nama_voucher_field, 'Create promotion create promotion create promotion create promotion create promotion create 123456789');
-    await expect(this.page.locator(this.nama_voucher_field_error)).toContainText('Maks. 40 karakter.');   
+    await expect(this.page.locator(this.nama_voucher_field_error)).toContainText('Maks. 40 karakter.');
 }
 
 async verifySaveAsDraftButtonDisableWhenOnlineShopAndVoucherNameIsEmpty() {
@@ -1797,7 +1797,9 @@ async convertFormatDateForPreviewPage(ori_date_and_time) {
     const date = split_ori_date_and_time[0];
     const split_date = date.split("-");
     const month_name = monthNames[(split_date[1]) - 1];
-    const set_date = `${split_date[2]} ${month_name} ${split_date[0]}`;
+    var date_only = split_date[2];
+    date_only = date_only[0] == '0' ? date_only[1] : date_only;
+    const set_date = `${date_only} ${month_name} ${split_date[0]}`;
     // Convert time
     const ori_time = split_ori_date_and_time[1];
     const set_time = ori_time.replace(":", ".");

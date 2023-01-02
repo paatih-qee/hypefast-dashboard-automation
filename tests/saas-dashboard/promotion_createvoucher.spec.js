@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     detailPromoProduct = saasDashboard.getDetailPromotionProduct();
 });
 
-test('Voucher - Create new shop voucher with discount by percentage and set amount for maximum discount price ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
+test('Voucher - Create new shop voucher with discount by percentage and set amount for maximum discount price ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher @flacky-test-only)', async ({page})=>
 {
     // Test data
     shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}

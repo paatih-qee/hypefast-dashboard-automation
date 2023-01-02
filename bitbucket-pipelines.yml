@@ -619,6 +619,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-check-flaky
+      name: 'E2E Test Melaka Dashboard - Flaky'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @flacky-test-only --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 
 pipelines:
   default:
@@ -743,6 +754,9 @@ pipelines:
     melaka-feature-events-management:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-events-management
+    melaka-flaky-test-management:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-check-flaky
 
 definitions:
   caches:
