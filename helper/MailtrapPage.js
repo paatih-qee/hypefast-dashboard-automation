@@ -106,7 +106,43 @@ async verifyPromotionCreation(subject_email,promotion_data,creation_status) {
     await this.page.click(this.message_list);
     await this.page.waitForSelector(this.body_email_html);
     //verify isi email
-    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_type)).toContainText(await promotion_data.promotion_type);
+    //await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_type)).toContainText(await promotion_data.promotion_type); //https://hypefast-it.atlassian.net/browse/SAAS-2227
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_name)).toHaveText(await promotion_data.promotion_name);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_status)).toHaveText(creation_status);
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button).click()
+    ]);
+    await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(/.*\/promotion-list/);
+    await newPage.close();
+}
+
+async verifyPromotionCreationMulti(subject_email_shopee,subject_email_tokopedia,promotion_data,creation_status) {
+    await this.loginToMailtrap('dev env');
+    //shopee email
+    await this.searchEmailonInbox(subject_email_shopee);
+    await this.page.waitForSelector(this.message_list);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    //verify isi email
+    //await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_type)).toContainText(await promotion_data.promotion_type); //https://hypefast-it.atlassian.net/browse/SAAS-2227
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_name)).toHaveText(await promotion_data.promotion_name);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_status)).toHaveText(creation_status);
+    const [newPage1] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button).click()
+    ]);
+    await newPage1.waitForLoadState();
+    await expect(newPage1).toHaveURL(/.*\/promotion-list/);
+    await newPage1.close();
+    //tokopedia email
+    await this.searchEmailonInbox(subject_email_tokopedia);
+    await this.page.waitForSelector(this.message_list);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    //verify isi email
+    //await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_type)).toContainText(await promotion_data.promotion_type); //https://hypefast-it.atlassian.net/browse/SAAS-2227
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_name)).toHaveText(await promotion_data.promotion_name);
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.promotion_status)).toHaveText(creation_status);
     const [newPage] = await Promise.all([
@@ -142,6 +178,7 @@ async searchEmailonInbox(email) {
     await this.page.click(this.search_field);
     await this.page.fill(this.search_field, email);
     await this.page.locator(this.search_field).press('Enter');
+    await this.page.waitForTimeout(2000);
 }
 
 async verifyNewEmail(email) {
