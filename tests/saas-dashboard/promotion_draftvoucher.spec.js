@@ -37,6 +37,8 @@ test('Voucher - Delete draft voucher toko from promotion list ( tags: @melaka-vo
     await voucherBasicInfoPage.createShopVoucherAndSavetoDraftStatus(shop_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Delete voucher on promotion list page
@@ -61,6 +63,8 @@ test('Voucher - Continue voucher toko with discount percentage draft from basic 
     await voucherBasicInfoPage.createDraftShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Click continue draft button
@@ -69,6 +73,8 @@ test('Voucher - Continue voucher toko with discount percentage draft from basic 
     await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // See details promotion
@@ -81,6 +87,8 @@ test('Voucher - Continue voucher toko with discount percentage draft from basic 
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Delete voucher on promotion list page
@@ -105,6 +113,8 @@ test('Voucher - Continue voucher toko with nominal discount draft from basic inf
     await voucherBasicInfoPage.createDraftShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Click continue draft button
@@ -125,6 +135,8 @@ test('Voucher - Continue voucher toko with nominal discount draft from basic inf
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Delete voucher on promotion list page
@@ -157,6 +169,8 @@ test('Voucher - Continue voucher toko with coins cashback draft from basic info 
     await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // See details promotion
@@ -169,6 +183,8 @@ test('Voucher - Continue voucher toko with coins cashback draft from basic info 
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Delete voucher on promotion list page
@@ -193,6 +209,8 @@ test('Voucher - Continue voucher toko with blank mandatory field from basic info
     await voucherBasicInfoPage.createVoucherDraftByFillingInHalfTheRequiredData(shop_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Click continue draft button
@@ -203,6 +221,8 @@ test('Voucher - Continue voucher toko with blank mandatory field from basic info
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Delete voucher on promotion list page
@@ -227,6 +247,8 @@ test('Voucher - Create draft voucher toko for back date when verify period time 
     await voucherBasicInfoPage.createDraftVoucherForVerifyErrrorBackdate(shop_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
 });
@@ -264,8 +286,7 @@ test('Voucher - Continue draft from promotion voucher toko and verify back date 
 test('Voucher - Verify error duplicate voucher code from draft entry point on voucher toko ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher))', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'A737G', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
-    new_shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'A737G', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
+    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -280,20 +301,24 @@ test('Voucher - Verify error duplicate voucher code from draft entry point on vo
     await voucherBasicInfoPage.createDraftVoucherDuplicateVoucherCode(shop_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createShopVoucherWithDiscountbyFixAmount(new_shop_voucher_data);
+    await voucherBasicInfoPage.createShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
     // Verify basic info data on preview page
-    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyFixAmount(new_shop_voucher_data);
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(new_shop_voucher_data);
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Click continue draft button
     await promotionPage.clickLanjutkanDraft();
     // Verify the data that the user has input is exist and correct
@@ -304,12 +329,16 @@ test('Voucher - Verify error duplicate voucher code from draft entry point on vo
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(new_shop_voucher_data);
+    await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(new_shop_voucher_data)
+    await promotionPage.deleteSinglePromotion(shop_voucher_data)
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data);
     // Delete voucher on promotion list page
@@ -336,6 +365,8 @@ test('Voucher - Continue voucher produk with discount percentage draft from basi
    await voucherBasicInfoPage.createProductVoucherDraftWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
    // Filter draft promotion
    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+   // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
    // Verify data on promotion list page
    await promotionPage.verifySinglePromotionData(product_voucher_data);
    // Click continue draft button
@@ -348,6 +379,8 @@ test('Voucher - Continue voucher produk with discount percentage draft from basi
    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
    // Filter scheduled promotion after create promotion
    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+   // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
    // Verify data on promotion list page
    await promotionPage.verifySinglePromotionData(product_voucher_data);
    // See details promotion
@@ -358,6 +391,8 @@ test('Voucher - Continue voucher produk with discount percentage draft from basi
    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
    // Back to promotion list
    await homePage.goToMyPromotionMenu();
+   // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
    // Delete voucher on promotion list page
    await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -382,6 +417,8 @@ test('Voucher - Continue voucher produk with nominal discount draft from basic i
     await voucherBasicInfoPage.createDraftProductVoucherWithDiscountbyFixAmount(product_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // Click continue draft button
@@ -392,6 +429,8 @@ test('Voucher - Continue voucher produk with nominal discount draft from basic i
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, first_product_data, second_product_data);
+    // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -402,6 +441,8 @@ test('Voucher - Continue voucher produk with nominal discount draft from basic i
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -426,6 +467,8 @@ test('Voucher - Continue voucher produk with coins cashback draft from basic inf
     await voucherBasicInfoPage.createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // Click continue draft button
@@ -438,6 +481,8 @@ test('Voucher - Continue voucher produk with coins cashback draft from basic inf
     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -448,6 +493,8 @@ test('Voucher - Continue voucher produk with coins cashback draft from basic inf
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -474,6 +521,8 @@ test('Voucher - Continue voucher produk draft from add product page ( tags: @mel
     await voucherAddProductPage.addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // Click continue draft button
@@ -486,6 +535,8 @@ test('Voucher - Continue voucher produk draft from add product page ( tags: @mel
     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -496,6 +547,8 @@ test('Voucher - Continue voucher produk draft from add product page ( tags: @mel
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Delete voucher on promotion list page
     await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
@@ -518,6 +571,8 @@ test('Voucher - Continue voucher produk with blank mandatory field from basic in
     await voucherBasicInfoPage.createVoucherDraftByFillingInHalfTheRequiredData(product_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data)
     // Click continue draft button
@@ -528,6 +583,8 @@ test('Voucher - Continue voucher produk with blank mandatory field from basic in
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data)
     // Delete voucher on promotion list page
@@ -556,6 +613,8 @@ test('Voucher - Continue voucher produk draft from add product page then user cl
     await voucherAddProductPage.addProductInPromotionAndclickSaveAsDraftButton(first_product_data, second_product_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data)
     // Click continue draft button
@@ -570,6 +629,8 @@ test('Voucher - Continue voucher produk draft from add product page then user cl
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data)
     // Delete voucher on promotion list page
@@ -594,6 +655,8 @@ test('Voucher - Delete draft voucher produk from promotion list ( tags: @melaka-
     await voucherBasicInfoPage.createProductVoucherAndSavetoDraftStatus(product_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data)
     // Delete voucher on promotion list page
@@ -638,6 +701,8 @@ test('Voucher - Continue draft from promotion voucher produk and verify back dat
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Assert first card data and status after filter
     await promotionPage.verifySinglePromotionDataWithStatus(product_voucher_data, 'Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Click continue draft button
     await promotionPage.clickLanjutkanDraft();
     // Verify the data that the user has input is exist and correct
@@ -646,6 +711,8 @@ test('Voucher - Continue draft from promotion voucher produk and verify back dat
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data)
     // Delete voucher on promotion list page
@@ -655,8 +722,7 @@ test('Voucher - Continue draft from promotion voucher produk and verify back dat
 test('Voucher - Verify error duplicate voucher code from draft entry point on voucher produk ( tags: @melaka-voucher @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'COC5I', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    new_product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:'COC5I', promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
@@ -673,20 +739,24 @@ test('Voucher - Verify error duplicate voucher code from draft entry point on vo
     await voucherBasicInfoPage.createDraftVoucherDuplicateVoucherCode(product_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
-    await voucherBasicInfoPage.createProductVoucherWithDiscountbyFixAmount(new_product_voucher_data);
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyFixAmount(product_voucher_data);
     // Add product in promotion
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify basic info data on preview page
-    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(new_product_voucher_data, first_product_data, second_product_data);
+    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, first_product_data, second_product_data);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(new_product_voucher_data);
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify data on promotion list page
@@ -703,12 +773,16 @@ test('Voucher - Verify error duplicate voucher code from draft entry point on vo
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
-    await promotionPage.verifySinglePromotionData(new_product_voucher_data);
+    await promotionPage.verifySinglePromotionData(product_voucher_data);
     // Delete voucher on promotion list page
-    await promotionPage.deleteSinglePromotion(new_product_voucher_data)
+    await promotionPage.deleteSinglePromotion(product_voucher_data)
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // Delete voucher on promotion list page
@@ -733,6 +807,8 @@ test('Voucher - Fill half mandatory field then save as draft and continue create
     await voucherBasicInfoPage.fillHalfMandatoryFieldAndSaveAsDraftShopVoucher(shop_voucher_data);
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Click continue draft button
@@ -741,6 +817,8 @@ test('Voucher - Fill half mandatory field then save as draft and continue create
     await voucherBasicInfoPage.verifyFillHalfMandatoryFieldAndFillAllMandatoryField(shop_voucher_data);
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // See details promotion
@@ -753,6 +831,8 @@ test('Voucher - Fill half mandatory field then save as draft and continue create
     await homePage.goToMyPromotionMenu();
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data);
     // Verify draft basic info voucher data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data)
     // Delete voucher on promotion list page
@@ -779,6 +859,8 @@ test('Voucher - Voucher - Fill half mandatory field then save as draft and conti
    await voucherBasicInfoPage.verifyFillHalfMandatoryFieldAndFillAllMandatoryFieldProductVoucher(product_voucher_data);
    // Filter draft promotion
    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+   // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
    // Verify data on promotion list page
    await promotionPage.verifySinglePromotionData(product_voucher_data);
    // Click continue draft button
@@ -791,6 +873,8 @@ test('Voucher - Voucher - Fill half mandatory field then save as draft and conti
    await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data);
    // Filter scheduled promotion after create promotion
    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+   // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
    // Verify data on promotion list page
    await promotionPage.verifySinglePromotionData(product_voucher_data);
    // See details promotion
@@ -801,6 +885,8 @@ test('Voucher - Voucher - Fill half mandatory field then save as draft and conti
    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
    // Back to promotion list
    await homePage.goToMyPromotionMenu();
+   // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
    // Delete voucher on promotion list page
    await promotionPage.deleteSinglePromotion(product_voucher_data);
 });

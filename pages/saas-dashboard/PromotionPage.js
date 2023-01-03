@@ -88,6 +88,7 @@ constructor(page) {
     //snack bar
     //this.promotion_page_snackbar = '[data-testid="promotion__text__snackbar"]';
     this.promotion_page_snackbar = '//html/body/div/div/div[3]/div[3]/div[2]/div/div/div/span';
+    this.search_promotion_field = '[data-testid="promotion__field__search-promotion"]'
 }
 
 async clickCreateNewPromotionButton() {
@@ -113,6 +114,11 @@ async createNewDiscount() {
     await this.page.click(this.popup_tipe_promosi_diskon_btn);
     await this.page.waitForTimeout(2000);
     await this.page.click(this.popup_tipe_pilih_dan_lanjutkan_btn);
+}
+
+async searchPromotion(promotion_data) {
+    await this.page.locator(this.search_promotion_field).isVisible();
+    await this.page.fill(this.search_promotion_field, await promotion_data.promotion_name);
 }
 
 async verifySinglePromotionData(promotion_data) {

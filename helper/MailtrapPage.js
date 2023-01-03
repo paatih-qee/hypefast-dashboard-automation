@@ -102,7 +102,6 @@ async verifyEmail(email) {
 async verifyPromotionCreation(subject_email,promotion_data,creation_status) {
     await this.loginToMailtrap('dev env');
     await this.searchEmailonInbox(subject_email);
-    await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
     await this.page.waitForSelector(this.body_email_html);
     //verify isi email
