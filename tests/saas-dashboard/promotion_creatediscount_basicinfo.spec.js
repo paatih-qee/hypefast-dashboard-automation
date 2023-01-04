@@ -240,7 +240,6 @@ test('Discount - verify basic info validate save as draft with empty period ( ta
     // validate basic info page and click save as draft
     await discountBasicInfoPage.validateBasicInfoEmptyPeriod(promotion_data);
     // search the promotion on the list
-    await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // delete draft
     await promotionPage.deleteSinglePromotion(promotion_data);

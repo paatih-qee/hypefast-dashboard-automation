@@ -378,7 +378,7 @@ async validateBasicInfoEmptyPeriod(promotion_data) {
     await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
     await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue("");
     await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue("");
-    //await this.basicInfoClickDraft();
+    await this.basicInfoClickDraft(); // add automation for defect https://hypefast-it.atlassian.net/browse/SAAS-2195
 }
 
 async setDateAndTime(date, time='') {
