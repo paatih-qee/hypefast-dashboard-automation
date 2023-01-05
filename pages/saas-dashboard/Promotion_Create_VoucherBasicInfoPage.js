@@ -552,9 +552,9 @@ async createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPr
     await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
     await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
     // choose start time
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(1, 45));
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTime(1, '10:45'));
     // choose end time
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(2, 60));
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTime(2, '10:45'));
     // Get period time value
     const promotion_start_time = await this.page.inputValue(this.waktu_mulai_datepicker);
     const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_datepicker);
@@ -1407,6 +1407,20 @@ async verifyFillHalfMandatoryFieldAndFillAllMandatoryFieldProductVoucher(product
     await this.page.click(this.popup_draft_confirmation_lihat_daftar_promosi_button);
 }
 
+async createDraftWithEmptyPeriodTimeThenSaveAsDraft(product_voucher_data) {
+    // Assert header
+    await expect(this.page.locator(this.header_buat_voucher_toko_baru_txt)).toHaveText('Buat Voucher Produk Baru');
+    // Input rincian dasar
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.shopee_dropdownlist);
+    await this.page.fill(this.nama_voucher_field, await product_voucher_data.promotion_name);
+    await this.page.fill(this.kode_voucher_field, await product_voucher_data.voucher_code);
+    await this.page.click(this.pengaturan_tampilan_voucher_umum_radio_btn);
+    // Click save as draft button
+    await this.page.click(this.keluar_dan_simpan_sebagai_draft_btn);
+    await this.page.click(this.popup_draft_confirmation_lihat_daftar_promosi_button);
+}
+
 async createDraftProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_buat_voucher_toko_baru_txt)).toHaveText('Buat Voucher Produk Baru');
@@ -1601,6 +1615,25 @@ async verifyFillHalfMandatoryFieldAndFillAllMandatoryField(voucher_data) {
     await this.page.fill(this.minimum_pembelian_field, await voucher_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_btn);
+}
+
+async verifyCreateDraftWithEmptyPeriodTimeThenSaveAsDraft(voucher_data) {
+    // Assert online shop
+    await this.page.waitForTimeout(3000);
+    await this.page.click(this.toko_online_dropdown);
+    expect(this.shopee_dropdownlist).toBeTruthy();
+    await this.page.click(this.toko_online_dropdown);
+    // Assert voucher name
+    const get_voucher_name_value = await this.page.inputValue(this.nama_voucher_field);
+    expect(get_voucher_name_value).toBe(await voucher_data.promotion_name);
+    // Assert voucher code
+    const get_voucher_code_value = await this.page.inputValue(this.kode_voucher_field);
+    expect(get_voucher_code_value).toBe(await voucher_data.voucher_code);
+    // Assert display general voucher setting is active
+    await expect(this.page.locator(this.pengaturan_tampilan_voucher_umum_radio_btn)).toBeChecked();
+    // Click save as draft button
+    await this.page.click(this.keluar_dan_simpan_sebagai_draft_btn);
+    await this.page.click(this.popup_draft_confirmation_lihat_daftar_promosi_button);
 }
 
 async verifyDataCreateDraftVoucherWithDiscountbyFixAmount(voucher_data) {
@@ -2066,8 +2099,8 @@ async verifyPrefilledDataCreateShopVoucherWithDiscountbyPercentageAndNoLimitForM
 
 async verifyPrefilledDataCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(promotion_data) {
     // define default datetime
-    let default_start_date = await this.setDateAndTimeNew(1, 45);
-    let default_end_date = await this.setDateAndTimeNew(2, 60);
+    let default_start_date = await this.setDateAndTime(1, '10:45');
+    let default_end_date = await this.setDateAndTime(2, '10:45');
     // get basic Info
     await this.page.waitForTimeout(3000);
     const get_voucher_name = await this.page.inputValue(this.nama_voucher_field);

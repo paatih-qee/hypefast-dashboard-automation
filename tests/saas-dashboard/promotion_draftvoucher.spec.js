@@ -839,7 +839,7 @@ test('Voucher - Fill half mandatory field then save as draft and continue create
     await promotionPage.deleteSinglePromotion(shop_voucher_data)
 });
 
-test('Voucher - Voucher - Fill half mandatory field then save as draft and continue create product voucher ( tags: @melaka-voucher @melaka-create-voucher-trx )', async ({page})=>
+test('Voucher - Fill half mandatory field then save as draft and continue create product voucher ( tags: @melaka-voucher @melaka-create-voucher-trx )', async ({page})=>
 {
    // Test data
    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
@@ -885,6 +885,40 @@ test('Voucher - Voucher - Fill half mandatory field then save as draft and conti
    await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
    // Back to promotion list
    await homePage.goToMyPromotionMenu();
+   // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
+   // Delete voucher on promotion list page
+   await promotionPage.deleteSinglePromotion(product_voucher_data);
+});
+
+test('Voucher - Create draft with empty period time then save as draft and continue create product voucher ( tags: @melaka-voucher @melaka-create-voucher-trx )', async ({page})=>
+{
+   // Test data
+   product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'-', promotion_end_time:'-', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+   first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+   second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+
+   // Go to login page from landing page
+   await landingPage.goToLandingpage();
+   await landingPage.goToLoginPage();
+   // Login using verified email
+   await loginPage.loginWithPromotionVoucherAccount();
+   // Select my promotion menu
+   await homePage.goToMyPromotionMenu();
+   // Click new promotion
+   await promotionPage.createNewProductVoucher();
+   // Input basic info and click lanjutkan button on basic info page
+   await voucherBasicInfoPage.createDraftWithEmptyPeriodTimeThenSaveAsDraft(product_voucher_data);
+   // Filter draft promotion
+   await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+   // Search based on promotion name
+   await promotionPage.searchPromotion(product_voucher_data);
+   // Click continue draft button
+   await promotionPage.clickLanjutkanDraft();
+   // Verify the data that the user has input is exist and correct
+   await voucherBasicInfoPage.verifyCreateDraftWithEmptyPeriodTimeThenSaveAsDraft(product_voucher_data);
+   // Filter draft promotion
+   await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
    // Search based on promotion name
    await promotionPage.searchPromotion(product_voucher_data);
    // Delete voucher on promotion list page

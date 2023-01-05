@@ -70,6 +70,8 @@ test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and 
     await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(shop_voucher_duplicate_fix_amount);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_duplicate_fix_amount);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_duplicate_fix_amount)
     // Duplicate scheduled discount promotion - basic info
@@ -82,6 +84,8 @@ test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and 
     await voucherPreviewPage.verifyCreateShopVoucherForEndedStatus(scheduled_shop_voucher_duplicate_fix_amount);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(scheduled_shop_voucher_duplicate_fix_amount);
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(scheduled_shop_voucher_duplicate_fix_amount);
     // Delete promotion duplicated from scheduled
@@ -196,6 +200,8 @@ test('Voucher Toko - Create new shop voucher with discount by percentage for dij
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data_duplicate_discount_percentage);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data_duplicate_discount_percentage);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data_duplicate_discount_percentage);
     // Duplicate scheduled discount promotion - basic info
@@ -208,6 +214,8 @@ test('Voucher Toko - Create new shop voucher with discount by percentage for dij
     await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(scheduled_shop_voucher_data_duplicate_discount_percentage);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(scheduled_shop_voucher_data_duplicate_discount_percentage);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(scheduled_shop_voucher_data_duplicate_discount_percentage);
     // Delete promotion duplicated from scheduled
@@ -324,6 +332,8 @@ test('Voucher Toko - Create new shop voucher with coins cashback by percentage f
     await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data_duplicate_coinscashback_percentage);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(shop_voucher_data_duplicate_coinscashback_percentage);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(shop_voucher_data_duplicate_coinscashback_percentage);
     // Duplicate scheduled discount promotion - basic info
@@ -336,6 +346,8 @@ test('Voucher Toko - Create new shop voucher with coins cashback by percentage f
     await voucherPreviewPage.verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(scheduled_shop_voucher_data_duplicate_coinscashback_percentage);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(scheduled_shop_voucher_data_duplicate_coinscashback_percentage);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(scheduled_shop_voucher_data_duplicate_coinscashback_percentage);
     // Delete promotion duplicated from scheduled
@@ -454,6 +466,8 @@ test('Voucher Produk - Create new product voucher with discount by percentage fo
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data_duplicate_discount_percentage, first_product_data, second_product_data);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data_duplicate_discount_percentage);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data_duplicate_discount_percentage);
     // Duplicate scheduled discount promotion - basic info
@@ -468,6 +482,8 @@ test('Voucher Produk - Create new product voucher with discount by percentage fo
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(scheduled_product_voucher_data_duplicate_discount_percentage, first_product_data, second_product_data);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(scheduled_product_voucher_data_duplicate_discount_percentage);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(scheduled_product_voucher_data_duplicate_discount_percentage);
     // Delete promotion duplicated from scheduled
@@ -590,6 +606,8 @@ test('Voucher Produk - Create new product voucher with discount fix amount for d
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_duplicate_fix_amount, first_product_data, second_product_data);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_duplicate_fix_amount);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_duplicate_fix_amount);
     // Duplicate scheduled discount promotion - basic info
@@ -604,6 +622,8 @@ test('Voucher Produk - Create new product voucher with discount fix amount for d
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(scheduled_product_voucher_duplicate_fix_amount, first_product_data, second_product_data);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(scheduled_product_voucher_duplicate_fix_amount);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(scheduled_product_voucher_duplicate_fix_amount);
     // Delete promotion duplicated from scheduled
@@ -726,6 +746,8 @@ test('Voucher Produk - Create new product voucher with coins cashback by percent
     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data_duplicate_coinscashback_percentage, first_product_data, second_product_data);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(product_voucher_data_duplicate_coinscashback_percentage);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data_duplicate_coinscashback_percentage);
     // Duplicate scheduled discount promotion - basic info
@@ -740,6 +762,8 @@ test('Voucher Produk - Create new product voucher with coins cashback by percent
     await voucherPreviewPage.verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(scheduled_product_voucher_data_duplicate_coinscashback_percentage, first_product_data, second_product_data);
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Search based on promotion name
+    await promotionPage.searchPromotion(scheduled_product_voucher_data_duplicate_coinscashback_percentage);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(scheduled_product_voucher_data_duplicate_coinscashback_percentage);
     // Delete promotion duplicated from scheduled
