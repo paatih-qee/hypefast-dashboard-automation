@@ -102,7 +102,8 @@ async verifyNoMarketplaceConnected(){
 }
 
 async verifyMarketplaceNotConnected(marketplace_name){
-    const name = marketplace_name == 'Shopee' ? 'Tokopedia' : 'Shopee';
+    const name = marketplace_name ? 'Tokopedia' : 'Shopee' ? 'Tiktok' : Error("wrong marketplace");
+
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionPage();
     // count total marketplaces in list
