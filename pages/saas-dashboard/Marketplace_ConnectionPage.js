@@ -102,7 +102,7 @@ async verifyNoMarketplaceConnected(){
 }
 
 async verifyMarketplaceNotConnected(marketplace_name){
-    const name = marketplace_name ? 'Tokopedia' : 'Shopee' ? 'Tiktok' : Error("wrong marketplace");
+    const name = marketplace_name ? 'Tokopedia' : 'Shopee' ? 'Tiktok' : console.error("Error because doesn't use Tokopedia, Shopee or Tiktok");
 
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionPage();
