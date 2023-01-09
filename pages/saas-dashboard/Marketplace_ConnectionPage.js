@@ -504,6 +504,10 @@ async cancelAddShopeeConnectionCloseIcon(){
     // click kembali button
     await this.page.click(this.popup_marketplace_connection_close_icon);
 }
+async verifyAddTiktokSuccess(marketplace){
+    await expect(this.page.locator(this.snackbar_message_text)).toHaveText('TikTok Shop berhasil terkoneksi!');
+    await this.verifyListMarketplaceConnected(marketplace);
+}
 
 async deleteConnection(marketplace){
     // count total marketplaces in list
