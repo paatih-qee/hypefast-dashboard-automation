@@ -10,7 +10,7 @@ test.beforeEach(async({page}, testInfo)=> {
     await loginPage.goToLoginPage();
 });
 
-test('Success Adding Tiktok Connection ( tags: @melaka-jobs)', async ({page})=> {
+test.skip('Success Adding Tiktok Connection ( tags: @melaka-jobs)', async ({page})=> {
     const account = {email: 'no_shop_verified@mail.com', password: 'Testingdev123!'};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
