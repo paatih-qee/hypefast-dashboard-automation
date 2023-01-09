@@ -42,6 +42,7 @@ constructor(page) {
     this.popup_marketplace_connection_toko_online_dropdown = '[data-testid="marketplace-connection-popup__dropdown__marketplace-dropdown"]';
     this.popup_marketplace_connection_toko_online_dropdown_list_shopee = '[data-testid="marketplace-connection-popup__dropdown-list__shopee"]';
     this.popup_marketplace_connection_toko_online_dropdown_list_tokped = '[data-testid="marketplace-connection-popup__dropdown-list__tokopedia"]';
+    this.popup_marketplace_connection_toko_online_dropdown_list_tiktok = '[data-testid="marketplace-connection-popup__dropdown-list__tiktok"]';
     this.popup_marketplace_connection_instruction_title = '[data-testid="marketplace-connection-popup__text__instruction-title"]';
     this.popup_marketplace_connection_instruction_content = '[data-testid="marketplace-connection-popup__text__instruction-content"] > ul > li';
     this.popup_marketplace_connection_label_shop_url = 'text=Domain Toko Tokopedia';
@@ -252,6 +253,12 @@ async selectShopeeChannel(){
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_label)).toContainText('Shopee');
 }
 
+async selectTiktokChannel(){
+    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
+    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok);
+    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_label)).toContainText('TikTok Shop');
+}
+
 async verifyBothTokopediaAndShopeeOptionEnableToBeAdded(){
     await this.verifyFirstDisplayAddConnectionPopup();
     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
@@ -298,6 +305,19 @@ async verifyAddShopeeInstruction(){
     const instruction4 = `Koneksi selesai.`
     // verify instruction
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_title)).toHaveText('Instruksi Koneksi Shopee');
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(0)).toHaveText(instruction1);
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(1)).toHaveText(instruction2);
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(2)).toHaveText(instruction3);
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(3)).toHaveText(instruction4);
+}
+
+async verifyAddTiktokInstruction(){
+    const instruction1 = `Pilih TikTok Shop sebagai Toko Online`
+    const instruction2 = `Pilih “Lanjutkan Proses Koneksi.”`
+    const instruction3 = `Kamu akan diarahkan ke halaman TikTok Shop, harap Login dan lakukan proses Otorisasi dari TikTok Shop.`
+    const instruction4 = `Koneksi selesai.`
+    // verify instruction
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_title)).toHaveText('Instruksi Koneksi TikTok Shop');
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(0)).toHaveText(instruction1);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(1)).toHaveText(instruction2);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(2)).toHaveText(instruction3);
@@ -517,6 +537,17 @@ async cancelAddShopeeConnectionCloseIcon(){
     // click kembali button
     await this.page.click(this.popup_marketplace_connection_close_icon);
 }
+async addTiktokConnection(){
+    await this.verifyFirstDisplayAddConnectionPopup();
+    await this.selectTiktokChannel();
+    await this.verifyAddTiktokInstruction();
+    // validate button enable
+    await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
+    // click lanjutkan button
+    await this.page.click(this.popup_marketplace_connection_lanjutkan_button);
+}
+
 async verifyAddTiktokSuccess(marketplace){
     await expect(this.page.locator(this.snackbar_message_text)).toHaveText('TikTok Shop berhasil terkoneksi!');
     await this.verifyListMarketplaceConnected(marketplace);
