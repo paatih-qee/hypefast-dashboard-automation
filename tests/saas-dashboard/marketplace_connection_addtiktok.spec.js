@@ -15,9 +15,9 @@ test('Success Adding Tiktok Connection ( tags: @melaka-jobs)', async ({page})=> 
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnect.verifyMarketplaceNotConnected('Tiktok');
+    await mpConnect.verifyMarketplaceNotConnected('TikTok Shop');
     await mpConnect.clickAddNewConnection();
 
-    //authorized to Tiktok marketplace
+    //authorized to TikTok Shop marketplace
     await mpConnect.verifyAddTiktokSuccess();
 });
