@@ -17,7 +17,7 @@ test('Success Adding Tiktok Connection ( tags: @melaka-jobs)', async ({page})=> 
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnect.verifyMarketplaceNotConnected('TikTok Shop');
     await mpConnect.clickAddNewConnection();
-    await mpConnectionPage.addTiktokConnection();
+    await mpConnect.addTiktokConnection();
 
     //authorized to TikTok Shop marketplace
     await mpConnect.verifyAddTiktokSuccess();
