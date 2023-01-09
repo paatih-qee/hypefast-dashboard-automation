@@ -12,6 +12,9 @@ constructor(page) {
     this.home_menu = '[data-testid="home__menu__home"]:visible';
     this.promosi_saya_menu = '[data-testid="home__menu__promotion"]:visible';
     this.manajemen_inventory_menu = '[data-testid="home__menu__inventory"]:visible';
+    this.manajemen_inventory_product_list_submenu = '[data-testid="home__submenu__inventory_product_list"]:visible';
+    this.manajemen_inventory_product_mapping_submenu = '[data-testid="home__submenu__inventory_product_mapping"]:visible';
+    this.manajemen_inventory_menu = '[data-testid="home__menu__inventory"]:visible';
     this.daftar_produk_submenu = '[data-testid="home__submenu__product-list"]:visible';
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
@@ -121,6 +124,15 @@ constructor(page) {
     this.snackbar_success_update_metric = '[data-testid="main-dashboard-ikhtisar__text__notification-bar-success-update"]';
     this.snackbar_success_add_metric = '[data-testid="main-dashboard-ikhtisar__text__notification-bar-success-add"]';
     this.snackbar_success_delete_metric = '[data-testid="main-dashboard-ikhtisar__text__notification-bar-success-delete"]';
+    // Popup Unverified Popup
+    this.popup_unverified_notification_title = '[data-testid="unverified-popup__text__title"]';
+    this.popup_unverified_notification_content = '[data-testid="unverified-popup__text__content"]';
+    this.popup_unverified_notification_kembali_button = '[data-testid="unverified-popup__button__back_to_beranda"]';
+    this.popup_unverified_notification_resend_link_button = '[data-testid="unverified-popup__button__resend_link"]';
+    // Popup Unverified Popup Sent
+    this.popup_verified_link_sent_title = '[data-testid="verification-link-sent-popup__text__title"]';
+    this.popup_verified_link_sent_content = '[data-testid="verification-link-sent-popup__text__content"]';
+    this.popup_verified_link_sent_kembali_button = '[data-testid="verification-link-sent-popup__button__back_to_beranda"]';
 }
 
 async clickEditProfileMenu() {
@@ -587,12 +599,59 @@ async setDate(date, hours) {
     return set_date
 }
 
-async goToProductList() {
+async goToInventoryManagementMenu(){
     // Check mobile view
     await this.checkMobileView();
-    // Go to promosi saya
-    await this.page.click(this.manajemen_inventory_menu);
+    // Open parent Management Inventory
+    await this.page.locator(this.manajemen_inventory_menu).click();
 }
+
+async goToMappingProductLiveSubmenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to pemetaan produk (live)
+    await this.page.locator(this.manajemen_inventory_product_mapping_submenu).click();
+    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/inventory/master-product-data');
+}
+
+async goToProductListSubmenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to pemetaan produk (live)
+    await this.page.locator(this.manajemen_inventory_product_list_submenu).click();
+    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/inventory/products');
+}
+
+async seeUnverifiedPopupNotification() {
+    const title = 'Akun Belum Terverifikasi';
+    const content = 'Untuk mengakses halaman ini, harap lakukan verifikasi akunmu terlebih dahulu melalui email yang kamu daftarkan di Melaka.';
+    await expect(this.page.locator(this.popup_unverified_notification_title)).toBeVisible();
+    await expect(this.page.locator(this.popup_unverified_notification_content)).toBeVisible();
+    await expect(this.page.locator(this.popup_unverified_notification_title)).toHaveText(title);
+    await expect(this.page.locator(this.popup_unverified_notification_content)).toHaveText(content);
+}
+
+async backToBerandaFromUnverifiedPopupNotification() {
+    await this.page.locator(this.popup_unverified_notification_kembali_button).click();
+    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+}
+
+async resendLinkVerificationFromUnverifiedPopupNotification() {
+    const title = 'Link Sudah Terkirim';
+    const content = 'Cek email-mu dan lakukan verifikasi akun melalui email yang telah dikirmkan oleh Melaka.';
+    await this.page.locator(this.popup_unverified_notification_resend_link_button).click();
+    await this.page.waitForSelector(this.popup_verified_link_sent_title);
+    await this.page.waitForTimeout(1000);
+    // Verify popup resend link
+    await expect(this.page.locator(this.popup_verified_link_sent_title)).toBeVisible();
+    await expect(this.page.locator(this.popup_verified_link_sent_content)).toBeVisible();
+    await expect(this.page.locator(this.popup_verified_link_sent_title)).toHaveText(title);
+    await expect(this.page.locator(this.popup_verified_link_sent_content)).toHaveText(content);
+    // Back to beranda
+    await this.page.locator(this.popup_verified_link_sent_kembali_button).click();
+    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+}
+
 }
 
 module.exports = {HomePage};

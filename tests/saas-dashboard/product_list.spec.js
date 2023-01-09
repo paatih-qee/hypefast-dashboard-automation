@@ -23,7 +23,8 @@ test('Search and view detail on product tokopedia only with variant ( tags: @mel
     const variant1 = {name:'POP',sku:'OTOTEST02A',stock:'100',price:'Rp80.000'};
     const variant2 = {name:'JAZZ',sku:'OTOTEST02B',stock:'100',price:'Rp80.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('tokopedia','shopee');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
@@ -38,7 +39,8 @@ test('Search and view detail on product shopee only with variant ( tags: @melaka
     const variant1 = {name:'POP',sku:'OTOTEST06A',stock:'0',price:'Rp90.000'};
     const variant2 = {name:'JAZZ',sku:'OTOTEST06B',stock:'100',price:'Rp90.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('tokopedia','shopee');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
@@ -58,7 +60,8 @@ test('Search and view detail on grouped product shopee and tokopedia with varian
     const variant_tokped2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'100',price:'Rp30.000'};
     const variant_tokped3 = {name:'ROCK',sku:'OTOTEST04C',stock:'300',price:'Rp30.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await shopee_product.name);
@@ -76,7 +79,8 @@ test('Search and view detail on product tokopedia only with no variant ( tags: @
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Auto Tokped Single No Varian', sku:'OTOTEST01', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik',desc:'Product Only On Tokopedia And Have No Varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'1', stock:'0', total_variant:'0', wholesale_price:[['20','49','45.000'],['50','99','40.000'],['100','10.000','35.000']]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
@@ -89,7 +93,8 @@ test('Search and view detail on product shopee only with no variant ( tags: @mel
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Auto Shopee Single No Varian', sku:'OTOTEST05', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', stock:'100', desc:'Auto product single no varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 80.000',min_order:'0', total_variant:'0', wholesale_price:[['12','36','78.000'],['37','64','75.000']]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
@@ -104,7 +109,8 @@ test('Search and view detail on grouped product shopee and tokopedia with no var
     const shopee_product = {name:'Auto Grouped Shopee No Varian', sku:'OTOTEST03', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Product Auto Grouped', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 100.000',min_order:'0', stock:'0', total_variant:'0', wholesale_price:[]};
     const tokped_product = {name:'Auto Grouped No Varian', sku:'OTOTEST03', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto Grouped No Variant', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 10.000',min_order:'1', stock:'0', total_variant:'0', wholesale_price:[]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(shopee_product.name);
@@ -117,7 +123,8 @@ test('Already connected with shopee and have no data from marketplace ( tags: @m
 {
     const account = {email:'seller_shopee@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('no data');
     await productListPage.validateNoProductData();
     await productListPage.filterByMarketplace('tokopedia');
@@ -128,7 +135,8 @@ test('Access to Marketplace Connection form Product List Page and Check notifica
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateNoMarketplaceConnection();
     await productListPage.clickSyncronizeProductDataButton();
     await productListPage.verifyPopupAddMarketplaceConnectionAndStayOnProductListPage();
@@ -144,7 +152,8 @@ test('Search with invalid keyword and product not found ( tags: @melaka-inventor
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Auto Tokped Single With Varian', sku:'', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', stock:'200', desc:'Product Automation Tokped Only With Variant', preorder:'Ya', condition:'Baru', weight:'0.2 Kg', price:'Rp 80.000',min_order:'1', wholesale_price:[]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     // search by invalid keyword
     await productListPage.searchByProductName('Invalid Keyword');
@@ -168,7 +177,8 @@ test('Filter by marketplace when no marketplace connected ( tags: @melaka-invent
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateNoMarketplaceConnection();
 });
 
@@ -179,7 +189,8 @@ test('Search and Filter by marketplace when already connected to shopee only ( t
     const shopee_single_product = {name:'Tempat Sampah Kaleng', sku:'', marketplace:'shopee', category:'Perlengkapan Rumah/Perawatan Rumah/Tempat Sampah', stock:'1.000', desc:'Tempat Sampah Kaleng Tapi Bukan Kaleng Kaleng', preorder:'Tidak', condition:'Baru', weight:'8 Kg', price:'Rp 50.000',min_order:'0', total_variant:'0', wholesale_price:[]};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee');
     await productListPage.filterByMarketplace('tokopedia');
     await productListPage.validateProductNotFound();
@@ -197,7 +208,8 @@ test('Search and Filter by marketplace when already connected to shopee and toko
     const tokped_product = {name:'Auto Grouped No Varian', sku:'OTOTEST03', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto Grouped No Variant', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 10.000',min_order:'1', stock:'0', total_variant:'0', wholesale_price:[]};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateProductIsExist();
     await productListPage.filterByMarketplace('shopee');
@@ -215,7 +227,8 @@ test('Filter by product stock ( tags: @melaka-inventory @melaka-parallel @melaka
     const min_stock = (parseInt(product.stock) - 1).toString();
     const max_stock = (parseInt(product.stock) + 1).toString();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateProductIsExist();
     await productListPage.filterByMinimumStock(min_stock);
@@ -240,7 +253,8 @@ test('Sync product data when already connected to shopee and tokopedia ( tags: @
     test.slow();
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.clickSyncronizeProductDataLink();
     await productListPage.validateSyncProductInProgress();
@@ -250,14 +264,21 @@ test('Sync product data when already connected to shopee and tokopedia ( tags: @
 test('Go to product list page with unverified user ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
-    await homePage.validateUnverifiedUserAccess();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.backToBerandaFromUnverifiedPopupNotification();
+    await homePage.goToMappingProductLiveSubmenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
 test('Validate last sync notification on Promotion List less than 1 hour ago ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial  @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await homePage.goToMyPromotionMenu();
     await promotionPage.validateLastSyncLessThanOneHourAgo();
 });
@@ -267,7 +288,8 @@ test('Sync product data when already connected to shopee ( tags: @melaka-invento
     test.slow();
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee');
     await productListPage.clickSyncronizeProductDataLink();
     await productListPage.validateSyncProductInProgress();
@@ -278,7 +300,8 @@ test.skip('(X) Sync product data when already connected to tokopedia ( tags: @me
 {
     const account = {email:'', password:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('tokopedia');
     await productListPage.clickSyncronizeProductDataLink();
     await productListPage.validateNoPopupMarketplaceConnection();
@@ -299,7 +322,8 @@ test.skip('(X) Validate last sync notification on Promotion List less than 1 day
 {
     const account = {email:'', password:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.clickSyncronizeProductDataLink();
     await productListPage.validateSyncProductInProgress();
@@ -314,7 +338,8 @@ test.skip('(x) Search and Filter by marketplace when already connected to tokope
     const shopee_single_product = {name:'',sku:'', marketplace:'shopee'};
     const tokped_single_product = {name:'',sku:'', marketplace:'tokopedia'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('tokopedia');
     await productListPage.filterByMarketplace('shopee');
     await productListPage.validateProductNotFound();
@@ -329,7 +354,8 @@ test.skip('(X) Already connected with tokopedia and have no data from marketplac
 {
     const account = {email:'', password:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('tokopedia');
     await productListPage.filterByMarketplace('tokopedia');
     await productListPage.validateProductNotFound();
@@ -339,7 +365,8 @@ test.skip('(X) Already connected with shopee and tokopedia and have no data from
 {
     const account = {email:'', password:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.filterByMarketplace('semua');
     await productListPage.validateNoProductData();
@@ -349,14 +376,16 @@ test.skip('Already connected with shopee and tokopedia and change email to unver
 {
     const account = {email:'', password:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     // change email
     await homePage.clickEditProfileMenu();
     await editProfilePage.clickUbahEmailButton();
     await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
     await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia');
     await productListPage.validateSyncronizeProductDataLinkIsDisabled();
 });
@@ -365,14 +394,16 @@ test.skip('(X) Already connected with tokopedia only and change email to unverif
 {
     const account = {email:'', password:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('tokopedia');
     // change email
     await homePage.clickEditProfileMenu();
     await editProfilePage.clickUbahEmailButton();
     await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
     await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('tokopedia');
     await productListPage.validateSyncronizeProductDataLinkIsDisabled();
 });
@@ -381,14 +412,16 @@ test.skip('Already connected with shopee only  and change email to unverified ( 
 {
     const account = {email:'', password:''};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee');
     // change email
     await homePage.clickEditProfileMenu();
     await editProfilePage.clickUbahEmailButton();
     await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
     await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    await homePage.goToProductList();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee');
     await productListPage.validateSyncronizeProductDataLinkIsDisabled();
 });

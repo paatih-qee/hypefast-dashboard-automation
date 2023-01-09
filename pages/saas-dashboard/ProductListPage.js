@@ -150,8 +150,8 @@ constructor(page) {
 async verifyProductListPage(){
     // page title
     await this.page.waitForSelector(this.product_list_title);
-    await expect(this.page.locator(this.product_list_title)).toHaveText('Daftar Produk');
-    await expect(this.page.locator(this.product_list_subtitle)).toHaveText('Seluruh inventori produk yang kamu miliki akan tampil disini.');
+    await expect(this.page.locator(this.product_list_title)).toHaveText('Pemetaan Produk (Live)');
+    await expect(this.page.locator(this.product_list_subtitle)).toHaveText('Seluruh inventori produk yang kamu kamu miliki dan tampil di toko online.');
     // filter section
     await expect(this.page.locator(this.toko_online_dropdown)).toBeVisible();
     await expect(this.page.locator(this.jumlah_stok_minimal_field)).toBeVisible();

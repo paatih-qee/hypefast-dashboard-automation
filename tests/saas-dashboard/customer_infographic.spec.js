@@ -37,6 +37,10 @@ test('Customer Infographic - Login using verified Melaka account and change emai
     await editProfilePage.clickLogoutButton();
     // Login using registered email and password
     await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
+    // Validate Customer Infography page with unverified account
+    await homePage.clickCustomerInfographicMenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.backToBerandaFromUnverifiedPopupNotification();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
@@ -61,8 +65,10 @@ test('Customer Infographic - Login using verified Melaka account and change emai
     await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
     // Update email using random email and verify email success updated in edit profile page
     await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    // Verify Customer Infography page cant access by unverified account
-    await homePage.customerInfographicMenuHidden();
+    // Validate Customer Infography page with unverified account
+    await homePage.clickCustomerInfographicMenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.backToBerandaFromUnverifiedPopupNotification();
 });
 
 test('Customer Infographic - User not login and directly access to the customer infographic menu url ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
