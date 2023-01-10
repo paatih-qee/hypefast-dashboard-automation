@@ -1,0 +1,133 @@
+const { expect } = require("@playwright/test");
+
+class ManagementInventoryProductListPage {
+
+constructor(page) {
+    this.page = page;
+    // Product list title
+    this.product_list_title = '[data-testid="inventory-product-list__text__title"]';
+    this.product_list_subtitle = '[data-testid="inventory-product-list__text__subtitle"]';
+    // no connection placeholder
+    this.no_connection_title = '[data-testid="inventory-product-list__text__no-connection-title"]';
+    this.no_connection_subtitle = '[data-testid="inventory-product-list__text__no-connection-subtitle"]';
+    this.add_marketplace_connection = '[data-testid="inventory-product-list__text__add-marketplace-connection"]';
+    // summary card section
+    this.total_product_title = '[data-testid="inventory-product-list__text__total-product-title"]';
+    this.total_product = '[data-testid="inventory-product-list__text__total-product-value"]';
+    this.inventory_value_title = '[data-testid="inventory-product-list__text__inventory-value-title"]';
+    this.inventory_value = '[data-testid="inventory-product-list__text__inventory-value"]';
+    this.active_channel_title = '[data-testid="inventory-product-list__text__active-channel-title"]';
+    this.active_channel_list = '[data-testid="inventory-product-list__text__active-channel-list"]';
+    this.warehouse_location_unavailable = '[data-testid="inventory-product-list__text__warehouse-location-unavailable"]';
+    //product list head section
+    this.list_product_and_stock_title = '[data-testid="inventory-product-list__text__list-product-and-stock-title"]';
+    this.total_stock_title = '[data-testid="inventory-product-list__text__total-stock-title"]';
+    this.total_stock_value = '[data-testid="inventory-product-list__text__total-stock-value"]';
+    this.stock_movement_button = '[data-testid="inventory-product-list__button__stock-movement"]';
+    this.filter_button = '[data-testid="inventory-product-list__button__filter"]';
+    this.sort_by_button = '[data-testid="inventory-product-list__button__sort-by"]';
+    this.keyword_search_field = '[data-testid="inventory-product-list__field__keywoard-search"]';
+    //filter popup
+    this.filter_popup_title = '[data-testid="filter-popup__text__title"]';
+    this.filter_popup_stock_in_title = '[data-testid="filter-popup__text__stock-in-title"]';
+    this.filter_popup_stock_in_start_date = '[data-testid="filter-popup__field__stock-in-start-date"]';
+    this.filter_popup_stock_in_end_date = '[data-testid="filter-popup__field__stock-in-end-date"]';
+    this.filter_popup_stock_out_title = '[data-testid="filter-popup__text__stock-out-title"]';
+    this.filter_popup_stock_out_start_date = '[data-testid="filter-popup__field__stock-out-start-date"]';
+    this.filter_popup_stock_out_end_date = '[data-testid="filter-popup__field__stock-out-end-date"]';
+    this.filter_popup_total_stock_title = '[data-testid="filter-popup__text__total-stock-title"]';
+    this.filter_popup_total_stock_min = '[data-testid="filter-popup__field__total-stock-min"]';
+    this.filter_popup_total_stock_max = '[data-testid="filter-popup__field__total-stock-max"]';
+    this.filter_popup_close_icon = '[data-testid="filter-popup__icon__close"]';
+    this.filter_popup_reset_filter_button = '[data-testid="filter-popup__button__reset-filter"]';
+    this.filter_popup_apply_button = '[data-testid="filter-popup__button__apply"]';
+    //sort by popup
+    this.sort_by_popup_title = '[data-testid="sort-by-popup__text__title"]';
+    this.sort_by_popup_sort_by_dropdown = '[data-testid="sort-by-popup__dropdown__title"]';
+    this.sort_by_popup_sort_by_sales = '[data-testid="sort-by-popup__text__sales"]';
+    this.sort_by_popup_sort_by_total_stock = '[data-testid="sort-by-popup__text__total-stock"]';
+    this.sort_by_popup_sort_by_stock_duration = '[data-testid="sort-by-popup__text__stock-duration"]';
+    this.sort_by_popup_sort_by_selling_time = '[data-testid="sort-by-popup__text__selling-time"]';
+    this.sort_by_popup_most_radio_button = '[data-testid="sort-by-popup__radio-button__most"]';
+    this.sort_by_popup_less_radio_button = '[data-testid="sort-by-popup__radio-button__less"]';
+    this.sort_by_popup_reset_button = '[data-testid="sort-by-popup__button__reset"]';
+    this.sort_by_popup_close_icon = '[data-testid="sort-by-popup__icon__close"]';
+    this.sort_by_popup_apply_button = '[data-testid="sort-by-popup__button__apply"]';
+    //product list product level
+    this.error_stock_snackbar_title = '[data-testid="inventory-product-list__text__error-stock-snackbar"]';
+    this.error_stock_snackbar_stock_mapping_button = '[data-testid="inventory-product-list__button__error-stock-snackbar-stock-mapping"]';
+    this.product_list_product_name = '[data-testid="inventory-product-list__text__product-name"]';
+    this.product_list_product_sku = '[data-testid="inventory-product-list__text__product-sku"]';
+    this.product_list_available_stock = '[data-testid="inventory-product-list__text__available-stock"]';
+    this.product_list_error_stock = '[data-testid="inventory-product-list__text__error-stock"]';
+    this.product_list_latest_capital_price = '[data-testid="inventory-product-list__text__latest-capital-price"]';
+    this.product_list_latest_stock_in_date = '[data-testid="inventory-product-list__text__latest-stock-in-date"]';
+    this.product_list_latest_stock_out_date = '[data-testid="inventory-product-list__text__latest-stock-out-date"]';
+    this.product_list_product_action_button = '[data-testid="inventory-product-list__button__action"]';
+    //product action button dropdown menu
+    this.product_list_action_stock_movement = '[data-testid="inventory-product-list__button__stock-movement"]';
+    this.product_list_action_stock_mapping = '[data-testid="inventory-product-list__button__stock-mapping"]';
+    //product list variant level
+    this.product_list_no_product_title = '[data-testid="inventory-product-list__text__no-product-title"]';
+    this.product_list_no_product_subtitle = '[data-testid="inventory-product-list__text__no-product-subtitle"]';
+    this.product_list_search_no_data = '[data-testid="inventory-product-list__text__search-no-data    "]';
+    this.product_list_variant_total = '[data-testid="inventory-product-list__text__variant-total"]';
+    this.product_list_variant_name = '[data-testid="inventory-product-list__text__variant-name"]';
+    this.product_list_variant_sku = '[data-testid="inventory-product-list__text__variant-sku"]';
+    this.product_list_variant_available_stock = '[data-testid="inventory-product-list__text__variant-available-stok"]';
+    this.product_list_variant_latest_buying_price = '[data-testid="inventory-product-list__text__variant-latest-buying-price"]';
+    this.product_list_variant_latest_stock_in_date = '[data-testid="inventory-product-list__text__variant-latest-stock-in-date"]';
+    this.product_list_variant_latest_stock_out_date = '[data-testid="inventory-product-list__text__variant-latest-stock-out-date"]';
+    //footer section
+    this.product_list_next_page_icon = '[data-testid="inventory-product-list__icon__next-page"]';
+    this.product_list_previous_page_icon = '[data-testid="inventory-product-list__icon__previous-page"]';
+}
+
+async validateProductListPageStaticText(){
+    await expect(this.page.locator(this.product_list_title)).toHaveText('Daftar Produk');
+    await expect(this.page.locator(this.product_list_subtitle)).toHaveText('Seluruh produk beserta stok yang kamu miliki disemua channel penjualanmu.');
+    await expect(this.page.locator(this.total_product_title)).toHaveText('Total Produk');
+    await expect(this.page.locator(this.inventory_value_title)).toHaveText('Nilai Inventori');
+    await expect(this.page.locator(this.total_stock_title)).toHaveText('Total Stok');
+    await expect(this.page.locator(this.list_product_and_stock_title)).toHaveText('Daftar Produk dan Stok');
+}
+
+async validateNoConnectionEmptyProduct(){
+    await this.validateProductListPageStaticText();
+    await expect(this.page.locator(this.no_connection_title)).toHaveText('Belum ada toko online terkoneksi!');
+    await expect(this.page.locator(this.no_connection_subtitle)).toHaveText('Koneksikan toko online untuk menampilkan data produk dan stok yang kamu miliki.');
+    await expect(this.page.locator(this.total_product)).toHaveText('-');
+    await expect(this.page.locator(this.inventory_value)).toHaveText('-');
+    await expect(this.page.locator(this.total_stock_value)).toHaveText('0');
+    await expect(this.page.locator(this.product_list_no_product_title)).toHaveText('Tidak ada data');
+    await expect(this.page.locator(this.product_list_no_product_subtitle)).toHaveText('Perlu melakukan koneksi ke toko online atau tambahkan produk.');
+}
+
+async validateNoConnectionHaveProduct(product, product_summary){
+    await this.validateProductListPageStaticText();
+    await expect(this.page.locator(this.no_connection_title)).toHaveText('Belum ada toko online terkoneksi!');
+    await expect(this.page.locator(this.no_connection_subtitle)).toHaveText('Koneksikan toko online untuk menampilkan data produk dan stok yang kamu miliki.');
+    await expect(this.page.locator(this.total_product)).toHaveText(await product_summary.total_product);
+    await expect(this.page.locator(this.inventory_value)).toHaveText(await product_summary.inventory_value);
+    await expect(this.page.locator(this.total_stock_value)).toHaveText(await product_summary.total_stock_value);
+    await this.validateTheProduct(product);
+}
+
+async validateTheProduct(product){
+    await this.page.fill(this.keyword_search_field, await product.product_name);
+    await this.page.locator(this.search_field).press('Enter');
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product.product_name);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product.product_sku);
+    await expect(this.page.locator(this.product_list_available_stock)).toHaveText(await product.product_available_stock);
+    await expect(this.page.locator(this.product_list_latest_capital_price)).toHaveText(await product.product_capital_price);
+    await expect(this.page.locator(this.product_list_latest_stock_in_date)).toHaveText(await product.product_latest_stock_in_date);
+    await expect(this.page.locator(this.product_list_latest_stock_out_date)).toHaveText(await product.product_latest_stock_out_date);
+}
+
+async clickAddMarketplaceConnection(){
+    await this.page.click(this.add_marketplace_connection);
+}
+
+}
+
+module.exports = {ManagementInventoryProductListPage};
