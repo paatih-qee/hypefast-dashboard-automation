@@ -18,7 +18,7 @@ test.skip('(-) Success to Add Shopee Connection ( tags: @melaka-jobs)', async ({
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addShopeeConnection();
     //authorized to shopee marketplace
@@ -31,7 +31,7 @@ test.skip('(-) Failed add Shopee Connection because already used in another Conn
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.clickAddNewConnection();
     //authorized to shopee marketplace
     //await mpConnectionPage.verifyAddShopeeFailedAlreadyUsed();
@@ -43,7 +43,7 @@ test.skip('(-) Failed add Shopee Connection failed login ( tags: @melaka-jobs)',
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.clickAddNewConnection();
     //authorized to shopee marketplace
     //await mpConnectionPage.verifyAddShopeeFailed();
@@ -55,13 +55,13 @@ test('Add shopee - validate pop up add shopee( tags: @melaka-mp-connection @mela
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.cancelAddShopeeConnection();
     await homePage.clickKeluarMenu()
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.cancelAddShopeeConnectionCloseIcon();
 });

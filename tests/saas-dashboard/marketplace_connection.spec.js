@@ -58,7 +58,9 @@ test('Add marketplace connection when user only have shopee connection ( tags: @
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyOnlyTokopediaOptionEnableToBeAdd();
 });
@@ -68,7 +70,9 @@ test.skip('Add marketplace connection when user only have tokopedia connection (
     const account = {email:'saprul@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyOnlyShopeeOptionEnableToBeAdd();
 });
