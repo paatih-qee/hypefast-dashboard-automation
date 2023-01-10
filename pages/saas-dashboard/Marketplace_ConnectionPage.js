@@ -102,34 +102,24 @@ async verifyNoMarketplaceConnected(){
     await expect(this.page.locator(this.marketplace_connection_list_toko_online)).not.toBeVisible();
 }
 
-async verifyMarketplaceNotConnected(marketplace_name){
-    let name;
-    switch(marketplace_name) {
-        case 'Tokopedia':
-            name = 'Tokopedia';
-            break;
-        case 'Shopee':
-            name = 'Shopee';
-            break;
-        case 'TikTok Shop':
-            name = 'TikTok Shop';
-            break;
-        default:
-            throw "Error because doesn't use Tokopedia, Shopee or TikTok Shop";
-    }
-
+async verifyMarketplaceConnectOrNot(state, marketplace_name){
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionPage();
     // count total marketplaces in list
     const has_data = await this.page.locator(this.marketplace_connection_list_toko_name).isVisible();
-    if (has_data == true){
-        let total_list = await this.page.locator(this.marketplace_connection_list_toko_name).count();
+    if (has_data === true){
+        const total_list = await this.page.locator(this.marketplace_connection_list_toko_name).count();
         // verify marketplace connection list title
         await expect(total_list).toBeLessThanOrEqual(1);
         await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
         await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText('1 toko online sudah terkoneksi');
-        await expect(this.page.locator(this.marketplace_connection_list_toko_online)).toHaveText(name, {ignoreCase: true});
-
+        if (state === 'connected'){
+            await expect(this.page.locator(this.marketplace_connection_list_toko_online)).toHaveText(marketplace_name, {ignoreCase: true});
+        } else if (state  === 'unconnected'){
+            await expect(this.page.locator(this.marketplace_connection_list_toko_online)).not.toHaveText(marketplace_name, {ignoreCase: true});
+        } else {
+            throw Error('Use only connected or unconnected')
+        }
     } else {
         await this.verifyNoMarketplaceConnected();
     }
@@ -503,12 +493,12 @@ async addShopeeConnection(){
 
 async verifyAddShopeeFailed(){
     await expect(this.page.locator(this.snackbar_message_text)).toHaveText('Koneksi gagal, toko sudah terkoneksi oleh akun Melaka lainnya.');
-    await this.verifyMarketplaceNotConnected('Shopee');
+    await this.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
 }
 
 async verifyAddShopeeFailedAlreadyUsed(){
     await expect(this.page.locator(this.snackbar_message_text)).toHaveText('Koneksi gagal, toko sudah terkoneksi oleh akun Melaka lainnya.');
-    await this.verifyMarketplaceNotConnected('Shopee');
+    await this.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
 }
 
 async verifyAddShopeeSuccess(marketplace){
@@ -573,7 +563,7 @@ async clickHapusOnPopUpDelete(){
 
 async validateDeleteSuccess(marketplace){
     await expect(this.page.locator(this.snackbar_message_text)).toHaveText('Toko online berhasil dihapus!');
-    await this.verifyMarketplaceNotConnected(marketplace.name);
+    await this.verifyMarketplaceConnectOrNot('unconnected', marketplace.name);
 }
 
 async validateDeleteFailedCommon(marketplace){

@@ -19,7 +19,7 @@ test.skip('(-) Success to Add Tokopedia Connection ( tags: @melaka-jobs)', async
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addValidTokopediaConnection(shop_url);
     // await mpConnectionPage.validateTokopediaRequestConfirmationPopup();
@@ -37,7 +37,7 @@ test('Failed to Add Tokopedia Connection with Incorrect Value ( tags: @melaka-mp
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addIncorrectURLTokopediaConnection();
 });
@@ -48,7 +48,7 @@ test('Cancel to Add Tokopedia Connection ( tags: @melaka-mp-connection @melaka-s
     const shop_url = 'sellerapi-saasstaging'
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.cancelAddValidTokopediaConnection(shop_url);
 });
@@ -59,7 +59,7 @@ test('Recheck Add Tokopedia Connection with Already Used Tokopedia Shop URL ( ta
     const shop_url = 'sellerapi-saasstaging'
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addAndRecheckAlreadyUsedURLTokopediaConnection(shop_url);
 });
@@ -70,7 +70,7 @@ test('Cancel Add Tokopedia Connection with Already Used Tokopedia Shop URL ( tag
     const shop_url = 'sellerapi-saasstaging'
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addAndCancelAlreadyUsedURLTokopediaConnection(shop_url);
 });
@@ -81,7 +81,7 @@ test.skip('(X) Accept to Add Tokopedia Connection ( tags: @melaka-jobs )', async
     // let shop_name = 'shope name';
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addValidTokopediaConnection(shop_url);
     // await mpConnectionPage.validateTokopediaRequestConfirmationPopup();
@@ -99,7 +99,7 @@ test.skip('(X) Reject to Add Tokopedia Connection ( tags: @melaka-jobs )', async
     // let shop_name = 'shope name';
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addValidTokopediaConnection(shop_url);
     // await mpConnectionPage.validateTokopediaRequestConfirmationPopup();
@@ -109,7 +109,7 @@ test.skip('(X) Reject to Add Tokopedia Connection ( tags: @melaka-jobs )', async
     // reject email
     // need several process in background
     // validate snackbar negative
-    // await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    // await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
 });
 
 test.skip('(X) Ignore to Add Tokopedia Connection ( tags: @melaka-jobs )', async ({page})=>
@@ -118,7 +118,7 @@ test.skip('(X) Ignore to Add Tokopedia Connection ( tags: @melaka-jobs )', async
     // let shop_name = 'shope name';
     await loginPage.loginWithCertainAccountToSaaSDashboard(verified_account.email, verified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addValidTokopediaConnection(shop_url);
     // await mpConnectionPage.validateTokopediaRequestConfirmationPopup();
@@ -128,5 +128,5 @@ test.skip('(X) Ignore to Add Tokopedia Connection ( tags: @melaka-jobs )', async
     // ignore email
     // need several process in background after 4 days
     // validate snackbar negative
-    // await mpConnectionPage.verifyMarketplaceNotConnected('Tokopedia');
+    // await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
 });
