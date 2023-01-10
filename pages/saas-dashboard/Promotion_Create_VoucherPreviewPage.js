@@ -56,12 +56,9 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDisco
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type);
-    // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount);
-    // await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('IDR'+ await shop_voucher_data.maximum_discount_price); #https://hypefast-it.atlassian.net/browse/SAAS-1095
-    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await shop_voucher_data.maximum_discount_price);
-    // await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('IDR'+ await shop_voucher_data.minimum_basket_price); #https://hypefast-it.atlassian.net/browse/SAAS-1095
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%');
+    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+ await shop_voucher_data.maximum_discount_price);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -75,19 +72,17 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscoun
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await shop_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.kode_voucher_txt)).toHaveText('[Toko Prefix Username] '+ await shop_voucher_data.voucher_code);
-    // await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-855
-    // await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-855
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.promotion_end_time);
     await expect(this.page.locator(this.waktu_tampil_voucher_txt)).not.toBeVisible();
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await shop_voucher_data.promotion_type);
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await shop_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type);
-    // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount);
+    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%');
     await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await shop_voucher_data.maximum_discount_price);
-    // await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('IDR'+ await shop_voucher_data.minimum_basket_price); #https://hypefast-it.atlassian.net/browse/SAAS-1095
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -108,10 +103,8 @@ async verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await shop_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
     // await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type); #https://hypefast-it.atlassian.net/browse/SAAS-997
-    // await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('IDR'+ await shop_voucher_data.nominal_reward); #https://hypefast-it.atlassian.net/browse/SAAS-1095
-    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText(await shop_voucher_data.nominal_reward);
-    // await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('IDR'+ await shop_voucher_data.minimum_basket_price); #https://hypefast-it.atlassian.net/browse/SAAS-1095
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('Rp '+ await shop_voucher_data.nominal_reward);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -132,12 +125,9 @@ async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximum
    // Assert Pengaturan Reward
    // await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type); #https://hypefast-it.atlassian.net/browse/SAAS-881
    await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type);
-   // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-   await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount);
-   // await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('IDR'+ await shop_voucher_data.maximum_discount_price); #https://hypefast-it.atlassian.net/browse/SAAS-1095
-   await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await shop_voucher_data.maximum_discount_price);
-   // await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('IDR'+ await shop_voucher_data.minimum_basket_price); #https://hypefast-it.atlassian.net/browse/SAAS-1095
-   await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
+   await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%');
+   await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+ await shop_voucher_data.maximum_discount_price);
+   await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
    await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
    await this.page.click(this.lanjutkan_button);
    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -151,17 +141,16 @@ async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDi
     await expect(this.page.locator(this.toko_online_txt)).toHaveText('Shopee');
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await shop_voucher_data.promotion_name);
     await expect(this.page.locator(this.kode_voucher_txt)).toHaveText('[Toko Prefix Username] '+ await shop_voucher_data.voucher_code);
-    // await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.start_time);
-    // await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.end_time);
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await shop_voucher_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await shop_voucher_data.promotion_end_time);
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await shop_voucher_data.promotion_type);
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await shop_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type);
-    // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount);
+    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%');
     await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await shop_voucher_data.maximum_discount_price);
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -183,8 +172,8 @@ async verifyCreateShopVoucherWithDisplayVoucherEarly(shop_voucher_data) {
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type);
     // await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type); #https://hypefast-it.atlassian.net/browse/SAAS-997
-    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText(await shop_voucher_data.nominal_reward);
-    // await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price); #https://hypefast-it.atlassian.net/browse/SAAS-886
+    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('Rp '+ await shop_voucher_data.nominal_reward);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -205,10 +194,9 @@ async verifyCreateShopWithGeneralDisplayVoucherPage(shop_voucher_data) {
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type);
-    // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount);
-    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await shop_voucher_data.maximum_discount_price);
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%');
+    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+ await shop_voucher_data.maximum_discount_price);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -229,10 +217,9 @@ async verifyCreateShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data) {
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type);
-    // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount);
-    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await shop_voucher_data.maximum_discount_price);
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%');
+    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+ await shop_voucher_data.maximum_discount_price);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
@@ -278,10 +265,9 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDi
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await product_voucher_data.reward_type);
-    // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount);
-    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await product_voucher_data.maximum_discount_price);
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%');
+    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+ await product_voucher_data.maximum_discount_price);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
@@ -305,8 +291,7 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDisc
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await product_voucher_data.reward_type);
-    // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount);
+    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%');
     await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await product_voucher_data.maximum_discount_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
@@ -331,8 +316,8 @@ async verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, fi
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type);
     // await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await product_voucher_data.reward_type); ##https://hypefast-it.atlassian.net/browse/SAAS-997
-    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText(await product_voucher_data.nominal_reward); 
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('Rp '+ await product_voucher_data.nominal_reward); 
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
@@ -354,12 +339,11 @@ async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaxi
    await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await product_voucher_data.promotion_type);
    // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await product_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
    // Assert Pengaturan Reward
-   // await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type); #https://hypefast-it.atlassian.net/browse/SAAS-881
+   await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type);
    await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await product_voucher_data.reward_type);
-   // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-   await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount);
-   await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await product_voucher_data.maximum_discount_price);
-   await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
+   await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%');
+   await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+await product_voucher_data.maximum_discount_price);
+   await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await product_voucher_data.minimum_basket_price);
    await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
    // Assert product list
    await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
@@ -381,12 +365,10 @@ async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximu
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await product_voucher_data.promotion_type);
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await product_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
-    // await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type); #https://hypefast-it.atlassian.net/browse/SAAS-881
+    await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await product_voucher_data.reward_type);
-    // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount);
-    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await product_voucher_data.maximum_discount_price);
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%');
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
@@ -411,8 +393,8 @@ async verifyCreateProductVoucherWithDisplayVoucherEarly(product_voucher_data, fi
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type);
     // await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await product_voucher_data.reward_type); #https://hypefast-it.atlassian.net/browse/SAAS-997
-    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText(await product_voucher_data.nominal_reward);
-    // await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price); #https://hypefast-it.atlassian.net/browse/SAAS-886
+    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('Rp '+ await product_voucher_data.nominal_reward);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
@@ -429,16 +411,15 @@ async verifyCreateProductVoucherWithGeneralDisplayVoucherPage(product_voucher_da
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.promotion_name);
     await expect(this.page.locator(this.kode_voucher_txt)).toHaveText('[Toko Prefix Username] '+ await product_voucher_data.voucher_code);
-    // await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await product_voucher_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-855
-    // await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await product_voucher_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-855
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await product_voucher_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await product_voucher_data.promotion_end_time);
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await product_voucher_data.promotion_type);
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await product_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await product_voucher_data.reward_type);
-    // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount);
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%');
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
@@ -455,16 +436,15 @@ async verifyCreateProductVoucherWithPrivateDisplayVoucherPage(product_voucher_da
     await expect(this.page.locator(this.toko_online_txt)).toHaveText(await product_voucher_data.marketplace_name);
     await expect(this.page.locator(this.nama_voucher_txt)).toHaveText(await product_voucher_data.promotion_name);
     await expect(this.page.locator(this.kode_voucher_txt)).toHaveText('[Toko Prefix Username] '+ await product_voucher_data.voucher_code);
-    // await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await product_voucher_data.promotion_start_time); #https://hypefast-it.atlassian.net/browse/SAAS-855
-    // await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await product_voucher_data.promotion_end_time); #https://hypefast-it.atlassian.net/browse/SAAS-855
+    await expect(this.page.locator(this.waktu_mulai_txt)).toHaveText(await product_voucher_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_txt)).toHaveText(await product_voucher_data.promotion_end_time);
     await expect(this.page.locator(this.tipe_promosi_txt)).toHaveText(await product_voucher_data.promotion_type);
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await product_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await product_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await product_voucher_data.reward_type);
-    // await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%'); #https://hypefast-it.atlassian.net/browse/SAAS-1003
-    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount);
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await product_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await product_voucher_data.discount_amount+'%');
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await product_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
@@ -492,7 +472,7 @@ async verifyCreateProductVoucherWithSpesificChannelDislpayVoucherPage(product_vo
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type);
     await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%');
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
@@ -538,8 +518,8 @@ async verifyErrorDuplicateVoucherCode(shop_voucher_data) {
     // Assert Pengaturan Reward
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type);
-    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText(await shop_voucher_data.nominal_reward);
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('Rp '+await shop_voucher_data.nominal_reward);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
     // Error message or snackbar will be displayed
@@ -575,9 +555,8 @@ async verifyCreateShopVoucherForEndedStatus(shop_voucher_data) {
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_txt)).toHaveText(await shop_voucher_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-842
     // Assert Pengaturan Reward
     // await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type); #https://hypefast-it.atlassian.net/browse/SAAS-997
-    // await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('IDR'+ await shop_voucher_data.nominal_reward); #https://hypefast-it.atlassian.net/browse/SAAS-1095
-    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText(await shop_voucher_data.nominal_reward);
-    // await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('IDR'+ await shop_voucher_data.minimum_basket_price); #https://hypefast-it.atlassian.net/browse/SAAS-1095
+    await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('Rp '+ await shop_voucher_data.nominal_reward);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
