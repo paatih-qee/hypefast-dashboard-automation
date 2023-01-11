@@ -86,7 +86,8 @@ test.skip('Add marketplace connection when user only have tiktok connection ( ta
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyOnlyTiktokOptionEnableToBeAdd();
+    await mpConnectionPage.verifyOnlyTokopediaOptionEnableToBeAdd();
+    await mpConnectionPage.verifyOnlyShopeeOptionEnableToBeAdd();
 });
 
 test('Add marketplace connection when user have both shopee and tokopedia connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
