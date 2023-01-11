@@ -558,10 +558,6 @@ async addTiktokConnection(tiktok_connection){
     }
 }
 
-async validateLanjutkanButton(marketplace_connection) {
-
-}
-
 async verifyAddTiktokSuccess(marketplace){
     await expect(this.page.locator(this.snackbar_message_text)).toHaveText('TikTok Shop berhasil terkoneksi!');
     await this.verifyListMarketplaceConnected(marketplace);
