@@ -538,15 +538,28 @@ async cancelAddShopeeConnectionCloseIcon(){
     // click kembali button
     await this.page.click(this.popup_marketplace_connection_close_icon);
 }
-async addTiktokConnection(){
+async addTiktokConnection(tiktok_connection){
     await this.verifyFirstDisplayAddConnectionPopup();
     await this.selectTiktokChannel();
     await this.verifyAddTiktokInstruction();
-    // validate button enable
-    await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
+
+    // validate button kembali enable
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
-    // click lanjutkan button
-    await this.page.click(this.popup_marketplace_connection_lanjutkan_button);
+
+    /* validate button lanjutkan
+    if connected means disabled, if unconnected means enabled then click lanjutkan */
+    if (tiktok_connection === 'connected') {
+        await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeDisabled();
+    } else if (tiktok_connection === 'unconnected') {
+        await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
+        await this.page.click(this.popup_marketplace_connection_lanjutkan_button);
+    } else {
+        throw("Error because doesn't input marketplace connection of connected or unconnected");
+    }
+}
+
+async validateLanjutkanButton(marketplace_connection) {
+
 }
 
 async verifyAddTiktokSuccess(marketplace){
