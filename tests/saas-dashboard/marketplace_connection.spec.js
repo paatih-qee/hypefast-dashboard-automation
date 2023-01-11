@@ -1,4 +1,4 @@
-const {test} = require('@playwright/test');
+const {test, expect} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 test.beforeEach(async({page}, testInfo)=>
@@ -50,7 +50,7 @@ test('Add marketplace connection when user have no marketplace connection ( tags
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyNoMarketplaceConnected();
     await mpConnectionPage.clickAddNewConnectionFromBody();
-    await mpConnectionPage.verifyMarketplaceOptionEnableToBeAdded('Tokopedia', 'Shopee', 'Tiktok');
+    await mpConnectionPage.verifyBothTokopediaAndShopeeOptionEnableToBeAdded();
 });
 
 test('Add marketplace connection when user only have shopee connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
@@ -63,6 +63,7 @@ test('Add marketplace connection when user only have shopee connection ( tags: @
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyOnlyTokopediaOptionEnableToBeAdd();
+    // await mpConnectionPage.verifyOnlyTiktokOptionEnableToBeAdd(); commented until tiktok released
 });
 
 test.skip('Add marketplace connection when user only have tokopedia connection ( tags: @melaka-jobs)', async ({page})=>
@@ -75,6 +76,7 @@ test.skip('Add marketplace connection when user only have tokopedia connection (
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyOnlyShopeeOptionEnableToBeAdd();
+    // await mpConnectionPage.verifyOnlyTiktokOptionEnableToBeAdd(); commented until tiktok released
 });
 
 test.skip('Add marketplace connection when user only have tiktok connection ( tags: @melaka-jobs)', async ({page})=>

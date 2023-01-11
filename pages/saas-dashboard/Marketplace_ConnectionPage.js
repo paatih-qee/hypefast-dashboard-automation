@@ -249,20 +249,11 @@ async selectTiktokChannel(){
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_label)).toContainText('TikTok Shop');
 }
 
-/* Add minimum 1 marketplace parameter (marketplace1)
-Other marketplace parameters like marketplace2 or marketplace3 are optional */
-async verifyMarketplaceOptionEnableToBeAdded(marketplace1, marketplace2, marketplace3){
+async verifyBothTokopediaAndShopeeOptionEnableToBeAdded(){
     await this.verifyFirstDisplayAddConnectionPopup();
     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
-    if (marketplace1 === 'Tokopedia') {
-        await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeEnabled();
-    } else if (marketplace2 === 'Shopee') {
-        await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeEnabled();
-    } else if (marketplace3 === 'Tiktok') {
-        await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeEnabled();
-    } else {
-         throw('Wrong or no marketplace option');
-    }
+    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeEnabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeEnabled();
 }
 
 async verifyOnlyTokopediaOptionEnableToBeAdd(){
