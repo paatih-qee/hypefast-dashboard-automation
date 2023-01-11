@@ -50,7 +50,7 @@ test('Add marketplace connection when user have no marketplace connection ( tags
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyNoMarketplaceConnected();
     await mpConnectionPage.clickAddNewConnectionFromBody();
-    await mpConnectionPage.verifyBothTokopediaAndShopeeOptionEnableToBeAdded();
+    await mpConnectionPage.verifyMarketplaceOptionEnableToBeAdded('Tokopedia', 'Shopee', 'Tiktok');
 });
 
 test('Add marketplace connection when user only have shopee connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
