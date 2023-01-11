@@ -315,12 +315,14 @@ async verifyAddTiktokInstruction(){
     const instruction2 = `Pilih “Lanjutkan Proses Koneksi.”`
     const instruction3 = `Kamu akan diarahkan ke halaman TikTok Shop, harap Login dan lakukan proses Otorisasi dari TikTok Shop.`
     const instruction4 = `Koneksi selesai.`
+    const instruction5 = `Disarankan untuk mengisi durasi koneksi paling lama (1tahun).`
     // verify instruction
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_title)).toHaveText('Instruksi Koneksi TikTok Shop');
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(0)).toHaveText(instruction1);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(1)).toHaveText(instruction2);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(2)).toHaveText(instruction3);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(3)).toHaveText(instruction4);
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(3)).toHaveText(instruction5);
 }
 
 async verifyAddTokopediaWarningNotificationBar(){
