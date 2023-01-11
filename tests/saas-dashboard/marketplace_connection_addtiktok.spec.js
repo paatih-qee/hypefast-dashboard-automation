@@ -6,7 +6,7 @@ test.beforeEach(async({page}, testInfo)=> {
     saasDashboard = new SaaSDashboard(page);
     loginPage = saasDashboard.getLoginPage();
     homePage = saasDashboard.getHomePage();
-    mpConnect = saasDashboard.getMarketplaceConnectionPage();
+    mpConnectionPage = saasDashboard.getMarketplaceConnectionPage();
     await loginPage.goToLoginPage();
 });
 
@@ -18,9 +18,9 @@ test.skip('Success Adding Tiktok Connection ( tags: @melaka-jobs)', async ({page
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
-    await mpConnect.clickAddNewConnection();
-    await mpConnect.addTiktokConnection();
+    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.addTiktokConnection();
 
     //authorized to TikTok Shop marketplace
-    await mpConnect.verifyAddTiktokSuccess();
+    await mpConnectionPage.verifyAddTiktokSuccess();
 });
