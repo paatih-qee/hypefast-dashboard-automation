@@ -77,6 +77,18 @@ test.skip('Add marketplace connection when user only have tokopedia connection (
     await mpConnectionPage.verifyOnlyShopeeOptionEnableToBeAdd();
 });
 
+test.skip('Add marketplace connection when user only have tiktok connection ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'TikTok Shop');
+    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.verifyOnlyTiktokOptionEnableToBeAdd();
+});
+
 test('Add marketplace connection when user have both shopee and tokopedia connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};

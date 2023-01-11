@@ -279,6 +279,13 @@ async verifyOnlyShopeeOptionEnableToBeAdd(){
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
 }
 
+async verifyOnlyTiktokOptionEnableToBeAdd(){
+    await this.verifyFirstDisplayAddConnectionPopup();
+    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
+    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeEnabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeDisabled();
+}
+
 async verifyNoMarketplaceOptionEnableToBeAdd(){
     await this.verifyFirstDisplayAddConnectionPopup();
     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
