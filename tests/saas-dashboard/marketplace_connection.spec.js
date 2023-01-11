@@ -89,3 +89,17 @@ test('Add marketplace connection when user have both shopee and tokopedia connec
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyNoMarketplaceOptionEnableToBeAdd();
 });
+
+test.skip('Add marketplace connection when user have both shopee, tokopedia and tiktok connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
+    const shopee = {name:'shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
+    // const tiktok; to be added later
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.verifyListMarketplaceConnected(shopee,tokopedia,tiktok);
+    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.verifyNoMarketplaceOptionEnableToBeAdd();
+});
