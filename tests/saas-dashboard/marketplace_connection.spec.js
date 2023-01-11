@@ -105,7 +105,7 @@ test('Add marketplace connection when user have both shopee and tokopedia connec
     await mpConnectionPage.verifyNoMarketplaceOptionEnableToBeAdd();
 });
 
-test.skip('Add marketplace connection when user have both shopee, tokopedia and tiktok connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test.skip('Add marketplace connection when user have both shopee, tokopedia and tiktok connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
