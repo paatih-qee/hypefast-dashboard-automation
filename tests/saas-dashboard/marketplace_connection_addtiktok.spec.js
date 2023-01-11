@@ -15,7 +15,7 @@ test.skip('Success Adding Tiktok Connection ( tags: @melaka-jobs)', async ({page
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'TikTok Shop');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnect.clickAddNewConnection();
