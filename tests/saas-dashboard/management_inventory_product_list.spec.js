@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas');
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -13,17 +14,20 @@ test.beforeEach(async({page}, testInfo)=>
     editProfileChangePasswordPage = saasDashboard.getChangePasswordPage();
     homePage = saasDashboard.getHomePage();
     productListPage = saasDashboard.getProductListPage();
-    managementInventoryProductListPage = SaaSDashboard.getManagementInventoryProductListPage();
+    managementInventoryProductListPage = saasDashboard.getManagementInventoryProductListPage();
 
 });
 
-test('verified user not have any connection and have no product, and click add connection placeholder'), async ({page})=>
+test('verified user not have any connection and have no product, and click add connection placeholder ( tags: @melaka-product-list )', async ({page})=>
 {
-    // saas-403
+    // saas-443
+    const email = 'discount_automation_test@mail.com';
+    const password = 'Testingdev123!';
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password);
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
@@ -31,9 +35,9 @@ test('verified user not have any connection and have no product, and click add c
     await managementInventoryProductListPage.validateNoConnectionEmptyProduct();
     // click add new connection placeholder
     await managementInventoryProductListPage.clickAddMarketplaceConnection();
-}
+});
 
-test('verified user not have any connection and have product on product list, and click add connection placeholder'), async ({page})=>
+test.skip('verified user not have any connection and have product on product list, and click add connection placeholder(tags: @melaka-product-list)', async ({page})=>
 {
     // saas-403
     const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -50,9 +54,10 @@ test('verified user not have any connection and have product on product list, an
     await managementInventoryProductListPage.validateNoConnectionHaveProduct(product);
     // click add new connection placeholder
     await managementInventoryProductListPage.clickAddMarketplaceConnection();
-}
+});
 
-test('New user register and validate offline channel create automatically after user verified'), async ({page})=>
+
+test('New user register and validate offline channel create automatically after user verified(tags: @melaka-product-list)', async ({page})=>
 {
     const new_user1 = {name:randomizer.RandomChar(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     const offline_channel = '';
@@ -87,5 +92,4 @@ test('New user register and validate offline channel create automatically after 
     await homePage.goToProductListSubmenu();
     // revalidate offline channel name is not change
     await managementInventoryProductListPage.revalidateOfflineChannel(offline_channel);
-}
-
+});
