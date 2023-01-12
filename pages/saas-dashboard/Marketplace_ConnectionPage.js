@@ -249,43 +249,44 @@ async selectTiktokChannel(){
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_label)).toContainText('TikTok Shop');
 }
 
-async verifyBothTokopediaAndShopeeOptionEnableToBeAdded(){
+async verifyMarketplaceConnectionEnableToBeAdded(...marketplaces) {
     await this.verifyFirstDisplayAddConnectionPopup();
     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeEnabled();
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeEnabled();
+    for (let i = 0; i < marketplaces.length; i++) {
+        switch (marketplaces[i].toLowerCase()) {
+            case 'tokopedia':
+                await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeEnabled();
+                break
+            case 'shopee':
+                await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeEnabled();
+                break
+            case 'tiktok shop':
+                await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeEnabled();
+                break
+            default:
+                throw('Error, use only : tokopedia, shopee or tiktok shop');
+        }
+    }
 }
 
-async verifyOnlyTokopediaOptionEnableToBeAdd(){
-    await this.verifyFirstDisplayAddConnectionPopup();
-    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeEnabled();
-    // await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeEnabled(); commented until tiktok released
-}
-
-async verifyOnlyShopeeOptionEnableToBeAdd(){
-    await this.verifyFirstDisplayAddConnectionPopup();
-    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeEnabled();
-    // await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeEnabled(); commented until tiktok released
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
-}
-
-async verifyOnlyTiktokOptionEnableToBeAdd(){
-    await this.verifyFirstDisplayAddConnectionPopup();
-    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeEnabled();
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
-}
-
-async verifyNoMarketplaceOptionEnableToBeAdd(){
-    await this.verifyFirstDisplayAddConnectionPopup();
-    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
-    // await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeDisabled(); commented until tiktok released
+ async verifyMarketplaceConnectionDisableToBeAdded(...marketplaces) {
+     await this.verifyFirstDisplayAddConnectionPopup();
+     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
+     for (let i = 0; i < marketplaces.length; i++) {
+         switch (marketplaces[i].toLowerCase()) {
+             case 'tokopedia':
+                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
+                 break
+             case 'shopee':
+                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
+                 break
+             case 'tiktok shop':
+                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeDisabled();
+                 break
+             default:
+                 throw('Error, use only : tokopedia, shopee or tiktok shop');
+         }
+     }
 }
 
 async verifyAddTokopediaInstruction(){
