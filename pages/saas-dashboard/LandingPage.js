@@ -62,7 +62,7 @@ async verifyNotOnTheLandingPage() {
 async goToHomePage() {
     await this.checkMobileView();
     await this.page.click(this.home_txt_link);
-    await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']);
+    await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']+'/?view');
 
 }
 

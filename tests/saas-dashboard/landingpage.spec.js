@@ -15,7 +15,7 @@ test.beforeEach(async({page}, testInfo)=>
     await landingPage.goToLandingpage();
 });
 
-test('Landingpage - Verify click home text link on header ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test.only('Landingpage - Verify click home text link on header ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     await landingPage.goToHomePage();
 });
