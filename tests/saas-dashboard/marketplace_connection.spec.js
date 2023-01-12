@@ -80,7 +80,7 @@ test('Add marketplace connection when user only have Shopee connection ( tags: @
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
-    // await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop'); commented until Tiktok is released on staging
+    // await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop'); commented until TikTok Shop is released on staging
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia');
     // await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'TikTok Shop'); Commented until TikTok Shop is released on staging
@@ -100,7 +100,7 @@ test.skip('Add marketplace connection when user only have TikTok Shop connection
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'Shopee');
-    // await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('TikTok Shop'); Commented until TikTok Shop is released on staging
+    await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('TikTok Shop');
 });
 
 test('Add marketplace connection when user have both Tokopedia and Shopee connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
