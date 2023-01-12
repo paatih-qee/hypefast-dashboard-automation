@@ -47,7 +47,7 @@ constructor(page) {
     this.waktu_berakhir_datepicker_error = '[data-testid="create-voucher-basic-info__datepicker__end-time__error"]';
     this.persentase_diskon_field_error = '[data-testid="create-voucher-basic-info__field__discount-percentage__error"]';
     this.minimum_pembelian_field_error = '[data-testid="create-voucher-basic-info__field__minimum-basket-price__error"]';
-    this.maksimal_pemakaian_voucher_field_error = '[data-testid="create-voucher-basic-info__field__maximum-discount-amount__error"]';
+    this.maksimal_pemakaian_voucher_field_error = '[data-testid="create-voucher-basic-info__field__usage-quantity__error"]';
     this.tampilkan_voucher_lebih_awal_datepicker_error = '[data-testid="create-voucher-basic-info__datepicker__display-voucher-early__error"]';
     this.jumlah_diskon_maksimum_field_error = '[data-testid="create-voucher-basic-info__field__maximum-discount-amount__error"]';
     this.snackbar_error = '[data-testid="create-voucher-basic-info__snackbar__error"]';
@@ -176,6 +176,8 @@ async createShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPri
     // Convert format for promotion list
     shop_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
     shop_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
+    // Turn on display voucher early time and turn off 
+    await this.turnOnDisplayVoucherEarlyAndTurnOff();
     // Input pengaturan reward
     // Choose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -524,6 +526,8 @@ async createProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscount
     // Convert format for promotion list
     product_voucher_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
     product_voucher_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
+    // Turn on display voucher early time and turn off 
+    await this.turnOnDisplayVoucherEarlyAndTurnOff();
     // Input pengaturan reward
     // Ihoose tipe voucher and choose tipe reward as persentase
     await this.page.click(this.tipe_voucher_diskon);
@@ -887,9 +891,9 @@ async validateErrorCreateVoucherOnBasicInfoPage() {
     // await expect(this.page.locator(this.persentase_diskon_field_error)).toContainText('Harap isi antara 1-99%.'); #https://hypefast-it.atlassian.net/browse/SAAS-583
     // Validate input minimum value usage quantity
     await this.page.fill(this.maksimal_pemakaian_voucher_field, '0');
-    // await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Masukkan kuota diantara 1 sampai 200000'); #https://hypefast-it.atlassian.net/browse/SAAS-1037
+    await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Masukkan diantara 1 dan 200000.');
     await this.page.fill(this.maksimal_pemakaian_voucher_field, '2000001');
-    // await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Masukkan kuota diantara 1 sampai 200000'); #https://hypefast-it.atlassian.net/browse/SAAS-1037
+    await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Masukkan diantara 1 dan 200000.');
 }
 
 async verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data) {
@@ -2015,6 +2019,15 @@ async changeDuplicatedPrefilledVoucherBasicInfoValueCoinCashbackPercentage(new_p
     await this.page.fill(this.minimum_pembelian_field, await new_promotion_data.minimum_basket_price);
     await this.page.fill(this.maksimal_pemakaian_voucher_field, await new_promotion_data.usage_quantity);
     await this.page.click(this.lanjutkan_btn);
+}
+
+async turnOnDisplayVoucherEarlyAndTurnOff() {
+    // Turn on display voucher early time and turn off 
+    await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
+    await this.page.fill(this.tampilkan_voucher_lebih_awal_datepicker, await this.setDateAndTimeNew(0, 60));
+    await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
+    await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
+    await this.page.click(this.tampilkan_voucher_lebih_awal_radio_button);
 }
 
 async checkVoucherSettingBasedOnType(promotion_data){

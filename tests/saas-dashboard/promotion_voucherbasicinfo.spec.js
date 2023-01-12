@@ -34,7 +34,7 @@ test('Voucher - Verify dropdown list toko online value ( tags: @melaka-voucher @
     await voucherBasicInfoPage.verifyOnlineShopDropdownlistValue();
 });
 
-test('Voucher - Validate blank field error on create voucher form page ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
+test('Voucher - Validate blank field error on create voucher form page ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();

@@ -215,7 +215,7 @@ async viewDetailVoucherDiscountPercentage(promotion_data){
     await expect(this.page.locator(this.tipe_reward_label)).toContainText("Tipe Reward");
     await expect(this.page.locator(this.tipe_reward_value)).toContainText(await promotion_data.reward_type);
     await expect(this.page.locator(this.presentase_discount_label)).toContainText("Persentase Diskon");
-    await expect(this.page.locator(this.presentase_discount_value)).toContainText(await promotion_data.discount_amount + ' %');
+    await expect(this.page.locator(this.presentase_discount_value)).toContainText(await promotion_data.discount_amount + '%');
     // Pengaturan Reward - row 2 (Maksimal Jumlah Diskon, Minimum Pembelian, Kuota Maksimal Voucher)
     await expect(this.page.locator(this.maksimal_jumlah_discount_label)).toContainText("Maksimal Jumlah Diskon");
     await expect(this.page.locator(this.maksimal_jumlah_discount_value)).toContainText(await promotion_data.maximum_discount_price);
@@ -269,8 +269,7 @@ async viewDetailPromotionVoucherCashback(promotion_data){
     await expect(this.page.locator(this.tipe_reward_label)).toContainText("Tipe Reward");
     await expect(this.page.locator(this.tipe_reward_value)).toContainText(await promotion_data.reward_type);
     await expect(this.page.locator(this.presentase_cashback_label)).toContainText("Cashback Koin");
-    // await expect(this.page.locator(this.presentase_cashback_value)).toContainText(await promotion_data.discount_amount + '%'); #https://hypefast-it.atlassian.net/browse/SAAS-1095
-    await expect(this.page.locator(this.presentase_cashback_value)).toContainText(await promotion_data.discount_amount);
+    await expect(this.page.locator(this.presentase_cashback_value)).toContainText(await promotion_data.discount_amount + '%');
     // Pengaturan Reward - row 2 (Waktu Mulai, Waktu Berakhir, Waktu Tampil)
     await expect(this.page.locator(this.maksimal_jumlah_discount_label)).toContainText("Maksimal Jumlah Diskon");
     await expect(this.page.locator(this.maksimal_jumlah_discount_value)).toContainText(await promotion_data.maximum_discount_price);
