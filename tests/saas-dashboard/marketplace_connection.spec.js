@@ -16,6 +16,7 @@ test.beforeEach(async({page}, testInfo)=>
 test('(X - Tooltip) Access marketplace connection from campaign when user unverified ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial)', async ({page})=>
 {
     const unverified_account = {email:'unverified@mail.com', password:'Testingdev123!'};
+
     await loginPage.loginWithCertainAccountToSaaSDashboard(unverified_account.email, unverified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectedforUnverifiedUser();
@@ -24,6 +25,7 @@ test('(X - Tooltip) Access marketplace connection from campaign when user unveri
 test('Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyPromotionMenu();
     await promotionPage.clickCreateNewPromotionButton();
@@ -36,6 +38,7 @@ test('Access marketplace connection from campaign when user have no marketplace 
 test('Add marketplace connection when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyNoMarketplaceConnected();
@@ -47,6 +50,7 @@ test('Add marketplace connection when user have no marketplace connection ( tags
 test('Access marketplace connection from campaign when user have 1 marketplace connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial)', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyPromotionMenu();
     await promotionPage.clickCreateNewPromotionButton();
@@ -56,6 +60,7 @@ test('Access marketplace connection from campaign when user have 1 marketplace c
 test('Add marketplace connection when user only have Tokopedia connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'saprul@mail.com', password:'Testingdev123!'};
+
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Tokopedia');
@@ -70,6 +75,7 @@ test('Add marketplace connection when user only have Tokopedia connection ( tags
 test('Add marketplace connection when user only have Shopee connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Shopee');
@@ -86,6 +92,7 @@ test('Add marketplace connection when user only have Shopee connection ( tags: @
 test.skip('Add marketplace connection when user only have TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
+
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
@@ -110,7 +117,23 @@ test('Add marketplace connection when user have both Tokopedia and Shopee connec
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia', 'Shopee');
 });
 
-test.skip('Add marketplace connection when user have both shopee, tokopedia and tiktok connection ( tags: @melaka-jobs)', async ({page})=>
+// Skipped until TikTok Shop is released on staging
+test.skip('Add marketplace connection when user have both Tokopedia and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
+    // const tiktok; to be added later
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.verifyListMarketplaceConnected(tokopedia, tiktok);
+    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia', 'TikTok Shop');
+});
+
+// Skipped until TikTok Shop is released on staging
+test.skip('Add marketplace connection when user have both Tokopedia, Shopee and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
@@ -119,7 +142,7 @@ test.skip('Add marketplace connection when user have both shopee, tokopedia and 
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyListMarketplaceConnected(shopee,tokopedia,tiktok);
+    await mpConnectionPage.verifyListMarketplaceConnected(tokopedia, shopee, tiktok);
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('tokopedia','shopee','tiktok');
+    await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia','Shopee','TikTok Shop');
 });
