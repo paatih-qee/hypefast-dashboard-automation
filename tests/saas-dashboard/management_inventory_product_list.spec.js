@@ -7,7 +7,10 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saasDashboard = new SaaSDashboard(page);
     landingPage = saasDashboard.getLandingPage();
+    editProfilePage = saasDashboard.getEditProfilePage();
     loginPage = saasDashboard.getLoginPage();
+    editProfileChangeEmailPage = saasDashboard.getChangeEmailPage();
+    editProfileChangePasswordPage = saasDashboard.getChangePasswordPage();
     homePage = saasDashboard.getHomePage();
     productListPage = saasDashboard.getProductListPage();
     managementInventoryProductListPage = SaaSDashboard.getManagementInventoryProductListPage();
@@ -44,7 +47,45 @@ test('verified user not have any connection and have product on product list, an
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // validate productlist no connection
-    await managementInventoryProductListPage.validateNoConnectionHaveProduct(product,product_summary);
+    await managementInventoryProductListPage.validateNoConnectionHaveProduct(product);
     // click add new connection placeholder
     await managementInventoryProductListPage.clickAddMarketplaceConnection();
 }
+
+test('New user register and validate offline channel create automatically after user verified'), async ({page})=>
+{
+    const new_user1 = {name:randomizer.RandomChar(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    const offline_channel = '';
+
+    await registerPage.registerNewUserToSAASDashboard(new_user1);
+    await homePage.verifyAvatar(new_user1);
+    await homePage.clickKeluarMenu();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(new_user1.email, new_user1.password);
+    //verified the account
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.verifyUnverifiedAccount(unverified_account_data);
+    //access to product page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    //validate offline channel name
+    await managementInventoryProductListPage.validateOfflineChannel(new_user1 , offline_channel);
+    //change email
+    //access product page as unverified user
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate product list unverified user
+    // access verified user
+    // access product page as verified user
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // revalidate offline channel name is not change
+    await managementInventoryProductListPage.revalidateOfflineChannel(offline_channel);
+    // user access to edit profile page
+    // edit user name
+    // access product page as verified user
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // revalidate offline channel name is not change
+    await managementInventoryProductListPage.revalidateOfflineChannel(offline_channel);
+}
+

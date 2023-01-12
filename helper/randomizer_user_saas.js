@@ -7,6 +7,21 @@ const RandomName = async ()  => {
    return randomName;
 }
 
+const RandomChar = async ()  => {
+    var possible = "abcdefghijklmnopqrstuvwxyz";
+    var randomName1 = '';
+    var randomName2 = '';
+    var randomName = '';
+
+    for (var i = 0; i < 5; i++){
+    randomName1 += possible.charAt(Math.floor(Math.random() * possible.length));
+    randomName2 += possible.charAt(Math.floor(Math.random() * possible.length));
+    }
+    
+    randomName = randomName1 + " " + randomName2
+    return randomName;
+}
+
 const RegisterRandomName = async ()  => {
     var randomName = "Reg name ";
     var possible = "abcdefghijklmnopqrstuvwxyz";
@@ -57,4 +72,4 @@ const RandomDiscountName = async ()  => {
     return voucher_name;
 }
 
-module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName};
+module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar};

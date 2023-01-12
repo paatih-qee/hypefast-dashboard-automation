@@ -128,6 +128,17 @@ async clickAddMarketplaceConnection(){
     await this.page.click(this.add_marketplace_connection);
 }
 
+async validateOfflineChannel(new_user1, offline_channel){
+    await this.validateProductListPageStaticText();
+    offline_channel = await this.page.textContent(this.active_channel_list+">> nth=0")
+    await expect(this.page.locator(this.active_channel_list)).toHaveText("Toko " + await new_user1.name[0]);
+}
+
+async revalidateOfflineChannel(offline_channel){
+    await this.validateProductListPageStaticText();
+    await expect(this.page.locator(this.active_channel_list)).toHaveText(await offline_channel);
+}
+
 }
 
 module.exports = {ManagementInventoryProductListPage};
