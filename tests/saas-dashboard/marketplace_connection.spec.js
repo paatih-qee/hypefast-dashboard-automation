@@ -105,9 +105,9 @@ test('Add marketplace connection when user have both Tokopedia and Shopee connec
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyListMarketplaceConnected(tokopedia, shopee);
-    await mpConnectionPage.clickAddNewConnectionFromBody();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'Shopee');
-    // await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('TikTok Shop'); Commented until TikTok Shop is released on staging
+    await mpConnectionPage.clickAddNewConnection();
+    // await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('TikTok Shop'); Commented until TikTok Shop is released on staging
+    await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia', 'Shopee');
 });
 
 test.skip('Add marketplace connection when user have both shopee, tokopedia and tiktok connection ( tags: @melaka-jobs)', async ({page})=>
