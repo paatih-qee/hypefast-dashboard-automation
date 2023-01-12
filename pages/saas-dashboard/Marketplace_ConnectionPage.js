@@ -261,12 +261,14 @@ async verifyOnlyTokopediaOptionEnableToBeAdd(){
     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeEnabled();
+    // await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeEnabled(); commented until tiktok released
 }
 
 async verifyOnlyShopeeOptionEnableToBeAdd(){
     await this.verifyFirstDisplayAddConnectionPopup();
     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeEnabled();
+    // await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeEnabled(); commented until tiktok released
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
 }
 
@@ -274,7 +276,8 @@ async verifyOnlyTiktokOptionEnableToBeAdd(){
     await this.verifyFirstDisplayAddConnectionPopup();
     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeEnabled();
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeDisabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
 }
 
 async verifyNoMarketplaceOptionEnableToBeAdd(){
@@ -282,6 +285,7 @@ async verifyNoMarketplaceOptionEnableToBeAdd(){
     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
+    // await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeDisabled(); commented until tiktok released
 }
 
 async verifyAddTokopediaInstruction(){
@@ -544,8 +548,8 @@ async addTiktokConnection(tiktok_connection){
     // validate button kembali enable
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
 
-    /* validate button lanjutkan
-    if connected means disabled, if unconnected means enabled then click lanjutkan */
+    // validate button lanjutkan
+    // if connected means disabled, if unconnected means enabled then click lanjutkan
     if (tiktok_connection === 'connected') {
         await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeDisabled();
     } else if (tiktok_connection === 'unconnected') {
