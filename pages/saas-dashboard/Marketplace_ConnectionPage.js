@@ -249,32 +249,44 @@ async selectTiktokChannel(){
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_label)).toContainText('TikTok Shop');
 }
 
-async verifyBothTokopediaAndShopeeOptionEnableToBeAdded(){
+async verifyMarketplaceConnectionEnableToBeAdded(...marketplaces) {
     await this.verifyFirstDisplayAddConnectionPopup();
     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeEnabled();
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeEnabled();
+    for (let i = 0; i < marketplaces.length; i++) {
+        switch (marketplaces[i].toLowerCase()) {
+            case 'tokopedia':
+                await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeEnabled();
+                break
+            case 'shopee':
+                await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeEnabled();
+                break
+            case 'tiktok shop':
+                await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeEnabled();
+                break
+            default:
+                throw('Error, use only : tokopedia, shopee or tiktok shop');
+        }
+    }
 }
 
-async verifyOnlyTokopediaOptionEnableToBeAdd(){
-    await this.verifyFirstDisplayAddConnectionPopup();
-    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeEnabled();
-}
-
-async verifyOnlyShopeeOptionEnableToBeAdd(){
-    await this.verifyFirstDisplayAddConnectionPopup();
-    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeEnabled();
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
-}
-
-async verifyNoMarketplaceOptionEnableToBeAdd(){
-    await this.verifyFirstDisplayAddConnectionPopup();
-    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
-    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
+ async verifyMarketplaceConnectionDisableToBeAdded(...marketplaces) {
+     await this.verifyFirstDisplayAddConnectionPopup();
+     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
+     for (let i = 0; i < marketplaces.length; i++) {
+         switch (marketplaces[i].toLowerCase()) {
+             case 'tokopedia':
+                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
+                 break
+             case 'shopee':
+                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
+                 break
+             case 'tiktok shop':
+                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeDisabled();
+                 break
+             default:
+                 throw('Error, use only : tokopedia, shopee or tiktok shop');
+         }
+     }
 }
 
 async verifyAddTokopediaInstruction(){
@@ -306,12 +318,14 @@ async verifyAddTiktokInstruction(){
     const instruction2 = `Pilih “Lanjutkan Proses Koneksi.”`
     const instruction3 = `Kamu akan diarahkan ke halaman TikTok Shop, harap Login dan lakukan proses Otorisasi dari TikTok Shop.`
     const instruction4 = `Koneksi selesai.`
+    const instruction5 = `Disarankan untuk mengisi durasi koneksi paling lama (1tahun).`
     // verify instruction
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_title)).toHaveText('Instruksi Koneksi TikTok Shop');
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(0)).toHaveText(instruction1);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(1)).toHaveText(instruction2);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(2)).toHaveText(instruction3);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(3)).toHaveText(instruction4);
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(3)).toHaveText(instruction5);
 }
 
 async verifyAddTokopediaWarningNotificationBar(){
@@ -527,15 +541,24 @@ async cancelAddShopeeConnectionCloseIcon(){
     // click kembali button
     await this.page.click(this.popup_marketplace_connection_close_icon);
 }
-async addTiktokConnection(){
+async addTiktokConnection(tiktok_connection){
     await this.verifyFirstDisplayAddConnectionPopup();
     await this.selectTiktokChannel();
     await this.verifyAddTiktokInstruction();
-    // validate button enable
-    await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
+
+    // validate button kembali enable
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
-    // click lanjutkan button
-    await this.page.click(this.popup_marketplace_connection_lanjutkan_button);
+
+    // validate button lanjutkan
+    // if connected means disabled, if unconnected means enabled then click lanjutkan
+    if (tiktok_connection === 'connected') {
+        await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeDisabled();
+    } else if (tiktok_connection === 'unconnected') {
+        await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
+        await this.page.click(this.popup_marketplace_connection_lanjutkan_button);
+    } else {
+        throw("Error because doesn't input marketplace connection of connected or unconnected");
+    }
 }
 
 async verifyAddTiktokSuccess(marketplace){

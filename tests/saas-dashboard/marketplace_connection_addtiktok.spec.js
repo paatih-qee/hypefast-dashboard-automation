@@ -6,21 +6,36 @@ test.beforeEach(async({page}, testInfo)=> {
     saasDashboard = new SaaSDashboard(page);
     loginPage = saasDashboard.getLoginPage();
     homePage = saasDashboard.getHomePage();
-    mpConnect = saasDashboard.getMarketplaceConnectionPage();
+    mpConnectionPage = saasDashboard.getMarketplaceConnectionPage();
     await loginPage.goToLoginPage();
 });
 
-test.skip('Success Adding Tiktok Connection ( tags: @melaka-jobs)', async ({page})=> {
+test.skip('Success Adding TikTok Shop Connection ( tags: @melaka-jobs)', async ({page})=> {
     const account = {email: 'no_shop_verified@mail.com', password: 'Testingdev123!'};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'TikTok Shop');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
-    await mpConnect.clickAddNewConnection();
-    await mpConnect.addTiktokConnection();
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
+    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.addTiktokConnection('unconnected');
 
     //authorized to TikTok Shop marketplace
-    await mpConnect.verifyAddTiktokSuccess();
+    await mpConnectionPage.verifyAddTiktokSuccess();
+});
+
+test.skip('Failed Adding Tiktok Connection due to Tiktok already connected ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=> {
+    const account = {email: 'akuna@mail.com', password: 'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'TikTok Shop');
+    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.addTiktokConnection('connected');
+
+    // validate still on Koneksikan toko online pop up
+    await mpConnectionPage.verifyFirstDisplayAddConnectionPopup();
 });
