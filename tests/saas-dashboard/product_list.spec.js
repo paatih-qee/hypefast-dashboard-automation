@@ -13,6 +13,7 @@ test.beforeEach(async({page}, testInfo)=>
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
     promotionPage = saaSDashboard.getPromotionPage();
     productListPage = saaSDashboard.getProductListPage();
+    managementInventoryProductListPage = SaasDashboard.getManagementInventoryProductListPage();
     await loginPage.goToLoginPage();
 });
 
@@ -252,6 +253,8 @@ test('Sync product data when already connected to shopee and tokopedia ( tags: @
 {
     test.slow();
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const product = {name:'',sku:''}
+
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
@@ -259,6 +262,10 @@ test('Sync product data when already connected to shopee and tokopedia ( tags: @
     await productListPage.clickSyncronizeProductDataLink();
     await productListPage.validateSyncProductInProgress();
     await productListPage.validateSyncProductFinished();
+    // access to inventory product list and check
+    //await homePage.goToInventoryManagementMenu(); //waiting SAAS-671
+    //await homePage.goToProductListSubmenu();
+    //await managementInventoryProductListPage.validateTheProduct(product);
 });
 
 test('Go to product list page with unverified user ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
