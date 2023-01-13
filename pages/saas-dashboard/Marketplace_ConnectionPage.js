@@ -567,20 +567,6 @@ async verifyAddTiktokSuccess(marketplace){
     await this.verifyListMarketplaceConnected(marketplace);
 }
 
-async deleteConnection(marketplace){
-    // count total marketplaces in list
-    let marketplace_list = await this.getMarketplaceList();
-    let total_list = marketplace_list.count();
-    let total_connected = (total_list).toString();
-    // verify marketplace connection list title
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
-    await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi');
-    let index = marketplace_list.indexOf(await marketplace.name);
-    await this.page.click(this.marketplace_connection_list_delete).nth(index);
-    // validate pop up delete
-    await this.validatePopUpDelete();
-}
-
 async clickHapusOnPopUpDelete(){
     await this.page.click(this.popup_delete_connection_hapus_button);
 }
@@ -614,30 +600,35 @@ async validateDeleteFailedActivePromotion(marketplace){
     await expect(this.page.locator(this.marketplace_connection_list_delete).nth(index)).toBeEnabled();
 }
 
-async validateCancelDelete(marketplace){
+async connectionDeletion(marketplace, action){
     let marketplace_list = await this.getMarketplaceList();
     let total_list = marketplace_list.length;
     let total_connected = (total_list).toString();
-    // verify marketplace connection list title
+
+    // Verify marketplace connection list title
     await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
     await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi');
-    let index = marketplace_list.indexOf(await marketplace.name);
-    console.log('index:'+index);
-    console.log('index:'+await marketplace.name);
-    await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
 
-    //validate delete popup
+    let index = marketplace_list.indexOf(await marketplace.name);
+    // await this.page.click(this.marketplace_connection_list_action+" >> nth="+index); Commented until TikTok Shop is released on staging
+    await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
     await this.validatePopUpDelete();
-    await this.page.click(this.popup_delete_connection_cancel_button);
-    await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
-    await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled()
-    await this.page.click(this.popup_delete_connection_close_icon);
-}
 
-async clickConnectionActionButton(marketplace){
-    let marketplace_list = await this.getMarketplaceList();
-    let index = marketplace_list.indexOf(await marketplace.name);
-    await this.page.click(this.marketplace_connection_list_action+" >> nth="+index);
+    if (action.toLowerCase() === 'batalkan') {
+        // Validate batalkan button
+        await this.page.click(this.popup_delete_connection_cancel_button);
+        await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+
+        // Validate X (close) button
+        await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
+        await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled()
+        await this.page.click(this.popup_delete_connection_close_icon);
+        await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    } else if (action.toLowerCase() === 'hapus') {
+        await this.page.click(this.popup_delete_connection_hapus_button);
+    } else {
+        throw('Error, please only use : batalkan or hapus');
+    }
 }
 
 async validatePopUpDelete(){

@@ -13,7 +13,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test.skip('Tokopedia Delete - Cant Delete Connection if have active promotion ( tags: @melaka-jobs)', async ({page})=>
+test.skip("Tokopedia Delete - Can't Delete Connection if have active promotion ( tags: @melaka-jobs)", async ({page})=>
 {
     // test data
     const marketplace = {name:'Tokopedia',shop_name:'',url:''}
@@ -41,7 +41,7 @@ test.skip('Tokopedia Delete - Cant Delete Connection if have active promotion ( 
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
     // Delete tokopedia connection
-    await mpConnectionPage.deleteConnection(marketplace);
+    await mpConnectionPage.connectionDeletion(marketplace, 'hapus');
     // Validate Delete has been failed
     await mpConnectionPage.validateDeleteFailedActivePromotion(marketplace)
     // Access to promotion page
@@ -51,7 +51,7 @@ test.skip('Tokopedia Delete - Cant Delete Connection if have active promotion ( 
     await promotionPage.deleteSinglePromotion()
 });
 
-test.skip('Shopee Delete - Cant Delete Connection if have active promotion ( tags: @melaka-jobs)', async ({page})=>
+test.skip("Shopee Delete - Can't Delete Connection if have active promotion ( tags: @melaka-jobs)", async ({page})=>
 {
     // test data
     const marketplace = {name:'Shopee',shop_name:'',url:''}
@@ -79,7 +79,7 @@ test.skip('Shopee Delete - Cant Delete Connection if have active promotion ( tag
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
     // Delete shopee connection
-    await mpConnectionPage.deleteConnection(marketplace);
+    await mpConnectionPage.connectionDeletion(marketplace, 'hapus');
     // Validate Delete has been failed
     await mpConnectionPage.validateDeleteFailedActivePromotion(marketplace)
     // Access to promotion page
@@ -89,61 +89,40 @@ test.skip('Shopee Delete - Cant Delete Connection if have active promotion ( tag
     await promotionPage.deleteSinglePromotion()
 });
 
-test('Validate Delete process - cancel delete ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
     const shopee = {name:'shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
-
-
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Access to marketplace connection page
-    await homePage.clickKoneksiTokoOnlineMenu();
-    // Validate Delete proccess and then cancel the process
-    await mpConnectionPage.validateCancelDelete(shopee);
-    // Validate Delete proccess and then cancel the process
-    //await mpConnectionPage.validateCancelDelete(tokopedia);
-});
-
-test.skip('Tiktok connection - Validate Delete process - Cancel delete ( tags: @melaka-jobs)', async ({page})=>
-{
-    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
-    // const tiktok; will be created later
+    // const tiktok; Will be added later
 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
 
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
-
-    // Selecting action button of certain marketplace connection
-
     // Validate Delete proccess and then cancel the process
-    await mpConnectionPage.validateCancelDelete(tiktok);
-
-    // Validate Delete proccess and then cancel the process
-    //await mpConnectionPage.validateCancelDelete(tokopedia);
+    await mpConnectionPage.connectionDeletion(shopee, 'batalkan');
+    await mpConnectionPage.connectionDeletion(tokopedia, 'batalkan');
+    // await mpConnectionPage.connectionDeletion(tiktok, 'batalkan'); Commented until TikTok Shop is released on staging
 });
 
-/*test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: @melaka-jobs)', async ({page})=>
 {
-    const marketplace = {name:'Tokopedia',shop_name:'',url:''}
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
     // Delete tokopedia connection
-    await mpConnectionPage.deleteConnection(marketplace);
+    await mpConnectionPage.connectionDeletion(tokopedia, 'hapus');
     await mpConnectionPage.clickHapusOnPopUpDelete();
     // Validate Delete has been success
     await mpConnectionPage.validateDeleteSuccess();
@@ -151,22 +130,22 @@ test.skip('Tiktok connection - Validate Delete process - Cancel delete ( tags: @
     await homePage.goToMyPromotionMenu();
     // validate there is no tokopedia promotion
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tokopedia');
-});*/
+});
 
-/*
-test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
+test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-jobs)', async ({page})=>
 {
-    const marketplace = {name:'Shopee',shop_name:'',url:''}
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const shopee = {name:'shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
     // Delete shopee connection
-    await mpConnectionPage.deleteConnection(marketplace);
+    await mpConnectionPage.connectionDeletion(shopee, 'hapus');
     await mpConnectionPage.clickHapusOnPopUpDelete();
     // Validate Delete has been success
     await mpConnectionPage.validateDeleteSuccess();
@@ -174,4 +153,4 @@ test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-mp-connectio
     await homePage.goToMyPromotionMenu();
     // validate there is no shopee promotion
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
-});*/
+});
