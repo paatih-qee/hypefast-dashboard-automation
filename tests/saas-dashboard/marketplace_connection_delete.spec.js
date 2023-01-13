@@ -108,6 +108,29 @@ test('Validate Delete process - cancel delete ( tags: @melaka-mp-connection @mel
     //await mpConnectionPage.validateCancelDelete(tokopedia);
 });
 
+test.skip('Tiktok connection - Validate Delete process - Cancel delete ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
+    // const tiktok; will be created later
+
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+
+    // Access to marketplace connection page
+    await homePage.clickKoneksiTokoOnlineMenu();
+
+    // Selecting action button of certain marketplace connection
+
+    // Validate Delete proccess and then cancel the process
+    await mpConnectionPage.validateCancelDelete(tiktok);
+
+    // Validate Delete proccess and then cancel the process
+    //await mpConnectionPage.validateCancelDelete(tokopedia);
+});
+
 /*test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: @melaka-mp-connection @melaka-jobs)', async ({page})=>
 {
     const marketplace = {name:'Tokopedia',shop_name:'',url:''}

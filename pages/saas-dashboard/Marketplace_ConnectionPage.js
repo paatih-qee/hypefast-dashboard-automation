@@ -35,6 +35,7 @@ constructor(page) {
     this.marketplace_connection_list_copy_icon = '[data-testid="marketplace-connection-list__icon__copy-icon"]:visible';
     this.marketplace_connection_list_status = '[data-testid="marketplace-connection-list__text__state"]:visible';
     this.marketplace_connection_list_delete = '[data-testid="marketplace-connection-list__button__delete-action"] svg:visible';
+    this.marketplace_connection_list_action = '[data-testid="marketplace-connection-list__text__action"]:visible';
     // popup koneksikan toko online
     this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
     this.popup_marketplace_connection_subtitle = '[data-testid="marketplace-connection-popup__text__subtitle"]';
@@ -608,6 +609,12 @@ async validateCancelDelete(marketplace){
     await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
     await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled()
     await this.page.click(this.popup_delete_connection_close_icon);
+}
+
+async clickConnectionActionButton(marketplace){
+    let marketplace_list = await this.getMarketplaceList();
+    let index = marketplace_list.indexOf(await marketplace.name);
+    await this.page.click(this.marketplace_connection_list_action+" >> nth="+index);
 }
 
 async validatePopUpDelete(){
