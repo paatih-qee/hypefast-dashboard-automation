@@ -11,6 +11,7 @@ constructor(page) {
     this.toko_online_dropdown = '[data-testid="promotion__dropdown__online-shop"]';
     this.toko_online_shopee_dropdown_list = '(//span[@class="flex items-center gap-2 text-he"])[2]';
     this.toko_online_tokopedia_dropdown_list = '(//span[@class="flex items-center gap-2 text-he"])[3]';
+    this.toko_online_tiktok_dropdown_list = '(//span[@class="flex items-center gap-2 text-he"])[4]';
     this.tipe_promosi_dropdown = '[data-testid="promotion__dropdown__promotion-type"]';
     this.tipe_promosi_diskon_dropdownlist = '(//span[@class="flex items-center gap-2 text-he"])[4]';
     this.tipe_promosi_voucher_toko_dropdownlist = '(//span[@class="flex items-center gap-2 text-he"])[3]';
@@ -450,10 +451,12 @@ async filterBasedOnOnlineShopAndverifyListPromotion(online_shop) {
     // Click online shop dropdown
     await this.page.click(this.toko_online_dropdown);
     // Select online shop in dropdown list
-    if (online_shop == 'Shopee') {
+    if (online_shop === 'Shopee') {
         await this.page.click(this.toko_online_tokopedia_dropdown_list);
-    } else if (online_shop == 'Tokopedia'){
+    } else if (online_shop === 'Tokopedia') {
         await this.page.click(this.toko_online_shopee_dropdown_list);
+    } else if (online_shop === 'Tiktok') {
+        await this.page.click(this.toko_online_tiktok_dropdown_list);
     }
     // Click apply button
     await this.page.click(this.terapkan_button);

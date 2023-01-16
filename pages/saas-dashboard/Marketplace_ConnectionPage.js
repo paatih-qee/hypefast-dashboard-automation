@@ -35,6 +35,7 @@ constructor(page) {
     this.marketplace_connection_list_copy_icon = '[data-testid="marketplace-connection-list__icon__copy-icon"]:visible';
     this.marketplace_connection_list_status = '[data-testid="marketplace-connection-list__text__state"]:visible';
     this.marketplace_connection_list_delete = '[data-testid="marketplace-connection-list__button__delete-action"] svg:visible';
+    this.marketplace_connection_list_action = '[data-testid="marketplace-connection-list__text__action"]:visible';
     // popup koneksikan toko online
     this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
     this.popup_marketplace_connection_subtitle = '[data-testid="marketplace-connection-popup__text__subtitle"]';
@@ -66,7 +67,7 @@ constructor(page) {
     this.popup_connection_accepted_title = '[data-testid="marketplace-connection-confirmation-popup__text__title"]';
     this.popup_connection_accepted_content = '[data-testid="marketplace-connection-confirmation-popup__text__content"]';
     this.popup_connection_accepted_kembali_button = '[data-testid="marketplace-connection-confirmation-popup__button__back"]';
-    // hapus koneksi toko onlien
+    // hapus koneksi toko online
     this.popup_delete_connection_close_icon = '[data-testid="marketplace-connection-delete-popup__icon____close"]';
     this.popup_delete_connection_title = '[data-testid="marketplace-connection-delete-popup__text__title"]';
     this.popup_delete_connection_confirmation_message = '[data-testid="marketplace-connection-delete-popup__delete-confirmation-message"]';
@@ -566,20 +567,6 @@ async verifyAddTiktokSuccess(marketplace){
     await this.verifyListMarketplaceConnected(marketplace);
 }
 
-async deleteConnection(marketplace){
-    // count total marketplaces in list
-    let marketplace_list = await this.getMarketplaceList();
-    let total_list = marketplace_list.count();
-    let total_connected = (total_list).toString();
-    // verify marketplace connection list title
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
-    await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi');
-    let index = marketplace_list.indexOf(await marketplace.name);
-    await this.page.click(this.marketplace_connection_list_delete).nth(index);
-    // validate pop up delete
-    await this.validatePopUpDelete();
-}
-
 async clickHapusOnPopUpDelete(){
     await this.page.click(this.popup_delete_connection_hapus_button);
 }
@@ -613,28 +600,56 @@ async validateDeleteFailedActivePromotion(marketplace){
     await expect(this.page.locator(this.marketplace_connection_list_delete).nth(index)).toBeEnabled();
 }
 
-async validateCancelDelete(marketplace){
+async connectionDeletion(marketplace, action, ...connection_state){
     let marketplace_list = await this.getMarketplaceList();
     let total_list = marketplace_list.length;
     let total_connected = (total_list).toString();
-    // verify marketplace connection list title
+
+    // Verify marketplace connection list title
     await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
     await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi');
+
     let index = marketplace_list.indexOf(await marketplace.name);
-    console.log('index:'+index);
-    console.log('index:'+await marketplace.name);
+    // await this.page.click(this.marketplace_connection_list_action+" >> nth="+index); Commented until TikTok Shop is released on staging
     await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
 
-    //validate delete popup
-    await this.validatePopUpDelete();
-    await this.page.click(this.popup_delete_connection_cancel_button);
-    await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
-    await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled()
-    await this.page.click(this.popup_delete_connection_close_icon);
+    // Validation if Tiktok account not expired or expired
+    // If there are more Marketplace Connection to be expired or not, this should be refactored to be Switch logic
+    if (connection_state === 'tiktok_expired') {
+        await this.validatePopUpDeleteTiktokExpired();
+    } else {
+        await this.validatePopUpDelete();
+    }
+
+    // Tiktok show same pop up deletion with Tokopedia and Shopee, if Tiktok account is expired
+    if (action.toLowerCase() === 'batalkan') {
+        // Validate batalkan button
+        await this.page.click(this.popup_delete_connection_cancel_button);
+        await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+
+        // Validate X (close) button
+        await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
+        await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled()
+        await this.page.click(this.popup_delete_connection_close_icon);
+        await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    } else if (action.toLowerCase() === 'hapus') {
+        await this.page.click(this.popup_delete_connection_hapus_button);
+    } else {
+        throw('Error, please only use : batalkan or hapus');
+    }
 }
 
 async validatePopUpDelete(){
+    await expect(this.page.locator(this.popup_delete_connection_title)).toHaveText('Hapus toko online?');
     await expect(this.page.locator(this.popup_delete_connection_confirmation_message)).toHaveText('Pastikan produk toko online terpilih tidak termasuk dalam promosi apapun. Harap diingat juga bahwa seluruh data produk dan stok akan terhapus juga dan tidak dapat dikembalikan lagi ke pengaturan awal, tetap lanjut hapus?');
+    await expect(this.page.locator(this.popup_delete_connection_hapus_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_delete_connection_close_icon)).toBeEnabled();
+}
+
+async validatePopUpDeleteTiktokExpired(){
+    await expect(this.page.locator(this.popup_delete_connection_title)).toHaveText('Hapus koneksi TikTok Shop?');
+    await expect(this.page.locator(this.popup_delete_connection_confirmation_message)).toHaveText('Untuk memutuskan koneksi, perlu melakukannya secara manual melalui TikTok Shop Seller Center.');
     await expect(this.page.locator(this.popup_delete_connection_hapus_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_delete_connection_close_icon)).toBeEnabled();
