@@ -24,6 +24,7 @@ const {ProductListPage} = require('./ProductListPage');
 const {EventsListPage} = require('./Events_ListPage');
 const {EventsDetailsPage} = require('./Events_DetailsPage');
 const {ManagementInventoryProductListPage} = require('./ManagementInventory_ProductListPage');
+const {ManagementInventoryStockInPage} = require('./ManagementInventory_StockInPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -54,6 +55,7 @@ constructor(page) {
     this.eventList = new EventsListPage(this.page);
     this.detailEvents = new EventsDetailsPage(this.page);
     this.managementInventoryProductListPage = new ManagementInventoryProductListPage(this.page);
+    this.managementInventoryStockInPage = new ManagementInventoryStockInPage(this.page);
 }
 
 getLandingPage(){
@@ -159,5 +161,10 @@ getDetailEventPage(){
 getManagementInventoryProductListPage(){
     return this.managementInventoryProductListPage;
 }
+
+getManagementInventoryStockInPage(){
+    return this.managementInventoryStockInPage;
+}
+
 }
 module.exports = {SaaSDashboard}
