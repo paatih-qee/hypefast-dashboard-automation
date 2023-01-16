@@ -94,7 +94,7 @@ test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-s
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
     const shopee = {name:'shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
-    // const tiktok; Will be added later
+    // const tiktok; {name:'tiktok', shop_name:'', url:'', connection_state:'unexpired'}; Will be created later
 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -103,10 +103,10 @@ test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-s
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
-    // Validate Delete proccess and then cancel the process
-    await mpConnectionPage.connectionDeletion(shopee, 'batalkan');
+    // Validate Delete proccess and then cancel the process for Tokopedia and Shopee
     await mpConnectionPage.connectionDeletion(tokopedia, 'batalkan');
-    // await mpConnectionPage.connectionDeletion(tiktok, 'batalkan'); Commented until TikTok Shop is released on staging
+    await mpConnectionPage.connectionDeletion(shopee, 'batalkan');
+    // await mpConnectionPage.connectionDeletion(tiktok, 'batalkan', tiktok['connection_state']); Commented until TikTok Shop is released on staging
 });
 
 test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: @melaka-jobs)', async ({page})=>
