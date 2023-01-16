@@ -163,8 +163,9 @@ async clickKeluarMenu() {
     await this.page.click(this.akunku_menu);
     for (let x = 0; x < 10; x++)  {
         await this.page.click(this.keluar_from_akunku_menu);
-        await this.page.waitForTimeout(1000);
+        await this.page.waitForTimeout(2000);
         const not_visible_myaccount = await this.page.locator(this.akunku_menu).isVisible();
+        console.log('Visible value = '+ not_visible_myaccount)
         if (not_visible_myaccount == false) { break; }
     }
 }

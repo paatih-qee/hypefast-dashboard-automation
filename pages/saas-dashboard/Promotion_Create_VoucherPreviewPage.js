@@ -82,7 +82,7 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscoun
     await expect(this.page.locator(this.tipe_voucher_txt)).toHaveText(await shop_voucher_data.voucher_type);
     await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type);
     await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%');
-    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await shop_voucher_data.maximum_discount_price);
+    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+ await shop_voucher_data.maximum_discount_price);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
@@ -559,7 +559,7 @@ async verifyCreateShopVoucherForEndedStatus(shop_voucher_data) {
     // await expect(this.page.locator(this.tipe_reward_txt)).toHaveText(await shop_voucher_data.reward_type); #https://hypefast-it.atlassian.net/browse/SAAS-997
     await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('Rp '+ await shop_voucher_data.nominal_reward);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
-    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
+    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     await this.page.click(this.lanjutkan_button);
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
