@@ -13,7 +13,7 @@ test.beforeEach(async({page}, testInfo)=>
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
     promotionPage = saaSDashboard.getPromotionPage();
     productListPage = saaSDashboard.getProductListPage();
-    managementInventoryProductListPage = SaasDashboard.getManagementInventoryProductListPage();
+    managementInventoryProductListPage = saaSDashboard.getManagementInventoryProductListPage();
     await loginPage.goToLoginPage();
 });
 
