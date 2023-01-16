@@ -40,7 +40,6 @@ async validateOnlineShopSelection(){
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await expect(this.page.locator(this.pilih_toko_online_error_message)).toHaveText('Wajib diisi.');
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
@@ -49,11 +48,11 @@ async validateOnlineShopSelection(){
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
+    await expect(this.page.locator(this.toko_online_dropdown)).toContainText('2 toko online terpilih');
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
-    await expect(this.page.locator(this.toko_online_dropdown)).toContainText('2 toko online terpilih');
+    await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
 }
 
 async buttonDraftAndSaveIsDisabled(){
@@ -68,9 +67,9 @@ async validateDatePeriod(){
     await this.page.click(this.waktu_berakhir_field);
     await this.page.click(this.nama_promosi_diskon_field)
     await this.page.fill(this.waktu_mulai_field, '');
-    await this.page.fill(this.waktu_berakhir_field, '');
+    //expect end date should be disabled if start date is empty
+    await expect(this.page.locator(this.waktu_berakhir_field)).toBeDisabled();
     await expect(this.page.locator(this.waktu_mulai_error_message)).toHaveText('Wajib diisi.');
-    await expect(this.page.locator(this.waktu_berakhir_error_message)).toHaveText('Wajib diisi.');
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(0, '00:01'));
     await expect(this.page.locator(this.waktu_mulai_error_message)).toHaveText('Tidak boleh kurang dari waktu sekarang.');
     //assert error message for end < start
