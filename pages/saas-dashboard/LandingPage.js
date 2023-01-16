@@ -13,6 +13,7 @@ constructor(page) {
     this.edukasi_drop_list = '[data-testid="landing__menu__education"]:visible';
     this.masuk_btn = '[data-testid="landing__button__login"]:visible';
     this.daftar_sekarang_btn = '[data-testid="landing-header__button__sign-up"]:visible';
+    this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     // Dropdown menu list edukasi
     this.daftar_webinar_from_edukasi_drop_list = '[data-testid="landing__dropdown-menu__register-for-webinar"]:visible';
     this.seller_academy_from_edukasi_drop_list = '[data-testid="landing__dropdown-menu__learning-centre"]:visible';
@@ -42,11 +43,16 @@ constructor(page) {
     this.privasi_dan_keamanan_data_title = '.prose';
     this.syarat_dan_ketentuan_txt_title = '.prose';
     this.melaka_help_center_title_page = '//div[@spellcheck= "true" and (text()= "Melaka Help Center")]';
+    this.kembali_ke_dashboard_button = 'text="Kembali Ke Dashboard"';
 }
 
 async goToLandingpage() {
     await this.page.goto(this.url);
     await this.page.waitForTimeout(2000);
+}
+
+async goToDashboardPage() {
+    await this.page.click(this.kembali_ke_dashboard_button);
 }
 
 async verifyOnTheLandingPage() {
@@ -63,7 +69,12 @@ async goToHomePage() {
     await this.checkMobileView();
     await this.page.click(this.home_txt_link);
     await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']);
+}
 
+async validateRedirectToLandingpageWIthLoginSession() {
+    await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']+'?view');
+    await expect(this.page.locator(this.kembali_ke_dashboard_button)).toBeVisible();
+    await expect(this.page.locator(this.akunku_menu)).toBeVisible();
 }
 
 async goToEventPageFromEdukasiDroplist() {

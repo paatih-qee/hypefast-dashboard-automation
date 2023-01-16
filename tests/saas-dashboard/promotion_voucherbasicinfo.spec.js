@@ -45,8 +45,8 @@ test('Voucher - Validate blank field error on create voucher form page ( tags: @
     await homePage.goToMyPromotionMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
-    // Validate error on voucher basic info page
-    await voucherBasicInfoPage.validateErrorCreateVoucherOnBasicInfoPage();
+    // Validate datepicker error on voucher basic info page
+    await voucherBasicInfoPage.verifyDatePickerValidation();
 });
 
 test('Voucher - Verify minimum and maximum length voucher name value ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>

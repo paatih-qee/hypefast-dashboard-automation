@@ -26,6 +26,7 @@ constructor(page) {
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
     this.koneksi_toko_online_from_akunku_menu = '[data-testid="home__dropdown-menu__marketplace-connection"]';
     this.keluar_from_akunku_menu = '[data-testid="home__dropdown-menu__keluar"]';
+    this.ke_landingpage_from_akunku_menu = '[data-testid="home__dropdown-menu__landing-page"]';
     // -- Laporan page filter -- //
     this.laporan_title = '[data-testid="main-dashboard__text__title"]';
     this.laporan_subtitle = '[data-testid="main-dashboard__text__subtitle"]';
@@ -148,6 +149,13 @@ async clickKoneksiTokoOnlineMenu() {
     await this.page.click(this.akunku_menu);
     // Click koneksi toko online menu
     await this.page.click(this.koneksi_toko_online_from_akunku_menu);
+}
+
+async clickGoToLandingPage() {
+    // Click akunku menu
+    await this.page.click(this.akunku_menu);
+    // Click go to landingpage
+    await this.page.click(this.ke_landingpage_from_akunku_menu);
 }
 
 async clickKeluarMenu() {
@@ -650,6 +658,12 @@ async resendLinkVerificationFromUnverifiedPopupNotification() {
     // Back to beranda
     await this.page.locator(this.popup_verified_link_sent_kembali_button).click();
     await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+}
+
+async HomePageCheck() {
+    await expect(this.page.locator(this.home_menu)).toBeVisible();
+    await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
+    await expect(this.page.locator(this.manajemen_inventory_menu)).toBeVisible();
 }
 
 }

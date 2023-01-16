@@ -12,6 +12,7 @@ test.beforeEach(async({page}, testInfo)=>
     landingPage = SaasDashboard.getLandingPage();
     loginPage = SaasDashboard.getLoginPage();
     homePage = SaasDashboard.getHomePage();
+    editProfilePage = SaasDashboard.getEditProfilePage();
     await landingPage.goToLandingpage();
 });
 
@@ -153,4 +154,42 @@ test('Landingpage - User will be redirected to main dashboard if have login sess
 test('Landingpage - Verify click help center text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     await landingPage.goToHelpCenterPage();
+});
+
+test('Landingpage - Open landingpage from dashboard using verified account  ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+{
+    const verified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME'], phone:'+6281281337720', email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']};
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Click edit go to landingpage from akunku menu (avatar)
+    await homePage.clickGoToLandingPage();
+    // Validate redirect to landingpage
+    await landingPage.validateRedirectToLandingpageWIthLoginSession();
+    // Go to dashboard page
+    await landingPage.goToDashboardPage();
+    // Validate redirect to Dashboard page
+    await homePage.HomePageCheck();
+});
+
+test('Landingpage - Open landingpage from dashboard using unverified account  ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+{
+    const unverified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME'], phone:'+6281281337728', email:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']};
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    // Click edit go to landingpage from akunku menu (avatar)
+    await homePage.clickGoToLandingPage();
+    // Validate redirect to landingpage
+    await landingPage.validateRedirectToLandingpageWIthLoginSession();
+    // Go to dashboard page
+    await landingPage.goToDashboardPage();
+    // Validate redirect to Dashboard page
+    await homePage.HomePageCheck();
 });

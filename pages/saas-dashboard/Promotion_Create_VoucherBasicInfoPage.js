@@ -896,6 +896,19 @@ async validateErrorCreateVoucherOnBasicInfoPage() {
     await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Masukkan diantara 1 dan 200000.');
 }
 
+async verifyDatePickerValidation() {
+    await expect(this.page.locator(this.waktu_berakhir_datepicker)).toBeDisabled();
+    // choose start time
+    await this.page.fill(this.waktu_mulai_datepicker, await this.setDateAndTimeNew(1, 1));
+    await expect(this.page.locator(this.waktu_berakhir_datepicker)).toBeEnabled();
+    await expect(this.page.locator(this.waktu_berakhir_datepicker_error)).toContainText('Wajib diisi.');
+    // choose end time
+    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDateAndTimeNew(2, 1));
+    // Clear startdate value
+    await this.page.fill(this.waktu_mulai_datepicker, '');
+    await expect(this.page.locator(this.waktu_mulai_datepicker_error)).toContainText('Wajib diisi.');
+}
+
 async verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data) {
     // Assert header
     await expect(this.page.locator(this.header_buat_voucher_toko_baru_txt)).toHaveText('Buat Voucher Produk Baru');
