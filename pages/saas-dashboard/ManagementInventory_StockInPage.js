@@ -1,6 +1,6 @@
 const { expect } = require("@playwright/test");
 
-class managementInventoryStockInPage {
+class ManagementInventoryStockInPage {
 
 constructor(page) {
     this.page = page;
@@ -66,3 +66,5 @@ constructor(page) {
 }
 
 }
+
+module.exports = {ManagementInventoryStockInPage}

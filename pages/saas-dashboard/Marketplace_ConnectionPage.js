@@ -36,6 +36,8 @@ constructor(page) {
     this.marketplace_connection_list_status = '[data-testid="marketplace-connection-list__text__state"]:visible';
     this.marketplace_connection_list_delete = '[data-testid="marketplace-connection-list__button__delete-action"] svg:visible';
     this.marketplace_connection_list_action = '[data-testid="marketplace-connection-list__text__action"]:visible';
+    this.marketplace_connection_list_reconnect = '[data-testid="marketplace-connection-list__text__reconnect"]:visible';
+    this.marketplace_connection_list_warning_icon = '[data-testid="marketplace-connection-list__icon__warning-icon]:visible';
     // popup koneksikan toko online
     this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
     this.popup_marketplace_connection_subtitle = '[data-testid="marketplace-connection-popup__text__subtitle"]';
@@ -197,8 +199,19 @@ async verifyListMarketplaceConnected(...marketplaces){
         await expect(this.page.locator(this.marketplace_connection_list_toko_name).nth(index)).toHaveText(await marketplaces[i].shop_name);
         await expect(this.page.locator(this.marketplace_connection_list_url_slug).nth(index)).toHaveText(await marketplaces[i].url);
         await expect(this.page.locator(this.marketplace_connection_list_copy_icon).nth(index)).toBeEnabled();
-        // await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
+        await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
         await expect(this.page.locator(this.marketplace_connection_list_delete).nth(index)).toBeEnabled();
+
+        // Commented until Tiktok is released
+        // await expect(this.page.locator(this.marketplace_connection_list_action).nth(index)).toBeEnabled();
+        // if (marketplaces[i].connection_state.toLowerCase() === 'expired') {
+        //     await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Koneksi Kedaluwarsa');
+        //     await this.page.locator(this.marketplace_connection_list_action).click();
+        //     await this.page.locator(this.marketplace_connection_list_toko_online).toBeEnabled();
+        //     await expect(this.page.locator(this.marketplace_connection_list_warning_icon).nth(index)).toBeVisible();
+        // }
+        //     await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
+        // }
     }
 }
 
@@ -654,7 +667,6 @@ async validatePopUpDeleteTiktokExpired(){
     await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_delete_connection_close_icon)).toBeEnabled();
 }
-
 }
 
 module.exports = {MarketplaceConnectionPage};

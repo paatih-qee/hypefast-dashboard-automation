@@ -161,3 +161,16 @@ test.skip('Add marketplace connection when user have both Tokopedia, Shopee and 
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia','Shopee','TikTok Shop');
 });
+
+test.skip('Reauthorize expired Tiktok connection ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
+    const tiktok = {name:'tiktok', shop_name:'', url:'', connection_state:'expired'};
+    const listMenu = ['Beranda', 'Demografis Pembeli', 'Promosi Saya', 'Daftar Produk', 'Pemetaan Produk (Live)'];
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.validateExpiredMarketplaceNotificationFromMenu(listMenu, tiktok['name']);
+    await homePage.reconnectExpiredMarketplaceFromRandomMenu(listMenu, tiktok['name']);
+    await mpConnnectionPage.verifyListMarketplaceConnected(tiktok['name'], tiktok['shop_name'], tiktok['url'], tiktok['connection_state']);
+    await homePage.validateExpiredMarketplaceNotificationFromMenu('Daftar Webinar');
+});

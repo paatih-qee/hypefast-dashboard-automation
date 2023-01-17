@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const {randomOneValue} = require("../../helper/randomValues");
 
 class HomePage {
 
@@ -134,6 +135,11 @@ constructor(page) {
     this.popup_verified_link_sent_title = '[data-testid="verification-link-sent-popup__text__title"]';
     this.popup_verified_link_sent_content = '[data-testid="verification-link-sent-popup__text__content"]';
     this.popup_verified_link_sent_kembali_button = '[data-testid="verification-link-sent-popup__button__back_to_beranda"]';
+    // Notification Marketplace expired
+    this.notification_expired_marketplace_icon = '[data-testid="notification__expired__marketplace__icon"]';
+    this.notification_expired_marketplace_title = '[data-testid="notification__expired__marketplace__title"]';
+    this.notification_expired_marketplace_content = '[data-testid="notification__expired__marketplace__content"]';
+    this.notification_expired_marketplace_link = '[data-testid="notification__expired__marketplace__link"]';
 }
 
 async clickEditProfileMenu() {
@@ -665,6 +671,73 @@ async HomePageCheck() {
     await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_menu)).toBeVisible();
+}
+
+async #validateExpiredMarketplaceNotificationBar(marketplace) { // Using # as mark for private method
+    await expect(this.page.locator(this.notification_expired_marketplace_icon)).toBeVisible();
+    await expect(this.page.locator(this.notification_expired_marketplace_content)).toHaveText('Harap periksa koneksi toko online dan lakukan koneksi ulang.');
+    await expect(this.page.locator(this.notification_expired_marketplace_link)).toHaveText('LIHAT KONEKSI TOKO ONLINE');
+
+    if (marketplace.toLowerCase() === 'tiktok') {
+        await expect(this.page.locator(this.notification_expired_marketplace_title)).toHaveText('Koneksi TikTok Shop-mu kedaluwarsa!');
+    }
+}
+
+async #selectExpiredMarketplaceConnectionFromMenus(menus, marketplace) {
+    switch (menus) {
+        case 'Beranda':
+            await this.page.locator(this.home_menu).click();
+            await this.#validateExpiredMarketplaceNotificationBar(marketplace);
+            break;
+        case 'Demografis Pembeli':
+            await this.page.locator(this.infografis_pembeli_menu).click();
+            await this.#validateExpiredMarketplaceNotificationBar(marketplace);
+            break;
+        case 'Promosi Saya':
+            await this.page.locator(this.promosi_saya_menu).click();
+            await this.#validateExpiredMarketplaceNotificationBar(marketplace);
+            break;
+        case 'Daftar Produk':
+            await this.page.locator(this.manajemen_inventory_menu).click();
+            await this.page.locator(this.manajemen_inventory_product_list_submenu).click();
+            await this.#validateExpiredMarketplaceNotificationBar(marketplace);
+            break;
+        case 'Pemetaan Produk (Live)':
+            if (!this.page.locator(this.manajemen_inventory_menu).isVisible()) {
+                await this.page.locator(this.manajemen_inventory_menu).click();
+            }
+            await this.page.locator(this.manajemen_inventory_product_mapping_submenu).click();
+            await this.#validateExpiredMarketplaceNotificationBar(marketplace);
+            break;
+        case 'Daftar Webinar':
+            await this.page.locator(this.daftar_webinar_menu).click();
+            const pageUrl = process.env[process.env.ENV + 'STAGING_SAAS_LANDINGPAGE_URL'];
+            await this.page.goto(pageUrl);
+
+            await expect(this.page.locator(this.notification_expired_marketplace_icon)).not.toBeVisible();
+            await expect(this.page.locator(this.notification_expired_marketplace_content)).not.toHaveText('Harap periksa koneksi toko online dan lakukan koneksi ulang.');
+            await expect(this.page.locator(this.notification_expired_marketplace_link)).not.toHaveText('LIHAT KONEKSI TOKO ONLINE');
+
+            if (marketplace.toLowerCase() === 'tiktok') {
+                await expect(this.page.locator(this.notification_expired_marketplace_title)).not.toHaveText('Koneksi TikTok Shop-mu kedaluwarsa!');
+            }
+            break;
+    }
+}
+async validateExpiredMarketplaceNotificationFromMenu(menus, marketplace) {
+    if (Array.isArray(menus)) {
+        for (let i = 0; i < menus.length; i++) {
+            await this.#selectExpiredMarketplaceConnectionFromMenus(menus[i], marketplace);
+        }
+    } else {
+        await this.#selectExpiredMarketplaceConnectionFromMenus(menus, marketplace);
+    }
+}
+
+async reconnectExpiredMarketplaceFromRandomMenu(menus, marketplace) {
+    let menu = randomOneValue(menus);
+    await this.validateExpiredMarketplaceNotificationFromMenu(menu, marketplace);
+    await this.page.locator(this.notification_expired_marketplace_link).click();
 }
 
 }
