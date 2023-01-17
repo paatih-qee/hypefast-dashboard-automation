@@ -615,7 +615,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-events --workers=1 --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test -g @melaka-events --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
