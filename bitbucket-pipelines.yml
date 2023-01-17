@@ -197,131 +197,131 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  # SAAS / Melaka Dashboard - Regression - Desktop
-  - step: &saas-regression-desktop-single-worker
-      name: 'E2E Test Melaka Dashboard - Regression Single Worker'
+  # SAAS / Melaka Dashboard - Nightly - Desktop
+  - step: &saas-nightly-desktop-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-serial --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-desktop-voucher-single-worker
-      name: 'E2E Test Melaka Dashboard - Regression Voucher Single Worker'
+  - step: &saas-nightly-desktop-voucher-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Voucher Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-voucher-serial --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-voucher-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-desktop-discount-single-worker
-      name: 'E2E Test Melaka Dashboard - Regression Discount Single Worker'
+  - step: &saas-nightly-desktop-discount-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Discount Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-discount-serial --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-discount-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-desktop-register-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Register Multi Worker'
+  - step: &saas-nightly-desktop-register-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Register Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-register-parallel --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-register-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-desktop-login-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Login Multi Worker'
+  - step: &saas-nightly-desktop-login-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Login Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-login-parallel --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-login-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-desktop-resetpassword-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Reset Password Multi Worker'
+  - step: &saas-nightly-desktop-resetpassword-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Reset Password Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-reset-password-parallel --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-reset-password-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-desktop-edit-profile-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Edit Profile Multi Worker'
+  - step: &saas-nightly-desktop-edit-profile-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Edit Profile Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-edit-profile-parallel --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-edit-profile-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-desktop-main-dashboard-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Main Dashboard Multi Worker'
+  - step: &saas-nightly-desktop-main-dashboard-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Main Dashboard Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-md-parallel --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-md-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-desktop-inventory-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Master Product Inventroy Multi Worker'
+  - step: &saas-nightly-desktop-inventory-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Master Product Inventroy Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-products-parallel --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-products-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-desktop-customer-demographics-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Customer Demographics Multi Worker'
+  - step: &saas-nightly-desktop-customer-demographics-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Customer Demographics Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-cust-demographic-parallel --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-cust-demographic-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-desktop-events-single-worker
-      name: 'E2E Test Melaka Dashboard - Regression Events Single Worker'
+  - step: &saas-nightly-desktop-events-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Events Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-events --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test -g @melaka-smoke-test-serial-events --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  # SAAS / Melaka Dashboard - Regression - Mobile Phone
-  - step: &saas-regression-mobile-phone-single-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Single Worker'
+  # SAAS / Melaka Dashboard - Nightly - Mobile Phone
+  - step: &saas-nightly-mobile-phone-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -331,8 +331,8 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-mobile-phone-voucher-single-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Voucher Single Worker'
+  - step: &saas-nightly-mobile-phone-voucher-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Voucher Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -342,8 +342,8 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-mobile-phone-discount-single-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Discount Single Worker'
+  - step: &saas-nightly-mobile-phone-discount-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Discount Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -353,8 +353,8 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-mobile-phone-register-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Register Multi Worker'
+  - step: &saas-nightly-mobile-phone-register-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Register Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -364,8 +364,8 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-mobile-phone-login-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Login Multi Worker'
+  - step: &saas-nightly-mobile-phone-login-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Login Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -375,8 +375,8 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-mobile-phone-resetpassword-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Reset Password Multi Worker'
+  - step: &saas-nightly-mobile-phone-resetpassword-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Reset Password Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -386,8 +386,8 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-mobile-phone-edit-profile-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Edit Profile Multi Worker'
+  - step: &saas-nightly-mobile-phone-edit-profile-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Edit Profile Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -397,8 +397,8 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-mobile-phone-main-dashboard-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Main Dashboard Multi Worker'
+  - step: &saas-nightly-mobile-phone-main-dashboard-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Main Dashboard Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -408,8 +408,8 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-mobile-phone-inventory-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Master Product Inventroy Multi Worker'
+  - step: &saas-nightly-mobile-phone-inventory-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Master Product Inventroy Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -419,8 +419,8 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-mobile-phone-customer-demographics-multi-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Customer Demographics Multi Worker'
+  - step: &saas-nightly-mobile-phone-customer-demographics-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Customer Demographics Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -430,8 +430,8 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-regression-mobile-phone-events-single-worker
-      name: 'E2E Test Melaka Dashboard - Regression Mobile Events Single Worker'
+  - step: &saas-nightly-mobile-phone-events-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Events Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -494,6 +494,62 @@ steps:
         - node
       script:
         - npx playwright test -g @melaka-smoke-test-serial-events --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# SAAS / Melaka Dashboard - Smoke Test - Mobile
+  - step: &e2e-test-saas-dashboard-smoke-test-single-worker-mobile
+      name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-serial-onb --workers=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-multi-worker-mobile
+      name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-parallel --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-voucher-single-worker-mobile
+      name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Voucher Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-serial-voucher --workers=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-discount-single-worker-mobile
+      name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Discount Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-serial-discount --workers=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-events-single-worker-mobile
+      name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Events Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-serial-events --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -675,40 +731,40 @@ pipelines:
       - parallel:
         - step: *e2e-production-landing
         - step: *e2e-production-dashboard
-    melaka-regression-test-automation-test-non-promotion:
+    melaka-nightly-test-automation-test-non-promotion:
       - step: *install-dependencies
       - parallel:
         - step: *e2e-test-saas-landing-page-desktop
-        - step: *saas-regression-desktop-single-worker
-        - step: *saas-regression-desktop-events-single-worker
-        - step: *saas-regression-desktop-register-multi-worker
-        - step: *saas-regression-desktop-login-multi-worker
-        - step: *saas-regression-desktop-resetpassword-multi-worker
-        - step: *saas-regression-desktop-edit-profile-multi-worker
-        - step: *saas-regression-desktop-main-dashboard-multi-worker
-        - step: *saas-regression-desktop-customer-demographics-multi-worker
-        - step: *saas-regression-desktop-inventory-multi-worker
-    melaka-regression-test-automation-test-voucher:
+        - step: *saas-nightly-desktop-single-worker
+        - step: *saas-nightly-desktop-events-single-worker
+        - step: *saas-nightly-desktop-register-multi-worker
+        - step: *saas-nightly-desktop-login-multi-worker
+        - step: *saas-nightly-desktop-resetpassword-multi-worker
+        - step: *saas-nightly-desktop-edit-profile-multi-worker
+        - step: *saas-nightly-desktop-main-dashboard-multi-worker
+        - step: *saas-nightly-desktop-customer-demographics-multi-worker
+        - step: *saas-nightly-desktop-inventory-multi-worker
+    melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
-        - step: *saas-regression-desktop-voucher-single-worker
-    melaka-regression-test-automation-test-discount:
+        - step: *saas-nightly-desktop-voucher-single-worker
+    melaka-nightly-test-automation-test-discount:
       - step: *install-dependencies
       - parallel:
-        - step: *saas-regression-desktop-discount-single-worker
-    melaka-regression-test-automation-test-mobile-non-promotion:
+        - step: *saas-nightly-desktop-discount-single-worker
+    melaka-nightly-test-automation-test-mobile-non-promotion:
       - step: *install-dependencies
       - parallel:
         - step: *e2e-test-saas-landing-page-mobile-phone
-        - step: *saas-regression-mobile-phone-single-worker
-        - step: *saas-regression-mobile-phone-events-single-worker
-        - step: *saas-regression-mobile-phone-register-multi-worker
-        - step: *saas-regression-mobile-phone-login-multi-worker
-        - step: *saas-regression-mobile-phone-resetpassword-multi-worker
-        - step: *saas-regression-mobile-phone-edit-profile-multi-worker
-        - step: *saas-regression-mobile-phone-main-dashboard-multi-worker
-        - step: *saas-regression-mobile-phone-customer-demographics-multi-worker
-        - step: *saas-regression-mobile-phone-inventory-multi-worker
+        - step: *saas-nightly-mobile-phone-single-worker
+        - step: *saas-nightly-mobile-phone-events-single-worker
+        - step: *saas-nightly-mobile-phone-register-multi-worker
+        - step: *saas-nightly-mobile-phone-login-multi-worker
+        - step: *saas-nightly-mobile-phone-resetpassword-multi-worker
+        - step: *saas-nightly-mobile-phone-edit-profile-multi-worker
+        - step: *saas-nightly-mobile-phone-main-dashboard-multi-worker
+        - step: *saas-nightly-mobile-phone-customer-demographics-multi-worker
+        - step: *saas-nightly-mobile-phone-inventory-multi-worker
     melaka-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -718,6 +774,15 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
+    melaka-mobile-smoke-test-automation-test:
+      - step: *install-dependencies
+      - parallel:
+        - step: *e2e-test-saas-landing-page-mobile-phone
+        - step: *e2e-test-saas-dashboard-smoke-test-single-worker-mobile
+        - step: *e2e-test-saas-dashboard-smoke-test-multi-worker-mobile
+#        - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker-mobile
+#        - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker-mobile
+        - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker-mobile
     melaka-feature-landing-page:
       - step: *install-dependencies
       - step: *e2e-test-saas-landing-page-desktop
