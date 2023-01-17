@@ -315,7 +315,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-events --retries=1 --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test -g @melaka-smoke-test-serial-events --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -437,7 +437,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-events --retries=1 --workers=1 --project=phone --reporter=line,html
+        - npx playwright test -g @melaka-smoke-test-serial-events --workers=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -493,7 +493,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-events --retries=1 --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test -g @melaka-smoke-test-serial-events --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
