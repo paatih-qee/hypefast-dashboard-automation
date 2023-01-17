@@ -23,6 +23,7 @@ const {CustomerInfographicPage} = require('./CustomerInfographicPage');
 const {ProductListPage} = require('./ProductListPage');
 const {EventsListPage} = require('./Events_ListPage');
 const {EventsDetailsPage} = require('./Events_DetailsPage');
+const {MyOrderPage} = require('./MyOrderPage');
 const {ManagementInventoryProductListPage} = require('./ManagementInventory_ProductListPage');
 const {ManagementInventoryStockInPage} = require('./ManagementInventory_StockInPage');
 
@@ -54,6 +55,7 @@ constructor(page) {
     this.productList = new ProductListPage(this.page);
     this.eventList = new EventsListPage(this.page);
     this.detailEvents = new EventsDetailsPage(this.page);
+    this.myOrder = new MyOrderPage(this.page);
     this.managementInventoryProductListPage = new ManagementInventoryProductListPage(this.page);
     this.managementInventoryStockInPage = new ManagementInventoryStockInPage(this.page);
 }
@@ -156,6 +158,10 @@ getEventListPage(){
 
 getDetailEventPage(){
     return this.detailEvents;
+}
+
+getMyOrderPage(){
+    return this.myOrder;
 }
 
 getManagementInventoryProductListPage(){

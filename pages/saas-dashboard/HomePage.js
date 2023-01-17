@@ -5,6 +5,8 @@ class HomePage {
 
 constructor(page) {
     this.page = page;
+    this.env = process.env.ENV;
+    this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     //locators
     this.avatar = '[data-testid="home__menu__my-account"] > span > span:visible';
     // mobile view
@@ -22,6 +24,7 @@ constructor(page) {
     this.infografis_pembeli_menu = '[data-testid="home__menu__demographics"]:visible'
     this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
+    this.my_order_menu = '[data-testid="home__menu__my-order"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -637,6 +640,13 @@ async goToProductListSubmenu() {
     await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/inventory/products');
 }
 
+async goToMyOrderMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to promosi saya
+    await this.page.click(this.my_order_menu);
+}
+
 async seeUnverifiedPopupNotification() {
     const title = 'Akun Belum Terverifikasi';
     const content = 'Untuk mengakses halaman ini, harap lakukan verifikasi akunmu terlebih dahulu melalui email yang kamu daftarkan di Melaka.';
@@ -671,6 +681,15 @@ async HomePageCheck() {
     await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_menu)).toBeVisible();
+}
+
+async validateOrderMenuIsInvisible() {
+    await expect(this.page.locator(this.my_order_menu)).not.toBeVisible();
+}
+
+async hitDirectMyOrderUrl() {
+    const orderUrl = this.url + '/my-order';
+    await this.page.goto(orderUrl);
 }
 
 async #validateExpiredMarketplaceNotificationBar(marketplace) { // Using # as mark for private method
@@ -724,6 +743,7 @@ async #selectExpiredMarketplaceConnectionFromMenus(menus, marketplace) {
             break;
     }
 }
+
 async validateExpiredMarketplaceNotificationFromMenu(menus, marketplace) {
     if (Array.isArray(menus)) {
         for (let i = 0; i < menus.length; i++) {
