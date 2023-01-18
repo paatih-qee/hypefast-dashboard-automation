@@ -71,13 +71,14 @@ constructor(page) {
     this.update_sekaligus_popup_batal_button = '[data-testid="create-discount-add-product__button__update-at-once-popup-cancel"]';
     this.update_sekaligus_popup_terapkan_button = '[data-testid="create-discount-add-product__button__update-at-once-popup-apply"]';
     //failed update produk update
-    this.see_product_failed_button = '[data-testid="create-promotion-basic-info__modal__promotion-discount-modal-failed-product"]';
+    this.see_product_failed_button = '[data-testid="create-promotion-basic-info__modal__promotion-discount-modal-failed-product"]>div>div>div>span';
     this.failed_update_popup_header = '[data-testid="create-discount-add-product__text__failed-update-popup-header"]';
     this.failed_update_info_txt = '[data-testid="create-discount-add-product__text__failed-update-info"]';
     this.failed_update_popup_close_icon = '[data-testid="create-discount-add-product__icon__failed-upadate-popup-close"]';
     this.failed_update_popup_sku_gagal_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-sku"]';
     //this.failed_update_popup_error_snack_bar = '[data-testid="create-discount-add-product__text__failed-update-popup-error-message"]';
-    this.failed_update_popup_error_snack_bar = '[id="notification-marketplace-product"]';
+    //this.failed_update_popup_error_snack_bar = '[id="notification-marketplace-product"]';
+    this.failed_update_popup_error_snack_bar = '//html/body/div[1]/div/div[3]/main/div[1]/div/div/div/span';
     this.failed_update_popup_nama_produk_txt ='[data-testid="create-discount-add-product__text__failed-update-popup-product-name"]';
     this.failed_update_popup_sku_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-sku"]';
     this.failed_update_popup_harga_awal_txt = '[data-testid="create-discount-add-product__text__failed-update-popup-starting-price"]';

@@ -166,16 +166,17 @@ async basicInfoChangePeriod(){
     // choose end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTimeNew(5, 1));
     await this.page.fill(this.waktu_mulai_field, '');
-    // choose start time
+    await expect(this.page.locator(this.waktu_berakhir_field)).toBeDisabled();
+    // choose new start time & end time
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTimeNew(3, 1));
-    
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTimeNew(6, 1));
 }
 
 async basicInfoChangeTokpedToShopee() {
     //assert channel selection have tokped selected
     await this.page.click(this.toko_online_dropdown);
-    await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.shopee_checklist);
+    await this.page.click(this.tokopedia_checklist);
     await this.page.click(this.toko_online_dropdown);
     await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
 }
@@ -183,8 +184,8 @@ async basicInfoChangeTokpedToShopee() {
 async basicInfoChangeShopeeToTokped() {
     await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
     await this.page.click(this.toko_online_dropdown);
-    await this.page.click(this.shopee_checklist);
     await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
     await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
 }
