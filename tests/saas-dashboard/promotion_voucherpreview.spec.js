@@ -122,5 +122,7 @@ test('Product Voucher - Search product list based on product name on review page
     // Add product in promotion
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data,second_product_data);
     // Search based on product in promotion
-    await voucherPreviewPage.verifyProductListOnPreviewPage();
+    await voucherPreviewPage.verifyProductListOnPreviewPage(first_product_data, second_product_data);
+    // Verify no search result found state
+    await voucherPreviewPage.verifyNoresultFoundState();
 });

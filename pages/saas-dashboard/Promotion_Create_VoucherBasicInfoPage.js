@@ -855,11 +855,6 @@ async createProductVoucherWithSpesificChannelDislpayVoucherPage(product_voucher_
 
 async validateErrorCreateVoucherOnBasicInfoPage() {
     // Online shop empty validation
-    await this.page.click(this.toko_online_dropdown);
-    await this.page.click(this.shopee_dropdownlist);
-    await this.page.click(this.shopee_dropdownlist);
-    await expect(this.page.locator(this.toko_online_field_error)).toContainText('Wajib dipilih.');
-    // Online shop empty validation
     await this.page.fill(this.nama_voucher_field, 'test');
     await this.page.fill(this.nama_voucher_field, '');
     await expect(this.page.locator(this.nama_voucher_field_error)).toContainText('Wajib diisi.');
@@ -886,9 +881,9 @@ async validateErrorCreateVoucherOnBasicInfoPage() {
     await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Wajib diisi.');
     // Validate input minimum value discount percentage
     await this.page.fill(this.persentase_diskon_field, '0');
-    // await expect(this.page.locator(this.persentase_diskon_field_error)).toContainText('Harap isi antara 1-99%.'); #https://hypefast-it.atlassian.net/browse/SAAS-583
+    await expect(this.page.locator(this.persentase_diskon_field_error)).toHaveText('Harap isi antara 1-99%.');
     await this.page.fill(this.persentase_diskon_field, '100');
-    // await expect(this.page.locator(this.persentase_diskon_field_error)).toContainText('Harap isi antara 1-99%.'); #https://hypefast-it.atlassian.net/browse/SAAS-583
+    await expect(this.page.locator(this.persentase_diskon_field_error)).toHaveText('Harap isi antara 1-99%.');
     // Validate input minimum value usage quantity
     await this.page.fill(this.maksimal_pemakaian_voucher_field, '0');
     await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Masukkan diantara 1 dan 200000.');

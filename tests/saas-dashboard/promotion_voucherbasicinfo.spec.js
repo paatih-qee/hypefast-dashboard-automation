@@ -46,7 +46,13 @@ test('Voucher - Validate blank field error on create voucher form page ( tags: @
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Validate datepicker error on voucher basic info page
-    await voucherBasicInfoPage.verifyDatePickerValidation();
+    await voucherBasicInfoPage.validateErrorCreateVoucherOnBasicInfoPage();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Validate datepicker error on voucher basic info page
+    await voucherBasicInfoPage.validateErrorCreateVoucherOnBasicInfoPage();
 });
 
 test('Voucher - Verify minimum and maximum length voucher name value ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
@@ -283,4 +289,19 @@ test('Voucher - Verify prefix code ( tags: @melaka-voucher @melaka-create-vouche
     await promotionPage.createNewShopVoucher();
     // Verify prefix code should be visible
     await voucherBasicInfoPage.verifyPrefixCode();
+});
+
+test('Voucher - Verify date picker validation ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithPromotionVoucherAccount();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Validate datepicker error on voucher basic info page
+    await voucherBasicInfoPage.verifyDatePickerValidation();
 });
