@@ -624,8 +624,8 @@ async verifyPopupNoAddMarketplaceConnection(){
 
 // -- redirection from master data product -- //
 async validateNotificationBarProductDataSync(){
-    const title = 'Perlu sinkronisasi produk ke toko online';
-    const desc = 'Harap pastikan data master produk telah dilakukan sinkronisasi dengan toko online sebelum memulai pembuatan promosi.';
+    const title = 'Perlu koneksi toko online';
+    const desc = 'Untuk menambahkan inventori dan data dari toko online ke Melaka, kamu perlu melakukan koneksi toko online terlebih dahulu.';
     // validate default notification bar
     await this.page.waitForTimeout(2000);
     await expect(this.page.locator(`text=${title}`)).toBeVisible();

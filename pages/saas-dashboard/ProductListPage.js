@@ -31,8 +31,8 @@ constructor(page) {
     this.searchbox_field = '[data-testid="product-list__field__search"]';
     this.placeholder_no_product_title = 'text=Belum ada produk';
     this.placeholder_no_product_desc = 'text=Sinkronisasi ke toko online atau tambah produk untuk menampilkan produkmu.';
-    this.syncronize_product_data_button = 'text=Belum ada produk Sinkronisasi ke toko online atau tambah produk untuk menampilka >> button'
-    // this.syncronize_product_data_button = '[data-testid="product-list__button__sync-product-data"]';
+    //this.syncronize_product_data_button = 'text=Belum ada produk Sinkronisasi ke toko online atau tambah produk untuk menampilka >> button'
+    this.syncronize_product_data_button = '[data-testid="product-list__button__sync-product-data"]';
     // notification bar
     this.warning_notification_sync_product_title = '[data-testid="product-list__warning-notification-bar__title"]';
     this.warning_notification_sync_product_message = '[data-testid="product-list__warning-notification-bar__content"]';
