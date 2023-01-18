@@ -72,7 +72,7 @@ test('Voucher - Continue voucher toko with discount percentage draft from basic 
     // Verify the data that the user has input is exist and correct
     await voucherBasicInfoPage.verifyDataCreateDraftVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Verify basic info data on preview page
-    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Search based on promotion name
     await promotionPage.searchPromotion(shop_voucher_data);
     // Verify data on promotion list page
@@ -816,7 +816,7 @@ test('Voucher - Fill half mandatory field then save as draft and continue create
     // Verify the data that the user has input is exist and correct
     await voucherBasicInfoPage.verifyFillHalfMandatoryFieldAndFillAllMandatoryField(shop_voucher_data);
     // Verify basic info data on preview page
-    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data);
+    await voucherPreviewPage.verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data);
     // Search based on promotion name
     await promotionPage.searchPromotion(shop_voucher_data);
     // Verify data on promotion list page
