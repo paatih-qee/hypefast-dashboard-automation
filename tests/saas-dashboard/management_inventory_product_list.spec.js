@@ -9,6 +9,7 @@ test.beforeEach(async({page}, testInfo)=>
     saasDashboard = new SaaSDashboard(page);
     landingPage = saasDashboard.getLandingPage();
     editProfilePage = saasDashboard.getEditProfilePage();
+    registerPage = saasDashboard.getRegisterPage();
     loginPage = saasDashboard.getLoginPage();
     editProfileChangeEmailPage = saasDashboard.getChangeEmailPage();
     editProfileChangePasswordPage = saasDashboard.getChangePasswordPage();
@@ -61,8 +62,9 @@ test('New user register and validate offline channel create automatically after 
     const new_user1 = {name:randomizer.RandomChar(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     const offline_channel = '';
 
+    await registerPage.goToRegisterPage();
     await registerPage.registerNewUserToSAASDashboard(new_user1);
-    await homePage.verifyAvatar(new_user1);
+    await homePage.verifyAvatar(await new_user1.name);
     await homePage.clickKeluarMenu();
     await loginPage.loginWithCertainAccountToSaaSDashboard(new_user1.email, new_user1.password);
     //verified the account

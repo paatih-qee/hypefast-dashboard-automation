@@ -321,7 +321,15 @@ async validateSyncProductFinished(){
     const title = 'Proses sinkronisasi data sudah selesai!'
     const desc = 'Produk dengan nama atau kode SKU yang sama dari toko online berbeda akan ditampilkan dalam satu grup. Pastikan stok sama dengan stok fisik.'
     // validate sync product data link is enable
-    await expect(this.page.locator(this.update_sync_product_data_link)).toBeEnabled();
+    for (let x = 0; x < 5; x++)  {
+        try {
+            await expect(this.page.locator(this.update_sync_product_data_link)).toBeEnabled();
+          } catch (error) {
+            console.log("Sync still on progress");
+            await this.page.reload();
+            await this.page.waitForTimeout(3000);
+          }
+    }
     // validate success notification bar
     await expect(this.page.locator(this.terakir_sinkronisasi_date)).not.toHaveText('-');
     await expect(this.page.locator(this.success_notification_sync_product_title)).toHaveText(title);

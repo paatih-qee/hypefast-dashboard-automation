@@ -26,7 +26,7 @@ test('Valid Login as a unverified user SAAS Dashboard ( tags: @melaka-login @mel
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME']);
 });
 
-test('Relogin with different account SAAS Dashboard ( tags: @melaka-login @melaka-parallel @melaka-production @melaka-regression-login-parallel )', async ({page})=>
+test('Relogin with different account SAAS Dashboard ( tags: @melaka-login @melaka-parallel @melaka-production @melaka-regression-login-parallel)', async ({page})=>
 {
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME']);

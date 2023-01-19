@@ -169,13 +169,22 @@ async clickGoToLandingPage() {
 
 async clickKeluarMenu() {
     // Click akunku menu
+    var counter = parseInt(process.env['LOGOUT_LOOP']);
     await this.page.click(this.akunku_menu);
-    for (let x = 0; x < 10; x++)  {
-        await this.page.click(this.keluar_from_akunku_menu);
-        await this.page.waitForTimeout(2000);
-        const not_visible_myaccount = await this.page.locator(this.akunku_menu).isVisible();
-        console.log('Visible value = '+ not_visible_myaccount)
-        if (not_visible_myaccount == false) { break; }
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.keluar_from_akunku_menu);
+    await this.page.waitForTimeout(1000);
+    for (let x = 0; x < counter ; x++)  {
+        try {
+            const not_visible_myaccount = await this.page.locator(this.akunku_menu).isVisible();
+            if ( x % 2 && not_visible_myaccount){
+                await this.page.click(this.keluar_from_akunku_menu);
+                await this.page.waitForTimeout(1000);
+            }
+          } catch (error) {
+            console.log("Already Logout");
+            break;
+          }
     }
 }
 

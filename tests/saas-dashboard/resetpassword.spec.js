@@ -25,7 +25,7 @@ test('Failed Reset Password with Invalid Password ( tags: @melaka-reset-password
     await resetPasswordPage.validateResetPasswordForm();
 });
 
-test('Reset Password with Valid Password ( tags: @melaka-reset-password @melaka-parallel @melaka-regression-reset-password-parallel @melaka-smoke-test-parallel @flacky-test )', async ({page})=>
+test('Reset Password with Valid Password ( tags: @melaka-reset-password @melaka-parallel @melaka-regression-reset-password-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.inputEmailToResetPassword(email);

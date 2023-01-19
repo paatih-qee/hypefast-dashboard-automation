@@ -418,7 +418,7 @@ test('Edit Profile - Change status account from unverified to verified from edit
     await mailtrapPage.verifyGetTwoInbox(await new_user1.email);
 });
 
-test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edit-profile @melaka-parallel @melaka-production @melaka-smoke-test-parallel )', async ({page})=>
+test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edit-profile @melaka-parallel @melaka-production @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
