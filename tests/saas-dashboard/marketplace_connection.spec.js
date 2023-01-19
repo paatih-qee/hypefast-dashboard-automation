@@ -174,3 +174,24 @@ test.skip('Reauthorize expired Tiktok connection ( tags: @melaka-jobs)', async (
     await mpConnnectionPage.verifyListMarketplaceConnected(tiktok['name'], tiktok['shop_name'], tiktok['url'], tiktok['connection_state']);
     await homePage.validateExpiredMarketplaceNotificationFromMenu('Daftar Webinar');
 });
+
+test.skip('Tiktok expired email redirect logged-in user to Melaka connection page or non-login user to Melaka login page ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
+    const tiktok = {name:'tiktok', shop_name:'', url:'', connection_state:'expired'};
+
+    // Login user click Tiktok's email expired connection notif
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.HomePageCheck();
+    await mailtrapPage.verifyExpiredConnection('Tiktok', 'Koneksi TikTok Kedaluwarsa!')
+    await mpConnectionPage.verifyListMarketplaceConnected(tiktok['name'], tiktok['shop_name'], tiktok['url'], tiktok['connection_state']);
+
+    // Non login user click Tiktok's email expired connection notif
+    await homePage.clickKeluarMenu();
+    await loginPage.verifySucessLogout();
+    await mailtrapPage.verifyExpiredConnection('Tiktok', 'Koneksi TikTok Kedaluwarsa!')
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.HomePageCheck();
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.verifyListMarketplaceConnected(tiktok['name'], tiktok['shop_name'], tiktok['url'], tiktok['connection_state']);
+});
