@@ -58,10 +58,15 @@ async validateOngoingEventsList(data_events){
         await expect(this.page.locator(this.events_see_details_button).nth(i)).toBeVisible();
     }
 }
-
-async validateNoOngoingEventsList(){
+async validateNoOngoingEventsListAsGuest(){
     await expect(this.page.locator(this.no_event_list_title)).toHaveText('Tidak ada event');
     await expect(this.page.locator(this.no_event_list_subtitle)).toHaveText('Silakan kembali lagi nanti.');
+}
+
+async validateNoOngoingEventsList(newPage){
+    this.page = newPage;
+    await expect(newPage.locator(this.no_event_list_title)).toHaveText('Tidak ada event');
+    await expect(newPage.locator(this.no_event_list_subtitle)).toHaveText('Silakan kembali lagi nanti.');
 }
 
 async clickLihatWebinar(events_title){

@@ -607,6 +607,7 @@ async clickDaftarWebinarMenu() {
     // Go to promosi saya
     await this.page.waitForTimeout(2000);
     await this.page.click(this.daftar_webinar_menu);
+    return await this.page.context().waitForEvent('page');
 }
 
 async clickPusatBantuanMenu() {

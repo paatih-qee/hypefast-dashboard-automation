@@ -40,7 +40,7 @@ test('View no event in list as a Guest User ( tags: @melaka-events @melaka-smoke
     await landingPage.goToLandingpage();
     await landingPage.goToEventPageFromEdukasiDroplist();
     await eventListPage.validateEventListPageAsGuest();
-    await eventListPage.validateNoOngoingEventsList();
+    await eventListPage.validateNoOngoingEventsListAsGuest();
 });
 
 test('View no event in list as a Verified User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -48,8 +48,8 @@ test('View no event in list as a Verified User ( tags: @melaka-events @melaka-sm
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateNoOngoingEventsList();
+    const newPage = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateNoOngoingEventsList(newPage);
 });
 
 test('View no event in list as an Unverified User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -57,8 +57,8 @@ test('View no event in list as an Unverified User ( tags: @melaka-events @melaka
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateNoOngoingEventsList();
+    const newPage = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateNoOngoingEventsList(newPage);
 });
 
 test('Create scheduled events ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async({page})=>
