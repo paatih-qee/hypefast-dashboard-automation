@@ -31,7 +31,7 @@ constructor(page) {
     this.popup_add_product_keyword_search = '[data-testid="popup-add-product-stock-in__field__keyword-search]';
     this.popup_add_product_select_all = '[data-testid="popup-add-product-stock-in__checklist__select-all]';
     this.popup_add_product_select_first_list = '[data-testid="popup-add-product-stock-in__checklist__select-product]';
-    this.pupup_add_product_product_name = '[data-testid="popup-add-product-stock-in__text__product-name]';
+    this.popup_add_product_product_name = '[data-testid="popup-add-product-stock-in__text__product-name]';
     this.popup_add_product_product_sku = '[data-testid="popup-add-product-stock-in__text__product-sku]';
     this.popup_add_product_available_variant = '[data-testid="popup-add-product-stock-in__text__available-variant]';
     this.popup_add_product_variant_name = '[data-testid="popup-add-product-stock-in__text__variant-name]';
@@ -63,6 +63,199 @@ constructor(page) {
     // button save and batalkan
     this.cancel_button = '[data-testid="inventory-stock-in__button__cancel]';
     this.save_button = '[data-testid="inventory-stock-in__button__save]';
+    // save popup
+    this.popup_save_stock_in_title = '[data-testid="popup-save-stock-in__text__title]';
+    this.popup_save_stock_in_close = '[data-testid="popup-save-stock-in__icon__close]';
+    this.popup_save_stock_in_cancel = '[data-testid="popup-save-stock-in__button__cancel]';
+    this.popup_save_stock_in_save = '[data-testid="popup-save-stock-in__button__save]';
+}
+
+async validateStockInInitialPage(){
+    await this.page.locator(this.stock_in_title).first().waitFor();
+    await expect(this.page.locator(this.stock_in_title)).toHaveText('Stok Masuk Baru');
+    await expect(this.page.locator(this.stock_in_subtitle)).toHaveText('Seluruh kegiatan pergerakan stok produkmu');
+    await expect(this.page.locator(this.warehouse_value)).toBeDisabled();
+    await expect(this.page.locator(this.category_activity_dropdown)).toBeEnabled();
+    await expect(this.page.locator(this.save_button)).toBeDisabled();
+    await expect(this.page.locator(this.cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
+}
+
+async validateStockInAfterSelectCategory(){
+    await this.page.locator(this.activity_date_value).first().waitFor();
+    await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
+    await expect(this.page.locator(this.target_channel_toggle)).toBeEnabled();
+    await expect(this.page.locator(this.saving_notes_value)).toBeEnabled();
+}
+
+async stockInSelectPembelian(){
+    await this.validateStockInInitialPage();
+    await this.page.click(this.category_activity_dropdown);
+    await this.page.click(this.category_activity_dropdown_list);
+    await this.validateStockInAfterSelectCategory();
+}
+
+async validateAddProductPopup(){
+    await this.page.locator(this.popup_add_product_title).first().waitFor();
+    await expect(this.page.locator(this.popup_add_product_title)).toHaveText('Pilih master SKU');
+    await expect(this.page.locator(this.popup_add_product_close_icon)).toBeEnabled();
+}
+
+async selectAndAddProductFromPopup(...product){
+    await this.page.waitForTimeout(3000);
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.popup_add_product_keyword_search,await product[x].product_name).press('Enter');
+        await this.page.locator(this.popup_add_product_select_first_list).first().waitFor();
+        await this.page.click(this.page.locator(this.popup_add_product_select_first_list));
+        await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product[x].product_name);
+        product[x].product_sku = await this.page.textContent(this.popup_add_product_product_sku);
+        await this.page.fill(this.popup_add_product_keyword_search,'');
+    }
+    // click pilih SKU
+    await this.page.click(this.page.locator(this.popup_add_product_add_sku));
+}
+
+async selectAndAddProductWithVariantFromPopup(...product){
+    await this.page.waitForTimeout(3000);
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.popup_add_product_keyword_search,await product[x].product_name).press('Enter');
+        await this.page.locator(this.popup_add_product_select_first_list).first().waitFor();
+        await this.page.click(this.page.locator(this.popup_add_product_select_first_list));
+        await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product[x].product_name);
+        await this.page.click(this.page.locator(this.popup_add_product_available_variant));
+        await this.page.locator(this.popup_add_product_variant_name).first().waitFor();
+        // check variant length
+        const varianNumbers = await this.page.locator(this.popup_add_product_variant_name).count();
+        for (let i = 0; i < varianNumbers; i++)  {
+            product.variant.variant_name.push(await this.page.locator(this.popup_add_product_variant_name).nth(i).textContent());
+        }
+        for (let y = 0; y < product[x].variant.length; y++) {
+            await this.page.click(this.page.locator(this.popup_add_product_select_first_list));
+            await expect(this.page.locator(this.popup_add_product_variant_name)).toHaveText(await product[x].variant.variant_name);
+            product[x].variant.variant_sku = await this.page.textContent(this.popup_add_product_variant_sku);
+        }
+        await this.page.fill(this.popup_add_product_keyword_search,'').press('Enter');
+    }
+    // click pilih SKU
+    await this.page.click(this.page.locator(this.popup_add_product_add_sku));
+}
+
+async singleUpdateStockIn(...product){
+    await this.page.waitForTimeout(3000);
+    for (let x = 0; x < product.length; x++)  {
+        //let index = product_names.indexOf(await product[x].name);
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await this.page.locator(this.product_list_select_first_list).first().waitFor();
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        await this.page.fill(this.product_list_total_stock_in, '2');
+        await this.page.fill(this.product_list_modal_price, '100000');
+        // validate total harga
+        await this.page.fill(this.popup_add_product_keyword_search,'').press('Enter');
+    }
+}
+
+async singleUpdateProductWithVariantStockIn(...product){
+    await this.page.waitForTimeout(3000);
+    for (let x = 0; x < product.length; x++)  {
+        //let index = product_names.indexOf(await product[x].name);
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await this.page.locator(this.product_list_select_first_list).first().waitFor();
+        // click expand variant
+        await this.page.click(this.product_list_available_variant);
+        await this.page.locator(this.product_list_variant_name).first().waitFor();
+        for (let y = 0; y < product[x].variant.length; y++) {
+            await this.page.click(this.page.locator(this.popup_add_product_select_first_list));
+            await expect(this.page.locator(this.product_list_variant_name)).toHaveText(await product[x].variant.variant_name);
+            await expect(this.page.locator(this.product_list_variant_sku)).toHaveText(await product[x].variant.variant_sku);
+            await this.page.fill(this.product_list_variant_total_stock_in, '2');
+            await this.page.fill(this.product_list_variant_modal_price, '100000');
+            // validate variant total modal tot stok in x mod price
+        }
+
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        // validate product jumlah stok masuk
+        // validate product harga modal
+        // validate product total harga modal
+        await this.page.fill(this.popup_add_product_keyword_search,'');
+    }
+}
+
+async saveStockIn(){
+    await this.page.locator(this.popup_save_stock_in_title).first().waitFor();
+    await expect(this.page.locator(this.popup_save_stock_in_title)).toHaveText('Simpan pergerakan stok baru?');
+    await this.page.click(this.popup_save_stock_in_save);
+}
+
+async stockInChannelTokopedia(...product){
+    await this.stockInSelectPembelian();
+    // select channel tokopedia
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateStockIn(...product);
+    await this.saveStockIn();
+}
+
+async stockInChannelShopee(...product){
+    await this.stockInSelectPembelian();
+    // select channel shopee
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateStockIn(...product);
+    await this.saveStockIn();
+}
+
+async stockInChannelTiktok(...product){
+    await this.stockInSelectPembelian();
+    // select channel tiktok
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateStockIn(...product);
+    await this.saveStockIn();
+}
+
+async stockInChannelAllChannel(...product){
+    await this.stockInSelectPembelian();
+    // select channel all channell
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateStockIn(...product);
+    await this.saveStockIn();
+}
+
+async stockInProductWithVariantTokopedia(...product){
+    await this.stockInSelectPembelian();
+    // select channel tokopedia
+    await this.selectAndAddProductWithVariantFromPopup(...product);
+    await this.singleUpdateProductWithVariantStockIn(...product);
+    await this.saveStockIn();
+}
+
+async stockInProductWithVariantShopee(...product){
+    await this.stockInSelectPembelian();
+    // select channel shopee
+    await this.selectAndAddProductWithVariantFromPopup(...product);
+    await this.singleUpdateProductWithVariantStockIn(...product);
+    await this.saveStockIn();
+}
+
+async stockInProductWithVariantTiktok(...product){
+    await this.stockInSelectPembelian();
+    // select channel tiktok
+    await this.selectAndAddProductWithVariantFromPopup(...product);
+    await this.singleUpdateProductWithVariantStockIn(...product);
+    await this.saveStockIn();
+}
+
+async stockInProductWithVariantAllChannel(...product){
+    await this.stockInSelectPembelian();
+    // select channel all active channel
+    await this.selectAndAddProductWithVariantFromPopup(...product);
+    await this.singleUpdateProductWithVariantStockIn(...product);
+    await this.saveStockIn();
+}
+
+async validateProduct(){
+    //search product
+    //click product
+    //assert product
 }
 
 }

@@ -39,7 +39,7 @@ test('verified user not have any connection and have no product, and click add c
 
 test.skip('verified user not have any connection and have product on product list, and click add connection placeholder(tags: @melaka-product-list)', async ({page})=>
 {
-    // saas-403
+    // saas-443
     const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product_summary = {total_product:'', inventory_value:'', total_stock_value:''}
 
@@ -55,7 +55,6 @@ test.skip('verified user not have any connection and have product on product lis
     // click add new connection placeholder
     await managementInventoryProductListPage.clickAddMarketplaceConnection();
 });
-
 
 test('New user register and validate offline channel create automatically after user verified(tags: @melaka-product-list)', async ({page})=>
 {

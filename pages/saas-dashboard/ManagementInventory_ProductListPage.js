@@ -19,7 +19,7 @@ constructor(page) {
     this.active_channel_title = '[data-testid="inventory-product-list__text__active-channel-title"]';
     this.active_channel_list = '[data-testid="inventory-product-list__text__active-channel-list"]';
     this.warehouse_location_unavailable = '[data-testid="inventory-product-list__text__warehouse-location-unavailable"]';
-    //product list head section
+    // product list head section
     this.list_product_and_stock_title = '[data-testid="inventory-product-list__text__list-product-and-stock-title"]';
     this.total_stock_title = '[data-testid="inventory-product-list__text__total-stock-title"]';
     this.total_stock_value = '[data-testid="inventory-product-list__text__total-stock-value"]';
@@ -27,7 +27,7 @@ constructor(page) {
     this.filter_button = '[data-testid="inventory-product-list__button__filter"]';
     this.sort_by_button = '[data-testid="inventory-product-list__button__sort-by"]';
     this.keyword_search_field = '[data-testid="inventory-product-list__field__keywoard-search"]';
-    //filter popup
+    // filter popup
     this.filter_popup_title = '[data-testid="filter-popup__text__title"]';
     this.filter_popup_stock_in_title = '[data-testid="filter-popup__text__stock-in-title"]';
     this.filter_popup_stock_in_start_date = '[data-testid="filter-popup__field__stock-in-start-date"]';
@@ -41,7 +41,7 @@ constructor(page) {
     this.filter_popup_close_icon = '[data-testid="filter-popup__icon__close"]';
     this.filter_popup_reset_filter_button = '[data-testid="filter-popup__button__reset-filter"]';
     this.filter_popup_apply_button = '[data-testid="filter-popup__button__apply"]';
-    //sort by popup
+    // sort by popup
     this.sort_by_popup_title = '[data-testid="sort-by-popup__text__title"]';
     this.sort_by_popup_sort_by_dropdown = '[data-testid="sort-by-popup__dropdown__title"]';
     this.sort_by_popup_sort_by_sales = '[data-testid="sort-by-popup__text__sales"]';
@@ -53,9 +53,10 @@ constructor(page) {
     this.sort_by_popup_reset_button = '[data-testid="sort-by-popup__button__reset"]';
     this.sort_by_popup_close_icon = '[data-testid="sort-by-popup__icon__close"]';
     this.sort_by_popup_apply_button = '[data-testid="sort-by-popup__button__apply"]';
-    //product list product level
+    // product list product level
     this.error_stock_snackbar_title = '[data-testid="inventory-product-list__text__error-stock-snackbar"]';
     this.error_stock_snackbar_stock_mapping_button = '[data-testid="inventory-product-list__button__error-stock-snackbar-stock-mapping"]';
+    this.product_list_product_new = '[data-testid="inventory-product-list__text__new-product"]';
     this.product_list_product_name = '[data-testid="inventory-product-list__text__product-name"]';
     this.product_list_product_sku = '[data-testid="inventory-product-list__text__product-sku"]';
     this.product_list_available_stock = '[data-testid="inventory-product-list__text__available-stock"]';
@@ -64,10 +65,10 @@ constructor(page) {
     this.product_list_latest_stock_in_date = '[data-testid="inventory-product-list__text__latest-stock-in-date"]';
     this.product_list_latest_stock_out_date = '[data-testid="inventory-product-list__text__latest-stock-out-date"]';
     this.product_list_product_action_button = '[data-testid="inventory-product-list__button__action"]';
-    //product action button dropdown menu
+    // product action button dropdown menu
     this.product_list_action_stock_movement = '[data-testid="inventory-product-list__button__stock-movement"]';
-    this.product_list_action_stock_mapping = '[data-testid="inventory-product-list__button__stock-mapping"]';
-    //product list variant level
+    this.product_list_action_stock_mapping = '[data-testid="inventory-product-list__button__action-stock-mapping"]';
+    // product list variant level
     this.product_list_no_product_title = '[data-testid="inventory-product-list__text__no-product-title"]';
     this.product_list_no_product_subtitle = '[data-testid="inventory-product-list__text__no-product-subtitle"]';
     this.product_list_search_no_data = '[data-testid="inventory-product-list__text__search-no-data    "]';
@@ -78,9 +79,17 @@ constructor(page) {
     this.product_list_variant_latest_buying_price = '[data-testid="inventory-product-list__text__variant-latest-buying-price"]';
     this.product_list_variant_latest_stock_in_date = '[data-testid="inventory-product-list__text__variant-latest-stock-in-date"]';
     this.product_list_variant_latest_stock_out_date = '[data-testid="inventory-product-list__text__variant-latest-stock-out-date"]';
-    //footer section
+    // footer section
     this.product_list_next_page_icon = '[data-testid="inventory-product-list__icon__next-page"]';
     this.product_list_previous_page_icon = '[data-testid="inventory-product-list__icon__previous-page"]';
+    // stock movement popup
+    this.stock_movement_popup_title = '[data-testid="stock-movement-popup__text__title"]';
+    this.stock_movement_popup_stock_in_content = '[data-testid="stock-movement-popup__text__stock-in-content"]';
+    this.stock_movement_popup_stock_in_subcontent = '[data-testid="stock-movement-popup__text__stock-in-subcontent"]';
+    this.stock_movement_popup_stock_out_content = '[data-testid="stock-movement-popup__text__stock-out-content"]';
+    this.stock_movement_popup_stock_out_subcontent = '[data-testid="stock-movement-popup__text__stock-out-subcontent"]';
+    this.stock_movement_popup_cancel = '[data-testid="stock-movement-popup__button__cancel"]';
+    this.stock_movement_popup_continue = '[data-testid="stock-movement-popup__button__continue"]';
 }
 
 async validateProductListPageStaticText(){
@@ -137,6 +146,22 @@ async validateOfflineChannel(new_user1, offline_channel){
 async revalidateOfflineChannel(offline_channel){
     await this.validateProductListPageStaticText();
     await expect(this.page.locator(this.active_channel_list)).toHaveText(await offline_channel);
+}
+
+async validateStockMovementPopup(){
+    await this.page.locator(this.stock_movement_popup_title).first().waitFor();
+    await expect(this.page.locator(this.stock_movement_popup_title)).toHaveText('Pergerakan Stok baru');
+    await expect(this.page.locator(this.stock_movement_popup_stock_in_content)).toHaveText('Stok Masuk');
+    await expect(this.page.locator(this.stock_movement_popup_stock_in_subcontent)).toHaveText('Segala kegiatan yang menambah jumlah stok.');
+    await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toHaveText('Stok Keluar');
+    await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toHaveText('Segala kegiatan yang mengurangi jumlah stok.');
+}
+
+async accessNewStockMovementStockIn(){
+    await this.page.click(this.stock_movement_button);
+    await this.validateStockMovementPopup();
+    await this.page.click(this.stock_movement_popup_stock_in_content);
+    await this.page.click(this.stock_movement_popup_continue);
 }
 
 }
