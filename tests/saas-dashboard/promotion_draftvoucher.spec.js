@@ -891,7 +891,7 @@ test('Voucher - Fill half mandatory field then save as draft and continue create
    await promotionPage.deleteSinglePromotion(product_voucher_data);
 });
 
-test('Voucher - Create draft with empty period time then save as draft and continue create product voucher ( tags: @melaka-voucher @melaka-create-voucher-trx )', async ({page})=>
+test('Voucher - Create draft with empty period time then save as draft and continue create product voucher ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-smoke-test-serial-voucher )', async ({page})=>
 {
    // Test data
    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'-', promotion_end_time:'-', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
