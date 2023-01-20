@@ -189,6 +189,7 @@ async validateMarketplaceConnection(...marketplace){
             case 'no data':
                 await expect(this.page.locator(this.toko_online_tokopedia_icon)).not.toBeVisible();
                 await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible();
+                // await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible(); Commented until Tiktok is released on Staging
                 break;
             case 'tokopedia':
                 await expect(this.page.locator(this.toko_online_tokopedia_icon)).toBeVisible();
