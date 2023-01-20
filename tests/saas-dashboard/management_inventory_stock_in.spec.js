@@ -40,7 +40,7 @@ test('Verified user fill stock in form for pembelian only for Tokopedia & valida
     const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
-    // saas-193 saas-2289
+    // saas-193 saas-2292
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -61,7 +61,7 @@ test('Verified user fill stock in form for pembelian only for Shopee & validate 
     const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
-    // saas-193 saas-2289
+    // saas-193 saas-2292
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -82,7 +82,7 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
     const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
-    // saas-193 saas-2289
+    // saas-193 saas-2292
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -127,7 +127,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     
-    // saas-193 saas-2289
+    // saas-193 saas-2292
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -149,7 +149,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
 
-    // saas-193 saas-2289
+    // saas-193 saas-2292
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -171,7 +171,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
 
-    // saas-193 saas-2289
+    // saas-193 saas-2292
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -193,7 +193,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
 
-    // saas-193 saas-2289
+    // saas-193 saas-2292
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -207,6 +207,149 @@ test('Verified user fill stock in form for pembelian using product with variant 
     // input for all active channel product with variant 
     await managementInventoryStockInPage.stockInProductWithVariantAllChannel(...product)
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
+});
+
+test('Verified User select product for Pembelian ( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    
+    // saas-2289
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add product
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(product1);
+    // validate product added
+    await managementInventoryStockInPage.validateProductAddedToProductList(product1);
+});    
+
+test('Verified User select product again for Pembelian and verified on porduct list( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    
+    // saas-2289
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add product 1
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(product1);
+    // validate product added 1
+    await managementInventoryStockInPage.validateProductAddedToProductList(product1);
+    // add 2nd product and validate
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(product2);
+    // search on product list and validate
+    await managementInventoryStockInPage.validateProductAddedToProductList(product1, product2);
+});
+
+test('Verified User search product on product list modal success and search failed( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    
+    // saas-2289
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // validate search product not found
+    await managementInventoryStockInPage.validateSearchOnAddProductPopup(product1);
+});
+
+test('Verified User remove product through product list modal( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    
+    // saas-2289
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add the product and validate remove product from popup modal
+    await managementInventoryStockInPage.addProductAndRemoveProductFromPopup(product1, product2);
+});
+
+test('Verified User remove variant from product through product list modal( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    
+    // saas-2289
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add the product with variant and then remove the variant from modal list
+    await managementInventoryStockInPage.addProductAndRemoveVariantFromPopup();
+});
+
+test('Verified User only add 1 variant from product with variant in stockin form ( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    
+    // saas-2289
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // search product with variant, only add 1 variant
+    await managementInventoryStockInPage.addProductWithVariantOnlyOneVariant(product1, product1_variant1);
+    // validate product list, only one variant added
+    await managementInventoryStockInPage.validateProductWithOnlyOneVariantAdded(product1, product1_variant1);
 });
 
 test('Verified User cancel stock in form ( tags: @melaka-product-list )', async ({page})=>
@@ -260,3 +403,4 @@ test('Verified User trigger refresh button after fill stock in form ( tags: @mel
     // validate back to stock in initial page
     await managementInventoryStockInPage.validateStockInInitialPage();
 });
+

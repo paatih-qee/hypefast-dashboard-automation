@@ -125,6 +125,7 @@ async validateAddProductPopup(){
 }
 
 async selectAndAddProductFromPopup(...product){
+    await this.page.click(this.add_sku_master);
     await this.page.waitForTimeout(3000);
     for (let x = 0; x < product.length; x++)  {
         await this.page.fill(this.popup_add_product_keyword_search,await product[x].product_name).press('Enter');
@@ -139,6 +140,7 @@ async selectAndAddProductFromPopup(...product){
 }
 
 async selectAndAddProductWithVariantFromPopup(...product){
+    await this.page.click(this.add_sku_master);
     await this.page.waitForTimeout(3000);
     for (let x = 0; x < product.length; x++)  {
         await this.page.fill(this.popup_add_product_keyword_search,await product[x].product_name).press('Enter');
@@ -166,7 +168,6 @@ async selectAndAddProductWithVariantFromPopup(...product){
 async singleUpdateStockIn(...product){
     await this.page.waitForTimeout(3000);
     for (let x = 0; x < product.length; x++)  {
-        //let index = product_names.indexOf(await product[x].name);
         await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
         await this.page.locator(this.product_list_select_first_list).first().waitFor();
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
@@ -181,7 +182,6 @@ async singleUpdateStockIn(...product){
 async singleUpdateProductWithVariantStockIn(...product){
     await this.page.waitForTimeout(3000);
     for (let x = 0; x < product.length; x++)  {
-        //let index = product_names.indexOf(await product[x].name);
         await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
         await this.page.locator(this.product_list_select_first_list).first().waitFor();
         // click expand variant
@@ -202,6 +202,98 @@ async singleUpdateProductWithVariantStockIn(...product){
         // validate product total harga modal
         await this.page.fill(this.popup_add_product_keyword_search,'');
     }
+}
+
+async validateProductAddedToProductList(...product){
+    await this.page.waitForTimeout(3000);
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await this.page.locator(this.product_list_select_first_list).first().waitFor();
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        // validate total harga
+        await this.page.fill(this.popup_add_product_keyword_search,'').press('Enter');
+    }
+}
+
+async validateSearchOnAddProductPopup(product){
+    await this.page.click(this.add_sku_master);
+    // validate search got data
+    await this.page.fill(this.popup_add_product_keyword_search,await product.product_name).press('Enter');
+    await this.page.locator(this.popup_add_product_select_first_list).first().waitFor();
+    await this.page.click(this.page.locator(this.popup_add_product_select_first_list));
+    await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product.product_name);
+    await this.page.fill(this.popup_add_product_keyword_search,'').press('Enter');
+    // validate search got no data
+    await this.page.fill(this.popup_add_product_keyword_search,'rrrrr').press('Enter');
+    await this.page.locator(this.popup_add_product_select_first_list).first().waitFor();
+    await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText('Maaf, tidak ada hasil sesuai filter.');
+    await this.page.fill(this.popup_add_product_keyword_search,'').press('Enter');
+}
+
+async addProductAndRemoveProductFromPopup(...product){
+    await this.selectAndAddProductFromPopup(...product);
+    await this.validateProductAddedToProductList(...product);
+    // open the popup, search same product and uncheck it
+    await this.selectAndAddProductFromPopup(...product);
+    // validate no data on product list
+    await this.page.waitForTimeout(3000);
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await this.page.locator(this.product_list_select_first_list).first().waitFor();
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText('Maaf, tidak ada hasil sesuai filter.');
+        await this.page.fill(this.popup_add_product_keyword_search,'').press('Enter');
+    }
+}
+
+async addProductAndRemoveVariantFromPopup(product, product1_variant1, product1_variant2){
+    await this.selectAndAddProductWithVariantFromPopup(product);
+    await this.page.fill(this.keyword_search_field,await product.product_name).press('Enter');
+    await this.page.locator(this.product_list_select_first_list).first().waitFor();
+    // click expand variant
+    await this.page.click(this.product_list_available_variant);
+    await this.page.locator(this.product_list_variant_name).first().waitFor();
+    // validate variant selected
+    // click add product
+    await this.page.fill(this.popup_add_product_keyword_search,await product.product_name).press('Enter');
+    await this.page.locator(this.popup_add_product_select_first_list).first().waitFor();
+    await this.page.click(this.popup_add_product_available_variant);
+    await this.page.click(this.popup_add_product_select_variant+">> nth=0");
+    await this.page.click(this.page.locator(this.popup_add_product_add_sku));
+    // search product on product list
+    await this.page.fill(this.keyword_search_field,await product.product_name).press('Enter');
+    await this.page.locator(this.product_list_select_first_list).first().waitFor();
+    // click expand variant
+    await this.page.click(this.product_list_available_variant);
+    await this.page.locator(this.product_list_variant_name).first().waitFor();
+    // validate variant left  .not.isVisible();
+    await expect(this.page.locator(this.product_list_variant_name+">> nth=0")).toHaveText(await product1_variant2.variant_name);
+    await expect(this.page.locator(this.product_list_variant_sku+">> nth=0")).toHaveText(await product1_variant2.variant_sku);
+    await expect(this.page.locator(this.product_list_variant_name+">> nth=1")).not.isVisible();
+    await expect(this.page.locator(this.product_list_variant_sku+">> nth=1")).not.isVisible();
+}
+
+async addProductWithVariantOnlyOneVariant(product, product1_variant1){
+    await this.page.click(this.add_sku_master);
+    await this.page.locator(this.popup_add_product_title).first().waitFor();
+    await this.page.fill(this.popup_add_product_keyword_search,await product.product_name).press('Enter');
+    await this.page.locator(this.popup_add_product_select_first_list).first().waitFor();
+    await this.page.click(this.popup_add_product_available_variant);
+    await this.page.click(this.popup_add_product_select_variant+">> nth=0");
+    product1_variant1.variant_name = await this.page.textContent(this.popup_add_product_variant_name);
+    product1_variant1.variant_sku = await this.page.textContent(this.popup_add_product_variant_sku);
+    await this.page.click(this.page.locator(this.popup_add_product_add_sku));
+}
+
+async validateProductWithOnlyOneVariantAdded(product, product1_variant1){
+    await this.page.fill(this.keyword_search_field,await product.product_name).press('Enter');
+    await this.page.locator(this.product_list_select_first_list).first().waitFor();
+    // click expand variant
+    await this.page.click(this.product_list_available_variant);
+    await this.page.locator(this.product_list_variant_name).first().waitFor();
+    // validate variant left  .not.isVisible();
+    await expect(this.page.locator(this.product_list_variant_name)).toHaveText(await product1_variant1.variant_name);
+    await expect(this.page.locator(this.product_list_variant_sku)).toHaveText(await product1_variant1.variant_sku);
 }
 
 async saveStockIn(){
