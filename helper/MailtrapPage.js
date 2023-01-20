@@ -237,7 +237,7 @@ async openDetailsEventFromEmail(data_events){
 }
 
 async verifyExpiredConnection(marketplace, email) {
-    await this.loginToMailtrap('my inbox');
+    await this.loginToMailtrap('Dev Environment');
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
