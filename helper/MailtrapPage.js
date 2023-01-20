@@ -51,6 +51,11 @@ constructor(page) {
     this.details_events_detail_link = '[data-testid="email__text-link__detail-events"]';
     this.dev_environment_inbox = 'text="Dev Environtment"'
     this.my_inbox = '[title="My Inbox"]'
+    // Expired Connection
+    this.expired_connection_banner = '[data-testid="email__expired-connection__banner"]';
+    this.expired_connection_title = '[data-testid="email__expired-connection__title"]';
+    this.expired_connection_description = '[data-testid="email__expired-connection__description"]';
+    this.expired_connection_link = '[data-testid="email__expired-connection__link"]';
 }
 
 async loginToMailtrap(inbox) {
@@ -229,6 +234,31 @@ async addToCalendarFromEmail(){
 
 async openDetailsEventFromEmail(data_events){
     await this.page.click(this.details_events_detail_link);
+}
+
+async verifyExpiredConnection(marketplace, email) {
+    await this.loginToMailtrap('Dev Environment');
+    await this.searchEmailonInbox(email);
+    await this.page.waitForSelector(this.message_list);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+
+    // Verify connection expired e-mail
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_banner)).toBeVisible();
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_link)).toBeEnabled();
+    if (marketplace.toLowerCase() === 'tiktok') {
+        await expect(this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_title)).toHaveText('Koneksi TikTok Shop-mu Kedaluwarsa!');
+        await expect(this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_description)).toHaveText('Kamu perlu melakukan koneksi ulang dengan TikTok Shop');
+    }
+
+    // Click e-mail connection expired link
+    const [expiredCon] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_link).click()
+    ]);
+    await expiredCon.waitForLoadState();
+    await expect(expiredCon).toHaveURL(/.*\/marketplace-connections/);
+    await expiredCon.close();
 }
 
 }
