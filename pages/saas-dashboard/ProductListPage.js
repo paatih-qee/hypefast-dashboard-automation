@@ -186,9 +186,7 @@ async validateMarketplaceConnection(...marketplace){
 
     if (marketplace.length > 0) {
         for (let i = 0; i < marketplace.length; i++) {
-            console.log(marketplace[i].toLowerCase());
-            console.log(marketplace[i].name.toLowerCase());
-            switch (marketplace[i].toLowerCase()) {
+            switch (marketplace[i].toString().toLowerCase()) {
                 case 'tokopedia':
                     await expect(this.page.locator(this.toko_online_tokopedia_icon)).toBeVisible();
                     break;
