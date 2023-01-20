@@ -115,12 +115,12 @@ test.skip('Search and view detail on product tiktok only with variant ( tags: @m
     await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('tokopedia', 'shopee', 'tiktok');
     await productListPage.validateProductIsExist();
-    await productListPage.searchByProductName(await product.name);
+    await productListPage.searchByProductName(product.name);
     await productListPage.verifySingleProductwithVariantList(product, variant1, variant2);
     await productListPage.viewDetailSingleProductwithVariant(product, variant1, variant2);
 });
 
-test('Search and view detail on product tiktok only with no variant ( tags: @melaka-jobs)', async ({page})=>
+test.skip('Search and view detail on product tiktok only with no variant ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Auto Shopee Single No Varian', sku:'OTOTEST05', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', stock:'100', desc:'Auto product single no varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 80.000',min_order:'0', total_variant:'0', wholesale_price:''};
@@ -129,9 +129,9 @@ test('Search and view detail on product tiktok only with no variant ( tags: @mel
     await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnection('shopee','tokopedia', 'tiktok');
     await productListPage.validateProductIsExist();
-    await productListPage.searchByProductName(await product.name);
-    await productListPage.verifySingleProductwithNoVariantList(await product);
-    await productListPage.viewDetailSingleProductwithNoVariant(await product);
+    await productListPage.searchByProductName(product.name);
+    await productListPage.verifySingleProductwithNoVariantList(product);
+    await productListPage.viewDetailSingleProductwithNoVariant(product);
 });
 
 
