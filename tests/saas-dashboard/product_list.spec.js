@@ -107,9 +107,9 @@ test('Search and view detail on product shopee only with no variant ( tags: @mel
 test.skip('Search and view detail on product tiktok only with variant ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Iphone Case With Varian Good Condition', marketplace:'tiktok', category:'Phone & Electronics - Audio & Video - Audio & Video Accessories', desc:'Iphone Case With Varian Good Condition Desc', preorder:'', condition:'', weight:'0.1 Kg', price:'', min_order:'', stock:'', total_variant:'', wholesale_price:['']};
+    const product = {name:'Iphone Case With Varian Good Condition', marketplace:'tiktok', category:'Phone & Electronics - Audio & Video - Audio & Video Accessories', desc:'Iphone Case With Varian Good Condition Desc', preorder:'', condition:'', weight:'0.1 Kg', price:'Rp 200.000', min_order:'', stock:'200', total_variant:'2', wholesale_price:[]};
     const variant1 = {name:'Black',sku:'OTO-TIKTOK-IPHONE-VAR-RED', stock:'100', price:'Rp100.000'};
-    const variant2 = {name:'Red',sku:'OTO-TIKTOK-IPHONE-VAR-BLACK', stock:'150', price:'Rp150.000'};
+    const variant2 = {name:'Red',sku:'OTO-TIKTOK-IPHONE-VAR-BLACK', stock:'100', price:'Rp100.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
@@ -123,7 +123,7 @@ test.skip('Search and view detail on product tiktok only with variant ( tags: @m
 test.skip('Search and view detail on product tiktok only with no variant ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Auto Shopee Single No Varian', sku:'OTOTEST05', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', stock:'100', desc:'Auto product single no varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 80.000',min_order:'0', total_variant:'0', wholesale_price:''};
+    const product = {name:'Iphone Case With No Varian Good Condition', marketplace:'tiktok', category:'Phone & Electronics - Audio & Video - Audio & Video Accessories', desc:'Iphone Case With No Varian Good Condition Desc', preorder:'', condition:'', weight:'0.1 Kg', price:'Rp 100.000', min_order:'', stock:'100', total_variant:'0', wholesale_price:[]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
