@@ -73,7 +73,8 @@ async goToEventDetailsListsPage(id) {
     await this.page.goto(pageUrl);
 }
 
-async validateEventDetailsPageTitle(){
+async validateEventDetailsPageTitle(newPage){
+    this.page = newPage === 'Guest' ? this.page : newPage
     await expect(this.page.locator(this.link_back_to_webinar)).toBeVisible();
     // await expect(this.page.locator(this.detail_event_page_title)).toBeVisible(); https://hypefast-it.atlassian.net/browse/SAAS-1688
 }
@@ -82,17 +83,19 @@ async validateEventDetailsAsGuest(data_events){
     // validate header
     await this.header.validateHeader();
     // validate as non participant
-    await this.validateEventDetailsAsNonParticipant(data_events);
+    await this.validateEventDetailsAsNonParticipant('Guest', data_events);
 }
 
-async validateEventDetailsAsLoginUserNonParticipant(data_events){
+async validateEventDetailsAsLoginUserNonParticipant(newPage, data_events){
+    this.page = newPage === 'Guest' ? this.page : newPage
     // validate header
     // await this.header.validateNoHeader(); https://hypefast-it.atlassian.net/browse/SAAS-1688
     // validate as non participant
-    await this.validateEventDetailsAsNonParticipant(data_events);
+    await this.validateEventDetailsAsNonParticipant(newPage, data_events);
 }
 
-async validateEventDetailsAsNonParticipant(data_events){
+async validateEventDetailsAsNonParticipant(newPage, data_events){
+    this.page = newPage === 'Guest' ? this.page : newPage
     // setup date format
     var start_time = dateFormater.formatTime(data_events.start_time);
     var end_time = dateFormater.formatTime(data_events.end_time);
@@ -119,14 +122,15 @@ async validateEventDetailsAsNonParticipant(data_events){
     await expect(this.page.locator(this.details_events_share_via_email_button)).toBeEnabled();
 }
 
-async validateEventDetailsAsParticipant(data_events){
+async validateEventDetailsAsParticipant(newPage, data_events){
+    this.page = newPage === 'Guest' ? this.page : newPage
     // setup date format
     var start_time = dateFormater.formatTime(data_events.start_time);
     var end_time = dateFormater.formatTime(data_events.end_time);
     var date = dateFormater.formatDate(data_events.start_time);
     var time = start_time + ' - ' + end_time;
     // validate header and page title
-    await this.validateEventDetailsPageTitle();
+    await this.validateEventDetailsPageTitle(newPage);
     // validate event details
     await expect(this.page.locator(this.details_events_banner_img)).toBeVisible();
     await expect(this.page.locator(this.details_events_gratis_labels)).toHaveText('GRATIS');
@@ -144,7 +148,8 @@ async validateEventDetailsAsParticipant(data_events){
     await expect(this.page.locator(this.details_events_share_via_email_button)).toBeEnabled();
 }
 
-async validateSuccessParticipatePopupAndSeeDetails(){
+async validateSuccessParticipatePopupAndSeeDetails(newPage){
+    this.page = newPage === 'Guest' ? this.page : newPage
     await this.page.waitForSelector(this.popup_success_participate_title);
     const title = 'Pendaftaran webinar berhasil!';
     const content = 'Selamat! Kamu telah terdaftar sebagai peserta. Informasi webinar telah kami kirim ke alamat email Kamu.';
@@ -153,41 +158,47 @@ async validateSuccessParticipatePopupAndSeeDetails(){
     await expect(this.page.locator(this.popup_success_participate_see_details_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_success_participate_close_icon)).toBeVisible();
     // click see details
-    await this.clickSeeDetailsAsParticipant();
+    await this.clickSeeDetailsAsParticipant(newPage);
 }
 
-async clickDaftarWebinar(){
+async clickDaftarWebinar(newPage){
+    this.page = newPage === 'Guest' ? this.page : newPage
     await this.page.waitForSelector(this.details_events_daftar_webinar_button);
     await this.page.click(this.details_events_daftar_webinar_button);
 }
 
-async clickSeeDetailsAsParticipant(){
+async clickSeeDetailsAsParticipant(newPage){
+    this.page = newPage === 'Guest' ? this.page : newPage
     await this.page.click(this.popup_success_participate_see_details_button);
 }
 
-async clickShareViaWhatsapp(){
-    const [newPage] = await Promise.all([
+async clickShareViaWhatsapp(newPage){
+    this.page = newPage === 'Guest' ? this.page : newPage;
+    const [newTab] = await Promise.all([
         this.page.waitForEvent('popup'),
         await this.page.click(this.details_events_share_via_whatsapp_button)
     ]);
-    const url = await newPage.url();
+    const url = await newTab.url();
     expect(url).toContain("https://api.whatsapp.com/send/?text=Yuk%2C+gabung+ke+webinar+menarik+dari+Melaka.App");
 }
 
-async clickShareViaEmail(){
+async clickShareViaEmail(newPage){
+    this.page = newPage === 'Guest' ? this.page : newPage;
     await this.page.click(this.details_events_share_via_email_button);
 }
 
-async clickAddToCalendar(){
-    const [newPage] = await Promise.all([
+async clickAddToCalendar(newPage){
+    this.page = newPage === 'Guest' ? this.page : newPage;
+    const [newTab] = await Promise.all([
         this.page.waitForEvent('popup'),
         await this.page.click(this.details_events_add_to_calendar_button)
     ]);
-    const url = await newPage.url();
+    const url = await newTab.url();
     expect(url).toContain("https://accounts.google.com/");
 }
 
-async validateSnackbarSuccessParticipating(){
+async validateSnackbarSuccessParticipating(newPage){
+    this.page = newPage === 'Guest' ? this.page : newPage
     await this.page.waitForTimeout(5000);
     await this.page.waitForSelector(this.success_participate_snackbar);
     await expect(this.page.locator(this.success_participate_snackbar)).toHaveText('Hore! Pendaftaran ke Webinar ini berhasil.');

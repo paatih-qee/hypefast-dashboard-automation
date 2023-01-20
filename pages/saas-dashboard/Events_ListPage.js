@@ -44,7 +44,9 @@ async validateEventListPageAsGuest(){
     await this.header.validateHeader();
 }
 
-async validateOngoingEventsList(data_events){
+async validateOngoingEventsList(newPage, data_events){
+    this.page = newPage !== 'Guest' ? newPage : this.page
+
     var total_events = data_events.length;
     for (let i = 0; i < total_events; i++) {
         var date = dateFormater.formatDate(data_events[i].start_time);
@@ -58,25 +60,26 @@ async validateOngoingEventsList(data_events){
         await expect(this.page.locator(this.events_see_details_button).nth(i)).toBeVisible();
     }
 }
-async validateNoOngoingEventsListAsGuest(){
+
+async validateNoOngoingEventsList(newPage){
+    this.page = newPage === 'Guest' ? this.page : newPage
     await expect(this.page.locator(this.no_event_list_title)).toHaveText('Tidak ada event');
     await expect(this.page.locator(this.no_event_list_subtitle)).toHaveText('Silakan kembali lagi nanti.');
 }
 
-async validateNoOngoingEventsList(newPage){
-    this.page = newPage;
-    await expect(newPage.locator(this.no_event_list_title)).toHaveText('Tidak ada event');
-    await expect(newPage.locator(this.no_event_list_subtitle)).toHaveText('Silakan kembali lagi nanti.');
-}
+async clickLihatWebinar(newPage, events_title){
+    this.page = newPage === 'Guest' ? this.page : newPage
 
-async clickLihatWebinar(events_title){
-    var events_list = await this.getEventsList();
+    var events_list = await this.getEventsList(newPage);
     var index = events_list.indexOf(await events_title);
     index = index - 1
+    await this.page.waitForTimeout(2000);
     await this.page.click(this.events_see_details_button+">> nth="+index.toString());
 }
 
-async getEventsList(){
+async getEventsList(newPage){
+    this.page = newPage === 'Guest' ? this.page : newPage
+
     var events_list = [];
     await this.page.locator(this.events_title).first().waitFor();
     var total_list = await this.page.locator(this.events_title).count();
