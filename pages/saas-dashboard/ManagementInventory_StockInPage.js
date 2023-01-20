@@ -68,6 +68,29 @@ constructor(page) {
     this.popup_save_stock_in_close = '[data-testid="popup-save-stock-in__icon__close]';
     this.popup_save_stock_in_cancel = '[data-testid="popup-save-stock-in__button__cancel]';
     this.popup_save_stock_in_save = '[data-testid="popup-save-stock-in__button__save]';
+    // cancel popup
+    this.popup_cancel_stock_in_title = '[data-testid="popup-cancel-stock-in__text__title]';
+    this.popup_cancel_stock_in_close = '[data-testid="popup-cancel-stock-in__icon__close]';
+    this.popup_cancel_stock_in_cancel = '[data-testid="popup-cancel-stock-in__button__cancel]';
+    this.popup_cancel_stock_in_continue = '[data-testid="popup-cancel-stock-in__button__continue]';
+}
+
+async clickBackButton(){
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
+    await this.page.click(this.cancel_button);
+}
+
+async clickCancelButton(){
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Batalkan');
+    await this.page.click(this.cancel_button);
+    await this.page.locator(this.popup_cancel_stock_in_title).first().waitFor();
+    await expect(this.page.locator(this.popup_cancel_stock_in_title)).toHaveText('yakin batalkan perubahan?');
+    await this.page.click(this.popup_cancel_stock_in_continue);
+}
+
+async refreshStockInPage(){
+    await this.page.reload();
+    await this.page.locator(this.stock_in_title).first().waitFor();
 }
 
 async validateStockInInitialPage(){
@@ -172,7 +195,6 @@ async singleUpdateProductWithVariantStockIn(...product){
             await this.page.fill(this.product_list_variant_modal_price, '100000');
             // validate variant total modal tot stok in x mod price
         }
-
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
         await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
         // validate product jumlah stok masuk
@@ -183,6 +205,7 @@ async singleUpdateProductWithVariantStockIn(...product){
 }
 
 async saveStockIn(){
+    await this.page.click(this.save_button);
     await this.page.locator(this.popup_save_stock_in_title).first().waitFor();
     await expect(this.page.locator(this.popup_save_stock_in_title)).toHaveText('Simpan pergerakan stok baru?');
     await this.page.click(this.popup_save_stock_in_save);
