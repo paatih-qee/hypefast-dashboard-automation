@@ -97,7 +97,7 @@ test.skip('Search and view detail on grouped product shopee, tokopedia and tikto
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnection('shopee','tokopedia','tiktok');
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await tiktok_product.name);
     await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product, tiktok_product);
