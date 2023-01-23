@@ -26,6 +26,7 @@ constructor(page) {
     this.toko_online_tersinkronisasi_text = '[data-testid="product-list__text__online-shop-syncronized"]';
     this.toko_online_shopee_icon = '[data-testid="product-list__icon__shopee"]';
     this.toko_online_tokopedia_icon = '[data-testid="product-list__icon__tokopedia"]';
+    this.toko_online_tiktok_icon = '[data-testid="product-list__icon__tiktok"]';
     this.terakir_sinkronisasi_date = '[data-testid="product-list__text__last-sync-date"]';
     this.update_sync_product_data_link = '[data-testid="product-list__button__update-sync-product-data"]';
     this.searchbox_field = '[data-testid="product-list__field__search"]';
@@ -180,21 +181,41 @@ async validateProductIsExist(){
     await expect(parseInt(total_product)).toBeGreaterThan(0);
 }
 
-async validateMarketplaceConnection(...marketplace){
+async validateMarketplaceConnected(...marketplace) {
     await this.verifyProductListPage();
 
-    if (marketplace.length == 2){
-        await expect(this.page.locator(this.toko_online_shopee_icon)).toBeVisible();
-        await expect(this.page.locator(this.toko_online_tokopedia_icon)).toBeVisible();
-    } else if (marketplace == 'shopee'){
-        await expect(this.page.locator(this.toko_online_shopee_icon)).toBeVisible();
-        await expect(this.page.locator(this.toko_online_tokopedia_icon)).not.toBeVisible();
-    } else if (marketplace == 'tokopedia'){
-        await expect(this.page.locator(this.toko_online_tokopedia_icon)).toBeVisible();
-        await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible();
-    } else if (marketplace == 'no data'){
-        await expect(this.page.locator(this.toko_online_tokopedia_icon)).not.toBeVisible();
-        await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible();
+    for (let i = 0; i < marketplace.length; i++) {
+        switch (marketplace[i].toString().toLowerCase()) {
+            case 'tokopedia':
+                await expect(this.page.locator(this.toko_online_tokopedia_icon)).toBeVisible();
+                break;
+            case 'shopee':
+                await expect(this.page.locator(this.toko_online_shopee_icon)).toBeVisible();
+                break;
+            case 'tiktok':
+                await expect(this.page.locator(this.toko_online_tiktok_icon)).toBeVisible();
+                break;
+            default:
+                throw Error('On validateMarketplaceConnected, please input : tokopedia, shopee, or tiktok');
+        }
+    }
+}
+
+async validateMarketplaceUnconnected(...marketplace) {
+    for (let i = 0; i < marketplace.length; i++) {
+        switch (marketplace[i].toString().toLowerCase()) {
+            case 'tokopedia':
+                await expect(this.page.locator(this.toko_online_tokopedia_icon)).not.toBeVisible();
+                break;
+            case 'shopee':
+                await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible();
+                break;
+            case 'tiktok':
+                await expect(this.page.locator(this.toko_online_tiktok_icon)).not.toBeVisible();
+                break;
+            default:
+                throw Error('On validateMarketplaceConnected, please input : tokopedia, shopee, or tiktok');
+        }
     }
 }
 
