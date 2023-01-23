@@ -184,25 +184,51 @@ async validateProductIsExist(){
 async validateMarketplaceConnection(...marketplace){
     await this.verifyProductListPage();
 
-    for (let i = 0; i < marketplace.length; i++) {
-        switch (marketplace[i].toString().toLowerCase()) {
+    if (marketplace.length === 1) {
+        switch (marketplace.toString().toLowerCase()) {
             case 'no data':
                 await expect(this.page.locator(this.toko_online_tokopedia_icon)).not.toBeVisible();
                 await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible();
-                // await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible(); Commented until Tiktok is released on Staging
+                await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible();
                 break;
             case 'tokopedia':
                 await expect(this.page.locator(this.toko_online_tokopedia_icon)).toBeVisible();
+                await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible();
+                await expect(this.page.locator(this.toko_online_tiktok_icon)).not.toBeVisible();
                 break;
             case 'shopee':
                 await expect(this.page.locator(this.toko_online_shopee_icon)).toBeVisible();
+                await expect(this.page.locator(this.toko_online_tokopedia_icon)).not.toBeVisible();
+                await expect(this.page.locator(this.toko_online_tiktok_icon)).not.toBeVisible();
                 break;
             case 'tiktok':
                 await expect(this.page.locator(this.toko_online_tiktok_icon)).toBeVisible();
+                await expect(this.page.locator(this.toko_online_tokopedia_icon)).not.toBeVisible();
+                await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible();
                 break;
             default:
                 throw Error('On validateMarketplaceConnection, please input : no data, tokopedia, shopee, or tiktok');
         }
+    } else if (marketplace.length === 2) {
+        for (let i = 0; i < marketplace.length; i++) {
+            switch (marketplace[i].toString().toLowerCase()) {
+                case 'tokopedia':
+                    await expect(this.page.locator(this.toko_online_tokopedia_icon)).toBeVisible();
+                    break;
+                case 'shopee':
+                    await expect(this.page.locator(this.toko_online_shopee_icon)).toBeVisible();
+                    break;
+                case 'tiktok':
+                    await expect(this.page.locator(this.toko_online_tiktok_icon)).toBeVisible();
+                    break;
+                default:
+                    throw Error('On validateMarketplaceConnection, please input : tokopedia, shopee, or tiktok');
+            }
+        }
+    } else {
+        await expect(this.page.locator(this.toko_online_tokopedia_icon)).toBeVisible();
+        await expect(this.page.locator(this.toko_online_shopee_icon)).toBeVisible();
+        await expect(this.page.locator(this.toko_online_shopee_icon)).toBeVisible();
     }
 }
 
