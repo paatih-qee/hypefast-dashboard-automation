@@ -11,6 +11,7 @@ constructor(page) {
     this.hamburger_menu = '[data-testid="landing__icon__hamburger-menu"]';
     this.home_txt_link = '[data-testid="landing__menu__home"]:visible';
     this.edukasi_drop_list = '[data-testid="landing__menu__education"]:visible';
+    this.selling_ideas_link = '[data-testid="landing__menu__selling-ideas"]:visible';
     this.masuk_btn = '[data-testid="landing__button__login"]:visible';
     this.daftar_sekarang_btn = '[data-testid="landing-header__button__sign-up"]:visible';
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
@@ -22,6 +23,11 @@ constructor(page) {
     this.banner_slide_first_dot = '[data-testid="landing__dot__banner_0"]';
     this.banner_slide_second_dot = '[data-testid="landing__dot__banner_1"]';
     this.banner_slide_third_dot = '[data-testid="landing__dot__banner_2"]';
+    // -- Banner Selling Idea Tools
+    this.search_selling_idea_banner_title = '[data-testid="landing-banner__text__selling-ideas__title"]';
+    this.search_selling_idea_banner_content = '[data-testid="landing-banner__text__selling-ideas__content"]';
+    this.search_selling_idea_banner_image = '[data-testid="landing-banner__image__selling-ideas"]';
+    this.search_selling_idea_banner_btn = '[data-testid="landing-banner__button__selling-ideas"]';
     // Body - Feature list
     this.pelajari_lebih_lanjut_btn = '[data-testid="landing_section-banner__button__learn-more"]';
     this.manajemen_promosi_txt_link = '[data-testid="landing__text-link__management-promotion"]';
