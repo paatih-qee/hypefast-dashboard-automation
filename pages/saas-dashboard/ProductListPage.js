@@ -181,7 +181,7 @@ async validateProductIsExist(){
     await expect(parseInt(total_product)).toBeGreaterThan(0);
 }
 
-async validateMarketplaceConnectionVisible(...marketplace) {
+async validateMarketplaceConnected(...marketplace) {
     await this.verifyProductListPage();
 
     for (let i = 0; i < marketplace.length; i++) {
@@ -196,12 +196,12 @@ async validateMarketplaceConnectionVisible(...marketplace) {
                 await expect(this.page.locator(this.toko_online_tiktok_icon)).toBeVisible();
                 break;
             default:
-                throw Error('On validateMarketplaceConnectionVisible, please input : tokopedia, shopee, or tiktok');
+                throw Error('On validateMarketplaceConnected, please input : tokopedia, shopee, or tiktok');
         }
     }
 }
 
-async validateMarketplaceConnectionNotVisible(...marketplace) {
+async validateMarketplaceUnconnected(...marketplace) {
     for (let i = 0; i < marketplace.length; i++) {
         switch (marketplace[i].toString().toLowerCase()) {
             case 'tokopedia':
@@ -214,7 +214,7 @@ async validateMarketplaceConnectionNotVisible(...marketplace) {
                 await expect(this.page.locator(this.toko_online_tiktok_icon)).not.toBeVisible();
                 break;
             default:
-                throw Error('On validateMarketplaceConnectionVisible, please input : tokopedia, shopee, or tiktok');
+                throw Error('On validateMarketplaceConnected, please input : tokopedia, shopee, or tiktok');
         }
     }
 }
