@@ -222,7 +222,7 @@ test('Filter by marketplace when no marketplace connected ( tags: @melaka-invent
     await productListPage.validateNoMarketplaceConnection();
 });
 
-test.skip('Search and Filter by marketplace when already connected to shopee only ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel)', async ({page})=>
+test('Search and Filter by marketplace when already connected to shopee only ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel)', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const tokped_single_product = {name:'Auto Tokped Single With Varian', sku:'', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', stock:'200', desc:'Product Automation Tokped Only With Variant', preorder:'Ya', condition:'Baru', weight:'0.2 Kg', price:'Rp 80.000',min_order:'1', wholesale_price:[]};
@@ -333,7 +333,7 @@ test('Validate last sync notification on Promotion List less than 1 hour ago ( t
     await promotionPage.validateLastSyncLessThanOneHourAgo();
 });
 
-test.skip('Sync product data when already connected to shopee ( tags: @melaka-inventory @melaka-parallel)', async ({page})=>
+test('Sync product data when already connected to shopee ( tags: @melaka-inventory @melaka-parallel)', async ({page})=>
 {
     test.slow();
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
