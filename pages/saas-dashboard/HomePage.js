@@ -25,6 +25,7 @@ constructor(page) {
     this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
     this.my_order_menu = '[data-testid="home__menu__my-order"]:visible'
+    this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
