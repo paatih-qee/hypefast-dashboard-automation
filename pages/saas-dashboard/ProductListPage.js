@@ -202,8 +202,6 @@ async validateMarketplaceConnectionVisible(...marketplace) {
 }
 
 async validateMarketplaceConnectionNotVisible(...marketplace) {
-    await this.verifyProductListPage();
-
     for (let i = 0; i < marketplace.length; i++) {
         switch (marketplace[i].toString().toLowerCase()) {
             case 'tokopedia':
