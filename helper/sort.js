@@ -1,3 +1,4 @@
+// Helper library for sort function of ascending and descending
 function sort(array, options) {
     if (options.toLowerCase() === 'ascending') {
         array.sort(function (a, b) { return a - b });
