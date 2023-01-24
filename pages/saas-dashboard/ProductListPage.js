@@ -1,5 +1,5 @@
 const { expect } = require("@playwright/test");
-const { sort } = require('../../helper/sort');
+const { getValueFromSort }  = require('../../helper/sort');
 
 class ProductListPage {
 
@@ -475,11 +475,9 @@ async #verifyGroupedProductDetailAndTotalStock(...marketplace_product) {
 
     // #region Verify if Grouped Product Stock should equal with Biggest Marketplace Product Stock
 
-    // First, sort stock from biggest to smallest (descending)
-    // Then get the first one (array 0) as the biggest
+    // Get value of biggest stock from descending (biggest to smallest) sort
     let biggestStock;
-    biggestStock = sort(arrayStock, 'descending');
-    biggestStock = biggestStock[0];
+    biggestStock = getValueFromSort(arrayStock, 'descending');
 
     // Second, verify if Grouped Product Stock should equal with Biggest Marketplace Product Stock
     let stock = await this.page.textContent(this.grouped_product_stock);

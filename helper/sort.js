@@ -10,5 +10,9 @@ function sort(array, options) {
     return array;
 }
 
-module.exports = {sort}
+function getValueFromSort(array, options) {
+    return sort(array, options)[0];
+}
+
+module.exports = {sort, getValueFromSort}
 
