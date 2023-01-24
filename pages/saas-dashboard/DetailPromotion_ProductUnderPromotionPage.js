@@ -141,7 +141,7 @@ async verifyDetailProdukDalamPromosiVoucherProductOrDiscount(total_product) {
     await expect(this.page.locator(this.total_product_text)).toContainText("Total Produk: " + total_product);
 }
 
-async verifyProductInVoucherList(products) {
+async verifyProductInVoucherList(...products) {
     // Open tab produk dalam promosi
     await this.clickTabProdukDalamPromosi();
     // verify detail produk dalam promosi page
@@ -152,14 +152,16 @@ async verifyProductInVoucherList(products) {
     let product_names = await this.getProductNameInList();
     // verify products
     for (let x = 0; x < products.length; x++)  {
-        let index = product_names.indexOf(await products[x].promotion_name);
-        console.log(index)
-        console.log(await products[x].promotion_name)
-        let total_varian = await products[x].product_variant;
-        await expect(this.page.locator(this.product_nama_txt).nth(index)).toContainText(await products[x].product_name);
-        await expect(this.page.locator(this.product_sku_id_txt).nth(index)).toContainText(await products[x].product_sku);
-        await expect(this.page.locator(this.product_harga_awal_txt).nth(index)).toContainText(await products[x].product_price);
-        await expect(this.page.locator(this.product_stok_sku_txt).nth(index)).toContainText(await products[x].product_stock);
+        let index = product_names.indexOf(await products[x].product_name);
+        // Custom string product price
+        const product_price_original = await products[x].product_price
+        const split_product_price_original = product_price_original.split("-");
+        const product_price = parseFloat(split_product_price_original[0].replace(/[Rp .]/g, ''))+' - '+parseFloat(split_product_price_original[0].replace(/[Rp .]/g, ''))
+        // Assert data product
+        await expect(this.page.locator(this.product_nama_txt).nth(index)).toHaveText(await products[x].product_name);
+        await expect(this.page.locator(this.product_sku_id_txt).nth(index)).toHaveText(await products[x].product_sku.replace('SKU:',''));
+        await expect(this.page.locator(this.product_harga_awal_txt).nth(index)).toHaveText(product_price);
+        await expect(this.page.locator(this.product_stok_sku_txt).nth(index)).toHaveText(await products[x].product_stock);
     }
 }
 
