@@ -250,18 +250,30 @@ async searchByProductName(product_name){
 }
 
 async filterByMarketplace(marketplace){
-    // select marketplaces filter
+    // Select marketplaces filter
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.toko_online_semua_dropdown_list);
-    if (marketplace == 'semua'){
-        await this.page.click(this.toko_online_semua_dropdown_list);
-    } else if (marketplace == 'shopee'){
-        await this.page.click(this.toko_online_tokopedia_dropdown_list);
-    } else if (marketplace == 'tokopedia'){
-        await this.page.click(this.toko_online_shopee_dropdown_list);
-    } else {
-        console.error('your keyword is invalid, please input "shopee", "tokopedia" or "semua"')
+
+    switch (marketplace.toLowerCase()) {
+        case 'semua':
+            await this.page.click(this.toko_online_semua_dropdown_list);
+            break;
+        case 'shopee':
+            await this.page.click(this.toko_online_tokopedia_dropdown_list);
+            await this.page.click(this.toko_online_tiktok_dropdown_list);
+            break;
+        case 'tokopedia':
+            await this.page.click(this.toko_online_shopee_dropdown_list);
+            await this.page.click(this.toko_online_tiktok_dropdown_list);
+            break;
+        case 'tiktok':
+            await this.page.click(this.toko_online_tokopedia_dropdown_list);
+            await this.page.click(this.toko_online_tiktok_dropdown_list);
+            break;
+        default:
+            throw Error('Your keyword is invalid, please input : semua, shopee, tokopedia or tiktok')
     }
+
     // click apply button
     await this.page.click(this.terapkan_button);
 }
