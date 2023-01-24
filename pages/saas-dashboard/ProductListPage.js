@@ -545,15 +545,7 @@ async viewDetailSingleProductwithNoVariant(product){
     await this.page.click(this.popup_detail_back_button);
 }
 async viewDetailGroupedProductwithVariant(product, ...variants){
-    // click view details
-    if (product.marketplace == 'shopee'){
-        await this.page.click(this.grouped_product_shopee_see_detail_button);
-    } else if (product.marketplace == 'tokopedia'){
-        await this.page.click(this.grouped_product_tokped_see_detail_button);
-    } else {
-        console.error('marketplace tidak dikenali')
-    }
-
+    // Click view details of Product Variant
     switch (product.marketplace.toLowerCase()) {
         case 'shopee':
             await this.page.click(this.grouped_product_shopee_see_detail_button);
@@ -562,13 +554,16 @@ async viewDetailGroupedProductwithVariant(product, ...variants){
             await this.page.click(this.grouped_product_tokped_see_detail_button);
             break;
         case 'tiktok':
-            await this.page.click(this.grouped_product_tik_see_detail_button);
-
+            await this.page.click(this.grouped_product_tiktok_see_detail_button);
+            break;
+        default:
+            throw Error('Product marketplace to use is only : shopee, tokopedia, or tiktok');
     }
     await this.page.waitForTimeout(3000);
     await this.verifyDetailProductInfo(product);
     await this.verifyDetailProductVariant(variants);
-    // click back to product list / close popup
+
+    // Click back to Product List / Close Popup
     await this.page.click(this.popup_detail_back_button);
 }
 async viewDetailGroupedProductwithNoVariant(product){
