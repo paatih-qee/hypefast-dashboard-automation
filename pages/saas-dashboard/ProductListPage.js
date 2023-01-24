@@ -4,7 +4,7 @@ const { getValueFromSort }  = require('../../helper/sort');
 class ProductListPage {
 
     // Declare these private variables for Marketplaces Product Total Variant
-    #marketplace; #marketplaceTotalVariant; #shopeeTotalVariant; #tokopediaTotalVariant; #tiktokTotalVariant;
+    #marketplaceTotalVariant; #shopeeTotalVariant; #tokopediaTotalVariant; #tiktokTotalVariant;
 
     constructor(page) {
     this.page = page;
