@@ -104,6 +104,16 @@ constructor(page) {
     this.grouped_product_tokped_varian_sku = '[data-testid="product-list__text__grouped-product-tokopedia-sku"]';
     this.grouped_product_tokped_varian_price = '[data-testid="product-list__text__grouped-product-tokopedia-price"]';
     this.grouped_product_tokped_varian_stock = '[data-testid="product-list__text__grouped-product-tokopedia-stock"]';
+    // tiktok grouped product variant
+    this.grouped_product_tiktok_marketplace_name = '[data-testid="product-list__text__grouped-product-tiktok-marketplace"]';
+    this.grouped_product_tiktok_total_variant = '[data-testid="product-list__text__grouped-product-tiktok-total-variant"]';
+    this.grouped_product_tiktok_total_stock = '[data-testid="product-list__text__grouped-product-tiktok-total-stock"]';
+    this.grouped_product_tiktok_see_detail_button = '[data-testid="product-list__button__grouped-product-tiktok-see-details"]';
+    this.grouped_product_tiktok_varian_name = '[data-testid="product-list__text__grouped-product-tiktok-name"]';
+    this.grouped_product_tiktok_varian_sku = '[data-testid="product-list__text__grouped-product-tiktok-sku"]';
+    this.grouped_product_tiktok_varian_price = '[data-testid="product-list__text__grouped-product-tiktok-price"]';
+    this.grouped_product_tiktok_varian_stock = '[data-testid="product-list__text__grouped-product-tiktok-stock"]';
+
     // when seacrh and no data found
     this.search_filter_not_found_title = '[data-testid="product-list__text__product-not-found__title"]';
     // this.search_filter_not_found_title = 'text=Maaf, tidak ada hasil sesuai filter.';
@@ -542,6 +552,18 @@ async viewDetailGroupedProductwithVariant(product, ...variants){
         await this.page.click(this.grouped_product_tokped_see_detail_button);
     } else {
         console.error('marketplace tidak dikenali')
+    }
+
+    switch (product.marketplace.toLowerCase()) {
+        case 'shopee':
+            await this.page.click(this.grouped_product_shopee_see_detail_button);
+            break;
+        case 'tokopedia':
+            await this.page.click(this.grouped_product_tokped_see_detail_button);
+            break;
+        case 'tiktok':
+            await this.page.click(this.grouped_product_tik_see_detail_button);
+
     }
     await this.page.waitForTimeout(3000);
     await this.verifyDetailProductInfo(product);
