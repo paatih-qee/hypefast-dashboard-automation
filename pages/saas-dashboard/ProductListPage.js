@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const { sort } = require('../../helper/sort');
 
 class ProductListPage {
 
@@ -414,47 +415,67 @@ async verifyGroupedProductwithNoVariantList(shopee_product, tokopedia_product){
     await this.verifyGroupedProductCardTokopedia(tokopedia_product);
 }
 
-async verifyGroupedProductwithVariantList(shopee_product, tokopedia_product, tiktok_product){
-    let total_stock = (shopee_product.stock > tokopedia_product.stock) ? shopee_product.stock : tokopedia_product.stock
+async #verifyGroupedProductDetailAndTotalStockAndVariant(...marketplace_product) {
+    let arrayStock = [];
+    let marketplaceTotalVariant, shopeeTotalVariant, tokopediaTotalVariant, tiktokTotalVariant;
+    for (let i = 0; i < marketplace_product[0].length; i++) {
+        switch (marketplace_product[0][i].marketplace.toLowerCase()) {
+            case 'shopee':
+                await expect(this.page.locator(this.grouped_product_shopee_name)).toHaveText(await marketplace_product[0][i].name);
+                await expect(this.page.locator(this.grouped_product_shopee_sku)).toHaveText(await marketplace_product[0][i].sku);
+                await expect(this.page.locator(this.grouped_product_shopee_category)).toHaveText(await marketplace_product[0][i].category);
+                await expect(this.page.locator(this.grouped_product_shopee_label_total_variant)).toHaveText(await marketplace_product[0][i].total_variant + ' variasi');
+                shopeeTotalVariant = parseInt(await marketplace_product[0][i].total_variant);
+                break;
+            case 'tokopedia':
+                await expect(this.page.locator(this.grouped_product_tokped_name)).toHaveText(await marketplace_product[0][i].name);
+                await expect(this.page.locator(this.grouped_product_tokped_sku)).toHaveText(await marketplace_product[0][i].sku);
+                await expect(this.page.locator(this.grouped_product_tokped_category)).toHaveText(await marketplace_product[0][i].category);
+                await expect(this.page.locator(this.grouped_product_tokped_label_total_variant)).toHaveText(await marketplace_product[0][i].total_variant + ' variasi');
+                tokopediaTotalVariant = parseInt(await marketplace_product[0][i].total_variant);
+                break;
+            case 'tiktok':
+                await expect(this.page.locator(this.grouped_product_tiktok_name)).toHaveText(await marketplace_product[0][i].name);
+                await expect(this.page.locator(this.grouped_product_tiktok_sku)).toHaveText(await marketplace_product[0][i].sku);
+                await expect(this.page.locator(this.grouped_product_tiktok_category)).toHaveText(await marketplace_product[0][i].category);
+                await expect(this.page.locator(this.grouped_product_tiktok_label_total_variant)).toHaveText(await marketplace_product[0][i].total_variant + ' variasi');
+                tiktokTotalVariant = parseInt(await marketplace_product[0][i].total_variant);
+                break;
+        }
+
+        // Input the marketplaces product stock to array
+        // For checking if Grouped Product Stock should equal with Biggest Marketplace Product Stock
+        arrayStock.push(marketplace_product[0][i].stock);
+    }
+
+    // #region Verify if Grouped Product Stock should equal with Biggest Marketplace Product Stock
+
+    // First, sort stock from biggest to smallest (descending)
+    // Then get the first one (array 0) as the biggest
+    let biggestStock;
+    biggestStock = sort(arrayStock, 'descending');
+    biggestStock = biggestStock[0];
+
+    // Second, verify if Grouped Product Stock should equal with Biggest Marketplace Product Stock
     let stock = await this.page.textContent(this.grouped_product_stock);
-    await this.page.waitForTimeout(3000);
-    // verify grouped card
-    await expect(this.page.locator(this.grouped_product_shopee_name)).toHaveText(await shopee_product.name);
-    await expect(this.page.locator(this.grouped_product_shopee_sku)).toHaveText(await shopee_product.sku);
-    await expect(this.page.locator(this.grouped_product_shopee_category)).toHaveText(await shopee_product.category);
-    await expect(this.page.locator(this.grouped_product_shopee_label_total_variant)).toHaveText(await shopee_product.total_variant + ' variasi');
-    await expect(this.page.locator(this.grouped_product_tokped_name)).toHaveText(await tokopedia_product.name);
-    await expect(this.page.locator(this.grouped_product_tokped_sku)).toHaveText(await tokopedia_product.sku);
-    await expect(this.page.locator(this.grouped_product_tokped_category)).toHaveText(await tokopedia_product.category);
-    await expect(this.page.locator(this.grouped_product_tokped_label_total_variant)).toHaveText(await tokopedia_product.total_variant + ' variasi');
-    await expect(stock).toEqual(total_stock);
-    await expect(this.page.locator(this.grouped_product_varian_expand_bar)).toBeVisible();
-    let total_item = parseInt(await shopee_product.total_variant) + parseInt(await tokopedia_product.total_variant)
-    await expect(this.page.locator(this.grouped_product_varian_expand_bar_text)).toHaveText(total_item.toString() + ' item')
-    // verify expand grouped card
-    await this.page.click(this.grouped_product_varian_expand_bar);
-    // --- verify variant is in another function --- //
+    await expect(stock).toEqual(biggestStock);
+
+    // #endregion
+
+    // #region Verify for total item variant
+    marketplaceTotalVariant = shopeeTotalVariant + tokopediaTotalVariant; // + tiktokTotalVariant will be added later after Tiktok is released on Staging
+    await expect(this.page.locator(this.grouped_product_varian_expand_bar_text)).toHaveText(marketplaceTotalVariant.toString() + ' item')
+    // #endregion
 }
 
-async verifyGroupedProductwithVariantList(shopee_product, tokopedia_product, tiktok_product){
-    let total_stock = (shopee_product.stock > tokopedia_product.stock) ? shopee_product.stock : tokopedia_product.stock
-    let stock = await this.page.textContent(this.grouped_product_stock);
+async verifyGroupedProductwithVariantList(...marketplace_product) {
     await this.page.waitForTimeout(3000);
-    // verify grouped card
-    await expect(this.page.locator(this.grouped_product_shopee_name)).toHaveText(await shopee_product.name);
-    await expect(this.page.locator(this.grouped_product_shopee_sku)).toHaveText(await shopee_product.sku);
-    await expect(this.page.locator(this.grouped_product_shopee_category)).toHaveText(await shopee_product.category);
-    await expect(this.page.locator(this.grouped_product_shopee_label_total_variant)).toHaveText(await shopee_product.total_variant + ' variasi');
-    await expect(this.page.locator(this.grouped_product_tokped_name)).toHaveText(await tokopedia_product.name);
-    await expect(this.page.locator(this.grouped_product_tokped_sku)).toHaveText(await tokopedia_product.sku);
-    await expect(this.page.locator(this.grouped_product_tokped_category)).toHaveText(await tokopedia_product.category);
-    await expect(this.page.locator(this.grouped_product_tokped_label_total_variant)).toHaveText(await tokopedia_product.total_variant + ' variasi');
-    await expect(stock).toEqual(total_stock);
+    await this.#verifyGroupedProductDetailAndTotalStockAndVariant(marketplace_product);
+
+    // Verify grouped product variant expand bar
     await expect(this.page.locator(this.grouped_product_varian_expand_bar)).toBeVisible();
-    let total_item = parseInt(await shopee_product.total_variant) + parseInt(await tokopedia_product.total_variant)
-    await expect(this.page.locator(this.grouped_product_varian_expand_bar_text)).toHaveText(total_item.toString() + ' item')
-    // verify expand grouped card
     await this.page.click(this.grouped_product_varian_expand_bar);
+
     // --- verify variant is in another function --- //
 }
 

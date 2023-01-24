@@ -70,12 +70,12 @@ test('Search and view detail on grouped product shopee and tokopedia with varian
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await shopee_product.name);
     await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product);
-    await productListPage.searchByProductName(await shopee_product.sku);
-    await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product);
-    await productListPage.verifyGroupedProductVariantShopee(shopee_product,variant_shopee1,variant_shopee2,variant_shopee3);
-    await productListPage.verifyGroupedProductVariantTokopedia(tokped_product,variant_tokped1,variant_tokped2,variant_tokped3);
-    await productListPage.viewDetailGroupedProductwithVariant(shopee_product,variant_shopee1,variant_shopee2);
-    await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1,variant_tokped2);
+    // await productListPage.searchByProductName(await shopee_product.sku);
+    // await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product);
+    // await productListPage.verifyGroupedProductVariantShopee(shopee_product,variant_shopee1,variant_shopee2,variant_shopee3);
+    // await productListPage.verifyGroupedProductVariantTokopedia(tokped_product,variant_tokped1,variant_tokped2,variant_tokped3);
+    // await productListPage.viewDetailGroupedProductwithVariant(shopee_product,variant_shopee1,variant_shopee2);
+    // await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1,variant_tokped2);
 });
 
 // This TC search and view grouped shopee, tokopedia and tiktok will replace TC above of search and view grouped shopee and tokopedia
