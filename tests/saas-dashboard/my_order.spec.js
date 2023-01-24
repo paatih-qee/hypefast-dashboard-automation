@@ -49,36 +49,7 @@ test.skip('User open the order list page after marketplace connected and there i
     await myOrderPage.verifyNoOrderInTheList();
 });
 
-test.skip('User open the order list page after marketplace connected and there are data then verify default sort order list ( tags: @melaka-my-order )', async ({page})=>
-{
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-
-    // SAAS-1519 (Manual Testing)
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Connect to the Shopee Marketplace
-    await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.addShopeeConnection();
-    // authorized to shopee marketplace
-    // await mpConnectionPage.verifyAddShopeeSuccess();
-    // Connect to the Tokopedia Marketplace
-    // await mpConnectionPage.clickAddNewConnection();
-    // await mpConnectionPage.addValidTokopediaConnection(shop_url);
-    // await mpConnectionPage.validateTokopediaRequestConfirmationPopup();
-    // need several process in background
-    // await mpConnectionPage.verifyTokopediaStatusInProcess(shop_name,shop_url);
-    // need several process in background
-    // accept email
-    // need several process in background
-    // validate snackbar
-    // Go to my order page
-    // await homePage.goToMyOrderMenu();
-    // Auto Sync the order for the last 60 days based on creation date
-    // The tab SEMUA is selected by default
-    // Melaka will sort automatically order list from the most required to action order, called Recommended Sorting
-});
-
-test.skip('User open melaka dashboard and cannot access the order data ( tags: @melaka-my-order )', async ({page})=>
+test.skip('Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order )', async ({page})=>
 {
     const unverified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME'], phone:'+6281281337728', email:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']};
 
@@ -91,21 +62,295 @@ test.skip('User open melaka dashboard and cannot access the order data ( tags: @
     await editProfilePage.verifyUnverifiedAccount(unverified_account_data);
     // Go to my order page
     await homePage.validateOrderMenuIsInvisible();
-    // Validate there is no order in the list
-    // await myOrderPage.verifyNoOrderInTheList();
+    // Unverified user hit direct order url
+    await homePage.hitDirectMyOrderUrl();
+    // After hit direct url will redirect to main dashboard page
+    await homePage.verifyDefaultFilterMainDashboard();
 });
 
-test.skip('Unverified user hit direct order url ( tags: @melaka-my-order )', async ({page})=>
+test.skip('Login using account that already connected to marketplace then change email and verify order list when the status account still in unverified ( tags: @melaka-my-order )', async ({page})=>
 {
-    const unverified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME'], phone:'+6281281337728', email:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']};
+    const account = {name:'Account E', email:'akune@mail.com', phone:'+6285797686753', password:'Testingdev123!'}
 
-    // SAAS-2010
-    // Login using unverified email
-    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    // SAAS-1519
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate there is no order in the list
+    await myOrderPage.verifyNoOrderInTheList();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Click ubah email button
+    await editProfilePage.clickUbahEmailButton();
+    // Update email using random email and verify email success updated
+    await editProfileChangeEmailPage.successUpdateEmail(account);
+    // Update email using random email and verify email success updated in edit profile page
+    await editProfilePage.verifyEmailSuccesUpdated(account);
+    // Verify unverified icon email on edit profile page
+    await editProfilePage.verifyUnverifiedAccount(account);
+    // Go to my order page
+    await homePage.validateOrderMenuIsInvisible();
+    // Change unverified to verified account
+    await editProfilePage.clickSendLinkVerificationNotificationBar();
+    // Verify email on mailtrap
+    await mailtrapPage.verifyEmail(await account.email);
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(unverified_account_data);
-    // Unverified user hit direct order url
-    await myOrderPage.hitDirectMyOrderUrl();
+    await editProfilePage.verifyVerifiedAccount(account);
+});
+
+test.skip('Verify order list that only connected to Shopee account ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'onlyshopee@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate order list display Shopee only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
+    // Select New Order tab
+    await myOrderPage.selectSpesificTab('New Order');
+    // Validate order list display Shopee only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
+    // Select waiting for payment child tab
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    // Validate order list display waiting for payment only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Menunggu Pembayaran');
+    // Select Unprocessed child tab
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    // Validate order list display waiting for waiting for courier information and waiting airway bill
+    await detailPromoProduct.verifyOrderListOnlyParticularStatus('Menunggu Informasi Kurir', 'Menunggu Nomor Resi')
+    // Select sent tab
+    await myOrderPage.selectSpesificTab('Dikirim');
+    // Validate order list display sent only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Dikirim', 'Menunggu Dikirim', 'Siap Diambil Pelanggan');
+    // Select finished tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    // Validate order list display sent only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Order Sampai', 'Order Selesai', 'Siap Diambil Pelanggan');
+});
+
+test.skip('Verify order list that only connected to Tokopedia account ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate order list display Tokopedia only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
+    // Select New Order tab
+    await myOrderPage.selectSpesificTab('New Order');
+    // Validate order list display Tokopedia only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
+    // Select waiting for payment child tab
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    // Validate order list display waiting for payment only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Menunggu Pembayaran');
+    // Select Unprocessed child tab
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    // Validate order list display waiting for waiting for courier information and waiting airway bill
+    await detailPromoProduct.verifyOrderListOnlyParticularStatus('Menunggu Informasi Kurir', 'Menunggu Nomor Resi')
+    // Select sent tab
+    await myOrderPage.selectSpesificTab('Dikirim');
+    // Validate order list display sent only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Dikirim', 'Menunggu Dikirim', 'Siap Diambil Pelanggan');
+    // Select finished tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    // Validate order list display sent only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Order Sampai', 'Order Selesai', 'Siap Diambil Pelanggan');
+});
+
+test.skip('Verify order list that connected to Shopee and Tokopedia account ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Filter Tokopedia Only
+    // Validate order list display Tokopedia only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
+    // Select New Order tab
+    await myOrderPage.selectSpesificTab('New Order');
+    // Validate order list display Tokopedia only
+    // Filter Tokopedia Only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
+    // Select waiting for payment child tab
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    // Validate order list display waiting for payment only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Menunggu Pembayaran');
+    // Select Unprocessed child tab
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    // Validate order list display waiting for waiting for courier information and waiting airway bill
+    await detailPromoProduct.verifyOrderListOnlyParticularStatus('Menunggu Informasi Kurir', 'Menunggu Nomor Resi')
+    // Select sent tab
+    await myOrderPage.selectSpesificTab('Dikirim');
+    // Validate order list display sent only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Dikirim', 'Menunggu Dikirim', 'Siap Diambil Pelanggan');
+    // Select finished tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    // Validate order list display sent only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Order Sampai', 'Order Selesai', 'Siap Diambil Pelanggan');
+    // Filter Shopee only
+    // Validate order list display Shopee only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
+    // Select New Order tab
+    await myOrderPage.selectSpesificTab('New Order');
+    // Validate order list display Shopee only
+    // Filter Tokopedia Only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
+    // Select waiting for payment child tab
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    // Validate order list display waiting for payment only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Menunggu Pembayaran');
+    // Select Unprocessed child tab
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    // Validate order list display waiting for waiting for courier information and waiting airway bill
+    await detailPromoProduct.verifyOrderListOnlyParticularStatus('Menunggu Informasi Kurir', 'Menunggu Nomor Resi')
+    // Select sent tab
+    await myOrderPage.selectSpesificTab('Dikirim');
+    // Validate order list display sent only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Dikirim', 'Menunggu Dikirim', 'Siap Diambil Pelanggan');
+    // Select finished tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    // Validate order list display sent only
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Order Sampai', 'Order Selesai', 'Siap Diambil Pelanggan');
+});
+
+test.skip('Verify the order card that consist of 1 product and 1 variant from Shopee ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'onlyshopee@mail.com', password:'Testingdev123!'};
+    const marketplace_data = {marketplace_name:'Shopee', store_name:'Store Name'};
+    const product1 = {name:'Product Shopee Name'};
+    const variant1 = {name:'Variant 1', sku:'PSN01', price:'Rp30.000', total:'1'};
+
+    // Precondition Create new order using api / create dummy data in the order list
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate order list display Shopee only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
+    // Search by order id
+    // Validate order card that have 1 product and 1 variant
+    await productListPage.verifyProductName(marketplace_data, product1);
+    await productListPage.verifyProductVariantData(variant1);
+});
+
+test.skip('Verify the order card that consist of 1 product and 2 variant from Shopee ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'onlyshopee@mail.com', password:'Testingdev123!'};
+    const marketplace_data = {marketplace_name:'Shopee', store_name:'Store Name'};
+    const product1 = {name:'Product Shopee Name'};
+    const variant1 = {name:'Variant 1', sku:'PSN01', price:'Rp30.000', total:'1'};
+    const variant2 = {name:'Variant 2', sku:'PSN02', price:'Rp60.000', total:'2'};
+
+    // Precondition Create new order using api / create dummy data in the order list
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate order list display Shopee only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
+    // Search by order id
+    // Validate order card that have 1 product and 1 variant
+    await productListPage.verifyProductName(marketplace_data, product1);
+    await productListPage.verifyProductVariantData(variant1, variant2);
+});
+
+test.skip('Verify the order card that consist of 1 product and 5 variant from Shopee ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'onlyshopee@mail.com', password:'Testingdev123!'};
+    const marketplace_data = {marketplace_name:'Shopee', store_name:'Store Name'};
+    const product1 = {name:'Product Shopee Name'};
+    const variant1 = {name:'Variant 1', sku:'PSN01', price:'Rp30.000', total:'1'};
+    const variant2 = {name:'Variant 2', sku:'PSN02', price:'Rp60.000', total:'2'};
+    const variant3 = {name:'Variant 3', sku:'PSN03', price:'Rp90.000', total:'3'};
+    const variant4 = {name:'Variant 4', sku:'PSN04', price:'Rp120.000', total:'4'};
+    const variant5 = {name:'Variant 5', sku:'PSN05', price:'Rp150.000', total:'5'};
+
+    // Precondition Create new order using api / create dummy data in the order list
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate order list display Shopee only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
+    // Search by order id
+    // Validate order card that have 1 product and 1 variant
+    await productListPage.verifyProductName(marketplace_data, product1);
+    await productListPage.verifyProductVariantData(variant1, variant2, variant3, variant4, variant5);
+});
+
+test.skip('Verify the order card that consist of 1 product and 1 variant from Tokopedia ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Tokopedia Store Name'};
+    const product1 = {name:'Product Tokopedia Name'};
+    const variant1 = {name:'Variant 1', sku:'PTN01', price:'Rp30.000', total:'1'};
+
+    // Precondition Create new order using api / create dummy data in the order list
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate order list display Tokopedia only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
+    // Search by order id
+    // Validate order card that have 1 product and 1 variant
+    await productListPage.verifyProductName(marketplace_data, product1);
+    await productListPage.verifyProductVariantData(variant1);
+});
+
+test.skip('Verify the order card that consist of 1 product and 2 variant from Tokopedia ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Tokopedia Store Name'};
+    const product1 = {name:'Product Tokopedia Name'};
+    const variant1 = {name:'Variant 1', sku:'PTN01', price:'Rp30.000', total:'1'};
+    const variant2 = {name:'Variant 2', sku:'PTN02', price:'Rp60.000', total:'2'};
+
+    // Precondition Create new order using api / create dummy data in the order list
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate order list display Tokopedia only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
+    // Search by order id
+    // Validate order card that have 1 product and 1 variant
+    await productListPage.verifyProductName(marketplace_data, product1);
+    await productListPage.verifyProductVariantData(variant1, variant2);
+});
+
+test.skip('Verify the order card that consist of 1 product and 5 variant from Tokopedia ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Tokopedia Store Name'};
+    const product1 = {name:'Product Tokopedia Name'};
+    const variant1 = {name:'Variant 1', sku:'PTN01', price:'Rp30.000', total:'1'};
+    const variant2 = {name:'Variant 2', sku:'PTN02', price:'Rp60.000', total:'2'};
+    const variant3 = {name:'Variant 3', sku:'PTN03', price:'Rp90.000', total:'3'};
+    const variant4 = {name:'Variant 4', sku:'PTN04', price:'Rp120.000', total:'4'};
+    const variant5 = {name:'Variant 5', sku:'PTN05', price:'Rp150.000', total:'5'};
+
+    // Precondition Create new order using api / create dummy data in the order list
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate order list display Tokopedia only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
+    // Search by order id
+    // Validate order card that have 1 product and 1 variant
+    await productListPage.verifyProductName(marketplace_data, product1);
+    await productListPage.verifyProductVariantData(variant1, variant2, variant3, variant4, variant5);
 });
