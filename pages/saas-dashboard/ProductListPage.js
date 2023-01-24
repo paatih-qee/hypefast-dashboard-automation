@@ -13,6 +13,7 @@ constructor(page) {
     this.toko_online_semua_dropdown_list = '[data-testid="product-list__dropdownlist__all-online-shop"]';
     this.toko_online_shopee_dropdown_list = '[data-testid="product-list__dropdownlist__shopee-online-shop"]';
     this.toko_online_tokopedia_dropdown_list = '[data-testid="product-list__dropdownlist__tokopedia-online-shop"]';
+    this.toko_online_tiktok_dropdown_list = '[data-testid="product-list__dropdownlist__tiktok-online-shop"]';
     this.jumlah_stok_minimal_field = '[data-testid="create-discount-basic-info__field__minimum-stock"]';
     this.jumlah_stok_minimal_field_error_text = '[data-testid="create-discount-basic-info__field__minimum-stock__error"]';
     this.jumlah_stok_maksimal_field = '[data-testid="create-discount-basic-info__field__maximal-stock"]';
