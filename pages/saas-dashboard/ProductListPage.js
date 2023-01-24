@@ -525,6 +525,24 @@ async verifyGroupedProductVariantTokopedia(tokped_product, ...variants){
     }
 }
 
+async verifyGroupedProductVariantTiktok(tiktok_product, ...variants){
+    await expect(this.page.locator(this.grouped_product_tiktok_marketplace_name)).toHaveText('TikTok');
+    await expect(this.page.locator(this.grouped_product_tiktok_total_variant)).toHaveText(tiktok_product.total_variant)
+    await expect(this.page.locator(this.grouped_product_tiktok_total_stock)).toHaveText(tiktok_product.stock)
+    await expect(this.page.locator(this.grouped_product_tiktok_see_detail_button)).toBeVisible();
+    let total_variant = variants.length;
+    let product_varian_names = await this.getTokpedProductVarianNameInList();
+    for (let i = 0; i < total_variant; i++)  {
+        let index = product_varian_names.indexOf(await variants[i].name);
+        await expect(this.page.locator(this.grouped_product_tiktok_varian_name).nth(index)).toHaveText(await variants[i].name);
+        await expect(this.page.locator(this.grouped_product_tiktok_varian_sku).nth(index)).toHaveText(await variants[i].sku);
+        let locator_price = this.page.locator(this.grouped_product_tiktok_varian_price);
+        let price = await locator_price.nth(index).textContent();
+        await expect(price.replace(/\s/g, '')).toBe(await variants[i].price);
+        await expect(this.page.locator(this.grouped_product_tiktok_varian_stock).nth(index)).toHaveText(await variants[i].stock);
+    }
+}
+
 async viewDetailSingleProductwithVariant(product, ...variants){
     // click view details
     await this.page.click(this.single_product_see_detail_button);
