@@ -698,6 +698,18 @@ async verifyGroupedProductCardTokopedia(tokped_product){
     await expect(this.page.locator(this.grouped_product_tokped_stock)).toHaveText(await tokped_product.stock);
 }
 
+async verifyGroupedProductCardTiktok(tiktok_product){
+    await expect(this.page.locator(this.grouped_product_tiktok_marketplace_name)).toHaveText('Tokopedia');
+    await expect(this.page.locator(this.grouped_product_tiktok_total_variant)).not.toBeVisible();
+    await expect(this.page.locator(this.grouped_product_tiktok_total_stock)).not.toBeVisible();
+    await expect(this.page.locator(this.grouped_product_tiktok_see_detail_button)).toBeVisible();
+    await expect(this.page.locator(this.grouped_product_tiktok_name)).toHaveText(await tiktok_product.name);
+    await expect(this.page.locator(this.grouped_product_tiktok_sku)).toHaveText(await tiktok_product.sku);
+    await expect(this.page.locator(this.grouped_product_tiktok_price)).toHaveText(await tiktok_product.price);
+    await expect(this.page.locator(this.grouped_product_tiktok_stock)).toHaveText(await tiktok_product.stock);
+}
+
+
 async verifyDetailProductInfo(product){
     // page title
     await this.page.waitForSelector(this.popup_detail_product_title);
