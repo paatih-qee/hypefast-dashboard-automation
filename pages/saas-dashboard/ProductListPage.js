@@ -263,15 +263,15 @@ async filterByMarketplace(marketplace){
             break;
         case 'shopee':
             await this.page.click(this.toko_online_tokopedia_dropdown_list);
-            await this.page.click(this.toko_online_tiktok_dropdown_list);
+            // await this.page.click(this.toko_online_tiktok_dropdown_list); Commented until Tiktok is released on Staging
             break;
         case 'tokopedia':
             await this.page.click(this.toko_online_shopee_dropdown_list);
-            await this.page.click(this.toko_online_tiktok_dropdown_list);
+            // await this.page.click(this.toko_online_tiktok_dropdown_list); Commented until Tiktok is released on Staging
             break;
         case 'tiktok':
             await this.page.click(this.toko_online_tokopedia_dropdown_list);
-            await this.page.click(this.toko_online_tiktok_dropdown_list);
+            await this.page.click(this.toko_online_shopee_dropdown_list);
             break;
         default:
             throw Error('Your keyword is invalid, please input : semua, shopee, tokopedia or tiktok')
