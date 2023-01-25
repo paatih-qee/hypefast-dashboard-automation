@@ -190,6 +190,24 @@ test('Search and view detail on grouped product shopee and tokopedia with no var
     await productListPage.viewDetailGroupedProductwithNoVariant(tokped_product);
 });
 
+test.skip('Search and view detail on grouped product shopee, tokopedia and tiktok with no variant ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const shopee_product = {name:'Auto Grouped Shopee No Varian', sku:'OTOTEST03', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Product Auto Grouped', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 100.000',min_order:'0', stock:'0', total_variant:'0', wholesale_price:[]};
+    const tokped_product = {name:'Auto Grouped No Varian', sku:'OTOTEST03', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto Grouped No Variant', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 10.000',min_order:'1', stock:'0', total_variant:'0', wholesale_price:[]};
+    const tiktok_product = {name:'Auto Grouped Tiktok No Varian', sku: 'OTOTEST03', marketplace:'tiktok', category:'Phones & Electronics - Audio & Video - Audio & Video Accessories', desc:'Auto Grouped Tiktok No Varian Description', preorder:'', condition:'', weight:'0.3 Kg', price:'Rp 100.000', min_order:'', stock:'0', total_variant:'0', wholesale_price:[]};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(tiktok_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product, tiktok_product);
+    await productListPage.viewDetailGroupedProductwithNoVariant(shopee_product);
+    await productListPage.viewDetailGroupedProductwithNoVariant(tokped_product);
+    await productListPage.viewDetailGroupedProductwithNoVariant(tiktok_product);
+});
+
 test('Already connected with shopee and have no data from marketplace ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel)', async ({page})=>
 {
     const account = {email:'seller_shopee@mail.com', password:'Testingdev123!'};
