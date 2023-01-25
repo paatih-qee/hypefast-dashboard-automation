@@ -51,6 +51,23 @@ test('Search and view detail on product shopee only with variant ( tags: @melaka
     await productListPage.viewDetailSingleProductwithVariant(product,variant1,variant2);
 });
 
+test.skip('Search and view detail on product tiktok only with variant ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const product = {name:'Iphone Case With Varian Good Condition', sku:'', marketplace:'tiktok', category:'Phones & Electronics - Phone Accessories - Cases, Screen Protectors & Stickers', desc:'Iphone Case With Varian Good Condition Desc', preorder:'', condition:'', weight:'0.1 Kg', price:'Rp 100.000', min_order:'0', stock:'100', total_variant:'2', wholesale_price:[]};
+    const variant1 = {name:'Black', sku:'OTO-TIKTOK-IPHONE-VAR-RED', stock:'100', price:'Rp100.000'};
+    const variant2 = {name:'Red', sku:'OTO-TIKTOK-IPHONE-VAR-BLACK', stock:'100', price:'Rp100.000'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
+    await productListPage.validateMarketplaceConnected('tokopedia', 'shopee', 'tiktok');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(product.name);
+    await productListPage.verifySingleProductwithVariantList(product, variant1, variant2);
+    await productListPage.viewDetailSingleProductwithVariant(product, variant1, variant2);
+});
+
+
 test('Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
