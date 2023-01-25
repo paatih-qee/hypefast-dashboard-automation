@@ -90,18 +90,18 @@ async validateShowingTopicPopup(newTab){
     await expect(this.page.locator(this.selling_idea_topic_popup_title)).toHaveText();
     await expect(this.page.locator(this.selling_idea_topic_popup_close)).toBeVisible();
 
-        var categories_lists = await topics.categoriesIndex();
-        for (var i = 1; i <= categories_lists.size; i++){
-            await expect(this.page.locator(this.selling_idea_topic_popup_categories).nth(i)).toHaveText(categories_lists.get(i));
-        }
+    var categories_lists = await topics.categoriesIndex();
+    for (var i = 1; i <= categories_lists.size; i++){
+        await expect(this.page.locator(this.selling_idea_topic_popup_categories).nth(i)).toHaveText(categories_lists.get(i));
+    }
 
-        var topic_lists = await topics.topicIndex();
-        for (var i = 1; i <= topic_lists.size; i++){
-            await expect(this.page.locator(this.selling_idea_topic_popup_topic_card).nth(i)).toBeVisible();
-            await expect(this.page.locator(this.selling_idea_topic_popup_topic_title).nth(i)).toHaveText(topic_lists.get(i));
-            await expect(this.page.locator(this.selling_idea_topic_popup_topic_label).nth(i)).toBeVisible();
-            await expect(this.page.locator(this.selling_idea_topic_popup_topic_image).nth(i)).toBeVisible();
-        }
+    var topic_lists = await topics.topicIndex();
+    for (var i = 1; i <= topic_lists.size; i++){
+        await expect(this.page.locator(this.selling_idea_topic_popup_topic_card).nth(i)).toBeVisible();
+        await expect(this.page.locator(this.selling_idea_topic_popup_topic_title).nth(i)).toHaveText(topic_lists.get(i));
+        await expect(this.page.locator(this.selling_idea_topic_popup_topic_label).nth(i)).toBeVisible();
+        await expect(this.page.locator(this.selling_idea_topic_popup_topic_image).nth(i)).toBeVisible();
+    }
 }
 
 async selectTopic(newTab, topic){
