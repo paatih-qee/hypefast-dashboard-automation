@@ -771,6 +771,13 @@ async reconnectExpiredMarketplaceFromRandomMenu(menus, marketplace) {
     await this.page.locator(this.notification_expired_marketplace_link).click();
 }
 
+async goToSellingIdeasMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to promosi saya
+    await this.page.click(this.selling_idea_menu);
+}
+
 }
 
 module.exports = {HomePage};
