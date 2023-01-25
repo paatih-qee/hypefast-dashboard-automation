@@ -42,6 +42,11 @@ constructor(page) {
     this.popup_add_product_back_button = '[data-testid="popup-add-product-stock-in__button__back]';
     this.popup_add_product_add_sku = '[data-testid="popup-add-product-stock-in__button__add-sku]';
     // product list product level
+    this.product_list_bulk_update = '[data-testid="inventory-stock-in-product-list__button__bulk-update]';
+    this.product_list_bulk_update_price = '[data-testid="inventory-stock-in-product-list__button__bulk-update-capital-price]';
+    this.product_list_bulk_update_stock = '[data-testid="inventory-stock-in-product-list__button__bulk-update-stock-in]';
+    this.product_list_bulk_update_delete = '[data-testid="inventory-stock-in-product-list__button__bulk-update-delete]';
+    this.product_list_reset_icon = '[data-testid="inventory-stock-in-product-list__icon__reset-checklist]'; 
     this.product_list_select_all = '[data-testid="inventory-stock-in-product-list__checklist__select-all]';
     this.product_list_select_first_list = '[data-testid="inventory-stock-in-product-list__checklist__select-product]';
     this.product_list_product_name = '[data-testid="inventory-stock-in-product-list__text__product-name]';
@@ -73,6 +78,25 @@ constructor(page) {
     this.popup_cancel_stock_in_close = '[data-testid="popup-cancel-stock-in__icon__close]';
     this.popup_cancel_stock_in_cancel = '[data-testid="popup-cancel-stock-in__button__cancel]';
     this.popup_cancel_stock_in_continue = '[data-testid="popup-cancel-stock-in__button__continue]';
+    // bulk update popup delete
+    this.bulk_update_delete_popup_title = '[data-testid="popup-bulk-update-delete__text__title]';
+    this.bulk_update_delete_popup_close = '[data-testid="popup-bulk-update-delete__icon__close]';
+    this.bulk_update_delete_popup_cancel = '[data-testid="popup-bulk-update-delete__button__cancel]';
+    this.bulk_update_delete_popup_delete = '[data-testid="popup-bulk-update-delete__text__delete]';
+    // bulk update popup price
+    this.bulk_update_price_popup_title = '[data-testid="popup-bulk-update-price__text__title]';
+    this.bulk_update_price_popup_close = '[data-testid="popup-bulk-update-price__icon__close]';
+    this.bulk_update_price_popup_price_field = '[data-testid="popup-bulk-update-price__field__price]';
+    this.bulk_update_price_popup_cancel = '[data-testid="popup-bulk-update-price__button__cancel]';
+    this.bulk_update_price_popup_save = '[data-testid="popup-bulk-update-price__text__delete]';
+    // bulk update popup stock
+    this.bulk_update_stock_popup_title = '[data-testid="popup-bulk-update-stock__text__title]';
+    this.bulk_update_stock_popup_close = '[data-testid="popup-bulk-update-stock__icon__close]';
+    this.bulk_update_stock_popup_price_field = '[data-testid="popup-bulk-update-stock__field__stock]';
+    this.bulk_update_stock_popup_cancel = '[data-testid="popup-bulk-update-stock__button__cancel]';
+    this.bulk_update_stock_popup_save = '[data-testid="popup-bulk-update-stock__text__delete]';
+    // bulk update snackbar
+    this.stock_in_bulk_update_snackbar = '[data-testid="inventory-stock-in__snackbar__bulk-update-success"]';
 }
 
 async clickBackButton(){
@@ -189,10 +213,10 @@ async singleUpdateProductWithVariantStockIn(...product){
         await this.page.locator(this.product_list_variant_name).first().waitFor();
         for (let y = 0; y < product[x].variant.length; y++) {
             await this.page.click(this.page.locator(this.popup_add_product_select_first_list));
-            await expect(this.page.locator(this.product_list_variant_name)).toHaveText(await product[x].variant.variant_name);
-            await expect(this.page.locator(this.product_list_variant_sku)).toHaveText(await product[x].variant.variant_sku);
-            await this.page.fill(this.product_list_variant_total_stock_in, '2');
-            await this.page.fill(this.product_list_variant_modal_price, '100000');
+            await expect(this.page.locator(this.product_list_variant_name)).toHaveText(await product[x].variant[y].variant_name);
+            await expect(this.page.locator(this.product_list_variant_sku)).toHaveText(await product[x].variant[y].variant_sku);
+            await this.page.fill(this.product_list_variant_total_stock_in, product[x].variant.variant_available_stock);
+            await this.page.fill(this.product_list_variant_modal_price, product[x].variant.variant_capital_price);
             // validate variant total modal tot stok in x mod price
         }
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
@@ -205,7 +229,7 @@ async singleUpdateProductWithVariantStockIn(...product){
 }
 
 async validateProductAddedToProductList(...product){
-    await this.page.waitForTimeout(3000);
+    await this.page.waitForTimeout(1000);
     for (let x = 0; x < product.length; x++)  {
         await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
         await this.page.locator(this.product_list_select_first_list).first().waitFor();
@@ -296,6 +320,194 @@ async validateProductWithOnlyOneVariantAdded(product, product1_variant1){
     await expect(this.page.locator(this.product_list_variant_sku)).toHaveText(await product1_variant1.variant_sku);
 }
 
+async validateRemoveProductFromList(...product){
+    await this.page.locator(this.stock_in_title).first().waitFor();
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await this.page.locator(this.product_list_select_first_list).first().waitFor();
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        await this.page.click(this.product_list_remove_icon);
+        await this.page.waitForTimeout(1000);
+        await this.page.fill(this.keyword_search_field,'').press('Enter');
+        await this.page.waitForTimeout(1000);
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText('Maaf, tidak ada hasil sesuai filter.');
+        await this.page.fill(this.keyword_search_field,'').press('Enter');
+    }
+}
+
+async validateBulkUpdateAndReset(){
+    await expect(this.page.locator(this.product_list_bulk_update)).not.isVisible();
+    await expect(this.page.locator(this.product_list_reset_icon)).not.isVisible();
+    await this.page.click(this.product_list_select_all);
+    await this.page.locator(this.product_list_select_first_list).first().waitFor();
+    await expect(this.page.locator(this.product_list_bulk_update)).toBeEnabled();
+    await expect(this.page.locator(this.product_list_reset_icon)).toBeEnabled();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_price).first().waitFor();
+    await expect(this.page.locator(this.product_list_bulk_update_price)).toBeEnabled();
+    await expect(this.page.locator(this.product_list_bulk_update_stock)).toBeEnabled();
+    await expect(this.page.locator(this.product_list_bulk_update_delete)).toBeEnabled();
+    // click reset icon
+    await this.page.click(this.product_list_reset_icon);
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.product_list_bulk_update)).not.isVisible();
+    await expect(this.page.locator(this.product_list_reset_icon)).not.isVisible();
+}
+
+async validateRemoveBulkUpdate(...product){
+    await this.page.click(this.product_list_select_all);
+    await this.page.locator(this.product_list_select_first_list).first().waitFor();
+    await expect(this.page.locator(this.product_list_bulk_update)).toBeEnabled();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_delete).first().waitFor();
+    // click bulk delete
+    await this.page.click(this.product_list_bulk_update_delete);
+    await this.page.locator(this.bulk_update_delete_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_delete_popup_title)).toHaveText('Hapus SKU terpilih?');
+    await expect(this.page.locator(this.bulk_update_delete_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_delete_popup_delete)).toBeEnabled();
+    // click close icon
+    await this.page.click(this.bulk_update_delete_popup_close);
+    await expect(this.page.locator(this.bulk_update_delete_popup_cancel)).not.isVisible();
+    await expect(this.page.locator(this.bulk_update_delete_popup_delete)).not.isVisible();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_delete).first().waitFor();
+    // click bulk delete
+    await this.page.click(this.product_list_bulk_update_delete);
+    await this.page.locator(this.bulk_update_delete_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_delete_popup_title)).toHaveText('Hapus SKU terpilih?');
+    await expect(this.page.locator(this.bulk_update_delete_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_delete_popup_delete)).toBeEnabled();
+    //  click cancel button 
+    await this.page.click(this.bulk_update_delete_popup_cancel);
+    await expect(this.page.locator(this.bulk_update_delete_popup_cancel)).not.isVisible();
+    await expect(this.page.locator(this.bulk_update_delete_popup_delete)).not.isVisible();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_delete).first().waitFor();
+    // click bulk delete
+    await this.page.click(this.product_list_bulk_update_delete);
+    await this.page.locator(this.bulk_update_delete_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_delete_popup_title)).toHaveText('Hapus SKU terpilih?');
+    await expect(this.page.locator(this.bulk_update_delete_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_delete_popup_delete)).toBeEnabled();
+    // click delete on the popup
+    await this.page.click(this.bulk_update_delete_popup_delete);
+    // validate product list is empty
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText('Maaf, tidak ada hasil sesuai filter.');
+    // validate search product and not found
+    await this.page.locator(this.stock_in_title).first().waitFor();
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText('Maaf, tidak ada hasil sesuai filter.');
+        await this.page.fill(this.keyword_search_field,'').press('Enter');
+    }
+}
+
+async validateProductCostBulkUpdate(...product){
+    await this.page.click(this.product_list_select_all);
+    await this.page.locator(this.product_list_select_first_list).first().waitFor();
+    await expect(this.page.locator(this.product_list_bulk_update)).toBeEnabled();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_price).first().waitFor();
+    // click bulk product cost price
+    await this.page.click(this.product_list_bulk_update_price);
+    await this.page.locator(this.bulk_update_price_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_price_popup_title)).toHaveText('Update Harga Modal');
+    await expect(this.page.locator(this.bulk_update_price_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_price_popup_delete)).toBeEnabled();
+    // click close icon
+    await this.page.click(this.bulk_update_price_popup_close);
+    await expect(this.page.locator(this.bulk_update_price_popup_cancel)).not.isVisible();
+    await expect(this.page.locator(this.bulk_update_price_popup_delete)).not.isVisible();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_price).first().waitFor();
+    // click bulk product cost price
+    await this.page.click(this.product_list_bulk_update_price);
+    await this.page.locator(this.bulk_update_price_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_price_popup_title)).toHaveText('Update Harga Modal');
+    await expect(this.page.locator(this.bulk_update_price_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_price_popup_delete)).toBeEnabled();
+    //  click cancel button 
+    await this.page.click(this.bulk_update_price_popup_cancel);
+    await expect(this.page.locator(this.bulk_update_price_popup_cancel)).not.isVisible();
+    await expect(this.page.locator(this.bulk_update_price_popup_delete)).not.isVisible();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_price).first().waitFor();
+    // click bulk product cost price
+    await this.page.click(this.product_list_bulk_update_price);
+    await this.page.locator(this.bulk_update_price_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_price_popup_title)).toHaveText('Update Harga Modal');
+    await expect(this.page.locator(this.bulk_update_price_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_price_popup_delete)).toBeEnabled();
+    // input price and click save
+    await this.page.fill(this.bulk_update_price_popup_price_field, await product[x].product_capital_price);
+    await this.page.click(this.bulk_update_price_popup_save);
+    await this.page.locator(this.stock_in_bulk_update_snackbar).first().waitFor();
+    await expect(this.page.locator(this.stock_in_bulk_update_snackbar)).toHaveText('Berhasil update sekaligus');
+    // validate product cost price for each product
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        await expect(this.page.locator(this.product_list_modal_price)).toHaveValue(await product[x].product_capital_price);
+        await this.page.fill(this.keyword_search_field,'').press('Enter');
+    }
+}
+
+async validateProductStockBulkUpdate(...product){
+    await this.page.click(this.product_list_select_all);
+    await this.page.locator(this.product_list_select_first_list).first().waitFor();
+    await expect(this.page.locator(this.product_list_bulk_update)).toBeEnabled();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_stock).first().waitFor();
+    // click bulk product stock
+    await this.page.click(this.product_list_bulk_update_stock);
+    await this.page.locator(this.bulk_update_stock_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_stock_popup_title)).toHaveText('Jumlah Stok Masuk');
+    await expect(this.page.locator(this.bulk_update_stock_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_stock_popup_delete)).toBeEnabled();
+    // click close icon
+    await this.page.click(this.bulk_update_stock_popup_close);
+    await expect(this.page.locator(this.bulk_update_stock_popup_cancel)).not.isVisible();
+    await expect(this.page.locator(this.bulk_update_stock_popup_delete)).not.isVisible();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_stock).first().waitFor();
+    // click bulk product stock
+    await this.page.click(this.product_list_bulk_update_stock);
+    await this.page.locator(this.bulk_update_stock_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_stock_popup_title)).toHaveText('Jumlah Stok masuk');
+    await expect(this.page.locator(this.bulk_update_stock_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_stock_popup_delete)).toBeEnabled();
+    //  click cancel button 
+    await this.page.click(this.bulk_update_stock_popup_cancel);
+    await expect(this.page.locator(this.bulk_update_stock_popup_cancel)).not.isVisible();
+    await expect(this.page.locator(this.bulk_update_stock_popup_delete)).not.isVisible();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_stock).first().waitFor();
+    // click bulk product cost price
+    await this.page.click(this.product_list_bulk_update_stock);
+    await this.page.locator(this.bulk_update_stock_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_stock_popup_title)).toHaveText('Jumlah Stok Masuk');
+    await expect(this.page.locator(this.bulk_update_stock_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_stock_popup_delete)).toBeEnabled();
+    // input stock and click save
+    await this.page.fill(this.bulk_update_stock_popup_price_field, await product[x].product_capital_price);
+    await this.page.click(this.bulk_update_stock_popup_save);
+    // waiting for success bulk update popup
+    await this.page.locator(this.stock_in_bulk_update_snackbar).first().waitFor();
+    await expect(this.page.locator(this.stock_in_bulk_update_snackbar)).toHaveText('Berhasil update sekaligus');
+    // validate product stock in for each product
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        await expect(this.page.locator(this.product_list_total_stock_in)).toHaveValue(await product[x].product_stock_in_stock);
+        await this.page.fill(this.keyword_search_field,'').press('Enter');
+    }
+}
+
 async saveStockIn(){
     await this.page.click(this.save_button);
     await this.page.locator(this.popup_save_stock_in_title).first().waitFor();
@@ -371,6 +583,10 @@ async validateProduct(){
     //search product
     //click product
     //assert product
+}
+
+async validateTotalProductStockIn(){
+    
 }
 
 }
