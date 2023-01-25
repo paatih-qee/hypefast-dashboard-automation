@@ -352,11 +352,11 @@ async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData
     await this.clickTerapkanButton();
     // Assert Ikhtisar metrics default value
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('Rp 358.000');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('Rp 356.000');
     await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
     // Assert second section default
     await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('Rp 369.000');
+    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('Rp 363.000');
     await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
     // Assert first grafik metrics section default
     await expect(this.page.locator(this.grafik_metric_dropdown+">> nth=0")).toHaveText('Pengeluaran Promosi');

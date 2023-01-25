@@ -94,3 +94,51 @@ test('New user register and validate offline channel create automatically after 
     // revalidate offline channel name is not change
     await managementInventoryProductListPage.revalidateOfflineChannel(offline_channel);
 });
+
+test.skip('verified user only connect to tokopedia access product list (tags: @melaka-product-list)', async ({page})=>
+{
+    // SAAS-671
+    const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product_summary = {total_product:'', inventory_value:'', total_stock_value:''}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (only connect to tokopedia)
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate productlist tokopedia only
+});
+
+test.skip('verified user only connect to shopee access product list (tags: @melaka-product-list)', async ({page})=>
+{
+    // SAAS-671
+    const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product_summary = {total_product:'', inventory_value:'', total_stock_value:''}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (only connect to shopee)
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate productlist shopee only
+});
+
+test.skip('verified user only connect to tiktok access product list (tags: @melaka-product-list)', async ({page})=>
+{
+    // SAAS-671
+    const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product_summary = {total_product:'', inventory_value:'', total_stock_value:''}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (only connect to tiktok)
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate productlist tiktok only
+});
