@@ -11,7 +11,7 @@ constructor(page) {
     this.hamburger_menu = '[data-testid="landing__icon__hamburger-menu"]';
     this.home_txt_link = '[data-testid="landing__menu__home"]:visible';
     this.edukasi_drop_list = '[data-testid="landing__menu__education"]:visible';
-    this.selling_ideas_link = '[data-testid="landing__menu__selling-ideas"]:visible';
+    this.selling_ideas_btn = '[data-testid="landing__menu__selling-ideas"]:visible';
     this.masuk_btn = '[data-testid="landing__button__login"]:visible';
     this.daftar_sekarang_btn = '[data-testid="landing-header__button__sign-up"]:visible';
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
@@ -232,6 +232,24 @@ async validateNoHeader(){
         await expect(this.page.locator(this.masuk_btn).nth(0)).not.toBeVisible();
         await expect(this.page.locator(this.daftar_sekarang_btn).nth(0)).not.toBeVisible();
     }
+}
+
+async goToSellingIdeasPageFromHeader() {
+    await this.checkMobileView();
+    await this.page.click(this.selling_ideas_btn);
+    await expect(this.page).toHaveURL(/.*\/selling-ideas/);
+}
+
+async goToSellingIdeasPageFromBanner() {
+    const title = 'Sering buntu pas nyari ide jualan kamu?';
+    const content = 'Jangan khawatir, Melaka hadir untuk memberikan solusi dengan memberikan rekomendasi yang tepat dan terpercaya untuk meningkatkan kemajuan bisnis Anda';
+    await this.page.waitForSelector(this.search_selling_idea_banner_title);
+    await expect(this.page.locator(this.search_selling_idea_banner_title)).toHaveText(title);
+    await expect(this.page.locator(this.search_selling_idea_banner_content)).toHaveText(content);
+    await expect(this.page.locator(this.search_selling_idea_banner_image)).toBeVisible();
+    await expect(this.page.locator(this.search_selling_idea_banner_btn)).toBeEnabled();
+    await this.page.click(this.search_selling_idea_banner_btn);
+    await expect(this.page).toHaveURL(/.*\/selling-ideas/);
 }
 }
 module.exports = {LandingPage};
