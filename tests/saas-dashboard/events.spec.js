@@ -28,6 +28,7 @@ test.beforeEach(async({page}, testInfo)=>
     detailEventPage = saasDashboard.getDetailEventPage();
     landingPage = saasDashboard.getLandingPage();
     mailtrapPage = saasDashboard.getMailtrapPage();
+    loginPopupPage = saasDashboard.getLoginPopupPage();
 });
 
 test('Delete all existing events ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async({page})=>
@@ -145,7 +146,7 @@ test('Participate to an Events as a Non Logged-in User( tags: @melaka-events @me
     await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsLoginUserNonParticipant('Guest', data_events_details.data);
     await detailEventPage.clickDaftarWebinar('Guest');
-    await detailEventPage.loginWithValidCredentials(account.email, account.password);
+    await loginPopupPage.loginWithValidCredentials(account.email, account.password);
     await detailEventPage.validateSuccessParticipatePopupAndSeeDetails('Guest');
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,cookies);
     await detailEventPage.validateEventDetailsAsParticipant('Guest', data_events_details.data);
@@ -302,7 +303,7 @@ test('Failed to participate to an Events as a Non Logged-in User ( tags: @melaka
     await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
     await detailEventPage.clickDaftarWebinar('Guest');
-    await detailEventPage.failedLoginWithInvalidCredentials();
+    await loginPopupPage.failedLoginWithInvalidCredentials();
 });
 
 test('Failed to participate to an Events as a Unregistered User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -317,7 +318,7 @@ test('Failed to participate to an Events as a Unregistered User ( tags: @melaka-
     await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
     await detailEventPage.clickDaftarWebinar('Guest');
-    await detailEventPage.failedregisterToParticipatingEvents(user);
+    await loginPopupPage.failedregisterToParticipatingEvents(user);
 });
 
 test('Participate to an Events as an Unregistered User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -335,7 +336,7 @@ test('Participate to an Events as an Unregistered User ( tags: @melaka-events @m
     await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
     await detailEventPage.clickDaftarWebinar('Guest');
-    await detailEventPage.registerToParticipatingEvents(user);
+    await loginPopupPage.registerToMelakaWithValidData(user);
     await detailEventPage.validateSnackbarSuccessParticipating('Guest');
     const user_cookies = await loginc.loginViaAPI(user.email, user.password);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,user_cookies);
@@ -427,7 +428,7 @@ test.skip('User Login to Melaka (email X) and change to new email (email Y) then
     await eventListPage.clickLihatWebinar(data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
     await detailEventPage.clickDaftarWebinar();
-    await detailEventPage.loginWithValidCredentials(updated_account.email, updated_account.password);
+    await loginPopupPage.loginWithValidCredentials(updated_account.email, updated_account.password);
     await detailEventPage.validateSnackbarSuccessParticipating();
     await detailEventPage.validateEventDetailsAsParticipant(data_events_details.data);
     // change email back to old email

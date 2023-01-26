@@ -29,6 +29,7 @@ const {ManagementInventoryStockInPage} = require('./ManagementInventory_StockInP
 const {ManagementInventoryStockMappingPage} = require('./ManagementInventory_StockMappingPage');
 const {ManagementInventoryChannelAndStockAllocationPage} = require('./ManagementInventory_ChannelAndAllocationPage');
 const {SellingIdeaPage} = require('./SellingIdeaPage');
+const {LoginPopupPage} = require('./LoginPopupPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -64,6 +65,7 @@ constructor(page) {
     this.managementInventoryStockMappingPage = new ManagementInventoryStockMappingPage(this.page);
     this.managementInventoryChannelAndAllocationPage = new ManagementInventoryChannelAndStockAllocationPage(this.page);
     this.sellingIdeaPage = new SellingIdeaPage(this.page);
+    this.loginPopupPage = new LoginPopupPage(this.page);
 }
 
 getLandingPage(){
@@ -188,6 +190,10 @@ getManagementInventoryChannelAndAllocation(){
 
 getSellingIdeaPage(){
     return this.sellingIdeaPage;
+}
+
+getLoginPopupPage(){
+    return this.loginPopupPage;
 }
 
 }

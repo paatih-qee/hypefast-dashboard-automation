@@ -59,6 +59,7 @@ async goToLandingpage() {
 
 async goToDashboardPage() {
     await this.page.click(this.kembali_ke_dashboard_button);
+    await this.page.waitForTimeout(2000);
 }
 
 async verifyOnTheLandingPage() {
