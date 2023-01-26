@@ -51,6 +51,23 @@ test('Search and view detail on product shopee only with variant ( tags: @melaka
     await productListPage.viewDetailSingleProductwithVariant(product,variant1,variant2);
 });
 
+test.skip('Search and view detail on product tiktok only with variant ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const product = {name:'Iphone Case With Varian Good Condition', sku:'', marketplace:'tiktok', category:'Phones & Electronics - Phone Accessories - Cases, Screen Protectors & Stickers', desc:'Iphone Case With Varian Good Condition Desc', preorder:'', condition:'', weight:'0.1 Kg', price:'Rp 100.000', min_order:'0', stock:'100', total_variant:'2', wholesale_price:[]};
+    const variant1 = {name:'Black', sku:'OTO-TIKTOK-IPHONE-VAR-BLACK', stock:'100', price:'Rp100.000'};
+    const variant2 = {name:'Red', sku:'OTO-TIKTOK-IPHONE-VAR-RED', stock:'100', price:'Rp100.000'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
+    await productListPage.validateMarketplaceConnected('tokopedia', 'shopee', 'tiktok');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(product.name);
+    await productListPage.verifySingleProductwithVariantList(product, variant1, variant2);
+    await productListPage.viewDetailSingleProductwithVariant(product, variant1, variant2);
+});
+
+
 test('Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
@@ -79,7 +96,7 @@ test('Search and view detail on grouped product shopee and tokopedia with varian
 });
 
 // This TC search and view grouped shopee, tokopedia and tiktok will replace TC above of search and view grouped shopee and tokopedia
-test.skip('Search and view detail on grouped product shopee, tokopedia and tiktok with variant ( tags: @melaka-inventory @melaka-jobs)', async ({page})=>
+test.skip('Search and view detail on grouped product shopee, tokopedia and tiktok with variant ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Test Product Auto Grouped', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 30.000',min_order:'0', stock:'300', total_variant:'3', wholesale_price:[]};
@@ -99,9 +116,9 @@ test.skip('Search and view detail on grouped product shopee, tokopedia and tikto
     await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
-    await productListPage.searchByProductName(await tiktok_product.name);
+    await productListPage.searchByProductName(tiktok_product.name);
     await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product, tiktok_product);
-    await productListPage.searchByProductName(await tiktok_product.sku);
+    await productListPage.searchByProductName(tiktok_product.sku);
     await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product, tiktok_product);
     await productListPage.verifyGroupedProductVariantShopee(shopee_product,variant_shopee1,variant_shopee2,variant_shopee3);
     await productListPage.verifyGroupedProductVariantTokopedia(tokped_product,variant_tokped1,variant_tokped2,variant_tokped3);
@@ -109,6 +126,38 @@ test.skip('Search and view detail on grouped product shopee, tokopedia and tikto
     await productListPage.viewDetailGroupedProductwithVariant(shopee_product,variant_shopee1,variant_shopee2);
     await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1,variant_tokped2);
     await productListPage.viewDetailGroupedProductwithVariant(tiktok_product,variant_tiktok1,variant_tiktok2);
+});
+
+test.skip('Search and view detail on grouped product shopee, tokopedia and tiktok with variant. But tiktok connection expired ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'', password:''}; // Will be added later for account shopee tokopedia variant but tiktok variant is expired
+    const shopee_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Test Product Auto Grouped', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 30.000',min_order:'0', stock:'300', total_variant:'3', wholesale_price:[]};
+    const variant_shopee1 = {name:'POP',sku:'OTOTEST04A',stock:'100',price:'Rp30.000'};
+    const variant_shopee2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'100',price:'Rp30.000'};
+    const variant_shopee3 = {name:'ROCK',sku:'OTOTEST04C',stock:'100',price:'Rp30.000'};
+    const tokped_product = {name:'Auto Grouped With Varian', sku:'', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto product grouped with varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 30.000',min_order:'1', stock:'500', total_variant:'3', wholesale_price:[['120','239','20.000'],['240','10.000','18.000']]};
+    const variant_tokped1 = {name:'POP',sku:'OTOTEST04A',stock:'100',price:'Rp30.000'};
+    const variant_tokped2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'100',price:'Rp30.000'};
+    const variant_tokped3 = {name:'ROCK',sku:'OTOTEST04C',stock:'300',price:'Rp30.000'};
+    const tiktok_product = {name:'Auto Grouped With Varian Good Condition', sku: '', marketplace:'tiktok', category:'Toys & Hobbies - Musical Instruments & Accessories - Music Accessories', desc:'Tiktok Auto product grouped with varian', preorder:'', condition:'', weight:'0.1 Kg', price:'Rp 30.000',min_order:'', stock:'300', total_variant:'3', wholesale_price:[]};
+    const variant_tiktok1 = {name:'POP',sku:'OTOTEST04A',stock:'100',price:'Rp30.000'};
+    const variant_tiktok2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'100',price:'Rp30.000'};
+    const variant_tiktok3 = {name:'ROCK',sku:'OTOTEST04C',stock:'300',price:'Rp30.000'};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(tiktok_product.name);
+    await productListPage.validateProductNotFound();
+    await productListPage.searchByProductName(shopee_product.name);
+    await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product);
+    await productListPage.searchByProductName(tokped_product.name);
+    await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product);
+    await productListPage.verifyGroupedProductVariantShopee(shopee_product,variant_shopee1,variant_shopee2,variant_shopee3);
+    await productListPage.verifyGroupedProductVariantTokopedia(tokped_product,variant_tokped1,variant_tokped2,variant_tokped3);
+    await productListPage.viewDetailGroupedProductwithVariant(shopee_product,variant_shopee1,variant_shopee2);
+    await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1,variant_tokped2);
 });
 
 test('Search and view detail on product tokopedia only with no variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -142,22 +191,6 @@ test('Search and view detail on product shopee only with no variant ( tags: @mel
 
 });
 
-test.skip('Search and view detail on product tiktok only with variant ( tags: @melaka-jobs)', async ({page})=>
-{
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Iphone Case With Varian Good Condition', sku:'', marketplace:'tiktok', category:'Phone & Electronics - Audio & Video - Audio & Video Accessories', desc:'Iphone Case With Varian Good Condition Desc', preorder:'', condition:'', weight:'0.1 Kg', price:'Rp 200.000', min_order:'', stock:'200', total_variant:'2', wholesale_price:[]};
-    const variant1 = {name:'Black',sku:'OTO-TIKTOK-IPHONE-VAR-RED', stock:'100', price:'Rp100.000'};
-    const variant2 = {name:'Red',sku:'OTO-TIKTOK-IPHONE-VAR-BLACK', stock:'100', price:'Rp100.000'};
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToInventoryManagementMenu();
-    await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('tokopedia', 'shopee', 'tiktok');
-    await productListPage.validateProductIsExist();
-    await productListPage.searchByProductName(product.name);
-    await productListPage.verifySingleProductwithVariantList(product, variant1, variant2);
-    await productListPage.viewDetailSingleProductwithVariant(product, variant1, variant2);
-});
-
 test.skip('Search and view detail on product tiktok only with no variant ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
@@ -172,6 +205,19 @@ test.skip('Search and view detail on product tiktok only with no variant ( tags:
     await productListPage.viewDetailSingleProductwithNoVariant(product);
 });
 
+test.skip('Search and view detail on product tiktok only with no variant and expired connection ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
+    const product = {name:'Iphone Case With No Varian Good Condition Exp', sku:'', marketplace:'tiktok', category:'Phone & Electronics - Audio & Video - Audio & Video Accessories', desc:'Iphone Case With No Varian Good Condition Desc Exp', preorder:'', condition:'', weight:'0.1 Kg', price:'Rp 100.000', min_order:'', stock:'100', total_variant:'0', wholesale_price:[]};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
+    await productListPage.validateMarketplaceConnected('tiktok');
+    await productListPage.validateProductNotFound();
+    await productListPage.searchByProductName(product.name);
+    await productListPage.validateProductNotFound();
+});
 
 test('Search and view detail on grouped product shopee and tokopedia with no variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel)', async ({page})=>
 {
@@ -311,6 +357,29 @@ test('Search and Filter by marketplace when already connected to shopee and toko
     await productListPage.filterByMarketplace('tokopedia');
     await productListPage.searchByProductName(await tokped_product.name);
     await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product);
+});
+
+test.skip('Search and Filter by marketplace when already connected to shopee, tokopedia and tiktok ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const shopee_product = {name:'Auto Grouped Shopee No Varian', sku:'OTOTEST03', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Product Auto Grouped', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 100.000',min_order:'0', stock:'0', total_variant:'0', wholesale_price:[]};
+    const tokped_product = {name:'Auto Grouped No Varian', sku:'OTOTEST03', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto Grouped No Variant', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 10.000',min_order:'1', stock:'0', total_variant:'0', wholesale_price:[]};
+    const tiktok_product = {name:'Auto Grouped Tiktok No Varian', sku:'OTOTEST03', marketplace:'tiktok', category:'Phones & Electronics - Audio & Video - Audio & Video Accessories', desc:'Auto Grouped Tiktok No Varian Description', preorder:'', condition:'', weight:'0.3 Kg', price:'Rp 100.000', min_order:'', stock:'0', total_variant:'0', wholesale_price:[]};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
+    await productListPage.validateMarketplaceConnected('shopee', 'tokopedia', 'tiktok');
+    await productListPage.validateProductIsExist();
+    await productListPage.filterByMarketplace('shopee');
+    await productListPage.searchByProductName(shopee_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product, tiktok_product);
+    await productListPage.filterByMarketplace('tokopedia');
+    await productListPage.searchByProductName(tokped_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product, tiktok_product);
+    await productListPage.filterByMarketplace('tiktok');
+    await productListPage.searchByProductName(tiktok_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product, tiktok_product);
 });
 
 test('Filter by product stock ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
