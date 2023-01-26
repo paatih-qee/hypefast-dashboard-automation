@@ -404,3 +404,174 @@ test('Verified User trigger refresh button after fill stock in form ( tags: @mel
     await managementInventoryStockInPage.validateStockInInitialPage();
 });
 
+test('Verified User edit product stock and cost price for Pembelian using single setting( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // saas-2290
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add the product
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(...product);
+    // input single stock and harga modal
+    await managementInventoryStockInPage.singleUpdateStockIn(...product);
+    // validate product in product list
+    await managementInventoryStockInPage.validateProductAddedToProductList(...product);
+});
+
+test('Verified User with product and variant edit stock and cost price for Pembelian using single setting( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+
+    // saas-2290
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add the product
+    await managementInventoryStockInPage.selectAndAddProductWithVariantFromPopup(...product);
+    // input single stock and harga modal and validate
+    await managementInventoryStockInPage.singleUpdateProductWithVariantStockIn(...product);
+});
+
+test('Verified User remove product for Pembelian from product list( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // saas-2290
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add the product
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(...product);
+    // remove product from the list
+    await managementInventoryStockInPage.validateRemoveProductFromList(...product);
+});
+
+test('Verified User click pilih semua and reset button( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // saas-2291
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add the product
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(...product);
+    // validate bulk update and reset checklist
+    await managementInventoryStockInPage.validateBulkUpdateAndReset();
+    
+});
+
+test('Verified User bulk remove product for Pembelian( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // saas-2291
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add the product
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(...product);
+    // remove the product using bulk update
+    await managementInventoryStockInPage.validateRemoveBulkUpdate(...product);
+});
+
+test('Verified User bulk edit product cost price for Pembelian( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // saas-2291
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add the product
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(product1, product2);
+    // change product cost using bulk update and validate
+    await managementInventoryStockInPage.validateProductCostBulkUpdate(product1, product2)
+});
+
+test('Verified User bulk edit product stock for Pembelian( tags: @melaka-product-list )', async ({page})=>
+{
+    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
+    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
+
+    // saas-2291
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input stock in form
+    await managementInventoryStockInPage.stockInSelectPembelian();
+    // add the product
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(product1, product2);
+    // change product stock using bulk update and validate
+    await managementInventoryStockInPage.validateProductStockBulkUpdate(product1, product2);
+});
