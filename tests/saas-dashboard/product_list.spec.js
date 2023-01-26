@@ -213,7 +213,7 @@ test.skip('Search and view detail on product tiktok only with no variant and exp
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('tokopedia', 'shopee', 'tiktok');
+    await productListPage.validateMarketplaceConnected('tiktok');
     await productListPage.validateProductNotFound();
     await productListPage.searchByProductName(product.name);
     await productListPage.validateProductNotFound();
