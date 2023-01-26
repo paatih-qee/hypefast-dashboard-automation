@@ -875,7 +875,11 @@ async validateErrorCreateVoucherOnBasicInfoPage() {
     // Change default value to empty
     // Minimum basket empty validation
     await this.page.fill(this.minimum_pembelian_field, '');
-    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Wajib diisi.');
+    await expect(this.page.locator(this.minimum_pembelian_field_error)).toContainText('Wajib diisi angka.');
+    await this.page.fill(this.minimum_pembelian_field, '1000.0');
+    await expect(this.page.locator(this.minimum_pembelian_field_error)).not.toBeVisible();
+    await this.page.fill(this.minimum_pembelian_field, '1000');
+    await expect(this.page.locator(this.minimum_pembelian_field_error)).not.toBeVisible();
     // Usage quantity empty validation
     await this.page.fill(this.maksimal_pemakaian_voucher_field, '');
     await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Wajib diisi.');
