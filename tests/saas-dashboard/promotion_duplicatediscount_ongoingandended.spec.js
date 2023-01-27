@@ -98,15 +98,13 @@ test.skip('Discount - Create shopee discount for ended cases ( tags: @melaka-dis
     await promotionPage.verifySinglePromotionData(promotion_data);
 });
 
-test.skip('Discount - Duplicate scheduled shopee promotion ( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>
+test('Discount - Duplicate scheduled shopee promotion using different period ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
 {
-    const promotion_data = {promotion_name:'Diskon Shopee for ended cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
+    const promotion_data = {promotion_name:'Diskon Shopee for duplicate cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const new_promotion_data = {promotion_name:'Duplicated Scheduled Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
-    const new_product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-    const new_product2 = {product_name:'Auto shopee ended 03', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]};
-
+    const product2 = {product_name:'Auto shopee ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const new_promotion_data = {promotion_name:'Duplicated Scheduled Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
+    
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -114,29 +112,100 @@ test.skip('Discount - Duplicate scheduled shopee promotion ( tags: @melaka-disco
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
-    // Filter promotion based on scheduled status and assert promotion list only scheduled status
-    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
+    // Complete add shopee with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductShopeeDiscountNominal(product1, product2);
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1, product2);
+    // Filter based on status on schedule
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
-    // Filter based on tokopedia online shop
-    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('shopee');
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
-    // Assert promotion list with scheduled status cant be delete (delete button not show)
-    await promotionPage.verifyDeleteButtonNotVisible();
     // Duplicate scheduled discount promotion - basic info
     await promotionPage.clickDuplicatePromotion();
     await discountBasicInfoPage.verifyDuplicatedPrefilledDiscountBasicInfo(promotion_data);
     await discountBasicInfoPage.changeDuplicatedPrefilledDiscountBasicInfoValue(new_promotion_data);
     // Duplicate scheduled discount promotion - products
-    await discountAddProductPage.verifyDuplicatedPrefilledDiscountProducts(product1,product2);
-    await discountAddProductPage.changeDuplicatedPrefilledDiscountProductsValue(new_product1,new_product2);
+    await discountAddProductPage.validateAddProductSingleMarketplace(product1,product2);
+    await discountAddProductPage.addProductClickLanjutkan();
     // Preview duplicated discount promotion
-    await discountPreviewPage.previewCompleteShopeeDiscount(new_promotion_data,new_product1,new_product2);
+    await discountPreviewPage.previewCompleteShopeeDiscount(new_promotion_data,product1,product2);
     // verify promotion detail
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    await promotionPage.searchPromotion(new_promotion_data);
     await promotionPage.verifySinglePromotionData(new_promotion_data);
     // Delete promotion duplicated from scheduled
     await promotionPage.deleteSinglePromotion(new_promotion_data);
+    // search 1st discount
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    await promotionPage.searchPromotion(promotion_data);
+    await promotionPage.verifySinglePromotionData(promotion_data);
+    // Delete promotion duplicated from scheduled
+    await promotionPage.deleteSinglePromotion(promotion_data);
+});
+
+test('Discount - Duplicate scheduled shopee promotion using same period ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
+{
+    const promotion_data = {promotion_name:'Diskon Shopee for duplicate cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:''}
+    const product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'Auto shopee ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const new_promotion_data = {promotion_name:'Duplicated Scheduled Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
+    const new_product1 = {product_name:'Auto shopee ended 03', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const new_product2 = {product_name:'Auto shopee 231001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    
+    test.slow();
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // Access to Create discount page
+    await promotionPage.createNewDiscount();
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data);
+    // Complete add shopee with discount nominal and klik lanjutkan
+    await discountAddProductPage.addProductShopeeDiscountNominal(product1, product2);
+    // verify popup and click lanjutkan & back to page view
+    await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1, product2);
+    // Filter based on status on schedule
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    // Filter based on promotion type
+    await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
+    // verify first list data
+    await promotionPage.verifySinglePromotionData(promotion_data);
+    // Duplicate scheduled discount promotion - basic info
+    await promotionPage.clickDuplicatePromotion();
+    await discountBasicInfoPage.verifyDuplicatedPrefilledDiscountBasicInfo(promotion_data);
+    await discountBasicInfoPage.changeDuplicatedPrefilledDiscountBasicInfoValueSamePeriod(new_promotion_data);
+    // validate product is not available in step 2
+    await discountAddProductPage.validateDuplicateProductNotAvailable(product1,product2);
+    await discountAddProductPage.addProductShopeeDiscountNominal(new_product1, new_product2);
+    // validate product1 & 2 is not carried to preview page
+    await discountPreviewPage.previewValidateRemovingNotAvailable(product1,product2);
+    await discountPreviewPage.previewCompleteShopeeDiscount(new_promotion_data, new_product1, new_product2);
+    // verify promotion detail
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    await promotionPage.searchPromotion(new_promotion_data);
+    await promotionPage.verifySinglePromotionData(new_promotion_data);
+    // Delete promotion duplicated from scheduled
+    await promotionPage.deleteSinglePromotion(new_promotion_data);
+    // search 1st discount
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    await promotionPage.searchPromotion(promotion_data);
+    await promotionPage.verifySinglePromotionData(promotion_data);
+    // Delete promotion duplicated from scheduled
+    await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
 test.skip('Discount - Create tokped & shopee for ended cases( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>

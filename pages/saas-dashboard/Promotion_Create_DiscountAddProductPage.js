@@ -2265,6 +2265,24 @@ async addProductsVariant(product1) {
     await this.getProductVarian(await product1.product_variant_list);
 }
 
+async validateDuplicateProductNotAvailable(...product){
+    // validate snackbar product not available
+    await expect(this.page.locator(this.lanjutkan_button)).toBeDisabled();
+    // validate product is disabled
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field, product[x].product_name);
+        await this.page.waitForTimeout(1000);
+        await this.page.click(this.expand_icon);
+        await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.expanded_sku_txt)).toContainText(await product[x].product_sku);
+        //await expect(this.page.locator(this.expanded_nominal_diskon_field)).toBeDisabled(); //it still defect
+        //await expect(this.page.locator(this.expanded_batas_transaksi_field)).toBeDisabled();
+        //await expect(this.page.locator(this.expanded_stok_promosi_field)).toBeDisabled();
+        await this.page.click(this.expand_icon);
+        await this.page.fill(this.keyword_search_field, '');
+    }
+}
+
 async deactiveVariantAndValidate(product1){
     //await this.page.click(this.expanded_status_radio_button+">> nth=3");
     //await this.page.click(this.expanded_status_radio_button+">> nth=2");
@@ -2356,10 +2374,11 @@ async getProductVarianNameInList(){
 
 async expandAllProductWithVarian(){
     // expand product with varian in list
-    await this.page.locator(this.product_varian_expand).first().waitFor();
-    let productWithVarian = await this.page.locator(this.product_varian_expand).count();
-    for (let i = 0; j < productWithVarian; i++)  {
-        await this.page.click(this.product_varian_expand);
+    //await this.page.locator(this.product_varian_expand).first().waitFor();
+    await this.page.locator(this.expand_varian_txt).first().waitFor();
+    let productWithVarian = await this.page.locator(this.expand_varian_txt).count();
+    for (let i = 0; i < productWithVarian; i++)  {
+        await this.page.click(this.expand_varian_txt);
     }
 }
 

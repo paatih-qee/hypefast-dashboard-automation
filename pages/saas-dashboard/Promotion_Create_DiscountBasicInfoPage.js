@@ -451,10 +451,35 @@ async changeDuplicatedPrefilledDiscountBasicInfoValue(new_promotion_data) {
     // change promotion name
     await this.page.fill(this.nama_promosi_diskon_field, await new_promotion_data.promotion_name);
     // change start time
+    await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(5, '09:00'));
+    // change end time
+    await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(6, '12:00'));
+    //get new period value
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    new_promotion_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    new_promotion_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
+    new_promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    new_promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    //new_promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    //new_promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    console.log('start time baru '+new_promotion_data.promotion_start_time);
+    console.log('start end baru '+new_promotion_data.promotion_end_time);
+    await this.page.click(this.lanjutkan_button);
+}
+
+async changeDuplicatedPrefilledDiscountBasicInfoValueSamePeriod(new_promotion_data) {
+    // change promotion name
+    await this.page.fill(this.nama_promosi_diskon_field, await new_promotion_data.promotion_name);
+    // change start time
     await this.page.fill(this.waktu_mulai_field, await this.setDateAndTime(2, '09:00'));
     // change end time
     await this.page.fill(this.waktu_berakhir_field, await this.setDateAndTime(3, '12:00'));
     //get new period value
+    const promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
+    const promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
+    new_promotion_data.promotion_list_start_time = await this.convertFormatDateForPromotionListPage(promotion_start_time);
+    new_promotion_data.promotion_list_end_time = await this.convertFormatDateForPromotionListPage(promotion_end_time);
     new_promotion_data.promotion_start_time = await this.page.inputValue(this.waktu_mulai_field);
     new_promotion_data.promotion_end_time = await this.page.inputValue(this.waktu_berakhir_field);
     await this.page.click(this.lanjutkan_button);

@@ -282,6 +282,15 @@ async validatePreviewProductListNotFound(){
     //await expect(this.page.locator(this.empty_product_list_txt)).toHaveText("Product not found"); // error saas-859
 }
 
+async previewValidateRemovingNotAvailable(...product){
+    await this.page.waitForTimeout(1000);
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field, product[x].product_name);
+        await expect(this.page.locator('text="Maaf, tidak ada hasil sesuai filter."')).toBeVisible();
+        await this.page.fill(this.keyword_search_field, '');
+    }
+}
+
 async previewTokpedWithVariant(promotion_data, varian1_product1, varian2_product1, varian3_product1, varian4_product1) {
     await expect(this.page.locator(this.toko_online_txt)).toHaveText("Tokopedia");
     await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveText(await promotion_data.promotion_name);
