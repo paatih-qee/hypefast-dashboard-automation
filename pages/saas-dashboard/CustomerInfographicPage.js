@@ -19,6 +19,7 @@ constructor(page) {
     // select marketplace checkbox
     this.shopee_checkbox = '[data-testid="demographics__checkbox____dropdownlist__shopee"]';
     this.tokopedia_checkbox = '[data-testid="demographics__checkbox____dropdownlist__tokopedia"]';
+    this.tiktok_checkbox = '[data-testid="demographics__checkbox____dropdownlist__tiktok"]';
     // placeholder text when have no marketplace connection
     this.no_mp_placeholder_heading_text = '[data-testid="demographics__text__no-mp-placeholder-heading-text"]';
     this.no_mp_placeholder_normal_text = '[data-testid="demographics__text__no-mp-placeholder-normal-text"]';
@@ -157,18 +158,34 @@ async verifyDefaultTransactionPeriodFilter() {
 }
 
 async verifyDefaultMarketplaceFilter(channel) {
-    if (channel == "No mp connection"){
-        await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
-        await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
-    } else if (channel == 'All'){
-        await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
-    } else if (channel == 'Shopee'){
-        await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
-    } else if (channel == 'Tokopedia'){
-        await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
-        await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
+    switch (channel.toLowerCase()) {
+        case ('no mp connection'):
+            await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
+            await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
+            // await expect(this.page.locator(this.tiktok_checkbox)).toBeDisabled(); Commented until Tiktok is released on Staging
+            break;
+        case('all'):
+            await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
+            await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
+            // await expect(this.page.locator(this.tiktok_checkbox)).toBeEnabled(); Commented until Tiktok is released on Staging
+            break;
+        case('shopee'):
+            await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
+            await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
+            // await expect(this.page.locator(this.tiktok_checkbox)).toBeDisabled(); Commented until Tiktok is released on Staging
+            break;
+        case('tokopedia'):
+            await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
+            await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
+            // await expect(this.page.locator(this.tiktok_checkbox)).toBeDisabled(); Commented until Tiktok is released on Staging
+            break;
+        case('tiktok'):
+            await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
+            await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
+            // await expect(this.page.locator(this.tiktok_checkbox)).toBeEnabled(); Commented until Tiktok is released on Staging
+            break;
+        default:
+            throw Error('Please input : no mp connection, shopee, tokopedia, and tiktok');
     }
 }
 

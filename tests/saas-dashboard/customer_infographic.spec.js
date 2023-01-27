@@ -178,6 +178,37 @@ test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demograp
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
+test.skip('Customer Infographic - Filter data by all connected marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
+{
+    // Test data
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify customer infografic overview page
+    await customerInfographicPage.verifyDefaultMarketplaceFilter('All');
+    // Filter by Shopee
+    await customerInfographicPage.filterByMarketplace('Shopee');
+    // Verify customer infography visibility
+    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    // Filter by Tokopedia
+    await customerInfographicPage.filterByMarketplace('Tokopedia');
+    // Verify customer infography visibility
+    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    // Filter by Shopee and Tokopedia
+    await customerInfographicPage.filterByMarketplace('All');
+    // Verify customer infography visibility
+    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    // Filter by Uncheck All Marketplace
+    await customerInfographicPage.filterByMarketplace('No Marketplace');
+    // Verify customer infografic overview page
+    await customerInfographicPage.verifyAllsectionNoOrderData();
+});
+
 test('Customer Infographic - Filter data by date range ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
