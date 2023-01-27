@@ -178,7 +178,7 @@ test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demograp
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test.skip('Customer Infographic - Filter data by all connected marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
+test.skip('Customer Infographic - Filter data by all connected marketplaces ( tags: @melaka-jobs )', async ({page})=>
 {
     // Test data
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
@@ -197,6 +197,10 @@ test.skip('Customer Infographic - Filter data by all connected marketplaces ( ta
     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
     // Filter by Tokopedia
     await customerInfographicPage.filterByMarketplace('Tokopedia');
+    // Verify customer infography visibility
+    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    // Filter by Tiktok
+    await customerInfographicPage.filterByMarketplace('Tiktok');
     // Verify customer infography visibility
     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
     // Filter by Shopee and Tokopedia
