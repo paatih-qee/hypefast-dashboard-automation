@@ -448,9 +448,10 @@ async filterByMarketplace(marketplace){
         case 'all':
             await this.validateCheckboxNotChecked('shopee');
             await this.validateCheckboxNotChecked('tokopedia');
-            await this.validateCheckboxNotChecked('tiktok');
+            // await this.validateCheckboxNotChecked('tiktok'); Commented until Tiktok is released on Staging
             await this.page.click(this.shopee_checkbox);
             await this.page.click(this.tokopedia_checkbox);
+            // await this.page.click(this.tiktok_checkbox); Commented until Tiktok is released on Staging
             await this.page.waitForTimeout(10000);
             break;
         case 'shopee':
@@ -471,6 +472,7 @@ async filterByMarketplace(marketplace){
         case 'no marketplace':
             await this.validateCheckboxNotChecked('shopee');
             await this.validateCheckboxNotChecked('tokopedia');
+            // await this.validateCheckboxNotChecked(tiktok); Commented until Tiktok is released on Staging
             await this.page.waitForTimeout(10000);
             break;
     }
