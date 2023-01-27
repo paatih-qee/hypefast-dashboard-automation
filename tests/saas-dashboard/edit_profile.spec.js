@@ -123,7 +123,7 @@ test('Edit Profile - User edit informasi umum then input name less than 5 char i
     await editProfilePage.inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField();
 });
 
-test('Edit Profile - User successfully edit email and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-production @melaka-regression-edit-profile-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Edit Profile - User successfully edit email and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-regression-edit-profile-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -252,7 +252,7 @@ test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-pr
     await editProfileChangeEmailPage.inputInvalidEmail();
 });
 
-test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-production @melaka-regression-edit-profile-parallel)', async ({page})=>
+test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -289,7 +289,7 @@ test('Edit Profile - User edit email using new email and register using old emai
     await registerPage.registerNewUserToSAASDashboard(new_user1);
 });
 
-test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-parallel @melaka-production @melaka-regression-edit-profile-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-parallel @melaka-regression-edit-profile-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -418,7 +418,7 @@ test('Edit Profile - Change status account from unverified to verified from edit
     await mailtrapPage.verifyGetTwoInbox(await new_user1.email);
 });
 
-test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edit-profile @melaka-parallel @melaka-production @melaka-smoke-test-parallel)', async ({page})=>
+test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edit-profile @melaka-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
     new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
