@@ -85,7 +85,7 @@ async validateRegisterFormWithInvalidFormat() {
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field,"+123123");
     await this.page.locator(this.nomor_telepon_text_field).press('Enter');
-    await expect(this.page.locator(this.nama_error_message)).toHaveText('Wajib diisi, min. 5 karakter');
+    await expect(this.page.locator(this.nama_error_message)).toHaveText('Wajib diisi, min. 5 karakter.');
     await expect(this.page.locator(this.nama_error_message)).toHaveAttribute('class', /text-red-R700/);
     await expect(this.page.locator(this.email_error_message)).toHaveText('Harap isi dengan format yang benar.');
     await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
