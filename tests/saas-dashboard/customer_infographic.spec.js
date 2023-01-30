@@ -132,23 +132,6 @@ test('Customer Infographic - Verify customer infographic with user that only con
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Verify customer infographic with user that connected to both shopee and tokopedia ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
-{
-    // Test data
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographicMenu();
-    // Verify customer infografic overview page
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia');
-    // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
-});
-
 test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
@@ -161,7 +144,10 @@ test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demograp
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
-    await customerInfographicPage.verifyDefaultMarketplaceFilter('Shopee', 'Tokopedia');
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia');
+    // await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia', 'Tiktok'); Commented until Tiktok is released on Staging
+    // Verify customer infography visibility
+    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
     // Filter by Shopee
     await customerInfographicPage.filterByMarketplace('Shopee');
     // Verify customer infography visibility
@@ -192,7 +178,7 @@ test.skip('Customer Infographic - Filter data by all connected marketplaces ( ta
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
-    await customerInfographicPage.verifyDefaultMarketplaceFilter('All');
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia', 'Tiktok');
     // Filter by Shopee
     await customerInfographicPage.filterByMarketplace('Shopee');
     // Verify customer infography visibility
