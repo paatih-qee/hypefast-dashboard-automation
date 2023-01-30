@@ -159,35 +159,39 @@ async verifyDefaultTransactionPeriodFilter() {
     await expect(this.page.locator(this.terapkan_filter_button)).toBeDisabled();
 }
 
-async verifyDefaultMarketplaceFilter(channel) {
-    switch (channel.toLowerCase()) {
-        case ('no mp connection'):
-            await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
-            await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
-            // await expect(this.page.locator(this.tiktok_checkbox)).toBeDisabled(); Commented until Tiktok is released on Staging
-            break;
-        case('all'):
-            await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
-            await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
-            // await expect(this.page.locator(this.tiktok_checkbox)).toBeEnabled(); Commented until Tiktok is released on Staging
-            break;
-        case('shopee'):
-            await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
-            await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
-            // await expect(this.page.locator(this.tiktok_checkbox)).toBeDisabled(); Commented until Tiktok is released on Staging
-            break;
-        case('tokopedia'):
-            await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
-            await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
-            // await expect(this.page.locator(this.tiktok_checkbox)).toBeDisabled(); Commented until Tiktok is released on Staging
-            break;
-        case('tiktok'):
-            await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
-            await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
-            // await expect(this.page.locator(this.tiktok_checkbox)).toBeEnabled(); Commented until Tiktok is released on Staging
-            break;
-        default:
-            throw Error('Please input : no mp connection, shopee, tokopedia, and tiktok');
+async verifyConnectedMarketplaceFilter(...connectedMarketplaces) {
+    for (let i = 0; i < connectedMarketplaces.length; i++) {
+        switch (connectedMarketplaces[i].toLowerCase()) {
+            case ('shopee'):
+                await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
+                break;
+            case ('tokopedia'):
+                await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
+                break;
+            case ('tiktok'):
+                await expect(this.page.locator(this.tiktok_checkbox)).toBeEnabled();
+                break;
+            default:
+                throw Error('Please input : shopee, tokopedia, and tiktok');
+        }
+    }
+}
+
+async verifyUnconnectedMarketplaceFilter(...connectedMarketplaces) {
+    for (let i = 0; i < connectedMarketplaces.length; i++) {
+        switch (connectedMarketplaces[i].toLowerCase()) {
+            case ('shopee'):
+                await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
+                break;
+            case ('tokopedia'):
+                await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
+                break;
+            case ('tiktok'):
+                await expect(this.page.locator(this.tiktok_checkbox)).toBeDisabled();
+                break;
+            default:
+                throw Error('Please input : shopee, tokopedia, and tiktok');
+        }
     }
 }
 
@@ -195,7 +199,8 @@ async verifyCustomerInfographicPageWhenNoMarketplaceConnection() {
     await this.verifyHeaderCustomerInfographicPage();
     await this.verifySellerAcademyTextLink();
     await this.verifyDefaultTransactionPeriodFilter();
-    await this.verifyDefaultMarketplaceFilter("No mp connection");
+    await this.verifyUnconnectedMarketplaceFilter('shopee', 'tokopedia');
+    // await this.verifyUnconnectedMarketplaceFilter('shopee', 'tokopedia', 'tiktok'); Commented until Tiktok is released on Staging
     await this.verifyNoMarketplacConnection();
 }
 

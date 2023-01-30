@@ -124,8 +124,10 @@ test('Customer Infographic - Verify customer infographic with user that only con
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
-    // Verify marketplace source of order
-    await customerInfographicPage.verifyDefaultMarketplaceFilter('Shopee');
+    // Verify marketplace filter checkbox of Shopee is checked
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee');
+    // Verify marketplace filter checkbox of Tokopedia is checked
+    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Tokopedia');
     // Verify customer infography visibility have no data
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
@@ -142,7 +144,7 @@ test('Customer Infographic - Verify customer infographic with user that connecte
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
-    await customerInfographicPage.verifyDefaultMarketplaceFilter('All');
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia');
     // Verify customer infography visibility
     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
 });
@@ -159,7 +161,7 @@ test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demograp
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
-    await customerInfographicPage.verifyDefaultMarketplaceFilter('All');
+    await customerInfographicPage.verifyDefaultMarketplaceFilter('Shopee', 'Tokopedia');
     // Filter by Shopee
     await customerInfographicPage.filterByMarketplace('Shopee');
     // Verify customer infography visibility
@@ -287,7 +289,7 @@ test('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @mela
 //     // Verify user can access customer infographic menu
 //     await homePage.clickCustomerInfographicMenu();
 //     // Verify customer infografic overview page
-//     await customerInfographicPage.verifyDefaultMarketplaceFilter('Tokopedia only');
+//     await customerInfographicPage.verifyConnectedMarketplaceFilter('Tokopedia only');
 //     // Verify customer infography visibility
 //     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
 // });
@@ -319,7 +321,7 @@ test('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @mela
 //     // Verify user can access customer infographic menu
 //     await homePage.clickCustomerInfographicMenu();
 //     // Verify marketplace source of order
-//     await customerInfographicPage.verifyDefaultMarketplaceFilter('Shopee');
+//     await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee');
 //     // Verify customer infography visibility
 //     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
 // });
