@@ -64,9 +64,9 @@ async failedLoginWithInvalidCredentials() {
     await this.page.fill(this.popup_login_email_text_field, "invalid@mail.com");
     await this.page.fill(this.popup_login_kata_sandi_text_field, "inva");
     await this.page.click(this.popup_login_button);
-    await expect(this.page.locator(this.popup_login_email_error_message)).toContainText("Email atau kata sandi tidak valid.");
+    await expect(this.page.locator(this.popup_login_email_error_message)).toHaveText("Email atau kata sandi tidak valid.");
     await expect(this.page.locator(this.popup_login_email_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(this.page.locator(this.popup_login_kata_sandi_error_message)).toContainText("Email atau kata sandi tidak valid.");
+    await expect(this.page.locator(this.popup_login_kata_sandi_error_message)).toHaveText("Email atau kata sandi tidak valid.");
     await expect(this.page.locator(this.popup_login_kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 
@@ -110,8 +110,8 @@ async failedregisterToParticipatingEvents(user) {
     await this.page.click(this.popup_register_konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.popup_register_konfirmasi_kata_sandi_text_field, await user.password);
     await this.page.click(this.popup_register_daftar_sekarang_button);
-    // await expect(this.page.locator(this.popup_register_email_error_message)).toContainText('Email sudah terdaftar.'); Defect
-    // await expect(this.page.locator(this.popup_register_email_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.popup_register_email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
+    await expect(this.page.locator(this.popup_register_email_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 }
 
