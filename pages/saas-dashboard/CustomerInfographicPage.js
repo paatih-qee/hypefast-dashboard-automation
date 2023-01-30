@@ -144,7 +144,9 @@ constructor(page) {
 
 async verifyHeaderCustomerInfographicPage() {
     // Verify title header on customer infographic page
-    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Demografis Pembeli");
+    // await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Demografis Pembeli");
+    await expect(this.page.locator(this.infografis_pelanggan_page_title + ">> nth=0")).toHaveText("Demografis Pembeli");
+    await expect(this.page.locator(this.infografis_pelanggan_page_title + ">> nth=1")).toHaveText("Demografis Pembeli");
 }
 
 async verifyDefaultTransactionPeriodFilter() {
