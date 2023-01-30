@@ -26,15 +26,15 @@ async successUpdateEmail(account_data) {
     // Assert url
     await expect(this.page).toHaveURL(/.*\/account\/profile\/change-email/);
     // Assert header
-    await expect(this.page.locator(this.header_ubah_email_text)).toContainText('Ubah Email');
-    await expect(this.page.locator(this.header_masukkan_email_baru_text)).toContainText('Masukkan Email Baru');
+    await expect(this.page.locator(this.header_ubah_email_text)).toHaveText('Ubah Email');
+    await expect(this.page.locator(this.header_masukkan_email_baru_text)).toHaveText('Masukkan Email Baru');
     // Input new email
     await this.page.fill(this.email_baru_field, await account_data.email);
     await this.page.click(this.ubah_email_button);
     //Assert success edit email
-    await expect(this.page.locator(this.success_message_notif_text)).toContainText('Email Berhasil Diubah!');
-    await expect(this.page.locator(this.email_baru_text)).toContainText(await account_data.email);
-    await expect(this.page.locator(this.information_text)).toContainText('Harap diingat bahwa email ini akan digunakan saat kamu login dan kamu perlu melakukan verifikasi ulang melalui email baru ini.');
+    await expect(this.page.locator(this.success_message_notif_text)).toHaveText('Email Berhasil Diubah!');
+    await expect(this.page.locator(this.email_baru_text)).toHaveText(await account_data.email);
+    await expect(this.page.locator(this.information_text)).toHaveText('Harap diingat bahwa email ini akan digunakan saat kamu login dan kamu perlu melakukan verifikasi ulang melalui email baru ini.');
     // Click kembali ke edit profile button
     await this.page.click(this.kembali_ke_edit_profile_button);
 }
@@ -43,8 +43,8 @@ async successUpdateEmailWithInputPassword(account_data, new_user1) {
     // Assert url
     await expect(this.page).toHaveURL(/.*\/account\/profile\/change-email/);
     // Assert header
-    await expect(this.page.locator(this.header_ubah_email_text)).toContainText('Ubah Email');
-    await expect(this.page.locator(this.header_masukkan_email_baru_text)).toContainText('Masukkan Email Baru');
+    await expect(this.page.locator(this.header_ubah_email_text)).toHaveText('Ubah Email');
+    await expect(this.page.locator(this.header_masukkan_email_baru_text)).toHaveText('Masukkan Email Baru');
     // Wait session login expired
     await this.page.waitForTimeout(23000);
     // Input new email
@@ -56,9 +56,9 @@ async successUpdateEmailWithInputPassword(account_data, new_user1) {
     // Click ubah email button again
     await this.page.click(this.ubah_email_button);
     //Assert success edit email
-    await expect(this.page.locator(this.success_message_notif_text)).toContainText('Email Berhasil Diubah!');
-    await expect(this.page.locator(this.email_baru_text)).toContainText(await account_data.email);
-    await expect(this.page.locator(this.information_text)).toContainText('Harap diingat bahwa email ini akan digunakan saat kamu login dan kamu perlu melakukan verifikasi ulang melalui email baru ini.');
+    await expect(this.page.locator(this.success_message_notif_text)).toHaveText('Email Berhasil Diubah!');
+    await expect(this.page.locator(this.email_baru_text)).toHaveText(await account_data.email);
+    await expect(this.page.locator(this.information_text)).toHaveText('Harap diingat bahwa email ini akan digunakan saat kamu login dan kamu perlu melakukan verifikasi ulang melalui email baru ini.');
     // Click kembali ke edit profile button
     await this.page.click(this.kembali_ke_edit_profile_button);
 }
@@ -66,16 +66,16 @@ async successUpdateEmailWithInputPassword(account_data, new_user1) {
 async inputInvalidEmail() {
     // Input invalid email and assert
     await this.page.fill(this.email_baru_field, 'aaa');
-    await expect(this.page.locator(this.error_message_email_baru_field)).toContainText('Harap isi dengan format yang benar');
+    await expect(this.page.locator(this.error_message_email_baru_field)).toHaveText('Harap isi dengan format yang benar.');
     // Input empty string and assert
     await this.page.fill(this.email_baru_field, '');
-    await expect(this.page.locator(this.error_message_email_baru_field)).toContainText('Wajib diisi.');
+    await expect(this.page.locator(this.error_message_email_baru_field)).toHaveText('Wajib diisi.');
 }
 
 async updateEmailWithRegisteredEmail() {
     await this.page.fill(this.email_baru_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL'])
     await this.page.click(this.ubah_email_button);
-    await expect(this.page.locator(this.error_message_email_baru_field)).toContainText('Email sudah terdaftar.');
+    await expect(this.page.locator(this.error_message_email_baru_field)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
 }
 
 }
