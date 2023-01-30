@@ -113,7 +113,7 @@ test('Customer Infographic - User have no marketplace connection can access to m
     await mpConnectionPage.verifyNoMarketplaceConnected()
 });
 
-test('Customer Infographic - Verify customer infographic with user that only connected to shopee and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that only connected to Shopee and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
@@ -131,6 +131,64 @@ test('Customer Infographic - Verify customer infographic with user that only con
     // Verify customer infography visibility have no data
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
+
+test.skip('Customer Infographic - Verify customer infographic with user only connected to Shopee Tokopedia and have no data ( tags: @melaka-jobs)', async ({page})=>
+{
+    // Test data
+    const account = {email:'akundummyshopeetokopedia@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify marketplace filter checkbox of Shopee is checked
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia');
+    // Verify marketplace filter checkbox of Tokopedia is checked
+    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Tiktok');
+    // Verify customer infography visibility have no data
+    await customerInfographicPage.verifyAllsectionNoOrderData();
+});
+
+test.skip('Customer Infographic - Verify customer infographic with user only connected to Shopee Tiktok and have no data ( tags: @melaka-jobs)', async ({page})=>
+{
+    // Test data
+    const account = {email:'akundummyshopeetiktok@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify marketplace filter checkbox of Shopee is checked
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tiktok');
+    // Verify marketplace filter checkbox of Tokopedia is checked
+    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Tokopedia');
+    // Verify customer infography visibility have no data
+    await customerInfographicPage.verifyAllsectionNoOrderData();
+});
+
+test.skip('Customer Infographic - Verify customer infographic with user only connected to Tokopedia Tiktok and have no data ( tags: @melaka-jobs)', async ({page})=>
+{
+    // Test data
+    const account = {email:'akundummytokopediatiktok@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify marketplace filter checkbox of Shopee is checked
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Tokopedia', 'Tiktok');
+    // Verify marketplace filter checkbox of Tokopedia is checked
+    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee');
+    // Verify customer infography visibility have no data
+    await customerInfographicPage.verifyAllsectionNoOrderData();
+});
+
 
 test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
