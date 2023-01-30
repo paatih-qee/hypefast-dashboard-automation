@@ -123,11 +123,13 @@ async createNewEvents(auth, data_events){
 async setDates(additional_day){
     var currentTime = new Date();
     var year = currentTime.getFullYear();
-    var month = currentTime.getMonth() + 1; // months are zero-indexed
-    var day = currentTime.getDate()+additional_day;
+    var months = currentTime.getMonth() + 1; // months are zero-indexed
+    var days = currentTime.getDate()+additional_day;
     var hours = currentTime.getHours();
     var minutes = currentTime.getMinutes();
     var seconds = currentTime.getSeconds();
+    var month = await this.validateMonth(year, months, days);
+    var day = await this.validateDays(year, months, days);
     // add leading zeros if necessary
     month = (month < 10) ? "0" + month : month;
     day = (day < 10) ? "0" + day : day;
@@ -148,6 +150,26 @@ async setDates(additional_day){
     var dateTimeString = year + "-" + month + "-" + day + "T" + hours + ":" + minutes + ":" + seconds + timeZoneSign + timeZoneOffsetHours + ":" + timeZoneOffsetMinutes;
     console.log(dateTimeString);
     return dateTimeString;
+}
+
+async validateDays(year, month, day){
+    let total_day = new Date(year, month, 0).getDate();
+
+    if (day > total_day) {
+        return day = day - total_day
+    } else {
+        return day
+    }
+}
+
+async validateMonth(year, month, day){
+    let total_day = new Date(year, month, 0).getDate();
+
+    if (day > total_day) {
+        return month = month + 1
+    } else {
+        return month
+    }
 }
 
 async deactiveAllEvents(auth){
