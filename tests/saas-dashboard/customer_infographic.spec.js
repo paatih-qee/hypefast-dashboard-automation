@@ -302,11 +302,12 @@ test.skip('Customer Infographic - Filter data by date range for all marketplaces
     const startDate = ''; // Will be created later after there are orders from Tiktok
     const endDate1 = ''; // Will be created later after there are orders from Tiktok
     const endDate2 = ''; // Will be created later after there are orders from Tiktok
-    const province1 = { name:'DKI JAKARTA', order:'2'};
-    const province2 = { name:'SUMATERA BARAT', order:'1'};
-    const aov = 'Rp 130.000';
-    const order_freq = [['1x','7'], ['2x','1'], ['3x','2'], ['>3x','2']];
-    const gender = [['Wanita','25.0%'], ['Pria','66.7%'], ['Tidak Diketahui','8.3%']];
+    const province1 = { name:'', order:''}; // Will be created later after there are orders from Tiktok
+    const province2 = { name:'', order:''}; // Will be created later after there are orders from Tiktok
+    const province3 = { name: '', order: ''}; // Will be created later after there are orders from Tiktok
+    const aov = ''; // Will be created later after there are orders from Tiktok
+    const order_freq = []; // Will be created later after there are orders from Tiktok
+    const gender = []; // Will be created later after there are orders from Tiktok
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -322,7 +323,7 @@ test.skip('Customer Infographic - Filter data by date range for all marketplaces
     await customerInfographicPage.verifyDefaultTransactionPeriodFilter();
     await customerInfographicPage.filterByDate(startDate, endDate1);
     // Validate specific data
-    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2);
+    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
     await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
     await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(order_freq);
     await customerInfographicPage.verifyGenderDataSpecificValue(gender);
