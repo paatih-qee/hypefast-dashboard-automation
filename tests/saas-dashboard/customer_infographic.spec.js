@@ -245,14 +245,14 @@ test.skip('Customer Infographic - Verify DKI Jakarta detail infographic for all 
     // Test data
     // Need to fill the data
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const startDate = ''; // Will be added later after there are Tiktok's orders
-    const endDate = ''; // Will be added later after there are Tiktok's orders
-    const jakBar = {name:'KOTA JAKARTA BARAT', order:'0'}
-    const jakPus = {name:'KOTA JAKARTA PUSAT', order:'1'};
-    const jakSel = {name:'KOTA JAKARTA SELATAN', order:'1'};
-    const jakTim = {name:'KOTA JAKARTA TIMUR', order:'0'}
-    const jakUt = {name:'KOTA JAKARTA UTARA', order:'0'}
-    const jakartaData = {name:'DKI JAKARTA', order:'2', cities:[jakPus, jakSel, jakBar, jakTim, jakUt]};
+    const startDate = ''; // Start date will be added later after there are Tiktok's orders
+    const endDate = ''; // End date will be added later after there are Tiktok's orders
+    const jakBar = {name:'KOTA JAKARTA BARAT', order:''}; // Order will be added later after there are Tiktok's orders
+    const jakPus = {name:'KOTA JAKARTA PUSAT', order:''}; // Order will be added later after there are Tiktok's orders
+    const jakSel = {name:'KOTA JAKARTA SELATAN', order:''}; // Order will be added later after there are Tiktok's orders
+    const jakTim = {name:'KOTA JAKARTA TIMUR', order:''}; // Order will be added later after there are Tiktok's orders
+    const jakUt = {name:'KOTA JAKARTA UTARA', order:''}; // Order will be added later after there are Tiktok's orders
+    const jakartaData = {name:'DKI JAKARTA', order:'', cities:[jakPus, jakSel, jakBar, jakTim, jakUt]}; // Order will be added later after there are Tiktok's orders
 
     // Go to login page
     await loginPage.goToLoginPage();
