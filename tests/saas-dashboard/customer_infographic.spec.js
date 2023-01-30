@@ -294,6 +294,41 @@ test('Customer Infographic - Filter data by date range ( tags: @melaka-demograph
     await customerInfographicPage.verifyFooterData();
 });
 
+test.skip('Customer Infographic - Filter data by date range for all marketplaces ( tags: @melaka-jobs )', async ({page})=>
+{
+    // Test data
+    // Need to fill the data
+    const account = { email:'akuna@mail.com', password:'Testingdev123!'};
+    const startDate = ''; // Will be created later after there are orders from Tiktok
+    const endDate1 = ''; // Will be created later after there are orders from Tiktok
+    const endDate2 = ''; // Will be created later after there are orders from Tiktok
+    const province1 = { name:'DKI JAKARTA', order:'2'};
+    const province2 = { name:'SUMATERA BARAT', order:'1'};
+    const aov = 'Rp 130.000';
+    const order_freq = [['1x','7'], ['2x','1'], ['3x','2'], ['>3x','2']];
+    const gender = [['Wanita','25.0%'], ['Pria','66.7%'], ['Tidak Diketahui','8.3%']];
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify customer infographic pages
+    await customerInfographicPage.verifyHeaderCustomerInfographicPage();
+    await customerInfographicPage.verifySellerAcademyTextLink();
+    // Filter by Date
+    await customerInfographicPage.filterByDate(startDate, endDate2);
+    await customerInfographicPage.resetFilter();
+    await customerInfographicPage.verifyDefaultTransactionPeriodFilter();
+    await customerInfographicPage.filterByDate(startDate, endDate1);
+    // Validate specific data
+    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2);
+    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
+    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(order_freq);
+    await customerInfographicPage.verifyGenderDataSpecificValue(gender);
+    await customerInfographicPage.verifyFooterData();
+});
+
 test('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
    // Test data
