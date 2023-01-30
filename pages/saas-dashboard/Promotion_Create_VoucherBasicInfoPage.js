@@ -882,7 +882,11 @@ async validateErrorCreateVoucherOnBasicInfoPage() {
     await expect(this.page.locator(this.minimum_pembelian_field_error)).not.toBeVisible();
     // Usage quantity empty validation
     await this.page.fill(this.maksimal_pemakaian_voucher_field, '');
-    await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Wajib diisi.');
+    await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).toContainText('Wajib diisi angka.');
+    await this.page.fill(this.maksimal_pemakaian_voucher_field, '10.0');
+    await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).not.toBeVisible();
+    await this.page.fill(this.maksimal_pemakaian_voucher_field, '100');
+    await expect(this.page.locator(this.maksimal_pemakaian_voucher_field_error)).not.toBeVisible();
     // Validate input minimum value discount percentage
     await this.page.fill(this.persentase_diskon_field, '0');
     await expect(this.page.locator(this.persentase_diskon_field_error)).toHaveText('Harap isi antara 1-99%.');
