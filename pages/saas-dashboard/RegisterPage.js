@@ -138,7 +138,7 @@ async registerNewUserToSAASDashboard(user) {
     // assert registration complete
     await expect(this.page.locator(this.register_complete_title_text)).toHaveText('Akunmu selesai dibuat!');
     await expect(this.page.locator(this.register_complete_email_verification_sticky_box).first()).toBeVisible();
-    await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toHaveText('Link verifikasi telah dikirim ke email.');
+    await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toHaveText('Link verifikasi telah dikirim ke email.Cek emailmu untuk verifikasi akun');
     await expect(this.page.locator(this.register_complete_text)).toHaveText('Sekarang, kamu bisa memulai menggunakan Melaka. Yuk, mulai eksplorasimu!');
     // goes to homepage
     await this.page.click(this.register_complete_lanjut_ke_dashboard_button);

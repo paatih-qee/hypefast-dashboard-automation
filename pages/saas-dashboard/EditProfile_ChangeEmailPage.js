@@ -66,7 +66,7 @@ async successUpdateEmailWithInputPassword(account_data, new_user1) {
 async inputInvalidEmail() {
     // Input invalid email and assert
     await this.page.fill(this.email_baru_field, 'aaa');
-    await expect(this.page.locator(this.error_message_email_baru_field)).toHaveText('Harap isi dengan format yang benar');
+    await expect(this.page.locator(this.error_message_email_baru_field)).toHaveText('Harap isi dengan format yang benar.');
     // Input empty string and assert
     await this.page.fill(this.email_baru_field, '');
     await expect(this.page.locator(this.error_message_email_baru_field)).toHaveText('Wajib diisi.');
