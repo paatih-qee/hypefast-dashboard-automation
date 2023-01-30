@@ -109,7 +109,7 @@ test('Discount - Duplicate scheduled shopee promotion using different period ( t
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // access to my promotion menu
@@ -165,7 +165,7 @@ test('Discount - Duplicate scheduled shopee promotion using same period ( tags: 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // access to my promotion menu
