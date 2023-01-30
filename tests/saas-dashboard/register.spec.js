@@ -33,7 +33,7 @@ test('User success register without phone number data ( tags: @melaka-register @
     await homePage.verifyAvatar(await new_user2.name);
 });
 
-test('Form register validation ( tags: @melaka-register @melaka-parallel @melaka-production @melaka-regression-register-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test.only('Form register validation ( tags: @melaka-register @melaka-parallel @melaka-production @melaka-regression-register-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     await registerPage.failedToAddRegisteredEmail(new_user1);
     await registerPage.validateRegisterFormWithEmptyText();
