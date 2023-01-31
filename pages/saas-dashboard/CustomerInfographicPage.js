@@ -19,6 +19,7 @@ constructor(page) {
     // select marketplace checkbox
     this.shopee_checkbox = '[data-testid="demographics__checkbox____dropdownlist__shopee"]';
     this.tokopedia_checkbox = '[data-testid="demographics__checkbox____dropdownlist__tokopedia"]';
+    this.tiktok_checkbox = '[data-testid="demographics__checkbox____dropdownlist__tiktok"]';
     // placeholder text when have no marketplace connection
     this.no_mp_placeholder_heading_text = '[data-testid="demographics__text__no-mp-placeholder-heading-text"]';
     this.no_mp_placeholder_normal_text = '[data-testid="demographics__text__no-mp-placeholder-normal-text"]';
@@ -143,7 +144,9 @@ constructor(page) {
 
 async verifyHeaderCustomerInfographicPage() {
     // Verify title header on customer infographic page
-    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Demografis Pembeli");
+    // await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Demografis Pembeli");
+    await expect(this.page.locator(this.infografis_pelanggan_page_title + ">> nth=0")).toHaveText("Demografis Pembeli");
+    await expect(this.page.locator(this.infografis_pelanggan_page_title + ">> nth=1")).toHaveText("Demografis Pembeli");
 }
 
 async verifyDefaultTransactionPeriodFilter() {
@@ -156,19 +159,39 @@ async verifyDefaultTransactionPeriodFilter() {
     await expect(this.page.locator(this.terapkan_filter_button)).toBeDisabled();
 }
 
-async verifyDefaultMarketplaceFilter(channel) {
-    if (channel == "No mp connection"){
-        await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
-        await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
-    } else if (channel == 'All'){
-        await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
-    } else if (channel == 'Shopee'){
-        await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
-    } else if (channel == 'Tokopedia'){
-        await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
-        await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
+async verifyConnectedMarketplaceFilter(...connectedMarketplaces) {
+    for (let i = 0; i < connectedMarketplaces.length; i++) {
+        switch (connectedMarketplaces[i].toLowerCase()) {
+            case ('shopee'):
+                await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
+                break;
+            case ('tokopedia'):
+                await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
+                break;
+            case ('tiktok'):
+                await expect(this.page.locator(this.tiktok_checkbox)).toBeEnabled();
+                break;
+            default:
+                throw Error('Please input : shopee, tokopedia, and tiktok');
+        }
+    }
+}
+
+async verifyUnconnectedMarketplaceFilter(...connectedMarketplaces) {
+    for (let i = 0; i < connectedMarketplaces.length; i++) {
+        switch (connectedMarketplaces[i].toLowerCase()) {
+            case ('shopee'):
+                await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
+                break;
+            case ('tokopedia'):
+                await expect(this.page.locator(this.tokopedia_checkbox)).toBeDisabled();
+                break;
+            case ('tiktok'):
+                await expect(this.page.locator(this.tiktok_checkbox)).toBeDisabled();
+                break;
+            default:
+                throw Error('Please input : shopee, tokopedia, and tiktok');
+        }
     }
 }
 
@@ -176,7 +199,8 @@ async verifyCustomerInfographicPageWhenNoMarketplaceConnection() {
     await this.verifyHeaderCustomerInfographicPage();
     await this.verifySellerAcademyTextLink();
     await this.verifyDefaultTransactionPeriodFilter();
-    await this.verifyDefaultMarketplaceFilter("No mp connection");
+    await this.verifyUnconnectedMarketplaceFilter('shopee', 'tokopedia');
+    // await this.verifyUnconnectedMarketplaceFilter('shopee', 'tokopedia', 'tiktok'); Commented until Tiktok is released on Staging
     await this.verifyNoMarketplacConnection();
 }
 
@@ -427,27 +451,35 @@ async setDate(date) {
 }
 
 async filterByMarketplace(marketplace){
-    switch (marketplace) {
-        case 'All':
+    switch (marketplace.toLowerCase()) {
+        case 'all':
             await this.validateCheckboxNotChecked('shopee');
             await this.validateCheckboxNotChecked('tokopedia');
+            // await this.validateCheckboxNotChecked('tiktok'); Commented until Tiktok is released on Staging
             await this.page.click(this.shopee_checkbox);
             await this.page.click(this.tokopedia_checkbox);
+            // await this.page.click(this.tiktok_checkbox); Commented until Tiktok is released on Staging
             await this.page.waitForTimeout(10000);
             break;
-        case 'Shopee':
+        case 'shopee':
             await this.validateCheckboxNotChecked('shopee');
             await this.page.click(this.shopee_checkbox);
             await this.page.waitForTimeout(10000);
             break;
-        case 'Tokopedia':
+        case 'tokopedia':
             await this.page.click(this.tokopedia_checkbox);
             await this.validateCheckboxNotChecked('tokopedia');
             await this.page.waitForTimeout(10000);
             break;
-        case 'No Marketplace':
+        case 'tiktok':
+            await this.page.click(this.tiktok_checkbox);
+            await this.validateCheckboxNotChecked('tiktok');
+            await this.page.waitForTimeout(10000);
+            break;
+        case 'no marketplace':
             await this.validateCheckboxNotChecked('shopee');
             await this.validateCheckboxNotChecked('tokopedia');
+            // await this.validateCheckboxNotChecked(tiktok); Commented until Tiktok is released on Staging
             await this.page.waitForTimeout(10000);
             break;
     }
@@ -468,22 +500,26 @@ async resetFilter(){
 }
 
 async validateCheckboxNotChecked(checkbox){
-    const isSelected = false;
-    switch (checkbox) {
+    let isSelected = false;
+    switch (checkbox.toLowerCase()) {
         case 'shopee':
             isSelected = await this.page.locator(this.shopee_checkbox).isChecked();
             if (isSelected) {
                 await this.page.locator(this.shopee_checkbox).uncheck();
-            } else {
-                break;
             }
+            break;
         case 'tokopedia':
             isSelected = await this.page.locator(this.tokopedia_checkbox).isChecked();
             if (isSelected) {
                 await this.page.locator(this.tokopedia_checkbox).uncheck();
-            } else {
-                break;
             }
+            break;
+        case 'tiktok':
+            isSelected = await this.page.locator(this.tiktok_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.tiktok_checkbox).uncheck();
+            }
+            break;
     }
 }
 
@@ -632,25 +668,6 @@ async validateIndonesiaMapsVisible(){
     await expect(this.page.locator(this.yogyakarta_maps_area)).toBeVisible();
 }
 
-async validateCheckboxNotChecked(checkbox){
-    let isSelected = false;
-    switch (checkbox) {
-        case 'shopee':
-            isSelected = await this.page.locator(this.shopee_checkbox).isChecked();
-            if (isSelected) {
-                await this.page.locator(this.shopee_checkbox).uncheck();
-            } else {
-                break;
-            }
-        case 'tokopedia':
-            isSelected = await this.page.locator(this.tokopedia_checkbox).isChecked();
-            if (isSelected) {
-                await this.page.locator(this.tokopedia_checkbox).uncheck();
-            } else {
-                break;
-            }
-    }
-}
 }
 
 module.exports = {CustomerInfographicPage};

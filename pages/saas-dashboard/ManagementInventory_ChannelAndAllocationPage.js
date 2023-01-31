@@ -33,6 +33,49 @@ constructor(page) {
     this.save_button = '[data-testid="inventory-channel-and-stock__button__save]';
 }
 
+async validateChannelAndAllocationStaticPage(){
+    await this.page.locator(this.channel_stock_setting).first().waitFor();
+    await expect(this.page.locator(this.channel_and_stock_allocation_title)).toHaveText('Channel dan Alokasi Stok');
+    await expect(this.page.locator(this.channel_and_stock_allocation_subtitle)).toHaveText('Pengaturan channel penjualan dan alokasi stok dimasing-masing channel');
+}
+
+async channelAndAllocationClickSeeStockMapping(){
+    await this.page.locator(this.see_stock_mapping_button).first().waitFor();
+    await this.page.click(this.see_stock_mapping_button);
+}
+
+async channelAndAllocationAllChannel(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
+    await expect(this.page.locator(this.tokopedia_channel_name)).toHaveText('Tokopedia');
+    await expect(this.page.locator(this.shopee_channel_name)).toHaveText('Shopee');
+    await expect(this.page.locator(this.tiktok_channel_name)).toHaveText('Tiktok');
+}
+
+async channelAndAllocationTokopediaOnly(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
+    await expect(this.page.locator(this.tokopedia_channel_name)).toHaveText('Tokopedia');
+    await expect(this.page.locator(this.shopee_channel_name)).not.toBeVisible();
+    await expect(this.page.locator(this.tiktok_channel_name)).not.toBeVisible();
+}
+
+async channelAndAllocationShopeeOnly(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
+    await expect(this.page.locator(this.shopee_channel_name)).toHaveText('Shopee');
+    await expect(this.page.locator(this.tokopedia_channel_name)).not.toBeVisible();
+    await expect(this.page.locator(this.tiktok_channel_name)).not.toBeVisible();
+}
+
+async channelAndAllocationTiktokOnly(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
+    await expect(this.page.locator(this.tiktok_channel_name)).toHaveText('Tiktok');
+    await expect(this.page.locator(this.shopee_channel_name)).not.toBeVisible();
+    await expect(this.page.locator(this.tokopedia_channel_name)).not.toBeVisible();
+}
+
 }
 
 module.exports = {ManagementInventoryChannelAndStockAllocationPage}

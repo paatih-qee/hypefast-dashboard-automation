@@ -16,6 +16,8 @@ test.beforeEach(async({page}, testInfo)=>
     homePage = saasDashboard.getHomePage();
     productListPage = saasDashboard.getProductListPage();
     managementInventoryProductListPage = saasDashboard.getManagementInventoryProductListPage();
+    managementInventoryStockMapping = saasDashboard.getManagementInventoryStockMapping();
+    managementInventoryChannelAndStockAllocationPage = saasDashboard.getManagementInventoryChannelAndStockAllocation();
 
 });
 
@@ -109,6 +111,11 @@ test.skip('verified user only connect to tokopedia access product list (tags: @m
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // validate productlist tokopedia only
+    await managementInventoryProductListPage.productListTokopediaOnly();
+    // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationTokopediaOnly();
+    // access to stock movement
 });
 
 test.skip('verified user only connect to shopee access product list (tags: @melaka-product-list)', async ({page})=>
@@ -125,6 +132,11 @@ test.skip('verified user only connect to shopee access product list (tags: @mela
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // validate productlist shopee only
+    await managementInventoryProductListPage.productListShopeeOnly();
+    // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationShopeeOnly();
+    // access to stock movement
 });
 
 test.skip('verified user only connect to tiktok access product list (tags: @melaka-product-list)', async ({page})=>
@@ -141,4 +153,9 @@ test.skip('verified user only connect to tiktok access product list (tags: @mela
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // validate productlist tiktok only
+    await managementInventoryProductListPage.productListTiktokOnly();
+    // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationTiktokOnly();
+    // access to stock movement
 });

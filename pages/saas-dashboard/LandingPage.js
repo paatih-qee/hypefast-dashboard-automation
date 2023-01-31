@@ -59,6 +59,7 @@ async goToLandingpage() {
 
 async goToDashboardPage() {
     await this.page.click(this.kembali_ke_dashboard_button);
+    await this.page.waitForTimeout(2000);
 }
 
 async verifyOnTheLandingPage() {
@@ -110,7 +111,11 @@ async goToRegisterPage() {
 }
 
 async goToRegisterPageFromBanner() {
-    await this.page.click(this.banner_slide_first_dot);
+    if ( this.env === 'STAGING'){
+        await this.page.click(this.banner_slide_second_dot);
+    } else {
+        await this.page.click(this.banner_slide_first_dot);
+    }
     await this.page.click(this.daftar_sekarang_banner_btn+">> nth=1");
     await this.page.waitForTimeout(5000);
     await expect(this.page).toHaveURL(/.*\/register/);

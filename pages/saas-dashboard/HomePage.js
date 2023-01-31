@@ -219,6 +219,7 @@ async verifySnackbarEmailVerificationIsDisplayed() {
 }
 
 async checkMobileView() {
+    await this.page.waitForTimeout(1000);
     const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
     if (mobileview) {
         await this.page.click(this.hamburger_menu);

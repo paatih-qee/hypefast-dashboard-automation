@@ -19,4 +19,13 @@ function formatTime(datetime){
     return eventTimeFormat
 }
 
-module.exports = {formatDate,formatTime}
+function DefaultDate(date) {
+    const monthNames = ["Jan", "Feb", "Mar","Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    let start_date = new Date()
+    start_date.setDate(start_date.getDate() + date);
+    let set_date = String(start_date.getDate()).padStart(2, '0') + "-" + monthNames[String(start_date.getMonth() + 1).padStart(2, '0') - 1] + "-" + (start_date.getFullYear());
+
+    return set_date
+}
+
+module.exports = {formatDate,formatTime,DefaultDate}

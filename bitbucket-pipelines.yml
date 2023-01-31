@@ -686,6 +686,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+# Cleanup Discount Job
+  - step: &cleanup-discount
+      name: 'Cleanup Discounts'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @api-delete-all-discount --project=api --reporter=line,html
+      artifacts:
+        - playwright-report/**
 
 pipelines:
   default:
@@ -822,7 +833,9 @@ pipelines:
     melaka-flaky-test-management:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-check-flaky
-
+    melaka-cleanup-discount:
+      - step: *install-dependencies
+      - step: *cleanup-discount
 definitions:
   caches:
     npm: $HOME/.npm

@@ -64,14 +64,13 @@ async validateRegisterFormWithEmptyText() {
     //click button register
     await this.page.click(this.daftar_sekarang_button);
     // assert error message
-    // Adjustment Defect -> https://hypefast-it.atlassian.net/browse/SAAS-266
-    await expect(this.page.locator(this.nama_error_message)).toContainText('Wajib diisi, min. 5 karakter');
+    await expect(this.page.locator(this.nama_error_message)).toHaveText('Wajib diisi.');
     await expect(this.page.locator(this.nama_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(this.page.locator(this.email_error_message)).toContainText('Wajib diisi.');
+    await expect(this.page.locator(this.email_error_message)).toHaveText('Wajib diisi.');
     await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText('Wajib diisi.');
+    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveText('Wajib diisi.');
     await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Wajib diisi.');
+    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveText('Wajib diisi.');
     await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 
@@ -86,28 +85,27 @@ async validateRegisterFormWithInvalidFormat() {
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field,"+123123");
     await this.page.locator(this.nomor_telepon_text_field).press('Enter');
-    // Adjustment Defect -> https://hypefast-it.atlassian.net/browse/SAAS-266
-    await expect(this.page.locator(this.nama_error_message)).toContainText('Wajib diisi, min. 5 karakter');
+    await expect(this.page.locator(this.nama_error_message)).toHaveText('Wajib diisi, min. 5 karakter.');
     await expect(this.page.locator(this.nama_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(this.page.locator(this.email_error_message)).toContainText('Harap isi dengan format yang benar.');
+    await expect(this.page.locator(this.email_error_message)).toHaveText('Harap isi dengan format yang benar.');
     await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(this.page.locator(this.nomor_telepon_error_message)).toContainText('Min. 10 angka, boleh memakai "+" untuk karakter pertama.');
+    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveText('Min. 10 angka, boleh memakai "+" untuk karakter pertama.');
     await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('class', /text-red-R700/);
     // validate invalid format kata sandi text field
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, "mempunyaipedangpendek");
     await this.page.locator(this.kata_sandi_text_field).press('Enter');
-    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
+    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
     await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, "12345678");
     await this.page.locator(this.kata_sandi_text_field).press('Enter');
-    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
+    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
     await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, "qwe123");
     await this.page.locator(this.kata_sandi_text_field).press('Enter');
-    await expect(this.page.locator(this.kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
+    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
     await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
     // validate invalid konfirmasi kata sandi text field
     await this.page.click(this.kata_sandi_text_field);
@@ -116,11 +114,11 @@ async validateRegisterFormWithInvalidFormat() {
     await this.page.click(this.konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, "mempunyaipedangpanjang");
     await this.page.locator(this.konfirmasi_kata_sandi_text_field).press('Enter');
-    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
+    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveText('Belum sesuai dengan kata sandi.');
     await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, "QWER1234");
     await this.page.locator(this.konfirmasi_kata_sandi_text_field).press('Enter');
-    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Belum sesuai dengan kata sandi.');
+    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveText('Belum sesuai dengan kata sandi.');
     await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 
@@ -138,10 +136,10 @@ async registerNewUserToSAASDashboard(user) {
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, await user.password);
     await this.page.click(this.daftar_sekarang_button);
     // assert registration complete
-    await expect(this.page.locator(this.register_complete_title_text)).toContainText('Akunmu selesai dibuat!');
+    await expect(this.page.locator(this.register_complete_title_text)).toHaveText('Akunmu selesai dibuat!');
     await expect(this.page.locator(this.register_complete_email_verification_sticky_box).first()).toBeVisible();
-    await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toContainText('Link verifikasi telah dikirim ke email.');
-    await expect(this.page.locator(this.register_complete_text)).toContainText('Sekarang, kamu bisa memulai menggunakan Melaka. Yuk, mulai eksplorasimu!');
+    await expect(this.page.locator(this.register_complete_email_verification_sticky_box_text)).toHaveText('Link verifikasi telah dikirim ke email.Cek emailmu untuk verifikasi akun');
+    await expect(this.page.locator(this.register_complete_text)).toHaveText('Sekarang, kamu bisa memulai menggunakan Melaka. Yuk, mulai eksplorasimu!');
     // goes to homepage
     await this.page.click(this.register_complete_lanjut_ke_dashboard_button);
     await expect(this.page).toHaveURL(this.url);
@@ -162,9 +160,8 @@ async failedToAddRegisteredEmail(user) {
     await this.page.click(this.konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, await user.password);
     await this.page.click(this.daftar_sekarang_button);
-    await expect(this.page.locator(this.email_error_message)).toContainText('Email sudah terdaftar.');
-    // Defect -> https://hypefast-it.atlassian.net/browse/SAAS-266
-    // await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
+    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 
 async goToHomeFromRegisterPage() {
@@ -213,7 +210,7 @@ async registerSaasDashboardUsingNewEmail(update_email_data) {
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, 'Testingdev123');
     await this.page.click(this.daftar_sekarang_button);
     // assert registration complete
-    await expect(this.page.locator(this.email_error_message)).toContainText('Email sudah terdaftar.');
+    await expect(this.page.locator(this.email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
 }
 }
 module.exports = {RegisterPage};

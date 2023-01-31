@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const dateFormater = require('./../../helper/dateFormater');
 
 class MyOrderPage {
 
@@ -49,6 +50,34 @@ constructor(page) {
     this.order_list_detail_order_base_button_text = '[data-testid="promotion__base_button_text__order-detail"]';
     this.order_list_product_order_price_label = '[data-testid="my-order__text__order-list--order-price__label"]'
     this.order_list_product_order_price_value = '[data-testid="my-order__text__order-list--order-price__value"]'
+    this.set_delivery_button = '[data-testid="my-order__button__set-delivery"]'
+    this.popup_tokopedia_pickup_title = '[data-testid="my-order-popup__text__tokopedia-pickup-title"]'
+    this.popup_tokopedia_pickup_address_label = '[data-testid="my-order-popup__text__tokopedia-pickup-address__label"]'
+    this.popup_tokopedia_pickup_address_value = '[data-testid="my-order-popup__text__tokopedia-pickup-address__value"]'
+    this.popup_tokopedia_pickup_date_time_label = '[data-testid="my-order-popup__text__tokopedia-pickup-date-time__label"]'
+    this.popup_tokopedia_pickup_date = '[data-testid="my-order-popup__text__tokopedia-pickup-date"]'
+    this.popup_tokopedia_pickup_time = '[data-testid="my-order-popup__text__tokopedia-pickup-date"]'
+    this.popup_save_button = '[data-testid="my-order-popup__button__save"]'
+    this.popup_cancel_button = '[data-testid="my-order-popup__button__cancel"]'
+    this.popup_dropoff_radio_button = '[data-testid="my-order-popup__radio-dropoff"]'
+    this.popup_pickup_radio_button = '[data-testid="my-order-popup__radio-pickup"]'
+    this.popup_tokopedia_dropoff_title = '[data-testid="my-order-popup__text__tokopedia-dropoff-title"]'
+    this.popup_awb_field = '[data-testid="my-order-popup__field__awb"]'
+    this.order_list_edit_awb = '[data-testid="my-order__icon__edit-awb"]'
+    this.order_list_save_awb = '[data-testid="my-order__icon__save-awb"]'
+    this.order_list_awb_field = '[data-testid="my-order__field__awb"]'
+    this.order_id_search_result = '[data-testid="my-order-modal-search-result__text__order-id"]'
+    this.popup_cancel_title = '[data-testid="my-order-popup-cancel__text__title"]'
+    this.popup_cancel_order_id = '[data-testid="my-order-popup-cancel__text__cancel-order-id"]'
+    this.popup_cancel_out_of_range_radio_button = '[data-testid="my-order-popup-cancel_radio-button__out-of-range"]'
+    this.popup_cancel_cod_not_available_radio_button = '[data-testid="my-order-popup-cancel__radio-button__cod-not-available"]'
+    this.popup_cancel_empty_stock_radio_button = '[data-testid="my-order-popup-cancel__radio-button__empty-stock"]'
+    this.popup_cancel_request_from_buyer_radio_button = '[data-testid="my-order-popup-cancel__radio-button__request-from-buyer"]'
+    this.popup_cancel_request_reason_cancel_field = '[data-testid="my-order-popup-cancel__field__reason_cancel"]'
+    this.popup_cancel_back_button = '[data-testid="my-order-popup-cancel__button__back"]'
+    this.popup_cancel_order_button = '[data-testid="my-order-popup-cancel__button__cancel"]'
+    this.popup_cancel_all_checkbox = '[data-testid="my-order-popup-cancel__checkbox__select-all"]';
+    this.popup_cancel_checkbox = '[data-testid="my-order-popup-cancel__checkbox__product"]';
 }
 
 async verifyNoMPConnected() {
@@ -124,27 +153,37 @@ async getStatusInOrderList(){
     return get_status
 }
 
-async selectSpesificTab(tab) {
-        if (tab == 'All'){
+async selectSpesificTab(tab){
+    switch (tab) {
+        case 'Semua':
             await this.page.click(this.all_tab);
-        } else if (tab == 'New Order'){
+            break;
+        case 'Order Baru':
             await this.page.click(this.new_order_tab);
-        } else if (tab == 'Sent'){
+            break;
+        case 'Dikirim':
             await this.page.click(this.sent_tab);
-        } else if (tab == 'Finished'){
+            break;
+        case 'Selesai':
             await this.page.click(this.finished_tab);
-        } else if (tab == 'Cancelled'){
+            break;
+        case 'Batal':
             await this.page.click(this.cancelled_tab);
-        }
+            break;
+    }
 }
 
-async selectSpesificChildTab(child_tab) {
-    if (child_tab == 'Menunggu Pembayaran'){
-        await this.page.click(this.waiting_for_payment_child_tab);
-    } else if (child_tab == 'Belum Diproses'){
-        await this.page.click(this.unprocessed_child_tab);
-    } else if (child_tab == 'Atur Pengiriman'){
-        await this.page.click(this.set_delivery_child_tab);
+async selectSpesificTab(child_tab){
+    switch (child_tab) {
+        case 'Menunggu Pembayaran':
+            await this.page.click(this.waiting_for_payment_child_tab);
+            break;
+        case 'Belum Diproses':
+            await this.page.click(this.unprocessed_child_tab);
+            break;
+        case 'Atur Pengiriman':
+            await this.page.click(this.set_delivery_child_tab);
+            break;
     }
 }
 
@@ -191,6 +230,169 @@ async getProductVariantNameInList(){
     return product_variant_names
 }
 
+async verifySyncOrderButtonDisable() {
+    await expect(this.page.locator(this.sync_order_button)).toBeDisabled();
+}
+
+async clickSetDeliveryButton() {
+    await this.page.click(this.set_delivery_button);
+}
+
+async validateContentPickupOrderPopup(address) {
+    // Verify order data
+    await expect(this.page.locator(this.popup_tokopedia_pickup_title)).toBeVisible();
+    await expect(this.page.locator(this.popup_tokopedia_pickup_title)).toHaveText("Atur Pengiriman - Pickup");
+    await expect(this.page.locator(this.popup_tokopedia_pickup_address_label)).toHaveText("Alamat Toko");
+    await expect(this.page.locator(this.popup_tokopedia_pickup_address_value)).toHaveText(address);
+    await expect(this.page.locator(this.popup_tokopedia_pickup_date_time_label)).toHaveText("Pilih Tanggal dan Waktu Pickup");
+    // Verify pickup date option
+    await expect(this.page.locator(this.popup_tokopedia_pickup_date).nth(0)).toHaveText(await this.setDefaultDate(0));
+    await expect(this.page.locator(this.popup_tokopedia_pickup_date).nth(1)).toHaveText(await this.setDefaultDate(1));
+    await expect(this.page.locator(this.popup_tokopedia_pickup_date).nth(2)).toHaveText(await this.setDefaultDate(2));
+    // Verify pickup time option
+    await expect(this.page.locator(this.popup_tokopedia_pickup_time).nth(0)).toHaveText('10.00 - 12.00');
+    await expect(this.page.locator(this.popup_tokopedia_pickup_time).nth(1)).toHaveText('12.00 - 14.00');
+    await expect(this.page.locator(this.popup_tokopedia_pickup_time).nth(2)).toHaveText('14.00 - 16.00');
+    await expect(this.page.locator(this.popup_tokopedia_pickup_time).nth(3)).toHaveText('16.00 - 18.00');
+    await expect(this.page.locator(this.popup_tokopedia_pickup_time).nth(4)).toHaveText('18.00 - 20.00');
+}
+
+async validatePickupPopup(address) {
+    // click set delivery button
+    await this.clickSetDeliveryButton()
+    // Verify dropoff and pickup radio button is not visible
+    await expect(this.page.locator(this.popup_dropoff_radio_button)).not.toBeVisible();
+    await expect(this.page.locator(this.popup_pickup_radio_button)).not.toBeVisible();
+    // Validate content pickup order popup
+    await this.validateContentPickupOrderPopup(address);
+    // Verify cancel and save button is visible
+    await expect(this.page.locator(this.popup_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
+    // Click cancel button and validate popup should be disappeared
+    await this.page.click(this.popup_cancel_button);
+    await expect(this.page.locator(this.popup_tokopedia_pickup_title)).not.toBeVisible();
+}
+
+async validateDropoffPopupTokopedia(valid_resi) {
+    // click set delivery button
+    await this.clickSetDeliveryButton();
+    // Verify dropoff and pickup radio button is not visible
+    await expect(this.page.locator(this.popup_dropoff_radio_button)).not.toBeVisible();
+    await expect(this.page.locator(this.popup_pickup_radio_button)).not.toBeVisible();
+    // Verify order data
+    await expect(this.page.locator(this.popup_tokopedia_dropoff_title)).toBeVisible();
+    await expect(this.page.locator(this.popup_tokopedia_dropoff_title)).toHaveText("Atur Pengiriman - Dropoff");
+    // Verify cancel and save button is visible
+    await expect(this.page.locator(this.popup_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
+    // Click cancel button and validate popup should be disappeared
+    await this.page.click(this.popup_cancel_button);
+    await expect(this.page.locator(this.popup_tokopedia_dropoff_title)).not.toBeVisible();
+    // click set delivery button
+    await this.clickSetDeliveryButton();
+    await this.page.fill(this.this.popup_awb_field, valid_resi);
+    await this.page.click(this.popup_save_button);
+    // Verify blank awb in the order list
+    await this.page.click(this.order_list_edit_awb);
+    await this.page.fill(this.order_list_awb_field, '');
+    await expect(this.page.locator(this.order_list_edit_awb)).toBeDisabled();
+}
+
+async validateSetDeliveryPopupContainShopee() {
+    // click set delivery button
+    await this.clickSetDeliveryButton()
+    // Verify dropoff and pickup radio button is visible
+    await expect(this.page.locator(this.popup_dropoff_radio_button)).toBeVisible();
+    await expect(this.page.locator(this.popup_pickup_radio_button)).toBeVisible();
+    await this.page.click(this.popup_pickup_radio_button);
+    // Validate content pickup order popup
+    await this.validateContentPickupOrderPopup(address);
+    // Verify cancel and save button is visible
+    await expect(this.page.locator(this.popup_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
+    // Validate order data and pickup time disappeared after choose dropoff option radio button
+    await this.page.click(this.popup_dropoff_radio_button);
+    await expect(this.page.locator(this.popup_tokopedia_pickup_title)).not.toBeVisible();
+    // Click cancel button and validate popup should be disappeared
+    await this.page.click(this.popup_cancel_button);
+    await expect(this.page.locator(this.popup_tokopedia_pickup_title)).not.toBeVisible();
+}
+
+async searchbyOrderId(order_id) {
+    await this.page.fill(this.search_order_field, order_id);
+    await this.page.locator(this.search_order_field+">> nth=0").isVisible();
+    await this.page.click(this.search_order_field+">> nth=0");
+}
+
+async validateCancelOptionPopup (order_id) {
+    await expect(this.page.locator(this.popup_cancel_title)).toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_title)).toHaveText("Alasan Batalkan Order");
+    await expect(this.page.locator(this.popup_cancel_order_id)).toHaveText(order_id);
+    await expect(this.page.locator(this.popup_out_of_range_radio_button)).toBeVisible();
+    await expect(this.page.locator(this.popup_cod_not_available_radio_button)).toBeVisible();
+    await expect(this.page.locator(this.popup_empty_stock_radio_button)).toBeVisible();
+    await expect(this.page.locator(this.popup_request_from_buyer_radio_button)).toBeVisible();
+    await expect(this.page.locator(this.popup_request_reason_cancel_field)).toBeVisible();
+}
+
+async validateDefaultCancelOptionPopup(order_id) {
+    await this.validateCancelOptionPopup(order_id);
+    await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_cancel_order_button)).toBeDisabled();
+}
+
+async validateCancelOptionPopupAfterFillCancelReason(order_id) {
+    await this.validateCancelOptionPopup(order_id);
+    await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_cancel_order_button)).toBeDisabled();
+}
+
+async validateCancelOptionPopupAndCancelOrderIsDisable(order_id) {
+    // Click set delivery button
+    await this.clickSetDeliveryButton();
+    // Select shipping problem radio button
+    await this.page.click(this.popup_out_of_range_radio_button);
+    // Validate content cancel popup
+    await this.validateDefaultCancelOptionPopup(order_id);
+    // Select cod not available radio button
+    await this.page.click(this.popup_cod_not_available_radio_button);
+    // Validate content cancel popup
+    await this.validateDefaultCancelOptionPopup(order_id);
+    // Select empty stock radio button
+    await this.page.click(this.popup_empty_stock_radio_button);
+    // Validate content cancel popup
+    await this.validateDefaultCancelOptionPopup(order_id);
+    // Select request from buyer radio button
+    await this.page.click(this.popup_request_from_buyer_radio_button);
+    // Validate content cancel popup
+    await this.validateDefaultCancelOptionPopup(order_id);
+    // Click back button and validate cancel popup should be disappeared
+    await this.page.click(this.popup_cancel_back_button);
+    await expect(this.page.locator(this.popup_cancel_title)).not.toBeVisible();
+}
+
+async verifyMaximumLengthCancelReason() {
+    // Input value maximum length 201 char cancel reason
+    await this.page.fill(this.popup_cancel_request_reason_cancel_field, 'adsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbc1')
+    // Assert value maximum length cancel reason
+    await expect(this.page.locator(this.popup_cancel_request_reason_cancel_field)).toHaveValue("adsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbc");
+}
+
+async validateEnableToCancelOrderDueToEmptyStock() {
+    // Click set delivery button
+    await this.clickSetDeliveryButton();
+    // Select empty stock radio button
+    await this.page.click(this.popup_empty_stock_radio_button);
+    // Choose product that want to cancel
+    await this.page.click(this.popup_cancel_all_checkbox);
+    // Input value maximum length 201 char cancel reason
+    await this.page.fill(this.popup_cancel_request_reason_cancel_field, 'Salah warna yg dikirim')
+    await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_cancel_order_button)).toBeEnabled();
+    // Click cancel button and validate cancel popup should be disappeared
+    await this.page.click(this.popup_cancel_order_button);
+    await expect(this.page.locator(this.popup_cancel_title)).not.toBeVisible();
+}
 }
 
 module.exports = {MyOrderPage};

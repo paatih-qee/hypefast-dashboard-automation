@@ -84,8 +84,8 @@ constructor(page) {
     this.selling_idea_disclaimer_popup_button = '[data-testid="selling-ideas-disclaimer-popup__button__close]';
 }
 
-async validateShowingTopicPopup(newTab){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateShowingTopicPopup(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     await this.page.waitForSelector(this.selling_idea_topic_popup_title);
     await expect(this.page.locator(this.selling_idea_topic_popup_title)).toHaveText();
     await expect(this.page.locator(this.selling_idea_topic_popup_close)).toBeVisible();
@@ -104,8 +104,8 @@ async validateShowingTopicPopup(newTab){
     }
 }
 
-async selectTopic(newTab, topic){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async selectTopic(topic, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     var topic_lists = await topics.topicIndex();
     var key = Array.from(topic_lists.keys()).find(k => topic_lists.get(k) === topic);
 
@@ -117,8 +117,8 @@ async selectTopic(newTab, topic){
     await this.page.click(this.selling_idea_topic_popup_topic_card + ">> nth=" + key);
 }
 
-async validateTopicSelected(newTab, topic, categories){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateTopicSelected(topic, categories, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     var categories_lists = await topics.categoriesIndex();
     var topic_lists = await topics.topicIndex();
     var key_topic = Array.from(topic_lists.keys()).find(k => topic_lists.get(k) === topic);
@@ -126,14 +126,14 @@ async validateTopicSelected(newTab, topic, categories){
 
     await expect(this.page.locator(this.selling_idea_topic_choose_topic)).toHaveText('Topik Terpilih');
     await expect(this.page.locator(this.selling_idea_topic_change_topic)).toBeVisible();
-    await this.validateChangeTopicLink('enabled');
+    await this.validateChangeTopicLink('enabled', newTab);
     await expect(this.page.locator(this.selling_idea_topic_title)).toHaveText(topic_lists.get(key_topic));
     await expect(this.page.locator(this.selling_idea_topic_image)).toBeVisible();
     await expect(this.page.locator(this.selling_idea_topic_label)).toHaveText(categories_lists.get(key_cat));
 }
 
-async validateChangeTopicLink(newTab, actionability){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateChangeTopicLink(actionability, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     if ( actionability === 'enabled'){
         await expect(this.page.locator(this.selling_idea_topic_change_topic)).toBeEnabled();
@@ -144,15 +144,15 @@ async validateChangeTopicLink(newTab, actionability){
     }
 }
 
-async changeTopic(newTab){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async changeTopic(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
-    await this.validateChangeTopicLink('enabled');
+    await this.validateChangeTopicLink('enabled', newTab);
     await this.page.click(this.selling_idea_topic_change_topic);
 }
 
-async validateToneSelected(newTab, tone, actionability){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateToneSelected(tone, actionability, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     await this.page.waitForSelector(this.selling_idea_tone_dropdown);
     await expect(this.page.locator(this.selling_idea_tone_dropdown)).toHaveText(tone);
@@ -166,16 +166,16 @@ async validateToneSelected(newTab, tone, actionability){
     }
 }
 
-async changeTone(newTab, tone){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async changeTone(tone, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     await this.page.waitForSelector(this.selling_idea_tone_dropdown);
-    await this.mapToneOption(tone);
+    await this.mapToneOption(tone, newTab);
     await expect(this.page.locator(this.selling_idea_tone_dropdown)).toHaveText(tone);
 }
 
-async mapToneOption(newTab, tone){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async mapToneOption(tone, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     switch (tone) {
         case 'Bersahabat':
@@ -201,27 +201,27 @@ async mapToneOption(newTab, tone){
     }
 }
 
-async validateAdditionalInfoPlaceholder(newTab, topic){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateAdditionalInfoPlaceholder(topic, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     var placeholder_lists = await topics.placeholderIndex();
     var key = Array.from(topic_lists.keys()).find(k => topic_lists.get(k) === topic);
     await expect(this.page.locator(this.selling_idea_additional_info_placeholder)).toHaveText(placeholder_lists.get(key));
 }
 
-async inputAdditionalInfo(newTab, inquiry){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async inputAdditionalInfo(inquiry, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     var actionability = inquiry.length >=10 ? 'enabled' : 'disabled';
 
     await this.page.click(this.selling_idea_additional_info_field);
     await this.page.fill(this.selling_idea_additional_info_field, inquiry);
-    await this.validateHelperText(inquiry);
-    await this.validateCounterText(inquiry);
-    await this.validateSearchIdeasButton(actionability);
+    await this.validateHelperText(inquiry, newTab);
+    await this.validateCounterText(inquiry, newTab);
+    await this.validateSearchIdeasButton(actionability, newTab);
 }
 
-async validateSearchIdeasButton(newTab, actionability){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateSearchIdeasButton(actionability, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     var actionability = inquiry.length >=10 ? 'enabled' : 'disabled';
 
     if ( actionability === 'enabled'){
@@ -233,12 +233,23 @@ async validateSearchIdeasButton(newTab, actionability){
     }
 }
 
-async validateLoadingProcess(newTab, visibility){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async clickSearchIdea(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+
+    await this.page.waitForSelector(this.this.selling_idea_cari_ide_button);
+    await this.page.click(this.this.selling_idea_cari_ide_button);
+}
+
+async validateLoadingProcess(visibility, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     if ( visibility === 'visible'){
         await expect(this.page.locator(this.selling_idea_loading_process)).toBeVisible();
         await expect(this.page.locator(this.selling_idea_loading_process)).toHaveText('Lagi memproses idemu..');
+        await expect(this.page.locator(this.selling_idea_cari_ide_button)).not.toBeVisible();
+        await this.validateChangeTopicLink('disabled', newTab);
+        // wait for answer
+        await this.page.waitForTimeout(1000);
     } else if ( visibility === 'invisible' ){
         await expect(this.page.locator(this.selling_idea_loading_process)).not.toBeVisible();
     } else {
@@ -246,14 +257,14 @@ async validateLoadingProcess(newTab, visibility){
     }
 }
 
-async validateCounterText(newTab, inquiry){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateCounterText(inquiry, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     var total_char = inquiry.length
     await expect(this.page.locator(this.selling_idea_cari_ide_button)).toHaveText(total_char+'/240')
 }
 
-async validateHelperText(newTab, inquiry){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateHelperText(inquiry, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     var visibility = inquiry.length >=10 ? 'visible' : 'invisible';
     visibility = inquiry.length === 0 ? 'invisible' : visibility;
 
@@ -267,23 +278,23 @@ async validateHelperText(newTab, inquiry){
     }
 }
 
-async validateInputAdditionalDisabled(newTab){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateInputAdditionalDisabled(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     await this.page.waitForSelector(this.selling_idea_additional_info_field);
     await expect(this.page.locator(this.selling_idea_additional_info_field)).toBeDisabled();
 }
 
-async validateTooltipAdditionalInfo(newTab){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateTooltipAdditionalInfo(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     const content = 'Coba juga untuk masukan informasi seperti nama brand/produk, keunikan/kelebihan produknya, target pasar, dan promosi (jika ada)';
 
     await this.page.click(this.selling_idea_additional_info_toolip_icon);
     await expect(this.page.locator(this.selling_idea_additional_info_toolip_message)).toHaveText(content);
 }
 
-async validateTNCPopup(newTab){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateTNCPopup(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     const title = 'Syarat dan Ketentuan';
     const content = 'Saya telah membaca dan sepakat untuk terikat dengan Syarat & Ketentuan dan Kebijakan Privasi melaka.app';
 
@@ -302,8 +313,8 @@ async openTNCLink(){
     await expect(this.page).toHaveURL(/.*\/tnc/);
 }
 
-async validateAndCloseDisclaimerPopup(newTab){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateAndCloseDisclaimerPopup(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     const title = 'Asal data berasal';
     const content = 'Semua data diolah oleh Artificial Intelligence dan berasal dari internet sampai dengan tahun 2021.';
 
@@ -313,24 +324,24 @@ async validateAndCloseDisclaimerPopup(newTab){
     await this.page.click(this.selling_idea_disclaimer_popup_button);
 }
 
-async validateResultSectionBeforeSubmitInquiry(newTab, topic, quota = 1){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateResultSectionBeforeSubmitInquiry(user, topic, quota, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     await expect(this.page.locator(this.selling_idea_result_title)).toHaveText(topic);
     await expect(this.page.locator(this.selling_idea_result_placeholder)).toHaveText('Isi info produk diatas');
-    if (newTab === 'Guest') {
+    if (user === 'Guest') {
         await expect(this.page.locator(this.selling_idea_result_login_suggestion_text)).toHaveText('Masuk ke akunmu untuk mencari ide terbaik lainnya.');
     } else {
         await expect(this.page.locator(this.selling_idea_result_remaining_quota_text)).toHaveText(quota);
     }
 }
 
-async validateResultAfterSubmitInquiry(newTab, topic, quota = 1){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateResultAfterSubmitInquiry(user, topic, quota, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     await expect(this.page.locator(this.selling_idea_result_title)).toHaveText(topic);
     await expect(this.page.locator(this.selling_idea_result_text)).toBeVisible();
-    if (newTab === 'Guest') {
+    if (user === 'Guest') {
         await expect(this.page.locator(this.selling_idea_result_login_suggestion_text)).toHaveText('Masuk ke akunmu untuk mencari ide terbaik lainnya.');
     } else {
         await expect(this.page.locator(this.selling_idea_result_remaining_quota_text)).toHaveText(quota);
@@ -338,13 +349,13 @@ async validateResultAfterSubmitInquiry(newTab, topic, quota = 1){
 
 }
 
-async validateErrorQuotaInsufficient(newTab, topic, quota){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateErrorQuotaInsufficient(user, topic, quota, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     let guest_message = 'Sisa kuota cari ide jualan telah habis. Masuk ke akunmu untuk mulai mencari ide jualan atau mulai eksplorasi Melaka.';
     let non_guest_message = 'Kamu sudah menggunakan kuota ngide 4 kali, Silakan coba lagi besok atau Kamu bisa eksplorasi ke menu Melaka lainnya loh! ';
 
     await expect(this.page.locator(this.selling_idea_result_title)).toHaveText(topic);
-    if (newTab === 'Guest') {
+    if (user === 'Guest') {
         await expect(this.page.locator(this.selling_idea_result_insufficient_quota_error)).toHaveText(guest_message);
     } else {
         await expect(this.page.locator(this.selling_idea_result_remaining_quota_text)).toHaveText(quota);
@@ -353,28 +364,29 @@ async validateErrorQuotaInsufficient(newTab, topic, quota){
     await expect(this.page.locator(this.selling_idea_result_start_explore_button)).toBeVisible();
 }
 
-async validateCopyAnswer(newTab){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateCopyAnswer(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     await this.page.click(this.selling_idea_result_copy_button);
     await this.page.waitForSelector(this.selling_idea_result_copy_snackbar_positive);
     await expect(this.page.locator(this.selling_idea_result_copy_snackbar_positive)).toHaveText('Jawaban berhasil disalin!');
 }
 
-async validateErrorResult(newTab){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async validateErrorResult(topic, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
-    await this.page.click(this.selling_idea_result_copy_button);
-    await this.page.waitForSelector(this.selling_idea_result_copy_snackbar_positive);
-    await expect(this.page.locator(this.selling_idea_result_copy_snackbar_positive)).toHaveText('Jawaban berhasil disalin!');
+    await this.page.waitForSelector(this.selling_idea_result_error_icon);
+    await expect(this.page.locator(this.selling_idea_result_title)).toHaveText(topic);
+    await expect(this.page.locator(this.selling_idea_result_error_icon)).toBeVisible();
+    await expect(this.page.locator(this.selling_idea_result_error_message)).toHaveText('Terjadi kesalahan, silakan coba lagi.');
 }
 
-async clickExplorationButton(newTab){
-    this.page = newTab !== 'Guest' ? newTab : this.page
+async clickExplorationButton(user, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     await this.page.waitForSelector(this.selling_idea_result_start_explore_button);
     await this.page.click(this.selling_idea_result_start_explore_button);
 
-    if (newTab === 'Guest') {
+    if (user === 'Guest') {
         await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']);
         // expect login popup
     } else {

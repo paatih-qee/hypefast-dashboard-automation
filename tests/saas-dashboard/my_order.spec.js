@@ -114,7 +114,7 @@ test.skip('Verify order list that only connected to Shopee account ( tags: @mela
     // Validate order list display Shopee only
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
     // Select New Order tab
-    await myOrderPage.selectSpesificTab('New Order');
+    await myOrderPage.selectSpesificTab('Order Baru');
     // Validate order list display Shopee only
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
     // Select waiting for payment child tab
@@ -146,7 +146,7 @@ test.skip('Verify order list that only connected to Tokopedia account ( tags: @m
     // Validate order list display Tokopedia only
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
     // Select New Order tab
-    await myOrderPage.selectSpesificTab('New Order');
+    await myOrderPage.selectSpesificTab('Order Baru');
     // Validate order list display Tokopedia only
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
     // Select waiting for payment child tab
@@ -179,7 +179,7 @@ test.skip('Verify order list that connected to Shopee and Tokopedia account ( ta
     // Validate order list display Tokopedia only
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
     // Select New Order tab
-    await myOrderPage.selectSpesificTab('New Order');
+    await myOrderPage.selectSpesificTab('Order Baru');
     // Validate order list display Tokopedia only
     // Filter Tokopedia Only
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
@@ -203,7 +203,7 @@ test.skip('Verify order list that connected to Shopee and Tokopedia account ( ta
     // Validate order list display Shopee only
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
     // Select New Order tab
-    await myOrderPage.selectSpesificTab('New Order');
+    await myOrderPage.selectSpesificTab('Order Baru');
     // Validate order list display Shopee only
     // Filter Tokopedia Only
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
@@ -241,8 +241,8 @@ test.skip('Verify the order card that consist of 1 product and 1 variant from Sh
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
     // Search by order id
     // Validate order card that have 1 product and 1 variant
-    await productListPage.verifyProductName(marketplace_data, product1);
-    await productListPage.verifyProductVariantData(variant1);
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
 });
 
 test.skip('Verify the order card that consist of 1 product and 2 variant from Shopee ( tags: @melaka-my-order )', async ({page})=>
@@ -262,8 +262,8 @@ test.skip('Verify the order card that consist of 1 product and 2 variant from Sh
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
     // Search by order id
     // Validate order card that have 1 product and 1 variant
-    await productListPage.verifyProductName(marketplace_data, product1);
-    await productListPage.verifyProductVariantData(variant1, variant2);
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1, variant2);
 });
 
 test.skip('Verify the order card that consist of 1 product and 5 variant from Shopee ( tags: @melaka-my-order )', async ({page})=>
@@ -286,8 +286,8 @@ test.skip('Verify the order card that consist of 1 product and 5 variant from Sh
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
     // Search by order id
     // Validate order card that have 1 product and 1 variant
-    await productListPage.verifyProductName(marketplace_data, product1);
-    await productListPage.verifyProductVariantData(variant1, variant2, variant3, variant4, variant5);
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1, variant2, variant3, variant4, variant5);
 });
 
 test.skip('Verify the order card that consist of 1 product and 1 variant from Tokopedia ( tags: @melaka-my-order )', async ({page})=>
@@ -306,8 +306,8 @@ test.skip('Verify the order card that consist of 1 product and 1 variant from To
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
     // Search by order id
     // Validate order card that have 1 product and 1 variant
-    await productListPage.verifyProductName(marketplace_data, product1);
-    await productListPage.verifyProductVariantData(variant1);
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
 });
 
 test.skip('Verify the order card that consist of 1 product and 2 variant from Tokopedia ( tags: @melaka-my-order )', async ({page})=>
@@ -327,8 +327,8 @@ test.skip('Verify the order card that consist of 1 product and 2 variant from To
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
     // Search by order id
     // Validate order card that have 1 product and 1 variant
-    await productListPage.verifyProductName(marketplace_data, product1);
-    await productListPage.verifyProductVariantData(variant1, variant2);
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1, variant2);
 });
 
 test.skip('Verify the order card that consist of 1 product and 5 variant from Tokopedia ( tags: @melaka-my-order )', async ({page})=>
@@ -351,6 +351,121 @@ test.skip('Verify the order card that consist of 1 product and 5 variant from To
     await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
     // Search by order id
     // Validate order card that have 1 product and 1 variant
-    await productListPage.verifyProductName(marketplace_data, product1);
-    await productListPage.verifyProductVariantData(variant1, variant2, variant3, variant4, variant5);
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1, variant2, variant3, variant4, variant5);
+});
+
+test.skip('Validate popup contain for Tokpoedia pickup popup and click cancel button ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const address = 'Jln. Rabbit 12 No 22 Rt 11 Rw 12 Bandung Utara Bandung'
+
+    // SAAS-1561
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate order list display Tokopedia only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
+    // Search by order id that have pickup delivery
+    // Validate popup contain for Tokpoedia pickup popup and click cancel button
+    await myOrderPage.validatePickupPopup(address);
+});
+
+test.skip('Validate popup contain for Tokopedia dropoff popup and click cancel button ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const valid_resi = '12823872989128'
+
+    // SAAS-1590
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate order list display Tokopedia only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Tokopedia');
+    // Search by order id that have dropoff delivery
+    // Validate popup contain for Tokpoedia dropoff popup and click cancel button
+    await myOrderPage.validateDropoffPopupTokopedia(valid_resi);
+});
+
+test.skip('Validate popup contain for Shopee available for two type of shipping validate Set Delivery popup contain ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+
+    // SAAS-1589
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Filter Tokopedia Only
+    // Validate order list display Tokopedia only
+    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
+    // Search by order id that have dropoff delivery
+    // Validate popup contain for Tokpoedia dropoff popup and click cancel button
+    await myOrderPage.validateSetDeliveryPopupContainShopee(valid_resi);
+});
+
+test.skip('Validate cancel popup content on order status that available can be cancelled and validate cancel order button is disable ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const shopee_order_id_for_paid_order = '123456789'
+    const shopee_order_id_for_waiting_for_shipment_order = '123456789'
+    const tokopedia_order_id_for_paid_order = '123456789'
+    const tokopedia_order_id_for_waiting_for_shipment_order = '123456789'
+    
+    // SAAS-1589
+    // SAAS-1644
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order from Shopee that have status paid by order id
+    await myOrderPage.searchbyOrderId(shopee_order_id_for_paid_order);
+    // Validate content cancel popup
+    await myOrderPage.validateCancelOptionPopupAndCancelOrderIsDisable(shopee_order_id_for_paid_order);
+    // Search order from Shopee that have status waiting for shipment by order id
+    await myOrderPage.searchbyOrderId(shopee_order_id_for_waiting_for_shipment_order);
+    // Validate content cancel popup
+    await myOrderPage.validateCancelOptionPopupAndCancelOrderIsDisable(shopee_order_id_for_waiting_for_shipment_order);
+    // Search order from Tokopedia that have status paid by order id
+    await myOrderPage.searchbyOrderId(tokopedia_order_id_for_paid_order);
+    // Validate content cancel popup
+    await myOrderPage.validateCancelOptionPopupAndCancelOrderIsDisable(tokopedia_order_id_for_paid_order);
+    // Search order from Tokopedia that have status waiting for shipment by order id
+    await myOrderPage.searchbyOrderId(tokopedia_order_id_for_waiting_for_shipment_order);
+    // Validate content cancel popup
+    await myOrderPage.validateCancelOptionPopupAndCancelOrderIsDisable(tokopedia_order_id_for_waiting_for_shipment_order);
+});
+
+test.skip('Input reason text more than 200 char ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const shopee_order_id_for_paid_order = '123456789'
+    
+    // SAAS-1589
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order from Shopee that have status paid by order id
+    await myOrderPage.searchbyOrderId(shopee_order_id_for_paid_order);
+    // Validate content cancel popup
+    await myOrderPage.verifyMaximumLengthCancelReason();
+});
+
+test.skip('Validate user can cancel due to empty stock after select product and fill cancel reason ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const shopee_order_id_for_paid_order = '123456789'
+    
+    // SAAS-1589
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order from Shopee that have status paid by order id
+    await myOrderPage.searchbyOrderId(shopee_order_id_for_paid_order);
+    // Validate content cancel popup
+    await myOrderPage.validateEnableToCancelOrderDueToEmptyStock(shopee_order_id_for_paid_order);
 });
