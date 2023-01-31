@@ -94,21 +94,6 @@ async getVoucherDetailProductList(cookies,voucher_id){
 
 }
 
-async deleteVoucher(cookies,voucher_id){
-    let endpoint = '/voucher/'+voucher_id;
-    let response = await this.apiContext.delete(process.env.MARKETING_API_BASE_URL + endpoint, {
-        headers: {
-            'Content-type':'application/json',
-            'Accept':'application/json',
-            'Cookie':cookies
-        }
-    });
-    let apiResponse = await response.json();
-
-    // assertion
-    expect(response.status()).toEqual(200);
-}
-
 async getVoucherDetails(cookies, voucher_id){
     let endpoint = '/vouchers/' + voucher_id;
     let response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint, {
@@ -163,6 +148,97 @@ async editDetailsVoucherProduct(cookies,id){}
 async deleteVoucherProduct(cookies,id){}
 
 async getVoucherProductAlreadyDeleted(cookies,id){}
+
+// Cleanup Voucher
+
+async getAllVouchersByStatus(cookies,state){
+    let endpoint = '/master-promotions?channel=&type=shop_voucher%2Cproduct_voucher&status='+state;
+    let response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint, {
+        headers: {
+            'Content-type':'application/json',
+            'Accept':'application/json',
+            'Cookie':cookies
+        }
+    });
+    let apiResponse = await response.json();
+    console.log('status: '+ response.status());
+    console.log('response: '+ JSON.stringify(apiResponse));
+
+    // assertion
+    expect(response.status()).toEqual(200);
+    return apiResponse
+}
+
+async deleteVouchers(cookies,id){
+    let endpoint = '/vouchers/'+id;
+    let response = await this.apiContext.delete(process.env.MARKETING_API_BASE_URL + endpoint, {
+        headers: {
+            'Content-type':'application/json',
+            'Accept':'application/json',
+            'Cookie':cookies
+        }
+    });
+    let apiResponse = await response.json();
+    console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint);
+    console.log('response: '+ JSON.stringify(apiResponse));
+
+    // assertion
+    try {
+        expect(response.status()).toEqual(200);
+    } catch (error) {
+        console.log(`deletion failed with status : ${response.status()}`);
+    }
+}
+
+async endVouchers(cookies,id){
+    let endpoint = '/vouchers/'+id+'/end';
+    let response = await this.apiContext.patch(process.env.MARKETING_API_BASE_URL + endpoint, {
+        headers: {
+            'Content-type':'application/json',
+            'Accept':'application/json',
+            'Cookie':cookies
+        }
+    });
+    let apiResponse = await response.json();
+    console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint);
+    console.log('response: '+ JSON.stringify(apiResponse));
+
+    // assertion
+    expect(response.status()).toEqual(200);
+}
+
+async deleteAllVouchers(cookies, state){
+    var response = await this.getAllVouchersByStatus(cookies,state);
+    var parent_discount = (response.data).length ;
+    if ( parent_discount > 0){
+        for (let i = 0 ; i < parent_discount; i++){
+            var child_discount = (response.data[i].details).length;
+            for (let j = 0 ; j <  child_discount ; j++) {
+                await this.deleteVouchers(cookies,response.data[i].details[j].id);
+            }
+        }
+    } else {
+        console.log(`already has no ${state} vouchers in list`);
+    }
+    console.log('vouchers deleted')
+}
+
+async endAllOngoingVouchers(cookies){
+    var state = 'running'
+    var response = await this.getAllVouchersByStatus(cookies,state);
+    var parent_discount = (response.data).length ;
+    if ( parent_discount > 0){
+        for (let i = 0 ; i < parent_discount; i++){
+            var child_discount = (response.data[i].details).length;
+            for (let j = 0 ; j <  child_discount ; j++) {
+                await this.endVouchers(cookies,response.data[i].details[j].id);
+            }
+        }
+    } else {
+        console.log('already has no running vouchers in list');
+    }
+    console.log('vouchers ended')
+}
 
 }
 module.exports = {VoucherAPI};
