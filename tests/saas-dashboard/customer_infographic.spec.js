@@ -357,6 +357,33 @@ test('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @mela
    await customerInfographicPage.validateDKIData(dkijakarta_data);
 });
 
+test.skip('Customer Infographic - Verify DKI Jakarta detail infographic for all marketplaces ( tags: @melaka-jobs )', async ({page})=>
+{
+    // Test data
+    // Need to fill the data
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const startDate = ''; // Start date will be added later after there are Tiktok's orders
+    const endDate = ''; // End date will be added later after there are Tiktok's orders
+    const jakBar = {name:'KOTA JAKARTA BARAT', order:''}; // Order will be added later after there are Tiktok's orders
+    const jakPus = {name:'KOTA JAKARTA PUSAT', order:''}; // Order will be added later after there are Tiktok's orders
+    const jakSel = {name:'KOTA JAKARTA SELATAN', order:''}; // Order will be added later after there are Tiktok's orders
+    const jakTim = {name:'KOTA JAKARTA TIMUR', order:''}; // Order will be added later after there are Tiktok's orders
+    const jakUt = {name:'KOTA JAKARTA UTARA', order:''}; // Order will be added later after there are Tiktok's orders
+    const jakartaData = {name:'DKI JAKARTA', order:'', cities:[jakPus, jakSel, jakBar, jakTim, jakUt]}; // Order will be added later after there are Tiktok's orders
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify customer infographic pages
+    await customerInfographicPage.verifyHeaderCustomerInfographicPage();
+    // Filter by Date
+    await customerInfographicPage.filterByDate(startDate, endDate);
+    await customerInfographicPage.validateDKIData(jakartaData);
+});
+
 // test.skip('(X - No Account) Customer Infographic - Verify customer infographic with user that only connected to tokopedia ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
 // {
 //     // Test data
