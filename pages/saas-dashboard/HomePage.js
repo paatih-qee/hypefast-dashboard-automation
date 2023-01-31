@@ -530,7 +530,6 @@ async deleteMetrics() {
     expect(await this.page.locator(this.metric_card_ikhtisar_title).count()).toEqual(6)
     // Delete metrics
     for (let i = 0; i < 4; i++)  {
-        // await this.page.click(this.metric_card_ikhtisar_action_button+`>> nth=${i}`);
         await this.page.click(this.metric_card_ikhtisar_action_button);
         await this.page.click(this.metric_card_ikhtisar_action_hapus_metrik);
         // Assert snackbar success deleted
