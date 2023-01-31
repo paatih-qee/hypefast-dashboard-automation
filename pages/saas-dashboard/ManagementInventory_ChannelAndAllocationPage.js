@@ -33,6 +33,17 @@ constructor(page) {
     this.save_button = '[data-testid="inventory-channel-and-stock__button__save]';
 }
 
+async validateChannelAndAllocationStaticPage(){
+    await this.page.locator(this.channel_stock_setting).first().waitFor();
+    await expect(this.page.locator(this.channel_and_stock_allocation_title)).toHaveText('Channel dan Alokasi Stok');
+    await expect(this.page.locator(this.channel_and_stock_allocation_subtitle)).toHaveText('Pengaturan channel penjualan dan alokasi stok dimasing-masing channel');
+}
+
+async channelAndAllocationClickSeeStockMapping(){
+    await this.page.locator(this.see_stock_mapping_button).first().waitFor();
+    await this.page.click(this.see_stock_mapping_button);
+}
+
 }
 
 module.exports = {ManagementInventoryChannelAndStockAllocationPage}

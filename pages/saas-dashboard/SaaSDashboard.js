@@ -63,7 +63,7 @@ constructor(page) {
     this.managementInventoryProductListPage = new ManagementInventoryProductListPage(this.page);
     this.managementInventoryStockInPage = new ManagementInventoryStockInPage(this.page);
     this.managementInventoryStockMappingPage = new ManagementInventoryStockMappingPage(this.page);
-    this.managementInventoryChannelAndAllocationPage = new ManagementInventoryChannelAndStockAllocationPage(this.page);
+    this.managementInventoryChannelAndStockAllocationPage = new ManagementInventoryChannelAndStockAllocationPage(this.page);
     this.sellingIdeaPage = new SellingIdeaPage(this.page);
     this.loginPopupPage = new LoginPopupPage(this.page);
 }
@@ -184,8 +184,8 @@ getManagementInventoryStockMapping(){
     return this.managementInventoryStockMappingPage;
 }
 
-getManagementInventoryChannelAndAllocation(){
-    return this.managementInventoryChannelAndAllocationPage;
+getManagementInventoryChannelAndStockAllocation(){
+    return this.managementInventoryChannelAndStockAllocationPage;
 }
 
 getSellingIdeaPage(){

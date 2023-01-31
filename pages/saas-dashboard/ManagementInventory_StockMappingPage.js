@@ -33,17 +33,272 @@ constructor(page) {
     this.product_list_variant_name = '[data-testid="inventory-stock-mapping__text__variant-name]';
     this.product_list_variant_sku = '[data-testid="inventory-stock-mapping__text__variant-sku]';
     this.product_list_offline_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock]';
-    this.product_list_tokopedia_channel_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-variant-stock]';
-    this.product_list_shopee_channel_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-variant-stock]';
-    this.product_list_tiktok_channel_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock]';
+    this.product_list_tokopedia_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-variant-stock]';
+    this.product_list_shopee_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-variant-stock]';
+    this.product_list_tiktok_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock]';
+    // popup bulk update
+    this.popup_bulk_update_title = '[data-testid="inventory-stock-mapping-bulk-popup__text__title"]';
+    this.popup_bulk_update_close = '[data-testid="inventory-stock-mapping-bulk-popup__icon__close"]';
+    this.popup_bulk_update_select_all = '[data-testid="inventory-stock-mapping-bulk-popup__checklist__select-all"]';
+    this.popup_bulk_update_select_offline_channel = '[data-testid="inventory-stock-mapping-bulk-popup__checklist__select-offline-channel"]';
+    this.popup_bulk_update_select_tokopedia = '[data-testid="inventory-stock-mapping-bulk-popup__checklist__select-tokopedia"]';
+    this.popup_bulk_update_select_shopee = '[data-testid="inventory-stock-mapping-bulk-popup__checklist__select-shopee"]';
+    this.popup_bulk_update_select_tiktok = '[data-testid="inventory-stock-mapping-bulk-popup__checklist__select-tiktok"]';
+    this.popup_bulk_update_offline_channel_field = '[data-testid="inventory-stock-mapping-bulk-popup__field__offline-channel"]';
+    this.popup_bulk_update_tokopedia_field = '[data-testid="inventory-stock-mapping-bulk-popup__field__tokopedia"]';
+    this.popup_bulk_update_shopee_field = '[data-testid="inventory-stock-mapping-bulk-popup__field__tokopedia"]';
+    this.popup_bulk_update_tiktok_field = '[data-testid="inventory-stock-mapping-bulk-popup__field__tiktok"]';
+    this.popup_bulk_update_cancel = '[data-testid="inventory-stock-mapping-bulk-popup__button__batalkan"]';
+    this.popup_bulk_update_apply = '[data-testid="inventory-stock-mapping-bulk-popup__button__apply"]';
+    // snackbar success bulk update
+    this.bulk_update_snackbar = '[data-testid="inventory-stock-mapping-bulk-popup__snackbar__bulk-update"]';
     // product list pagination
     this.product_list_previous_page = '[data-testid="inventory-stock-mapping__icon__previous-page]';
     this.product_list_next_page = '[data-testid="inventory-stock-mapping__icon__next-page]';
     // cancel and save button
     this.cancel_button = '[data-testid="inventory-stock-mapping__button__cancel]';
     this.save_button = '[data-testid="inventory-stock-mapping__button__save]';
+    // save pop up
+    this.popup_save_stock_mapping_title = '[data-testid="popup-save-stock-mapping__text__title]';
+    this.popup_save_stock_mapping_close = '[data-testid="popup-save-stock-mapping__icon__close]';
+    this.popup_save_stock_mapping_cancel = '[data-testid="popup-save-stock-mapping__button__cancel]';
+    this.popup_save_stock_mapping_save = '[data-testid="popup-save-stock-mapping__button__save]';
+    // cancel popup
+    this.popup_cancel_stock_mapping_title = '[data-testid="popup-cancel-stock-mapping__text__title]';
+    this.popup_cancel_stock_mapping_close = '[data-testid="popup-cancel-stock-mapping__icon__close]';
+    this.popup_cancel_stock_mapping_cancel = '[data-testid="popup-cancel-stock-mapping__button__cancel]';
+    this.popup_cancel_stock_mapping_save = '[data-testid="popup-cancel-stock-mapping__button__save]';
+    // other menu popup
+    this.popup_others_stock_mapping_title = '[data-testid="popup-others-stock-mapping__text__title]';
+    this.popup_others_stock_mapping_close = '[data-testid="popup-others-stock-mapping__icon__close]';
+    this.popup_others_stock_mapping_cancel = '[data-testid="popup-others-stock-mapping__button__cancel]';
+    this.popup_others_stock_mapping_save = '[data-testid="popup-others-stock-mapping__button__save]';
 }
 
+async validateStockMappingInitialStaticText(){
+    await expect(this.page.locator(this.stock_mapping_title)).toHaveText('Pemetaan Stok');
+    await expect(this.page.locator(this.stock_Mapping_subtitle)).toHaveText('Persebaran stok produk di tiap channel penjualanmu');
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
+    await expect(this.page.locator(this.save_button)).toBeDisabled();
+}
+
+async validateStockMappingProduct(product1){
+    await this.validateStockMappingInitialStaticText();
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product1.product_sku);
+}
+
+async validateStockMappingSearchProduct(...product){
+    await this.validateStockMappingInitialStaticText();
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await this.page.locator(this.product_list_product_name).first().waitFor();
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        await this.page.fill(this.popup_add_product_keyword_search,'');
+    }
+}
+
+async stockMappingClickBack(){
+    await this.page.locator(this.cancel_button).first().waitFor();
+    await expect(this.page.locator(this.cancel_button)).toHaveText("Kembali");
+    await this.page.click(this.page.locator(this.cancel_button));
+}
+
+async stockMappingClickCancel(){
+    await this.page.locator(this.cancel_button).first().waitFor();
+    await expect(this.page.locator(this.cancel_button)).toHaveText("Batalkan");
+    await this.page.click(this.page.locator(this.cancel_button));
+    await this.page.locator(this.popup_cancel_stock_mapping_title).first().waitFor();
+    await expect(this.page.locator(this.popup_cancel_stock_mapping_title)).toHaveText("Yakin batalkan perubahan?");
+    await this.page.click(this.page.locator(this.popup_cancel_stock_mapping_save));
+}
+
+async stockmappingClickOtherMenu(){
+    // click other menu
+    await this.page.locator(this.popup_others_stock_mapping_title).first().waitFor();
+    await expect(this.page.locator(this.popup_others_stock_mapping_title)).toHaveText("Yakin mau pindah halaman?");
+    await this.page.click(this.page.locator(this.popup_others_stock_mapping_cancel));
+    await expect(this.page.locator(this.stock_mapping_title)).toHaveText('Pemetaan Stok');
+    // click other menu
+    await this.page.locator(this.popup_others_stock_mapping_title).first().waitFor();
+    await expect(this.page.locator(this.popup_others_stock_mapping_title)).toHaveText("Yakin mau pindah halaman?");
+    await this.page.click(this.page.locator(this.popup_others_stock_mapping_close));
+    await expect(this.page.locator(this.stock_mapping_title)).toHaveText('Pemetaan Stok');
+    // click other menu
+    await this.page.locator(this.popup_others_stock_mapping_title).first().waitFor();
+    await expect(this.page.locator(this.popup_others_stock_mapping_title)).toHaveText("Yakin mau pindah halaman?");
+    await this.page.click(this.page.locator(this.popup_others_stock_mapping_save));
+    await expect(this.page.locator(this.stock_mapping_title)).not.toBeVisible();
+}
+
+async stockMappingBulkUpdate(product1,stock){
+    // validate bulk update button is not visible
+    await expect(this.page.locator(this.bulk_update_button)).not.toBeVisible();
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.click(this.page.locator(this.product_list_select_product))
+    await this.page.locator(this.bulk_update_button).first().waitFor();
+    await this.page.click(this.page.locator(this.bulk_update_button));
+    await this.page.locator(this.popup_bulk_update_title).first().waitFor();
+    await this.page.fill(this.popup_bulk_update_offline_channel_field, await stock.offline);
+    await this.page.fill(this.popup_bulk_update_tokopedia_field, await stock.tokopedia);
+    await this.page.fill(this.popup_bulk_update_shopee_field, await stock.shopee);
+    await this.page.click(this.popup_bulk_update_apply);
+    await expect(this.page.locator(this.bulk_update_snackbar)).toHaveText('Update sekaligus telah dilakukan! Namun jangan lupa untuk menyimpan perubahanmu.');
+}
+
+async stockMappingProductBulkUpdateTokopedia(product1,stock){
+    // validate bulk update button is not visible
+    await expect(this.page.locator(this.bulk_update_button)).not.toBeVisible();
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.click(this.page.locator(this.product_list_select_product))
+    await this.page.locator(this.bulk_update_button).first().waitFor();
+    await this.page.click(this.page.locator(this.bulk_update_button));
+    await this.page.locator(this.popup_bulk_update_title).first().waitFor();
+    // uncheck other channel
+    await this.page.click(this.page.locator(this.popup_bulk_update_select_offline_channel));
+    await this.page.click(this.page.locator(this.popup_bulk_update_select_shopee));
+    await this.page.click(this.page.locator(this.popup_bulk_update_select_tiktok));
+    // input tokopedia
+    await this.page.fill(this.popup_bulk_update_tokopedia_field, await stock.tokopedia);
+    await this.page.click(this.popup_bulk_update_apply);
+    await expect(this.page.locator(this.bulk_update_snackbar)).toHaveText('Update sekaligus telah dilakukan! Namun jangan lupa untuk menyimpan perubahanmu.');
+}
+
+async stockMappingProductBulkUpdateShopee(product1,stock){
+    // validate bulk update button is not visible
+    await expect(this.page.locator(this.bulk_update_button)).not.toBeVisible();
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.click(this.page.locator(this.product_list_select_product))
+    await this.page.locator(this.bulk_update_button).first().waitFor();
+    await this.page.click(this.page.locator(this.bulk_update_button));
+    await this.page.locator(this.popup_bulk_update_title).first().waitFor();
+    // uncheck other channel
+    await this.page.click(this.page.locator(this.popup_bulk_update_select_offline_channel));
+    await this.page.click(this.page.locator(this.popup_bulk_update_select_tokopedia));
+    await this.page.click(this.page.locator(this.popup_bulk_update_select_tiktok));
+    // input shopee
+    await this.page.fill(this.popup_bulk_update_shopee_field, await stock.shopee);
+    await this.page.click(this.popup_bulk_update_apply);
+    await expect(this.page.locator(this.bulk_update_snackbar)).toHaveText('Update sekaligus telah dilakukan! Namun jangan lupa untuk menyimpan perubahanmu.');
+}
+
+async stockMappingProductBulkUpdateTiktok(product1,stock){
+    // validate bulk update button is not visible
+    await expect(this.page.locator(this.bulk_update_button)).not.toBeVisible();
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.click(this.page.locator(this.product_list_select_product))
+    await this.page.locator(this.bulk_update_button).first().waitFor();
+    await this.page.click(this.page.locator(this.bulk_update_button));
+    await this.page.locator(this.popup_bulk_update_title).first().waitFor();
+    // uncheck other channel
+    await this.page.click(this.page.locator(this.popup_bulk_update_select_offline_channel));
+    await this.page.click(this.page.locator(this.popup_bulk_update_select_tokopedia));
+    await this.page.click(this.page.locator(this.popup_bulk_update_select_shopee));
+    // input tiktok
+    await this.page.fill(this.popup_bulk_update_tiktok_field, await stock.tiktok);
+    await this.page.click(this.popup_bulk_update_apply);
+    await expect(this.page.locator(this.bulk_update_snackbar)).toHaveText('Update sekaligus telah dilakukan! Namun jangan lupa untuk menyimpan perubahanmu.');
+}
+
+async validateStockMappingValueProduct(stock,...product){
+    await this.validateStockMappingInitialStaticText();
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await this.page.locator(this.product_list_product_name).first().waitFor();
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveText(await stock.offline);
+        await expect(this.page.locator(this.product_list_tokopedia_channel_stock)).toHaveText(await stock.tokopedia);
+        await expect(this.page.locator(this.product_list_shopee_channel_stock)).toHaveText(await stock.shopee);
+        await this.page.fill(this.popup_add_product_keyword_search,'');
+    }
+}
+
+async getProductVarianNameInList(){
+    let product_varian_names = [];
+    // get product varian name in list
+    let productVariantNumbers = await this.page.locator(this.product_list_variant_name).count();
+    for (let i = 0; i < productVariantNumbers; i++)  {
+        product_varian_names.push(await this.page.locator(this.product_list_variant_name).nth(i).textContent());
+    }
+    return product_varian_names
+}
+
+async validateStockMappingValueVariant(stock,product1,...variants){
+    await this.validateStockMappingInitialStaticText();
+    await this.page.fill(this.keyword_search_field,await product1.product_name).press('Enter');
+    await this.page.click(this.product_list_available_variant);
+    let total_variant = variants.length;
+    let product_varian_names = await this.getShopeeProductVarianNameInList();
+    for (let i = 0; i < total_variant; i++)  {
+        let index = product_varian_names.indexOf(await variants[i].name);
+        await expect(this.page.locator(this.product_list_variant_name).nth(index)).toHaveText(await variants[i].name);
+        await expect(this.page.locator(this.product_list_variant_sku).nth(index)).toHaveText(await variants[i].sku);
+        await expect(this.page.locator(this.product_list_offline_channel_variant_stock).nth(index)).toHaveText(await stock.offline);
+        await expect(this.page.locator(this.product_list_tokopedia_channel_variant_stock).nth(index)).toHaveText(await stock.tokopedia);
+        await expect(this.page.locator(this.product_list_shopee_channel_variant_stock).nth(index)).toHaveText(await stock.shopee);
+    }
+    await this.page.click(this.product_list_available_variant);
+    await this.page.fill(this.keyword_search_field,'').press('Enter');
+}
+
+async stockMappingClickSave(){
+    await this.page.locator(this.save_button).first().waitFor();
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Batalkan');
+    await this.page.click(this.save_button);
+    await this.page.locator(this.popup_save_stock_mapping_title).first().waitFor();
+    await expect(this.page.locator(this.popup_save_stock_mapping_title)).toHaveText('Sudah yakin untuk simpan?');
+    await this.page.click(this.popup_save_stock_mapping_save);
+}
+
+async stockMappingProductBulkUpdate(stock,product1){
+    await this.validateStockMappingInitialStaticText();
+    await this.stockMappingBulkUpdate(stock,product1);
+    await this.validateStockMappingValueProduct(stock,product1);
+    await this.stockMappingClickSave();
+}
+
+async stockMappingVariantBulkUpdate(product1,stock,variants1,variants2){
+    await this.validateStockMappingInitialStaticText();
+    await this.stockMappingBulkUpdate(stock,product1);
+    await this.validateStockMappingValueVariant(stock,product1,variants1,variants2);
+    await this.stockMappingClickSave();
+}
+
+async stockMappingProductBulkUpdateTokopedia(stock,product1){
+    await this.validateStockMappingInitialStaticText();
+    await this.stockMappingProductBulkUpdateTokopedia(stock,product1);
+    await this.validateStockMappingValueProduct(stock,product1);
+    await this.stockMappingClickSave();
+}
+
+async stockMappingProductBulkUpdateShopee(stock,product1){
+    await this.validateStockMappingInitialStaticText();
+    await this.stockMappingProductBulkUpdateShopee(stock,product1);
+    await this.validateStockMappingValueProduct(stock,product1);
+    await this.stockMappingClickSave();
+}
+
+async stockMappingProductBulkUpdateTiktok(stock,product1){
+    await this.validateStockMappingInitialStaticText();
+    await this.stockMappingProductBulkUpdateTiktok(stock,product1);
+    await this.validateStockMappingValueProduct(stock,product1);
+    await this.stockMappingClickSave();
+}
+
+async stockMappingCancel(stock,product1){
+    await this.validateStockMappingInitialStaticText();
+    await this.stockMappingBulkUpdate(stock,product1);
+    await this.stockMappingCancel();
+}
+
+async stockMappingClickOtherMenu(stock,product1){
+    await this.validateStockMappingInitialStaticText();
+    await this.stockMappingBulkUpdate(stock,product1);
+    await this.stockMappingClickOtherMenu();
+}
+    
 }
 
 module.exports = {ManagementInventoryStockMappingPage}
