@@ -44,6 +44,38 @@ async channelAndAllocationClickSeeStockMapping(){
     await this.page.click(this.see_stock_mapping_button);
 }
 
+async channelAndAllocationAllChannel(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
+    await expect(this.page.locator(this.tokopedia_channel_name)).toHaveText('Tokopedia');
+    await expect(this.page.locator(this.shopee_channel_name)).toHaveText('Shopee');
+    await expect(this.page.locator(this.tiktok_channel_name)).toHaveText('Tiktok');
+}
+
+async channelAndAllocationTokopediaOnly(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
+    await expect(this.page.locator(this.tokopedia_channel_name)).toHaveText('Tokopedia');
+    await expect(this.page.locator(this.shopee_channel_name)).not.toBeVisible();
+    await expect(this.page.locator(this.tiktok_channel_name)).not.toBeVisible();
+}
+
+async channelAndAllocationShopeeOnly(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
+    await expect(this.page.locator(this.shopee_channel_name)).toHaveText('Shopee');
+    await expect(this.page.locator(this.tokopedia_channel_name)).not.toBeVisible();
+    await expect(this.page.locator(this.tiktok_channel_name)).not.toBeVisible();
+}
+
+async channelAndAllocationTiktokOnly(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
+    await expect(this.page.locator(this.tiktok_channel_name)).toHaveText('Tiktok');
+    await expect(this.page.locator(this.shopee_channel_name)).not.toBeVisible();
+    await expect(this.page.locator(this.tokopedia_channel_name)).not.toBeVisible();
+}
+
 }
 
 module.exports = {ManagementInventoryChannelAndStockAllocationPage}

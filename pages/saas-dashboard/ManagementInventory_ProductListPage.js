@@ -18,6 +18,9 @@ constructor(page) {
     this.inventory_value = '[data-testid="inventory-product-list__text__inventory-value"]';
     this.active_channel_title = '[data-testid="inventory-product-list__text__active-channel-title"]';
     this.active_channel_list = '[data-testid="inventory-product-list__text__active-channel-list"]';
+    this.active_channel_tokopedia = '[data-testid="inventory-product-list__text__active-channel-tokopedia"]';
+    this.active_channel_shopee = '[data-testid="inventory-product-list__text__active-channel-shopee"]';
+    this.active_channel_tiktok = '[data-testid="inventory-product-list__text__active-channel-tiktok"]';
     this.channel_stock_setting = '[data-testid="inventory-product-list__icon__channel-and-stock-setting"]';
     this.warehouse_location_unavailable = '[data-testid="inventory-product-list__text__warehouse-location-unavailable"]';
     // product list head section
@@ -181,6 +184,27 @@ async validateBackToProductPage(product){
 async productListClickChannelAndStock(){
     await this.page.locator(this.channel_stock_setting).first().waitFor();
     await this.page.click(this.channel_stock_setting);
+}
+
+async productListTokopediaOnly(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.active_channel_tokopedia)).toHaveText('Tokopedia');
+    await expect(this.page.locator(this.active_channel_shopee)).not.toBeVisible();
+    await expect(this.page.locator(this.active_channel_tiktok)).not.toBeVisible();
+}
+
+async productListShopeeOnly(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.active_channel_shopee)).toHaveText('Shopee');
+    await expect(this.page.locator(this.active_channel_tokopedia)).not.toBeVisible();
+    await expect(this.page.locator(this.active_channel_tiktok)).not.toBeVisible();
+}
+
+async productListTiktokOnly(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.active_channel_tiktok)).toHaveText('Tiktok');
+    await expect(this.page.locator(this.active_channel_tokopedia)).not.toBeVisible();
+    await expect(this.page.locator(this.active_channel_shopee)).not.toBeVisible();
 }
 
 }
