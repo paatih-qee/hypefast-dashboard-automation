@@ -143,9 +143,9 @@ test.skip('Customer Infographic - Verify customer infographic with user that onl
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
-    // Verify marketplace filter checkbox of Tiktok is checked
+    // Verify marketplace filter checkbox of Tiktok is enabled and checked
     await customerInfographicPage.verifyConnectedMarketplaceFilter('Tiktok');
-    // Verify marketplace filter checkbox of Shopee and Tokopedia is unchecked
+    // Verify marketplace filter checkbox of Shopee and Tokopedia is disabled and unchecked
     await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
     // Verify customer infography visibility have no data
     await customerInfographicPage.verifyAllsectionNoOrderData();
