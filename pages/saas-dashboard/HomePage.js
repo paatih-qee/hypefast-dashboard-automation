@@ -529,8 +529,9 @@ async deleteMetrics() {
     await this.page.locator(this.metric_card_ikhtisar_title).first().waitFor();
     expect(await this.page.locator(this.metric_card_ikhtisar_title).count()).toEqual(6)
     // Delete metrics
-    await this.page.click(this.metric_card_ikhtisar_action_button+">> nth=0");
     for (let i = 0; i < 4; i++)  {
+        // await this.page.click(this.metric_card_ikhtisar_action_button+`>> nth=${i}`);
+        await this.page.click(this.metric_card_ikhtisar_action_button);
         await this.page.click(this.metric_card_ikhtisar_action_hapus_metrik);
         // Assert snackbar success deleted
         await expect(this.page.locator(this.snackbar_success_delete_metric+`>> nth=${i}`)).toBeVisible();
@@ -540,8 +541,8 @@ async deleteMetrics() {
     expect(await this.page.locator(this.metric_card_ikhtisar_title).count()).toEqual(2)
     // Assert delete button should be not showing
     await this.page.click(this.metric_card_ikhtisar_action_button+">> nth=1");
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik+">> nth=1")).toBeVisible();
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik+">> nth=1")).not.toBeVisible();
+    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik)).toBeVisible();
+    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik)).not.toBeVisible();
 }
 
 async EditIhtisarMetric() {
