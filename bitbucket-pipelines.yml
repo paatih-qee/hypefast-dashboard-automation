@@ -698,7 +698,7 @@ steps:
       artifacts:
         - playwright-report/**
   - step: &cleanup-vouchers
-      name: 'Cleanup Discounts'
+      name: 'Cleanup Vouchers'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
