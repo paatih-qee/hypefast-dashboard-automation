@@ -697,6 +697,26 @@ steps:
         - npx playwright test -g @api-delete-all-discount --project=api --reporter=line,html
       artifacts:
         - playwright-report/**
+  - step: &cleanup-vouchers
+      name: 'Cleanup Discounts'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @api-delete-all-voucher --project=api --reporter=line,html
+      artifacts:
+        - playwright-report/**
+  - step: &cleanup-draft
+      name: 'Cleanup Draft'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @api-delete-all-draft --project=api --reporter=line,html
+      artifacts:
+        - playwright-report/**
 
 pipelines:
   default:
@@ -833,9 +853,11 @@ pipelines:
     melaka-flaky-test-management:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-check-flaky
-    melaka-cleanup-discount:
+    melaka-cleanup-promotion:
       - step: *install-dependencies
       - step: *cleanup-discount
+      - step: *cleanup-vouchers
+      - step: *cleanup-draft
 definitions:
   caches:
     npm: $HOME/.npm
