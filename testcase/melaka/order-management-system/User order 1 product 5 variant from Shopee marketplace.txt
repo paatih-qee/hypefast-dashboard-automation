@@ -1,0 +1,4 @@
+User order 1 product 5 variant from Shopee marketplace
+    GIVEN user login to Shopee marketplace account
+    WHEN user order 1 product 5 variant from Shopee marketplace
+    THEN user successfully order from Shopee marketplace

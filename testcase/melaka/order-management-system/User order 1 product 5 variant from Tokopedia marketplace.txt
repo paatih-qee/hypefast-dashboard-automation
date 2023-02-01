@@ -1,0 +1,4 @@
+User order 1 product 5 variant from Tokopedia marketplace
+    GIVEN user login to Tokopedia marketplace account
+    WHEN user order 1 product 5 variant from Tokopedia marketplace
+    THEN user successfully order from Tokopedia marketplace

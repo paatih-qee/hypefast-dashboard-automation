@@ -1,0 +1,14 @@
+Register to Melaka dashboard include phone number
+
+    GIVEN user go to Melaka landing page
+    WHEN User click register button from landing page and will be redirected to register form
+    AND User input valid fullname in the "Nama" field
+    AND User input valid email in the "Email" field
+    AND User fill blank in the "Nomor Telepon" field
+    AND User input valid password in the "Kata Sandi" field
+    AND User input valid password in the "Konfirmasi Kata Sandi" field
+    AND User click "Daftar Sekarang" button and redirected to Register Complete Page (url : https://...../register/..)
+    AND User see success registration message "Akunmu selesai dibuat!"
+    AND Email verification sent
+    THEN User click "Lanjut ke Dashboard" button and redirected to Homepage (url : https://...../homepage)
+    

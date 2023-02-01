@@ -1,0 +1,15 @@
+Success sync an order particularly from Tokopedia and verify success sync snackbar
+
+    //SAAS-1490
+    GIVEN user go to Melaka landing page
+    WHEN user go to the login page
+    AND User click Login button from landing page and will be redirected to login page
+    AND User login to Melaka dashboard
+    AND User successfully logged in and will be redirected to main dashboard page
+    AND User click my order menu and will be redirected to the my order page
+    AND User will be redirected to the Connection Marketplace page
+    AND User validate already connected Tokopedia marketplace
+    AND User click my order menu and will be redirected to the my order page
+    AND User click sync icon button besides Detail Order
+    AND Get the newest update for those particular order data from marketplace
+    THEN System show snackbar after success sync

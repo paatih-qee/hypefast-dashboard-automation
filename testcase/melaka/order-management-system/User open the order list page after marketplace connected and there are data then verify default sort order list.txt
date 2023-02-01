@@ -1,0 +1,28 @@
+User open the order list page after marketplace connected and there are data then verify default sort order list
+
+    //SAAS-1519
+    GIVEN user go to Melaka landing page
+    WHEN user go to the login page
+    AND User click Login button from landing page and will be redirected to login page
+    AND User login to Melaka dashboard
+    AND User successfully logged in and will be redirected to main dashboard page
+    AND User click my order menu and will be redirected to the my order page
+    AND User click Connection Marketplace menu and will be redirected to the Connection Marketplace page
+    AND User validate already connected Shopee or Tokopedia marketplace that have order data
+    AND User click my order menu and will be redirected to the my order page
+    AND System will auto sync the order for the last 60 days based on creation date
+    AND User see tab SEMUA is selected by default
+    AND System will sort automatically order list from the most required to action order (Recommended Sorting)
+    AND User see "Status Order" on order card
+    AND User see "Creation Time" on order card
+    AND User see "Marketplace Logo" on order card
+    AND User see "Store Name" on order card
+    AND User see "Delivery Services" on order card
+    AND User see "Order id" on order card
+    AND User see "Product name" on order card
+    AND User see "SKU" on order card
+    AND User see "Variant name" on order card
+    AND User see "Variant price & Total order" on order card
+    AND User see "Variant name" on order card
+    AND User see "Last time update" on order card
+    THEN User see "Total Bayar" on order card

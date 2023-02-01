@@ -1,0 +1,16 @@
+Verify order list that only connected to Shopee account
+
+    //SAAS-1519
+    GIVEN user go to Melaka landing page
+    WHEN user go to the login page
+    AND User click Login button from landing page and will be redirected to login page
+    AND User login to Melaka dashboard
+    AND User successfully logged in and will be redirected to main dashboard page
+    AND User click my order menu and will be redirected to the my order page
+    AND User click Connection Marketplace menu and will be redirected to the Connection Marketplace page
+    AND User validate already connected Shopee marketplace that have order data
+    AND User click my order menu and will be redirected to the my order page
+    AND System will auto sync the order for the last 60 days from Shopee based on creation date
+    AND User see tab SEMUA is selected by default
+    AND System will sort automatically order list from the most required to action order (Recommended Sorting)
+    THEN User see order from Shopee marketplace

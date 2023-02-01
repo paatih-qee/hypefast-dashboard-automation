@@ -1,0 +1,14 @@
+Login to Melaka dashboard using verified account
+    
+    Test Data :
+    email : verified@mail.com
+    password : Testingdev123!
+
+    GIVEN user go to Melaka landing page
+    WHEN User click Login button from landing page and will be redirected to login form
+    AND User input valid email in the "Email" field
+    AND User input valid password in the "Kata Sandi" field
+    AND User click "Login" button
+    THEN User successfully logged in using verified account and will be redirected to main dashboard page
+
+    

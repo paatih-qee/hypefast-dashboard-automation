@@ -1,0 +1,18 @@
+Validate if buyer still not paid yet untill expired time
+
+    //SAAS-1492
+    Precondition :
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 2 variant from Tokopedia marketplace.txt
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 2 variant from Shopee marketplace.txt
+
+    GIVEN user go to Melaka landing page
+    WHEN user go to the login page
+    AND User click Login button from landing page and will be redirected to login page
+    AND User login to Melaka dashboard
+    AND User successfully logged in and will be redirected to main dashboard page
+    AND User click my order menu and will be redirected to the my order page
+    AND User click Connection Marketplace menu and will be redirected to the Connection Marketplace page
+    AND User validate already connected Tokopedia and Shopee marketplace that have order data
+    AND User click my order menu and will be redirected to the my order page
+    AND User verify order from Tokopedia that have status "Menunggu Pembayaran" and buyer don't pay until the time expired
+    THEN User verify order from Shopee that have status "Menunggu Pembayaran" and buyer don't pay until the time expired

@@ -1,0 +1,15 @@
+User open the order list page without marketplace connection and verify info there is no data in the order list
+
+    //SAAS-1537
+    GIVEN user go to Melaka landing page
+    WHEN user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login to Melaka dashboard
+    AND User successfully logged in and will be redirected to main dashboard page
+    AND User click my order menu and will be redirected to the my order page
+    AND User will see unconnected state popup in the order page
+    AND User will see unconnected state popup title "Belum ada toko online terkoneksi" in the order page
+    AND User will see unconnected state popup highlight "Koneksikan toko online untuk menampilkan order." in the order page
+    AND User will see Go to Connection Marketplace button in the popup
+    AND User click Go to Connection Marketplace button
+    THEN User will be redirected to the Connection Marketplace page

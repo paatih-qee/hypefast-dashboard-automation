@@ -1,0 +1,18 @@
+Melaka receive order from Tokopedia that have Order Arrived status then refund order and stock will be reverse
+
+    //SAAS-1553
+    Precondition :
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 2 variant from Tokopedia marketplace.txt
+
+    GIVEN user go to Melaka landing page
+    WHEN user go to the login page
+    AND User click Login button from landing page and will be redirected to login page
+    AND User login to Melaka dashboard
+    AND User successfully logged in and will be redirected to main dashboard page
+    AND User click my order menu and will be redirected to the my order page
+    AND User will be redirected to the Connection Marketplace page
+    AND User validate already connected Tokopedia marketplace
+    AND User click my order menu and will be redirected to the my order page
+    AND User will see order that have 1 product and 2 variant and status arrived for payment from Tokopedia
+    AND Buyer refund the order due to request from buyer until the status refund / return
+    THEN User validate the stock will reverse to Melaka and marketplace

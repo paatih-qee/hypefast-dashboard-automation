@@ -1,0 +1,97 @@
+Melaka receive order from Shopee that have Waiting For Payment status and stock will be reverse //SAAS-1552
+Melaka receive order from Tokopedia that have "Menunggu Pembayaran" status and stock will be reverse //SAAS-1552
+Melaka receive order from Shopee that have "Menunggu Pembayaran" status and leave it until the time expired ans stock will be reverse // SAAS-1553
+Melaka receive order from Shopee that have "Menunggu Pembayaran" status then the order cancelled and stock will be reverse // SAAS-1553
+Melaka receive order from Shopee that have "Order Tiba" status then refund order and stock will be reverse // SAAS-1553
+Melaka receive order from Tokopedia that have "Menunggu Pembayaran" status and leave it until the time expired ans stock will be reverse  // SAAS-1553
+Melaka receive order from Tokopedia that have "Menunggu Pembayaran" status then the order cancelled and stock will be reverse // SAAS-1553
+Melaka receive order from Tokopedia that have "Order Tiba" status then refund order and stock will be reverse // SAAS-1553
+Validate Sinkronisasi Order button is disable when marketplace connection of those order is having problem // SAAS-1490
+Success sync an order particularly from Tokopedia and verify success sync snackbar // SAAS-1490
+Success sync an order particularly from Shopee and verify success sync snackbar // SAAS-1490
+Remove marketplace when sync data is still in processing // SAAS-1490
+Change email Melaka account when sync data is still in processing // SAAS-1490
+Receive order using pickup for shipping from Tokopedia // SAAS-1561
+Validate popup contain for Tokpoedia pickup popup // SAAS-1561
+Click Batalkan in the pickup popup // SAAS-1561
+Receive order using pickup then process order from Tokopedia marketplace until status "Sudah Dikirim" and click Atur Pengiriman from Melaka order list // SAAS-1561
+Validate store address Tokopedia in the dropoff popup // SAAS-1561
+Change store address from Tokopedia and validate in the dropoff popup // SAAS-1561
+Receive order using dropoff for shipping from Tokopedia // SAAS-1590
+Fill blank Masukkan Airway bill field and Save button // SAAS-1590
+Fill invalid Masukkan Airway bill field and Save button // SAAS-1590
+Fill the blank AWB field in the order list // SAAS-1590
+Fill the blank AWB field in the dropoff popup // SAAS-1590
+Input invalid resi in the order list // SAAS-1590
+Input invalid resi in the dropoff popup // SAAS-1590
+Click Batalkan in the dropoff popup // SAAS-1590
+Receive order using dropoff then process order from Tokopedia marketplace until status "Sudah Dikirim" and click Atur Pengiriman from Melaka order list // SAAS-1590
+Receive order from shopee and the delivery service available for 2 type of shipping and click Atur Pengaturan then validate Atur Pengiriman popup default radio button // SAAS-1589
+Receive order from shopee and the delivery service available for 2 type of shipping which seller have to choose pickup radio button // SAAS-1589
+Receive order from shopee and the delivery service available for 2 type of shipping which seller have to choose dropoff radio button // SAAS-1589
+Validate popup contain for Shopee pickup popup // SAAS-1589
+Receive order from shopee and the delivery service available for pickup only // SAAS-1589
+Receive order from shopee and the delivery service available for dropoff only // SAAS-1589
+Validate address and default date and hours in the pickup popup // SAAS-1589
+Shipping submission dropoff success and validate to Shopee // SAAS-1847
+Shipping submission pickup success and validate to Shopee // SAAS-1847
+Shipping submission dropoff success and validate to Tokopedia // SAAS-1847
+Shipping submission pickup success and validate to Tokopedia // SAAS-1847
+Update AWB to the blank then click save in the Atur Pengiriman tab // SAAS-1783
+Update AWB from invalid to the valid AWB then click save and validate Cetal Label Pengiriman is enable in the Atur Pengiriman tab // SAAS-1783
+Update AWB to the invalid AWB then click save and validate error message in the Atur Pengiriman tab // SAAS-1783
+Input valid AWB then dispute from marketplace and validate error message & tooltip error description in the Atur Pengiriman tab // SAAS-1783
+Validate Batalkan button and willl show cancel option popup on order that have status PAID // SAAS-1645
+Validate Batalkan button and willl show cancel option popup on order that have status WAITING_3PL // SAAS-1645
+Validate Batalkan button and willl show cancel option popup on order that have status WAITING_FOR_SHIPMENT // SAAS-1645
+Validate Batalkan button and willl show cancel option popup on order that have status ACCEPTED // SAAS-1645
+Click Back button in the cancel popup // SAAS-1645
+Cancel due to shipping problem but not filled reason text // SAAS-1644
+Cancel order from Shopee due to shipping problem and filled reason text // SAAS-1644
+Cancel order from Tokopedia due to shipping problem and filled reason text // SAAS-1644
+Input reason text more than 200 char // SAAS-1644
+Success submit the cancel order Shopee due to shipping problem and the stock will be reverse // SAAS-1644
+Success submit the cancel order Tokopedia due to shipping problem and the stock will be reverse // SAAS-1644
+Cancel due to customer request but not filled reason text // SAAS-1650
+Cancel order from Shopee due to customer request and filled reason text // SAAS-1650
+Cancel order from Tokopedia due to customer request and filled reason text // SAAS-1650
+Input reason text more than 200 char // SAAS-1650
+Success submit the cancel order Shopee due to customer request and the stock will be reverse // SAAS-1650
+Success submit the cancel order Tokopedia due to customer request and the stock will be reverse // SAAS-1650
+Cancel due to empty stock but not filled reason text and not check the product list // SAAS-1647
+Cancel order that have 1 product from Shopee due to empty stock // SAAS-1647
+Cancel order that have 2 product and 2 variant from Shopee due to empty stock // SAAS-1647
+Cancel order that have 2 product and no variant and 3 variant from Shopee due to empty stock // SAAS-1647
+Cancel order that have 1 product from Tokopedia due to empty stock // SAAS-1647
+Cancel order that have 2 product and 2 variant from Tokopedia due to empty stock // SAAS-1647
+Cancel order that have 2 product and no variant and 3 variant from Tokopedia due to empty stock // SAAS-1647
+Input reason text more than 200 char // SAAS-1647
+User specify the empty stock is product level // SAAS-1647
+User specify the empty stock is variant level // SAAS-1647
+User remove particular variant when all variant is checked // SAAS-1647
+Success submit the cancel order Shopee due to empty stock and the stock will be reverse // SAAS-1647
+Success submit the cancel order Tokopedia due to empty stock and the stock will be reverse // SAAS-1647
+Verify detail order that have 1 product from Shopee without promotion // SAAS-1479
+Verify detail order that have 2 product and 2 variant from Shopee without promotion // SAAS-1479
+Verify detail order that have 2 product and no variant and 3 variant from Shopee without promotion // SAAS-1479
+Verify detail order that have 1 product from Tokopedia without promotion // SAAS-1479
+Verify detail order that have 2 product and 2 variant from Tokopedia without promotion // SAAS-1479
+Verify detail order that have 2 product and no variant and 3 variant from Tokopedia without promotion // SAAS-1479
+Verify detail order that have 1 product from Shopee with discount // SAAS-1479
+Verify detail order that have 2 product and 2 variant from Shopee with voucher // SAAS-1479
+Verify detail order that have 2 product and no variant and 3 variant from Shopee with voucher & discount // SAAS-1479
+Verify detail order that have 1 product from Tokopedia with discount // SAAS-1479
+Verify detail order that have 2 product and 2 variant from Tokopedia with voucher // SAAS-1479
+Verify detail order that have 2 product and no variant and 3 variant from Tokopedia with voucher & discount // SAAS-1479
+Verify detail order that have 2 product and 2 variant from Shopee without promotion with notes & free ongkir // SAAS-1479
+Verify detail order that have 2 product and 2 variant from Tokopedia without promotion with notes and free ongkir // SAAS-1479
+See the shipping progress on the order with the spesific courier from Shopee // SAAS-2184
+See the shipping progress on the order with the spesific courier from Tokopedia // SAAS-2184
+User submit the cancel due to out of stock and specify the running out items on product level and validate to Tokopedia // SAAS-1648
+User submit the cancel due to some reason other than out of stock and validate to Tokopedia // SAAS-1648
+User submit the cancel due to out of stock and specify the running out items on product level and validate to Shopee // SAAS-1649
+User submit the cancel due to some reason other than out of stock and validate to Shopee // SAAS-1649
+User trying to print out the shipping label that available for order 2 product and 2 variant from Shopee // SAAS-1651
+User trying to print out the shipping label that available for order 2 product and 2 variant from Tokopedia // SAAS-1651
+User see the order with status in UI text "Bermasalah" and trying to resolve the status in seller center from Shopee // SAAS-1745
+User see the order with status in UI text "Bermasalah" and trying to resolve the status in seller center from Tokopedia // SAAS-1745

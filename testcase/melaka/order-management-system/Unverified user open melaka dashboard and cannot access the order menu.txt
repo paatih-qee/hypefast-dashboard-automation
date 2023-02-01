@@ -1,0 +1,15 @@
+Unverified user open melaka dashboard and cannot access the order menu
+
+    // SAAS-2010
+    GIVEN user go to Melaka landing page
+    WHEN user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login using unverified account to Melaka dashboard
+    AND User successfully logged in and will be redirected to main dashboard page
+    AND User click My Order menu
+    AND User will see the account verification prompt popup
+    AND User click Kirim Ulang Link Verifikasi button
+    AND User will see the account verification prompt popup without Kirim Ulang Link Verifikasi button
+    AND User click Kembali ke Beranda button on the account verification prompt popup
+    THEN User will be redicect to the main dashboard
+    
