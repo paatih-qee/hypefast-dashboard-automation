@@ -132,6 +132,25 @@ test('Customer Infographic - Verify customer infographic with user that only con
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
+test.skip('Customer Infographic - Verify customer infographic with user that only connected to Tiktok and have no data ( tags: @melaka-jobs )', async ({page})=>
+{
+    // Test data
+    const account = {email:'akundummytiktok@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify marketplace filter checkbox of Tiktok is enabled and checked
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Tiktok');
+    // Verify marketplace filter checkbox of Shopee and Tokopedia is disabled and unchecked
+    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
+    // Verify customer infography visibility have no data
+    await customerInfographicPage.verifyAllsectionNoOrderData();
+});
+
 test.skip('Customer Infographic - Verify customer infographic with user only connected to Shopee Tokopedia and have no data ( tags: @melaka-jobs)', async ({page})=>
 {
     // Test data
