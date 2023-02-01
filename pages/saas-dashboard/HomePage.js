@@ -24,7 +24,7 @@ constructor(page) {
     this.infografis_pembeli_menu = '[data-testid="home__menu__demographics"]:visible'
     this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
-    this.my_order_menu = '[data-testid="home__menu__my-order"]:visible'
+    this.my_order_menu = '[data-testid="home__menu__order"]:visible'
     this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
@@ -126,7 +126,7 @@ constructor(page) {
     this.popup_setting_metric_card_tambahkan_metric_button = 'text="Tambahkan Metrik"';
     // this.popup_setting_metric_card_ubah_metric_button = '[data-testid="main-dashboard-popup-change-metric__button__choose-and-update"]';
     this.popup_setting_metric_card_ubah_metric_button = 'text="Pilih dan Ubah"';
-    this.kirim_link_verifikasi_email_notification_bar = '[data-testid="main-dashboard__text__notification-bar"]'
+    this.kirim_link_verifikasi_email_notification_bar = '[data-testid="main-dashboard__text__notification-bar"]';
     this.snackbar_success_update_metric = '[data-testid="main-dashboard-ikhtisar__text__notification-bar-success-update"]';
     this.snackbar_success_add_metric = '[data-testid="main-dashboard-ikhtisar__text__notification-bar-success-add"]';
     this.snackbar_success_delete_metric = '[data-testid="main-dashboard-ikhtisar__text__notification-bar-success-delete"]';
@@ -666,6 +666,8 @@ async seeUnverifiedPopupNotification() {
     await expect(this.page.locator(this.popup_unverified_notification_content)).toBeVisible();
     await expect(this.page.locator(this.popup_unverified_notification_title)).toHaveText(title);
     await expect(this.page.locator(this.popup_unverified_notification_content)).toHaveText(content);
+    await expect(this.page.locator(this.popup_unverified_notification_kembali_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_unverified_notification_resend_link_button)).toBeEnabled();
 }
 
 async backToBerandaFromUnverifiedPopupNotification() {
@@ -675,7 +677,7 @@ async backToBerandaFromUnverifiedPopupNotification() {
 
 async resendLinkVerificationFromUnverifiedPopupNotification() {
     const title = 'Link Sudah Terkirim';
-    const content = 'Cek email-mu dan lakukan verifikasi akun melalui email yang telah dikirmkan oleh Melaka.';
+    const content = 'Cek email-mu dan lakukan verifikasi akun melalui email yang telah dikirimkan oleh Melaka.';
     await this.page.locator(this.popup_unverified_notification_resend_link_button).click();
     await this.page.waitForSelector(this.popup_verified_link_sent_title);
     await this.page.waitForTimeout(1000);
@@ -683,7 +685,7 @@ async resendLinkVerificationFromUnverifiedPopupNotification() {
     await expect(this.page.locator(this.popup_verified_link_sent_title)).toBeVisible();
     await expect(this.page.locator(this.popup_verified_link_sent_content)).toBeVisible();
     await expect(this.page.locator(this.popup_verified_link_sent_title)).toHaveText(title);
-    await expect(this.page.locator(this.popup_verified_link_sent_content)).toHaveText(content);
+    // await expect(this.page.locator(this.popup_verified_link_sent_content)).toHaveText(content); // this code will uncomment once this ticket https://hypefast-it.atlassian.net/browse/SAAS-2728 already done
     // Back to beranda
     await this.page.locator(this.popup_verified_link_sent_kembali_button).click();
     await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
@@ -693,10 +695,6 @@ async HomePageCheck() {
     await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_menu)).toBeVisible();
-}
-
-async validateOrderMenuIsInvisible() {
-    await expect(this.page.locator(this.my_order_menu)).not.toBeVisible();
 }
 
 async hitDirectMyOrderUrl() {

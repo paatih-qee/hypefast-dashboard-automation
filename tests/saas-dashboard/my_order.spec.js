@@ -1,11 +1,14 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas');
 
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
+    landingPage = saaSDashboard.getLandingPage();
+    registerPage = saaSDashboard.getRegisterPage();
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
     editProfilePage = saaSDashboard.getEditProfilePage();
@@ -49,23 +52,61 @@ test.skip('User open the order list page after marketplace connected and there i
     await myOrderPage.verifyNoOrderInTheList();
 });
 
-test.skip('Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order )', async ({page})=>
+test('Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
-    const unverified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME'], phone:'+6281281337728', email:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']};
+    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    update_email_data = {email:randomizer.RandomEmail()}
 
     // SAAS-2010
-    // Login using unverified email
-    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    // Go to register page from login page
+    await loginPage.goToRegisterFromLoginPage();
+    // Register using new data
+    await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Click logout button edit profile page
+    await editProfilePage.clickLogoutButton();
+    // Login using registered email and password
+    await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
+    // Validate Customer Infography page with unverified account
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(unverified_account_data);
+    await editProfilePage.verifyUnverifiedAccount(new_user1);
+    // Verify email on mailtrap
+    await mailtrapPage.verifyEmail(await new_user1.email);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Verify unverified icon email on edit profile page
+    await editProfilePage.verifyVerifiedAccount(new_user1);
     // Go to my order page
-    await homePage.validateOrderMenuIsInvisible();
+    await homePage.goToMyOrderMenu();
+    // Validate no marketplace connected popup in the order page
+    // await myOrderPage.verifyNoMPConnected(); // this step will uncomment, once this ticket https://hypefast-it.atlassian.net/browse/SAAS-1537 already done
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Click ubah email button
+    await editProfilePage.clickUbahEmailButton();
+    // Update email using random email and verify email success updated
+    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
+    // Update email using random email and verify email success updated in edit profile page
+    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.backToBerandaFromUnverifiedPopupNotification();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
     // Unverified user hit direct order url
     await homePage.hitDirectMyOrderUrl();
-    // After hit direct url will redirect to main dashboard page
-    await homePage.verifyDefaultFilterMainDashboard();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.backToBerandaFromUnverifiedPopupNotification();
 });
 
 test.skip('Login using account that already connected to marketplace then change email and verify order list when the status account still in unverified ( tags: @melaka-my-order )', async ({page})=>
