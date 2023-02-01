@@ -113,6 +113,58 @@ test('Customer Infographic - User have no marketplace connection can access to m
     await mpConnectionPage.verifyNoMarketplaceConnected()
 });
 
+test.skip('Customer Infographic - Verify customer infographic with user that only connected to expired Tiktok and have order data ( tags: @melaka-jobs )', async ({page})=>
+{
+    // Test data
+    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
+    const startDate = '';
+    const endDate = '';
+    const province1 = {name:'', order:''};
+    const province2 = {name:'', order:''};
+    const aov1 = '';
+    const aov2 = '';
+    const orderFreq1 = [];
+    const orderFreq2 = [];
+    const gender1 = [];
+    const gender2 = [];
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify marketplace filter checkbox of Tiktok is enabled and checked
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Tiktok');
+    // Verify marketplace filter checkbox of Shopee Tokopedia is disabled and unchecked
+    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
+    // Verify customer infography visibility
+    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    // Validate all data
+    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1);
+    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov1);
+    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq1);
+    await customerInfographicPage.verifyGenderDataSpecificValue(gender1);
+    // Filter by Marketplace Tiktok to be checked
+    await customerInfographicPage.filterByMarketplace('Tiktok')
+    // Validate all data
+    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1);
+    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov1);
+    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq1);
+    await customerInfographicPage.verifyGenderDataSpecificValue(gender1);
+    // Filter by Date
+    await customerInfographicPage.filterByDate(startDate, endDate);
+    // Validate specific data
+    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province2);
+    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov2);
+    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq2);
+    await customerInfographicPage.verifyGenderDataSpecificValue(gender2);
+    // Filter by Marketplace Tiktok to be unchecked
+    await customerInfographicPage.filterByMarketplace('No Marketplace');
+    // Verify customer infografic overview page
+    await customerInfographicPage.verifyAllsectionNoOrderData();
+});
+
 test('Customer Infographic - Verify customer infographic with user that only connected to Shopee and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
