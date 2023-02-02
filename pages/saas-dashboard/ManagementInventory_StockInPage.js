@@ -4,8 +4,10 @@ class ManagementInventoryStockInPage {
 
 constructor(page) {
     this.page = page;
-    this.stock_in_title = '[data-testid="inventory-stock-in__text__title"]';
-    this.stock_in_subtitle = '[data-testid="inventory-stock-in__text__subtitle"]';
+    //this.stock_in_title = '[data-testid="inventory-stock-in__text__title"]';
+    this.stock_in_title = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[1]/span[1]';
+    //this.stock_in_subtitle = '[data-testid="inventory-stock-in__text__subtitle"]';
+    this.stock_in_subtitle = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[1]/span[2]';
     // first field
     this.warehouse_title = '[data-testid="inventory-stock-in__text__warehouse-title"]';
     this.warehouse_value = '[data-testid="inventory-stock-in__text-field__warehouse-value"]';

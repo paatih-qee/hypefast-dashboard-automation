@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 });
 
-test('verified user not have any connection and have no product, and click add connection placeholder ( tags: @melaka-product-list )', async ({page})=>
+test('verified user not have any connection and have no product, and click add connection placeholder ( tags: @melaka-product-list @melaka-parallel @melaka-regression-product-list-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // saas-443
     const email = 'discount_automation_test@mail.com';
@@ -40,16 +40,19 @@ test('verified user not have any connection and have no product, and click add c
     await managementInventoryProductListPage.clickAddMarketplaceConnection();
 });
 
-test.skip('verified user not have any connection and have product on product list, and click add connection placeholder(tags: @melaka-product-list)', async ({page})=>
+test('verified user not have any connection and have product on product list, and click add connection placeholder(tags: @melaka-product-list @melaka-parallel @melaka-regression-product-list-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // saas-443
     const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product_summary = {total_product:'', inventory_value:'', total_stock_value:''}
+    const email = 'notconnect@mail.com';
+    const password = 'Testingdev123!';
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password);
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
