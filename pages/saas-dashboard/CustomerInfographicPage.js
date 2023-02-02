@@ -144,9 +144,7 @@ constructor(page) {
 
 async verifyHeaderCustomerInfographicPage() {
     // Verify title header on customer infographic page
-    // await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Demografis Pembeli");
-    await expect(this.page.locator(this.infografis_pelanggan_page_title + ">> nth=0")).toHaveText("Demografis Pembeli");
-    await expect(this.page.locator(this.infografis_pelanggan_page_title + ">> nth=1")).toHaveText("Demografis Pembeli");
+    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Demografis Pembeli");
 }
 
 async verifyDefaultTransactionPeriodFilter() {
@@ -212,7 +210,7 @@ async verifyNoMarketplacConnection() {
 }
 
 async hitDirectUrlCustomerInfographic() {
-    await this.page.goto(this.url + '/order/demographics');
+    await this.page.goto(this.url + '/demographics');
     await this.page.waitForTimeout(10000);
     // User redirect to login page
     await expect(this.page).toHaveURL(/.*\/login/);
