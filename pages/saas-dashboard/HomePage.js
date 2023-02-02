@@ -367,8 +367,8 @@ async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData
 }
 
 async inputStartEndDate() {
-    await this.page.fill(this.waktu_mulai_datepicker, '2022-11-07T00:00');
-    await this.page.fill(this.waktu_berakhir_datepicker, '2022-11-15T23:59');
+    await this.page.fill(this.waktu_mulai_datepicker, process.env [this.env + '_MAIN_DASHBOARD_START_DATE']);
+    await this.page.fill(this.waktu_berakhir_datepicker, process.env [this.env + '_MAIN_DASHBOARD_END_DATE']);
     await this.clickTerapkanButton();
 }
 
