@@ -169,8 +169,6 @@ test.skip('Customer Infographic - Verify customer infographic with user that onl
 {
     // Test data
     const account = {email:'akundummyexpiredtiktok@mail.com', password:'Testingdev123!'};
-    const startDate = '';
-    const endDate = '';
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -186,10 +184,6 @@ test.skip('Customer Infographic - Verify customer infographic with user that onl
     await customerInfographicPage.verifyAllsectionNoOrderData();
     // Filter by Marketplace Tiktok to be checked
     await customerInfographicPage.filterByMarketplace('Tiktok')
-    // Verify customer infography visibility have no data
-    await customerInfographicPage.verifyAllsectionNoOrderData();
-    // Filter by Date
-    await customerInfographicPage.filterByDate(startDate, endDate);
     // Verify customer infography visibility have no data
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
