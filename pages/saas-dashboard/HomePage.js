@@ -116,6 +116,7 @@ constructor(page) {
     // this.popup_change_metric_card_unset_title = '[data-testid="main-dashboard-popup-change-metric__text__unset-metric-cards-title"]';
     // this.popup_change_metric_card_unset_description = '[data-testid="main-dashboard-popup-change-metric__text__unset-metric-cards-description"]';
     this.popup_change_metric_card_unset_title = '//div[@class="flex w-full items-center justify-between"]//span';
+    this.popup_change_metric_card_select_title = '//*[text()="Atur Metrik"]/parent::*/following::*';
     this.popup_change_metric_card_unset_description = '[data-testid="main-dashboard-popup-change-metric__text__unset-metric-cards-description"]';
     // metric cards has been selected
     this.popup_change_metric_card_already_set_title = '[data-testid="main-dashboard-popup-change-metric__text__already-set-metric-cards-title"]';
@@ -348,25 +349,55 @@ async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx()
 }
 
 async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData() {
-    // Set period date
-    await this.inputStartEndDate();
-    // Assert Ikhtisar metrics default value
-    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST']);
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
-    // Assert second section default
-    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME']);
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
-    // Assert first grafik metrics section default
-    await expect(this.page.locator(this.grafik_metric_dropdown+">> nth=0")).toHaveText('Pengeluaran Promosi');
-    // await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (Rp)');  #https://hypefast-it.atlassian.net/browse/SAAS-1772
-    // Assert second grafik metrics section default
-    await expect(this.page.locator(this.grafik_metric_dropdown+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
-    // await expect(this.page.locator(this.right_y_axis_title)).toHaveText('Penghasilan Dari Promosi (Rp)');  #https://hypefast-it.atlassian.net/browse/SAAS-1772
+    // Validate Ikhtisar's Metrics
+    await this.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
 }
 
-async inputStartEndDate() {
+async validateIkhtisar(...metrics) {
+    for (let i = 0; i < metrics.length; i++) {
+        switch (metrics[i].toLowerCase()) {
+            case 'pengeluaran promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
+                break;
+            case 'penghasilan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
+                break;
+            case 'jumlah pembeli dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=2")).toHaveText('Jumlah Pembeli Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_BUYER']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).not.toHaveText('-');
+                break;
+            case 'jumlah pesanan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=3")).toHaveText('Jumlah Pesanan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_ORDER']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).not.toHaveText('-');
+                break;
+            case 'jumlah pesanan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=4")).toHaveText('Jumlah Pesanan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_ORDER']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).not.toHaveText('-');
+                break;
+            case 'jumlah pembeli total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=5")).toHaveText('Jumlah Pembeli Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_BUYER']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).not.toHaveText('-');
+                break;
+            case 'penghasilan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=6")).toHaveText('Penghasilan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_INCOME']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).not.toHaveText('-');
+                break;
+            default:
+                throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
+        }
+    }
+}
+
+async inputStartEndDateHaveOrder() {
     await this.page.fill(this.waktu_mulai_datepicker, process.env [this.env + '_MAIN_DASHBOARD_START_DATE']);
     await this.page.fill(this.waktu_berakhir_datepicker, process.env [this.env + '_MAIN_DASHBOARD_END_DATE']);
     await this.clickTerapkanButton();
@@ -491,13 +522,13 @@ async filterBasedOnDatePeriodAndVerifyPeriodDate(start, end) {
     expect(get_end_time_value).toBe(await this.setDate(end, '23:59'));
 }
 
-async addIkhtisarMetrics() {
+async addIkhtisarMetrics(...metrics) {
     await this.page.click(this.atur_metrik_iktisar_button);
-    // Select 4 metrics
-    for (let i = 0; i < 5; i++)  {
-        await this.page.click(this.popup_change_metric_card_unset_title+`>> nth=${i}`);
+    for (let i = 0; i < metrics.length; i++)  {
+        await this.page.click(this.popup_change_metric_card_select_title + `[contains(text(),"${metrics[i]}")]`);
     }
     await this.page.click(this.popup_setting_metric_card_tambahkan_metric_button);
+
     // Verify success add metrics snackbar appeared
     await expect(this.page.locator(this.snackbar_success_add_metric)).toBeVisible();
 }

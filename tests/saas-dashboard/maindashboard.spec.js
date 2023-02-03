@@ -370,9 +370,19 @@ test('Verify value of metrics with connect marketplace that has no order transac
 test('Verify value of metrics with connect marketplace that has transaction order data ( tags: @melaka-main-dashboard @melaka-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const metric1 = {name:'Pengeluaran Promosi', description:'Total diskon atau cashback dari seluruh pesanan.'};
+    const metric2 = {name:'Penghasilan Dari Promosi', description:'Total pesanan yang menggunakan promosi, diluar biaya pengiriman.'};
+    const metric3 = {name:'Jumlah Pembeli Dari Promosi', description:'Total pembeli yang melakukan pembelian dengan promosi'};
+    const metric4 = {name:'Jumlah Pesanan Dari Promosi', description:'Total pemesanan dari pembelian yang menggunakan promosi.'};
+    const metric5 = {name:'Jumlah Pesanan Total', description:'Total dari seluruh pesanan, dengan dan tanpa promosi.'};
+    const metric6 = {name:'Jumlah Pembeli Total', description:'Total dari seluruh pembeli, dengan dan tanpa promosi.'};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Filter start end date
+    await homePage.inputStartEndDateHaveOrder();
+    // Add metrics
+    await homePage.addIkhtisarMetrics('Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
 });
