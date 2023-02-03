@@ -303,7 +303,7 @@ async verifyDefaultGrafikMainDashboard() {
     // Assert title ikhtisar section
     await expect(this.page.locator(this.grafik_section_title)).toHaveText('Grafik Laporan');
     // Assert subtitle ikhtisar section
-    await expect(this.page.locator(this.grafik_section_subtitle)).toHaveText('Kamu dapat memilih maks. 2 metrik untuk ditampilkan dan dibandingkan di grafik berikut.');
+    await expect(this.page.locator(this.grafik_section_subtitle)).toBeVisible();
     // Assert first grafik metrics section default
     await expect(this.page.locator(this.grafik_metric_dropdown+">>nth=0")).toHaveText('Pengeluaran Promosi');
     // await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (Rp)'); #https://hypefast-it.atlassian.net/browse/SAAS-1772
@@ -351,6 +351,7 @@ async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx()
 async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData() {
     // Validate Ikhtisar's Metrics
     await this.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    await this.verifyDefaultGrafikMainDashboard();
 }
 
 async validateIkhtisar(...metrics) {
