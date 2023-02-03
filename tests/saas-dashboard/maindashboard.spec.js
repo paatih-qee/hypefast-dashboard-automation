@@ -102,8 +102,8 @@ test('Login with verified account and change email unverified status then check 
     // Filter start end date
     await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await this.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
-    await this.verifyDefaultGrafikMainDashboard();
+    await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await homePage.verifyDefaultGrafikMainDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click ubah email button
@@ -117,8 +117,8 @@ test('Login with verified account and change email unverified status then check 
     // Filter start end date
     await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await this.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
-    await this.verifyDefaultGrafikMainDashboard();
+    await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await homePage.verifyDefaultGrafikMainDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click ubah email button
@@ -144,8 +144,8 @@ test('Login with verified account and change email unverified status then check 
     // Filter start end date
     await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await this.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
-    await this.verifyDefaultGrafikMainDashboard();
+    await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await homePage.verifyDefaultGrafikMainDashboard();
 
 });
 
