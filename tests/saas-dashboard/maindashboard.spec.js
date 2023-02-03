@@ -75,8 +75,11 @@ test('Verify load default data main dashboard with connect marketplace there is 
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
-    await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
+    // Filter start end date
+    await homePage.inputStartEndDateHaveOrder();
+    // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
+    await homePage.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await homePage.verifyDefaultGrafikMainDashboard();
 });
 
 test('Login with unverified account and verify grafik and ikhtisar data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
@@ -96,8 +99,9 @@ test('Login with verified account and change email unverified status then check 
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
-    await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
+    // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
+    await this.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await this.verifyDefaultGrafikMainDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click ubah email button
@@ -108,8 +112,9 @@ test('Login with verified account and change email unverified status then check 
     await editProfilePage.verifyEmailSuccesUpdated(new_account);
     // Go to home menu or main dashboard menu
     await homePage.goToHomepage();
-    // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
-    await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
+    // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
+    await this.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await this.verifyDefaultGrafikMainDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click ubah email button
@@ -132,8 +137,10 @@ test('Login with verified account and change email unverified status then check 
     await editProfilePage.verifyVerifiedAccount(account);
     // Go to home menu or main dashboard menu
     await homePage.goToHomepage();
-    // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
-    await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
+    // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
+    await this.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await this.verifyDefaultGrafikMainDashboard();
+
 });
 
 /*test.skip('Connect marketplace account "marketplace account  A" then remove account "marketplace account A" and change using account "marketplace account  B" verify the grafik laporan & metrics data ( tags: @melaka-main-dashboard @melaka-parallel)', async ({page})=>
@@ -156,8 +163,9 @@ test('Login with verified account and change email unverified status then check 
     await mpConnectionPage.addShopeeConnection();
     //authorized to shopee marketplace
     //await mpConnectionPage.verifyAddShopeeSuccess();
-    // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
-    await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
+    // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
+    await this.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await this.verifyDefaultGrafikMainDashboard();
 });*/
 
 test('Filter main dashboard based on Tokopedia online shop ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
@@ -370,12 +378,6 @@ test('Verify value of metrics with connect marketplace that has no order transac
 test('Verify value of metrics with connect marketplace that has transaction order data ( tags: @melaka-main-dashboard @melaka-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const metric1 = {name:'Pengeluaran Promosi', description:'Total diskon atau cashback dari seluruh pesanan.'};
-    const metric2 = {name:'Penghasilan Dari Promosi', description:'Total pesanan yang menggunakan promosi, diluar biaya pengiriman.'};
-    const metric3 = {name:'Jumlah Pembeli Dari Promosi', description:'Total pembeli yang melakukan pembelian dengan promosi'};
-    const metric4 = {name:'Jumlah Pesanan Dari Promosi', description:'Total pemesanan dari pembelian yang menggunakan promosi.'};
-    const metric5 = {name:'Jumlah Pesanan Total', description:'Total dari seluruh pesanan, dengan dan tanpa promosi.'};
-    const metric6 = {name:'Jumlah Pembeli Total', description:'Total dari seluruh pembeli, dengan dan tanpa promosi.'};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -383,8 +385,9 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     await homePage.inputStartEndDateHaveOrder();
     // Add metrics
     await homePage.addIkhtisarMetrics('Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
-    // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
-    await homePage.verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData();
+    // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
+    await homePage.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    await homePage.verifyDefaultGrafikMainDashboard();
 });
 
 test('Verify tooltip decsription all metrics ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
