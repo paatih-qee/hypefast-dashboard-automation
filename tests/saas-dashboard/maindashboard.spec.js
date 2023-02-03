@@ -78,7 +78,7 @@ test('Verify load default data main dashboard with connect marketplace there is 
     // Filter start end date
     await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await homePage.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
     await homePage.verifyDefaultGrafikMainDashboard();
 });
 
@@ -99,8 +99,10 @@ test('Login with verified account and change email unverified status then check 
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Filter start end date
+    await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await this.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await this.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
     await this.verifyDefaultGrafikMainDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
@@ -112,8 +114,10 @@ test('Login with verified account and change email unverified status then check 
     await editProfilePage.verifyEmailSuccesUpdated(new_account);
     // Go to home menu or main dashboard menu
     await homePage.goToHomepage();
+    // Filter start end date
+    await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await this.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await this.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
     await this.verifyDefaultGrafikMainDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
@@ -137,8 +141,10 @@ test('Login with verified account and change email unverified status then check 
     await editProfilePage.verifyVerifiedAccount(account);
     // Go to home menu or main dashboard menu
     await homePage.goToHomepage();
+    // Filter start end date
+    await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await this.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await this.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
     await this.verifyDefaultGrafikMainDashboard();
 
 });
@@ -163,8 +169,10 @@ test('Login with verified account and change email unverified status then check 
     await mpConnectionPage.addShopeeConnection();
     //authorized to shopee marketplace
     //await mpConnectionPage.verifyAddShopeeSuccess();
-    // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await this.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
+    // Filter start end date
+    await homePage.inputStartEndDateHaveOrder();
+    await this.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
     await this.verifyDefaultGrafikMainDashboard();
 });*/
 
@@ -335,8 +343,11 @@ test('Reset filter ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regre
     await mpConnectionPage.validateDeleteSuccess();
     // Verify default filter
     await homePage.verifyDefaultFilterMainDashboard();
+    // Filter start end date
+    await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard without connect to marketplace
-    await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
+    await this.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await this.verifyDefaultGrafikMainDashboard();
 });*/
 
 test('Verify default ikhtisar metrics main dashboard total ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
@@ -386,7 +397,7 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     // Add metrics
     await homePage.addIkhtisarMetrics('Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await homePage.validateIkhtisar('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();
 });
 

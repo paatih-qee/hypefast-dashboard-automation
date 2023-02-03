@@ -348,7 +348,7 @@ async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx()
     await expect(this.page.locator(this.grafik_no_data_subtitle)).toHaveText('Buat dan jalankan promosi baru untuk menampilkan data.');
 }
 
-async validateIkhtisar(...metrics) {
+async validateIkhtisarHavePromotionOrder(...metrics) {
     for (let i = 0; i < metrics.length; i++) {
         switch (metrics[i].toLowerCase()) {
             case 'pengeluaran promosi':
@@ -385,6 +385,43 @@ async validateIkhtisar(...metrics) {
                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=6")).toHaveText('Penghasilan Total');
                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_INCOME']);
                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).not.toHaveText('-');
+                break;
+            default:
+                throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
+        }
+    }
+}
+
+async validateIkhtisarNoPromotionOrderOrUnconnected(...metrics) {
+    for (let i = 0; i < metrics.length; i++) {
+        switch (metrics[i].toLowerCase()) {
+            case 'pengeluaran promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('-');
+                break;
+            case 'penghasilan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('-');
+                break;
+            case 'jumlah pembeli dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=2")).toHaveText('Jumlah Pembeli Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText('-');
+                break;
+            case 'jumlah pesanan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=3")).toHaveText('Jumlah Pesanan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText('-');
+                break;
+            case 'jumlah pesanan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=4")).toHaveText('Jumlah Pesanan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText('-');
+                break;
+            case 'jumlah pembeli total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=5")).toHaveText('Jumlah Pembeli Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText('-');
+                break;
+            case 'penghasilan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=6")).toHaveText('Penghasilan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText('-');
                 break;
             default:
                 throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
