@@ -94,15 +94,13 @@ test('Login with unverified account and verify grafik and ikhtisar data ( tags: 
 
 test('Login with verified account and change email unverified status then check the data in the Ikhtisar & Grafik Laporan ( tags: @melaka-main-dashboard @melaka-parallel )', async ({page})=>
 {
-    const account = {name:'Akun A', phone:'+6281281337720', email:'akuna@mail.com', password:'Testingdev123!'};
-    const new_account = {name:'Akun Z', phone:'+6281281337731', email:'akunz@mail.com', password:'Testingdev123!'};
+    const account = {name:'Akun Z', phone: '+62811000126', email:'akunz@mail.com', password:'Testingdev123!'};
+    const new_account = {name:'Akun Change Email', phone: '+62811000127', email:'akunchangeemail@mail.com', password:'Testingdev123!'};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Filter start end date
-    await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
     await homePage.verifyDefaultGrafikMainDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
@@ -114,10 +112,8 @@ test('Login with verified account and change email unverified status then check 
     await editProfilePage.verifyEmailSuccesUpdated(new_account);
     // Go to home menu or main dashboard menu
     await homePage.goToHomepage();
-    // Filter start end date
-    await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
     await homePage.verifyDefaultGrafikMainDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
@@ -141,10 +137,8 @@ test('Login with verified account and change email unverified status then check 
     await editProfilePage.verifyVerifiedAccount(account);
     // Go to home menu or main dashboard menu
     await homePage.goToHomepage();
-    // Filter start end date
-    await homePage.inputStartEndDateHaveOrder();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
+    await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi');
     await homePage.verifyDefaultGrafikMainDashboard();
 
 });
