@@ -457,6 +457,10 @@ async verifyFilterBasedOnOnlineShop(online_shop) {
     await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText(online_shop);
     await this.page.click(this.toko_online_dropdown);
     switch (online_shop.toLowerCase()) {
+        case 'semua':
+            expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
+            expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
+            // expect(this.toko_online_tokopedia_dropdown_list.toBeTruthy()); Commented until Tiktok is released on Staging
         case 'shopee':
             expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
             break;

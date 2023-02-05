@@ -177,7 +177,7 @@ test('Filter main dashboard based on Tokopedia online shop ( tags: @melaka-main-
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Filter based on tokopedia online shop
-    await homePage.filterBasedOnOnlineShop('Tokopedia');
+    await homePage.filterBasedOnOnlineShop('Semua');
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on online shop
@@ -386,6 +386,8 @@ test('Verify value of metrics with connect marketplace that has transaction orde
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Validate all connected marketplaces
+    await homePage.verifyFilterBasedOnOnlineShop('Shopee');
     // Filter start end date
     await homePage.inputStartEndDateHaveOrder();
     // Add metrics
