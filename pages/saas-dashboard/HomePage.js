@@ -42,6 +42,7 @@ constructor(page) {
     this.toko_online_shopee_dropdown_list = '[data-testid="main-dashboard__dropdownlist__shopee"]';
     this.toko_online_tokopedia_dropdown_list = '[data-testid="main-dashboard__dropdownlist__tokopedia"]';
     this.toko_online_tiktok_dropdown_list = '[data-testid="main-dashboard__dropdownlist__tiktok"]';
+    this.toko_online_semua_dropdown_selected = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span.text-base';
     this.toko_online_dropdown_selected = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span>div>span'
     this.tipe_promosi_dropdown = '[data-testid="main-dashboard__dropdown__main-dashboard-type"]>button>span';
     this.tipe_promosi_diskon_dropdownlist = '[data-testid="main-dashboard__dropdownlist__discount"]';
@@ -461,7 +462,8 @@ async verifyFilterBasedOnOnlineShop(online_shop) {
     await this.page.click(this.toko_online_dropdown);
     switch (online_shop.toLowerCase()) {
         case 'semua':
-            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Semua');
+            await expect(this.page.locator(this.toko_online_semua_dropdown_selected)).toHaveText('Semua');
+            break;
         case 'shopee':
             await expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
             await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Shopee');

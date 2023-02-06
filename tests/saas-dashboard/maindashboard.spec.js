@@ -387,7 +387,25 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Filter based on tokopedia online shop
+    await homePage.filterBasedOnOnlineShop('Tokopedia');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Validate all connected marketplaces
+    await homePage.verifyFilterBasedOnOnlineShop('Tokopedia');
+    // Reset filter
+    await homePage.resetFilter();
+    // Filter based on tokopedia online shop
+    await homePage.filterBasedOnOnlineShop('Shopee');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Validate all connected marketplaces
+    await homePage.verifyFilterBasedOnOnlineShop('Shopee');
+    // Reset filter
+    await homePage.resetFilter();
+    // Filter based on tokopedia online shop
     await homePage.filterBasedOnOnlineShop('Semua');
+    // Click apply button
+    await homePage.clickTerapkanButton();
     // Validate all connected marketplaces
     await homePage.verifyFilterBasedOnOnlineShop('Semua');
     // Filter start end date
