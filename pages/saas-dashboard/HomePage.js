@@ -45,6 +45,7 @@ constructor(page) {
     this.toko_online_semua_dropdown_selected = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span.text-base';
     this.toko_online_dropdown_selected = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span>div>span'
     this.tipe_promosi_dropdown = '[data-testid="main-dashboard__dropdown__main-dashboard-type"]>button>span';
+    this.tipe_promosi_semua_dropdownlist = '//*[contains(@id, "listbox-option")]/descendant::*[text()="Semua"]'
     this.tipe_promosi_diskon_dropdownlist = '[data-testid="main-dashboard__dropdownlist__discount"]';
     this.tipe_promosi_voucher_toko_dropdownlist = '[data-testid="main-dashboard__dropdownlist__shop-voucher"]';
     this.tipe_promosi_voucher_produk_dropdownlist = '[data-testid="main-dashboard__dropdownlist__product-voucher"]';
@@ -506,8 +507,11 @@ async filterBasedOnPromotionType(promotion_type) {
         case 'diskon & voucher produk':
             await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
             break;
+        case 'semua':
+            await this.page.click(this.tipe_promosi_semua_dropdownlist);
+            break;
         default:
-            throw Error('Use Voucher Produk, Voucher Toko or Diskon for Main Dashboard Tipe Promosi filter');
+            throw Error('Use Semua, Voucher Produk, Voucher Toko or Diskon for Main Dashboard Tipe Promosi filter');
     }
 }
 
@@ -536,10 +540,13 @@ async verifyFilterBasedOnPromotionType(promotion_type) {
             expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
             break;
-        default:
+        case 'semua':
             expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
+            break;
+        default:
+            throw Error('Use Semua, Voucher Produk, Voucher Toko or Diskon for Main Dashboard Tipe Promosi filter');
     }
 }
 

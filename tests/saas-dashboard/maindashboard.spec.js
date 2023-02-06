@@ -408,8 +408,32 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     await homePage.clickTerapkanButton();
     // Validate all connected marketplaces
     await homePage.verifyFilterBasedOnOnlineShop('Semua');
+    // Filter based on discount and discount promotion type
+    await homePage.filterBasedOnPromotionType('Voucher Produk');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Verify filter based on promotion type
+    await homePage.verifyFilterBasedOnPromotionType('1 item terpilih');
+    // Reset filter
+    await homePage.resetFilter();
+    // Filter based on discount and discount promotion type
+    await homePage.filterBasedOnPromotionType('Voucher Toko & Voucher Produk');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Verify filter based on promotion type
+    await homePage.verifyFilterBasedOnPromotionType('2 item terpilih');
+    // Reset filter
+    await homePage.resetFilter();
+    // // Filter based on discount and discount promotion type
+    // await homePage.filterBasedOnPromotionType('Semua');
+    // // Click apply button
+    // await homePage.clickTerapkanButton();
+    // // Verify filter based on promotion type
+    // await homePage.verifyFilterBasedOnPromotionType('2 item terpilih');
     // Filter start end date
     await homePage.inputStartEndDateHaveOrder();
+    // Click apply button
+    await homePage.clickTerapkanButton();
     // Add metrics
     await homePage.addIkhtisarMetrics('Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
