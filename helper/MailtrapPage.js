@@ -85,6 +85,7 @@ async goToDevEnvironmentInbox(){
 }
 
 async goToMyInbox(){
+    await this.page.locator(this.my_inbox).isVisible();
     await this.page.waitForSelector(this.my_inbox);
     await this.page.click(this.my_inbox);
 }

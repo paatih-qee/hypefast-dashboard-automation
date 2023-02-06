@@ -38,10 +38,14 @@ constructor(page) {
     // filter
     this.filter_button_mobile = '[data-testid="main-dashboard__button__filter"]';
     this.toko_online_dropdown = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span';
+    this.toko_online_semua_dropdown_list = '//*[contains(@id, "listbox-options")]/descendant::*[text()="Semua"]'
     this.toko_online_shopee_dropdown_list = '[data-testid="main-dashboard__dropdownlist__shopee"]';
     this.toko_online_tokopedia_dropdown_list = '[data-testid="main-dashboard__dropdownlist__tokopedia"]';
+    this.toko_online_tiktok_dropdown_list = '[data-testid="main-dashboard__dropdownlist__tiktok"]';
+    this.toko_online_semua_dropdown_selected = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span.text-base';
     this.toko_online_dropdown_selected = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span>div>span'
     this.tipe_promosi_dropdown = '[data-testid="main-dashboard__dropdown__main-dashboard-type"]>button>span';
+    this.tipe_promosi_semua_dropdownlist = '//*[contains(@id, "listbox-option")]/descendant::*[text()="Semua"]'
     this.tipe_promosi_diskon_dropdownlist = '[data-testid="main-dashboard__dropdownlist__discount"]';
     this.tipe_promosi_voucher_toko_dropdownlist = '[data-testid="main-dashboard__dropdownlist__shop-voucher"]';
     this.tipe_promosi_voucher_produk_dropdownlist = '[data-testid="main-dashboard__dropdownlist__product-voucher"]';
@@ -115,6 +119,7 @@ constructor(page) {
     // this.popup_change_metric_card_unset_title = '[data-testid="main-dashboard-popup-change-metric__text__unset-metric-cards-title"]';
     // this.popup_change_metric_card_unset_description = '[data-testid="main-dashboard-popup-change-metric__text__unset-metric-cards-description"]';
     this.popup_change_metric_card_unset_title = '//div[@class="flex w-full items-center justify-between"]//span';
+    this.popup_change_metric_card_select_title = '//*[text()="Atur Metrik"]/parent::*/following::*';
     this.popup_change_metric_card_unset_description = '[data-testid="main-dashboard-popup-change-metric__text__unset-metric-cards-description"]';
     // metric cards has been selected
     this.popup_change_metric_card_already_set_title = '[data-testid="main-dashboard-popup-change-metric__text__already-set-metric-cards-title"]';
@@ -346,99 +351,208 @@ async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx()
     await expect(this.page.locator(this.grafik_no_data_subtitle)).toHaveText('Buat dan jalankan promosi baru untuk menampilkan data.');
 }
 
-async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceThereIsOrderData() {
-    // Set period date
-    await this.page.fill(this.waktu_mulai_datepicker, '2022-11-07T00:00');
-    await this.page.fill(this.waktu_berakhir_datepicker, '2022-11-15T23:59');
+async validateIkhtisarHavePromotionOrder(...metrics) {
+    for (let i = 0; i < metrics.length; i++) {
+        switch (metrics[i].toLowerCase()) {
+            case 'pengeluaran promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
+                break;
+            case 'penghasilan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
+                break;
+            case 'jumlah pembeli dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=2")).toHaveText('Jumlah Pembeli Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_BUYER']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).not.toHaveText('-');
+                break;
+            case 'jumlah pesanan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=3")).toHaveText('Jumlah Pesanan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_ORDER']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).not.toHaveText('-');
+                break;
+            case 'jumlah pesanan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=4")).toHaveText('Jumlah Pesanan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_ORDER']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).not.toHaveText('-');
+                break;
+            case 'jumlah pembeli total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=5")).toHaveText('Jumlah Pembeli Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_BUYER']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).not.toHaveText('-');
+                break;
+            case 'penghasilan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=6")).toHaveText('Penghasilan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_INCOME']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).not.toHaveText('-');
+                break;
+            default:
+                throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
+        }
+    }
+}
+
+async validateIkhtisarNoPromotionOrderOrUnconnected(...metrics) {
+    for (let i = 0; i < metrics.length; i++) {
+        switch (metrics[i].toLowerCase()) {
+            case 'pengeluaran promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText('-');
+                break;
+            case 'penghasilan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText('-');
+                break;
+            case 'jumlah pembeli dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=2")).toHaveText('Jumlah Pembeli Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText('-');
+                break;
+            case 'jumlah pesanan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=3")).toHaveText('Jumlah Pesanan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText('-');
+                break;
+            case 'jumlah pesanan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=4")).toHaveText('Jumlah Pesanan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText('-');
+                break;
+            case 'jumlah pembeli total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=5")).toHaveText('Jumlah Pembeli Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText('-');
+                break;
+            case 'penghasilan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=6")).toHaveText('Penghasilan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText('-');
+                break;
+            default:
+                throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
+        }
+    }
+}
+
+async inputStartEndDateHaveOrder() {
+    await this.page.fill(this.waktu_mulai_datepicker, process.env [this.env + '_MAIN_DASHBOARD_START_DATE']);
+    await this.page.fill(this.waktu_berakhir_datepicker, process.env [this.env + '_MAIN_DASHBOARD_END_DATE']);
     await this.clickTerapkanButton();
-    // Assert Ikhtisar metrics default value
-    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST']);
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
-    // Assert second section default
-    await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME']);
-    await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
-    // Assert first grafik metrics section default
-    await expect(this.page.locator(this.grafik_metric_dropdown+">> nth=0")).toHaveText('Pengeluaran Promosi');
-    // await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (Rp)');  #https://hypefast-it.atlassian.net/browse/SAAS-1772
-    // Assert second grafik metrics section default
-    await expect(this.page.locator(this.grafik_metric_dropdown+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
-    // await expect(this.page.locator(this.right_y_axis_title)).toHaveText('Penghasilan Dari Promosi (Rp)');  #https://hypefast-it.atlassian.net/browse/SAAS-1772
 }
 
 async filterBasedOnOnlineShop(online_shop) {
     await this.checkFilterOnMobile();
     await this.page.click(this.toko_online_dropdown);
-    if (online_shop == 'Shopee'){
-        await this.page.click(this.toko_online_tokopedia_dropdown_list);
-    } else if (online_shop == 'Tokopedia'){
-        await this.page.click(this.toko_online_shopee_dropdown_list);
+    switch (online_shop.toLowerCase()) {
+        case 'semua':
+            await this.page.click(this.toko_online_semua_dropdown_list);
+            break;
+        case 'shopee':
+            await this.page.click(this.toko_online_tokopedia_dropdown_list);
+            break;
+        case 'tokopedia':
+            await this.page.click(this.toko_online_shopee_dropdown_list);
+            break;
+        case 'tiktok':
+            await this.page.click(this.toko_online_tiktok_dropdown_list);
+            break;
+        default:
+            throw Error('Use Semua, Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');
     }
 }
 
 async verifyFilterBasedOnOnlineShop(online_shop) {
-    await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText(online_shop);
     await this.page.click(this.toko_online_dropdown);
-    if (online_shop == 'Shopee'){
-        expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
-    } else if (online_shop == 'Tokopedia'){
-        expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
-    } else {
-        expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
-        expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
+    switch (online_shop.toLowerCase()) {
+        case 'semua':
+            await expect(this.page.locator(this.toko_online_semua_dropdown_selected)).toHaveText('Semua');
+            break;
+        case 'shopee':
+            await expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Shopee');
+            break;
+        case 'tokopedia':
+            await expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Tokopedia');
+            break;
+        case 'tiktok':
+            await expect(this.toko_online_tiktok_dropdown_list).toBeTruthy();
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok Shop');
+            break;
+        default:
+            throw Error('Use Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');
     }
 }
 
 async filterBasedOnPromotionType(promotion_type) {
     await this.checkFilterOnMobile();
     await this.page.click(this.tipe_promosi_dropdown);
-    if (promotion_type == 'Voucher Toko'){
-        await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
-        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
-    } else if (promotion_type == 'Voucher Produk'){
-        await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
-        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
-    } else if (promotion_type == 'Diskon'){
-        await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
-        await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
-    } else if (promotion_type == 'Diskon & Voucher Toko'){
-        await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
-    } else if (promotion_type == 'Voucher Toko & Voucher Produk'){
-        await this.page.click(this.tipe_promosi_diskon_dropdownlist);
-    } else if (promotion_type == 'Diskon & Voucher Produk'){
-        await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
+    switch (promotion_type.toLowerCase()) {
+        case 'voucher toko':
+            await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
+            await this.page.click(this.tipe_promosi_diskon_dropdownlist);
+            break;
+        case 'voucher produk':
+            await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
+            await this.page.click(this.tipe_promosi_diskon_dropdownlist);
+            break;
+        case 'diskon':
+            await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
+            await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
+            break;
+        case 'diskon & voucher toko':
+            await this.page.click(this.tipe_promosi_voucher_produk_dropdownlist);
+            break;
+        case 'voucher toko & voucher produk':
+            await this.page.click(this.tipe_promosi_diskon_dropdownlist);
+            break;
+        case 'diskon & voucher produk':
+            await this.page.click(this.tipe_promosi_voucher_toko_dropdownlist);
+            break;
+        case 'semua':
+            await this.page.click(this.tipe_promosi_semua_dropdownlist);
+            break;
+        default:
+            throw Error('Use Semua, Voucher Produk, Voucher Toko or Diskon for Main Dashboard Tipe Promosi filter');
     }
 }
 
-async verifyFilterBasedOnPromotionType(promotion_type) {
-    await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText(promotion_type);
+async verifyFilterBasedOnPromotionType(promotion_type, promotion_counts) {
+    await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText(promotion_counts);
     await this.page.click(this.toko_online_dropdown);
-    if (promotion_type == 'Voucher Toko'){
-        expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
-    } else if (promotion_type == 'Voucher Produk'){
-        expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
-    } else if (promotion_type == 'Diskon'){
-        expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
-    } else if (promotion_type == 'Diskon & Voucher Toko'){
-        expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
-        expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
-    } else if (promotion_type == 'Diskon & Voucher Produk'){
-        expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
-        expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
-    } else if (promotion_type == 'Voucher Toko & Voucher Produk'){
-        expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
-        expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
-    } else {
-        expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
-        expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
-        expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
+    switch (promotion_type.toLowerCase()) {
+        case 'voucher toko':
+            expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
+            break;
+        case 'voucher produk':
+            expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
+            break;
+        case 'diskon':
+            expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
+            break;
+        case 'diskon & voucher toko':
+            expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
+            expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
+            break;
+        case 'diskon & voucher produk':
+            expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
+            expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
+            break;
+        case 'voucher toko & voucher produk':
+            expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
+            expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
+            break;
+        case 'semua':
+            expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
+            expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
+            expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
+            break;
+        default:
+            throw Error('Use Semua, Voucher Produk, Voucher Toko or Diskon for Main Dashboard Tipe Promosi filter');
     }
 }
 
 async clickTerapkanButton() {
     await this.page.click(this.terapkan_filter_button);
-    await this.page.waitForTimeout(9000);
+    await this.page.waitForTimeout(3000);
 }
 
 async resetFilter() {
@@ -457,13 +571,15 @@ async filterBasedOnDatePeriodAndVerifyPeriodDate(start, end) {
     expect(get_end_time_value).toBe(await this.setDate(end, '23:59'));
 }
 
-async addIkhtisarMetrics() {
+async addIkhtisarMetrics(...metrics) {
     await this.page.click(this.atur_metrik_iktisar_button);
-    // Select 4 metrics
-    for (let i = 0; i < 5; i++)  {
-        await this.page.click(this.popup_change_metric_card_unset_title+`>> nth=${i}`);
+    for (let i = 0; i < metrics.length; i++)  {
+        if (await this.page.locator(this.popup_change_metric_card_select_title + `[contains(text(),"${metrics[i]}")]`).isVisible()) {
+            await this.page.click(this.popup_change_metric_card_select_title + `[contains(text(),"${metrics[i]}")]`);
+        }
     }
     await this.page.click(this.popup_setting_metric_card_tambahkan_metric_button);
+
     // Verify success add metrics snackbar appeared
     await expect(this.page.locator(this.snackbar_success_add_metric)).toBeVisible();
 }
