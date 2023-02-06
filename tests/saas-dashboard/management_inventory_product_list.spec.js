@@ -40,7 +40,7 @@ test('verified user not have any connection and have no product, and click add c
     await managementInventoryProductListPage.clickAddMarketplaceConnection();
 });
 
-test('verified user not have any connection and have product on product list, and click add connection placeholder(tags: @melaka-product-list @melaka-parallel @melaka-regression-product-list-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('verified user not have any connection and have product on product list, and click add connection placeholder(tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // saas-443
     const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
