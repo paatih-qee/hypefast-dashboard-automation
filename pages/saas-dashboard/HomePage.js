@@ -38,6 +38,7 @@ constructor(page) {
     // filter
     this.filter_button_mobile = '[data-testid="main-dashboard__button__filter"]';
     this.toko_online_dropdown = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span';
+    this.toko_online_semua_dropdown_list = '//*[contains(@id, "listbox-options")]/descendant::*[text()="Semua"]'
     this.toko_online_shopee_dropdown_list = '[data-testid="main-dashboard__dropdownlist__shopee"]';
     this.toko_online_tokopedia_dropdown_list = '[data-testid="main-dashboard__dropdownlist__tokopedia"]';
     this.toko_online_tiktok_dropdown_list = '[data-testid="main-dashboard__dropdownlist__tiktok"]';
@@ -439,6 +440,9 @@ async filterBasedOnOnlineShop(online_shop) {
     await this.checkFilterOnMobile();
     await this.page.click(this.toko_online_dropdown);
     switch (online_shop.toLowerCase()) {
+        case 'semua':
+            await this.page.click(this.toko_online_semua_dropdown_list);
+            break;
         case 'shopee':
             await this.page.click(this.toko_online_tokopedia_dropdown_list);
             break;
@@ -449,26 +453,26 @@ async filterBasedOnOnlineShop(online_shop) {
             await this.page.click(this.toko_online_tiktok_dropdown_list);
             break;
         default:
-            throw Error('Use Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');
+            throw Error('Use Semua, Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');
     }
 }
 
 async verifyFilterBasedOnOnlineShop(online_shop) {
-    await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText(online_shop);
     await this.page.click(this.toko_online_dropdown);
     switch (online_shop.toLowerCase()) {
         case 'semua':
-            expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
-            expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
-            // expect(this.toko_online_tokopedia_dropdown_list.toBeTruthy()); Commented until Tiktok is released on Staging
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Semua');
         case 'shopee':
-            expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
+            await expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Shopee');
             break;
         case 'tokopedia':
-            expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
+            await expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Tokopedia');
             break;
         case 'tiktok':
-            expect(this.toko_online_tiktok_dropdown_list).toBeTruthy();
+            await expect(this.toko_online_tiktok_dropdown_list).toBeTruthy();
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok Shop');
             break;
         default:
             throw Error('Use Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');
