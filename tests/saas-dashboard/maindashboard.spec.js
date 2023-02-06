@@ -380,7 +380,7 @@ test('Verify value of metrics with connect marketplace that has no order transac
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
 });
 
-test('Verify value of metrics with connect marketplace that has transaction order data ( tags: @melaka-main-dashboard @melaka-parallel)', async ({page})=>
+test('Verify value of metrics with connect all marketplaces Tokopedia Shopee that has transaction order data ( tags: @melaka-main-dashboard @melaka-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -390,25 +390,25 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     await homePage.filterBasedOnOnlineShop('Tokopedia');
     // Click apply button
     await homePage.clickTerapkanButton();
-    // Validate all connected marketplaces
+    // Validate tokopedia connected marketplace
     await homePage.verifyFilterBasedOnOnlineShop('Tokopedia');
     // Reset filter
     await homePage.resetFilter();
-    // Filter based on tokopedia online shop
+    // Filter based on shopee online shop
     await homePage.filterBasedOnOnlineShop('Shopee');
     // Click apply button
     await homePage.clickTerapkanButton();
-    // Validate all connected marketplaces
+    // Validate shopee connected marketplace
     await homePage.verifyFilterBasedOnOnlineShop('Shopee');
     // Reset filter
     await homePage.resetFilter();
-    // Filter based on tokopedia online shop
+    // Filter based on semua online shop
     await homePage.filterBasedOnOnlineShop('Semua');
     // Click apply button
     await homePage.clickTerapkanButton();
     // Validate all connected marketplaces
     await homePage.verifyFilterBasedOnOnlineShop('Semua');
-    // Filter based on discount and discount promotion type
+    // Filter based on voucher produk promotion type
     await homePage.filterBasedOnPromotionType('Voucher Produk');
     // Click apply button
     await homePage.clickTerapkanButton();
@@ -416,7 +416,7 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     await homePage.verifyFilterBasedOnPromotionType('Voucher Produk');
     // Reset filter
     await homePage.resetFilter();
-    // Filter based on discount and discount promotion type
+    // Filter based on voucher toko and voucher produk promotion type
     await homePage.filterBasedOnPromotionType('Voucher Toko & Voucher Produk');
     // Click apply button
     await homePage.clickTerapkanButton();
@@ -424,7 +424,76 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk');
     // Reset filter
     await homePage.resetFilter();
-    // Filter based on discount and discount promotion type
+    // Filter based on semua promotion type
+    await homePage.filterBasedOnPromotionType('Semua');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Verify filter based on promotion type
+    await homePage.verifyFilterBasedOnPromotionType('Semua');
+    // Filter start end date
+    await homePage.inputStartEndDateHaveOrder();
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Add metrics
+    await homePage.addIkhtisarMetrics('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
+    await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    await homePage.verifyDefaultGrafikMainDashboard();
+});
+
+test.skip('Verify value of metrics with connect all marketplaces Tokopedia Shopee Tiktok that has transaction order data ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Filter based on tokopedia online shop
+    await homePage.filterBasedOnOnlineShop('Tokopedia');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Validate tokopedia connected marketplace
+    await homePage.verifyFilterBasedOnOnlineShop('Tokopedia');
+    // Reset filter
+    await homePage.resetFilter();
+    // Filter based on shopee online shop
+    await homePage.filterBasedOnOnlineShop('Shopee');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Validate shopee connected marketplace
+    await homePage.verifyFilterBasedOnOnlineShop('Shopee');
+    // Reset filter
+    await homePage.resetFilter();
+    // Filter based on shopee online shop
+    await homePage.filterBasedOnOnlineShop('Tiktok');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Validate shopee connected marketplace
+    await homePage.verifyFilterBasedOnOnlineShop('Tiktok');
+    // Reset filter
+    await homePage.resetFilter();
+    // Filter based on semua online shop
+    await homePage.filterBasedOnOnlineShop('Semua');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Validate all connected marketplaces
+    await homePage.verifyFilterBasedOnOnlineShop('Semua');
+    // Filter based on voucher produk promotion type
+    await homePage.filterBasedOnPromotionType('Voucher Produk');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Verify filter based on promotion type
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk');
+    // Reset filter
+    await homePage.resetFilter();
+    // Filter based on voucher toko and voucher produk promotion type
+    await homePage.filterBasedOnPromotionType('Voucher Toko & Voucher Produk');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Verify filter based on promotion type
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk');
+    // Reset filter
+    await homePage.resetFilter();
+    // Filter based on semua promotion type
     await homePage.filterBasedOnPromotionType('Semua');
     // Click apply button
     await homePage.clickTerapkanButton();
