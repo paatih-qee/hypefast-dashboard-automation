@@ -435,7 +435,7 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     // Click apply button
     await homePage.clickTerapkanButton();
     // Add metrics
-    await homePage.addIkhtisarMetrics('Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    await homePage.addIkhtisarMetrics('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
     await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();

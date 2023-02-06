@@ -580,7 +580,9 @@ async filterBasedOnDatePeriodAndVerifyPeriodDate(start, end) {
 async addIkhtisarMetrics(...metrics) {
     await this.page.click(this.atur_metrik_iktisar_button);
     for (let i = 0; i < metrics.length; i++)  {
-        await this.page.click(this.popup_change_metric_card_select_title + `[contains(text(),"${metrics[i]}")]`);
+        if (await this.page.locator(this.popup_change_metric_card_select_title + `[contains(text(),"${metrics[i]}")]`).isVisible()) {
+            await this.page.click(this.popup_change_metric_card_select_title + `[contains(text(),"${metrics[i]}")]`);
+        }
     }
     await this.page.click(this.popup_setting_metric_card_tambahkan_metric_button);
 
