@@ -413,7 +413,7 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('1 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk');
     // Reset filter
     await homePage.resetFilter();
     // Filter based on discount and discount promotion type
@@ -421,15 +421,15 @@ test('Verify value of metrics with connect marketplace that has transaction orde
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('2 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk');
     // Reset filter
     await homePage.resetFilter();
-    // // Filter based on discount and discount promotion type
-    // await homePage.filterBasedOnPromotionType('Semua');
-    // // Click apply button
-    // await homePage.clickTerapkanButton();
-    // // Verify filter based on promotion type
-    // await homePage.verifyFilterBasedOnPromotionType('2 item terpilih');
+    // Filter based on discount and discount promotion type
+    await homePage.filterBasedOnPromotionType('Semua');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Verify filter based on promotion type
+    await homePage.verifyFilterBasedOnPromotionType('Semua');
     // Filter start end date
     await homePage.inputStartEndDateHaveOrder();
     // Click apply button
