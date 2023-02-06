@@ -128,7 +128,7 @@ test('Login with verified account and change email unverified status then check 
     // Change unverified to verified account
     await editProfilePage.clickSendLinkVerificationNotificationBar();
     // Verify email on mailtrap
-    await mailtrapPage.verifyEmail(await account.email);
+    await mailtrapPage.verifyEmail(account.email);
     // Go to login page
     await loginPage.goToLoginPage();
     // Click edit profile menu from akunku menu (avatar)
