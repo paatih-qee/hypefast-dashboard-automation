@@ -515,41 +515,35 @@ async filterBasedOnPromotionType(promotion_type) {
     }
 }
 
-async verifyFilterBasedOnPromotionType(promotion_type) {
+async verifyFilterBasedOnPromotionType(promotion_type, promotion_counts) {
+    await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText(promotion_counts);
     await this.page.click(this.toko_online_dropdown);
     switch (promotion_type.toLowerCase()) {
         case 'voucher toko':
             expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
-            await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText('1 item terpilih');
             break;
         case 'voucher produk':
             expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
-            await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText('1 item terpilih');
             break;
         case 'diskon':
             expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
-            await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText('1 item terpilih');
             break;
         case 'diskon & voucher toko':
             expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
-            await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText('2 item terpilih');
             break;
         case 'diskon & voucher produk':
             expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
-            await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText('2 item terpilih');
             break;
         case 'voucher toko & voucher produk':
             expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
-            await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText('2 item terpilih');
             break;
         case 'semua':
             expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
-            await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText('Semua');
             break;
         default:
             throw Error('Use Semua, Voucher Produk, Voucher Toko or Diskon for Main Dashboard Tipe Promosi filter');

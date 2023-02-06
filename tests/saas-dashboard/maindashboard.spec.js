@@ -209,7 +209,7 @@ test('Filter main dashboard by voucher product promotion type ( tags: @melaka-ma
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('1 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk', '1 item terpilih');
 });
 
 test('Filter main dashboard by shop voucher promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -223,7 +223,7 @@ test('Filter main dashboard by shop voucher promotion type ( tags: @melaka-main-
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('1 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko', '1 item terpilih');
 });
 
 test('Filter main dashboard by discount promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -237,7 +237,7 @@ test('Filter main dashboard by discount promotion type ( tags: @melaka-main-dash
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('1 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Diskon', '1 item terpilih');
 });
 
 test('Filter main dashboard by discount and shop voucher promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -251,7 +251,7 @@ test('Filter main dashboard by discount and shop voucher promotion type ( tags: 
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('2 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Diskon & Voucher Toko', '2 item terpilih');
 });
 
 test('Filter main dashboard by discount and voucher product promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -265,7 +265,7 @@ test('Filter main dashboard by discount and voucher product promotion type ( tag
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('2 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Diskon & Voucher Produk', '2 item terpilih');
 });
 
 test('Filter main dashboard by shop voucher and voucher product promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -279,7 +279,7 @@ test('Filter main dashboard by shop voucher and voucher product promotion type (
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('2 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk', '2 item terpilih');
 });
 
 test('Filter main dashboard by date ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -413,7 +413,7 @@ test('Verify value of metrics with connect all marketplaces Tokopedia Shopee tha
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk', '1 item terpilih');
     // Reset filter
     await homePage.resetFilter();
     // Filter based on voucher toko and voucher produk promotion type
@@ -421,7 +421,7 @@ test('Verify value of metrics with connect all marketplaces Tokopedia Shopee tha
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk', '2 item terpilih');
     // Reset filter
     await homePage.resetFilter();
     // Filter based on semua promotion type
@@ -429,7 +429,7 @@ test('Verify value of metrics with connect all marketplaces Tokopedia Shopee tha
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Semua');
+    await homePage.verifyFilterBasedOnPromotionType('Semua', 'Semua');
     // Filter start end date
     await homePage.inputStartEndDateHaveOrder();
     // Click apply button
@@ -482,7 +482,7 @@ test.skip('Verify value of metrics with connect all marketplaces Tokopedia Shope
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk', '1 item terpilih');
     // Reset filter
     await homePage.resetFilter();
     // Filter based on voucher toko and voucher produk promotion type
@@ -490,7 +490,7 @@ test.skip('Verify value of metrics with connect all marketplaces Tokopedia Shope
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk', '2 item terpilih');
     // Reset filter
     await homePage.resetFilter();
     // Filter based on semua promotion type
@@ -498,7 +498,7 @@ test.skip('Verify value of metrics with connect all marketplaces Tokopedia Shope
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Semua');
+    await homePage.verifyFilterBasedOnPromotionType('Semua', 'Semua');
     // Filter start end date
     await homePage.inputStartEndDateHaveOrder();
     // Click apply button
