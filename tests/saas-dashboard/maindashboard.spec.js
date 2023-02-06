@@ -177,7 +177,7 @@ test('Filter main dashboard based on Tokopedia online shop ( tags: @melaka-main-
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Filter based on tokopedia online shop
-    await homePage.filterBasedOnOnlineShop('Semua');
+    await homePage.filterBasedOnOnlineShop('Tokopedia');
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on online shop
