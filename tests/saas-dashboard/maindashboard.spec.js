@@ -510,7 +510,7 @@ test.skip('Verify value of metrics with connect all marketplaces Tokopedia Shope
     await homePage.verifyDefaultGrafikMainDashboard();
 });
 
-test('Verify tooltip decsription all metrics ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
+test('Verify tooltip description all metrics ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
     const metric1 = {name:'Pengeluaran Promosi', description:'Total diskon atau cashback dari seluruh pesanan.'};
@@ -523,9 +523,9 @@ test('Verify tooltip decsription all metrics ( tags: @melaka-main-dashboard @mel
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Add metrics
-    await homePage.addIkhtisarMetrics();
+    await homePage.addIkhtisarMetrics(metric1.name, metric2.name, metric3.name, metric4.name, metric5.name, metric6.name);
     // Verify tooltip description
-    await homePage.verifyTooltipDescription(metric1,metric2,metric3,metric4,metric5,metric6);
+    await homePage.verifyTooltipDescription(metric1, metric2, metric3, metric4, metric5, metric6);
 });
 
 test('Verify delete button not showing when default metric total is 2 ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
@@ -545,7 +545,7 @@ test('Verify total maximum metrik is 6 ( tags: @melaka-main-dashboard @melaka-pa
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Add metrics
-    await homePage.addIkhtisarMetrics();
+    await homePage.addIkhtisarMetrics('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     // Verify total maximum metric card
     await homePage.verifyTotalMaximumMetricCard();
 });
@@ -557,7 +557,7 @@ test('Verify delete button appeared when total metrik more than 2 ( tags: @melak
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Add metrics
-    await homePage.addIkhtisarMetrics();
+    await homePage.addIkhtisarMetrics('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');;
     // Verify delete button not showing when default metrics total > 2
     await homePage.verifyDeleteButtonShowing();
 });
@@ -569,7 +569,7 @@ test('Add ikhtisar metrics  ( tags: @melaka-main-dashboard @melaka-parallel @mel
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Add metrics
-    await homePage.addIkhtisarMetrics();
+    await homePage.addIkhtisarMetrics('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     // Verify total maximum metric card
     await homePage.verifyTotalMaximumMetricCard();
 });
@@ -581,7 +581,7 @@ test('Delete ikhtisar metrics ( tags: @melaka-main-dashboard @melaka-parallel @m
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Add metrics
-    await homePage.addIkhtisarMetrics();
+    await homePage.addIkhtisarMetrics('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     // Delete metrics
     await homePage.deleteMetrics();
 });
