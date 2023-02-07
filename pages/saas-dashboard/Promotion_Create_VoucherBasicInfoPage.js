@@ -1845,7 +1845,7 @@ async setDateAndTimeNew(date, time='') {
 
 async convertFormatDateForPreviewPage(ori_date_and_time) {
     // Convert date
-    const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sept", "Okt", "Nov", "Des"];
     const split_ori_date_and_time = ori_date_and_time.split("T");
     const date = split_ori_date_and_time[0];
     const split_date = date.split("-");

@@ -106,8 +106,8 @@ test.skip('Add marketplace connection when user only have TikTok Shop connection
 test('Add marketplace connection when user have both Tokopedia and Shopee connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
-    const shopee = {name:'shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
+    const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
+    const shopee = {name:'Shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
@@ -121,7 +121,7 @@ test('Add marketplace connection when user have both Tokopedia and Shopee connec
 test.skip('Add marketplace connection when user have both Tokopedia and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
+    const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
     // const tiktok; to be added later
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -136,7 +136,7 @@ test.skip('Add marketplace connection when user have both Tokopedia and TikTok S
 test.skip('Add marketplace connection when user have both Shopee and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const shopee = {name:'shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
+    const shopee = {name:'Shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
     // const tiktok; to be added later
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -151,8 +151,8 @@ test.skip('Add marketplace connection when user have both Shopee and TikTok Shop
 test.skip('Add marketplace connection when user have both Tokopedia, Shopee and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
-    const shopee = {name:'shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
+    const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
+    const shopee = {name:'Shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
     // const tiktok; to be added later
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -165,7 +165,7 @@ test.skip('Add marketplace connection when user have both Tokopedia, Shopee and 
 test.skip('Reauthorize expired Tiktok connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
-    const tiktok = {name:'tiktok', shop_name:'', url:'', connection_state:'expired'};
+    const tiktok = {name:'TikTok Shop', shop_name:'', url:'', connection_state:'expired'};
     const listMenu = ['Beranda', 'Demografis Pembeli', 'Promosi Saya', 'Daftar Produk', 'Pemetaan Produk (Live)'];
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -178,7 +178,7 @@ test.skip('Reauthorize expired Tiktok connection ( tags: @melaka-jobs)', async (
 test.skip('Tiktok expired email redirect logged-in user to Melaka connection page or non-login user to Melaka login page ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
-    const tiktok = {name:'tiktok', shop_name:'', url:'', connection_state:'expired'};
+    const tiktok = {name:'TikTok Shop', shop_name:'', url:'', connection_state:'expired'};
 
     // SAAS-2471 Login user click Tiktok's email expired connection notif
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
