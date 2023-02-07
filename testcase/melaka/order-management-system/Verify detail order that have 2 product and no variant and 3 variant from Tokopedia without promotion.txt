@@ -1,0 +1,36 @@
+Verify detail order that have 2 product and no variant and 3 variant from Tokopedia without promotion
+
+    // SAAS-1479
+    Precondition :
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 2 product 2 variant from Tokopedia marketplace.txt
+
+    GIVEN User paid the order and the delivery service available for 1 type only pickup shipping that available in Tokopedia
+    WHEN user go to Melaka landing page
+    AND user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login to Melaka dashboard
+    AND User successfully logged in using verified account and will be redirected to main dashboard page
+    AND User click My Order menu from Melaka dashboard
+    AND User click "Semua" tab in the order list
+    AND User choose order from Tokopedia that have status "Menunggu Pembayaran"
+    AND User click "Detil Pesanan" text link
+    AND User see title "Detil Pesanan" popup
+    AND User see marketplace icon in the detail order popup
+    AND User see marketplace name beside marketplace 
+    AND User see order id
+    AND User see invoice number
+    AND User see courier info
+    AND User see status order
+    AND User data buyer / recipient
+    AND User order note if any
+    AND User see detail price section on the right of order detail popup
+    And user see 2 product and 2 variant in the order detail popup
+    AND User see product price in the detail price section in the order detail popup
+    AND User see and validayte to marketplace "Ongkos Kirim" of order in the order detail popup
+    AND User see other fee section in the order detail popup
+    AND User see and validate to marketplace "Biaya Platform" of order in the order detail popup
+    AND User see and validate to marketplace "Biaya Jasa" of order in the order detail popup
+    AND User see and validate to marketplace "Biaya Admin" of order in the order detail popup
+    AND User see and validate to marketplace "Biaya Lain" of order in the order detail popup
+    AND User see and validate to marketplace "Harga Dibayarkan" of order in the order detail popup
+    THEN User see and validate to marketplace "Harga Pesanan" of order in the order detail popup

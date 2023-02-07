@@ -1,0 +1,20 @@
+Receive order using dropoff then process order from Tokopedia marketplace until status "Sudah Dikirim" and click Atur Pengiriman from Melaka order list
+
+    // SAAS-1590
+    Precondition :
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Tokopedia marketplace.txt
+
+    GIVEN User paid the order choose delivery dropoff courier that available in Tokopedia
+    WHEN user go to Melaka landing page
+    AND user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login to Melaka dashboard
+    AND User successfully logged in using verified account and will be redirected to main dashboard page
+    AND User click My Order menu from Melaka dashboard
+    AND User will see order from Tokopedia that use delivery dropoff courier
+    AND User input airway bill number from Tokopedia marketplace
+    AND User click Set Delivery button in the order list card
+    AND User see dropoff setting popup accordingly
+    AND User input valid airway bill number in the "Masukkan No Resi" field
+    AND User click Save button from dropoff setting popup
+    THEN error message will be displayed

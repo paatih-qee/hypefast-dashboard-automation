@@ -1,0 +1,23 @@
+Receive order using dropoff for shipping from Tokopedia
+
+    // SAAS-1590
+    Precondition :
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Tokopedia marketplace.txt
+
+    GIVEN User paid the order choose delivery dropoff courier that available in Tokopedia
+    WHEN user go to Melaka landing page
+    AND user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login to Melaka dashboard
+    AND User successfully logged in using verified account and will be redirected to main dashboard page
+    AND User click My Order menu from Melaka dashboard
+    AND User will see order from Tokopedia that use dropoff pickup courier
+    AND User click Set Delivery button in the order list card
+    AND User see dropoff setting popup accordingly
+    AND User see "Masukkan No Resi" field in the dropoff popup
+    AND User input valid awb in the "Masukkan No Resi" field in the dropoff popup
+    AND User click "Simpan" button in the dropoff popup
+    AND User will validate that airway bill already request to Tokopedia
+    AND User will see Set Delivery button will be disable in the particular the card list
+    THEN User see airway bill already exist in the particular the card list
+    

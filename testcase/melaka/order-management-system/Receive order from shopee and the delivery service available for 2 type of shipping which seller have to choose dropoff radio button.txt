@@ -1,0 +1,21 @@
+Receive order from shopee and the delivery service available for 2 type of shipping which seller have to choose dropoff radio button
+
+    // SAAS-1589
+    Precondition :
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Shopee marketplace.txt
+
+    GIVEN User paid the order and the delivery service available for 2 type of shipping that available in Shopee
+    WHEN user go to Melaka landing page
+    AND user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login to Melaka dashboard
+    AND User successfully logged in using verified account and will be redirected to main dashboard page
+    AND User click My Order menu from Melaka dashboard
+    AND User will see order from Shopee that have delivery service available for 2 type
+    AND User click "Atur Pengaturan" button in the order list card
+    AND User see "Atur Pengaturan" popup and the delivery provider are supporting both setting (Pickup and Drop Off)
+    AND User see pick up option set as a default
+    AND User click "Drop Off" option radio button
+    AND User click "Simpan" button
+    AND System will be dismiss the popup and will be redirect to order list
+    THEN User validate request "Drop Off" to the marketplace

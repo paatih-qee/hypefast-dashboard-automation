@@ -1,0 +1,19 @@
+User see the order with status in UI text "Bermasalah" and trying to resolve the status in seller center from Tokopedia
+
+    // SAAS-1745
+    Precondition :
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Tokopedia marketplace.txt
+
+    GIVEN User paid the order and the delivery service available for 1 type only pickup shipping that available in Tokopedia
+    WHEN user go to Melaka landing page
+    AND user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login to Melaka dashboard
+    AND User successfully logged in using verified account and will be redirected to main dashboard page
+    AND User click My Order menu from Melaka dashboard
+    AND User click "Semua" tab in the order list
+    AND User choose order from Tokopedia that have status "Bermasalah"
+    AND User click "Buka Seller Center" button
+    AND System will open new tab in the browser
+    THEN go to its marketplace url in new tab : https://seller.tokopedia.com/myshop_order?status=all_order&search={{tokped_inv_number}}
+
