@@ -212,7 +212,7 @@ test('Filter main dashboard by voucher product promotion type ( tags: @melaka-ma
     await homePage.verifyFilterBasedOnPromotionType('Voucher Produk', '1 item terpilih');
 });
 
-test('Filter main dashboard by shop voucher promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Filter main dashboard by shop voucher promotion type, tokopedia case ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -250,7 +250,45 @@ test('Filter main dashboard by shop voucher promotion type ( tags: @melaka-main-
     await homePage.verifyDefaultGrafikMainDashboard();
 });
 
-test('Filter main dashboard by discount promotion type for certain marketplace ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test.skip('Filter main dashboard by diskon promotion type, tiktok case ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify default filter, ikhtisar and grafik
+    await homePage.verifyDefaultFilterMainDashboard();
+    await homePage.verifyDefaultIkhtisarMainDashboard();
+    await homePage.verifyDefaultGrafikMainDashboard();
+    // Add metrics
+    await homePage.addIkhtisarMetrics('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    // Filter date by current date - 15 until current date
+    await homePage.filterBasedOnDatePeriodAndVerifyPeriodDate(0, 15);
+    // Filter based on marketplace then apply
+    await homePage.filterBasedOnOnlineShop('Tiktok');
+    await homePage.clickTerapkanButton();
+    // Should be no order in Ikhtisar since the default date should be from current date - 15 until current date (order promotion is created on October 2022)
+    await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    await homePage.verifyDefaultGrafikMainDashboard();
+    // Filter based on shop voucher promotion type
+    await homePage.filterBasedOnPromotionType('Diskon');
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Verify filter based on promotion type
+    await homePage.verifyFilterBasedOnPromotionType('Diskon', '1 item terpilih');
+    // Should be no order promotion in Ikhtisar since the default date should be from current date - 15 until current date (order promotion is created on October 2022)
+    await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    await homePage.verifyDefaultGrafikMainDashboard();
+    // Filter date that has promotion order
+    await homePage.inputStartEndDateHaveOrder();
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Validate tokopedia order promotion
+    await homePage.validateIkhtisarHavePromotionOrderFromTiktok('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    await homePage.verifyDefaultGrafikMainDashboard();
+});
+
+test('Filter main dashboard by discount promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
