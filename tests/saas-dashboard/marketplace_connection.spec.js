@@ -56,7 +56,7 @@ test('Access marketplace connection from campaign when user have 1 marketplace c
     await promotionPage.verifyPopupNoAddMarketplaceConnection();
 });
 
-test('Add marketplace connection when user only have Tokopedia connection ( tags: @melaka-jobs)', async ({page})=>
+test('Add marketplace connection when user only have Tokopedia connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'saprul@mail.com', password:'Testingdev123!'};
 
@@ -64,10 +64,9 @@ test('Add marketplace connection when user only have Tokopedia connection ( tags
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
-    // await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop'); commented until TikTok Shop is released on staging
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Shopee');
-    // await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Shopee', 'TikTok Shop'); Commented until TikTok Shop is released on staging
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Shopee', 'TikTok Shop');
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia');
 });
 
