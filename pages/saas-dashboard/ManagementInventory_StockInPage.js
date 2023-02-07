@@ -157,7 +157,7 @@ async validatePrefilledDateAndChannel(){
     await this.page.locator(this.activity_date_title).first().waitFor();
     // validate initial period should be prefilled
     const initialDatePeriod = await this.page.inputValue(this.activity_date_value); // error SAAS-2748
-    expect(await initialDatePeriod).toContain(await this.setDateNew());
+    expect(await initialDatePeriod).toContain(await this.setDateNew(0));
     // validate date period is more than todays date
     await this.page.fill(this.activity_date_value, await this.setDateAndTimeNew(0, 1));
     await expect(this.page.locator(this.activity_date_error)).toHaveText('Tidak boleh lebih dari waktu sekarang.');
@@ -611,10 +611,10 @@ async validateProduct(){
     //assert product
 }
 
-async setDateNew() {
+async setDateNew(date) {
     // set date
     const start_date = new Date();
-    start_date.setDate(start_date.getDate());
+    start_date.setDate(start_date.getDate() + date);
     const dd = String(start_date.getDate()).padStart(2, '0');
     const mm = String(start_date.getMonth() + 1).padStart(2, '0');
     const yyyy = start_date.getFullYear();
@@ -624,12 +624,7 @@ async setDateNew() {
 
 async setDateAndTimeNew(date, time='') {
     // set date
-    const start_date = new Date();
-    start_date.setDate(start_date.getDate() + date);
-    const dd = String(start_date.getDate()).padStart(2, '0');
-    const mm = String(start_date.getMonth() + 1).padStart(2, '0');
-    const yyyy = start_date.getFullYear();
-    const set_date = `${yyyy}-${mm}-${dd}`;
+    const set_date = `${await this.setDateNew(date)}`;
     // set time
     const set_time = time == "" ? "" : `T${await this.setTime(time)}`;
     // set date and time format
