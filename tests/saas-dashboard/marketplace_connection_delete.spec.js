@@ -155,10 +155,33 @@ test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-jobs)', asyn
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
 });
 
+test.skip('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const tiktok = {name:'tiktok', shop_name:'Hypetest171', connection_state:'connected'};
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Access to marketplace connection page
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // Delete shopee connection
+    await mpConnectionPage.connectionDeletion(tiktok, 'hapus', tiktok['connection_state']);
+    await mpConnectionPage.clickHapusOnPopUpDelete();
+    // Validate Delete has been success
+    await mpConnectionPage.validateDeleteSuccess();
+    // Access to promotion page list
+    await homePage.goToMyPromotionMenu();
+    // validate there is no shopee promotion
+    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tiktok');
+});
+
 test.skip('Tiktok Delete - Delete Tiktok connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
-    // const tiktok; {name:'tiktok', shop_name:'', url:'', connection_state:'unexpired'}; Will be created later
+    const tiktok =  {name:'tiktok', shop_name:'Hypetest013', connection_state:'expired'}; // Will be created later
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();

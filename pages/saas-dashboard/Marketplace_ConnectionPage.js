@@ -75,6 +75,14 @@ constructor(page) {
     this.popup_delete_connection_confirmation_message = '[data-testid="marketplace-connection-delete-popup__delete-confirmation-message"]';
     this.popup_delete_connection_hapus_button = '[data-testid="marketplace-connection-delete-popup__button__delete"]';
     this.popup_delete_connection_cancel_button = '[data-testid="marketplace-connection-delete-popup__button__cancel"]';
+    this.popup_delete_connection_title_tiktok_connected = '[data-testid="marketplace-connection-delete-popup__text__title__tiktok-connected"]';
+    this.popup_delete_connection_close_icon_tiktok_connected = '[data-testid="marketplace-connection-delete-popup__icon__close__tiktok-connected"]';
+    this.popup_delete_connection_tooltip_icon_tiktok_connected_notification_bar = '[data-testid="marketplace-connection-tooltip-popup__icon__tiktok-connected_notification-bar"]';
+    this.popup_delete_connection_title_tiktok_connected_notification_bar = '[data-testid="marketplace-connection-delete-popup__text__title__tiktok-connected_notification_bar"]';
+    this.popup_delete_connection_confirmation_message_tiktok_connected_notification_bar = '[data-testid="marketplace-connection-delete-popup__delete-confirmation-message__tiktok-connected_notification_bar"]';
+    this.popup_delete_connection_confirmation_message_tiktok_connected = '[data-testid="marketplace-connection-delete-popup__delete-confirmation-message__tiktok-connected"]';
+    this.popup_delete_connection_arahkan_button_tiktok_connected = '[data-testid="marketplace-connection-delete-popup__button__arahkan__tikok-connected"]';
+    this.popup_delete_connection_batalkan_button_tiktok_connected = '[data-testid="marketplace-connection-delete-popup__button__batalkan__tikok-connected"]';
 }
 
 async verifyMarketplaceConnectionPage(){
