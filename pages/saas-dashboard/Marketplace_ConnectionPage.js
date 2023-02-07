@@ -75,14 +75,14 @@ constructor(page) {
     this.popup_delete_connection_confirmation_message = '[data-testid="marketplace-connection-delete-popup__delete-confirmation-message"]';
     this.popup_delete_connection_hapus_button = '[data-testid="marketplace-connection-delete-popup__button__delete"]';
     this.popup_delete_connection_cancel_button = '[data-testid="marketplace-connection-delete-popup__button__cancel"]';
-    this.popup_delete_connection_title_tiktok_connected = '[data-testid="marketplace-connection-delete-popup__text__title__tiktok-connected"]';
-    this.popup_delete_connection_close_icon_tiktok_connected = '[data-testid="marketplace-connection-delete-popup__icon__close__tiktok-connected"]';
-    this.popup_delete_connection_tooltip_icon_tiktok_connected_notification_bar = '[data-testid="marketplace-connection-tooltip-popup__icon__tiktok-connected_notification-bar"]';
-    this.popup_delete_connection_title_tiktok_connected_notification_bar = '[data-testid="marketplace-connection-delete-popup__text__title__tiktok-connected_notification_bar"]';
-    this.popup_delete_connection_confirmation_message_tiktok_connected_notification_bar = '[data-testid="marketplace-connection-delete-popup__delete-confirmation-message__tiktok-connected_notification_bar"]';
-    this.popup_delete_connection_confirmation_message_tiktok_connected = '[data-testid="marketplace-connection-delete-popup__delete-confirmation-message__tiktok-connected"]';
-    this.popup_delete_connection_arahkan_button_tiktok_connected = '[data-testid="marketplace-connection-delete-popup__button__arahkan__tikok-connected"]';
-    this.popup_delete_connection_batalkan_button_tiktok_connected = '[data-testid="marketplace-connection-delete-popup__button__batalkan__tikok-connected"]';
+    this.popup_delete_connection_tiktok_connected_title = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__text__title"]';
+    this.popup_delete_connection_tiktok_connected_close_icon = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__close"]';
+    this.popup_delete_connection_tiktok_connected_notification_bar_tooltip_icon = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__notification-bar__icon"]';
+    this.popup_delete_connection_tiktok_connected_notification_bar_title = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__notification-bar__title"]';
+    this.popup_delete_connection_content_tiktok_connected_notification_bar = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__notification-bar__content"]';
+    this.popup_delete_connection_confirmation_message_tiktok_connected = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__confirmation__message"]';
+    this.popup_delete_connection_arahkan_button_tiktok_connected = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__button__arahkan"]';
+    this.popup_delete_connection_batalkan_button_tiktok_connected = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__button__batalkan"]';
 }
 
 async verifyMarketplaceConnectionPage(){
@@ -633,14 +633,7 @@ async connectionDeletion(marketplace, action, ...connection_state){
     let index = marketplace_list.indexOf(await marketplace.name);
     // await this.page.click(this.marketplace_connection_list_action+" >> nth="+index); Commented until TikTok Shop is released on staging
     await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
-
-    // Validation if Tiktok account not expired or expired
-    // If there are more Marketplace Connection to be expired or not, this should be refactored to be Switch logic
-    if (connection_state === 'tiktok_expired') {
-        await this.validatePopUpDeleteTiktokExpired();
-    } else {
-        await this.validatePopUpDelete();
-    }
+    await this.validatePopUpDelete();
 
     // Tiktok show same pop up deletion with Tokopedia and Shopee, if Tiktok account is expired
     if (action.toLowerCase() === 'batalkan') {
@@ -660,6 +653,28 @@ async connectionDeletion(marketplace, action, ...connection_state){
     }
 }
 
+async connectionDeletionTiktokConnected(marketplace, action) {
+    let marketplace_list = await this.getMarketplaceList();
+    let index = marketplace_list.indexOf(await marketplace.name);
+
+    // Verify marketplace connection list title
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+
+    await this.page.click(this.marketplace_connection_list_action+" >> nth="+index);
+    await this.validatePopUpDeleteTiktokExpired();
+
+    if (action.toLowerCase() === 'arahkan ke tiktok shop seller center') {
+        await this.page.click(this.popup_delete_connection_arahkan_button_tiktok_connected);
+        await this.page.waitForTimeout(3000);
+        await expect(this.page).toHaveURL(/.*seller-id.tiktok.com\/account*/);
+    } else if (action.toLowerCase() === 'batalkan') {
+        await this.page.click(this.popup_delete_connection_batalkan_button_tiktok_connected);
+        await expect(this.page.locator(this.marketplace_connection_list_toko_online)).toHaveText('TikTok Shop', {ignoreCase: true});
+    } else {
+        throw Error('Please input : Arahkan ke TikTok Shop Seller Center or Batalkan for Hapus koneksi TikTok Shop');
+    }
+}
+
 async validatePopUpDelete(){
     await expect(this.page.locator(this.popup_delete_connection_title)).toHaveText('Hapus toko online?');
     await expect(this.page.locator(this.popup_delete_connection_confirmation_message)).toHaveText('Pastikan produk toko online terpilih tidak termasuk dalam promosi apapun. Harap diingat juga bahwa seluruh data produk dan stok akan terhapus juga dan tidak dapat dikembalikan lagi ke pengaturan awal, tetap lanjut hapus?');
@@ -668,13 +683,17 @@ async validatePopUpDelete(){
     await expect(this.page.locator(this.popup_delete_connection_close_icon)).toBeEnabled();
 }
 
-async validatePopUpDeleteTiktokExpired(){
-    await expect(this.page.locator(this.popup_delete_connection_title)).toHaveText('Hapus koneksi TikTok Shop?');
-    await expect(this.page.locator(this.popup_delete_connection_confirmation_message)).toHaveText('Untuk memutuskan koneksi, perlu melakukannya secara manual melalui TikTok Shop Seller Center.');
-    await expect(this.page.locator(this.popup_delete_connection_hapus_button)).toBeEnabled();
-    await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled();
-    await expect(this.page.locator(this.popup_delete_connection_close_icon)).toBeEnabled();
+async validatePopUpDeleteTiktokExpired() {
+    await expect(this.page.locator(this.popup_delete_connection_tiktok_connected_title)).toHaveText('Hapus koneksi TikTok Shop?');
+    await expect(this.page.locator(this.popup_delete_connection_tiktok_connected_close_icon)).toBeEnabled();
+    await expect(this.page.locator(this.popup_delete_connection_tiktok_connected_notification_bar_tooltip_icon)).toBeVisible();
+    await expect(this.page.locator(this.popup_delete_connection_tiktok_connected_notification_bar_title)).toHaveText('Update status TikTok Shop membutuhkan waktu');
+    await expect(this.page.locator(this.popup_delete_connection_content_tiktok_connected_notification_bar)).toHaveText('Jika kamu masih melihat koneksi TikTok meskipun sudah diputuskan dari TikTok Shop Seller Center, harap tunggu sejenak hingga status koneksi diupdate menjadi ‘Kedaluwarsa’.');
+    await expect(this.page.locator(this.popup_delete_connection_confirmation_message_tiktok_connected)).toHaveText('Untuk memutuskan koneksi, perlu melakukannya secara manual melalui TikTok Shop Seller Center.');
+    await expect(this.page.locator(this.popup_delete_connection_arahkan_button_tiktok_connected)).toBeEnabled();
+    await expect(this.page.locator(this.popup_delete_connection_batalkan_button_tiktok_connected)).toBeEnabled();
 }
+
 }
 
 module.exports = {MarketplaceConnectionPage};
