@@ -43,8 +43,7 @@ test('Add marketplace connection when user have no marketplace connection ( tags
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyNoMarketplaceConnected();
     await mpConnectionPage.clickAddNewConnectionFromBody();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'Shopee');
-    // await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'Shopee', 'TikTok Shop'); Commented until TikTok Shop is released on staging
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'Shopee', 'TikTok Shop');
 });
 
 test('Access marketplace connection from campaign when user have 1 marketplace connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial)', async ({page})=>
