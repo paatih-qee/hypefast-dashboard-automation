@@ -10,6 +10,6 @@ Melaka receive order from Shopee that have Waiting For Payment status and leave 
 
     Scenario :
     AND User click my order menu and will be redirected to the my order page
-    AND User will see order that have 1 product and 2 variant and status still on waiting for payment from Shopee
+    AND User will see order that have 1 product and 1 variant and status still on waiting for payment from Shopee
     AND User leave it the order until the time expired
     THEN User validate the stock will reverse to Melaka and marketplace
