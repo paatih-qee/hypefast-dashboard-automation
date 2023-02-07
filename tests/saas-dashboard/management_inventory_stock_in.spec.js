@@ -18,13 +18,13 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockInPage = saasDashboard.getManagementInventoryStockInPage();
 });
 
-test('Verified user add stock in validate stock in form page( tags: @melaka-product-list )', async ({page})=>
+test('Verified user add stock in validate stock in form page( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>
 {
     // saas-193
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
-    // login using verified user (no connection to any marketplace)
+    // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
@@ -33,6 +33,7 @@ test('Verified user add stock in validate stock in form page( tags: @melaka-prod
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // validate stock in page
     await managementInventoryStockInPage.validateStockInInitialPage();
+    await managementInventoryStockInPage.validateStockInExpand();
 });
 
 test('Verified user fill stock in form for pembelian only for Tokopedia & validate the result to the MP( tags: @melaka-product-list )', async ({page})=>

@@ -154,11 +154,11 @@ async revalidateOfflineChannel(offline_channel){
 
 async validateStockMovementPopup(){
     await this.page.locator(this.stock_movement_popup_title).first().waitFor();
-    await expect(this.page.locator(this.stock_movement_popup_title)).toHaveText('Pergerakan Stok baru');
+    await expect(this.page.locator(this.stock_movement_popup_title)).toHaveText('Pergerakan Stok Baru');
     await expect(this.page.locator(this.stock_movement_popup_stock_in_content)).toHaveText('Stok Masuk');
     await expect(this.page.locator(this.stock_movement_popup_stock_in_subcontent)).toHaveText('Segala kegiatan yang menambah jumlah stok.');
     await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toHaveText('Stok Keluar');
-    await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toHaveText('Segala kegiatan yang mengurangi jumlah stok.');
+    await expect(this.page.locator(this.stock_movement_popup_stock_out_subcontent)).toHaveText('Segala kegiatan yang mengurangi jumlah stok.');
 }
 
 async accessNewStockMovementStockIn(){
