@@ -1,0 +1,23 @@
+Input invalid airway bill number in the "No Resi" field in order list
+
+    // SAAS-1590
+    Precondition :
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Tokopedia marketplace.txt
+
+    GIVEN User paid the order choose delivery dropoff courier that available in Tokopedia
+    WHEN user go to Melaka landing page
+    AND user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login to Melaka dashboard
+    AND User successfully logged in using verified account and will be redirected to main dashboard page
+    AND User click My Order menu from Melaka dashboard
+    AND User will see order from Tokopedia that use dropoff pickup courier
+    AND User click Set Delivery button in the order list card
+    AND User see dropoff setting popup accordingly
+    AND User see "Masukkan No Resi" field in the dropoff popup
+    AND User see click "Simpan" button is disable in the dropoff popup
+    AND User input valid awb in the "Masukkan No Resi" field in the dropoff popup
+    AND User see click "Simpan" button is enable in the dropoff popup
+    AND User see info that airway bill no is valid in the order list
+    AND User change to invalid airway bill number and Save
+    THEN User see info that airway bill no is valid in the order list

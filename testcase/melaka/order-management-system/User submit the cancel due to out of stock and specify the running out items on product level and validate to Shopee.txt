@@ -1,0 +1,33 @@
+User submit the cancel due to out of stock and specify the running out items on product level and validate to Shopee
+
+    // SAAS-1649
+    Precondition :
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Shopee marketplace.txt
+
+    GIVEN User paid the order and the delivery service available for 1 type only pickup shipping that available in Shopee
+    WHEN user go to Melaka landing page
+    AND user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login to Melaka dashboard
+    AND User successfully logged in using verified account and will be redirected to main dashboard page
+    AND User click My Order menu from Melaka dashboard
+    AND User click "Semua" tab in the order list
+    AND User choose order from Shopee that have status "Sudah Dibayar"
+    AND User click "Batalkan" button
+    AND User see title "Alasan Batalkan Order" in the cancel popup
+    AND User see highlight "Pilih alasan membatalkan order ID: {order id}"
+    AND User see "Area di Luar jangkauan" cancel option in the cancel popup
+    AND User see "COD Tidak Tersedia" cancel option in the cancel popup
+    AND User see "Stok Habis" cancel option in the cancel popup
+    AND User see "Pembeli Mengajukan Pembatalan" cancel option in the cancel popup
+    AND User see default cancel option selected is "Area di Luar jangkauan"
+    AND User see reason title "Berikan alasan singkat untuk alasan yang dipilih diatas" above "Berikan Alasan" field in the cancel popup
+    AND User see "Berikan Alasan" field in the cancel popup
+    AND User see "Kembali" button is enable
+    AND User choose "Stok Habis" cancel option radio button
+    AND User checklist all product list that want to cancel 
+    AND User input reason text less than 200 char
+    AND User click "Batalkan Order" button
+    AND System will dismiss cancel popup and redirected to the order list
+    AND User validate stock will be reverse to marketplace after success cancel Order
+    THEN User validate stock will be reverse to Melaka dashboard product stock in

@@ -1,0 +1,25 @@
+Receive order from shopee and the delivery service available for 1 type only pickup shipping and click "Atur Pengaturan" button then validate "Atur Pengiriman" popup default radio button
+
+    // SAAS-1589
+    Precondition :
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Shopee marketplace.txt
+
+    GIVEN User paid the order and the delivery service available for 1 type only Pickup shipping that available in Shopee
+    WHEN user go to Melaka landing page
+    AND user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login to Melaka dashboard
+    AND User successfully logged in using verified account and will be redirected to main dashboard page
+    AND User click My Order menu from Melaka dashboard
+    AND User will see order from Shopee that have delivery service available for 1 type
+    AND User click "Atur Pengaturan" button in the order list card
+    AND User see "Atur Pengaturan" popup and the delivery provider are supporting 1 setting Pickup only
+    AND User see pick up option set as a default
+    AND User see default buyer address data from marketplace 
+    AND User see Pick Up date
+    AND User see pickup time
+    AND User choose pickup date and choose pick up time
+    AND User click "Simpan" button
+    AND System will be dismiss the popup and will be redirect to order list
+    THEN User validate request pickup to the marketplace
+    

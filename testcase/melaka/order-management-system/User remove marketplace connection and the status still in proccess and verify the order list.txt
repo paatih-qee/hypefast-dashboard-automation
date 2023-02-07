@@ -1,4 +1,4 @@
-User remove marketplace connection and the status still in proccess and verify the order list
+User remove marketplace connection and verify the order list
 
     //SAAS-1537
     GIVEN user go to Melaka landing page
@@ -9,12 +9,11 @@ User remove marketplace connection and the status still in proccess and verify t
     AND User go to Connection Marketplace page
     AND User will be redirected to the Connection Marketplace page
     AND User validate already connected Shopee marketplace that have no order data
-    AND User validate already connected Tokopedia marketplace that have order data
     AND User click my order menu and will be redirected to the my order page
-    AND User can see all order active and inactive status from Tokopedia
+    AND User can see all order active and inactive status from Shopee
     AND User go to Connection Marketplace page
-    AND User remove account tokopedia from connection marketplace
-    AND User click my order menu when status tokopedia account still on pending approval
+    AND User remove account Shopee from connection marketplace and already disconnected from marketplace
+    AND User click my order menu and will be redirected to the my order page
     AND User will be redirected to my order page
     AND User will see unconnected state popup in the order page
     AND User will see unconnected state popup title "Belum ada toko online terkoneksi" in the order page
@@ -22,11 +21,3 @@ User remove marketplace connection and the status still in proccess and verify t
     AND User will see Go to Connection Marketplace button in the popup
     AND User click Go to Connection Marketplace button
     THEN User will be redirected to the Connection Marketplace page
-
-
-
-
-
-
-
-    
