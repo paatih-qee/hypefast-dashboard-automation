@@ -1,0 +1,11 @@
+Verified user see stock movement stock out
+
+// SAAS-434
+GIVEN User login to Melaka Dashboard using verified user
+WHEN User click Manajemen Inventori 
+AND User click Daftar Produk
+AND User click + Pergerakan stock
+AND User click tab stok keluar
+THEN it will redirect to Pergerakan stock page
+AND it will only show stock out data
+AND it will show breadcrumb semua, penjualan, dan barang hilang atau rusak

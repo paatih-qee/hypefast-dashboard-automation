@@ -17,12 +17,9 @@ constructor(page) {
     this.activity_date_error = '[data-testid="inventory-stock-in__date-picker__activity-date__error"]';
     this.target_channel_title = '[data-testid="inventory-stock-in__text__target-channel-title"]';
     this.target_channel_toggle = '[data-testid="inventory-stock-in__toggle__target-channel"]';
-    //this.target_channel_list_offline = '[data-testid="inventory-stock-in__checklist__target-channel"]:nth-child(0)';
-    this.target_channel_list_offline = '[id="Toko\ Akun"]';
-    //this.target_channel_list_tokopedia = '[data-testid="inventory-stock-in__checklist__target-channel"]:nth-child(1)';
-    this.target_channel_list_tokopedia = '#tokopedia';
-    //this.target_channel_list_shopee = '[data-testid="inventory-stock-in__checklist__target-channel"]:nth-child(2)';
-    this.target_channel_list_shopee = '#shopee';
+    this.target_channel_list_offline = '[data-testid="inventory-stock-in__checklist__target-channel-offline"]';
+    this.target_channel_list_tokopedia = '[data-testid="inventory-stock-in__checklist__target-channel-tokopedia"]';
+    this.target_channel_list_shopee = '[data-testid="inventory-stock-in__checklist__target-channel-shopee"]';
     this.saving_notes_title = '[data-testid="inventory-stock-in__text__saving-notes-title"]';
     this.saving_notes_subtitle = '[data-testid="inventory-stock-in__text__saving-notes-subtitle"]';
     this.saving_notes_value = '[data-testid="inventory-stock-in__field__saving-notes"]';
@@ -137,9 +134,7 @@ async validateStockInInitialPage(){
 async validateStockInAfterSelectCategory(){
     await this.page.locator(this.activity_date_value).first().waitFor();
     await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
-    await this.page.click(this.target_channel_list_offline); // should be deleted after SAAS-2749
-    await this.page.click(this.target_channel_list_tokopedia); // should be deleted after SAAS-2749
-    await this.page.click(this.target_channel_list_shopee); // should be deleted after SAAS-2749
+    await this.page.locator(this.target_channel_list_offline).first().waitFor();
     await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.target_channel_list_tokopedia).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.target_channel_list_shopee).isChecked()).toBeTruthy();
