@@ -891,6 +891,7 @@ async goToSellingIdeasMenu() {
     await this.checkMobileView();
     // Go to promosi saya
     await this.page.click(this.selling_idea_menu);
+    return await this.page.context().waitForEvent('page');
 }
 
 }
