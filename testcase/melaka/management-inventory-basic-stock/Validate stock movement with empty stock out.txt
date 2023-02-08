@@ -1,0 +1,10 @@
+Validate stock movement with empty stock out
+
+// SAAS-434
+GIVEN User login to Melaka Dashboard using verified user with empty data
+WHEN User click Manajemen Inventori 
+AND User click Daftar Produk
+AND User click + Pergerakan stock
+AND User click tab stok keluar
+THEN It will show empty data in stock out movement list
+AND User should validate "no data in pergerakan stock"

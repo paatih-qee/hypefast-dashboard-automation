@@ -1,0 +1,19 @@
+Validate total produk change after first marketplace connection
+
+// SAAS-227
+
+GIVEN User login to Melaka Dashboard using verified user with no connection to any MP, and never connect before
+WHEN User click Manajemen Inventori 
+AND User click Daftar Produk
+AND It will show empty product list and banner to add marketplace connection
+AND product summary is empty
+AND User click banner add marketplace connection
+AND it will redirect to marketplace connection page
+AND User click Add new connection
+AND User add shopee connection
+AND User success add shopee connection
+AND User click Manajemen Inventori 
+AND User click Daftar Produk
+AND User wait until auto sync product is done
+THEN It will show product list data
+AND User should validate total product on the product list
