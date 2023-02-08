@@ -1,0 +1,12 @@
+Validate notification bar verification not displayed on beranda
+
+    //SAAS-2805
+    Precondition :
+    GIVEN User login using unverified account
+    /Users/hypefast/hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using unverified account.txt
+
+    Scenario : Validate notification bar verification not displayed on beranda
+    GIVEN user login to melaka dashboard
+    WHEN user go to beranda page
+    THEN user will not see notification bar verification
+    AND user will see the onboarding mission section
