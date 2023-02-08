@@ -1,0 +1,21 @@
+Complete add marketplace connection mission
+
+    //SAAS-2805
+    Precondition :
+    GIVEN verified user and has not connected to any marketplace account
+    OR Go to marketplace connection from onboarding mission test scenario
+    /Users/hypefast/hypefast-dashboard-automation/testcase/melaka/onboarding-mission/Go to marketplace connection from onboarding mission.txt
+
+    Scenario : Complete add marketplace connection mission
+    GIVEN user login to melaka dashboard
+    AND user go to beranda page
+    AND user will see the onboarding mission section
+    AND user should see account verification mission is completed
+    AND user click "Koneksikan Sekarang" button on add marketplace connection mission
+    AND user add marketplace connection
+    WHEN user successfully connected to a marketplace
+    AND user see snackbar that inform conection is successfull
+    AND user back to beranda page
+    THEN user should see add marketplace connection mission is completed
+    AND user should see "Selamat kamu sudah menyelesaikan misi, klik misi selesai untuk menutup misi!"
+    AND user should see button "Selesaikan Misi"
