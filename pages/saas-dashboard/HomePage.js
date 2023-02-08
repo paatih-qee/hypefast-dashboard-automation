@@ -889,7 +889,7 @@ async resendLinkVerificationFromUnverifiedPopupNotification() {
     await expect(this.page.locator(this.popup_verified_link_sent_title)).toBeVisible();
     await expect(this.page.locator(this.popup_verified_link_sent_content)).toBeVisible();
     await expect(this.page.locator(this.popup_verified_link_sent_title)).toHaveText(title);
-    // await expect(this.page.locator(this.popup_verified_link_sent_content)).toHaveText(content); // this code will uncomment once this ticket https://hypefast-it.atlassian.net/browse/SAAS-2728 already done
+    await expect(this.page.locator(this.popup_verified_link_sent_content)).toHaveText(content);
     // Back to beranda
     await this.page.locator(this.popup_verified_link_sent_kembali_button).click();
     await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
