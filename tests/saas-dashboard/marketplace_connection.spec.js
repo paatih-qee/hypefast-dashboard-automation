@@ -84,8 +84,7 @@ test('Add marketplace connection when user only have Shopee connection ( tags: @
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Shopee');
 });
 
-// Skipped until TikTok Shop is released on staging
-test.skip('Add marketplace connection when user only have TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
+test('Add marketplace connection when user only have TikTok Shop connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
 
@@ -99,12 +98,11 @@ test.skip('Add marketplace connection when user only have TikTok Shop connection
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('TikTok Shop');
 });
 
-// Skipped until TikTok Shop is released on staging
 test.skip('Add marketplace connection when user have both Tokopedia and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:'', password:'Testingdev123!'};
     const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
-    // const tiktok; to be added later
+    const tiktok = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
@@ -114,7 +112,6 @@ test.skip('Add marketplace connection when user have both Tokopedia and TikTok S
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia', 'TikTok Shop');
 });
 
-// Skipped until TikTok Shop is released on staging
 test.skip('Add marketplace connection when user have both Shopee and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
