@@ -18,11 +18,8 @@ constructor(page) {
     this.target_channel_title = '[data-testid="inventory-stock-in__text__target-channel-title"]';
     this.target_channel_toggle = '[data-testid="inventory-stock-in__toggle__target-channel"]';
     this.target_channel_list_offline = '[data-testid="inventory-stock-in__checklist__target-channel-offline"]';
-    //this.target_channel_list_offline = '[id="Toko\ Akun"]';
     this.target_channel_list_tokopedia = '[data-testid="inventory-stock-in__checklist__target-channel-tokopedia"]';
-    //this.target_channel_list_tokopedia = '#tokopedia';
     this.target_channel_list_shopee = '[data-testid="inventory-stock-in__checklist__target-channel-shopee"]';
-    //this.target_channel_list_shopee = '#shopee';
     this.saving_notes_title = '[data-testid="inventory-stock-in__text__saving-notes-title"]';
     this.saving_notes_subtitle = '[data-testid="inventory-stock-in__text__saving-notes-subtitle"]';
     this.saving_notes_value = '[data-testid="inventory-stock-in__field__saving-notes"]';
