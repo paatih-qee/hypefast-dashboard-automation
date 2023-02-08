@@ -6,10 +6,9 @@ class MyOrderPage {
 constructor(page) {
     this.page = page;
     //locators
-    this.no_marketplace_popup = '[data-testid="my-order__popup__no-marketplace-connection"]';
-    this.goto_mp_connection_button = '[data-testid="my-order__button__goto-mp-connection"]'
-    this.no_marketplace_popup_title = 'text="Belum ada toko online terkoneksi"';
-    this.no_marketplace_popup_highlight = 'text="Koneksikan toko online untuk menampilkan order."';
+    this.goto_mp_connection_button = '[data-testid="no-connection-popup__button__goto-mp-connection"]'
+    this.no_marketplace_popup_title = '[data-testid="no-connection-popup__text__title"]';
+    this.no_marketplace_popup_content = '[data-testid="no-connection-popup__text__content"]';
     this.download_data_button = '[data-testid="my-order__button__download-data"]'
     this.sync_order_button = '[data-testid="my-order__button__sync-order"]'
     this.search_order_field = '[data-testid="my-order__field__search-order"]'
@@ -81,9 +80,13 @@ constructor(page) {
 }
 
 async verifyNoMPConnected() {
-    await expect(this.page.locator(this.no_marketplace_popup)).toBeVisible();
+    const title = 'Belum ada toko online terkoneksi';
+    const content = 'Koneksikan toko online untuk menampilkan data toko online Kamu.';
+    // Verify popup resend link
     await expect(this.page.locator(this.no_marketplace_popup_title)).toBeVisible();
-    await expect(this.page.locator(this.no_marketplace_popup_highlight)).toBeVisible();
+    await expect(this.page.locator(this.no_marketplace_popup_content)).toBeVisible();
+    await expect(this.page.locator(this.no_marketplace_popup_title)).toHaveText(title);
+    await expect(this.page.locator(this.no_marketplace_popup_content)).toHaveText(content);
     // Validate goto mp connection button working well
     await this.page.click(this.goto_mp_connection_button);
 }

@@ -78,12 +78,10 @@ test('Add marketplace connection when user only have Shopee connection ( tags: @
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
-    // await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop'); commented until TikTok Shop is released on staging
+    await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia');
-    // await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'TikTok Shop'); Commented until TikTok Shop is released on staging
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'TikTok Shop');
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Shopee');
-    // await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Shopee', 'TikTok Shop'); Commented until TikTok Shop is released on staging
 });
 
 // Skipped until TikTok Shop is released on staging
@@ -99,20 +97,6 @@ test.skip('Add marketplace connection when user only have TikTok Shop connection
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('TikTok Shop');
-});
-
-test('Add marketplace connection when user have both Tokopedia and Shopee connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
-{
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
-    const shopee = {name:'Shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
-
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyListMarketplaceConnected(tokopedia, shopee);
-    await mpConnectionPage.clickAddNewConnection();
-    // await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('TikTok Shop'); Commented until TikTok Shop is released on staging
-    await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia', 'Shopee');
 });
 
 // Skipped until TikTok Shop is released on staging

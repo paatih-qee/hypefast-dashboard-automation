@@ -20,9 +20,9 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test.skip('User open the order list page without marketplace connection and verify info there is no data in the order list ( tags: @melaka-my-order )', async ({page})=>
+test('User open the order list page without marketplace connection and verify info there is no data in the order list ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
-    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+    const account = {email:'akunf@mail.com', password:'Testingdev123!'};
 
     // SAAS-1537
     // Login to Melaka dashboard
@@ -31,7 +31,7 @@ test.skip('User open the order list page without marketplace connection and veri
     await homePage.clickKoneksiTokoOnlineMenu();
     // Validate no connected to the marketplace account
     await mpConnectionPage.verifyNoMarketplaceConnected();
-    // Go to my order page
+    // // Go to my order page
     await homePage.goToMyOrderMenu();
     // Validate no marketplace connected popup in the order page
     await myOrderPage.verifyNoMPConnected();
@@ -64,11 +64,11 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
-    // Click logout button edit profile page
-    await editProfilePage.clickLogoutButton();
+    // Click logout button from avatar
+    await homePage.clickKeluarMenu();
     // Login using registered email and password
     await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
-    // Validate Customer Infography page with unverified account
+    // Validate My Order page with unverified account
     // Go to my order page
     await homePage.goToMyOrderMenu();
     await homePage.seeUnverifiedPopupNotification();
@@ -88,7 +88,7 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Validate no marketplace connected popup in the order page
-    // await myOrderPage.verifyNoMPConnected(); // this step will uncomment, once this ticket https://hypefast-it.atlassian.net/browse/SAAS-1537 already done
+    await myOrderPage.verifyNoMPConnected();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click ubah email button
