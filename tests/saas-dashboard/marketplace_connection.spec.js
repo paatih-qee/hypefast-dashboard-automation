@@ -98,11 +98,12 @@ test('Add marketplace connection when user only have TikTok Shop connection ( ta
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('TikTok Shop');
 });
 
+// Will be added later to create Melaka account that can connect to dummy account Tokopedia and Tiktok
 test.skip('Add marketplace connection when user have both Tokopedia and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'', password:'Testingdev123!'};
-    const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
-    const tiktok = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
+    const tokopedia = {name:'Tokopedia', shop_name:'', url:''};
+    const tiktok = {name:'TikTok Shop', shop_name:'', url:''};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
@@ -112,11 +113,12 @@ test.skip('Add marketplace connection when user have both Tokopedia and TikTok S
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia', 'TikTok Shop');
 });
 
+// Will be added later to create Melaka account that can connect to dummy account Shopee and Tiktok
 test.skip('Add marketplace connection when user have both Shopee and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const shopee = {name:'Shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
-    // const tiktok; to be added later
+    const account = {email:'', password:'Testingdev123!'};
+    const shopee = {name:'Shopee', shop_name:'', url:''};
+    const tiktok = {name:'TikTok Shop', shop_name:'', url:''};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
