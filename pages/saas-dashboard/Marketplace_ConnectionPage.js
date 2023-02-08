@@ -54,6 +54,7 @@ constructor(page) {
     this.popup_marketplace_connection_warning_notification_bar = '[data-testid="marketplace-connection-popup__notification-bar__warning"]';
     this.popup_marketplace_connection_warning_notification_bar_title = '[data-testid="marketplace-connection-popup__notification-bar__warning__title"]';
     this.popup_marketplace_connection_warning_notification_bar_content = '[data-testid="marketplace-connection-popup__notification-bar__warning__content"]';
+    this.popup_marketplace_connection_info_notification_bar_content= '[data-testid="marketplace-connection-popup__notification-bar__info__content"]';
     this.popup_marketplace_connection_field_error_text = '[data-testid="marketplace-connection-popup__field__shop-url__error"]';
     this.popup_marketplace_connection_kembali_button= '[data-testid="marketplace-connection-popup__button__back"]';
     this.popup_marketplace_connection_close_icon = '[data-testid="marketplace-connection-popup__close"]';
@@ -338,16 +339,16 @@ async verifyAddShopeeInstruction(){
 async verifyAddTiktokInstruction(){
     const instruction1 = `Pilih TikTok Shop sebagai Toko Online`
     const instruction2 = `Pilih “Lanjutkan Proses Koneksi.”`
-    const instruction3 = `Kamu akan diarahkan ke halaman TikTok Shop, harap Login dan lakukan proses Otorisasi dari TikTok Shop.`
+    const instruction3 = `Kamu akan diarahkan ke halaman TikTok Shop, harap Login dan ikuti proses dari TikTok Shop.`
     const instruction4 = `Koneksi selesai.`
-    const instruction5 = `Disarankan untuk mengisi durasi koneksi paling lama (1tahun).`
+    const instruction5 = `Disarankan untuk mengisi durasi koneksi paling lama (1 tahun).`
     // verify instruction
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_title)).toHaveText('Instruksi Koneksi TikTok Shop');
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(0)).toHaveText(instruction1);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(1)).toHaveText(instruction2);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(2)).toHaveText(instruction3);
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(3)).toHaveText(instruction4);
-    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(3)).toHaveText(instruction5);
+    await expect(this.page.locator(this.popup_marketplace_connection_info_notification_bar_content)).toHaveText(instruction5);
 }
 
 async verifyAddTokopediaWarningNotificationBar(){
@@ -579,13 +580,12 @@ async addTiktokConnection(tiktok_connection){
         await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
         await this.page.click(this.popup_marketplace_connection_lanjutkan_button);
     } else {
-        throw("Error because doesn't input marketplace connection of connected or unconnected");
+        throw Error("Error because doesn't input marketplace connection of connected or unconnected");
     }
 }
 
-async verifyAddTiktokSuccess(marketplace){
-    await expect(this.page.locator(this.snackbar_message_text)).toHaveText('TikTok Shop berhasil terkoneksi!');
-    await this.verifyListMarketplaceConnected(marketplace);
+async validateAddTiktokConnectionUntilTiktokAuthorize() {
+    await expect(this.page).toHaveURL(/.services.tiktokshop.com\/open\/authorize?/, {timeout: 5000});
 }
 
 async clickHapusOnPopUpDelete(){
