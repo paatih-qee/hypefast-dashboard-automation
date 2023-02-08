@@ -15,11 +15,11 @@ constructor(page) {
     // topic list drawer
     this.selling_idea_topic_popup_title = '[data-testid="selling-ideas-topic-popup__text__title"]';
     this.selling_idea_topic_popup_close = '[data-testid="selling-ideas-topic-popup__icon__close"]';
-    this.selling_idea_topic_popup_categories = '[data-testid="selling-ideas-topic-popup__text__categories]';
+    this.selling_idea_topic_popup_categories = '[data-testid="selling-ideas-topic-popup__text__categories"]';
     this.selling_idea_topic_popup_pilih_button = '[data-testid="selling-ideas-topic-popup__button__select"]';
     // -- topic card list
-    this.selling_idea_topic_popup_topic_card = '[data-testid="selling-ideas-topic-popup__button__topic-card"]';
-    this.selling_idea_topic_popup_topic_title = '[data-testid="selling-ideas-topic-popup__text__topic-title"]';
+    this.selling_idea_topic_popup_topic_card = '[data-testid="selling-ideas-topic-popup__topic-card"]';
+    this.selling_idea_topic_popup_topic_title = '[data-testid="selling-ideas-topic-popup-topic-popup__text__title"]';
     this.selling_idea_topic_popup_topic_image = '[data-testid="selling-ideas-topic-popup__image__topic-image"]';
     this.selling_idea_topic_popup_topic_label = '[data-testid="selling-ideas-topic-popup__label__topic-label"]';
     // input form
@@ -30,16 +30,26 @@ constructor(page) {
     this.selling_idea_topic_image = '[data-testid="selling-ideas__image__topic-image"]';
     this.selling_idea_topic_label = '[data-testid="selling-ideas__label__topic-label"]';
     // -- tone dropdown
-    this.selling_idea_tone_dropdown = '[data-testid="selling-ideas__dropdown__tone"]';
-    this.selling_idea_tone_bersahabat = '[data-testid="selling-ideas__dropdown-list__tone__bersahabat"]';
-    this.selling_idea_tone_mewah = '[data-testid="selling-ideas__dropdown-list__tone__mewah"]';
-    this.selling_idea_tone_santai = '[data-testid="selling-ideas__dropdown-list__tone__santai"]';
-    this.selling_idea_tone_professional = '[data-testid="selling-ideas__dropdown-list__tone__professional"]';
-    this.selling_idea_tone_berani = '[data-testid="selling-ideas__dropdown-list__tone__berani"]';
-    this.selling_idea_tone_lucu = '[data-testid="selling-ideas__dropdown-list__tone__lucu"]';
-    this.selling_idea_tone_persuasif= '[data-testid="selling-ideas__dropdown-list__tone__persuasif"]';
-    this.selling_idea_tone_keren = '[data-testid="selling-ideas__dropdown-list__tone__keren"]';
-    this.selling_idea_tone_cerdas = '[data-testid="selling-ideas__dropdown-list__tone__cerdas"]';
+    // this.selling_idea_tone_dropdown = '[data-testid="selling-ideas__dropdown__tone"]';
+    this.selling_idea_tone_dropdown = '[data-testid="selling-ideas__dropdown__tone"]:visible'
+    // this.selling_idea_tone_bersahabat = '[data-testid="selling-ideas__dropdown-list__tone__bersahabat"]';
+    // this.selling_idea_tone_mewah = '[data-testid="selling-ideas__dropdown-list__tone__mewah"]';
+    // this.selling_idea_tone_santai = '[data-testid="selling-ideas__dropdown-list__tone__santai"]';
+    // this.selling_idea_tone_professional = '[data-testid="selling-ideas__dropdown-list__tone__professional"]';
+    // this.selling_idea_tone_berani = '[data-testid="selling-ideas__dropdown-list__tone__berani"]';
+    // this.selling_idea_tone_lucu = '[data-testid="selling-ideas__dropdown-list__tone__lucu"]';
+    // this.selling_idea_tone_persuasif= '[data-testid="selling-ideas__dropdown-list__tone__persuasif"]';
+    // this.selling_idea_tone_keren = '[data-testid="selling-ideas__dropdown-list__tone__keren"]';
+    // this.selling_idea_tone_cerdas = '[data-testid="selling-ideas__dropdown-list__tone__cerdas"]';
+    this.selling_idea_tone_bersahabat = 'text=Bersahabat';
+    this.selling_idea_tone_mewah = 'text=Mewah';
+    this.selling_idea_tone_santai = 'text=Santai';
+    this.selling_idea_tone_professional = 'text=Professional';
+    this.selling_idea_tone_berani = 'text=Berani';
+    this.selling_idea_tone_lucu = 'text=Lucu';
+    this.selling_idea_tone_persuasif= 'text=Persuasif';
+    this.selling_idea_tone_keren = 'text=Keren';
+    this.selling_idea_tone_cerdas = 'text=Cerdas';
     // -- info tambahan field
     this.selling_idea_additional_info_field = '[data-testid="selling-ideas__field__additional-info"]';
     this.selling_idea_additional_info_placeholder = '[data-testid="selling-ideas__field__additional-info__placeholder"]';
@@ -51,56 +61,56 @@ constructor(page) {
     // -- button cari ide
     this.selling_idea_cari_ide_button = '[data-testid="selling-ideas__button__search-idea"]';
     // -- processing cari ide
-    this.selling_idea_loading_process = '[data-testid="selling-ideas__spinner__process-inquiry"]';
+    //this.selling_idea_loading_process = '[data-testid="selling-ideas__spinner__process-inquiry"]';
+    this.selling_idea_loading_process = '.animate-spin';
     // tnc
     this.selling_idea_tnc_popup_title = '[data-testid="selling-ideas-tnc-popup__text__title"]';
-    this.selling_idea_tnc_popup_close = '[data-testid="selling-ideas-tnc-popup__icon__close"]';
+    this.selling_idea_tnc_popup_close = '[data-testid="selling-ideas-tnc-popupicon__close"]';
     this.selling_idea_tnc_popup_content = '[data-testid="selling-ideas-tnc-popup__text__content"]';
-    this.selling_idea_tnc_popup_link = '[data-testid="selling-ideas-tnc-popup__text__content"]';
+    this.selling_idea_tnc_popup_link = '[data-testid="selling-ideas-tnc-popup__text__content-link"]';
     this.selling_idea_tnc_popup_button = '[data-testid="selling-ideas-tnc-popup__button__agree_and_continue"]';
     // result section
     this.selling_idea_result_title = '[data-testid="selling-ideas-result__text__title"]';
     // -- result
     this.selling_idea_result_text = '[data-testid="selling-ideas-result__text__result"]';
-    this.selling_idea_result_placeholder = '[data-testid="selling-ideas-result__text__placeholder-result]';
+    this.selling_idea_result_placeholder = '[data-testid="selling-ideas-result__text__placeholder-result"]';
     this.selling_idea_result_copy_button = '[data-testid="selling-ideas-result__button__copy"]';
-    this.selling_idea_result_copy_snackbar_positive = '[data-testid="selling-ideas__snackbar__positive]';
+    this.selling_idea_result_copy_snackbar_positive = '[data-testid="selling-ideas__snackbar__positive"]';
     // -- guest login suggestion text
-    this.selling_idea_result_login_suggestion_text = '[data-testid="selling-ideas-result__text__login-suggestion]';
+    this.selling_idea_result_login_suggestion_text = '[data-testid="selling-ideas-result__text__login-suggestion"]';
     // -- quota
-    this.selling_idea_result_remaining_quota_text = '[data-testid="selling-ideas-result__text__remaining_quota]';
+    this.selling_idea_result_remaining_quota_text = '[data-testid="selling-ideas-result__text__remaining_quota"]';
     // -- error
-    this.selling_idea_result_error_icon = '[data-testid="selling-ideas-result__icon__error';
-    this.selling_idea_result_error_message = '[data-testid="selling-ideas-result__text__error_message]';
+    this.selling_idea_result_error_icon = '[data-testid="selling-ideas-result__icon__error"]';
+    this.selling_idea_result_error_message = '[data-testid="selling-ideas-result__text__error_message"]';
     // -- start exploration
     this.selling_idea_result_start_explore_button = '[data-testid="selling-ideas-result__button_explore"]';
     // -- insufficient quota (red text)
-    this.selling_idea_result_insufficient_quota_error = '[data-testid="selling-ideas-result__text__insufficient_error';
+    this.selling_idea_result_insufficient_quota_error = '[data-testid="selling-ideas-result__text__insufficient_error"]';
     // -- discalimer text link
     this.selling_idea_result_disclaimer_link = '[data-testid="selling-ideas-result__link__disclaimer"]';
     // disclaimer
     this.selling_idea_disclaimer_popup_title = '[data-testid="selling-ideas-disclaimer-popup__text__title"]';
     this.selling_idea_disclaimer_popup_content = '[data-testid="selling-ideas-disclaimer-popup__text__content"]';
-    this.selling_idea_disclaimer_popup_button = '[data-testid="selling-ideas-disclaimer-popup__button__close]';
+    this.selling_idea_disclaimer_popup_button = '[data-testid="selling-ideas-disclaimer-popup__button__close"]';
 }
 
 async validateShowingTopicPopup(newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     await this.page.waitForSelector(this.selling_idea_topic_popup_title);
-    await expect(this.page.locator(this.selling_idea_topic_popup_title)).toHaveText();
-    await expect(this.page.locator(this.selling_idea_topic_popup_close)).toBeVisible();
-
-    var categories_lists = await topics.categoriesIndex();
-    for (var i = 1; i <= categories_lists.size; i++){
-        await expect(this.page.locator(this.selling_idea_topic_popup_categories).nth(i)).toHaveText(categories_lists.get(i));
-    }
+    await expect(this.page.locator(this.selling_idea_topic_popup_title)).toHaveText('Pilih Topik Buat Jualan Kamu!');
 
     var topic_lists = await topics.topicIndex();
-    for (var i = 1; i <= topic_lists.size; i++){
+    for (var i = 0; i < topic_lists.size; i++){
         await expect(this.page.locator(this.selling_idea_topic_popup_topic_card).nth(i)).toBeVisible();
-        await expect(this.page.locator(this.selling_idea_topic_popup_topic_title).nth(i)).toHaveText(topic_lists.get(i));
+        await expect(this.page.locator(this.selling_idea_topic_popup_topic_title).nth(i)).toHaveText(topic_lists.get(i+1));
         await expect(this.page.locator(this.selling_idea_topic_popup_topic_label).nth(i)).toBeVisible();
         await expect(this.page.locator(this.selling_idea_topic_popup_topic_image).nth(i)).toBeVisible();
+    }
+
+    var categories_lists = await topics.categoriesIndex();
+    for (var i = 0; i < categories_lists.size; i++){
+        await expect(this.page.locator(this.selling_idea_topic_popup_categories).nth(i)).toHaveText(categories_lists.get(i+1));
     }
 }
 
@@ -108,13 +118,20 @@ async selectTopic(topic, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     var topic_lists = await topics.topicIndex();
     var key = Array.from(topic_lists.keys()).find(k => topic_lists.get(k) === topic);
+    var index = key - 1;
 
-    await expect(this.page.locator(this.selling_idea_topic_popup_topic_card).nth(key)).toBeVisible();
-    await expect(this.page.locator(this.selling_idea_topic_popup_topic_title).nth(key)).toHaveText(topic_lists.get(key));
-    await expect(this.page.locator(this.selling_idea_topic_popup_topic_label).nth(key)).toBeVisible();
-    await expect(this.page.locator(this.selling_idea_topic_popup_topic_image).nth(key)).toBeVisible();
+    await expect(this.page.locator(this.selling_idea_topic_popup_topic_card).nth(index)).toBeVisible();
+    await expect(this.page.locator(this.selling_idea_topic_popup_topic_title).nth(index)).toHaveText(topic_lists.get(key));
+    await expect(this.page.locator(this.selling_idea_topic_popup_topic_label).nth(index)).toBeVisible();
+    await expect(this.page.locator(this.selling_idea_topic_popup_topic_image).nth(index)).toBeVisible();
 
-    await this.page.click(this.selling_idea_topic_popup_topic_card + ">> nth=" + key);
+    await this.page.click(this.selling_idea_topic_popup_topic_card + `>> nth=${index}`);
+
+    const desktop = await this.page.locator(this.selling_idea_topic_popup_pilih_button).isVisible();
+    if (desktop) {
+        await expect(this.page.locator(this.selling_idea_topic_popup_close)).toBeVisible();
+        await this.page.click(this.selling_idea_topic_popup_pilih_button);
+    }
 }
 
 async validateTopicSelected(topic, categories, newTab = 'No New Tab'){
@@ -122,7 +139,7 @@ async validateTopicSelected(topic, categories, newTab = 'No New Tab'){
     var categories_lists = await topics.categoriesIndex();
     var topic_lists = await topics.topicIndex();
     var key_topic = Array.from(topic_lists.keys()).find(k => topic_lists.get(k) === topic);
-    var key_cat = Array.from(categories_lists.keys()).find(j => topic_lists.get(j) === categories);
+    var key_cat = Array.from(categories_lists.keys()).find(j => categories_lists.get(j) === categories);
 
     await expect(this.page.locator(this.selling_idea_topic_choose_topic)).toHaveText('Topik Terpilih');
     await expect(this.page.locator(this.selling_idea_topic_change_topic)).toBeVisible();
@@ -155,7 +172,7 @@ async validateToneSelected(tone, actionability, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     await this.page.waitForSelector(this.selling_idea_tone_dropdown);
-    await expect(this.page.locator(this.selling_idea_tone_dropdown)).toHaveText(tone);
+    await expect(this.page.locator(`button:has-text("${tone}")`)).toHaveText(tone);
 
     if ( actionability === 'enabled'){
         await expect(this.page.locator(this.selling_idea_tone_dropdown)).toBeEnabled();
@@ -170,6 +187,7 @@ async changeTone(tone, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     await this.page.waitForSelector(this.selling_idea_tone_dropdown);
+    await this.page.click(this.selling_idea_tone_dropdown);
     await this.mapToneOption(tone, newTab);
     await expect(this.page.locator(this.selling_idea_tone_dropdown)).toHaveText(tone);
 }
@@ -178,24 +196,33 @@ async mapToneOption(tone, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     switch (tone) {
-        case 'Bersahabat':
+        case ('Bersahabat'):
             await this.page.click(this.selling_idea_tone_bersahabat);
-        case 'Mewah':
+            break;
+        case ('Mewah'):
             await this.page.click(this.selling_idea_tone_mewah);
-        case 'Santai':
+            break;
+        case ('Santai'):
             await this.page.click(this.selling_idea_tone_santai);
-        case 'Professional':
+            break;
+        case ('Professional'):
             await this.page.click(this.selling_idea_tone_professional);
-        case 'Berani':
+            break;
+        case ('Berani'):
             await this.page.click(this.selling_idea_tone_berani);
-        case 'Lucu':
+            break;
+        case ('Lucu'):
             await this.page.click(this.selling_idea_tone_lucu);
-        case 'Persuasif':
+            break;
+        case ('Persuasif'):
             await this.page.click(this.selling_idea_tone_persuasif);
-        case 'Keren':
+            break;
+        case ('Keren'):
             await this.page.click(this.selling_idea_tone_keren);
-        case 'Cerdas':
+            break;
+        case ('Cerdas'):
             await this.page.click(this.selling_idea_tone_cerdas);
+            break;
         default:
             throw Error(`No ${tone} option in dropdown list`);
     }
@@ -204,27 +231,30 @@ async mapToneOption(tone, newTab = 'No New Tab'){
 async validateAdditionalInfoPlaceholder(topic, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
 
+    var topic_lists = await topics.topicIndex();
     var placeholder_lists = await topics.placeholderIndex();
     var key = Array.from(topic_lists.keys()).find(k => topic_lists.get(k) === topic);
-    await expect(this.page.locator(this.selling_idea_additional_info_placeholder)).toHaveText(placeholder_lists.get(key));
+    var placeholder = `Contoh: ${placeholder_lists.get(key)}`;
+    await expect(this.page.locator(this.selling_idea_additional_info_field)).toHaveAttribute('placeholder', placeholder)
 }
 
 async inputAdditionalInfo(inquiry, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
-    var actionability = inquiry.length >=10 ? 'enabled' : 'disabled';
+    var actionability = inquiry.length > 9 ? 'enabled' : 'disabled';
 
     await this.page.click(this.selling_idea_additional_info_field);
     await this.page.fill(this.selling_idea_additional_info_field, inquiry);
     await this.validateHelperText(inquiry, newTab);
     await this.validateCounterText(inquiry, newTab);
-    await this.validateSearchIdeasButton(actionability, newTab);
+    await this.validateSearchIdeasButton(inquiry, newTab);
 }
 
-async validateSearchIdeasButton(actionability, newTab = 'No New Tab'){
+async validateSearchIdeasButton(inquiry, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
-    var actionability = inquiry.length >=10 ? 'enabled' : 'disabled';
+    var actionability = inquiry.length > 9 ? 'enabled' : 'disabled';
 
     if ( actionability === 'enabled'){
+        await this.page.waitForTimeout(1000);
         await expect(this.page.locator(this.selling_idea_cari_ide_button)).toBeEnabled();
     } else if ( actionability === 'disabled' ){
         await expect(this.page.locator(this.selling_idea_cari_ide_button)).toBeDisabled();
@@ -236,8 +266,8 @@ async validateSearchIdeasButton(actionability, newTab = 'No New Tab'){
 async clickSearchIdea(newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
 
-    await this.page.waitForSelector(this.this.selling_idea_cari_ide_button);
-    await this.page.click(this.this.selling_idea_cari_ide_button);
+    await this.page.waitForSelector(this.selling_idea_cari_ide_button);
+    await this.page.click(this.selling_idea_cari_ide_button);
 }
 
 async validateLoadingProcess(visibility, newTab = 'No New Tab'){
@@ -259,14 +289,13 @@ async validateLoadingProcess(visibility, newTab = 'No New Tab'){
 
 async validateCounterText(inquiry, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
-    var total_char = inquiry.length
-    await expect(this.page.locator(this.selling_idea_cari_ide_button)).toHaveText(total_char+'/240')
+    var total_char = inquiry.length < 240 ? inquiry.length : 240
+    await expect(this.page.locator(this.selling_idea_additional_info_char_counter)).toHaveText(total_char+'/240')
 }
 
 async validateHelperText(inquiry, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
-    var visibility = inquiry.length >=10 ? 'visible' : 'invisible';
-    visibility = inquiry.length === 0 ? 'invisible' : visibility;
+    var visibility = inquiry.length > 9 ? 'invisible' : 'visible';
 
     if ( visibility === 'visible'){
         await expect(this.page.locator(this.selling_idea_additional_info_helper_text)).toBeVisible();
@@ -289,17 +318,22 @@ async validateTooltipAdditionalInfo(newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     const content = 'Coba juga untuk masukan informasi seperti nama brand/produk, keunikan/kelebihan produknya, target pasar, dan promosi (jika ada)';
 
-    await this.page.click(this.selling_idea_additional_info_toolip_icon);
+    await this.page.hover(this.selling_idea_additional_info_toolip_icon);
     await expect(this.page.locator(this.selling_idea_additional_info_toolip_message)).toHaveText(content);
 }
 
 async validateTNCPopup(newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     const title = 'Syarat dan Ketentuan';
-    const content = 'Saya telah membaca dan sepakat untuk terikat dengan Syarat & Ketentuan dan Kebijakan Privasi melaka.app';
 
     await expect(this.page.locator(this.selling_idea_tnc_popup_title )).toHaveText(title);
-    await expect(this.page.locator(this.selling_idea_tnc_popup_content)).toHaveText(content);
+    await expect(this.page.locator(this.selling_idea_tnc_popup_content).nth(0)).toHaveText('Saya telah membaca dan sepakat untuk terikat dengan');
+    await expect(this.page.locator(this.selling_idea_tnc_popup_content).nth(1)).toHaveText('dan');
+    await expect(this.page.locator(this.selling_idea_tnc_popup_content).nth(2)).toHaveText('melaka.app');
+    await expect(this.page.locator(this.selling_idea_tnc_popup_link).nth(0)).toHaveText('Syarat & Ketentuan');
+    await expect(this.page.locator(this.selling_idea_tnc_popup_link).nth(1)).toHaveText('Kebijakan Privasi');
+    await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(0)).toHaveAttribute('href','https://staging.hypefast.id/term-condition');
+    await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(1)).toHaveAttribute('href','https://staging.hypefast.id/privacy-policy');
     await expect(this.page.locator(this.selling_idea_tnc_popup_button)).toBeEnabled();
     await expect(this.page.locator(this.selling_idea_tnc_popup_close)).toBeEnabled();
 }
@@ -309,8 +343,15 @@ async agreeTNCAndContinueInquiry(){
 }
 
 async openTNCLink(){
-    await this.page.click(this.selling_idea_tnc_popup_link);
-    await expect(this.page).toHaveURL(/.*\/tnc/);
+    await this.page.click(this.selling_idea_tnc_popup_content + " ~ a >>nth=0");
+    const newPage = await this.page.context().waitForEvent('page');
+    await expect(newPage).toHaveURL(/.*\/term-condition/);
+}
+
+async openPolicyLink(){
+    await this.page.click(this.selling_idea_tnc_popup_content + " ~ a >>nth=1");
+    const newPage = await this.page.context().waitForEvent('page');
+    await expect(newPage).toHaveURL(/.*\/privacy-policy/);
 }
 
 async validateAndCloseDisclaimerPopup(newTab = 'No New Tab'){
@@ -326,13 +367,14 @@ async validateAndCloseDisclaimerPopup(newTab = 'No New Tab'){
 
 async validateResultSectionBeforeSubmitInquiry(user, topic, quota, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
+    var max_quota = process.env.MAX_QUOTA_SELLING_IDEAS
 
     await expect(this.page.locator(this.selling_idea_result_title)).toHaveText(topic);
     await expect(this.page.locator(this.selling_idea_result_placeholder)).toHaveText('Isi info produk diatas');
     if (user === 'Guest') {
         await expect(this.page.locator(this.selling_idea_result_login_suggestion_text)).toHaveText('Masuk ke akunmu untuk mencari ide terbaik lainnya.');
     } else {
-        await expect(this.page.locator(this.selling_idea_result_remaining_quota_text)).toHaveText(quota);
+        await expect(this.page.locator(this.selling_idea_result_remaining_quota_text)).toHaveText(`Sisa kuota cari ide jualan: ${quota} dari ${max_quota}`);
     }
 }
 
@@ -344,7 +386,7 @@ async validateResultAfterSubmitInquiry(user, topic, quota, newTab = 'No New Tab'
     if (user === 'Guest') {
         await expect(this.page.locator(this.selling_idea_result_login_suggestion_text)).toHaveText('Masuk ke akunmu untuk mencari ide terbaik lainnya.');
     } else {
-        await expect(this.page.locator(this.selling_idea_result_remaining_quota_text)).toHaveText(quota);
+        await expect(this.page.locator(this.selling_idea_result_remaining_quota_text)).toHaveText(`Sisa kuota cari ide jualan: ${quota} dari ${max_quota}`);
     }
 
 }

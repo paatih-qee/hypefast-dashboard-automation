@@ -3,18 +3,18 @@ const topicIndex = async ()  => {
     topicMapsIndex.set(1, 'Inspirasi Caption & Hashtag Untuk Tiktok Video');
     topicMapsIndex.set(2, 'Inspirasi Caption & Hashtag Untuk Instagram Reels');
     topicMapsIndex.set(3, 'Inspirasi Caption & Hashtag Untuk Instagram Feeds');
-    topicMapsIndex.set(4, 'Ide teknik fotografi untuk katalog produk di Shopee');
-    topicMapsIndex.set(5, 'Ide teknik fotografi untuk katalog produk di Tokopedia');
-    topicMapsIndex.set(6, 'Ide teknik fotografi untuk katalog produk di Tiktok Shop');
-    topicMapsIndex.set(7, 'Ide teknik videografi untuk promosi produk di Instagram Story');
-    topicMapsIndex.set(8, 'Ide teknik videografi untuk promosi produk di Instagram Reels');
-    topicMapsIndex.set(9, 'Ide teknik videografi untuk promosi produk di Tiktok');
-    topicMapsIndex.set(10, 'Ide skrip video untuk promosi produk di Instagram Story');
-    topicMapsIndex.set(11, 'Ide skrip video untuk promosi produk di Instagram Reels');
-    topicMapsIndex.set(12, 'Ide skrip video untuk promosi produk di Tiktok');
-    topicMapsIndex.set(13, 'Ide konten email marketing campaigns');
-    topicMapsIndex.set(14, 'Ide konten whatsapp marketing campaigns');
-    topicMapsIndex.set(15, 'Ide produk untuk dijual');
+    topicMapsIndex.set(4, 'Ide Teknik Fotografi Untuk Katalog Produk di Shopee');
+    topicMapsIndex.set(5, 'Ide Teknik Fotografi Untuk Katalog Produk di Tokopedia');
+    topicMapsIndex.set(6, 'Ide Teknik Fotografi Untuk Katalog Produk di Tiktok Shop');
+    topicMapsIndex.set(7, 'Ide Teknik Videografi Untuk Promosi Produk di Instagram Story');
+    topicMapsIndex.set(8, 'Ide Teknik Videografi Untuk Promosi Produk di Instagram Reels');
+    topicMapsIndex.set(9, 'Ide Teknik Videografi Untuk Promosi Produk di Tiktok');
+    topicMapsIndex.set(10, 'Ide Skrip Video Untuk Promosi Produk di Instagram Story');
+    topicMapsIndex.set(11, 'Ide Skrip Video Untuk Promosi Produk di Instagram Reels');
+    topicMapsIndex.set(12, 'Ide Skrip Video Untuk Promosi Produk di TikTok');
+    topicMapsIndex.set(13, 'Ide Konten Email Marketing Campaigns');
+    topicMapsIndex.set(14, 'Ide Konten Whatsapp Marketing Campaigns');
+    topicMapsIndex.set(15, 'Ide Produk Untuk Dijual');
     return topicMapsIndex
 }
 
@@ -40,9 +40,11 @@ const placeholderIndex = async ()  => {
 
 const categoriesIndex = async ()  => {
     var catMapsIndex = new Map();
-    catMapsIndex.set(1, 'Copy Writing');
-    catMapsIndex.set(2, 'Content Idea');
-    catMapsIndex.set(3, 'Product Research');
+    catMapsIndex.set(1, 'Copywriting');
+    catMapsIndex.set(2, 'Ide Konten');
+    catMapsIndex.set(3, 'Konten Marketing');
+    catMapsIndex.set(4, 'Riset Produk');
+
     return catMapsIndex
 }
 

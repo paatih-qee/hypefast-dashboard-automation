@@ -24,10 +24,10 @@ constructor(page) {
     this.banner_slide_second_dot = '[data-testid="landing__dot__banner_1"]';
     this.banner_slide_third_dot = '[data-testid="landing__dot__banner_2"]';
     // -- Banner Selling Idea Tools
-    this.search_selling_idea_banner_title = '[data-testid="landing-banner__text__selling-ideas__title"]';
-    this.search_selling_idea_banner_content = '[data-testid="landing-banner__text__selling-ideas__content"]';
-    this.search_selling_idea_banner_image = '[data-testid="landing-banner__image__selling-ideas"]';
-    this.search_selling_idea_banner_btn = '[data-testid="landing-banner__button__selling-ideas"]';
+    this.search_selling_idea_banner_title = '[data-testid="landing-banner__text__selling-ideas__title"]:visible';
+    this.search_selling_idea_banner_content = '[data-testid="landing-banner__text__selling-ideas__content"]:visible';
+    this.search_selling_idea_banner_image = '[data-testid="landing-banner__image__selling-ideas"]:visible';
+    this.search_selling_idea_banner_btn = '[data-testid="landing-banner__button__selling-ideas"]:visible';
     // Body - Feature list
     this.pelajari_lebih_lanjut_btn = '[data-testid="landing_section-banner__button__learn-more"]';
     this.manajemen_promosi_txt_link = '[data-testid="landing__text-link__management-promotion"]';
@@ -72,10 +72,11 @@ async verifyNotOnTheLandingPage() {
     await expect(this.page.locator(this.daftar_sekarang_btn+">> nth=0")).not.toBeVisible();
 }
 
-async goToHomePage() {
+async goToHomePage(login='') {
     await this.checkMobileView();
     await this.page.click(this.home_txt_link);
-    await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']);
+    await this.page.waitForTimeout(1000);
+    await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']+login);
 }
 
 async validateRedirectToLandingpageWIthLoginSession() {
@@ -209,6 +210,7 @@ async goToHelpCenterPage() {
 }
 
 async checkMobileView() {
+    await this.page.waitForTimeout(1000);
     const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
     if (mobileview) {
         await this.page.click(this.hamburger_menu);
@@ -246,14 +248,17 @@ async goToSellingIdeasPageFromHeader() {
 }
 
 async goToSellingIdeasPageFromBanner() {
-    const title = 'Sering buntu pas nyari ide jualan kamu?';
-    const content = 'Jangan khawatir, Melaka hadir untuk memberikan solusi dengan memberikan rekomendasi yang tepat dan terpercaya untuk meningkatkan kemajuan bisnis Anda';
+    const title = 'Sering buntu pas nyari ide jualan Kamu?';
+    const content = 'Jangan khawatir, Melaka hadir untuk memberikan solusi dengan memberikan rekomendasi yang tepat dan terpercaya untuk meningkatkan kemajuan bisnis Kamu.';
+
+    await this.page.waitForSelector(this.banner_slide_first_dot);
+    await this.page.click(this.banner_slide_first_dot)
     await this.page.waitForSelector(this.search_selling_idea_banner_title);
-    await expect(this.page.locator(this.search_selling_idea_banner_title)).toHaveText(title);
-    await expect(this.page.locator(this.search_selling_idea_banner_content)).toHaveText(content);
-    await expect(this.page.locator(this.search_selling_idea_banner_image)).toBeVisible();
-    await expect(this.page.locator(this.search_selling_idea_banner_btn)).toBeEnabled();
-    await this.page.click(this.search_selling_idea_banner_btn);
+    await expect(this.page.locator(this.search_selling_idea_banner_title).nth(1)).toHaveText(title);
+    await expect(this.page.locator(this.search_selling_idea_banner_content).nth(1)).toHaveText(content);
+    await expect(this.page.locator(this.search_selling_idea_banner_image).nth(1)).toBeVisible();
+    await expect(this.page.locator(this.search_selling_idea_banner_btn).nth(1)).toBeEnabled();
+    await this.page.click(this.search_selling_idea_banner_btn + ">> nth=1");
     await expect(this.page).toHaveURL(/.*\/selling-ideas/);
 }
 }

@@ -395,6 +395,94 @@ async validateIkhtisarHavePromotionOrder(...metrics) {
     }
 }
 
+async validateIkhtisarHavePromotionOrderFromTokopedia(...metrics) {
+    for (let i = 0; i < metrics.length; i++) {
+        switch (metrics[i].toLowerCase()) {
+            case 'pengeluaran promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST_TOKOPEDIA']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
+                break;
+            case 'penghasilan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME_TOKOPEDIA']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
+                break;
+            case 'jumlah pembeli dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=2")).toHaveText('Jumlah Pembeli Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_BUYER_TOKOPEDIA']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).not.toHaveText('-');
+                break;
+            case 'jumlah pesanan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=3")).toHaveText('Jumlah Pesanan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_ORDER_TOKOPEDIA']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).not.toHaveText('-');
+                break;
+            case 'jumlah pesanan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=4")).toHaveText('Jumlah Pesanan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_ORDER_TOKOPEDIA']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).not.toHaveText('-');
+                break;
+            case 'jumlah pembeli total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=5")).toHaveText('Jumlah Pembeli Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_BUYER_TOKOPEDIA']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).not.toHaveText('-');
+                break;
+            case 'penghasilan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=6")).toHaveText('Penghasilan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_INCOME_TOKOPEDIA']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).not.toHaveText('-');
+                break;
+            default:
+                throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
+        }
+    }
+}
+
+ async validateIkhtisarHavePromotionOrderFromTiktok(...metrics) {
+     for (let i = 0; i < metrics.length; i++) {
+         switch (metrics[i].toLowerCase()) {
+             case 'pengeluaran promosi':
+                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
+                 break;
+             case 'penghasilan dari promosi':
+                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
+                 break;
+             case 'jumlah pembeli dari promosi':
+                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=2")).toHaveText('Jumlah Pembeli Dari Promosi');
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_BUYER_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).not.toHaveText('-');
+                 break;
+             case 'jumlah pesanan dari promosi':
+                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=3")).toHaveText('Jumlah Pesanan Dari Promosi');
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_ORDER_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).not.toHaveText('-');
+                 break;
+             case 'jumlah pesanan total':
+                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=4")).toHaveText('Jumlah Pesanan Total');
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_ORDER_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).not.toHaveText('-');
+                 break;
+             case 'jumlah pembeli total':
+                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=5")).toHaveText('Jumlah Pembeli Total');
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_BUYER_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).not.toHaveText('-');
+                 break;
+             case 'penghasilan total':
+                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=6")).toHaveText('Penghasilan Total');
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_INCOME_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).not.toHaveText('-');
+                 break;
+             default:
+                 throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
+         }
+     }
+}
+
 async validateIkhtisarNoPromotionOrderOrUnconnected(...metrics) {
     for (let i = 0; i < metrics.length; i++) {
         switch (metrics[i].toLowerCase()) {
@@ -891,6 +979,7 @@ async goToSellingIdeasMenu() {
     await this.checkMobileView();
     // Go to promosi saya
     await this.page.click(this.selling_idea_menu);
+    return await this.page.context().waitForEvent('page');
 }
 
 }
