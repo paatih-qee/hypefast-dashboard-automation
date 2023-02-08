@@ -25,8 +25,10 @@ test.skip('Success Adding TikTok Shop Connection ( tags: @melaka-jobs)', async (
     await mpConnectionPage.verifyAddTiktokSuccess();
 });
 
-test.skip('Failed Adding Tiktok Connection due to Tiktok already connected ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=> {
-    const account = {email: 'akuna@mail.com', password: 'Testingdev123!'};
+// Skipped, due to login to Tiktok Seller on Chrome Incognito for automation, always get captcha,
+// So can't continue for case of adding already Tiktok connection to Melaka before
+test.skip('Failed Adding Tiktok Connection due to Tiktok already connected ( tags: @melaka-jobs)', async ({page})=> {
+    const account = {email: 'no_shop_verified@mail.com', password: 'Testingdev123!'};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
@@ -35,7 +37,5 @@ test.skip('Failed Adding Tiktok Connection due to Tiktok already connected ( tag
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.addTiktokConnection('connected');
-
-    // validate still on Koneksikan toko online pop up
     await mpConnectionPage.verifyFirstDisplayAddConnectionPopup();
 });
