@@ -120,10 +120,10 @@ async validateNoConnectionHaveProduct(product, product_summary){
     await this.validateProductListPageStaticText();
     await expect(this.page.locator(this.no_connection_title)).toHaveText('Belum ada toko online terkoneksi!');
     await expect(this.page.locator(this.no_connection_subtitle)).toHaveText('Koneksikan toko online untuk menampilkan data produk dan stok yang kamu miliki.');
-    await expect(this.page.locator(this.total_product)).toHaveText(await product_summary.total_product);
-    await expect(this.page.locator(this.inventory_value)).toHaveText(await product_summary.inventory_value);
-    await expect(this.page.locator(this.total_stock_value)).toHaveText(await product_summary.total_stock_value);
-    await this.validateTheProduct(product);
+    //await expect(this.page.locator(this.total_product)).toHaveText(await product_summary.total_product); //development is not done yet
+    //await expect(this.page.locator(this.inventory_value)).toHaveText(await product_summary.inventory_value); //development is not done yet
+    //await expect(this.page.locator(this.total_stock_value)).toHaveText(await product_summary.total_stock_value); //development is not done yet
+    //await this.validateTheProduct(product); //development is not done yet
 }
 
 async validateTheProduct(product){

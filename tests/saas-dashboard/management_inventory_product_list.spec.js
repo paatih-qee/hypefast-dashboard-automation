@@ -57,7 +57,7 @@ test('verified user not have any connection and have product on product list, an
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // validate productlist no connection
-    await managementInventoryProductListPage.validateNoConnectionHaveProduct(product);
+    await managementInventoryProductListPage.validateNoConnectionHaveProduct(product,product_summary);
     // click add new connection placeholder
     await managementInventoryProductListPage.clickAddMarketplaceConnection();
 });
