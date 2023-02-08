@@ -288,6 +288,33 @@ test.skip('Filter main dashboard by diskon promotion type, tiktok case ( tags: @
     await homePage.verifyDefaultGrafikMainDashboard();
 });
 
+test.skip('Verify value of metrics with expired connected Tiktok that has transaction order data ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Filter based on shopee online shop
+    await homePage.filterBasedOnOnlineShop('Tiktok');
+    // Filter based on semua promotion type
+    await homePage.filterBasedOnPromotionType('Semua');
+    // Add metrics
+    await homePage.addIkhtisarMetrics('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    // Filter date by current date - 15 until current date
+    await homePage.filterBasedOnDatePeriodAndVerifyPeriodDate(0, 15);
+    await homePage.clickTerapkanButton();
+    // Should be no order in Ikhtisar since the default date should be from current date - 15 until current date (order promotion is created before that current range 15 days)
+    await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    await homePage.verifyDefaultGrafikMainDashboard();
+    // Filter date that has promotion order
+    await homePage.inputStartEndDateHaveOrder();
+    // Click apply button
+    await homePage.clickTerapkanButton();
+    // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
+    await homePage.validateIkhtisarHavePromotionOrderFromTiktokExpired('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    await homePage.verifyDefaultGrafikMainDashboard();
+});
+
 test('Filter main dashboard by discount promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
