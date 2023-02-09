@@ -209,7 +209,7 @@ async verifyListMarketplaceConnected(...marketplaces){
         await expect(this.page.locator(this.marketplace_connection_list_url_slug).nth(index)).toHaveText(await marketplaces[i].url);
         await expect(this.page.locator(this.marketplace_connection_list_copy_icon).nth(index)).toBeEnabled();
         await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
-        await expect(this.page.locator(this.marketplace_connection_list_delete).nth(index)).toBeEnabled();
+        await expect(this.page.locator(`//*[text()='${marketplaces[i].name}']` + this.marketplace_connection_list_action)).toBeVisible();
 
         // Commented until Tiktok is released
         // await expect(this.page.locator(this.marketplace_connection_list_action).nth(index)).toBeEnabled();
