@@ -160,7 +160,7 @@ async clickEditProfileMenu() {
 }
 
 async clickKoneksiTokoOnlineMenu() {
-    var flag = parseInt(process.env['MARKETPLACE_CONNECTION_FLAG']);
+    var flag = process.env['MARKETPLACE_CONNECTION_FLAG'];
 
     if (flag === 'TRUE'){
         // Click koneksi toko online menu
