@@ -21,12 +21,11 @@ constructor(page) {
     this.daftar_produk_submenu = '[data-testid="home__submenu__product-list"]:visible';
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
-    this.infografis_pembeli_menu = '[data-testid="home__menu__demographics"]:visible';
-    this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible';
-    this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible';
-    this.my_order_menu = '[data-testid="home__menu__order"]:visible';
-    this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible';
-    this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible';
+    this.infografis_pembeli_menu = '[data-testid="home__menu__demographics"]:visible'
+    this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
+    this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
+    this.my_order_menu = '[data-testid="home__menu__order"]:visible'
+    this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -161,8 +160,17 @@ async clickEditProfileMenu() {
 }
 
 async clickKoneksiTokoOnlineMenu() {
-    // Click koneksi toko online menu
-    await this.page.click(this.koneksi_toko_online_menu);
+    var flag = parseInt(process.env['MARKETPLACE_CONNECTION_FLAG']);
+
+    if (flag === 'TRUE'){
+        // Click koneksi toko online menu
+        await this.page.waitForSelector(this.koneksi_toko_online_menu);
+        await this.page.click(this.koneksi_toko_online_menu);
+    } else {
+        // Click akunku menu
+        await this.page.click(this.akunku_menu);
+        await this.page.click(this.koneksi_toko_online_from_akunku_menu);
+    }
 }
 
 async clickGoToLandingPage() {
