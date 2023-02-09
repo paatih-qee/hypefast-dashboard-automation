@@ -17,7 +17,7 @@ Close mission after user already completed onboarding mission
     THEN user logout from melaka
     WHEN user login as the same user
     AND user navigates to the "Beranda" page
-    AND user should see the onboarding mission section
-    AND user clicks "Selesaikan Misi" button
+    THEN user should see the onboarding mission section
+    WHEN user clicks "Selesaikan Misi" button
     THEN onboarding mission section should disappear
 
