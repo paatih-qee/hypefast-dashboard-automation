@@ -77,7 +77,8 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     const category = 'Ide Konten'
     const category2 = 'Ide Konten'
     const category3 = 'Riset Produk'
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const user = process.env['SELLING_IDEA_USERNAME'];
+    const account = {email:user, password:'Testingdev123!'};
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

@@ -112,11 +112,8 @@ async goToRegisterPage() {
 }
 
 async goToRegisterPageFromBanner() {
-    if ( this.env === 'STAGING'){
-        await this.page.click(this.banner_slide_second_dot);
-    } else {
-        await this.page.click(this.banner_slide_first_dot);
-    }
+    await this.page.waitForSelector(this.banner_slide_second_dot);
+    await this.page.click(this.banner_slide_second_dot);
     await this.page.click(this.daftar_sekarang_banner_btn+">> nth=1");
     await this.page.waitForTimeout(5000);
     await expect(this.page).toHaveURL(/.*\/register/);
