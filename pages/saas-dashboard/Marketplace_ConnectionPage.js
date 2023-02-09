@@ -91,6 +91,7 @@ async verifyMarketplaceConnectionPage(){
     await expect(this.page.locator(this.marketplace_connection_title)).toHaveText('Koneksi Toko Online');
     await expect(this.page.locator(this.marketplace_connection_subtitle)).toHaveText('Toko online yang telah terkoneksi akan tampil disini.');
     await expect(this.page.locator(this.add_new_marketplace_button)).toBeVisible();
+    await expect(this.page).toHaveURL(/.*\/marketplace-connections/);
 }
 
 async verifyMarketplaceConnectionListHeader(){
