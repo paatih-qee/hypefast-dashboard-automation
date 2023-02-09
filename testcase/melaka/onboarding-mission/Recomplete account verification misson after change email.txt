@@ -1,0 +1,30 @@
+Recomplete account verification misson after change email
+
+    //SAAS-2805
+    Precondition :
+    GIVEN existing verified user that has at least 1 marketplace connection
+    OR Complete add marketplace connection mission
+    /Users/hypefast/hypefast-dashboard-automation/testcase/melaka/onboarding-mission/Complete account verification mission.txt
+
+    Scenario : Recomplete account verification misson after change email
+    GIVEN user already completed onboarding mission
+    AND user navigates to the "Beranda" page
+    AND user should see the onboarding mission section
+    AND user should see account verification mission is completed
+    AND user should see add marketplace connection mission is completed
+    WHEN user change email
+    AND user received email account verification from melaka
+    THEN user's status should become "unverified"
+    WHEN user navigates to the "Beranda" page
+    THEN user should see the onboarding mission section
+    AND user should see account verification mission is incompleted
+    AND user should see add marketplace connection mission is completed
+    WHEN user goes to their email
+    AND user verifies their melaka account
+    AND verification is successful
+    AND user back to beranda page
+    THEN user should see account verification mission is completed
+    AND user should see the message "Selamat kamu sudah menyelesaikan misi, klik misi selesai untuk menutup misi!"
+    AND user should see a button labeled "Selesaikan Misi"
+
+

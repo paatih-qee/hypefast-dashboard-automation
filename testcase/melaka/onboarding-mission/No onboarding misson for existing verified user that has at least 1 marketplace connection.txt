@@ -1,0 +1,12 @@
+No onboarding misson for existing verified user that has at least 1 marketplace connection
+
+    //SAAS-2805
+    Precondition :
+    GIVEN existing verified user that has at least 1 marketplace connection
+    OR No onboarding misson for existing verified user that has at least 1 marketplace connection test scenario
+    /Users/hypefast/hypefast-dashboard-automation/testcase/melaka/onboarding-mission/No onboarding misson for existing verified user that has at least 1 marketplace connection.txt
+
+    Scenario : No onboarding misson for existing verified user that has at least 1 marketplace connection
+    GIVEN user login to melaka dashboard
+    WHEN user navigates to the "Beranda" page
+    THEN user will NOT see the onboarding mission section
