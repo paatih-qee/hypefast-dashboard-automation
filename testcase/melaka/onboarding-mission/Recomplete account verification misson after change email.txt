@@ -6,7 +6,6 @@ Recomplete account verification misson after change email
     OR Complete add marketplace connection mission
     /Users/hypefast/hypefast-dashboard-automation/testcase/melaka/onboarding-mission/Complete account verification mission.txt
 
-
     Scenario : Recomplete account verification misson after change email
     GIVEN user already completed onboarding mission
     AND user navigates to the "Beranda" page

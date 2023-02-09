@@ -6,7 +6,6 @@ Close mission after user already completed onboarding mission
     OR Complete account verification mission test scenario
     /Users/hypefast/hypefast-dashboard-automation/testcase/melaka/onboarding-mission/Complete account verification mission.txt
 
-
     Scenario : Close mission after user already completed onboarding mission
     GIVEN user has completed the onboarding mission
     WHEN user navigates to the "Beranda" page
