@@ -34,9 +34,9 @@ constructor(page) {
     this.marketplace_connection_list_url_slug = '[data-testid="marketplace-connection-list__text__shop-url-slug"]:visible';
     this.marketplace_connection_list_copy_icon = '[data-testid="marketplace-connection-list__icon__copy-icon"]:visible';
     this.marketplace_connection_list_status = '[data-testid="marketplace-connection-list__text__state"]:visible';
-    this.marketplace_connection_list_delete = '[data-testid="marketplace-connection-list__button__delete-action"] svg:visible';
-    this.marketplace_connection_list_action = '[data-testid="marketplace-connection-list__text__action"]:visible';
-    this.marketplace_connection_list_reconnect = '[data-testid="marketplace-connection-list__text__reconnect"]:visible';
+    this.marketplace_connection_list_action = '/ancestor::*[contains(@data-testid,"marketplace-connection-list")]/following-sibling::*[contains(@data-testid,"action")]';
+    this.marketplace_connection_list_delete = '//*[@data-testid="marketplace-connection-list__button__delete-action"]/descendant::*[text()="Hapus"]';
+    this.marketplace_connection_list_reconnect = '//*[@data-testid="marketplace-connection-list__button__delete-action"]/descendant::*[text()="Koneksi Ulang"]';
     this.marketplace_connection_list_warning_icon = '[data-testid="marketplace-connection-list__icon__warning-icon]:visible';
     // popup koneksikan toko online
     this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
@@ -620,8 +620,8 @@ async validateDeleteFailedActivePromotion(marketplace){
     await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
     await expect(this.page.locator(this.marketplace_connection_list_delete).nth(index)).toBeEnabled();
 }
-
-async connectionDeletion(marketplace, action, ...connection_state){
+z
+async connectionDeletion(marketplace, action, ...connection_state) {
     let marketplace_list = await this.getMarketplaceList();
     let total_list = marketplace_list.length;
     let total_connected = (total_list).toString();
@@ -630,22 +630,19 @@ async connectionDeletion(marketplace, action, ...connection_state){
     await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
     await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi');
 
-    let index = marketplace_list.indexOf(await marketplace.name);
-    // await this.page.click(this.marketplace_connection_list_action+" >> nth="+index); Commented until TikTok Shop is released on staging
-    await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
+    // Click button of Aksi then Hapus
+    await this.page.click(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action);
+    await this.page.click(this.marketplace_connection_list_delete);
     await this.validatePopUpDelete();
 
     // Tiktok show same pop up deletion with Tokopedia and Shopee, if Tiktok account is expired
     if (action.toLowerCase() === 'batalkan') {
-        // Validate batalkan button
+        // Validate Batalkan button is work then should validate Daftar Toko Online Page is visible
         await this.page.click(this.popup_delete_connection_cancel_button);
         await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
 
-        // Validate X (close) button
-        await this.page.click(this.marketplace_connection_list_delete+" >> nth="+index);
-        await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled()
-        await this.page.click(this.popup_delete_connection_close_icon);
-        await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+        // Validate on Daftar Toko Online page, certain Marketplace's Aksi button should be visible
+        await expect(this.page.locator(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action)).toBeVisible();
     } else if (action.toLowerCase() === 'hapus') {
         await this.page.click(this.popup_delete_connection_hapus_button);
     } else {
