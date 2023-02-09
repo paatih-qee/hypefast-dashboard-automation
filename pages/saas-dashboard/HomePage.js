@@ -26,6 +26,7 @@ constructor(page) {
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
     this.my_order_menu = '[data-testid="home__menu__order"]:visible'
     this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
+    this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -35,6 +36,21 @@ constructor(page) {
     // -- Laporan page filter -- //
     this.laporan_title = '[data-testid="main-dashboard__text__title"]';
     this.laporan_subtitle = '[data-testid="main-dashboard__text__subtitle"]';
+    // -- Onboarding Mission -- //
+    this.welcome_title = '[data-testid="mission__text__welcome"]';
+    this.mission_title = '[data-testid="mission__text__title"]';
+    this.icon_mission_verification = '[data-testid="mission__icon__verification-incomplete"]';
+    this.icon_mission_connection = '[data-testid="mission__icon__connection-incomplete"]';
+    this.icon_complete_verification = '[data-testid="mission__icon__verification-complete"]';
+    this.icon_complete_connection = '[data-testid="mission__icon__connection-complete"]';
+    this.mission_verification_title = '[data-testid="mission__text__verification__title"]';
+    this.mission_verification_desc = '[data-testid="mission__text__verification__desc"]';
+    this.mission_verification_button = '[data-testid="mission__button__verification"]';
+    this.mission_connection_title = '[data-testid="mission__text__connection__title"]';
+    this.mission_connection_desc = '[data-testid="mission__text__connection__desc"]';
+    this.mission_connection_button = '[data-testid="mission__button__connection"]';
+    this.finish_mission_text = '[data-testid="mission__text__finish-mission"]';
+    this.finish_mission_button= '[data-testid="mission__button__finish-mission"]';
     // filter
     this.filter_button_mobile = '[data-testid="main-dashboard__button__filter"]';
     this.toko_online_dropdown = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span';
