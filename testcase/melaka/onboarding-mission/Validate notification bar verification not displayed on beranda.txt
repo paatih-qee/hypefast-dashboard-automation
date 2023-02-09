@@ -7,6 +7,6 @@ Validate notification bar verification not displayed on beranda
 
     Scenario : Validate notification bar verification not displayed on beranda
     GIVEN user login to melaka dashboard
-    WHEN user go to beranda page
+    WHEN user navigates to the "Beranda" page
     THEN user will not see notification bar verification
-    AND user will see the onboarding mission section
+    AND user should see the onboarding mission section

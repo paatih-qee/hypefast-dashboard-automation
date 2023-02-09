@@ -6,8 +6,8 @@ View onboarding mission when user unverified and has no connection
 
     Scenario : View onboarding mission when user unverified and has no connection
     GIVEN user login to melaka dashboard
-    WHEN user go to beranda page
-    THEN user will see the onboarding mission section
+    WHEN user navigates to the "Beranda" page
+    THEN user should see the onboarding mission section
     AND user should see the section title "Selamat Datang!"
     AND user should see the section description "Lakukan 2 misi ini untuk memaksimalkan pengalamanmu di Melaka:"
     AND user should see account verification mission is not completed yet

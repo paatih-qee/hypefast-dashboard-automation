@@ -6,8 +6,8 @@ Go to marketplace connection from onboarding mission
 
     Scenario : Go to marketplace connection from onboarding mission
     GIVEN user login to melaka dashboard
-    AND user go to beranda page
-    AND user will see the onboarding mission section
+    AND user navigates to the "Beranda" page
+    AND user should see the onboarding mission section
     AND user should see account verification mission is completed
     WHEN user click "Koneksikan Sekarang" button on add marketplace connection mission
     THEN user will be redirected to Koneksi Toko Online Page

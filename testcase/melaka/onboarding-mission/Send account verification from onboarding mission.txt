@@ -8,8 +8,8 @@ Send account verification from onboarding mission
 
     Scenario : Send account verification from onboarding mission
     GIVEN user login to melaka dashboard
-    AND user go to beranda page
-    AND user will see the onboarding mission section
+    AND user navigates to the "Beranda" page
+    AND user should see the onboarding mission section
     WHEN user click "Kirim Link Verifikasi" button on account verification mission
     THEN snackbar to inform that an email has been sent will be appear
     AND snackbar description is "Link verifikasi sudah terkirim! Harap cek email untuk melakukan verifikasi."

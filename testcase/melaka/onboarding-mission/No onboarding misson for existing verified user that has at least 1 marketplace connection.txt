@@ -9,5 +9,5 @@ No onboarding misson for existing verified user that has at least 1 marketplace 
 
     Scenario : No onboarding misson for existing verified user that has at least 1 marketplace connection
     GIVEN user login to melaka dashboard
-    WHEN user go to beranda page
+    WHEN user navigates to the "Beranda" page
     THEN user will NOT see the onboarding mission section
