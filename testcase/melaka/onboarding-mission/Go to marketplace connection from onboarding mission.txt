@@ -10,4 +10,4 @@ Go to marketplace connection from onboarding mission
     AND user should see the onboarding mission section
     AND user should see account verification mission is completed
     WHEN user click "Koneksikan Sekarang" button on add marketplace connection mission
-    THEN user will be redirected to Koneksi Toko Online Page
+    THEN user will be redirected to "Koneksi Toko Online" Page
