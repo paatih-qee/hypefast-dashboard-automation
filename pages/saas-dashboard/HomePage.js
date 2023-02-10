@@ -51,6 +51,7 @@ constructor(page) {
     this.mission_connection_button = '[data-testid="mission__button__connection"]';
     this.finish_mission_text = '[data-testid="mission__text__finish-mission"]';
     this.finish_mission_button= '[data-testid="mission__button__finish-mission"]';
+    this.success_sent_verification_link_snackbar = '[data-testid="home__snackbar__link-sent"]';
     // filter
     this.filter_button_mobile = '[data-testid="main-dashboard__button__filter"]';
     this.toko_online_dropdown = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span';
@@ -1047,6 +1048,101 @@ async goToSellingIdeasMenu() {
     // Go to promosi saya
     await this.page.click(this.selling_idea_menu);
     return await this.page.context().waitForEvent('page');
+}
+
+async validateVerificationMission(status){
+    await this.page.waitForSelector(this.welcome_title);
+    await expect(this.page.locator(this.welcome_title)).toHaveText('Selamat Datang!');
+    await expect(this.page.locator(this.mission_title)).toHaveText('Lakukan 2 misi ini untuk memaksimalkan pengalamanmu di Melaka:');
+    await expect(this.page.locator(this.mission_verification_title)).toHaveText('Verifikasi Akunmu');
+    await expect(this.page.locator(this.mission_verification_desc)).toHaveText('Akun sudah terverifikasi');
+
+    if (status === 'complete'){
+        await expect(this.page.locator(this.icon_complete_verification)).toBeVisible();
+        await expect(this.page.locator(this.icon_mission_verification)).not.toBeVisible();
+        await expect(this.page.locator(this.mission_verification_button)).toHaveText('Misi Selesai');
+        await expect(this.page.locator(this.mission_verification_button)).toBeDisabled();
+    } else if (status === 'incomplete'){
+        await expect(this.page.locator(this.icon_complete_verification)).not.toBeVisible();
+        await expect(this.page.locator(this.icon_mission_verification)).toBeVisible();
+        await expect(this.page.locator(this.mission_verification_button)).toHaveText('Kirim Link Verifikasi');
+        await expect(this.page.locator(this.mission_verification_button)).toBeEnabled();
+    } else {
+        console.error('only two option for verification status, complete or incomplete');
+    }
+}
+
+async validateConnectionMission(status){
+    await this.page.waitForSelector(this.welcome_title);
+    await expect(this.page.locator(this.welcome_title)).toHaveText('Selamat Datang!');
+    await expect(this.page.locator(this.mission_title)).toHaveText('Lakukan 2 misi ini untuk memaksimalkan pengalamanmu di Melaka:');
+    await expect(this.page.locator(this.mission_connection_title)).toHaveText('Koneksikan Toko Online-mu');
+    await expect(this.page.locator(this.mission_connection_desc)).toHaveText('Yay, kamu sudah berhasil mengkoneksikan toko online-mu!');
+
+    if (status === 'complete'){
+        await expect(this.page.locator(this.icon_complete_connection)).toBeVisible();
+        await expect(this.page.locator(this.icon_mission_connection)).not.toBeVisible();
+        await expect(this.page.locator(this.mission_connection_button)).toHaveText('Misi Selesai');
+        await expect(this.page.locator(this.mission_connection_button)).toBeDisabled();
+    } else if (status === 'incomplete'){
+        await expect(this.page.locator(this.icon_complete_connection)).not.toBeVisible();
+        await expect(this.page.locator(this.icon_mission_connection)).toBeVisible();
+        await expect(this.page.locator(this.mission_connection_button)).toHaveText('Perlu Verifikasi Akun');
+        await expect(this.page.locator(this.mission_connection_button)).toBeEnabled();
+    } else {
+        console.error('only two option for verification status, complete or incomplete');
+    }
+}
+
+async clickSendLinkVerification(){
+    await this.page.click(this.mission_verification_button);
+}
+
+async clickConnectionMarketplaceNow(){
+    await this.page.click(this.mission_connection_button);
+}
+
+async validateFinishMission(){
+    const message = 'Selamat kamu sudah menyelesaikan misi, klik misi selesai untuk menutup misi!'
+
+    await expect(this.page.locator(this.finish_mission_text)).toHaveText(message);
+    await expect(this.page.locator(this.finish_mission_button)).toHaveText('Selesaikan Misi');
+    await expect(this.page.locator(this.finish_mission_button)).toBeEnabled();
+}
+
+async validateUnfinishMission(){
+    await expect(this.page.locator(this.finish_mission_text)).not.toBeVisible();
+    await expect(this.page.locator(this.finish_mission_button)).not.toBeVisible();
+}
+
+async closeMission(){
+    await this.page.click(this.finish_mission_button);
+}
+
+async validateNoMissionSection(){
+    await expect(this.page.locator(this.welcome_title)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_title)).not.toBeVisible();
+    await expect(this.page.locator(this.icon_complete_verification)).not.toBeVisible();
+    await expect(this.page.locator(this.icon_mission_verification)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_verification_title)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_verification_desc)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_verification_button)).not.toBeVisible();
+    await expect(this.page.locator(this.icon_complete_connection)).not.toBeVisible();
+    await expect(this.page.locator(this.icon_mission_connection)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_connection_title)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_connection_desc)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_connection_button)).not.toBeVisible();
+    await expect(this.page.locator(this.finish_mission_text)).not.toBeVisible();
+    await expect(this.page.locator(this.finish_mission_button)).not.toBeVisible();
+}
+
+async verifyNotificationBarEmailVerificationNotDisplayed() {
+    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar)).not.toBeVisible();
+}
+
+async validateSnackbarEmailVerificationSent() {
+    await this.page.waitForSelector(this.success_sent_verification_link_snackbar);
+    await expect(this.page.locator(this.success_sent_verification_link_snackbar )).toHaveText(message);
 }
 
 }
