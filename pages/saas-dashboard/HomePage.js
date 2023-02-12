@@ -26,6 +26,7 @@ constructor(page) {
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
     this.my_order_menu = '[data-testid="home__menu__order"]:visible'
     this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
+    this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -35,6 +36,22 @@ constructor(page) {
     // -- Laporan page filter -- //
     this.laporan_title = '[data-testid="main-dashboard__text__title"]';
     this.laporan_subtitle = '[data-testid="main-dashboard__text__subtitle"]';
+    // -- Onboarding Mission -- //
+    this.welcome_title = '[data-testid="mission__text__welcome"]';
+    this.mission_title = '[data-testid="mission__text__title"]';
+    this.icon_mission_verification = '[data-testid="mission__icon__verification-incomplete"]';
+    this.icon_mission_connection = '[data-testid="mission__icon__connection-incomplete"]';
+    this.icon_complete_verification = '[data-testid="mission__icon__verification-complete"]';
+    this.icon_complete_connection = '[data-testid="mission__icon__connection-complete"]';
+    this.mission_verification_title = '[data-testid="mission__text__verification__title"]';
+    this.mission_verification_desc = '[data-testid="mission__text__verification__desc"]';
+    this.mission_verification_button = '[data-testid="mission__button__verification"]';
+    this.mission_connection_title = '[data-testid="mission__text__connection__title"]';
+    this.mission_connection_desc = '[data-testid="mission__text__connection__desc"]';
+    this.mission_connection_button = '[data-testid="mission__button__connection"]';
+    this.finish_mission_text = '[data-testid="mission__text__finish-mission"]';
+    this.finish_mission_button= '[data-testid="mission__button__finish-mission"]';
+    this.success_sent_verification_link_snackbar = '[data-testid="home__snackbar__link-sent"]';
     // filter
     this.filter_button_mobile = '[data-testid="main-dashboard__button__filter"]';
     this.toko_online_dropdown = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span';
@@ -160,10 +177,17 @@ async clickEditProfileMenu() {
 }
 
 async clickKoneksiTokoOnlineMenu() {
-    // Click akunku menu
-    await this.page.click(this.akunku_menu);
-    // Click koneksi toko online menu
-    await this.page.click(this.koneksi_toko_online_from_akunku_menu);
+    var flag = process.env['MARKETPLACE_CONNECTION_FLAG'];
+
+    if (flag === 'TRUE'){
+        // Click koneksi toko online menu
+        await this.page.waitForSelector(this.koneksi_toko_online_menu);
+        await this.page.click(this.koneksi_toko_online_menu);
+    } else {
+        // Click akunku menu
+        await this.page.click(this.akunku_menu);
+        await this.page.click(this.koneksi_toko_online_from_akunku_menu);
+    }
 }
 
 async clickGoToLandingPage() {
@@ -444,43 +468,87 @@ async validateIkhtisarHavePromotionOrderFromTokopedia(...metrics) {
          switch (metrics[i].toLowerCase()) {
              case 'pengeluaran promosi':
                  await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
-                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST_TIKTOK']);
                  await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
                  break;
              case 'penghasilan dari promosi':
                  await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
-                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME_TIKTOK']);
                  await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
                  break;
              case 'jumlah pembeli dari promosi':
                  await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=2")).toHaveText('Jumlah Pembeli Dari Promosi');
-                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_BUYER_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_BUYER_TIKTOK']);
                  await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).not.toHaveText('-');
                  break;
              case 'jumlah pesanan dari promosi':
                  await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=3")).toHaveText('Jumlah Pesanan Dari Promosi');
-                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_ORDER_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_ORDER_TIKTOK']);
                  await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).not.toHaveText('-');
                  break;
              case 'jumlah pesanan total':
                  await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=4")).toHaveText('Jumlah Pesanan Total');
-                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_ORDER_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_ORDER_TIKTOK']);
                  await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).not.toHaveText('-');
                  break;
              case 'jumlah pembeli total':
                  await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=5")).toHaveText('Jumlah Pembeli Total');
-                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_BUYER_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_BUYER_TIKTOK']);
                  await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).not.toHaveText('-');
                  break;
              case 'penghasilan total':
                  await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=6")).toHaveText('Penghasilan Total');
-                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_INCOME_TOKOPEDIA']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_INCOME_TIKTOK']);
                  await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).not.toHaveText('-');
                  break;
              default:
                  throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
          }
      }
+}
+
+async validateIkhtisarHavePromotionOrderFromTiktokExpired(...metrics) {
+    for (let i = 0; i < metrics.length; i++) {
+        switch (metrics[i].toLowerCase()) {
+            case 'pengeluaran promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
+                break;
+            case 'penghasilan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
+                break;
+            case 'jumlah pembeli dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=2")).toHaveText('Jumlah Pembeli Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_BUYER_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).not.toHaveText('-');
+                break;
+            case 'jumlah pesanan dari promosi':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=3")).toHaveText('Jumlah Pesanan Dari Promosi');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_ORDER_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).not.toHaveText('-');
+                break;
+            case 'jumlah pesanan total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=4")).toHaveText('Jumlah Pesanan Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_ORDER_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).not.toHaveText('-');
+                break;
+            case 'jumlah pembeli total':
+                await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=5")).toHaveText('Jumlah Pembeli Total');
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_BUYER_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).not.toHaveText('-');
+                break;
+            case 'penghasilan total':
+                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=6")).toHaveText('Penghasilan Total');
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_INCOME_TIKTOK']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).not.toHaveText('-');
+                 break;
+             default:
+                 throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
+         }
+    }
 }
 
 async validateIkhtisarNoPromotionOrderOrUnconnected(...metrics) {
@@ -980,6 +1048,101 @@ async goToSellingIdeasMenu() {
     // Go to promosi saya
     await this.page.click(this.selling_idea_menu);
     return await this.page.context().waitForEvent('page');
+}
+
+async validateVerificationMission(status){
+    await this.page.waitForSelector(this.welcome_title);
+    await expect(this.page.locator(this.welcome_title)).toHaveText('Selamat Datang!');
+    await expect(this.page.locator(this.mission_title)).toHaveText('Lakukan 2 misi ini untuk memaksimalkan pengalamanmu di Melaka:');
+    await expect(this.page.locator(this.mission_verification_title)).toHaveText('Verifikasi Akunmu');
+    await expect(this.page.locator(this.mission_verification_desc)).toHaveText('Akun sudah terverifikasi');
+
+    if (status === 'complete'){
+        await expect(this.page.locator(this.icon_complete_verification)).toBeVisible();
+        await expect(this.page.locator(this.icon_mission_verification)).not.toBeVisible();
+        await expect(this.page.locator(this.mission_verification_button)).toHaveText('Misi Selesai');
+        await expect(this.page.locator(this.mission_verification_button)).toBeDisabled();
+    } else if (status === 'incomplete'){
+        await expect(this.page.locator(this.icon_complete_verification)).not.toBeVisible();
+        await expect(this.page.locator(this.icon_mission_verification)).toBeVisible();
+        await expect(this.page.locator(this.mission_verification_button)).toHaveText('Kirim Link Verifikasi');
+        await expect(this.page.locator(this.mission_verification_button)).toBeEnabled();
+    } else {
+        console.error('only two option for verification status, complete or incomplete');
+    }
+}
+
+async validateConnectionMission(status){
+    await this.page.waitForSelector(this.welcome_title);
+    await expect(this.page.locator(this.welcome_title)).toHaveText('Selamat Datang!');
+    await expect(this.page.locator(this.mission_title)).toHaveText('Lakukan 2 misi ini untuk memaksimalkan pengalamanmu di Melaka:');
+    await expect(this.page.locator(this.mission_connection_title)).toHaveText('Koneksikan Toko Online-mu');
+    await expect(this.page.locator(this.mission_connection_desc)).toHaveText('Yay, kamu sudah berhasil mengkoneksikan toko online-mu!');
+
+    if (status === 'complete'){
+        await expect(this.page.locator(this.icon_complete_connection)).toBeVisible();
+        await expect(this.page.locator(this.icon_mission_connection)).not.toBeVisible();
+        await expect(this.page.locator(this.mission_connection_button)).toHaveText('Misi Selesai');
+        await expect(this.page.locator(this.mission_connection_button)).toBeDisabled();
+    } else if (status === 'incomplete'){
+        await expect(this.page.locator(this.icon_complete_connection)).not.toBeVisible();
+        await expect(this.page.locator(this.icon_mission_connection)).toBeVisible();
+        await expect(this.page.locator(this.mission_connection_button)).toHaveText('Perlu Verifikasi Akun');
+        await expect(this.page.locator(this.mission_connection_button)).toBeEnabled();
+    } else {
+        console.error('only two option for verification status, complete or incomplete');
+    }
+}
+
+async clickSendLinkVerification(){
+    await this.page.click(this.mission_verification_button);
+}
+
+async clickConnectionMarketplaceNow(){
+    await this.page.click(this.mission_connection_button);
+}
+
+async validateFinishMission(){
+    const message = 'Selamat kamu sudah menyelesaikan misi, klik misi selesai untuk menutup misi!'
+
+    await expect(this.page.locator(this.finish_mission_text)).toHaveText(message);
+    await expect(this.page.locator(this.finish_mission_button)).toHaveText('Selesaikan Misi');
+    await expect(this.page.locator(this.finish_mission_button)).toBeEnabled();
+}
+
+async validateUnfinishMission(){
+    await expect(this.page.locator(this.finish_mission_text)).not.toBeVisible();
+    await expect(this.page.locator(this.finish_mission_button)).not.toBeVisible();
+}
+
+async closeMission(){
+    await this.page.click(this.finish_mission_button);
+}
+
+async validateNoMissionSection(){
+    await expect(this.page.locator(this.welcome_title)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_title)).not.toBeVisible();
+    await expect(this.page.locator(this.icon_complete_verification)).not.toBeVisible();
+    await expect(this.page.locator(this.icon_mission_verification)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_verification_title)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_verification_desc)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_verification_button)).not.toBeVisible();
+    await expect(this.page.locator(this.icon_complete_connection)).not.toBeVisible();
+    await expect(this.page.locator(this.icon_mission_connection)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_connection_title)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_connection_desc)).not.toBeVisible();
+    await expect(this.page.locator(this.mission_connection_button)).not.toBeVisible();
+    await expect(this.page.locator(this.finish_mission_text)).not.toBeVisible();
+    await expect(this.page.locator(this.finish_mission_button)).not.toBeVisible();
+}
+
+async verifyNotificationBarEmailVerificationNotDisplayed() {
+    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar)).not.toBeVisible();
+}
+
+async validateSnackbarEmailVerificationSent() {
+    await this.page.waitForSelector(this.success_sent_verification_link_snackbar);
+    await expect(this.page.locator(this.success_sent_verification_link_snackbar )).toHaveText(message);
 }
 
 }

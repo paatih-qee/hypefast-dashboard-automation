@@ -1,0 +1,33 @@
+Recomplete add marketplace connection mission after disconnected to marketplaces
+
+    //SAAS-2805
+    Precondition :
+    GIVEN existing verified user that has at least 1 marketplace connection
+    OR Complete add marketplace connection mission
+    /Users/hypefast/hypefast-dashboard-automation/testcase/melaka/onboarding-mission/Complete account verification mission.txt
+
+    Scenario : Recomplete add marketplace connection mission after disconnected to marketplaces
+    GIVEN user already completed onboarding mission
+    AND user navigates to the "Beranda" page
+    AND user should see the onboarding mission section
+    AND user should see account verification mission is completed
+    AND user should see add marketplace connection mission is completed
+    WHEN user navigates to "Koneksi Toko Online" Page
+    AND user disconnects all marketplaces connection
+    AND user successfully disconnects all marketplaces
+    THEN all marketplaces disconnected from melaka account
+    WHEN user navigates to the "Beranda" page
+    THEN user should see the onboarding mission section
+    AND user should see account verification mission is completed
+    AND user should see add marketplace connection mission is incompleted
+    WHEN user click "Koneksikan Sekarang" button on add marketplace connection mission
+    THEN user will be redirected to "Koneksi Toko Online" Page
+    WHEN user add marketplace connection
+    AND user successfully connected to a marketplace
+    THEN user see snackbar that inform conection is successfull
+    WHEN user returns to the "Beranda" page
+    THEN user should see add marketplace connection mission is completed
+    AND user should see the message "Selamat kamu sudah menyelesaikan misi, klik misi selesai untuk menutup misi!"
+    AND user should see a button labeled "Selesaikan Misi"
+
+
