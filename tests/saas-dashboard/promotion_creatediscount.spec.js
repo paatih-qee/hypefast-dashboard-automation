@@ -653,7 +653,7 @@ test('Discount - Create tokopedia discount with discount percentage & no limit s
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create shopee discount with discount nominal & no limit stock ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial)', async ({page})=>
+test('Discount - Create shopee discount with discount nominal & no limit stock ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-production)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -675,6 +675,8 @@ test('Discount - Create shopee discount with discount nominal & no limit stock (
     await discountAddProductPage.addProductShopeeBulkSettingNominalNoLimit(product1,product2); //error saas-813 & 808
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1, product2);
+    // search 
+    await promotionPage.searchPromotion(promotion_data);
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
@@ -688,11 +690,13 @@ test('Discount - Create shopee discount with discount nominal & no limit stock (
     //await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // search 
+    await promotionPage.searchPromotion(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create shopee discount with discount percentage & no limit stock ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
+test('Discount - Create shopee discount with discount percentage & no limit stock ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount @melaka-production)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -714,6 +718,9 @@ test('Discount - Create shopee discount with discount percentage & no limit stoc
     await discountAddProductPage.addProductShopeeBulkSettingPercentageNoLimit(product1,product2); //error saas 808 & 813
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data, product1, product2);
+    // search 
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    await promotionPage.searchPromotion(promotion_data);
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
@@ -724,9 +731,11 @@ test('Discount - Create shopee discount with discount percentage & no limit stoc
     //await detailPromoLaporan.validateNoIkhtisarData();
     //await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
-    //await detailPromoProduct.verifyProductDicountInList(product1, product2);
+    await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    // search 
+    await promotionPage.searchPromotion(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
