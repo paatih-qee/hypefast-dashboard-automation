@@ -36,10 +36,10 @@ test('Verified user add stock in validate stock in form page( tags: @melaka-prod
     await managementInventoryStockInPage.validateStockInExpand();
 });
 
-test('Verified user fill stock in form for pembelian only for Tokopedia & validate the result to the MP( tags: @melaka-product-list )', async ({page})=>
+test('Verified user fill stock in form for pembelian only for Tokopedia & validate the result to the MP( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-193 saas-2292
     // Go to login page from landing page
@@ -53,14 +53,14 @@ test('Verified user fill stock in form for pembelian only for Tokopedia & valida
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input as tokopedia 
-    await managementInventoryStockInPage.stockInChannelTokopedia();
+    await managementInventoryStockInPage.stockInChannelTokopedia(product1, product2);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Verified user fill stock in form for pembelian only for Shopee & validate the result to the MP ( tags: @melaka-product-list )', async ({page})=>
+test('Verified user fill stock in form for pembelian only for Shopee & validate the result to the MP ( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-193 saas-2292
     // Go to login page from landing page
@@ -74,7 +74,7 @@ test('Verified user fill stock in form for pembelian only for Shopee & validate 
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input as shopee 
-    await managementInventoryStockInPage.stockInChannelShopee();
+    await managementInventoryStockInPage.stockInChannelShopee(product1,product2);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
@@ -92,7 +92,6 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
-    // access to pemetaan stock page
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input as tiktok 
