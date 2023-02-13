@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockInPage = saasDashboard.getManagementInventoryStockInPage();
 });
 
-test('Verified user add stock in validate stock in form page( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>
+test('Verified user add stock in validate stock in form page( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // saas-193
     // Go to login page from landing page

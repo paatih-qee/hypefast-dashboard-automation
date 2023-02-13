@@ -517,6 +517,7 @@ test('Discount - Create shopee discount - add and remove product ( tags: @melaka
     //await detailPromoProduct.verifyProductDicountInList(product1, product2, product3);
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    await promotionPage.searchPromotion(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -1496,7 +1497,8 @@ test.skip('Discount - Create shopee discount partial success and validate email 
     await promotionPage.deleteSinglePromotion();
 });
 
-test.skip('Discount - Create tokped & shopee discount partial success and validate email ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
+// remove tags, tc no longer valid
+test.skip('Discount - Create tokped & shopee discount partial success and validate email ( tags: )', async ({page})=>
 {
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:['Tokopedia','Shopee'], promotion_type:'Diskon', promotion_status:''}
     const promotion_data2 = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:['Tokopedia','Shopee'], promotion_type:'Diskon', promotion_status:''}
