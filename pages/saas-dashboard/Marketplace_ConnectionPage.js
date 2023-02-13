@@ -32,7 +32,7 @@ constructor(page) {
     this.marketplace_connection_list_toko_online = '[data-testid="marketplace-connection-list__text__marketplace"]:visible';
     this.marketplace_connection_list_toko_name = '[data-testid="marketplace-connection-list__text__marketplace-name"]:visible';
     this.marketplace_connection_list_url_slug = '[data-testid="marketplace-connection-list__text__shop-url-slug"]:visible';
-    this.marketplace_connection_list_copy_icon = '[data-testid="marketplace-connection-list__icon__copy-icon"]:visible';
+    this.marketplace_connection_list_copy_icon = '/ancestor::*[contains(@data-testid,"marketplace-connection-list")]/following-sibling::*[contains(@data-testid,"copy")]/descendant::button'
     this.marketplace_connection_list_status = '[data-testid="marketplace-connection-list__text__state"]:visible';
     this.marketplace_connection_list_action = '/ancestor::*[contains(@data-testid,"marketplace-connection-list")]/following-sibling::*[contains(@data-testid,"action")]';
     this.marketplace_connection_list_delete = '//*[@data-testid="marketplace-connection-list__button__delete-action"]/descendant::*[text()="Hapus"]';
@@ -205,10 +205,15 @@ async verifyListMarketplaceConnected(...marketplaces){
     let index = 0;
     for (let i = 0; i < marketplace_list.length; i++)  {
         index = marketplace_list.indexOf(await marketplaces[i].name);
+        if (marketplaces[i].name.toLowerCase().includes('tiktok')) {
+            await expect(this.page.locator(this.marketplace_connection_list_url_slug).nth(index)).toHaveText('-');
+            await expect(this.page.locator(`//*[text()='${marketplaces[i].name}']` + this.marketplace_connection_list_copy_icon)).not.toBeVisible();
+        } else {
+            await expect(this.page.locator(this.marketplace_connection_list_url_slug).nth(index)).toHaveText(await marketplaces[i].url);
+            await expect(this.page.locator(`//*[text()='${marketplaces[i].name}']` + this.marketplace_connection_list_copy_icon)).toBeEnabled();
+        }
         await expect(this.page.locator(this.marketplace_connection_list_toko_online).nth(index)).toHaveText(await marketplaces[i].name);
         await expect(this.page.locator(this.marketplace_connection_list_toko_name).nth(index)).toHaveText(await marketplaces[i].shop_name);
-        await expect(this.page.locator(this.marketplace_connection_list_url_slug).nth(index)).toHaveText(await marketplaces[i].url);
-        await expect(this.page.locator(this.marketplace_connection_list_copy_icon).nth(index)).toBeEnabled();
         await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
         await expect(this.page.locator(`//*[text()='${marketplaces[i].name}']` + this.marketplace_connection_list_action)).toBeVisible();
 
