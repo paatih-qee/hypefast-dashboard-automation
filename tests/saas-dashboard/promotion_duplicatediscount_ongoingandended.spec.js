@@ -104,7 +104,11 @@ test('Discount - Duplicate scheduled shopee promotion using different period ( t
     const product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const new_promotion_data = {promotion_name:'Duplicated Scheduled Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
-    
+    const new_promotion_data2 = {promotion_name:'Failed Duplicated Scheduled Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
+    const new_product1 = {product_name:'Auto shopee ended 03', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const new_product2 = {product_name:'Auto shopee 231001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+
+    test.slow();
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -137,6 +141,20 @@ test('Discount - Duplicate scheduled shopee promotion using different period ( t
     await discountAddProductPage.addProductClickLanjutkan();
     // Preview duplicated discount promotion
     await discountPreviewPage.previewCompleteShopeeDiscount(new_promotion_data,product1,product2);
+    // search 1st promotion to duplicate again the same promotion SAAS-2701
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    await promotionPage.searchPromotion(promotion_data);
+    // duplicate 1st promotion with same date
+    await promotionPage.clickDuplicatePromotion();
+    await discountBasicInfoPage.verifyDuplicatedPrefilledDiscountBasicInfo(promotion_data);
+    await discountBasicInfoPage.changeDuplicatedPrefilledDiscountBasicInfoValueSamePeriod(new_promotion_data2);
+    // validate product is not available in step 2
+    await discountAddProductPage.validateDuplicateProductNotAvailable(product1,product2);
+    await discountAddProductPage.addProductShopeeDiscountNominal(new_product1, new_product2);
+    // validate product1 & 2 is not carried to preview page
+    await discountPreviewPage.previewValidateRemovingNotAvailable(product1,product2);
+    // access to my promotion menu
+    await homePage.goToMyPromotionMenu();
     // verify promotion detail
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.searchPromotion(new_promotion_data);

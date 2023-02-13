@@ -41,7 +41,7 @@ constructor(page) {
     // this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]';
     this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]>div>span';
     //this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]';
-    this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]>span>span';
+    this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]>span>span~span';
     this.promotion_list_nama_promosi_multi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]>span';
     this.promotion_list_start_time_promosi_text = '[data-testid="promotion__text__promotion-list-start-time"]';
     this.promotion_list_end_time_promosi_text = '[data-testid="promotion__text__promotion-list-end-time"]';
