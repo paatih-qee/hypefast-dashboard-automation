@@ -21,12 +21,36 @@ SAAS-224 Verified User Add Product cancel
 SAAS-224 Verified User Add Product go to another page
 
 // SAAS-224 Additional
+validate buat entry baru popup
+validate add product form nama produk (mandatory and format)
+validate add product form Deskripsi produk (mandatory and format)
+validate add product form media (mandatory and format)
+validate add product form SKU produk (mandatory and format)
+validate add product form harga produk (mandatory and format)
+validate add product form pembelian minimal (mandatory and format)
+validate add product form variant togle off and on (mandatory and format)
+validate add product form berat produk (mandatory and format)
+validate add product form pre order(mandatory and format)
+validate add product form kondisi (mandatory and format)
+validate add product form button kembali(mandatory and format)
+validate add product form variant atribute and option
+validate add product form variant variant list based on option
+validate add product form variant price
+validate add product form variant stock
+validate add product form variant SKU
+
+
+--//--
 Validate Maximum total image per product
 Validate Image size and type
 validate product category
 validate product detail from each marketplace ( e.g in shopee some of category will have different product field)
 Add Product with variant
+validate maximum variant per product
 Validate variant with different variant image
+variant SKU generate sku is it bulk? what if user already generate variant sku and add another new variant
+
+
 
 
 ## ------------------------------ ##
@@ -53,6 +77,7 @@ SAAS-2664 Verified User click Edit Product New Variant
 validate format sku format
 validate how many times sku generator can be used per product or variant
 is SKU id from sku generator can be edited or deleted
+validate existing sku cant be used
 
 ## ------------------------------ ##
 SAAS-2659 Verified User see add channel product after add Melaka Product
