@@ -210,8 +210,8 @@ test('Verified user fill stock in form for pembelian using product with variant 
 
 test('Verified User select product for Pembelian ( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     
     // saas-2289
     // Go to login page from landing page
@@ -232,10 +232,10 @@ test('Verified User select product for Pembelian ( tags: @melaka-product-list )'
     await managementInventoryStockInPage.validateProductAddedToProductList(product1);
 });    
 
-test('Verified User select product again for Pembelian and verified on porduct list( tags: @melaka-product-list )', async ({page})=>
+test('Verified User select product again for Pembelian and verified on product list( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     
     // saas-2289
     // Go to login page from landing page
@@ -262,8 +262,8 @@ test('Verified User select product again for Pembelian and verified on porduct l
 
 test('Verified User search product on product list modal success and search failed( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     
     // saas-2289
     // Go to login page from landing page
@@ -284,8 +284,9 @@ test('Verified User search product on product list modal success and search fail
 
 test('Verified User remove product through product list modal( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const new_product = {product_name:'Auto multi ended 03', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     
     // saas-2289
     // Go to login page from landing page
@@ -301,14 +302,16 @@ test('Verified User remove product through product list modal( tags: @melaka-pro
     // input stock in form
     await managementInventoryStockInPage.stockInSelectPembelian();
     // add the product and validate remove product from popup modal
-    await managementInventoryStockInPage.addProductAndRemoveProductFromPopup(product1, product2);
+    await managementInventoryStockInPage.addProductAndRemoveProductFromPopup(new_product, product1, product2);
 });
 
 test('Verified User remove variant from product through product list modal( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
-    const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product = {product_name:'Multi 2701', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant3 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant4 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     
     // saas-2289
     // Go to login page from landing page
@@ -324,13 +327,16 @@ test('Verified User remove variant from product through product list modal( tags
     // input stock in form
     await managementInventoryStockInPage.stockInSelectPembelian();
     // add the product with variant and then remove the variant from modal list
-    await managementInventoryStockInPage.addProductAndRemoveVariantFromPopup();
+    await managementInventoryStockInPage.addProductAndRemoveVariantFromPopup(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
 
 test('Verified User only add 1 variant from product with variant in stockin form ( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
-    const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product = {product_name:'Multi 2701', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant3 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant4 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     
     // saas-2289
     // Go to login page from landing page
@@ -346,9 +352,9 @@ test('Verified User only add 1 variant from product with variant in stockin form
     // input stock in form
     await managementInventoryStockInPage.stockInSelectPembelian();
     // search product with variant, only add 1 variant
-    await managementInventoryStockInPage.addProductWithVariantOnlyOneVariant(product1, product1_variant1);
+    await managementInventoryStockInPage.addProductWithVariantOnlyOneVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
     // validate product list, only one variant added
-    await managementInventoryStockInPage.validateProductWithOnlyOneVariantAdded(product1, product1_variant1);
+    await managementInventoryStockInPage.validateProductWithOnlyOneVariantAdded(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
 
 test('Verified User cancel stock in form ( tags: @melaka-product-list )', async ({page})=>
@@ -405,8 +411,8 @@ test('Verified User trigger refresh button after fill stock in form ( tags: @mel
 
 test('Verified User edit product stock and cost price for Pembelian using single setting( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-2290
     // Go to login page from landing page
@@ -422,18 +428,20 @@ test('Verified User edit product stock and cost price for Pembelian using single
     // input stock in form
     await managementInventoryStockInPage.stockInSelectPembelian();
     // add the product
-    await managementInventoryStockInPage.selectAndAddProductFromPopup(...product);
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(product1,product2);
     // input single stock and harga modal
-    await managementInventoryStockInPage.singleUpdateStockIn(...product);
+    await managementInventoryStockInPage.singleUpdateStockIn(product1,product2);
     // validate product in product list
-    await managementInventoryStockInPage.validateProductAddedToProductList(...product);
+    await managementInventoryStockInPage.validateProductAddedToProductList(product1,product2);
 });
 
 test('Verified User with product and variant edit stock and cost price for Pembelian using single setting( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
-    const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product = {product_name:'Multi 2701', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant3 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant4 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
 
     // saas-2290
     // Go to login page from landing page
@@ -449,15 +457,15 @@ test('Verified User with product and variant edit stock and cost price for Pembe
     // input stock in form
     await managementInventoryStockInPage.stockInSelectPembelian();
     // add the product
-    await managementInventoryStockInPage.selectAndAddProductWithVariantFromPopup(...product);
+    await managementInventoryStockInPage.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3, product_variant4);
     // input single stock and harga modal and validate
-    await managementInventoryStockInPage.singleUpdateProductWithVariantStockIn(...product);
+    await managementInventoryStockInPage.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
 
 test('Verified User remove product for Pembelian from product list( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-2290
     // Go to login page from landing page
@@ -473,9 +481,9 @@ test('Verified User remove product for Pembelian from product list( tags: @melak
     // input stock in form
     await managementInventoryStockInPage.stockInSelectPembelian();
     // add the product
-    await managementInventoryStockInPage.selectAndAddProductFromPopup(...product);
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(product1,product2);
     // remove product from the list
-    await managementInventoryStockInPage.validateRemoveProductFromList(...product);
+    await managementInventoryStockInPage.validateRemoveProductFromList(product1,product2);
 });
 
 test('Verified User click pilih semua and reset button( tags: @melaka-product-list )', async ({page})=>
