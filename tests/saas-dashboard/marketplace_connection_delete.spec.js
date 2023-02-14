@@ -94,7 +94,6 @@ test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-s
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
     const shopee = {name:'Shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
-    const tiktok = {name:'TikTok Shop', shop_name:'Hypetest171', url:'', connection_state:'connected'};
 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -106,7 +105,6 @@ test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-s
     // Validate Delete proccess and then cancel the process for Tokopedia, Shopee and TikTok
     await mpConnectionPage.connectionDeletion(tokopedia, 'batalkan');
     await mpConnectionPage.connectionDeletion(shopee, 'batalkan');
-    // await mpConnectionPage.connectionDeletion(tiktok, 'batalkan', tiktok['connection_state']); Commented until TikTok removal connection is released on Staging
 });
 
 test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: @melaka-jobs)', async ({page})=>
@@ -155,7 +153,7 @@ test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-jobs)', asyn
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
 });
 
-test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @melaka-jobs)', async ({page})=>
+test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tiktok = {name:'TikTok Shop', shop_name:'Hypetest171', connection_state:'connected'};
@@ -173,10 +171,10 @@ test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @
     await mpConnectionPage.connectionDeletionTiktokConnected(tiktok, 'Arahkan Ke TikTok Shop Seller Center');
 });
 
-test.skip('Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @melaka-jobs)', async ({page})=>
+test('Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
-    const tiktok =  {name:'tiktok', shop_name:'Hypetest013', connection_state:'expired'}; // Will be created later
+    const tiktok =  {name:'TikTok Shop', shop_name:'Hypetest013', connection_state:'expired'};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -186,14 +184,5 @@ test.skip('Tiktok Delete - Delete Tiktok connection if user already expired ( ta
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
     // Delete Tiktok connection until batalkan only
-    await mpConnectionPage.connectionDeletion(tiktok, 'batalkan');
-    // Delete Tiktok connection until hapus
-    await mpConnectionPage.connectionDeletion(tiktok, 'hapus', tiktok['connection_state']);
-    await mpConnectionPage.clickHapusOnPopUpDelete();
-    // Validate Delete has been success
-    await mpConnectionPage.validateDeleteSuccess();
-    // Access to promotion page list
-    await homePage.goToMyPromotionMenu();
-    // validate there is no shopee promotion
-    await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Tiktok');
+    await mpConnectionPage.connectionDeletion(tiktok, 'batalkan', tiktok.connection_state);
 });

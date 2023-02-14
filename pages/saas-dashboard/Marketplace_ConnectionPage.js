@@ -34,10 +34,11 @@ constructor(page) {
     this.marketplace_connection_list_url_slug = '[data-testid="marketplace-connection-list__text__shop-url-slug"]:visible';
     this.marketplace_connection_list_copy_icon = '/ancestor::*[contains(@data-testid,"marketplace-connection-list")]/following-sibling::*[contains(@data-testid,"copy")]/descendant::button'
     this.marketplace_connection_list_status = '[data-testid="marketplace-connection-list__text__state"]:visible';
-    this.marketplace_connection_list_action = '/ancestor::*[contains(@data-testid,"marketplace-connection-list")]/following-sibling::*[contains(@data-testid,"action")]';
+    this.marketplace_connection_list_action = '/ancestor::*[contains(@data-testid,"marketplace-connection-list")]/following-sibling::*[contains(@data-testid,"button__action")]/descendant::button';
     this.marketplace_connection_list_delete = '//*[@data-testid="marketplace-connection-list__text__delete"]/descendant::*[text()="Hapus"]';
     this.marketplace_connection_list_reconnect = '//*[@data-testid="marketplace-connection-list__text__reconnect"]/descendant::*[text()="Koneksi Ulang"]';
     this.marketplace_connection_list_warning_icon = '[data-testid="marketplace-connection-list__icon__warning-icon]:visible';
+    this.marketplace_connection_list_expired = '//*[contains(@data-testid,"marketplace-connection")]/following::*[text()="Koneksi Kedaluwarsa"]'
     // popup koneksikan toko online
     this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
     this.popup_marketplace_connection_subtitle = '[data-testid="marketplace-connection-popup__text__subtitle"]';
@@ -634,7 +635,13 @@ async connectionDeletion(marketplace, action, ...connection_state) {
 
     // Verify marketplace connection list title
     await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
-    await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi');
+
+    if (connection_state.toString().toLowerCase() === 'expired') {
+        let total_expired = await this.page.locator(this.marketplace_connection_list_expired, {timeout:3000}).count();
+        await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected - total_expired + ' toko online sudah terkoneksi');
+    } else {
+        await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected + ' toko online sudah terkoneksi');
+    }
 
     // Click button of Aksi then Hapus
     await this.page.click(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action);
