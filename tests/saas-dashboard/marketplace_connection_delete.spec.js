@@ -155,7 +155,7 @@ test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-jobs)', asyn
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
 });
 
-test.skip('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @melaka-jobs)', async ({page})=>
+test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tiktok = {name:'TikTok Shop', shop_name:'Hypetest171', connection_state:'connected'};
@@ -167,7 +167,8 @@ test.skip('Tiktok Delete - Delete Tiktok connection if user still connected ( ta
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
-    // Delete tiktok connection, if it still connected then batalkan or arahkan ke tiktop shop seller center
+    // Delete tiktok connection, if it still connected then close x icon, batalkan or arahkan ke tiktop shop seller center
+    await mpConnectionPage.connectionDeletionTiktokConnected(tiktok, 'Close X Icon');
     await mpConnectionPage.connectionDeletionTiktokConnected(tiktok, 'Batalkan');
     await mpConnectionPage.connectionDeletionTiktokConnected(tiktok, 'Arahkan Ke TikTok Shop Seller Center');
 });
