@@ -11,7 +11,7 @@ constructor(page) {
     this.success_notif_update_snack_bar = '[data-testid="edit-profile__snackbar__success-update"]'
     // Informasi umum section
     this.informasi_umum_txt = '[data-testid="edit-profile__text__informasi-umum"]';
-    this.informasi_umum_edit_button = '[data-testid="edit-profile__button__edit"]';
+    this.informasi_umum_edit_button = '[data-testid="edit-profile__text__informasi-umum"]~button';
     this.edit_profile_nama_txt = '[data-testid="edit-profile__text__nama"]>div>span';
     this.edit_profile_nomor_telepon_txt = '[data-testid="edit-profile__text__nomor-telepon"]>div>span';
     // Email dan Kata Sandi section

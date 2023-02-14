@@ -1,0 +1,28 @@
+Validate Stock out using bulk update
+
+// SAAS-221
+
+Precondition : Verified user add stock out
+
+Scenario : Validate Stock out using bulk update
+
+    GIVEN User access stock out form
+    WHEN User click category activity
+    AND User select barang rusak/hilang as category activity
+    AND It will show another field on stock out form page(Activity date, saving note,product list table)
+    AND User click + Pilih master SKU
+    AND It will show popup add product
+    AND User click checklist on the selected products
+    AND User click Pilih SKU
+    THEN The product will be added to the product list
+    WHEN User click select all checklist on the product list
+    AND It will show button Update sekaligus
+    AND User click button update sekaligus
+    AND It will show popup update jumlah stok keluar
+    AND User input stock out value
+    AND User click simpan
+    THEN It will close the popup and will show snack bar notification "Berhasil update sekaligus"
+    AND Jumlah stock out for all selected product will be updated with same value
+    WHEN User click simpan
+    THEN It will redirect to stock movement page
+    AND It will show snackbar notification "Berhasil tambah pergerakan stok"

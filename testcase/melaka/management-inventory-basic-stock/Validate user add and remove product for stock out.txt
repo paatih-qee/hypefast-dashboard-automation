@@ -1,0 +1,20 @@
+Validate user add and remove product for stock out
+
+// SAAS-221
+
+Precondition : Verified user add stock out
+
+Scenario : Validate user add and remove product for stock out
+
+    GIVEN User access stock out form
+    WHEN User click category activity
+    AND User select barang rusak/hilang as category activity
+    AND It will show another field on stock out form page(Activity date, saving note,product list table)
+    AND User click + Pilih master SKU
+    AND It will show popup add product
+    AND User Search selected product
+    AND User click checklist on the selected product
+    AND User click Pilih SKU
+    THEN The product will be added to the product list
+    WHEN User click delete icon on the selected product
+    THEN The product will be remove from product list
