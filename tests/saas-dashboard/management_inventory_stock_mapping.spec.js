@@ -229,6 +229,9 @@ test('Verified User upload stock mapping using stock more than melaka value usin
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // click stock mapping button
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // click stock mapping button
     // validate change stok one by one more than melaka value
     // validate change stok using bulk update more than melaka value
@@ -248,6 +251,9 @@ test('Verified User upload stock mapping using stock more than melaka value usin
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // click stock mapping button
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // click stock mapping button
     // validate change stok one by one more than melaka value
     // validate change stok using bulk update more than melaka value
@@ -267,6 +273,9 @@ test('Verified User validate only selected product that can be edited in stock m
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // click stock mapping button
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // click stock mapping button
     // search product
     // validate 

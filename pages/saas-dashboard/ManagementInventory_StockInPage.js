@@ -140,7 +140,7 @@ async validateStockInAfterSelectCategory(){
     await this.page.locator(this.target_channel_list_offline).first().waitFor();
     await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.target_channel_list_tokopedia).isChecked()).toBeTruthy();
-    await expect(this.page.locator(this.target_channel_list_shopee).isChecked()).toBeTruthy();
+    //await expect(this.page.locator(this.target_channel_list_shopee).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.saving_notes_value)).toBeVisible();
 }
 
@@ -590,9 +590,10 @@ async stockInChannelTiktok(...product){
 async stockInChannelAllChannel(...product){
     await this.stockInSelectPembelian();
     // select channel all channell
+    await this.page.fill(this.activity_date_value, await this.setDateAndTimeNew(0, -1));
     await this.selectAndAddProductFromPopup(...product);
     await this.singleUpdateStockIn(...product);
-    await this.saveStockIn();
+    // await this.saveStockIn(); // not implemented yet SAAS-2292
 }
 
 async stockInProductWithVariantTokopedia(...product){

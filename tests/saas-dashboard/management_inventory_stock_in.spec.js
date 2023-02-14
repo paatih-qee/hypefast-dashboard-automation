@@ -95,14 +95,14 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input as tiktok 
-    await managementInventoryStockInPage.stockInChannelTiktok();
+    await managementInventoryStockInPage.stockInChannelTiktok(product1,product2);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
 test('Verified user fill stock in form for pembelian only for All channel & validate the result to the each active MP ( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-193 saas-2289
     // Go to login page from landing page
@@ -114,10 +114,9 @@ test('Verified user fill stock in form for pembelian only for All channel & vali
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
-    // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input as all active channel 
-    await managementInventoryStockInPage.stockInChannelAllChannel();
+    await managementInventoryStockInPage.stockInChannelAllChannel(product1,product2);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
