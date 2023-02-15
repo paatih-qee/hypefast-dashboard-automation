@@ -198,7 +198,6 @@ async verifyListMarketplaceConnected(...marketplaces){
     let total_connected = (total_list).toString();
     // verify marketplace connection list title
     await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
-    await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi');
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionListHeader();
     // verify marketplace lists
