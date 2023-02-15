@@ -1,0 +1,140 @@
+##R1 SAAS-2931
+#1 Scenario : First time access melaka dashboard
+    GIVEN Login user access dashboard for the first time
+    WHEN User see the sidebar menu
+    THEN Should see new feature indicator on Catatan Keuangan menu
+#2 Scenario : Not the first time access melaka dashboard
+    GIVEN Login user access dashboard for the first time
+    WHEN User see the sidebar menu
+    THEN No new feature indicator on Catatan Keuangan menu
+
+##R1 SAAS-2602
+#1 Scenario : Unverified User opens the laporan keuangan menu
+    // verify show popup unverified user - kirim link & batal
+#2 Scenario : Verified User opens the laporan keuangan menu for the first time
+    // verify show popup disclaimer
+    Question : First time based on apa? browser, user_id ?
+#3 Scenario : Verified User opens the laporan keuangan menu NOT for the first time
+    // verify no popup disclaimer shown -> merge with #4
+#4 Scenario : Verified User has no marketplace connection opens the laporan keuangan menu
+    // verify popup marketplace connection
+#5 Scenario : Verified User has marketplace connection opens the laporan keuangan menu with empty data
+    // verify default filter current month
+#6 Scenario : Verified User has marketplace connection opens the laporan keuangan menu with data available
+    // verify default filter current month and laporan keuangan page
+#7 Scenario : Verified User has no marketplace connection opens the laporan keuangan menu with data available (?)
+    // verify after disconnected to marketplace
+    Q : Kalo udah punya data terus disconnected ?
+    Q : Kalo ganti connection ke marketplace lain ?
+    Q : Apakah data order dari webhook masuk ke catatan?
+#8 Scenario : Verified User opens the laporan keuangan menu with data available but change email and become Unverified User
+    // verify show popup unverified user (?)
+Remove -> display by filter AC
+
+SAAS-2614 , SAAS-2615, SAAS-2616 --->>> component task -->>> potensi sirkular story
+
+##R1 SAAS-2614
+#1 Scenario : Verify note source as manual entry by default
+
+##R1 SAAS-2615
+#1 Scenario : Default category is empty
+#2 Scenario : Select Category Non Harga Pokok -> showing component, validate list category, select category, and category selected
+#3 Scenario : Validate no Harga Pokok category
+
+##R1 SAAS-2651
+#1 Scenario : Input manual ?
+
+##R1 SAAS-2652
+#1 Scenario : With marketplace connection
+#2 Scenario : Without marketplace connection
+
+##R1 SAAS-2617 -> Flow submit form Tambah Catatan
+--> All AC SAAS-2614 , SAAS-2615, SAAS-2616, SAAS-2651 + following scenario
+#1 Scenario : verify button is disabled when mandatory field not filled yet
+#2 Scenario : verify button is enabled when all mandatory field is filled
+#3 Scenario : Batal submit
+#4 Scenario : Success submission
+#5 Scenario : Failed submission
+
+##R1 SAAS-2624
+#1 Scenario : Filter bulanan with empty data
+#2 Scenario : Filter bulanan with available data
+
+##R1 SAAS-2618 -> filter period
+--> All AC SAAS-2623, SAAS-2654
+#1 Scenario : Filter mingguan
+#2 Scenario : Filter bulanan
+#3 Scenario : Reset Filter
+#4 Scenario : Showing filter popup
+
+##R1 SAAS-2694 : Change note source
+#1 Scenario : when there is a mandatory field not filled can directly change
+#2 Scenario : when all mandatory field is filled showing popup confirmation and choose change source
+#3 Scenario : when all mandatory field is filled showing popup confirmation and choose save
+#3 Scenario : when all mandatory field is filled showing popup confirmation and close popup
+
+##R1 SAAS-2612
+#1 Scenario : Verified User select Shopee import tab on import form -> Validate instruction
+
+##R1 SAAS-2613
+#1 Scenario : Verified User select Tiktok import tab on import form -> Validate instruction
+
+##R1 SAAS-2621
+#1 Scenario : Upload Success
+#2 Scenario : Upload Incorrect format (.csv / .xlsx)
+#3 Scenario : Upload Failed General
+#4 Scenario : Upload Wrong Value
+    - Wrong header
+    - Wring data type
+#5 Scenario : Duplikasi Data ( Reupload file yang sama )
+
+##R1 SAAS-2624 :
+#1 Scenario : Profit
+    - Manual Input
+    - Upload Doc
+#2 Scenario : Loss
+    - Manual Input
+    - Upload Doc
+#3 Scenario : Draw
+    - Manual Input
+    - Upload Doc
+
+##R1 SAAS-2655
+#1 Scenario : Upload Success
+#2 Scenario : Upload Incorrect format
+#3 Scenario : Upload Failed
+
+##R1 SAAS-2656
+#1 Scenario :
+
+##R1 SAAS-2695
+#1 Scenario :
+
+##R1 SAAS-2698
+#1 Scenario : Redirect marketplace
+
+##R1 SAAS-2702 -> component only
+#1 Scenario :
+
+##R1 SAAS-2703
+#1 Scenario :
+
+##R2 SAAS-2623
+#1 Scenario : Filter mingguan with empty data
+#2 Scenario : Filter mingguan with available data
+
+##R3 SAAS-2616 ->  List of products with base price equal to 0 should be displayed
+#1 Scenario : (available data products with base price equal to 0) Select Category Harga Pokok -> showing component, validate list category, select category, select product masuk, category selected and product field shown
+#2 Scenario : (empty data products with base price equal to 0) Select Category Harga Pokok -> showing component, validate list category, select category, select product masuk, category selected and no product field shown
+
+
+##R3 SAAS-2622
+#1 Scenario : Verified User select Tokopedia import tab on import form -> Validate instruction
+
+##R3 SAAS-2619
+#1 Scenario : Verified User select Melaka import tab on import form -> Validate instruction
+
+##R3 SAAS-2620
+#1 Scenario : Download Template Success
+#2 Scenario : Download Template Failed
+
