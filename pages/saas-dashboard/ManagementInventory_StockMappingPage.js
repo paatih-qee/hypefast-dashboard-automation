@@ -77,7 +77,7 @@ constructor(page) {
 
 async validateStockMappingInitialStaticText(){
     await expect(this.page.locator(this.stock_mapping_title)).toHaveText('Pemetaan Stok');
-    await expect(this.page.locator(this.stock_Mapping_subtitle)).toHaveText('Persebaran stok produk di tiap channel penjualanmu');
+    await expect(this.page.locator(this.stock_Mapping_subtitle)).toHaveText('Persebaran stok produk di tiap channel penjualanmu.');
     await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
     await expect(this.page.locator(this.save_button)).toBeDisabled();
 }

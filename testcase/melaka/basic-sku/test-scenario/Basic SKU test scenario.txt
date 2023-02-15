@@ -1,0 +1,103 @@
+
+## ------------------------------ ##
+SAAS-2661 Verified User click SKU Mapping
+SAAS-2661 Verified User see SKU Mapping after add Melaka Product
+SAAS-2661 Verified User see SKU Mapping after edit Melaka Product
+SAAS-2661 Verified User close label “Perlu Diupdate” in SKU Mapping page
+
+// SAAS-2661 additional
+Validate active channel
+Validate product not exist in tokopedia
+Validate product not exist in shopee
+Validate product not exist in tokopedia
+Validate contion for "Perlu diupdate"
+
+
+## ------------------------------ ##
+SAAS-224 Verified User click Add Product - to validate add product page
+SAAS-224 Verified User Add Product success
+SAAS-224 Verified User Add Product failed
+SAAS-224 Verified User Add Product cancel
+SAAS-224 Verified User Add Product go to another page
+
+// SAAS-224 Additional
+validate buat entry baru popup
+validate add product form nama produk (mandatory and format)
+validate add product form Deskripsi produk (mandatory and format)
+validate add product form media (mandatory and format)
+validate add product form SKU produk (mandatory and format)
+validate add product form harga produk (mandatory and format)
+validate add product form pembelian minimal (mandatory and format)
+validate add product form variant toggle off and on (mandatory and format)
+validate add product form berat produk (mandatory and format)
+validate add product form pre order(mandatory and format)
+validate add product form kondisi (mandatory and format)
+validate add product form button kembali(mandatory and format)
+validate add product form variant atribute and option(mandatory and format)
+validate add product form variant variant list based on option(mandatory and format)
+validate add product form variant price(mandatory and format)
+validate add product form variant stock(mandatory and format)
+validate add product form variant SKU(mandatory and format)
+
+Add product without variant
+Add product with 1 variant
+Add product with more than 1 variant(check max if have maximum)
+Add product with more than 1 variant using combination variant atribut and option
+Add product without variant using more than 1 product image , validate primary image
+Add product with variant using different price, validate product price after create
+Add product with varint using variant image(variant image different with product), validate image showing
+add product variant using maximum total image product and variant
+
+
+
+
+
+--//--
+Validate Maximum total image per product
+Validate Image size and type
+validate product category
+validate product detail from each marketplace ( e.g in shopee some of category will have different product field)
+Add Product with variant
+validate maximum variant per product
+Validate variant with different variant image
+variant SKU generate sku is it bulk? what if user already generate variant sku and add another new variant
+
+
+
+
+## ------------------------------ ##
+SAAS-2658 Verified User click Edit Product
+SAAS-2658 Verified User Edit Product success
+SAAS-2658 Verified User Edit Product failed
+SAAS-2658 Verified User Edit Product cancel
+SAAS-2658 Verified User Edit Product go to another page
+
+// SAAS-2658 Additional
+Validate which field that can be edited and not
+Validate edited melaka product  not change on marketplace side
+Validate edited melaka product only affected selected channel
+Validate changes on Mp side after melaka product has been edited
+
+
+
+## ------------------------------ ##
+SAAS-2664 Verified User click Add Product
+SAAS-2664 Verified User click Add Product New Variant
+SAAS-2664 Verified User click Edit Product New Variant
+
+// SAAS-2664 Additional
+validate format sku format
+validate how many times sku generator can be used per product or variant
+is SKU id from sku generator can be edited or deleted
+validate existing sku cant be used
+
+## ------------------------------ ##
+SAAS-2659 Verified User see add channel product after add Melaka Product
+SAAS-2659 Verified User see add channel product in stock mapping page
+SAAS-2659 Verified User Add Channel Product success
+SAAS-2659 Verified User Add Channel Product cancel
+SAAS-2659 Verified User Add Channel Product go to another page
+
+// SAAS-2659 Additional
+what if race condition user also edit from marketplace/channel
+

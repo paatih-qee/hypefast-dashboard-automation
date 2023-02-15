@@ -21,7 +21,7 @@ constructor(page) {
     this.active_channel_tokopedia = '[data-testid="inventory-product-list__text__active-channel-tokopedia"]';
     this.active_channel_shopee = '[data-testid="inventory-product-list__text__active-channel-shopee"]';
     this.active_channel_tiktok = '[data-testid="inventory-product-list__text__active-channel-tiktok"]';
-    this.channel_stock_setting = '[data-testid="inventory-product-list__icon__channel-and-stock-setting"]';
+    this.channel_stock_setting = '[data-testid="inventory-product-list__icon__active-channel-settings"]';
     this.warehouse_location_unavailable = '[data-testid="inventory-product-list__text__warehouse-location-unavailable"]';
     // product list head section
     this.list_product_and_stock_title = '[data-testid="inventory-product-list__text__list-product-and-stock-title"]';
@@ -63,7 +63,8 @@ constructor(page) {
     this.product_list_product_new = '[data-testid="inventory-product-list__text__new-product"]';
     this.product_list_product_name = '[data-testid="inventory-product-list__text__product-name"]';
     this.product_list_product_sku = '[data-testid="inventory-product-list__text__product-sku"]';
-    this.product_list_available_stock = '[data-testid="inventory-product-list__text__available-stock"]';
+    //this.product_list_available_stock = '[data-testid="inventory-product-list__text__available-stock"]';
+    this.product_list_available_stock = '[data-testid="inventory-product-list__text__product-available-stock"]';
     this.product_list_error_stock = '[data-testid="inventory-product-list__text__error-stock"]';
     this.product_list_latest_capital_price = '[data-testid="inventory-product-list__text__latest-capital-price"]';
     this.product_list_latest_stock_in_date = '[data-testid="inventory-product-list__text__latest-stock-in-date"]';
@@ -173,6 +174,17 @@ async searchProductAndClickStockMapping(product){
     await this.page.locator(this.search_field).press('Enter');
     await this.page.click(this.product_list_product_action_button);
     await this.page.locator(this.product_list_action_stock_mapping).first().waitFor();
+    await this.page.click(this.product_list_action_stock_mapping);
+}
+
+async firstProductClickStockMapping(product){
+    product.product_name = await this.page.textContent(this.product_list_product_name+">> nth=0");
+    product.product_sku = await this.page.textContent(this.product_list_product_sku+">> nth=0");
+    product.product_available_stock = await this.page.textContent(this.product_list_available_stock+">> nth=0");
+    console.log("product name= "+await product.product_name);
+    console.log("product sku= "+await product.product_sku);
+    console.log("product stok= "+await product.product_available_stock);
+    await this.page.click(this.product_list_product_action_button+">> nth=0");
     await this.page.click(this.product_list_action_stock_mapping);
 }
 
