@@ -126,7 +126,6 @@ async verifyMarketplaceConnectOrNot(state, marketplace_name){
         // verify marketplace connection list title
         await expect(total_list).toBeLessThanOrEqual(1);
         await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
-        await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText('1 toko online sudah terkoneksi');
         if (state === 'connected'){
             await expect(this.page.locator(this.marketplace_connection_list_toko_online)).toHaveText(marketplace_name, {ignoreCase: true});
         } else if (state  === 'unconnected'){
@@ -628,10 +627,11 @@ async validateDeleteFailedActivePromotion(marketplace){
     await expect(this.page.locator(this.marketplace_connection_list_delete).nth(index)).toBeEnabled();
 }
 
-async validateConnectedStores() {
+async validateTotalConnectedStores() {
     let marketplace_list = await this.getMarketplaceList();
     let total_connected = marketplace_list.length.toString();
 
+    // If there are expired marketplaces, the total connected marketplaces should be subtracted with expired marketplaces
     if (await this.page.locator(this.marketplace_connection_list_expired).isVisible()) {
         let total_expired = await this.page.locator(this.marketplace_connection_list_expired).count();
         await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected - total_expired + ' toko online sudah terkoneksi');

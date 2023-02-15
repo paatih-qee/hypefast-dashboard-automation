@@ -62,6 +62,7 @@ test('Add marketplace connection when user only have Tokopedia connection ( tags
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateTotalConnectedStores();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
@@ -76,6 +77,7 @@ test('Add marketplace connection when user only have Shopee connection ( tags: @
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateTotalConnectedStores();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
@@ -90,6 +92,7 @@ test('Add marketplace connection when user only have TikTok Shop connection ( ta
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateTotalConnectedStores();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'TikTok Shop');
