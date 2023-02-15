@@ -330,6 +330,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-mission-onboarding-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mission Onboarding Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-regression-mission-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -780,6 +791,7 @@ pipelines:
         - step: *saas-nightly-desktop-customer-demographics-multi-worker
         - step: *saas-nightly-desktop-inventory-multi-worker
         - step: *saas-nightly-desktop-selling-ideas-multi-worker
+        - step: *saas-nightly-desktop-mission-onboarding-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
