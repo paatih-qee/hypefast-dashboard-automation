@@ -28,16 +28,28 @@ validate add product form media (mandatory and format)
 validate add product form SKU produk (mandatory and format)
 validate add product form harga produk (mandatory and format)
 validate add product form pembelian minimal (mandatory and format)
-validate add product form variant togle off and on (mandatory and format)
+validate add product form variant toggle off and on (mandatory and format)
 validate add product form berat produk (mandatory and format)
 validate add product form pre order(mandatory and format)
 validate add product form kondisi (mandatory and format)
 validate add product form button kembali(mandatory and format)
-validate add product form variant atribute and option
-validate add product form variant variant list based on option
-validate add product form variant price
-validate add product form variant stock
-validate add product form variant SKU
+validate add product form variant atribute and option(mandatory and format)
+validate add product form variant variant list based on option(mandatory and format)
+validate add product form variant price(mandatory and format)
+validate add product form variant stock(mandatory and format)
+validate add product form variant SKU(mandatory and format)
+
+Add product without variant
+Add product with 1 variant
+Add product with more than 1 variant(check max if have maximum)
+Add product with more than 1 variant using combination variant atribut and option
+Add product without variant using more than 1 product image , validate primary image
+Add product with variant using different price, validate product price after create
+Add product with varint using variant image(variant image different with product), validate image showing
+add product variant using maximum total image product and variant
+
+
+
 
 
 --//--

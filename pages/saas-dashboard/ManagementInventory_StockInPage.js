@@ -220,32 +220,13 @@ async removeProductFromPopup(new_product,...product){
 async selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3,product_variant4){
     await this.page.click(this.add_sku_master);
     await this.page.waitForTimeout(1000);
-    /*for (let x = 0; x < product.length; x++)  {
-        await this.page.fill(this.popup_add_product_keyword_search,await product.product_name);
-        await this.page.waitForTimeout(2000);
-        await this.page.click(this.popup_add_product_select_first_list);
-        await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product.product_name);
-        await this.page.click(this.popup_add_product_available_variant);
-        await this.page.locator(this.popup_add_product_variant_name).first().waitFor();
-        // check variant length
-        const varianNumbers = await this.page.locator(this.popup_add_product_variant_name).count();
-        console.log("total variant= "+await varianNumbers);
-        for (let i = 0; i < varianNumbers; i++)  {
-            product_variant[i].variant_name.push(await this.page.locator(this.popup_add_product_variant_name).nth(i).textContent());
-            console.log("variant= "+await product_variant[i].variant_name);
-        }
-        for (let y = 0; y < product[x].variant.length; y++) {
-            await this.page.click(this.popup_add_product_select_first_list);
-            await expect(this.page.locator(this.popup_add_product_variant_name)).toHaveText(await product[x].variant.variant_name);
-            product[x].variant.variant_sku = await this.page.textContent(this.popup_add_product_variant_sku);
-        }
-        await this.page.fill(this.popup_add_product_keyword_search,'');
-    }*/
     await this.page.fill(this.popup_add_product_keyword_search,await product.product_name);
     await this.page.waitForTimeout(2000);
     await this.page.click(this.popup_add_product_select_first_list);
     await this.page.waitForTimeout(1000);
     await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product.product_name);
+    product.product_sku = await this.page.textContent(this.popup_add_product_product_sku);
+    console.log("product SKU= "+await product.product_sku);
     await this.page.click(this.popup_add_product_available_variant);
     await this.page.locator(this.popup_add_product_variant_name).first().waitFor();
     product_variant1.variant_name = await this.page.textContent(this.popup_add_product_variant_name+">> nth=0");
@@ -281,29 +262,33 @@ async singleUpdateStockIn(...product){
     }
 }
 
-async singleUpdateProductWithVariantStockIn(...product){
+async singleUpdateProductWithVariantStockIn(product,...product_variant){
     await this.page.waitForTimeout(3000);
-    for (let x = 0; x < product.length; x++)  {
-        await this.page.fill(this.keyword_search_field,await product[x].product_name);
-        await this.page.locator(this.product_list_select_first_list).first().waitFor();
-        // click expand variant
-        await this.page.click(this.product_list_available_variant);
-        await this.page.locator(this.product_list_variant_name).first().waitFor();
-        for (let y = 0; y < product[x].variant.length; y++) {
-            await this.page.click(this.page.locator(this.popup_add_product_select_first_list));
-            await expect(this.page.locator(this.product_list_variant_name)).toHaveText(await product[x].variant[y].variant_name);
-            await expect(this.page.locator(this.product_list_variant_sku)).toHaveText(await product[x].variant[y].variant_sku);
-            await this.page.fill(this.product_list_variant_total_stock_in, product[x].variant.variant_available_stock);
-            await this.page.fill(this.product_list_variant_modal_price, product[x].variant.variant_capital_price);
-            // validate variant total modal tot stok in x mod price
-        }
-        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
-        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
-        // validate product jumlah stok masuk
-        // validate product harga modal
-        // validate product total harga modal
-        await this.page.fill(this.popup_add_product_keyword_search,'');
+    await this.page.fill(this.keyword_search_field,await product.product_name);
+    await this.page.locator(this.product_list_select_first_list).first().waitFor();
+    // click expand variant
+    await this.page.click(this.product_list_available_variant);
+    await this.page.locator(this.product_list_variant_name).first().waitFor();
+    let product_varian_names = await this.getProductVarianNameInList();
+    for (let y = 0; y < product_variant.length; y++) {
+        let index = product_varian_names.indexOf(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.product_list_variant_name).nth(index)).toHaveText(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.product_list_variant_sku).nth(index)).toHaveText(await product_variant[y].variant_sku);
+        //await this.page.fill(this.product_list_variant_total_stock_in+">> nth="+index, product_variant[y].variant_total_stock_in);
+        await this.page.fill(this.product_list_variant_modal_price+">> nth="+index, product_variant[y].variant_modal_price);
+        const variant_total_modal_price = await this.page.textContent(this.product_list_variant_total_modal_price.nth(index));
+        console.log("variant ke = "+y +" "+await variant_total_modal_price);
+        product_variant[y].variant_total_modal_price = variant_total_modal_price.replace("Rp",'');    
+        console.log("variant ke = "+y +" "+await product_variant[y].variant_total_modal_price);
+    
+        // validate variant total modal tot stok in x mod price
     }
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product.product_name);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product.product_sku);
+    // validate product jumlah stok masuk
+    // validate product harga modal
+    // validate product total harga modal
+    await this.page.fill(this.keyword_search_field,'');
 }
 
 async validateProductAddedToProductList(...product){
@@ -686,6 +671,16 @@ async validateProduct(){
     //search product
     //click product
     //assert product
+}
+
+async getProductVarianNameInList(){
+    let product_varian_names = [];
+    // get product varian name in list
+    let productVariantNumbers = await this.page.locator(this.product_list_variant_name).count();
+    for (let i = 0; i < productVariantNumbers; i++)  {
+        product_varian_names.push(await this.page.locator(this.product_list_variant_name).nth(i).textContent());
+    }
+    return product_varian_names
 }
 
 async setDateNew(date) {

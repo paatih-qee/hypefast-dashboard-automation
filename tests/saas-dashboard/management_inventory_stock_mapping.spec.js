@@ -44,7 +44,7 @@ test('Verified User click stock mapping on product and validate back button( tag
     // await managementInventoryProductListPage.validateBackToProductPage(product);
 });
 
-test('Verified User click stock mapping on channel allocation and validate back button( tags: @melaka-product-list )', async ({page})=>
+test('Verified User click stock mapping on channel allocation and validate back button( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
 {
     const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -215,7 +215,7 @@ test('Verified User upload product stock cancelled and User upload product stock
     await managementInventoryStockMapping.stockMappingClickOtherMenu(product1);
 });
 
-test('Verified User upload stock mapping using stock more than melaka value using single update( tags: @melaka-product-list )', async ({page})=>
+test('Verified User upload stock mapping using stock more than melaka value using single update( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
 {
     const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -237,7 +237,7 @@ test('Verified User upload stock mapping using stock more than melaka value usin
     // validate change stok using bulk update more than melaka value
 });
 
-test('Verified User upload stock mapping using stock more than melaka value using bulk update( tags: @melaka-product-list )', async ({page})=>
+test('Verified User upload stock mapping using stock more than melaka value using bulk update( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
 {
     const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
