@@ -627,21 +627,22 @@ async validateDeleteFailedActivePromotion(marketplace){
     await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
     await expect(this.page.locator(this.marketplace_connection_list_delete).nth(index)).toBeEnabled();
 }
-z
-async connectionDeletion(marketplace, action, ...connection_state) {
+
+async validateConnectedStores() {
     let marketplace_list = await this.getMarketplaceList();
-    let total_list = marketplace_list.length;
-    let total_connected = (total_list).toString();
+    let total_connected = marketplace_list.length.toString();
 
-    // Verify marketplace connection list title
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
-
-    if (connection_state.toString().toLowerCase() === 'expired') {
-        let total_expired = await this.page.locator(this.marketplace_connection_list_expired, {timeout:3000}).count();
+    if (await this.page.locator(this.marketplace_connection_list_expired).isVisible()) {
+        let total_expired = await this.page.locator(this.marketplace_connection_list_expired).count();
         await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected - total_expired + ' toko online sudah terkoneksi');
     } else {
         await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected + ' toko online sudah terkoneksi');
     }
+}
+z
+async connectionDeletion(marketplace, action) {
+    // Verify marketplace connection list title
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
 
     // Click button of Aksi then Hapus
     await this.page.click(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action);

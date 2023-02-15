@@ -105,6 +105,7 @@ test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-s
     // Validate Delete proccess and then cancel the process for Tokopedia, Shopee and TikTok
     await mpConnectionPage.connectionDeletion(tokopedia, 'batalkan');
     await mpConnectionPage.connectionDeletion(shopee, 'batalkan');
+    await mpConnectionPage.validateConnectedStores();
 });
 
 test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: @melaka-jobs)', async ({page})=>
@@ -165,6 +166,8 @@ test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
+    // Validate how many connected stores
+    await mpConnectionPage.validateConnectedStores();
     // Delete tiktok connection, if it still connected then close x icon, batalkan or arahkan ke tiktop shop seller center
     await mpConnectionPage.connectionDeletionTiktokConnected(tiktok, 'Close X Icon');
     await mpConnectionPage.connectionDeletionTiktokConnected(tiktok, 'Batalkan');
@@ -183,6 +186,8 @@ test('Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Access to marketplace connection page
     await homePage.clickKoneksiTokoOnlineMenu();
+    // Validate how many connected stores
+    await mpConnectionPage.validateConnectedStores();
     // Delete Tiktok connection until batalkan only
-    await mpConnectionPage.connectionDeletion(tiktok, 'batalkan', tiktok.connection_state);
+    await mpConnectionPage.connectionDeletion(tiktok, 'batalkan');
 });
