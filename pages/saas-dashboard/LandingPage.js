@@ -214,7 +214,7 @@ async checkMobileView() {
     }
 }
 
-async validateHeader(){
+async validateHeaderAsGuest() {
     const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
     if (mobileview) {
         await this.page.locator(this.hamburger_menu).isVisible();
