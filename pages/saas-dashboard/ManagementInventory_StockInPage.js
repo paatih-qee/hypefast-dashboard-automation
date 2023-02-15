@@ -182,8 +182,7 @@ async selectAndAddProductFromPopup(...product){
     
     for (let x = 0; x < product.length; x++)  {
         await this.page.fill(this.popup_add_product_keyword_search,await product[x].product_name);
-        await this.page.locator(this.popup_add_product_select_first_list).first().waitFor();
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(2000);
         await this.page.click(this.popup_add_product_select_all);
         await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product[x].product_name);
         product[x].product_sku = await this.page.textContent(this.popup_add_product_product_sku);
