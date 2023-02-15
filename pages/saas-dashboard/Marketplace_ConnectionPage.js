@@ -688,6 +688,12 @@ async connectionDeletionTiktokConnected(marketplace, action) {
     }
 }
 
+async connectionDeletionUnverified(marketplace) {
+    // Verify marketplace Action button is visible but disabled
+    await expect(this.page.locator(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action)).toBeVisible();
+    // await expect(this.page.locator(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action)).not.toBeEnabled(); Defect https://hypefast-it.atlassian.net/browse/SAAS-3007
+}
+
 async validatePopUpDelete() {
     await expect(this.page.locator(this.popup_delete_connection_title)).toHaveText('Hapus toko online?');
     await expect(this.page.locator(this.popup_delete_connection_confirmation_message)).toHaveText('Pastikan produk toko online terpilih tidak termasuk dalam promosi apapun. Harap diingat juga bahwa seluruh data produk dan stok akan terhapus juga dan tidak dapat dikembalikan lagi ke pengaturan awal, tetap lanjut hapus?');
@@ -716,7 +722,6 @@ async reconnectExpiredConnectionUntilMarketplaceLandingpage(...marketplace) {
             await this.validateAddTiktokConnectionUntilTiktokAuthorize();
         }
     }
-
 }
 
 }

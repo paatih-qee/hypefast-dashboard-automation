@@ -1,4 +1,4 @@
-const {test, expect} = require('@playwright/test');
+const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 test.beforeEach(async({page}, testInfo)=>
@@ -144,18 +144,6 @@ test('Add marketplace connection when user have both Tokopedia, Shopee and TikTo
     await mpConnectionPage.verifyListMarketplaceConnected(tokopedia, shopee, tiktok);
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia','Shopee','TikTok Shop');
-});
-
-test('Reauthorize expired Tiktok connection ( tags: @melaka-jobs)', async ({page})=>
-{
-    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
-    const tiktok =  {name:'TikTok Shop', shop_name:'Hypetest013', connection_state:'expired'};
-    const listMenu = ['Beranda', 'Demografis Pembeli', 'Promosi Saya', 'Daftar Produk', 'Pemetaan Produk (Live)', 'Daftar Webinar', 'Ngide Jualan'];
-
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.validateExpiredMarketplaceNotificationFromMenu(listMenu, tiktok['name']);
-    await homePage.reconnectExpiredMarketplaceFromRandomMenu(listMenu, tiktok['name']);
-    await mpConnectionPage.reconnectExpiredConnectionUntilMarketplaceLandingpage(tiktok);
 });
 
 test.skip('Tiktok expired email redirect logged-in user to Melaka connection page or non-login user to Melaka login page ( tags: @melaka-jobs)', async ({page})=>

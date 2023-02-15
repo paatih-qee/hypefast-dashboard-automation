@@ -192,3 +192,21 @@ test('Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @
     // Delete Tiktok connection until batalkan only
     await mpConnectionPage.connectionDeletion(tiktok, 'batalkan');
 });
+
+test('Tiktok Delete - Delete Tiktok connection if user unverified ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+{
+    const account = {email:'akundummyunverified@mail.com', password:'Testingdev123!'};
+    const tiktok = {name:'TikTok Shop', shop_name:'Dummy Tiktok Unverified', connection_state:'connected'};
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Access to marketplace connection page
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // Validate how many connected stores
+    await mpConnectionPage.validateTotalConnectedStores();
+    // Unverified user deletes connection
+    await mpConnectionPage.connectionDeletionUnverified(tiktok);
+});
