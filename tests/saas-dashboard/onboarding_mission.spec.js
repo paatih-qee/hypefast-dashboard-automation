@@ -9,7 +9,7 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
     loginPage = saaSDashboard.getLoginPage();
-    homePage = saasDashboard.getHomePage();
+    homePage = saaSDashboard.getHomePage();
     editProfilePage = saaSDashboard.getEditProfilePage();
     editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
     mailtrapPage = saaSDashboard.getMailtrapPage();
@@ -23,11 +23,10 @@ test('View onboarding mission when user is unverified and has no marketplace con
     const email = process.env[env+'_EMAIL_MISSION_INCOMPLETE'];
     const password = process.env[env+'_PASSWORD_MISSION_INCOMPLETE'];
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(username,password)
-    await homePage.verifyAvatar(username);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password)
     // View onboarding mission when user is unverified and has no marketplace connection
     await homePage.validateVerificationMission('incomplete');
-    await homePage.validateConnectionMission('incomplete');
+    await homePage.validateConnectionMission('all incomplete');
     await homePage.validateUnfinishMission();
     // Validate notification bar verification not displayed on beranda
     await homePage.verifyNotificationBarEmailVerificationNotDisplayed();
@@ -38,8 +37,7 @@ test('No onboarding misson for existing verified user that has at least 1 market
     const email = process.env[env+'_EMAIL_NO_MISSION'];
     const password = process.env[env+'_PASSWORD_NO_MISSION'];
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(username,password)
-    await homePage.verifyAvatar(username);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password)
     // No onboarding misson for existing verified user that has at least 1 marketplace connection
     await homePage.validateNoMissionSection();
 });
@@ -50,28 +48,24 @@ test('Complete account verification mission after change email from existing use
     const username = process.env[env+'_USERNAME_MISSION_COMPLETE'];
     const password = process.env[env+'_PASSWORD_MISSION_COMPLETE'];
 
-    const user1 = {name:'Mission Change', phone: '', email:email, password:password};
+    const user1 = {name: username, phone: '', email:email, password:password};
     const user2 = {name:'Mission Change', phone: '', email:'mission_change@mail.com', password:password};
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(username,password)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password)
     await homePage.verifyAvatar(username);
-    // Complete account verification mission
-    await homePage.validateVerificationMission('complete');
-    await homePage.validateConnectionMission('complete');
-    // Close mission after user already completed onboarding mission
-    await homePage.validateFinishMission();
-    await homePage.closeMission();
+    // await homePage.validateNoMissionSection();
     // Complete account verification mission after change email from existing user
     await homePage.clickEditProfileMenu();
     await editProfilePage.verifyVerifiedAccount(user1);
     await editProfilePage.clickUbahEmailButton();
-    await editProfileChangeEmailPage.successUpdateEmail(user2.email);
-    await editProfilePage.verifyEmailSuccesUpdated(user2.email);
+    await editProfileChangeEmailPage.successUpdateEmail(user2);
+    await editProfilePage.verifyEmailSuccesUpdated(user2);
+    await homePage.goToHomepage();
     // -- Re assign to previous email
     await homePage.clickEditProfileMenu();
     await editProfilePage.clickUbahEmailButton();
-    await editProfileChangeEmailPage.successUpdateEmail(email);
-    await editProfilePage.verifyEmailSuccesUpdated(email);
+    await editProfileChangeEmailPage.successUpdateEmail(user1);
+    await editProfilePage.verifyEmailSuccesUpdated(user1);
     // Send account verification from onboarding mission
     await homePage.goToHomepage();
     await homePage.validateVerificationMission('incomplete');
@@ -84,9 +78,12 @@ test('Complete account verification mission after change email from existing use
     await homePage.clickEditProfileMenu();
     await editProfilePage.verifyVerifiedAccount(user1);
     await homePage.goToHomepage();
+    // Complete account verification mission
     await homePage.validateVerificationMission('complete');
     await homePage.validateConnectionMission('complete');
+    // Close mission after user already completed onboarding mission
     await homePage.validateFinishMission();
+    await homePage.closeMission();
 });
 
 test('Go to marketplace connection from onboarding mission ( tags: @melaka-mission )', async ({page})=>
@@ -94,8 +91,7 @@ test('Go to marketplace connection from onboarding mission ( tags: @melaka-missi
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(username,password)
-    await homePage.verifyAvatar(username);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password)
     // Go to marketplace connection from onboarding mission
     await homePage.validateVerificationMission('complete');
     await homePage.validateConnectionMission('incomplete');
