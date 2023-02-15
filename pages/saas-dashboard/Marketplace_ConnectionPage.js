@@ -707,6 +707,18 @@ async validatePopUpDeleteTiktokExpired() {
     await expect(this.page.locator(this.popup_delete_connection_batalkan_button_tiktok_connected)).toBeEnabled();
 }
 
+async reconnectExpiredConnectionUntilMarketplaceLandingpage(...marketplace) {
+    // Click button of Aksi then Reconnect
+    for (let i = 0; i < marketplace.length; i++) {
+        await this.page.click(`//*[text()='${marketplace[i].name}']` + this.marketplace_connection_list_action);
+        await this.page.click(this.marketplace_connection_list_reconnect);
+        if (marketplace[i].name.toString().toLowerCase() === 'tiktok shop') {
+            await this.validateAddTiktokConnectionUntilTiktokAuthorize();
+        }
+    }
+
+}
+
 }
 
 module.exports = {MarketplaceConnectionPage};
