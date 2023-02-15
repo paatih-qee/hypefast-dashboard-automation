@@ -43,8 +43,8 @@ constructor(page) {
     this.icon_mission_connection = '[data-testid="mission__icon__connection-incomplete"]';
     this.icon_complete_verification = '[data-testid="mission__icon__verification-complete"]';
     this.icon_complete_connection = '[data-testid="mission__icon__connection-complete"]';
-    this.mission_verification_title = '[data-testid="mission__text__verification__title"]';
-    this.mission_verification_desc = '[data-testid="mission__text__verification__desc"]';
+    this.mission_verification_title = '[data-testid="mission__verification__title"]';
+    this.mission_verification_desc = '[data-testid="mission__verification__desc"]';
     this.mission_verification_button = '[data-testid="mission__button__verification"]';
     this.mission_connection_title = '[data-testid="mission__text__connection__title"]';
     this.mission_connection_desc = '[data-testid="mission__text__connection__desc"]';
@@ -1055,16 +1055,17 @@ async validateVerificationMission(status){
     await expect(this.page.locator(this.welcome_title)).toHaveText('Selamat Datang!');
     await expect(this.page.locator(this.mission_title)).toHaveText('Lakukan 2 misi ini untuk memaksimalkan pengalamanmu di Melaka:');
     await expect(this.page.locator(this.mission_verification_title)).toHaveText('Verifikasi Akunmu');
-    await expect(this.page.locator(this.mission_verification_desc)).toHaveText('Akun sudah terverifikasi');
 
     if (status === 'complete'){
         await expect(this.page.locator(this.icon_complete_verification)).toBeVisible();
         await expect(this.page.locator(this.icon_mission_verification)).not.toBeVisible();
+        await expect(this.page.locator(this.mission_verification_desc)).toHaveText('Akun sudah terverifikasi!');
         await expect(this.page.locator(this.mission_verification_button)).toHaveText('Misi Selesai');
         await expect(this.page.locator(this.mission_verification_button)).toBeDisabled();
     } else if (status === 'incomplete'){
         await expect(this.page.locator(this.icon_complete_verification)).not.toBeVisible();
         await expect(this.page.locator(this.icon_mission_verification)).toBeVisible();
+        await expect(this.page.locator(this.mission_verification_desc)).toHaveText('Silahkan verifikasi akun agar bisa menggunakan fitur-fitur di Melaka.');
         await expect(this.page.locator(this.mission_verification_button)).toHaveText('Kirim Link Verifikasi');
         await expect(this.page.locator(this.mission_verification_button)).toBeEnabled();
     } else {
@@ -1077,20 +1078,28 @@ async validateConnectionMission(status){
     await expect(this.page.locator(this.welcome_title)).toHaveText('Selamat Datang!');
     await expect(this.page.locator(this.mission_title)).toHaveText('Lakukan 2 misi ini untuk memaksimalkan pengalamanmu di Melaka:');
     await expect(this.page.locator(this.mission_connection_title)).toHaveText('Koneksikan Toko Online-mu');
-    await expect(this.page.locator(this.mission_connection_desc)).toHaveText('Yay, kamu sudah berhasil mengkoneksikan toko online-mu!');
 
     if (status === 'complete'){
         await expect(this.page.locator(this.icon_complete_connection)).toBeVisible();
         await expect(this.page.locator(this.icon_mission_connection)).not.toBeVisible();
+        await expect(this.page.locator(this.mission_connection_desc)).toHaveText('Yay, kamu sudah berhasil mengkoneksikan toko online-mu!');
         await expect(this.page.locator(this.mission_connection_button)).toHaveText('Misi Selesai');
         await expect(this.page.locator(this.mission_connection_button)).toBeDisabled();
     } else if (status === 'incomplete'){
         await expect(this.page.locator(this.icon_complete_connection)).not.toBeVisible();
         await expect(this.page.locator(this.icon_mission_connection)).toBeVisible();
-        await expect(this.page.locator(this.mission_connection_button)).toHaveText('Perlu Verifikasi Akun');
+        await expect(this.page.locator(this.mission_connection_desc)).toHaveText('Tanpa koneksi toko online, Melaka tidak dapat memperoleh dan menampilkan data-data penting terkait dengan toko milikmu.');
+        await expect(this.page.locator(this.mission_connection_button)).toHaveText('Koneksikan Sekarang');
         await expect(this.page.locator(this.mission_connection_button)).toBeEnabled();
-    } else {
-        console.error('only two option for verification status, complete or incomplete');
+    } else if (status === 'all incomplete'){
+        await expect(this.page.locator(this.icon_complete_connection)).not.toBeVisible();
+        await expect(this.page.locator(this.icon_mission_connection)).toBeVisible();
+        await expect(this.page.locator(this.mission_connection_desc)).toHaveText('Tanpa koneksi toko online, Melaka tidak dapat memperoleh dan menampilkan data-data penting terkait dengan toko milikmu.');
+        await expect(this.page.locator(this.mission_connection_button)).toHaveText('Perlu Verifikasi Akun');
+        await expect(this.page.locator(this.mission_connection_button)).toBeDisabled();
+    }
+    else {
+        console.error('only 3 option for verification status. complete, incomplete or all incomplete');
     }
 }
 
@@ -1141,6 +1150,7 @@ async verifyNotificationBarEmailVerificationNotDisplayed() {
 }
 
 async validateSnackbarEmailVerificationSent() {
+    const message = 'Link verifikasi sudah terkirim! Harap cek email untuk melakukan verifikasi.'
     await this.page.waitForSelector(this.success_sent_verification_link_snackbar);
     await expect(this.page.locator(this.success_sent_verification_link_snackbar )).toHaveText(message);
 }
