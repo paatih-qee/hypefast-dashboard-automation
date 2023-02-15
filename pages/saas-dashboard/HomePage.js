@@ -999,7 +999,7 @@ async #selectExpiredMarketplaceConnectionFromMenus(menus, marketplace) {
             await this.#validateExpiredMarketplaceNotificationBar(marketplace);
             break;
         case 'Daftar Produk':
-            await this.page.locator(this.manajemen_inventory_menu).click();
+            await this.page.locator(this.manajemen_inventory_menu).click({delay:3000});
             await this.page.locator(this.manajemen_inventory_product_list_submenu).click();
             await this.#validateExpiredMarketplaceNotificationBar(marketplace);
             break;
@@ -1011,17 +1011,30 @@ async #selectExpiredMarketplaceConnectionFromMenus(menus, marketplace) {
             await this.#validateExpiredMarketplaceNotificationBar(marketplace);
             break;
         case 'Daftar Webinar':
-            await this.page.locator(this.daftar_webinar_menu).click();
-            const pageUrl = process.env[process.env.ENV + 'STAGING_SAAS_LANDINGPAGE_URL'];
-            await this.page.goto(pageUrl);
-
-            await expect(this.page.locator(this.notification_expired_marketplace_icon)).not.toBeVisible();
-            await expect(this.page.locator(this.notification_expired_marketplace_content)).not.toHaveText('Harap periksa koneksi toko online dan lakukan koneksi ulang.');
-            await expect(this.page.locator(this.notification_expired_marketplace_link)).not.toHaveText('LIHAT KONEKSI TOKO ONLINE');
-
-            if (marketplace.toLowerCase() === 'tiktok') {
-                await expect(this.page.locator(this.notification_expired_marketplace_title)).not.toHaveText('Koneksi TikTok Shop-mu kedaluwarsa!');
-            }
+            const [webinarPage] = await Promise.all([
+                this.page.waitForEvent('popup'),
+                await this.page.locator(this.daftar_webinar_menu).click()
+            ]);
+            await webinarPage.waitForLoadState();
+            await expect(webinarPage).toHaveURL(/.hypefast.id\/events/, {timeout: 5000});
+            await expect(webinarPage.locator(this.notification_expired_marketplace_icon)).not.toBeVisible();
+            await expect(webinarPage.locator(this.notification_expired_marketplace_title)).not.toBeVisible();
+            await expect(webinarPage.locator(this.notification_expired_marketplace_content)).not.toBeVisible();
+            await expect(webinarPage.locator(this.notification_expired_marketplace_link)).not.toBeVisible();
+            await webinarPage.close();
+            break;
+        case 'Ngide Jualan':
+            const [ideaPage] = await Promise.all([
+                this.page.waitForEvent('popup'),
+                await this.page.locator(this.selling_idea_menu).click()
+            ]);
+            await ideaPage.waitForLoadState();
+            await expect(ideaPage).toHaveURL(/.hypefast.id\/selling-ideas/, {timeout: 5000});
+            await expect(ideaPage.locator(this.notification_expired_marketplace_icon)).not.toBeVisible();
+            await expect(ideaPage.locator(this.notification_expired_marketplace_title)).not.toBeVisible()
+            await expect(ideaPage.locator(this.notification_expired_marketplace_content)).not.toBeVisible();
+            await expect(ideaPage.locator(this.notification_expired_marketplace_link)).not.toBeVisible();
+            await ideaPage.close();
             break;
     }
 }

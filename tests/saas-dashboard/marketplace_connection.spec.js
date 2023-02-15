@@ -1,4 +1,4 @@
-const {test, expect} = require('@playwright/test');
+const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 test.beforeEach(async({page}, testInfo)=>
@@ -62,6 +62,7 @@ test('Add marketplace connection when user only have Tokopedia connection ( tags
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateTotalConnectedStores();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
@@ -76,6 +77,7 @@ test('Add marketplace connection when user only have Shopee connection ( tags: @
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateTotalConnectedStores();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
@@ -90,6 +92,7 @@ test('Add marketplace connection when user only have TikTok Shop connection ( ta
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateTotalConnectedStores();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'TikTok Shop');
@@ -137,22 +140,10 @@ test('Add marketplace connection when user have both Tokopedia, Shopee and TikTo
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateTotalConnectedStores();
     await mpConnectionPage.verifyListMarketplaceConnected(tokopedia, shopee, tiktok);
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia','Shopee','TikTok Shop');
-});
-
-test.skip('Reauthorize expired Tiktok connection ( tags: @melaka-jobs)', async ({page})=>
-{
-    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
-    const tiktok = {name:'TikTok Shop', shop_name:'', url:'', connection_state:'expired'};
-    const listMenu = ['Beranda', 'Demografis Pembeli', 'Promosi Saya', 'Daftar Produk', 'Pemetaan Produk (Live)'];
-
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.validateExpiredMarketplaceNotificationFromMenu(listMenu, tiktok['name']);
-    await homePage.reconnectExpiredMarketplaceFromRandomMenu(listMenu, tiktok['name']);
-    await mpConnnectionPage.verifyListMarketplaceConnected(tiktok['name'], tiktok['shop_name'], tiktok['url'], tiktok['connection_state']);
-    await homePage.validateExpiredMarketplaceNotificationFromMenu('Daftar Webinar');
 });
 
 test.skip('Tiktok expired email redirect logged-in user to Melaka connection page or non-login user to Melaka login page ( tags: @melaka-jobs)', async ({page})=>
