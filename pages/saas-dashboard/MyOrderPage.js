@@ -6,77 +6,79 @@ class MyOrderPage {
 constructor(page) {
     this.page = page;
     //locators
-    this.goto_mp_connection_button = '[data-testid="no-connection-popup__button__goto-mp-connection"]'
+    this.goto_mp_connection_button = '[data-testid="no-connection-popup__button__goto-mp-connection"]';
     this.no_marketplace_popup_title = '[data-testid="no-connection-popup__text__title"]';
     this.no_marketplace_popup_content = '[data-testid="no-connection-popup__text__content"]';
-    this.download_data_button = '[data-testid="my-order__button__download-data"]'
-    this.sync_order_button = '[data-testid="my-order__button__sync-order"]'
-    this.search_order_field = '[data-testid="my-order__field__search-order"]'
-    this.packaging_speed_label = '[data-testid="my-order__text__packaging-speed__label"]'
-    this.packaging_speed_value = '[data-testid="my-order__text__packaging-speed__value"]'
-    this.packaging_speed_value = '[data-testid="my-order__text__packaging-speed__highlight"]'
-    this.need_processing_label = '[data-testid="my-order__text__need-processing__label"]'
-    this.need_processing_value = '[data-testid="my-order__text__need-processing__value"]'
-    this.total_order_label = '[data-testid="my-order__text__total-order__label"]'
-    this.total_order_label = '[data-testid="my-order__text__total-order__value"]'
-    this.order_completed_label = '[data-testid="my-order__text__order-completed__label"]'
-    this.order_completed_value = '[data-testid="my-order__text__order-completed__value"]'
-    this.all_tab = '[data-testid="my-order__text__all-tab"]'
-    this.new_order_tab = '[data-testid="my-order__text__new-order-tab"]'
-    this.sent_tab = '[data-testid="my-order__text__sent-tab"]'
-    this.finished_tab = '[data-testid="my-order__text__finished-tab"]'
-    this.filter_icon = '[data-testid="my-order__icon__filter"]'
-    this.sort_icon = '[data-testid="my-order__icon__sort"]'
-    this.cancelled_tab = '[data-testid="my-order__text__cancelled-tab"]'
-    this.waiting_for_payment_child_tab = '[data-testid="my-order__text__waiting-for-payment-child-tab"]'
-    this.unprocessed_child_tab = '[data-testid="my-order__text__unprocessed-child-tab"]'
-    this.set_delivery_child_tab = '[data-testid="my-order__text__set-delivery-child-tab"]'
-    this.no_order_information = 'text="Belum ada order masuk."'
-    this.my_order_page_header_title = '[data-testid="my-order__text__my-order-page-header-title"]'
-    this.my_order_page_header_highlight = '[data-testid="my-order__text__my-order-page-header-highlight"]'
-    this.order_list_status = '[data-testid="my-order__text__order-list-status"]'
-    this.order_list_time = '[data-testid="my-order__text__order-list-time"]'
-    this.order_list_orderid = '[data-testid="my-order__text__order-list-orderid"]'
-    this.order_list_marketplace_name = '[data-testid="my-order__text__order-list-marketplace-name"]'
-    this.order_list_marketplace_store_name = '[data-testid="my-order__text__order-list-marketplace-store-name"]'
-    this.order_list_courier_name = '[data-testid="my-order__text__order-list--courier-name"]'
-    this.order_list_product_name = '[data-testid="my-order__text__order-list-marketplace-product-name"]'
-    this.order_list_product_variant_sku_label = '[data-testid="my-order__text__order-list--product-variant-sku__label"]'
-    this.order_list_product_variant_sku_value = '[data-testid="my-order__text__order-list-product-variant-sku__value"]'
-    this.order_list_product_variant_name = '[data-testid="my-order__text__order-list-product-variant-name"]'
-    this.order_list_product_variant_price = '[data-testid="my-order__text__order-list-product-variant-price"]'
-    this.order_list_product_variant_total = '[data-testid="my-order__text__order-list-product-variant-total"]'
+    this.download_data_button = '[data-testid="my-order__button__download-data"]';
+    this.sync_order_button = '[data-testid="my-order__button__sync-order"]';
+    this.search_order_field = '[data-testid="my-order__field__search-order"]';
+    this.packaging_speed_label = '[data-testid="my-order__text__packaging-speed__label"]';
+    this.packaging_speed_value = '[data-testid="my-order__text__packaging-speed__value"]';
+    this.packaging_speed_value = '[data-testid="my-order__text__packaging-speed__highlight"]';
+    this.need_processing_label = '[data-testid="my-order__text__need-processing__label"]';
+    this.need_processing_value = '[data-testid="my-order__text__need-processing__value"]';
+    this.total_order_label = '[data-testid="my-order__text__total-order__label"]';
+    this.total_order_value = '[data-testid="my-order__text__total-order__value"]';
+    this.order_completed_label = '[data-testid="my-order__text__order-completed__label"]';
+    this.order_completed_value = '[data-testid="my-order__text__order-completed__value"]';
+    this.all_tab = '[data-testid="my-order__text__tab"]:nth-child(1)>span';
+    this.new_order_tab = '[data-testid="my-order__text__tab"]:nth-child(2)>span';
+    this.sent_tab = '[data-testid="my-order__text__tab"]:nth-child(3)>span';
+    this.finished_tab = '[data-testid="my-order__text__tab"]:nth-child(4)>span';
+    this.cancelled_tab = '[data-testid="my-order__text__tab"]:nth-child(5)>span';
+    this.filter_icon = '[data-testid="my-order__icon__filter"]';
+    this.sort_icon = '[data-testid="my-order__icon__sort"]';
+    this.waiting_for_payment_child_tab = '[data-testid="my-order__text__waiting-for-payment-child-tab"]';
+    this.unprocessed_child_tab = '[data-testid="my-order__text__unprocessed-child-tab"]';
+    this.set_delivery_child_tab = '[data-testid="my-order__text__set-delivery-child-tab"]';
+    this.no_order_information_section = '[data-testid="my-order__text__no-order-information"]';
+    this.no_order_information_text = 'text="Belum ada order masuk."';
+    this.my_order_page_header_title = 'text="Order"';
+    this.my_order_page_header_highlight = 'text="Seluruh order dari toko online kamu."';
+    this.order_list_status = '[data-testid="my-order__text__order-list-status"]';
+    this.order_list_time = '[data-testid="my-order__text__order-list-time"]';
+    this.order_list_orderid = '[data-testid="my-order__text__order-list-orderid"]';
+    this.order_list_marketplace_name = '[data-testid="my-order__text__order-list-marketplace-name"]';
+    this.order_list_marketplace_store_name = '[data-testid="my-order__text__order-list-marketplace-store-name"]';
+    this.order_list_courier_name = '[data-testid="my-order__text__order-list--courier-name"]';
+    this.order_list_product_name = '[data-testid="my-order__text__order-list-marketplace-product-name"]';
+    this.order_list_product_variant_sku_label = '[data-testid="my-order__text__order-list--product-variant-sku__label"]';
+    this.order_list_product_variant_sku_value = '[data-testid="my-order__text__order-list-product-variant-sku__value"]';
+    this.order_list_product_variant_name = '[data-testid="my-order__text__order-list-product-variant-name"]';
+    this.order_list_product_variant_price = '[data-testid="my-order__text__order-list-product-variant-price"]';
+    this.order_list_product_variant_total = '[data-testid="my-order__text__order-list-product-variant-total"]';
     this.order_list_detail_order_base_button_text = '[data-testid="promotion__base_button_text__order-detail"]';
-    this.order_list_product_order_price_label = '[data-testid="my-order__text__order-list--order-price__label"]'
-    this.order_list_product_order_price_value = '[data-testid="my-order__text__order-list--order-price__value"]'
-    this.set_delivery_button = '[data-testid="my-order__button__set-delivery"]'
-    this.popup_tokopedia_pickup_title = '[data-testid="my-order-popup__text__tokopedia-pickup-title"]'
-    this.popup_tokopedia_pickup_address_label = '[data-testid="my-order-popup__text__tokopedia-pickup-address__label"]'
-    this.popup_tokopedia_pickup_address_value = '[data-testid="my-order-popup__text__tokopedia-pickup-address__value"]'
-    this.popup_tokopedia_pickup_date_time_label = '[data-testid="my-order-popup__text__tokopedia-pickup-date-time__label"]'
-    this.popup_tokopedia_pickup_date = '[data-testid="my-order-popup__text__tokopedia-pickup-date"]'
-    this.popup_tokopedia_pickup_time = '[data-testid="my-order-popup__text__tokopedia-pickup-date"]'
-    this.popup_save_button = '[data-testid="my-order-popup__button__save"]'
-    this.popup_cancel_button = '[data-testid="my-order-popup__button__cancel"]'
-    this.popup_dropoff_radio_button = '[data-testid="my-order-popup__radio-dropoff"]'
-    this.popup_pickup_radio_button = '[data-testid="my-order-popup__radio-pickup"]'
-    this.popup_tokopedia_dropoff_title = '[data-testid="my-order-popup__text__tokopedia-dropoff-title"]'
-    this.popup_awb_field = '[data-testid="my-order-popup__field__awb"]'
-    this.order_list_edit_awb = '[data-testid="my-order__icon__edit-awb"]'
-    this.order_list_save_awb = '[data-testid="my-order__icon__save-awb"]'
-    this.order_list_awb_field = '[data-testid="my-order__field__awb"]'
-    this.order_id_search_result = '[data-testid="my-order-modal-search-result__text__order-id"]'
-    this.popup_cancel_title = '[data-testid="my-order-popup-cancel__text__title"]'
-    this.popup_cancel_order_id = '[data-testid="my-order-popup-cancel__text__cancel-order-id"]'
-    this.popup_cancel_out_of_range_radio_button = '[data-testid="my-order-popup-cancel_radio-button__out-of-range"]'
-    this.popup_cancel_cod_not_available_radio_button = '[data-testid="my-order-popup-cancel__radio-button__cod-not-available"]'
-    this.popup_cancel_empty_stock_radio_button = '[data-testid="my-order-popup-cancel__radio-button__empty-stock"]'
-    this.popup_cancel_request_from_buyer_radio_button = '[data-testid="my-order-popup-cancel__radio-button__request-from-buyer"]'
-    this.popup_cancel_request_reason_cancel_field = '[data-testid="my-order-popup-cancel__field__reason_cancel"]'
-    this.popup_cancel_back_button = '[data-testid="my-order-popup-cancel__button__back"]'
-    this.popup_cancel_order_button = '[data-testid="my-order-popup-cancel__button__cancel"]'
+    this.order_list_product_order_price_label = '[data-testid="my-order__text__order-list--order-price__label"]';
+    this.order_list_product_order_price_value = '[data-testid="my-order__text__order-list--order-price__value"]';
+    this.set_delivery_button = '[data-testid="my-order__button__set-delivery"]';
+    this.popup_tokopedia_pickup_title = '[data-testid="my-order-popup__text__tokopedia-pickup-title"]';
+    this.popup_tokopedia_pickup_address_label = '[data-testid="my-order-popup__text__tokopedia-pickup-address__label"]';
+    this.popup_tokopedia_pickup_address_value = '[data-testid="my-order-popup__text__tokopedia-pickup-address__value"]';
+    this.popup_tokopedia_pickup_date_time_label = '[data-testid="my-order-popup__text__tokopedia-pickup-date-time__label"]';
+    this.popup_tokopedia_pickup_date = '[data-testid="my-order-popup__text__tokopedia-pickup-date"]';
+    this.popup_tokopedia_pickup_time = '[data-testid="my-order-popup__text__tokopedia-pickup-date"]';
+    this.popup_save_button = '[data-testid="my-order-popup__button__save"]';
+    this.popup_cancel_button = '[data-testid="my-order-popup__button__cancel"]';
+    this.popup_dropoff_radio_button = '[data-testid="my-order-popup__radio-dropoff"]';
+    this.popup_pickup_radio_button = '[data-testid="my-order-popup__radio-pickup"]';
+    this.popup_tokopedia_dropoff_title = '[data-testid="my-order-popup__text__tokopedia-dropoff-title"]';
+    this.popup_awb_field = '[data-testid="my-order-popup__field__awb"]';
+    this.order_list_edit_awb = '[data-testid="my-order__icon__edit-awb"]';
+    this.order_list_save_awb = '[data-testid="my-order__icon__save-awb"]';
+    this.order_list_awb_field = '[data-testid="my-order__field__awb"]';
+    this.order_id_search_result = '[data-testid="my-order-modal-search-result__text__order-id"]';
+    this.popup_cancel_title = '[data-testid="my-order-popup-cancel__text__title"]';
+    this.popup_cancel_order_id = '[data-testid="my-order-popup-cancel__text__cancel-order-id"]';
+    this.popup_cancel_out_of_range_radio_button = '[data-testid="my-order-popup-cancel_radio-button__out-of-range"]';
+    this.popup_cancel_cod_not_available_radio_button = '[data-testid="my-order-popup-cancel__radio-button__cod-not-available"]';
+    this.popup_cancel_empty_stock_radio_button = '[data-testid="my-order-popup-cancel__radio-button__empty-stock"]';
+    this.popup_cancel_request_from_buyer_radio_button = '[data-testid="my-order-popup-cancel__radio-button__request-from-buyer"]';
+    this.popup_cancel_request_reason_cancel_field = '[data-testid="my-order-popup-cancel__field__reason_cancel"]';
+    this.popup_cancel_back_button = '[data-testid="my-order-popup-cancel__button__back"]';
+    this.popup_cancel_order_button = '[data-testid="my-order-popup-cancel__button__cancel"]';
     this.popup_cancel_all_checkbox = '[data-testid="my-order-popup-cancel__checkbox__select-all"]';
     this.popup_cancel_checkbox = '[data-testid="my-order-popup-cancel__checkbox__product"]';
+    this.my_order_breadcrumb = '[data-testid="breadcrumbs"]';
 }
 
 async verifyNoMPConnected() {
@@ -87,39 +89,70 @@ async verifyNoMPConnected() {
     await expect(this.page.locator(this.no_marketplace_popup_content)).toBeVisible();
     await expect(this.page.locator(this.no_marketplace_popup_title)).toHaveText(title);
     await expect(this.page.locator(this.no_marketplace_popup_content)).toHaveText(content);
+    // Validate all tabs are disable
+    await expect(this.page.locator(this.all_tab)).toBeDisabled();
+    await expect(this.page.locator(this.new_order_tab)).toBeDisabled();
+    await expect(this.page.locator(this.sent_tab)).toBeDisabled();
+    await expect(this.page.locator(this.finished_tab)).toBeDisabled();
+    await expect(this.page.locator(this.cancelled_tab)).toBeDisabled();
     // Validate goto mp connection button working well
     await this.page.click(this.goto_mp_connection_button);
 }
 
 async verifyHeaderOrderPage() {
     // Verify title header on header page
-    await expect(this.page.locator(this.my_order_page_header_title)).toHaveText("Order");
-    await expect(this.page.locator(this.my_order_page_header_highlight)).toHaveText("Seluruh order dari toko online kamu.");
+    await expect(this.page.locator(this.my_order_breadcrumb)).not.toBeVisible();
+    await expect(this.page.locator(this.my_order_page_header_title)).toBeVisible();
+    await expect(this.page.locator(this.my_order_page_header_highlight)).toBeVisible();
 }
 
 async verifyNoOrderInTheList() {
     // Verify title header on header page
     await this.verifyHeaderOrderPage();
     // Verify all content in the order page
-    await expect(this.page.locator(this.download_data_button)).toBeDisabled();
+    // await expect(this.page.locator(this.download_data_button)).toBeDisabled(); //Not developing yet and still waiting to next release
     await expect(this.page.locator(this.sync_order_button)).toBeEnabled();
-    await expect(this.page.locator(this.search_order_field)).toBeVisible();
-    await expect(this.page.locator(this.packaging_speed_label)).toHaveText("Kecepatan Pengemasan");
-    await expect(this.page.locator(this.packaging_speed_value)).toHaveText("Tidak ada data");
-    await expect(this.page.locator(this.packaging_speed_val)).toHaveText("Semangat, kamu bisa lebih baik lagi!");
+    // await expect(this.page.locator(this.search_order_field)).toBeVisible(); //Not developing yet and still waiting to next release
+    // await expect(this.page.locator(this.packaging_speed_label)).toHaveText("Kecepatan Pengemasan"); //Not developing yet and still waiting to next release
+    // await expect(this.page.locator(this.packaging_speed_value)).toHaveText("Tidak ada data"); //Not developing yet and still waiting to next release
+    // await expect(this.page.locator(this.packaging_speed_val)).toHaveText("Semangat, kamu bisa lebih baik lagi!"); //Not developing yet and still waiting to next release
     await expect(this.page.locator(this.need_processing_label)).toHaveText("Butuh Diproses");
     await expect(this.page.locator(this.need_processing_value)).toHaveText("0");
     await expect(this.page.locator(this.total_order_label)).toHaveText("Total Order");
     await expect(this.page.locator(this.total_order_value)).toHaveText("0");
-    await expect(this.page.locator(this.total_order_label)).toHaveText("Order Selesai");
-    await expect(this.page.locator(this.total_order_value)).toHaveText("0");
+    await expect(this.page.locator(this.order_completed_label)).toHaveText("Order Selesai");
+    await expect(this.page.locator(this.order_completed_value)).toHaveText("0");
     // Verify all tab is visible
     await expect(this.page.locator(this.all_tab)).toBeVisible();
+    await expect(this.page.locator(this.all_tab)).toHaveText("Semua (0)");
     await expect(this.page.locator(this.new_order_tab)).toBeVisible();
+    await expect(this.page.locator(this.new_order_tab)).toHaveText("Order Baru (0)");
     await expect(this.page.locator(this.sent_tab)).toBeVisible();
+    await expect(this.page.locator(this.sent_tab)).toHaveText("Dikirim (0)");
     await expect(this.page.locator(this.finished_tab)).toBeVisible();
-    // Verify no order info
-    await expect(this.page.locator(this.no_order_information)).toBeVisible();
+    await expect(this.page.locator(this.finished_tab)).toHaveText("Selesai (0)");
+    await expect(this.page.locator(this.cancelled_tab)).toBeVisible();
+    await expect(this.page.locator(this.cancelled_tab)).toHaveText("Batal (0)");
+    // Verify no order info on All tab
+    await this.selectSpesificTab('Semua');
+    await expect(this.page.locator(this.no_order_information_section)).toBeVisible();
+    await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
+    // Verify no order info on New Order tab
+    await this.selectSpesificTab('Order Baru');
+    await expect(this.page.locator(this.no_order_information_section)).toBeVisible();
+    await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
+    // Verify no order info on Sent tab
+    await this.selectSpesificTab('Dikirim');
+    await expect(this.page.locator(this.no_order_information_section)).toBeVisible();
+    await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
+    // Verify no order info on Sent tab
+    await this.selectSpesificTab('Selesai');
+    await expect(this.page.locator(this.no_order_information_section)).toBeVisible();
+    await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
+    // Verify no order info on Cancelled tab
+    await this.selectSpesificTab('Batal');
+    await expect(this.page.locator(this.no_order_information_section)).toBeVisible();
+    await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
 }
 
 async verifyOrderListOnlyDisplaySpesificMarketplace(marketplace_name) {
@@ -176,7 +209,7 @@ async selectSpesificTab(tab){
     }
 }
 
-async selectSpesificTab(child_tab){
+async selectSpesificChildTab(child_tab){
     switch (child_tab) {
         case 'Menunggu Pembayaran':
             await this.page.click(this.waiting_for_payment_child_tab);
