@@ -161,7 +161,7 @@ async verifyConnectedMarketplaceFilter(...connectedMarketplaces) {
     for (let i = 0; i < connectedMarketplaces.length; i++) {
         switch (connectedMarketplaces[i].toLowerCase()) {
             case ('shopee'):
-                await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
+                await expect(this.page.locator(this.shopee_checkbox)).toBeDisabled();
                 break;
             case ('tokopedia'):
                 await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
