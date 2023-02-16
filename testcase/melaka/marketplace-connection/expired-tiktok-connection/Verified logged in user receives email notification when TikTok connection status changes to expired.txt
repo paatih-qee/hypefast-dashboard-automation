@@ -1,6 +1,6 @@
-Feature: TikTok Expired Email Notification
+Verified logged in user receives email notification when TikTok connection status changes to expired
 
-  Scenario: Verified logged in user receives email notification when TikTok connection status changes to expired
+  Scenario:
     Given User Melaka A is already connected to Tiktok Shop account
     And the cron job has been executed and the Tiktok Connection status on User Melaka A has changed to expired
     And User Melaka A logs in to the main dashboard
