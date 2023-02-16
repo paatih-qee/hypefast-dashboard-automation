@@ -4,7 +4,7 @@ Feature: TikTok Expired Email Notification
     Given User Melaka A is already connected to Tiktok Shop account
     And the cron job has been executed and the Tiktok Connection status on User Melaka A has changed to expired
     When User Melaka A logs in to Mailtrap and goes to the Inbox
-    Then User Melaka A should see a new email with the following details:
+    And User Melaka A should see a new email with the following details:
       | Field             | Expected Value                                  |
       | Melaka banner     | visible                                         |
       | Subject           | "Koneksi TikTok Kedaluwarsa!"                   |
@@ -15,8 +15,8 @@ Feature: TikTok Expired Email Notification
     Then User Melaka A should be redirected to the login page
     And User Melaka A logs in to the main dashboard
     And User Melaka A goes to the "Profile" menu and accesses the "Koneksi Toko Online" menu
-    Then User Melaka A should see that the Tiktok Shop connection status is "Kadaluarsa"
+    And User Melaka A should see that the Tiktok Shop connection status is "Kadaluarsa"
     And User Melaka A goes to the "Beranda" menu
-    Then User Melaka A should see a warning notification bar on top of the page with the following details:
+    And User Melaka A should see a warning notification bar on top of the page with the following details:
       | Title                                            | Content                                                        | Link                          |
       | "Koneksi TikTok Shop-mu kedaluwarsa!"             | "Harap periksa koneksi toko online dan lakukan koneksi ulang." | "LIHAT KONEKSI TOKO ONLINE"   |
