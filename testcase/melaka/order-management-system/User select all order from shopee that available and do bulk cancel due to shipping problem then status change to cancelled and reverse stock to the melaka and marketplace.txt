@@ -1,0 +1,30 @@
+User select all order from shopee that available and do bulk cancel due to shipping problem then status change to cancelled and reverse stock to the melaka and marketplace
+
+    // SAAS-1780
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    Scenario :
+    WHEN User click my order menu and will be redirected to the my order page
+    AND User go to "Semua" tab
+    AND User will see 1 order that available to cancel (status paid) from shopee
+    AND User will see 1 order that available to cancel (status unpaid) from shopee
+    AND User choose all order in the order list first page
+    THEN User will see "Order Dipilih : 2" in the bulk action popup
+    AND User will see "Batalkan (2)" button in the bulk action popup
+    THEN User see text "Daftar Produk yang akan dibatalkan" above product list
+    AND User will see 2 product list in the "Alasan Batalkan Order" popup
+    AND User will see first product with 1 variant in the "Daftar Produk yang akan dibatalkan" section
+    AND User will see first product with 1 variant in the "Daftar Produk yang akan dibatalkan" section
+    AND User select "Area di Luar jangkauan" option radio button
+    WHEN User input reason "Berikan alasan" failed
+    THEN User will see "Batalkan Order" button is enable
+    WHEN User click "Batalkan Order" button and "Alasan Batalkan Order" popup will be dismiss
+    AND User will be redirected to the order list page
+    THEN User will see snackbar "Pembatalan 2 dari 2 order berhasil!" if the cancel processing already done
+    AND User validate that orders that have been successfully canceled no longer appear in the "Semua" tab
+    AND User validate that orders that have been successfully canceled no longer appear in the "Menunggu Pembayaran" child tab
+    AND User validate that orders that have been successfully canceled no longer appear in the "Belum Diproses" child tab
+    AND User validate that orders that have been successfully canceled will reverse the stock to the marketplace
+    AND User validate that orders that have been successfully canceled will reverse the stock to the Melaka

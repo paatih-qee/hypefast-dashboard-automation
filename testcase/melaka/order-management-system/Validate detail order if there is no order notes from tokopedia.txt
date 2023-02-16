@@ -1,0 +1,14 @@
+Validate detail order if there is no order notes from tokopedia
+
+    // SAAS-1655
+    Precondition :
+    GIVEN User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    Scenario :
+    WHEN User click my order menu and will be redirected to the my order page
+    AND User go to "Semua" tab
+    AND User will see 1 order that have no order notes
+    WHEN User click "Detil Pesanan" button from order list
+    AND User will see "Detil Pesanan" popup
+    THEN The system will hide "Lihat catatan pembeli" section

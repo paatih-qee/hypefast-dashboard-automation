@@ -1,0 +1,33 @@
+Successful Adding new Tokopedia connection
+
+    Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+    Scenario :
+    WHEN User go to "Profile" menu and access to "Koneksi Toko Online" menu
+    AND User redirected to "Koneksi Toko Online" page
+    AND User can see markeplace connection list should not have connection to shopee
+    AND User click "Tambah Toko Online" button on "Koneksi Toko Online" page
+    AND User see "Koneksi Toko Online" Popup
+    AND User see popup title "Koneksikan toko online"
+    AND User see popup subtitle "Toko online apa yang mau kamu koneksikan?"
+    AND User see dropdown "Toko Online"
+    AND User see "Kembali" button is enable
+    AND User see "Lanjutkan Proses Koneksi" button is disable
+    AND User click "Toko Online" dropdown and choose "Tokopedia" option on "Koneksi Toko Online" Popup
+    AND User see "Koneksi Toko Online" popup with showing instruction to connect Tokopedia Account
+    AND User see "Tokopedia" dropdown value
+    AND User see "Instruction Section"
+    AND User see "Instruksi Koneksi Tokopedia" instruction title
+    AND User choose "Tokopedia" marketplace from the "Toko Online" dropdown
+    AND User see "1. Pilih Tokopedia sebagai Toko Online" in the instruction content
+    AND User see "2. Pilih "Lanjutkan Proses Koneksi" in the instruction content
+    AND User see "3. Kamu akan diarahkan ke halaman shopee, harap login dan lakukan proses otorisasi dari shopee." in the instruction content
+    AND User see "4. Pilih "Koneksi selesai." in the instruction content
+    AND User see click "Lanjutkan Proses Koneksi" button and system Tokopedia Seller page should be open in new tab
+    AND User Login to Tokopedia account and login success and the page will be redirect to authorization page
+    AND User authorize the connection and Tokopedia page should be closed and redirected the previous malaka page to "Koneksi Toko Online" page
+    AND User validate if already have connection with tokopedia then validate jumlah toko online yang sudah terkoneksi = 2
+    THEN User validate if no connection with tokopedia then validate jumlah toko online yang sudah terkoneksi = 1
+    

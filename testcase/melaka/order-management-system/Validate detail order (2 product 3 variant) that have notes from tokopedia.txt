@@ -1,0 +1,20 @@
+Validate detail order (2 product 3 variant) that have notes from tokopedia
+
+    // SAAS-1655
+    // SAAS-1655
+    Precondition :
+    GIVEN User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    Scenario :
+    WHEN User click my order menu and will be redirected to the my order page
+    AND User go to "Semua" tab
+    AND User will see order 1 product and 2 variant that have order notes 
+    WHEN User click "Detil Pesanan" button from order list
+    THEN User will see "Detil Pesanan" popup
+    AND User will see Notes : Product name 1 - variant 1 - notes
+    AND User will see Notes : Product name 1 - variant 2 - notes
+    AND User will see Notes : Product name 1 - variant 3 - notes
+    AND User will see Notes : Product name 2 - variant 1 - notes
+    AND User will see Notes : Product name 2 - variant 2 - notes
+    AND User will see Notes : Product name 2 - variant 3 - notes

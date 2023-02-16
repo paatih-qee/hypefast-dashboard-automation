@@ -1,0 +1,16 @@
+User copy the AWB number into clipboard
+    
+    //SAAS-1782
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    Scenario :
+    WHEN User click my order menu and will be redirected to the my order page
+    AND User go to "Semua" tab
+    AND user on particular order that have verified AWB number 
+    AND User will see 1 order that have status waiting for shipping from shopee
+    AND User will see 1 order that have status shipping from shopee
+    WHEN user click copy icon
+    THEN copy AWB number to clipboard
+
