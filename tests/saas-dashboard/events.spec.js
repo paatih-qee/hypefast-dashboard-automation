@@ -341,6 +341,7 @@ test('Participate to an Events as an Unregistered User ( tags: @melaka-events @m
     const user_cookies = await loginc.loginViaAPI(user.email, user.password);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,user_cookies);
     await detailEventPage.validateEventDetailsAsParticipant('Guest', data_events_details.data);
+    await landingPage.validateHeaderAsLogin();
 });
 
 test.skip('Receive email notification when success participate an events( tags: @melaka-events @melaka-jobs)', async ({page})=>
