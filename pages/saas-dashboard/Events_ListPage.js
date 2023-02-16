@@ -41,7 +41,7 @@ async validateEventListPageAsLoginUser(){
 async validateEventListPageAsGuest(){
     await expect(this.page.locator(this.event_list_page_title).nth(0)).toHaveText('Webinar Kami');
     await expect(this.page.locator(this.new_event_tab)).toHaveText('Baru');
-    await this.header.validateHeader();
+    await this.header.validateHeaderAsGuest();
 }
 
 async validateOngoingEventsList(newPage, data_events){
