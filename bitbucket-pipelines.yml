@@ -227,7 +227,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-discount-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-discount-serial --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
