@@ -25,15 +25,13 @@ constructor(page) {
     this.saving_notes_value = '[data-testid="inventory-stock-in__field__saving-notes"]';
     this.selected_product_title = '[data-testid="inventory-stock-in__text__selected-product-title"]';
     this.selected_product_content = '[data-testid="inventory-stock-in__text__selected-product-content"]';
-    //this.keyword_search_field = '[data-testid="inventory-stock-in__field__keyword-search"]';
-    this.keyword_search_field = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[2]/div/form/div/div[1]/div[2]/div[1]/div/input'; 
+    this.keyword_search_field = '[data-testid="inventory-stock-in-product-list__keyword-search"]';
     this.add_sku_master = '[data-testid="promotion__button__buat_promosi_baru"]';
     this.add_sku_master_product_list = '[data-testid="inventory-stock-in__button__add-sku-master-product-list"]';
     // add sku master popup
     this.popup_add_product_title = '[data-testid="popup-add-product-stock-in__text__title"]';
     this.popup_add_product_close_icon = '[data-testid="popup-add-product-stock-in__icon__close"]';
-    //this.popup_add_product_keyword_search = '[data-testid="popup-add-product-stock-in__field__keyword-search"]';
-    this.popup_add_product_keyword_search = '//html/body/div[2]/div/div/div/div/div[2]/div/div[2]/div[2]/div/input';
+    this.popup_add_product_keyword_search = '[data-testid="popup-add-product-stock-in__field__keyword-search"]';
     this.popup_add_product_select_all = '[data-testid="popup-add-product-stock-in__checklist__select-all"]';
     this.popup_add_product_select_first_list = '[data-testid="popup-add-product-stock-in__checklist__select-product"]';
     this.popup_add_product_product_name = '[data-testid="popup-add-product-stock-in__text__product-name"]';
@@ -47,7 +45,6 @@ constructor(page) {
     this.popup_add_product_back_button = '[data-testid="popup-add-product-stock-in__button__back"]';
     this.popup_add_product_add_sku = '[data-testid="popup-add-product-stock-in__button__add-sku"]';
     this.popup_add_product_product_not_found = '[data-testid="popup-add-product-stock-in__text__product-not-found"]';
-    //this.popup_add_product_product_not_found = '//html/body/div[2]/div/div/div/div/div[2]/div/div[3]/div/div/span[1]';
     // product list product level
     this.product_list_bulk_update = '[data-testid="inventory-stock-in-product-list__button__bulk-update"]';
     this.product_list_bulk_update_price = '[data-testid="inventory-stock-in-product-list__button__bulk-update-capital-price"]';
@@ -59,10 +56,8 @@ constructor(page) {
     this.product_list_product_name = '[data-testid="inventory-stock-in-product-list__text__product-name"]';
     this.product_list_product_sku = '[data-testid="inventory-stock-in-product-list__text__product-sku"]';
     this.product_list_available_stock = '[data-testid="inventory-stock-in-product-list__field__available-stock"]';
-    //this.product_list_product_not_found = '[data-testid="inventory-stock-in-product-list__text__product-not-found"]';
-    this.product_list_product_not_found = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[2]/div/form/div/div[2]/div/span[1]'
-    //this.product_list_modal_price = '[data-testid="inventory-stock-in-product-list__field__variant-total-stock-in"]';
-    this.product_list_modal_price = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[2]/div/form/div/div[2]/div/div[2]/div/div[4]/label/input';
+    this.product_list_product_not_found = '[data-testid="inventory-stock-in-product-list__text__product-not-found"]';
+    this.product_list_modal_price = '[data-testid="inventory-stock-in-product-list__field__total-stock-in"]';
     this.product_list_total_stock_in = '[data-testid="inventory-stock-in-product-list__field__modal-price"]';
     this.product_list_total_modal_price = '[data-testid="inventory-stock-in-product-list__field__total-modal-price"]';
     this.product_list_remove_icon = '[data-testid="inventory-stock-in-product-list__icon__remove"]';
@@ -273,9 +268,9 @@ async singleUpdateProductWithVariantStockIn(product,...product_variant){
         let index = product_varian_names.indexOf(await product_variant[y].variant_name);
         await expect(this.page.locator(this.product_list_variant_name).nth(index)).toHaveText(await product_variant[y].variant_name);
         await expect(this.page.locator(this.product_list_variant_sku).nth(index)).toHaveText(await product_variant[y].variant_sku);
-        //await this.page.fill(this.product_list_variant_total_stock_in+">> nth="+index, product_variant[y].variant_total_stock_in);
+        await this.page.fill(this.product_list_variant_total_stock_in+">> nth="+index, product_variant[y].variant_total_stock_in);
         await this.page.fill(this.product_list_variant_modal_price+">> nth="+index, product_variant[y].variant_modal_price);
-        const variant_total_modal_price = await this.page.textContent(this.product_list_variant_total_modal_price.nth(index));
+        const variant_total_modal_price = await this.page.textContent(this.product_list_variant_total_modal_price+">> nth="+index);
         console.log("variant ke = "+y +" "+await variant_total_modal_price);
         product_variant[y].variant_total_modal_price = variant_total_modal_price.replace("Rp",'');    
         console.log("variant ke = "+y +" "+await product_variant[y].variant_total_modal_price);
@@ -313,7 +308,7 @@ async validateSearchOnAddProductPopup(product){
     // validate search got no data
     await this.page.fill(this.popup_add_product_keyword_search,'rrrrr');
     await this.page.locator(this.popup_add_product_select_first_list).first().waitFor();
-    await expect(this.page.locator(this.popup_add_product_product_not_found)).toHaveText('Maaf, tidak ada hasil sesuai filter.');
+    await expect(this.page.locator(this.popup_add_product_product_not_found)).toHaveText('Maaf, tidak ada hasil sesuai filter.Ubah filtermu untuk menampilkan data.');
     await this.page.fill(this.popup_add_product_keyword_search,'');
 }
 
@@ -414,7 +409,7 @@ async validateRemoveProductFromList(...product){
         await this.page.fill(this.keyword_search_field,'');
         await this.page.waitForTimeout(1000);
         await this.page.fill(this.keyword_search_field,await product[x].product_name);
-        await expect(this.page.locator(this.product_list_product_not_found)).toHaveText('Maaf, tidak ada hasil sesuai filter.');
+        await expect(this.page.locator(this.product_list_product_not_found)).toHaveText('Maaf, tidak ada hasil sesuai filter.Ubah filtermu untuk menampilkan data.');
         await this.page.fill(this.keyword_search_field,'');
     }
 }
