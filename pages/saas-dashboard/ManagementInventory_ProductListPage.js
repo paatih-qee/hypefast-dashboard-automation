@@ -95,6 +95,8 @@ constructor(page) {
     this.stock_movement_popup_stock_out_subcontent = '[data-testid="stock-movement-popup__text__stock-out-subcontent"]';
     this.stock_movement_popup_cancel = '[data-testid="stock-movement-popup__button__cancel"]';
     this.stock_movement_popup_continue = '[data-testid="stock-movement-popup__button__continue"]';
+    // stock allocation snackbar
+    this.stock_allocation_success_snackbar = '[data-testid="inventory-product-list__text__stock-allocation-success-snackbar"]';
 }
 
 async validateProductListPageStaticText(){
@@ -217,6 +219,11 @@ async productListTiktokOnly(){
     await expect(this.page.locator(this.active_channel_tiktok)).toHaveText('Tiktok');
     await expect(this.page.locator(this.active_channel_tokopedia)).not.toBeVisible();
     await expect(this.page.locator(this.active_channel_shopee)).not.toBeVisible();
+}
+
+async stockAllocationChanngeSuccess(){
+    await expect(this.page.locator(this.stock_allocation_success_snackbar)).toHaveText('Berhasil update pengaturan channel!');
+    await this.validateProductListPageStaticText();
 }
 
 }
