@@ -1,22 +1,22 @@
 ##R1 SAAS-2931
-#1 Scenario : First time access melaka dashboard
+DONE #1 Scenario : First time access melaka dashboard
     GIVEN Login user access dashboard for the first time
     WHEN User see the sidebar menu
     THEN Should see new feature indicator on Catatan Keuangan menu
-#2 Scenario : Not the first time access melaka dashboard
+DONE #2 Scenario : Not the first time access melaka dashboard
     GIVEN Login user access dashboard for the first time
     WHEN User see the sidebar menu
     THEN No new feature indicator on Catatan Keuangan menu
 
 ##R1 SAAS-2602
-#1 Scenario : Unverified User opens the laporan keuangan menu
+DONE#1 Scenario : Unverified User opens the laporan keuangan menu
     // verify show popup unverified user - kirim link & batal
-#2 Scenario : Verified User opens the laporan keuangan menu for the first time
+DONE #2 Scenario : Verified User opens the laporan keuangan menu for the first time
     // verify show popup disclaimer
-    Question : First time based on apa? browser, user_id ?
-#3 Scenario : Verified User opens the laporan keuangan menu NOT for the first time
+    Question : First time based on apa? browser, user_id ? -> user_id
+DONE #3 Scenario : Verified User opens the laporan keuangan menu NOT for the first time
     // verify no popup disclaimer shown -> merge with #4
-#4 Scenario : Verified User has no marketplace connection opens the laporan keuangan menu
+DONE #4 Scenario : Verified User has no marketplace connection opens the laporan keuangan menu
     // verify popup marketplace connection
 #5 Scenario : Verified User has marketplace connection opens the laporan keuangan menu with empty data
     // verify default filter current month

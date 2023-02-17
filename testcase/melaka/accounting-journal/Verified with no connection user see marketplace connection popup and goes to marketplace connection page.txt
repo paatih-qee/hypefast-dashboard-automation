@@ -1,0 +1,1 @@
+Verified with no connection user see marketplace connection popup and goes to marketplace connection page
