@@ -1,0 +1,29 @@
+User select all order from shopee that available to set pickup courier and available to set pickup and dropoff do set dropoff order bulky
+
+    //SAAS-1755
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    Scenario :
+    WHEN User click my order menu and will be redirected to the my order page
+    AND User will see 1 order that available to cancel from shopee
+    AND User will see 1 order that have delivery service dropoff available from shopee
+    AND User will see 1 order that have delivery service pickup available from shopee
+    AND User will see 1 order that have delivery service pickup and dropoff available from shopee
+    AND User choose all order in the order list first page
+    THEN User will see "Order Dipilih : 4" in the bulk action popup
+    AND User will see "Batalkan (1)" button in the bulk action popup
+    AND User will see "Atur Pengiriman Dropoff (2)" button in the bulk action popup
+    AND User will see "Atur Pengiriman Pickup (2)" button in the bulk action popup
+    WHEN User click "Atur Pengiriman dropoff (2)" button and will be redirected to "Atur Pengiriman Dropoff" popup
+    AND User will see 2 product list in the "Atur Pengiriman Dropoff" popup
+    THEN User will see first product with 1 variant from shopee in the "Daftar Produk yang akan diatur pengirimannya" section
+    AND User will see first product with 1 variant from shopee in the "Daftar Produk yang akan diatur pengirimannya" section
+    AND User will see action column and the contain is Dropoff text (initial that this order no need to input the airwaybill number)
+    AND User will see "Batal" button is enable
+    AND User will see "Konfirmasi" button is enable
+    WHEN User click "Konfirmasi" button and the popup will be dismiss then order list will be displayed
+    THEN User will see "Pengaturan dropoff 2 dari 2 order berhasil, order telah masuk ke menu Atur Pengiriman!"
+    AND User validate to the marketplace those order already set shipping using dropoff delivery courier
+    AND User validate that order already success to ship by dropoff delivery courier and the order will be on "Dikirim" tab

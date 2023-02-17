@@ -1,0 +1,16 @@
+Unverified User receives email notification when TikTok connection authorization status is expired
+
+  Scenario:
+    Given User Melaka A is unverified but already connected to Tiktok Shop account
+    And a cron job is executed and Tiktok Connection status on User Melaka A is changed to expired
+    And User Melaka A logs in to the main dashboard
+    When User Melaka A checks the inbox of the Mailtrap account
+    And User Melaka A should see a new email with a melaka banner
+    And the email subject should be "Koneksi TikTok Kedaluwarsa!"
+    And the email body title should be "Koneksi TikTok Shop-mu Kedaluwarsa!"
+    And the email body content should be "Kamu perlu melakukan koneksi ulang dengan TikTok Shop agar Melaka dapat memperoleh data-data kembali dari TikTok Shop."
+    And the email should have a button labeled "Lihat Koneksi Toko Online Sekarang"
+    And User Melaka A clicks on the "Lihat Koneksi Toko Online Sekarang" button
+    Then User Melaka A should be redirected to the "Koneksi Toko Online" page
+    And the Tiktok Shop connection status on the page should be "Kadaluarsa"
+    And all buttons on the page should still be disabled

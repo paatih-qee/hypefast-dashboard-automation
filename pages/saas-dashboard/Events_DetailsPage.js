@@ -52,7 +52,7 @@ async validateEventDetailsPageTitle(newPage){
 
 async validateEventDetailsAsGuest(data_events){
     // validate header
-    await this.header.validateHeader();
+    await this.header.validateHeaderAsGuest();
     // validate as non participant
     await this.validateEventDetailsAsNonParticipant('Guest', data_events);
 }

@@ -1,4 +1,4 @@
-Marketplace Connection - Successful Adding new Shopee connection
+Successful Adding new Shopee connection
 
     Precondition :
     GIVEN User login using verified account

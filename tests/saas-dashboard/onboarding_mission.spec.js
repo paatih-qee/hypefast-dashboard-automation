@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('View onboarding mission when user is unverified and has no marketplace connection and complete account verification( tags: @melaka-mission )', async ({page})=>
+test('View onboarding mission when user is unverified and has no marketplace connection and complete account verification( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_MISSION_INCOMPLETE'];
     const password = process.env[env+'_PASSWORD_MISSION_INCOMPLETE'];
@@ -32,17 +32,18 @@ test('View onboarding mission when user is unverified and has no marketplace con
     await homePage.verifyNotificationBarEmailVerificationNotDisplayed();
 });
 
-test('No onboarding misson for existing verified user that has at least 1 marketplace connection ( tags: @melaka-mission )', async ({page})=>
+test('No onboarding misson for existing verified user that has at least 1 marketplace connection ( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_MISSION'];
     const password = process.env[env+'_PASSWORD_NO_MISSION'];
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(email,password)
     // No onboarding misson for existing verified user that has at least 1 marketplace connection
+    await homePage.goToHomepage();
     await homePage.validateNoMissionSection();
 });
 
-test('Complete account verification mission after change email from existing user ( tags: @melaka-mission )', async ({page})=>
+test('Complete account verification mission after change email from existing user ( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_MISSION_COMPLETE'];
     const username = process.env[env+'_USERNAME_MISSION_COMPLETE'];
@@ -53,7 +54,7 @@ test('Complete account verification mission after change email from existing use
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(email,password)
     await homePage.verifyAvatar(username);
-    // await homePage.validateNoMissionSection();
+    await homePage.validateNoMissionSection();
     // Complete account verification mission after change email from existing user
     await homePage.clickEditProfileMenu();
     await editProfilePage.verifyVerifiedAccount(user1);
@@ -86,7 +87,7 @@ test('Complete account verification mission after change email from existing use
     await homePage.closeMission();
 });
 
-test('Go to marketplace connection from onboarding mission ( tags: @melaka-mission )', async ({page})=>
+test('Go to marketplace connection from onboarding mission ( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];

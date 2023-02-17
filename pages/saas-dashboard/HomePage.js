@@ -999,7 +999,8 @@ async #selectExpiredMarketplaceConnectionFromMenus(menus, marketplace) {
             await this.#validateExpiredMarketplaceNotificationBar(marketplace);
             break;
         case 'Daftar Produk':
-            await this.page.locator(this.manajemen_inventory_menu).click({delay:3000});
+            await this.page.waitForSelector(this.manajemen_inventory_menu);
+            await this.page.locator(this.manajemen_inventory_menu).click();
             await this.page.locator(this.manajemen_inventory_product_list_submenu).click();
             await this.#validateExpiredMarketplaceNotificationBar(marketplace);
             break;

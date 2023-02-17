@@ -1,0 +1,29 @@
+User select all order from tokopedia that available and do bulk cancel due to shipping problem and validate cancel order button is disable
+
+    // SAAS-1756
+    Precondition :
+    GIVEN User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    Scenario :
+    WHEN User click my order menu and will be redirected to the my order page
+    AND User will see 1 order that available to cancel from tokopedia
+    AND User will see 1 order that available to cancel from tokopedia
+    AND User will see 1 order that available to print airway bill from tokopedia
+    AND User will see 1 order that available to print airway bill from tokopedia
+    AND User will see 1 order that have delivery service dropoff available from tokopedia
+    AND User will see 1 order that have delivery service pickup available from tokopedia
+    AND User will see 1 order that have delivery service pickup and dropoff available from tokopedia
+    AND User choose all order in the order list first page
+    THEN User will see "Order Dipilih : 7" in the bulk action popup
+    AND User will see "Batalkan (2)" button in the bulk action popup
+    AND User will see "Atur Pengiriman Dropoff (1)" button in the bulk action popup
+    AND User will see "Atur Pengiriman Pickup (2)" button in the bulk action popup
+    AND User click "Batalkan (2)" button and will be redirected to "Alasan Batalkan Order" popup
+    THEN User see text "Daftar Produk yang akan dibatalkan" above product list
+    AND User will see 2 product list in the "Alasan Batalkan Order" popup
+    AND User will see first product with 1 variant in the "Daftar Produk yang akan dibatalkan" section
+    AND User will see first product with 1 variant in the "Daftar Produk yang akan dibatalkan" section
+    AND User select "Area di Luar jangkauan" option radio button
+    WHEN User fill blank "Berikan alasan" failed
+    THEN User will see "Batalkan Order" button is disable

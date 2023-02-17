@@ -1,0 +1,25 @@
+User select several order that able to take an action then validate total order calculation is selected and action button
+
+    //SAAS-1488
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    WHEN User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    Scenario :
+    AND User click my order menu and will be redirected to the my order page
+    AND User will see 1 order that available to cancel from shopee
+    AND User will see 1 order that available to cancel from tokopedia
+    AND User will see 2 order that have delivery service dropoff available from tokopedia
+    AND User will see 1 order that have delivery service dropoff available from shopee
+    AND User will see 1 order that have delivery service pickup available from tokopedia
+    AND User will see 1 order that have delivery service pickup available from shopee
+    AND User will see 1 order that available to print airway bill label from tokopedia
+    AND User choose several order in the order list
+    AND User choose 1 order that have delivery service dropoff available from shopee
+    AND User choose 1 order that available to print airway bill label from tokopedia
+    AND User will see "Order Dipilih : 2" in the bulk action popup
+    AND User will see "Atur Pengiriman Dropoff (1)" button in the bulk action popup
+    THEN User will see "Cetak Label Pengiriman (1)" button in the bulk action popup

@@ -227,7 +227,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-discount-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-discount-serial --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -327,6 +327,17 @@ steps:
         - node
       script:
         - npx playwright test --grep @melaka-regression-selling-ideas-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-mission-onboarding-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mission Onboarding Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-regression-mission-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -504,7 +515,18 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-events --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test -g @melaka-smoke-test-serial-events --retries=1 --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
+      name: 'E2E Test Melaka Dashboard - Smoke Test Basic Stock Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @basic-stock-smoke-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -698,33 +720,15 @@ steps:
         - playwright-report/**
         - test-results/**
 # Cleanup Discount Job
-  - step: &cleanup-discount
-      name: 'Cleanup Discounts'
+  - step: &cleanup-promotion
+      name: 'Cleanup Promotions'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
         - npx playwright test -g @api-delete-all-discount --project=api --reporter=line,html
-      artifacts:
-        - playwright-report/**
-  - step: &cleanup-vouchers
-      name: 'Cleanup Vouchers'
-      image: mcr.microsoft.com/playwright:v1.23.1-focal
-      caches:
-        - playwright
-        - node
-      script:
         - npx playwright test -g @api-delete-all-voucher --project=api --reporter=line,html
-      artifacts:
-        - playwright-report/**
-  - step: &cleanup-draft
-      name: 'Cleanup Draft'
-      image: mcr.microsoft.com/playwright:v1.23.1-focal
-      caches:
-        - playwright
-        - node
-      script:
         - npx playwright test -g @api-delete-all-draft --project=api --reporter=line,html
       artifacts:
         - playwright-report/**
@@ -787,6 +791,7 @@ pipelines:
         - step: *saas-nightly-desktop-customer-demographics-multi-worker
         - step: *saas-nightly-desktop-inventory-multi-worker
         - step: *saas-nightly-desktop-selling-ideas-multi-worker
+        - step: *saas-nightly-desktop-mission-onboarding-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -817,6 +822,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -867,9 +873,8 @@ pipelines:
       - step: *e2e-test-saas-dashboard-check-flaky
     melaka-cleanup-promotion:
       - step: *install-dependencies
-      - step: *cleanup-discount
-      - step: *cleanup-vouchers
-      - step: *cleanup-draft
+      - step: *cleanup-promotion
+
 definitions:
   caches:
     npm: $HOME/.npm

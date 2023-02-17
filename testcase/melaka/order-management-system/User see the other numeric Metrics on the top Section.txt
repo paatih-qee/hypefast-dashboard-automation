@@ -1,0 +1,26 @@
+User see the other numeric Metrics on the top Section
+
+    // SAAS-1499
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    Scenario: 
+    WHEN User click on the "Order Saya" menu and will be redirected to the "Order Saya" page
+    THEN User validate that the tab SEMUA is selected by default
+    AND User validate the total "Butuh Diproses" metrics
+    AND User validate that the status "PAID" should be calculating on the "Butuh Diproses" metrics
+    AND User validate that the status "ACCEPTED" should be calculating on the "Butuh Diproses" metrics
+    AND User validate that the status "OUTSTANDING_PASSED" should be calculating on the "Butuh Diproses" metrics
+    AND User validate that the status "INVALID_RESI_INPUT" should be calculating on the "Butuh Diproses" metrics
+    AND User validate that the status "REJECTED_RESI_INPUT" should be calculating on the "Butuh Diproses" metrics
+    AND User validate that the status "SHIPPING_DISPUTE" should be calculating on the "Butuh Diproses" metrics
+    AND User validate that the status "FRAUD_REVIEW" should be calculating on the "Butuh Diproses" metrics
+    AND User validate that the status "CANCELLED_BY_FRAUD" should be calculating on the "Butuh Diproses" metrics
+    AND User validate that the status "RETURN" should be calculating on the "Butuh Diproses" metrics
+    AND User validate the total "Total Order" metrics
+    AND User validate that the status "SHIPPING_ARRIVED" should be calculating on the "Order Selesai" metrics
+    AND User validate that the status "COMPLETED" should be calculating on the "Order Selesai" metrics

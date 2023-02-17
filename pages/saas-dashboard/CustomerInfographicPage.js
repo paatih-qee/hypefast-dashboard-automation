@@ -161,13 +161,13 @@ async verifyConnectedMarketplaceFilter(...connectedMarketplaces) {
     for (let i = 0; i < connectedMarketplaces.length; i++) {
         switch (connectedMarketplaces[i].toLowerCase()) {
             case ('shopee'):
-                await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled();
+                await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled({timeout:3000});
                 break;
             case ('tokopedia'):
-                await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled();
+                await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled({timeout:3000});
                 break;
             case ('tiktok'):
-                await expect(this.page.locator(this.tiktok_checkbox)).toBeEnabled();
+                await expect(this.page.locator(this.tiktok_checkbox)).toBeEnabled({timeout:3000});
                 break;
             default:
                 throw Error('Please input : shopee, tokopedia, and tiktok');
@@ -453,32 +453,32 @@ async filterByMarketplace(marketplace){
         case 'all':
             await this.validateCheckboxNotChecked('shopee');
             await this.validateCheckboxNotChecked('tokopedia');
-            // await this.validateCheckboxNotChecked('tiktok'); Commented until Tiktok is released on Staging
+            await this.validateCheckboxNotChecked('tiktok');
             await this.page.click(this.shopee_checkbox);
             await this.page.click(this.tokopedia_checkbox);
-            // await this.page.click(this.tiktok_checkbox); Commented until Tiktok is released on Staging
-            await this.page.waitForTimeout(10000);
+            await this.page.click(this.tiktok_checkbox);
+            await this.page.waitForTimeout(5000);
             break;
         case 'shopee':
             await this.validateCheckboxNotChecked('shopee');
             await this.page.click(this.shopee_checkbox);
-            await this.page.waitForTimeout(10000);
+            await this.page.waitForTimeout(5000);
             break;
         case 'tokopedia':
             await this.page.click(this.tokopedia_checkbox);
             await this.validateCheckboxNotChecked('tokopedia');
-            await this.page.waitForTimeout(10000);
+            await this.page.waitForTimeout(5000);
             break;
         case 'tiktok':
             await this.page.click(this.tiktok_checkbox);
             await this.validateCheckboxNotChecked('tiktok');
-            await this.page.waitForTimeout(10000);
+            await this.page.waitForTimeout(5000);
             break;
         case 'no marketplace':
             await this.validateCheckboxNotChecked('shopee');
             await this.validateCheckboxNotChecked('tokopedia');
-            // await this.validateCheckboxNotChecked(tiktok); Commented until Tiktok is released on Staging
-            await this.page.waitForTimeout(10000);
+            await this.validateCheckboxNotChecked('tiktok');
+            await this.page.waitForTimeout(5000);
             break;
     }
 }

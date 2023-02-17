@@ -296,8 +296,7 @@ test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demograp
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia');
-    // await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia', 'Tiktok'); Commented until Tiktok is released on Staging
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia', 'Tiktok');
     // Verify customer infography visibility
     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
     // Filter by Shopee

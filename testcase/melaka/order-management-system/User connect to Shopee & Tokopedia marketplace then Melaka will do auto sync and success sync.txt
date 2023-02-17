@@ -1,20 +1,15 @@
 User connect to Shopee & Tokopedia marketplace then Melaka will do auto sync and success sync
 
-    GIVEN user go to Melaka landing page
-    WHEN user go to the login page
-    AND User click Login button from landing page and will be redirected to login form
-    AND User login to Melaka dashboard
-    AND User successfully logged in and will be redirected to main dashboard page
-    AND User click my order menu and will be redirected to the my order page
-    AND User will see unconnected state popup in the order page
-    AND User will see unconnected state popup title "Belum ada toko online terkoneksi" in the order page
-    AND User will see unconnected state popup highlight "Koneksikan toko online untuk menampilkan order." in the order page
-    AND User will see Go to Connection Marketplace button in the popup
-    AND User click Go to Connection Marketplace button
-    AND User will be redirected to the Connection Marketplace page
-    AND User connect to the Tokopedia marketplace and successfully connected
-    AND User connect to the Shopee marketplace and successfully connected
-    AND User click my order menu and will be redirected to the my order page
-    AND the system will sync the order for the last 90 days based on creation
-    AND User can see progress bar and success info when progress sync already done
-    THEN User will see all active and inactive order from Shopee and Tokopedia display in the order list
+    // SAAS-2378
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/add-shopee-connection/Successful Adding new Shopee connection.txt
+
+    GIVEN User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/add-shopee-connection/Successful Adding new Tokopedia connection.txt
+
+    Scenario: 
+    AND The system will do "Auto Sync the order for the last 60 days based on creation date"
+    AND User validate the tab SEMUA is selected by default
+    AND The system there is an issue that make sucess sync order data to marketplace
+    THEN User validate that there is progress bar and failed info when progress sync already done
