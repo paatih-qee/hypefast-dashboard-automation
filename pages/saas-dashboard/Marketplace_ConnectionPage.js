@@ -222,6 +222,8 @@ async verifyListMarketplaceConnected(...marketplaces){
         } else if (marketplaces[i].connection_state.toLowerCase() === 'expired') {
             await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Koneksi Kedaluwarsa');
             await expect(this.page.locator(this.marketplace_connection_list_warning_icon).nth(index)).toBeVisible();
+        } else {
+            throw Error("Valid connection_state values are : don't input connection_state key and value (become null), value of connected or value of expired");
         }
     }
 }
