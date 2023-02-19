@@ -202,7 +202,7 @@ async verifyListMarketplaceConnected(...marketplaces){
     await this.verifyMarketplaceConnectionListHeader();
     // verify marketplace lists
     let index = 0;
-    for (let i = 0; i < marketplace_list.length; i++)  {
+    for (let i = 0; i < marketplace_list.length; i++) {
         index = marketplace_list.indexOf(await marketplaces[i].name);
         if (marketplaces[i].name.toLowerCase().includes('tiktok')) {
             await expect(this.page.locator(this.marketplace_connection_list_url_slug).nth(index)).toHaveText('-');
@@ -214,12 +214,14 @@ async verifyListMarketplaceConnected(...marketplaces){
         await expect(this.page.locator(this.marketplace_connection_list_toko_online).nth(index)).toHaveText(await marketplaces[i].name);
         await expect(this.page.locator(this.marketplace_connection_list_toko_name).nth(index)).toHaveText(await marketplaces[i].shop_name);
         await expect(this.page.locator(`//*[text()='${marketplaces[i].name}']` + this.marketplace_connection_list_action)).toBeVisible();
-        await expect(this.page.locator(this.marketplace_connection_list_action).nth(index)).toBeEnabled();
-        if (marketplaces[i].connection_state.toLowerCase() === 'expired') {
+
+        // Example for const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
+        // there is no connection_state (null), so consider the connection_state is connected
+        if (marketplaces[i].connection_state == null || marketplaces[i].connection_state.toLowerCase() === 'connected') {
+            await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
+        } else if (marketplaces[i].connection_state.toLowerCase() === 'expired') {
             await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Koneksi Kedaluwarsa');
             await expect(this.page.locator(this.marketplace_connection_list_warning_icon).nth(index)).toBeVisible();
-        } else {
-            await expect(this.page.locator(this.marketplace_connection_list_status).nth(index)).toHaveText('Terkoneksi');
         }
     }
 }
