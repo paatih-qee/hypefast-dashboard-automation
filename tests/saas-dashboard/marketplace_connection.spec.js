@@ -8,10 +8,8 @@ test.beforeEach(async({page}, testInfo)=>
     saaSDashboard = new SaaSDashboard(page);
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
-    editProfilePage = saaSDashboard.getEditProfilePage();
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
     promotionPage = saaSDashboard.getPromotionPage();
-    mailtrapPage = saaSDashboard.getMailtrapPage();
     await loginPage.goToLoginPage();
 });
 
