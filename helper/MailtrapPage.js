@@ -246,7 +246,7 @@ async verifyExpiredEmailConnection(marketplace, login_state, email) {
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_email_message).nth(0)).toHaveText('Kamu perlu melakukan koneksi ulang dengan toko online berikut:');
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_email_message).nth(1)).toHaveText('Lakukan koneksi ulang untuk memperoleh data dari toko online tersebut.');
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button + ' span')).toHaveText('Lihat Koneksi Toko Online Sekarang');
-    if (marketplace.name.toLowerCase() === 'tiktok shop') {
+    if (marketplace.name.toLowerCase().includes('tiktok')) {
         await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_toko_online)).toHaveText('TikTok Shop');
     }
 
