@@ -8,6 +8,7 @@ test.beforeEach(async({page}, testInfo)=>
     saaSDashboard = new SaaSDashboard(page);
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
     promotionPage = saaSDashboard.getPromotionPage();
     mailtrapPage = saaSDashboard.getMailtrapPage();
@@ -145,26 +146,4 @@ test('Add marketplace connection when user have both Tokopedia, Shopee and TikTo
     await mpConnectionPage.verifyListMarketplaceConnected(tokopedia, shopee, tiktok);
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia','Shopee','TikTok Shop');
-});
-
-test('Tiktok expired email redirect logged-in user to Melaka connection page or non-login user to Melaka login page ( tags: @melaka-jobs)', async ({page})=>
-{
-    const account = {email:'akunc@mail.com', password:'Testingdev123!'};
-    const tiktok = {name:'TikTok Shop', shop_name:'Hypetest013', url:'', connection_state:'expired'};
-
-    // SAAS-2471 Login user click Tiktok's email expired connection notif
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.HomePageCheck();
-    // await mailtrapPage.verifyExpiredConnection('Tiktok', 'Koneksi TikTok Kedaluwarsa!') https://hypefast-it.atlassian.net/browse/SAAS-3129
-    await mailtrapPage.verifyExpiredConnection('Tiktok', '[Melaka] Anda memiliki koneksi toko online yang kadaluarsa');
-    // await mpConnectionPage.verifyListMarketplaceConnected(tiktok);
-
-    // SAAS-2472 Non login user click Tiktok's email expired connection notif
-    // await homePage.clickKeluarMenu();
-    // await loginPage.verifySucessLogout();
-    // await mailtrapPage.verifyExpiredConnection('Tiktok', 'Koneksi TikTok Kedaluwarsa!')
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // await homePage.HomePageCheck();
-    // await homePage.clickKoneksiTokoOnlineMenu();
-    // await mpConnectionPage.verifyListMarketplaceConnected(tiktok);
 });

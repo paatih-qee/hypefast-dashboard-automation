@@ -234,7 +234,7 @@ async openDetailsEventFromEmail(data_events){
     await this.page.click(this.details_events_detail_link);
 }
 
-async verifyExpiredConnection(marketplace, email) {
+async verifyExpiredEmailConnection(marketplace, login_state, email) {
     await this.loginToMailtrap('Dev Environment');
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
@@ -246,7 +246,7 @@ async verifyExpiredConnection(marketplace, email) {
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_email_message).nth(0)).toHaveText('Kamu perlu melakukan koneksi ulang dengan toko online berikut:');
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_email_message).nth(1)).toHaveText('Lakukan koneksi ulang untuk memperoleh data dari toko online tersebut.');
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button + ' span')).toHaveText('Lihat Koneksi Toko Online Sekarang');
-    if (marketplace.toLowerCase() === 'tiktok') {
+    if (marketplace.name.toLowerCase() === 'tiktok shop') {
         await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_toko_online)).toHaveText('TikTok Shop');
     }
 
@@ -257,7 +257,15 @@ async verifyExpiredConnection(marketplace, email) {
         await this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button + ' span').click()
     ]);
     await expiredCon.waitForLoadState();
-    await expect(expiredCon).toHaveURL(/.account\/marketplace-connections/);
+
+    // Verify Melaka URL page after clicking expired email notification
+    if (login_state.toLowerCase() === 'login') {
+        await expect(expiredCon).toHaveURL(/.account\/marketplace-connections/);
+    } else if (login_state.toLowerCase() === 'logout') {
+        await expect(expiredCon).toHaveURL(/.login/);
+    } else {
+        throw Error('For verifyExpiredEmailConnection, please input login_state of: login or logout');
+    }
     await expiredCon.close();
 }
 
