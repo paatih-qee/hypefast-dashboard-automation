@@ -1,0 +1,6 @@
+[Desktop] Validate feature indicator is not displayed on subsequent access to Melaka dashboard
+
+    Scenario:
+    GIVEN Existing User access to Melaka dashboard from Desktop
+    WHEN User see list of sidebar menu
+    THEN User should not see a feature indicator displayed on "Catatan Keuangan" menu

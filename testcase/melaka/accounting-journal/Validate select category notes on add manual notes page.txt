@@ -1,0 +1,25 @@
+Validate select category notes on add manual notes page
+
+    Precondition:
+    GIVEN Verified user already connected to marketplace
+    OR Verified user has marketplace connection with available data access to laporan keuangan page scenario
+    ../../accounting-journal/Verified user has marketplace connection with available data access to laporan keuangan page.txt
+
+    Scenario:
+    GIVEN Login with verified user already connected to marketplace
+    WHEN User access "Catatan Keuangan" menu
+    AND User click "Tambah Catatan" button
+    THEN User should be redirected to Add new notes page with default source
+    AND "Kategori Catatan", "Total", "Keterangan" field is empty as default
+    AND "Tanggal" field is today as default
+    WHEN User click "Pilih Pengeluaran/Pemasukan" dropdown on "Kategori Catatan" field
+    AND User select category with <category> from "Pilih Kategori Catatan" list
+        |   category                    |
+        |   Pemasaran                   |
+        |   Transportasi                |
+        |   Sewa Kantor / Tempat Usaha  |
+        |   Upah Pegawai                |
+        |   Biaya Lainnya               |
+        |   Penjualan                   |
+        |   Pendapatan Lainnya          |
+    THEN User should see "Kategori Catatan" field with value <category>
