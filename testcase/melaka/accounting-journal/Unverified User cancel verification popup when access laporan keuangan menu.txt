@@ -1,0 +1,8 @@
+Unverified User cancel verification popup when access laporan keuangan menu
+
+    Scenario:
+    GIVEN User login with unverified user
+    WHEN User clicks on the "catatan keuangan" menu
+    THEN a verification popup should appear with two buttons: "Send Link Verification" and "Back to Beranda"
+    WHEN User clicks the "Back to Beranda" button in the verification popup
+    THEN User should be redirected to Beranda page

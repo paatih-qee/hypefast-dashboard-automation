@@ -1,0 +1,10 @@
+Verified with no connection user see marketplace connection popup and goes to marketplace connection page
+
+    Scenario:
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User have accessed "Catatan Keuangan" menu before
+    AND User has order data from marketplace that already connected on current month
+    WHEN User access "Catatan Keuangan" menu
+    THEN "Koneksikan Toko Online Sekarang" popup should be appear with two buttons: "Koneksi Toko Online" and "Tambah Catatan Manual"
+    WHEN User click "Koneksi Toko Online" button
+    THEN User should be redirected to marketplace connection page

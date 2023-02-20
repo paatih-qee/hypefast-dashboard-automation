@@ -1,0 +1,9 @@
+Verified user see disclaimer on the first time access laporan keuangan menu
+
+    Scenario:
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User never access "Catatan Keuangan" menu
+    WHEN User access "Catatan Keuangan" menu
+    THEN disclaimer popup should be appear
+    WHEN User click "Setuju & Lanjutkan" button on disclaimer popup
+    THEN disclaimer will be closed
