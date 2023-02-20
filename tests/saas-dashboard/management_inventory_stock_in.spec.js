@@ -36,7 +36,7 @@ test('Verified user add stock in validate stock in form page( tags: @melaka-prod
     await managementInventoryStockInPage.validateStockInExpand();
 });
 
-test('Verified user fill stock in form for pembelian only for Tokopedia & validate the result to the MP( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>
+test('Verified user fill stock in form for pembelian only for Tokopedia and complete the stock in( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -57,7 +57,7 @@ test('Verified user fill stock in form for pembelian only for Tokopedia & valida
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Verified user fill stock in form for pembelian only for Shopee & validate the result to the MP ( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>
+test('Verified user fill stock in form for pembelian only for Shopee and complete the stock in( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -99,12 +99,12 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Verified user fill stock in form for pembelian only for All channel & validate the result to the each active MP ( tags: @melaka-product-list @basic-stock-smoke-parallel )', async ({page})=>
+test('Verified user fill stock in form for pembelian only for All channel and complete the stock in( tags: @melaka-product-list @basic-stock-smoke-parallel )', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
-    // saas-193 saas-2289
+    // saas-193 saas-2289 saas-2292
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
