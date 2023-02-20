@@ -52,10 +52,7 @@ constructor(page) {
     this.dev_environment_inbox = 'text="Dev Environtment"'
     this.my_inbox = '[title="My Inbox"]'
     // Expired Connection
-    this.expired_connection_banner = '[data-testid="email__expired-connection__banner"]';
-    this.expired_connection_title = '[data-testid="email__expired-connection__title"]';
-    this.expired_connection_description = '[data-testid="email__expired-connection__description"]';
-    this.expired_connection_link = '[data-testid="email__expired-connection__link"]';
+    this.expired_connection_title = '//*[contains(text(),"Koneksi Toko Online-mu Kedaluwarsa!")]';
 }
 
 async loginToMailtrap(inbox) {
@@ -237,7 +234,7 @@ async openDetailsEventFromEmail(data_events){
     await this.page.click(this.details_events_detail_link);
 }
 
-async verifyExpiredConnection(marketplace, email) {
+async verifyExpiredEmailConnection(marketplace, login_state, email) {
     await this.loginToMailtrap('Dev Environment');
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
@@ -245,20 +242,30 @@ async verifyExpiredConnection(marketplace, email) {
     await this.page.waitForSelector(this.body_email_html);
 
     // Verify connection expired e-mail
-    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_banner)).toBeVisible();
-    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_link)).toBeEnabled();
-    if (marketplace.toLowerCase() === 'tiktok') {
-        await expect(this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_title)).toHaveText('Koneksi TikTok Shop-mu Kedaluwarsa!');
-        await expect(this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_description)).toHaveText('Kamu perlu melakukan koneksi ulang dengan TikTok Shop');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_title)).toBeVisible();
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_email_message).nth(0)).toHaveText('Kamu perlu melakukan koneksi ulang dengan toko online berikut:');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_email_message).nth(1)).toHaveText('Lakukan koneksi ulang untuk memperoleh data dari toko online tersebut.');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button + ' span')).toHaveText('Lihat Koneksi Toko Online Sekarang');
+    if (marketplace.name.toLowerCase().includes('tiktok')) {
+        await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_toko_online)).toHaveText('TikTok Shop');
     }
 
     // Click e-mail connection expired link
     const [expiredCon] = await Promise.all([
         this.page.waitForEvent('popup'),
-        await this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_link).click()
+        // await this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_link).click()
+        await this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button + ' span').click()
     ]);
     await expiredCon.waitForLoadState();
-    await expect(expiredCon).toHaveURL(/.*\/marketplace-connections/);
+
+    // Verify Melaka URL page after clicking expired email notification
+    if (login_state.toLowerCase() === 'login') {
+        await expect(expiredCon).toHaveURL(/.account\/marketplace-connections/);
+    } else if (login_state.toLowerCase() === 'logout') {
+        await expect(expiredCon).toHaveURL(/.login/);
+    } else {
+        throw Error('For verifyExpiredEmailConnection, please input login_state of: login or logout');
+    }
     await expiredCon.close();
 }
 
