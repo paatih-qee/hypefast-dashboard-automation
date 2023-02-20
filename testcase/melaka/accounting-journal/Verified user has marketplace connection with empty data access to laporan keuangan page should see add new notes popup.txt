@@ -1,1 +1,10 @@
 Verified user has marketplace connection with empty data access to laporan keuangan page should see add new notes popup
+
+    Scenario:
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User have accessed "Catatan Keuangan" menu before
+    AND User has order data from marketplace that already connected on current month
+    WHEN User access "Catatan Keuangan" menu
+    THEN "Tidak ada order di Toko Online" popup should be appear with "Tambah Catatan Manual" button
+    WHEN User click "Tambah Catatan Manual" button
+    THEN User should be redirected to Add new notes page with default source

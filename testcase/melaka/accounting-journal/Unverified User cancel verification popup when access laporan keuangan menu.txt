@@ -1,15 +1,8 @@
 Unverified User cancel verification popup when access laporan keuangan menu
 
+    Scenario:
     GIVEN User login with unverified user
-    WHEN user clicks on the "catatan keuangan" menu
-    When the user clicks the "send link verification" button in the verification popup
-    Then a verification email should be sent to the user
-    And the verification email should contain a link to verify the user's account
-
-  Given an unverified user
-  And the user is on the "catatan keuangan" page
-  When the user clicks on the "catatan keuangan" menu
-  Then a verification popup should appear with two buttons: "Send Link Verification" and "Back to Beranda"
-  When the user clicks the "send link verification" button in the verification popup
-  Then a verification email should be sent to the user
-  And the verification email should contain a link to verify the user's account
+    WHEN User clicks on the "catatan keuangan" menu
+    THEN a verification popup should appear with two buttons: "Send Link Verification" and "Back to Beranda"
+    WHEN User clicks the "Back to Beranda" button in the verification popup
+    THEN User should be redirected to Beranda page

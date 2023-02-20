@@ -1,0 +1,19 @@
+Validate input form when one of mandatory field is not filled
+
+    Precondition:
+    GIVEN Verified user already connected to marketplace
+    OR Verified user has marketplace connection with available data access to laporan keuangan page scenario
+    ../../accounting-journal/Verified user has marketplace connection with available data access to laporan keuangan page.txt
+
+    Scenario:
+    GIVEN Login with verified user already connected to marketplace
+    WHEN User access "Catatan Keuangan" menu
+    AND User click "Tambah Catatan" button
+    THEN User should be redirected to Add new notes page with default source
+    AND "Kategori Catatan", "Total", "Keterangan" field is empty as default
+    AND "Tanggal" field is today as default
+    WHEN User fill manual add new note form with following value:
+        | Kategori Catatan | Total      | Keterangan | Tanggal   |
+        | empty            | not empty  | not empty  | not empty |
+        | not empty        |  empty     | not empty  | not empty |
+    THEN "Simpan dan Tambah Baru" should be disabled

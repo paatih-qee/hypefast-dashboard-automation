@@ -1,7 +1,7 @@
 [Mobile] Validate feature indicator is displayed on first time access to Melaka dashboard
 
     Precondition:
-    Given user newly register to Melaka
+    GIVEN user newly register to Melaka
 
     Scenario:
     GIVEN Logged-in User access to Melaka dashboard from Mobile

@@ -18,31 +18,31 @@ DONE #3 Scenario : Verified User opens the laporan keuangan menu NOT for the fir
     // verify no popup disclaimer shown -> merge with #4
 DONE #4 Scenario : Verified User has no marketplace connection opens the laporan keuangan menu
     // verify popup marketplace connection
-#5 Scenario : Verified User has marketplace connection opens the laporan keuangan menu with empty data
+DONE #5 Scenario : Verified User has marketplace connection opens the laporan keuangan menu with empty data
     // verify default filter current month
-#6 Scenario : Verified User has marketplace connection opens the laporan keuangan menu with data available
+DONE #6 Scenario : Verified User has marketplace connection opens the laporan keuangan menu with data available
     // verify default filter current month and laporan keuangan page
-#7 Scenario : Verified User has no marketplace connection opens the laporan keuangan menu with data available (?)
+DONE #7 Scenario : Verified User has no marketplace connection opens the laporan keuangan menu with data available (?)
     // verify after disconnected to marketplace
     Q : Kalo udah punya data terus disconnected ?
     Q : Kalo ganti connection ke marketplace lain ?
     Q : Apakah data order dari webhook masuk ke catatan?
-#8 Scenario : Verified User opens the laporan keuangan menu with data available but change email and become Unverified User
+DONE #8 Scenario : Verified User opens the laporan keuangan menu with data available but change email and become Unverified User
     // verify show popup unverified user (?)
 Remove -> display by filter AC
 
 SAAS-2614 , SAAS-2615, SAAS-2616 --->>> component task -->>> potensi sirkular story
 
 ##R1 SAAS-2614
-#1 Scenario : Verify note source as manual entry by default
+DONE #1 Scenario : Verify note source as manual entry by default
 
 ##R1 SAAS-2615
-#1 Scenario : Default category is empty
-#2 Scenario : Select Category Non Harga Pokok -> showing component, validate list category, select category, and category selected
-#3 Scenario : Validate no Harga Pokok category
+DONE #1 Scenario : Default category is empty
+DONE #2 Scenario : Select Category Non Harga Pokok -> showing component, validate list category, select category, and category selected
+DONE #3 Scenario : Validate no Harga Pokok category
 
 ##R1 SAAS-2651
-#1 Scenario : Input manual ?
+DROPPED #1 Scenario : Input manual ?
 
 ##R1 SAAS-2652
 #1 Scenario : With marketplace connection
@@ -50,11 +50,11 @@ SAAS-2614 , SAAS-2615, SAAS-2616 --->>> component task -->>> potensi sirkular st
 
 ##R1 SAAS-2617 -> Flow submit form Tambah Catatan
 --> All AC SAAS-2614 , SAAS-2615, SAAS-2616, SAAS-2651 + following scenario
-#1 Scenario : verify button is disabled when mandatory field not filled yet
-#2 Scenario : verify button is enabled when all mandatory field is filled
-#3 Scenario : Batal submit
-#4 Scenario : Success submission
-#5 Scenario : Failed submission
+DONE #1 Scenario : verify button is disabled when mandatory field not filled yet
+DONE #2 Scenario : verify button is enabled when all mandatory field is filled
+DONE #3 Scenario : Batal submit
+DONE #4 Scenario : Success submission
+DONE #5 Scenario : Failed submission
 
 ##R1 SAAS-2624
 #1 Scenario : Filter bulanan with empty data
