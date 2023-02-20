@@ -1732,6 +1732,9 @@ test('Discount - Create shopee discount with variant and then deactive variant (
     await discountAddProductPage.deactiveVariantAndValidate(product1, varian1_product1, varian2_product1, varian3_product1, varian4_product1, product1);
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewShopeeWithVariant(promotion_data, varian1_product1, varian2_product1, varian3_product1, varian4_product1, product1);
+    // search product
+    await homePage.goToMyPromotionMenu();
+    await promotionPage.searchPromotion(promotion_data);
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
