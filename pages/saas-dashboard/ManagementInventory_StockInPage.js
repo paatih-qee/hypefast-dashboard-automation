@@ -322,7 +322,7 @@ async addProductAndRemoveProductFromPopup(new_product,...product){
     for (let x = 0; x < product.length; x++)  {
         await this.page.fill(this.keyword_search_field,await product[x].product_name);
         await this.page.waitForTimeout(2000);
-        await expect(this.page.locator(this.product_list_product_not_found)).toHaveText('Maaf, tidak ada hasil sesuai filter.');
+        await expect(this.page.locator(this.product_list_product_not_found)).toHaveText('Maaf, tidak ada hasil sesuai filter.Ubah filtermu untuk menampilkan data.');
         await this.page.fill(this.keyword_search_field,'');
     }
 }
