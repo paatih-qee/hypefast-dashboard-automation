@@ -1,0 +1,142 @@
+const { expect } = require("@playwright/test");
+
+class AccountingJournalPage {
+
+constructor(page) {
+    this.page = page;
+    this.env = process.env.ENV;
+    this.url = process.env[this.env+'_SAAS_LANDINGPAGE_URL'];
+    // Locators
+    // Catatan Keuangan Main Page
+    // -- page title
+    this.journal_title= '[data-testid="journal__text__title"]';
+    this.journal_description = '[data-testid="journal__text__description"]';
+    // -- period filter
+    this.journal_filter_period= '[data-testid="journal__icon__filter"]';
+    this.journal_filter_period= '[data-testid="journal__text__filter-title"]';
+    this.journal_filter_period= '[data-testid="journal__text__filter-value"]';
+    // -- export csv button
+    this.journal_filter_period= '[data-testid="journal__button__export-csv"]';
+    // -- summary card
+    this.journal_income_variable= '[data-testid="journal__text__summary-income-variable"]';
+    this.journal_expense_variable= '[data-testid="journal__text__summary-expense-variable"]';
+    this.journal_result_variable= '[data-testid="journal__text__summary-result-variable"]';
+    this.journal_income_value= '[data-testid="journal__text__summary-income-value"]';
+    this.journal_expense_value= '[data-testid="journal__text__summary-expense-value"]';
+    this.journal_result_value= '[data-testid="journal__text__summary-result-value"]';
+    this.journal_summary_details_button= '[data-testid="journal__button__summary-details"]';
+    // -- journal details table
+    this.journal_table_header_rincian= '[data-testid="journal__table__text__header-details"]';
+    this.journal_table_header_rincian= '[data-testid="journal__table__text__header-income"]';
+    this.journal_table_header_rincian= '[data-testid="journal__table__text__header-expense"]';
+    this.journal_table_dates= '[data-testid="journal__table__text__dates"]';
+    this.journal_table_items= '[data-testid="journal__table__text__items"]';
+    this.journal_table_values_income= '[data-testid="journal__table__text__incomes"]';
+    this.journal_table_values_expense= '[data-testid="journal__table__text__expenses"]';
+    // -- empty data
+    this.journal_empty_date_image= '[data-testid="journal__img__empty-data"]';
+    this.journal_empty_data_text= '[data-testid="journal__text__empty-data"]';
+    // -- button tambah catatan
+    this.journal_add_notes_button= '[data-testid="journal__button__add-notes"]';
+    // filter popup
+    this.journal_filter_title= '[data-testid="journal-filter-popup__text__title"]';
+    this.journal_filter_desc= '[data-testid="journal-filter-popup__text__desc"]';
+    this.journal_filter_chips_weekly= '[data-testid="journal-filter-popup__button__weekly"]';
+    this.journal_filter_chips_monthly= '[data-testid="journal-filter-popup__button__monthly"]';
+    this.journal_filter_date_picker_period= '[data-testid="journal-filter-popup__datepicker__period"]';
+    this.journal_filter_hint_period= '[data-testid="journal-filter-popup__text__hint-period"]';
+    this.journal_filter_atur_ulang_button= '[data-testid="journal-filter-popup__button__reset"]';
+    this.journal_filter_terapkan_button= '[data-testid="journal-filter-popup__button__apply"]';
+    // Popup disclamer
+    this.journal_popup_disclaimer_title= '[data-testid="journal-disclaimer-popup__text__title"]';
+    this.journal_popup_disclaimer_content= '[data-testid="journal-disclaimer-popup__text__content"]';
+    this.journal_popup_disclaimer_hint= '[data-testid="journal-disclaimer-popup__text__hint"]';
+    this.journal_popup_disclaimer_button= '[data-testid="journal-disclaimer-popup__button__agree"]';
+    // Popup connection
+    this.journal_popup_connection_image= '[data-testid="journal-connection-popup__img"]';
+    this.journal_popup_connection_title= '[data-testid="journal-connection-popup__text__title"]';
+    this.journal_popup_connection_desc= '[data-testid="journal-connection-popup__text__desc"]';
+    this.journal_popup_connection_connect_button= '[data-testid="journal-connection-popup__button__connect"]';
+    this.journal_popup_connection_add_note_button= '[data-testid="journal-connection-popup__button__add-notes"]';
+    // Popup empty data
+    this.journal_popup_empty_data_image= '[data-testid="journal-empty-data-popup__img"]';
+    this.journal_popup_empty_data_title= '[data-testid="journal-empty-data-popup__text__title"]';
+    this.journal_popup_empty_data_desc= '[data-testid="journal-empty-data-popup__text__desc"]';
+    this.journal_popup_empty_data_add_note_button= '[data-testid="journal-empty-data-popup__button__add-notes"]';
+    // Source option
+    this.journal_source_option_manual= '[data-testid="journal-source-option__button__manual"]';
+    this.journal_source_option_import= '[data-testid="journal-source-option__button__import"]';
+    // Input form general
+    this.journal_form_title='[data-testid="journal-form__text__title"]';
+    this.journal_form_source_value='[data-testid="journal-form__text__source"]';
+    this.journal_form_change_source_link='[data-testid="journal-form__text-link__change"]';
+    // -- save and cancel button form
+    this.journal_form_save_button='[data-testid="journal-form__button__save"]';
+    this.journal_form_cancel_button='[data-testid="journal-form__button__cancel"]';
+    // -- Input form manual
+    this.journal_manual_form_category_dropdown='[data-testid="journal-manual-form__dropdown__category"]';
+    this.journal_manual_form_total_field='[data-testid="journal-manual-form__field__total"]';
+    this.journal_manual_form_notes_field='[data-testid="journal-manual-form__field__notes"]';
+    this.journal_manual_form_date='[data-testid="journal-manual-form__datepicker__date"]';
+    // -- Category
+    this.journal_category_title = '[data-testid="journal-manual-form__text__select-category-title"]'
+    this.journal_category_expese_subtitle = '[data-testid="journal-manual-form__text__expense-category-title"]'
+    this.journal_category_harga_pokok_penjualan = '[data-testid="journal-manual-form__option__category__harga-pokok-penjualan"]';
+    this.journal_category_pemasaran = '[data-testid="journal-manual-form__option__category__pemasaran"]';
+    this.journal_category_transportasi = '[data-testid="journal-manual-form__option__category__transportasi"]';
+    this.journal_category_sewa_kantor = '[data-testid="journal-manual-form__option__category__sewa-kantor"]';
+    this.journal_category_upah_pegawai = '[data-testid="journal-manual-form__option__category__upah-pegawai"]';
+    this.journal_category_biaya_lain= '[data-testid="journal-manual-form__option__category__biaya-lain"]';
+    this.journal_category_income_subtitle = '[data-testid="journal-manual-form__text__income-category-title"]'
+    this.journal_category_penjualan = '[data-testid="journal-manual-form__option__category__penjualan"]';
+    this.journal_category_pendapatan_lain = '[data-testid="journal-manual-form__option__category__pendapatan-lain"]';
+    // -- Import form
+    this.journal_import_form_chips_shopee='[data-testid="journal-import-form__button__shopee]';
+    this.journal_import_form_chips_tiktok='[data-testid="journal-import-form__button__tiktok]';
+    // this.journal_import_form_chips_tokopedia='[data-testid="journal-import-form__button__tokopedia]';
+    // this.journal_import_form_chips_melaka='[data-testid="journal-import-form__button__melaka]';
+    this.journal_import_form_instruction_shopee='[data-testid="journal-import-form__text__instruction-shopee]';
+    this.journal_import_form_instruction_tiktok='[data-testid="journal-import-form__text__instruction-tiktok]';
+    // this.journal_import_form_instruction_tokopedia='[data-testid="journal-import-form__text__instruction-tokopedia]';
+    // this.journal_import_form_instruction_melaka='[data-testid="journal-import-form__text__instruction-melaka]';
+    this.journal_import_form_upload_field_title='[data-testid="journal-import-form__text__upload-field-title"]';
+    this.journal_import_form_upload_filed_desc='[data-testid="journal-import-form__text__upload-field-desc"]';
+    this.journal_import_form_filename='[data-testid="journal-import-form__text__filename"]';
+    this.journal_import_form_change_file_button='[data-testid="journal-import-form__button__change-file"]';
+    this.journal_import_form_filename_hint='[data-testid="journal-import-form__text__filename-hint"]';
+    // Popup Cancel Confirmation
+    this.journal_popup_cancel_confirmation_title= '[data-testid="journal-cancel-confirm-popup__text__title"]';
+    this.journal_popup_cancel_confirmation_desc= '[data-testid="journal-cancel-confirm-popup__text__desc"]';
+    this.journal_popup_cancel_confirmation_save= '[data-testid="journal-cancel-confirm-popup__button__save"]';
+    this.journal_popup_cancel_confirmation_back= '[data-testid="journal-cancel-confirm-popup__button__back"]';
+    // Popup Change Source Confirmation
+    this.journal_popup_change_source_title= '[data-testid="journal-change-source-popup__text__title"]';
+    this.journal_popup_change_source_desc= '[data-testid="journal-change-source-popup__text__desc"]';
+    this.journal_popup_change_source_save_button= '[data-testid="journal-change-source-popup__button__save-add-new"]';
+    this.journal_popup_change_source_change_button= '[data-testid="journal-change-source-popup__button__change-source"]';
+    // Journal summary details
+    this.journal_details_period_title= '[data-testid="journal-summary-details__text__period-title"]';
+    this.journal_details_period_value= '[data-testid="journal-summary-details__text__period-value"]';
+    this.journal_details_selected_date_title= '[data-testid="journal-summary-details__text__selected-date-title"]';
+    this.journal_details_selected_date_title= '[data-testid="journal-summary-details__text__selected-date-value"]';
+    this.journal_details_export_pdf= '[data-testid="journal-summary-details__button__export-pdf"]';
+    this.journal_details_total_income_variable= '[data-testid="journal-summary-details__text__total-income-variable"]';
+    this.journal_details_total_income_value= '[data-testid="journal-summary-details__text__total-income-value"]';
+    this.journal_details_category_income_variable= '[data-testid="journal-summary-details__text__category-income-variable"]';
+    this.journal_details_category_income_value= '[data-testid="journal-summary-details__text__category-income-value"]';
+    this.journal_details_total_expense_variable= '[data-testid="journal-summary-details__text__total-expense-variable"]';
+    this.journal_details_total_expense_value= '[data-testid="journal-summary-details__text__total-expense-value"]';
+    this.journal_details_category_expense_variable= '[data-testid="journal-summary-details__text__category-expense-variable"]';
+    this.journal_details_category_expense_value= '[data-testid="journal-summary-details__text__category-expense-value"]';
+    this.journal_details_result_subtitle= '[data-testid="journal-summary-details__text__result-subtitle"]';
+    this.journal_details_result_tooltip_icon= '[data-testid="journal-summary-details__tooltip__icon__result-subtitle"]';
+    this.journal_details_result_tooltip_message= '[data-testid="journal-summary-details__tooltip__message__result-subtitle"]';
+    this.journal_details_result_gross_variable= '[data-testid="journal-summary-details__text__result-gross-variable"]';
+    this.journal_details_result_gross_value= '[data-testid="journal-summary-details__text__result-gross-value"]';
+    this.journal_details_result_net_variable= '[data-testid="journal-summary-details__text__result-net-variable"]';
+    this.journal_details_result_net_value= '[data-testid="journal-summary-details__text__result-net-value"]';
+    this.journal_details_close_button= '[data-testid="journal-summary-details__button__close"]';
+}
+
+}
+module.exports = {AccountingJournalPage};

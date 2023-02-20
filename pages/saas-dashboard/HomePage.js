@@ -27,6 +27,7 @@ constructor(page) {
     this.my_order_menu = '[data-testid="home__menu__order"]:visible'
     this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
     this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible'
+    this.accounting_journal_menu = '[data-testid="home__menu__journal"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
