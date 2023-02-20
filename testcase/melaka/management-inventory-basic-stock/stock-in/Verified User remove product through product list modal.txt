@@ -1,0 +1,22 @@
+Feature: Verified User remove product through product list modal
+
+    // SAAS-2289
+    Precondition :  
+    GIVEN Verified User select product for Pembelian
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/stock-in/Verified User select product for Pembelian.txt
+
+    Scenario: 
+    WHEN User click tambahkan sku
+    AND Popup add product should be appear with the list of product
+    AND User fill the keyword with product A name
+    AND Product A will be shown on product list and it selected
+    AND User click checklist product A to uncheck the product
+    THEN Product A should be unchecked
+    WHEN User fill the keyword with product B name
+    AND Product B should be shown on add product popup list
+    AND User click checklist product B to check the product
+    THEN Product B should be checked
+    WHEN User click pilih sku
+    THEN Product list popup should be closed
+    AND Product A should be removed from product list
+    AND Product B should be added to product list

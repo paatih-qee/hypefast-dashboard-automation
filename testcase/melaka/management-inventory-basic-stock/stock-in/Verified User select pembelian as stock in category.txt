@@ -1,0 +1,27 @@
+Feature: Verified User select pembelian as stock in category
+
+    // SAAS-2289
+    Precondition :
+    GIVEN Login to Melaka dashboard using verified account
+    /hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+    Scenario: 
+    WHEN User clicks on Manajemen Inventori in the side menu
+    AND User clicks on the Daftar Produk sub menu
+    Then Daftar Produk page is displayed
+    AND "Daftar Produk" header is validated
+    AND Total Produk is validated
+    AND Nilai Inventori is validated
+    AND Channel Yang aktif is validated
+    AND "Daftar Produk dan Stok" is validated
+    AND Total Stok is validated
+    AND User clicks on "+ Pegerakan stok baru"
+    AND Pergerakan stok baru popup is displayed and validated
+    AND User clicks on "Stok masuk" and then clicks "Lanjutkan"
+    AND "Stok masuk" is selected and user is redirected to "Stok masuk baru" page
+    AND User clicks on Kategori and selects Pembelian
+    THEN the page is expanded and some field should be shown
+    AND Period date should be shown and prefilled with today's date and time
+    AND All active channel should be shown and prefilled with all active channel is checked
+    AND Saving notes should be shown with empty field
+    AND Button tambahkan SKU should be shown

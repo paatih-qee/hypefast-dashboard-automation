@@ -49,9 +49,6 @@ Add product with varint using variant image(variant image different with product
 add product variant using maximum total image product and variant
 
 
-
-
-
 --//--
 Validate Maximum total image per product
 Validate Image size and type
@@ -63,8 +60,6 @@ Validate variant with different variant image
 variant SKU generate sku is it bulk? what if user already generate variant sku and add another new variant
 
 
-
-
 ## ------------------------------ ##
 SAAS-2658 Verified User click Edit Product
 SAAS-2658 Verified User Edit Product success
@@ -73,10 +68,27 @@ SAAS-2658 Verified User Edit Product cancel
 SAAS-2658 Verified User Edit Product go to another page
 
 // SAAS-2658 Additional
+validate Edit nama produk 
+validate Edit Deskripsi produk
+validate Edit media - change picture
+validate Edit SKU produk (validate is it can be edited)
+validate Edit harga produk
+validate Edit pembelian minimal
+
+validate Edit product from no variant to product with variant
+validate edit product with variant to be product without variant
+validate Edit berat produk
+validate Edit variant price
+validate Edit variant stock
+validate Edit form variant SKU(validate is it can be edited)
+validate Edit product and check button kembali
+
+--//--
 Validate which field that can be edited and not
 Validate edited melaka product  not change on marketplace side
 Validate edited melaka product only affected selected channel
 Validate changes on Mp side after melaka product has been edited
+is SKU can be edited?
 
 
 
@@ -86,6 +98,20 @@ SAAS-2664 Verified User click Add Product New Variant
 SAAS-2664 Verified User click Edit Product New Variant
 
 // SAAS-2664 Additional
+validate generate sku product for the 1st time
+validate generate sku for product that already have sku
+validate generate sku and then delete the generated sku
+validate input product sku that already used (same sku)
+validate generate sku variant
+validate generate variant sku and then delete the generated sku
+validate input variant sku same with the other variant
+validate input variant sku same with product sku
+
+validate generate sku for new product
+validate generate sku for existing product with empty sku
+validate generate sku and delete the sku
+
+--//--
 validate format sku format
 validate how many times sku generator can be used per product or variant
 is SKU id from sku generator can be edited or deleted
@@ -99,5 +125,44 @@ SAAS-2659 Verified User Add Channel Product cancel
 SAAS-2659 Verified User Add Channel Product go to another page
 
 // SAAS-2659 Additional
-what if race condition user also edit from marketplace/channel
+validate add melaka product to tokopedia
+validate to tokopedia marketplace, melaka product that have been added to the tokopedia is created
+validate add melaka product to shopee
+validate to shopee marketplace, melaka product that have been added to the shopee is created
+validate add melaka product to tiktok
+validate to tiktok marketplace, melaka product that have been added to the tiktok is created
 
+
+validate after user add the product channel(MP), user disconnect the channel and then reconnect with same shop 
+validate after user add the product channel(MP), user disconnect the channel and then reconnect with different shop 
+
+--//--
+what if race condition user also edit from marketplace/channel
+how is the mapping for category in shopee and in tokopedia?
+
+## ------------------------------ ##
+SAAS-2663 Verified User see edit channel product after edit Melaka Product
+SAAS-2663 Verified User apply edit channel product after edit Melaka Product
+SAAS-2663 Verified User skip edit channel product after edit Melaka Product
+SAAS-2663 Verified User see edit channel product independently
+SAAS-2663 Verified User Edit Channel Product independently success
+SAAS-2663 Verified User Edit Channel Product failed
+SAAS-2663 Verified User Edit Channel Product cancel
+SAAS-2663 Verified User Edit Channel Product go to another page
+
+// SAAS-2663 Additional
+validate user edit tokopedia product from melaka, validate the changes on tokopedia
+validate user edit shopee product from melaka, validate the changes on tokopedia
+
+validate user edit shopee product from melaka, validate the changes on shopee
+    - user delete the shopee mp connection
+    - user reconnect with different shopee account (differen shop)
+
+validate user edit melaka product from melaka, and then edit the same product from MP
+    - user click "perlu diupdate"
+    - user do sync product from melaka
+
+
+
+--//--
+what if product have tag perlu diupdate and user never sync the product?

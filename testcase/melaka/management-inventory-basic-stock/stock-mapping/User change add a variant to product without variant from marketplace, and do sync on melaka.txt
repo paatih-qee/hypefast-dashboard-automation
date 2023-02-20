@@ -1,0 +1,24 @@
+User change add a variant to product without variant from marketplace, and do sync on melaka
+
+    // SAAS-3004
+    Precondition : User add new product without variant from marketplace, and do product sync on melaka
+    /Users/hypefast/hypefast-dashboard-automation/testcase/melaka/management-inventory-basic-stock/stock-mapping/User add new product without variant from marketplace, and do product sync on melaka.txt
+
+    Scenario : User change add a variant to product without variant from marketplace, and do sync on melaka
+    GIVEN User login to shopee marketplace using seller id
+    WHEN User access to shopee product page
+    AND User search for selected product
+    AND User edit the product
+    AND User add a variant to a product
+    THEN The product will be change to product with variant
+    WHEN User access to melaka dashboard
+    AND User click Manajemen Inventori 
+    AND User click Pemetaan Product Live
+    AND User click Perbarui syncronisasi data dengan toko online sekarang
+    AND User wait until sync process is done
+    AND User access to product list
+    AND User search for selected product
+    THEN The product will be showed up as product with variant
+    AND all the stock should be updated with the new stock from variant
+    AND It will show same total variant with marketplace
+

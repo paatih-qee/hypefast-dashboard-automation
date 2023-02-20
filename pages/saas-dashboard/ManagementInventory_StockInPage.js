@@ -128,6 +128,7 @@ async validateStockInInitialPage(){
     await expect(this.page.locator(this.stock_in_subtitle)).toHaveText('Seluruh kegiatan pergerakan stok produkmu.');
     await expect(this.page.locator(this.warehouse_value)).toBeDisabled();
     await expect(this.page.locator(this.category_activity_dropdown)).toBeEnabled();
+    await expect(this.page.locator(this.saving_notes_title)).not.toBeVisible();
     //await expect(this.page.locator(this.save_button)).toBeDisabled();
     //await expect(this.page.locator(this.cancel_button)).toBeEnabled();
     //await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');

@@ -1,0 +1,14 @@
+Feature: Verified User search product on product list modal failed
+
+    // SAAS-2289
+    Precondition : 
+    GIVEN Verify user fill stock in form for pembelian only for Tokopedia
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/stock-in/Verified User search product on product list modal failed.txt
+
+    Scenario: 
+    WHEN User on stock in page
+    AND Pembelian is selected as stockin category
+    AND User click tambahkan sku
+    AND Popup add product should be appear with the list of product
+    AND User fill the keyword with random keyword "rrrr"
+    THEN it should show information "Maaf, tidak ada hasil sesuai filter."

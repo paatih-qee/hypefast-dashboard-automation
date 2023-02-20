@@ -1,0 +1,13 @@
+User add new product without variant from marketplace, and do product sync on melaka
+
+    // SAAS-3004
+    Precondition : User add new product without variant in Shopee
+
+    Scenario : User add new product without variant from marketplace, and do product sync on melaka
+    GIVEN User login to Melaka Dashboard using verified user
+    WHEN User click Manajemen Inventori 
+    AND User click Pemetaan Product Live
+    AND User click Perbarui syncronisasi data dengan toko online sekarang
+    AND User wait until sync process is done
+    THEN New product will be added to product list
+    AND it will show information product without variant

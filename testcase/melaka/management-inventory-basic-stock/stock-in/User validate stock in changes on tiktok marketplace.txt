@@ -1,0 +1,13 @@
+Feature: User validate stock in changes on tiktok marketplace 
+
+    // SAAS-2292
+    Precondition : 
+    GIVEN Verify user fill stock in form for pembelian only for Tokopedia
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/stock-in/Verify user fill stock in form for pembelian only for Tokopedia.txt
+
+    Scenario: 
+    WHEN User access to tiktok seller
+    AND Login using tiktok seller account
+    AND User access to tiktok product page
+    AND User serach for selected product
+    THEN Selected product should have stock updated with same value from stock in in melaka

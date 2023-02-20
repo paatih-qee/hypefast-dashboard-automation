@@ -1,0 +1,13 @@
+Feature: Verified User search product on selected product list failed
+
+    // SAAS-2289
+    Precondition :
+    GIVEN Verified User select product for Pembelian
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/stock-in/Verified User select product for Pembelian.txt
+
+    Scenario:
+    WHEN User already select product on stock in page
+    AND Product already show on product list
+    AND User fill keyword on product list with random name "rrrr"
+    THEN it should show information "Maaf, tidak ada hasil sesuai filter."
+    
