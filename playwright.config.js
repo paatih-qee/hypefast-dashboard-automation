@@ -23,6 +23,20 @@ const config = {
      */
     timeout: 5000
   },
+  use: {
+    /**
+     * Maximum time action should wait for the condition to be met.
+     * For example in `await this.page.click();`
+     */
+    actionTimeout: 5000
+  },
+  use: {
+    /**
+     * Maximum time navigate should wait for the certain url to be opened.
+     * For example in `await this.page.goto();`
+     */
+    navigationTimeout: 10000
+  },
   /* Run tests in files in parallel */
     fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
