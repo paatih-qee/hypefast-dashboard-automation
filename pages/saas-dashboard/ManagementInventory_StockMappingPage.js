@@ -73,6 +73,10 @@ constructor(page) {
     this.popup_others_stock_mapping_close = '[data-testid="popup-others-stock-mapping__icon__close]';
     this.popup_others_stock_mapping_cancel = '[data-testid="popup-others-stock-mapping__button__cancel]';
     this.popup_others_stock_mapping_save = '[data-testid="popup-others-stock-mapping__button__save]';
+    // pagination
+    this.previous_arrow = '[data-testid="inventory-stock-mapping__icon__arrow__previous"]';
+    this.next_arrow = '[data-testid="inventory-stock-mapping__icon__arrow__next"]';
+    this.stock_mapping_page = '[data-testid="inventory-stock-mapping__icon__index"]';
 }
 
 async validateStockMappingInitialStaticText(){
@@ -297,6 +301,16 @@ async stockMappingClickOtherMenu(stock,product1){
     await this.validateStockMappingInitialStaticText();
     await this.stockMappingBulkUpdate(stock,product1);
     await this.stockMappingClickOtherMenu();
+}
+
+async validateStockAllocationAndMappingPaging(){
+    await expect(this.page.locator(this.previous_arrow)).toBeDisabled();
+    await expect(this.page.locator(this.next_arrow)).toBeEnabled();
+    await this.page.click(this.stock_mapping_page+">> nth=1");
+    await expect(this.page.locator(this.stock_mapping_page+">> nth=1")).toBeFocused();
+    await this.page.click(this.stock_mapping_page+">> nth=0");
+    await expect(this.page.locator(this.previous_arrow)).toBeDisabled();
+    await expect(this.page.locator(this.next_arrow)).toBeEnabled();
 }
     
 }

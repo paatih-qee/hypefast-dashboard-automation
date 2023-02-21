@@ -30,6 +30,8 @@ const {ManagementInventoryStockMappingPage} = require('./ManagementInventory_Sto
 const {ManagementInventoryChannelAndStockAllocationPage} = require('./ManagementInventory_ChannelAndAllocationPage');
 const {SellingIdeaPage} = require('./SellingIdeaPage');
 const {LoginPopupPage} = require('./LoginPopupPage');
+const { ManagementInventoryStockOutPage } = require('./ManagementInventory_StockOutPage');
+const { ManagementInventoryStockMovementPage } = require('./ManagementInventory_StockMovementPage');
 const {AccountingJournalPage} = require('./AccountingJournalPage');
 
 class SaaSDashboard {
@@ -67,6 +69,8 @@ constructor(page) {
     this.managementInventoryChannelAndStockAllocationPage = new ManagementInventoryChannelAndStockAllocationPage(this.page);
     this.sellingIdeaPage = new SellingIdeaPage(this.page);
     this.loginPopupPage = new LoginPopupPage(this.page);
+    this.managementInventoryStockOutPage = new ManagementInventoryStockOutPage(this.page);
+    this.managementInventoryStockMovementPage = new ManagementInventoryStockMovementPage(this.page);
     this.accountingJournalPage = new AccountingJournalPage(this.page);
 }
 
@@ -199,6 +203,14 @@ getLoginPopupPage(){
 }
 getAccountingJournalPage(){
     return this.accountingJournalPage;
+}
+
+getManagementInventoryStockOutPage(){
+    return this.managementInventoryStockOutPage;
+}
+
+getManagementInventoryStockMovementPage(){
+    return this.managementInventoryStockMovementPage;
 }
 
 }

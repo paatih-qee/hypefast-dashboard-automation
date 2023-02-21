@@ -1,4 +1,4 @@
-Validate stock movement for stock in pembelian
+Validate stock movement for stock in pembelian product with variant
 
 // SAAS-434 split to //SAAS-2036
 

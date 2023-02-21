@@ -28,6 +28,7 @@ constructor(page) {
     this.keyword_search_field = '[data-testid="inventory-stock-in-product-list__keyword-search"]';
     this.add_sku_master = '[data-testid="promotion__button__buat_promosi_baru"]';
     this.add_sku_master_product_list = '[data-testid="inventory-stock-in__button__add-sku-master-product-list"]';
+    this.import_order_button = '[data-testid="inventory-stock-in__button__import-order"]';
     // add sku master popup
     this.popup_add_product_title = '[data-testid="popup-add-product-stock-in__text__title"]';
     this.popup_add_product_close_icon = '[data-testid="popup-add-product-stock-in__icon__close"]';
@@ -102,6 +103,22 @@ constructor(page) {
     this.bulk_update_stock_popup_save = '[data-testid="popup-bulk-update-stock__text__delete"]';
     // bulk update snackbar
     this.stock_in_bulk_update_snackbar = '[data-testid="inventory-stock-in__snackbar__bulk-update-success"]';
+    // import data order popup
+    this.import_order_popup_title = '[data-testid="popup-import-data-order__text__title"]';
+    this.import_order_popup_keyword_search = '[data-testid="popup-import-data-order__field__keyword-search"]';
+    this.import_order_popup_select_order = '[data-testid="popup-import-data-order__radio-button__select-order"]';
+    this.import_order_popup_order_id = '[data-testid="popup-import-data-order__text__order-id"]';
+    this.import_order_popup_last_update = '[data-testid="popup-import-data-order__text__last-update"]';
+    this.import_order_popup_marketplace_name = '[data-testid="popup-import-data-order__text__marketplace-name"]';
+    this.import_order_popup_shop_name = '[data-testid="popup-import-data-order__text__shop-name"]';
+    this.import_order_popup_shipping_name = '[data-testid="popup-import-data-order__text__shipping-name"]';
+    this.import_order_popup_shipping_id = '[data-testid="popup-import-data-order__text__shipping-id"]';
+    this.import_order_popup_product_name = '[data-testid="popup-import-data-order__text__product-name"]';
+    this.import_order_popup_product_sku = '[data-testid="popup-import-data-order__text__product-sku"]';
+    this.import_order_popup_variant_name = '[data-testid="popup-import-data-order__text__variant-name"]';
+    this.import_order_popup_variant_sku = '[data-testid="popup-import-data-order__text__variant-sku"]';
+    this.import_order_popup_product_price = '[data-testid="popup-import-data-order__text__product-price]';
+    this.import_order_popup_total_price = '[data-testid="popup-import-data-order__text__total-price]';
 }
 
 async clickBackButton(){
@@ -714,6 +731,36 @@ async setTime(minutes) {
     var seconds = "0" + date.getSeconds();
     var formattedTime = hours + ':' + minutes.substr(-2);
     return formattedTime
+}
+
+async stockInSelectPengembalian(){
+    await this.validateStockInInitialPage();
+    await this.page.click(this.category_activity_dropdown);
+    await this.page.click(this.category_activity_dropdown_list);
+    await this.validateStockInAfterSelectPengembalian();
+}
+
+async validateStockInAfterSelectPengembalian(order_data){
+    await this.page.locator(this.activity_date_value).first().waitFor();
+    await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
+    await expect(this.page.locator(this.import_order_button)).toBeVisible();
+    await expect(this.page.locator(this.saving_notes_value)).toBeVisible();
+    await this.page.locator(this.activity_date_title).first().waitFor();
+    // validate initial period should be prefilled
+    const initialDatePeriod = await this.page.inputValue(this.activity_date_value);
+    expect(await initialDatePeriod).toContain(await this.setDateNew(0));
+    await this.pengembalianValidateImportDataOrder(order_data);
+}
+
+async pengembalianValidateImportDataOrder(order_data){
+    await this.page.click(this.import_order_button);
+    await this.page.locator(this.import_order_popup_title).first().waitFor();
+    await expect(this.page.locator(this.import_order_popup_title)).toHaveText('Daftar Pesanan Yang Perlu Pengembalian');
+    await this.page.fill(this.import_order_popup_keyword_search,await order_data.order_id).press('Enter');
+    await expect(this.page.locator(this.import_order_popup_marketplace_name)).toHaveText(await order_data.marketplace_name);
+    await expect(this.page.locator(this.import_order_popup_shipping_name)).toHaveText(await order_data.import_order_popup_shipping_name);
+    await expect(this.page.locator(this.import_order_popup_shipping_id)).toHaveText(await order_data.import_order_popup_shipping_id);
+    await expect(this.page.locator(this.import_order_popup_product_name)).toHaveText(await order_data.product_name);
 }
 
 }

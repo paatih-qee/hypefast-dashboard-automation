@@ -171,6 +171,13 @@ async accessNewStockMovementStockIn(){
     await this.page.click(this.stock_movement_popup_continue);
 }
 
+async accessNewStockMovementStockOut(){
+    await this.page.click(this.stock_movement_button);
+    await this.validateStockMovementPopup();
+    await this.page.click(this.stock_movement_popup_stock_out_content);
+    await this.page.click(this.stock_movement_popup_continue);
+}
+
 async searchProductAndClickStockMapping(product){
     await this.page.fill(this.keyword_search_field, await product.product_name);
     await this.page.locator(this.search_field).press('Enter');

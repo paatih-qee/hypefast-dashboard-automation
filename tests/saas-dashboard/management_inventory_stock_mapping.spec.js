@@ -62,6 +62,7 @@ test('Verified User click stock mapping on channel allocation and validate back 
     // click stock mapping button
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // validate it redirect to stock mapping page
+    await managementInventoryStockMapping.validateStockAllocationAndMappingPaging();
     // await managementInventoryStockMapping.validateStockMappingSearchProduct(product1); //not implemented yet
     // click back
     // await managementInventoryStockMapping.stockMappingClickBack();
