@@ -690,7 +690,7 @@ async connectionDeletionTiktokConnected(marketplace, action) {
 async connectionDeletionUnverified(marketplace) {
     // Verify marketplace Action button is visible but disabled
     await expect(this.page.locator(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action)).toBeVisible();
-    // await expect(this.page.locator(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action)).not.toBeEnabled(); Defect https://hypefast-it.atlassian.net/browse/SAAS-3007
+    await expect(this.page.locator(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action)).not.toBeEnabled();
 }
 
 async validatePopUpDelete() {
