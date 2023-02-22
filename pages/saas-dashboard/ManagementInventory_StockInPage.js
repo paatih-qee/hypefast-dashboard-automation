@@ -146,9 +146,9 @@ async validateStockInInitialPage(){
     await expect(this.page.locator(this.warehouse_value)).toBeDisabled();
     await expect(this.page.locator(this.category_activity_dropdown)).toBeEnabled();
     await expect(this.page.locator(this.saving_notes_title)).not.toBeVisible();
-    //await expect(this.page.locator(this.save_button)).toBeDisabled();
-    //await expect(this.page.locator(this.cancel_button)).toBeEnabled();
-    //await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
+    await expect(this.page.locator(this.save_button)).toBeDisabled();
+    await expect(this.page.locator(this.cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
 }
 
 async validateStockInAfterSelectCategory(){
@@ -164,7 +164,7 @@ async validateStockInAfterSelectCategory(){
 async stockInSelectPembelian(){
     await this.validateStockInInitialPage();
     await this.page.click(this.category_activity_dropdown);
-    await this.page.click(this.category_activity_dropdown_list);
+    await this.page.click(this.category_activity_dropdown_list+">> nth=0");
     await this.validateStockInAfterSelectCategory();
 }
 
