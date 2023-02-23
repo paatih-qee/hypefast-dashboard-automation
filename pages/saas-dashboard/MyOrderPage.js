@@ -79,6 +79,12 @@ constructor(page) {
     this.popup_cancel_all_checkbox = '[data-testid="my-order-popup-cancel__checkbox__select-all"]';
     this.popup_cancel_checkbox = '[data-testid="my-order-popup-cancel__checkbox__product"]';
     this.my_order_breadcrumb = '[data-testid="breadcrumbs"]';
+    this.bulk_action_bar_total_order = '[data-testid="my-order-bulk_action_bar__text__total-order"]'
+    this.bulk_action_bar_cancel_order_button = '[data-testid="my-order-bulk_action_bar__button__cancel-order"]'
+    this.bulk_action_bar_dropoff_button = '[data-testid="my-order-bulk_action_bar__button__dropoff"]'
+    this.bulk_action_bar_pickup_button = '[data-testid="my-order-bulk_action_bar__button__pickup"]'
+    this.bulk_action_bar_print_shipping_label = '[data-testid="my-order-bulk_action_bar__button__print-shpping-label"]'
+    this.select_all_checkbox = '[data-testid="my-order-bulk_action_bar__checkbox__select-all"]'
 }
 
 async verifyNoMPConnected() {
@@ -428,6 +434,25 @@ async validateEnableToCancelOrderDueToEmptyStock() {
     // Click cancel button and validate cancel popup should be disappeared
     await this.page.click(this.popup_cancel_order_button);
     await expect(this.page.locator(this.popup_cancel_title)).not.toBeVisible();
+}
+async uncheckAllCheckbox() {}
+
+async validateBulkActionBarAfterSelectAllOrder() {
+    await this.page.click(this.select_all_checkbox);
+    await this.validateBulkActionBarAfterSelectOrder();
+}
+
+async validateBulkActionBarAfterSelectAllOrder() {
+    await expect(this.page.locator(this.bulk_action_bar_total_order)).toBeVisible();
+    await expect(this.page.locator(this.bulk_action_bar_cancel_order_button)).toBeVisible();
+    await expect(this.page.locator(this.bulk_action_bar_dropoff_button)).toBeVisible();
+    await expect(this.page.locator(this.bulk_action_bar_pickup_button)).toBeVisible();
+    await expect(this.page.locator(this.bulk_action_bar_print_shipping_label)).toBeVisible();
+    await expect(this.page.locator(this.bulk_action_bar_total_order)).toHaveText("Order Dipilih: 10");
+    await expect(this.page.locator(this.bulk_action_bar_cancel_order_button)).toHaveText("Batalkan (4)");
+    await expect(this.page.locator(this.bulk_action_bar_dropoff_button)).toHaveText("Atur Pengiriman Dropoff (2)");
+    await expect(this.page.locator(this.bulk_action_bar_pickup_button)).toHaveText("Atur Pengiriman Pickup (3)");
+    await expect(this.page.locator(this.bulk_action_bar_pickup_button)).toHaveText("Cetak Label Pengiriman (1)");
 }
 }
 

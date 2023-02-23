@@ -41,7 +41,7 @@ test('User open the order list page without marketplace connection and verify in
 
 test('User open the order list page after marketplace connected and there is no data in the order list then verify empty state info ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:'saprul@mail.com', password:'Testingdev123!'};
 
     // SAAS-1720
     // Login to Melaka dashboard
@@ -509,4 +509,18 @@ test.skip('Validate user can cancel due to empty stock after select product and 
     await myOrderPage.searchbyOrderId(shopee_order_id_for_paid_order);
     // Validate content cancel popup
     await myOrderPage.validateEnableToCancelOrderDueToEmptyStock(shopee_order_id_for_paid_order);
+});
+
+test.skip('User select all order that able to take an action then validate total order calculation is selected and action button ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const shopee_order_id_for_paid_order = '123456789'
+    
+    // SAAS-1589
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Check all order using choose all checkbox and valdiate bulk action bar
+    await myOrderPage.validateBulkActionBarAfterSelectAllOrder();
 });
