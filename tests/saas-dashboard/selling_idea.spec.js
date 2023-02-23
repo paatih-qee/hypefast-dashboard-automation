@@ -21,9 +21,7 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     const inquiry_10 = 'Baju polos';
     const inquiry_0 = '';
     const topic = 'Inspirasi Caption & Hashtag Untuk Tiktok Video';
-    const topic2 = 'Ide Teknik Videografi Untuk Promosi Produk di Instagram Reels'
     const category = 'Copywriting'
-    const category2 = 'Ide Konten'
 
     await landingPage.goToLandingpage();
     // https://hypefast-it.atlassian.net/browse/QB-1393 https://hypefast-it.atlassian.net/browse/QB-1397
@@ -40,7 +38,6 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     await sellingIdeaPage.selectTopic(topic);
     await sellingIdeaPage.validateTopicSelected(topic, category);
     await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled');
-    // https://hypefast-it.atlassian.net/browse/QB-1430
     await sellingIdeaPage.validateAdditionalInfoPlaceholder(topic);
     // https://hypefast-it.atlassian.net/browse/QB-1448
     await sellingIdeaPage.validateTooltipAdditionalInfo();
@@ -51,10 +48,8 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest', topic, '1');
     await sellingIdeaPage.changeTone('Cerdas');
     await sellingIdeaPage.validateToneSelected('Cerdas', 'enabled');
-    await sellingIdeaPage.changeTopic();
-    await sellingIdeaPage.selectTopic(topic2);
-    await sellingIdeaPage.validateTopicSelected(topic2, category2);
     await sellingIdeaPage.validateChangeTopicLink('enabled');
+    await sellingIdeaPage.validateAllPlaceholder();
     await sellingIdeaPage.inputAdditionalInfo(inquiry_240);
     await sellingIdeaPage.clickSearchIdea();
     // https://hypefast-it.atlassian.net/browse/QB-1435
@@ -74,8 +69,8 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     const topic = 'Ide Konten Email Marketing Campaigns';
     const topic2 = 'Ide Teknik Fotografi Untuk Katalog Produk di Tokopedia'
     const topic3 = 'Ide Produk Untuk Dijual'
-    const category = 'Ide Konten'
-    const category2 = 'Ide Konten'
+    const category = 'Konten Marketing'
+    const category2 = 'Fotografi'
     const category3 = 'Riset Produk'
     const user = process.env['SELLING_IDEA_USERNAME'];
     const account = {email:user, password:'Testingdev123!'};
@@ -117,11 +112,8 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry(account.email, topic3, '4', newTab);
     await sellingIdeaPage.changeTone('Berani', newTab);
     await sellingIdeaPage.validateToneSelected('Berani', 'enabled', newTab);
-    await sellingIdeaPage.changeTopic(newTab);
-    await sellingIdeaPage.selectTopic(topic2, newTab);
-    await sellingIdeaPage.validateTopicSelected(topic2, category2, newTab);
     await sellingIdeaPage.validateChangeTopicLink('enabled', newTab);
-    await sellingIdeaPage.validateAdditionalInfoPlaceholder(topic2, newTab);
+    await sellingIdeaPage.validateAllPlaceholder(newTab);
 });
 
 test('As a Guest User access Selling Idea from header and submit inquiry for the first time until result validation ( tags: @melaka-selling-idea )', async ({page})=>

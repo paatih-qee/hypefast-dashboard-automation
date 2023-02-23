@@ -435,5 +435,18 @@ async clickExplorationButton(user, newTab = 'No New Tab'){
         await expect(this.page).toHaveURL(this.url);
     }
 }
+async validateAllPlaceholder(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    var topic_lists = await topics.topicIndex();
+    var topic_categories_lists = await topics.topicCategoriesIndex();
+    for (var i = 0; i < topic_lists.size; i++){
+        let topic = topic_lists.get(i+1);
+        let category = topic_categories_lists.get(i+1);
+        await this.changeTopic(newTab);
+        await this.selectTopic(topic, newTab);
+        await this.validateTopicSelected(topic, category, newTab);
+        await this.validateAdditionalInfoPlaceholder(topic, newTab);
+    }
+}
 }
 module.exports = {SellingIdeaPage};
