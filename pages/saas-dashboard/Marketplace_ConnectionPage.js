@@ -694,7 +694,7 @@ async connectionDeletionUnverified(marketplace) {
 }
 
 async validatePopUpDelete() {
-    await expect(this.page.locator(this.popup_delete_connection_title)).toHaveText('Hapus toko online?');
+    await expect(this.page.locator(this.popup_delete_connection_title)).toHaveText('Hapus toko online?',{timeout:5000});
     await expect(this.page.locator(this.popup_delete_connection_confirmation_message)).toHaveText('Pastikan produk toko online terpilih tidak termasuk dalam promosi apapun. Harap diingat juga bahwa seluruh data produk dan stok akan terhapus juga dan tidak dapat dikembalikan lagi ke pengaturan awal, tetap lanjut hapus?');
     await expect(this.page.locator(this.popup_delete_connection_hapus_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled();
