@@ -54,7 +54,6 @@ test('Complete account verification mission after change email from existing use
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(email,password)
     await homePage.verifyAvatar(username);
-    await homePage.validateNoMissionSection();
     // Complete account verification mission after change email from existing user
     await homePage.clickEditProfileMenu();
     await editProfilePage.verifyVerifiedAccount(user1);
@@ -85,6 +84,7 @@ test('Complete account verification mission after change email from existing use
     // Close mission after user already completed onboarding mission
     await homePage.validateFinishMission();
     await homePage.closeMission();
+    await homePage.validateNoMissionSection();
 });
 
 test('Go to marketplace connection from onboarding mission ( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
