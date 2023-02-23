@@ -247,8 +247,8 @@ async goToSellingIdeasPageFromHeader() {
 }
 
 async goToSellingIdeasPageFromBanner() {
-    const title = 'Sering buntu pas nyari ide jualan Kamu?';
-    const content = 'Jangan khawatir, Melaka hadir untuk memberikan solusi dengan memberikan rekomendasi yang tepat dan terpercaya untuk meningkatkan kemajuan bisnis Kamu.';
+    const title = 'Temukan Ide Jualan Baru Dalam Hitungan Detik!';
+    const content = 'Temukan ide jualan baru dan segar dengan fitur pencarian caption, teknik fotografi, teknik video, dan riset produk - semua dalam satu tempat!';
 
     await this.page.waitForSelector(this.banner_slide_first_dot);
     await this.page.click(this.banner_slide_first_dot)
