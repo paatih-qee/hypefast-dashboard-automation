@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('Verified user add stock in validate stock in form page( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
-    // saas-193
+    // saas-193 // saas-233
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -30,6 +30,7 @@ test('Verified user add stock in validate stock in form page( tags: @melaka-prod
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to stock in page
+    await managementInventoryProductListPage.validateProductListPageStaticText();
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // validate stock in page
     await managementInventoryStockInPage.validateStockInInitialPage();

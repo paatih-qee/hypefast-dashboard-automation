@@ -23,7 +23,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('verified user not have any connection and have no product, and click add connection placeholder ( tags: @melaka-product-list @melaka-parallel @melaka-regression-product-list-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
-    // saas-443
+    // saas-443 // saas-233
     const email = 'discount_automation_test@mail.com';
     const password = 'Testingdev123!';
     // Go to login page from landing page

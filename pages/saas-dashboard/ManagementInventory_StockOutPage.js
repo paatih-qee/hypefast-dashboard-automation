@@ -198,6 +198,58 @@ async singleUpdateStockOut(...product){
     }
 }
 
+async validateProductStockBulkUpdate(...product){
+    await this.page.click(this.product_list_select_all);
+    await this.page.locator(this.product_list_select_first_list).first().waitFor();
+    await expect(this.page.locator(this.product_list_bulk_update)).toBeEnabled();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_stock).first().waitFor();
+    // click bulk product stock
+    await this.page.click(this.product_list_bulk_update_stock);
+    await this.page.locator(this.bulk_update_stock_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_stock_popup_title)).toHaveText('Jumlah Stok Masuk');
+    await expect(this.page.locator(this.bulk_update_stock_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_stock_popup_delete)).toBeEnabled();
+    // click close icon
+    await this.page.click(this.bulk_update_stock_popup_close);
+    await expect(this.page.locator(this.bulk_update_stock_popup_cancel)).not.isVisible();
+    await expect(this.page.locator(this.bulk_update_stock_popup_delete)).not.isVisible();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_stock).first().waitFor();
+    // click bulk product stock
+    await this.page.click(this.product_list_bulk_update_stock);
+    await this.page.locator(this.bulk_update_stock_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_stock_popup_title)).toHaveText('Jumlah Stok masuk');
+    await expect(this.page.locator(this.bulk_update_stock_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_stock_popup_delete)).toBeEnabled();
+    //  click cancel button 
+    await this.page.click(this.bulk_update_stock_popup_cancel);
+    await expect(this.page.locator(this.bulk_update_stock_popup_cancel)).not.isVisible();
+    await expect(this.page.locator(this.bulk_update_stock_popup_delete)).not.isVisible();
+    await this.page.click(this.product_list_bulk_update);
+    await this.page.locator(this.product_list_bulk_update_stock).first().waitFor();
+    // click bulk product cost price
+    await this.page.click(this.product_list_bulk_update_stock);
+    await this.page.locator(this.bulk_update_stock_popup_title).first().waitFor();
+    await expect(this.page.locator(this.bulk_update_stock_popup_title)).toHaveText('Jumlah Stok Masuk');
+    await expect(this.page.locator(this.bulk_update_stock_popup_cancel)).toBeEnabled();
+    await expect(this.page.locator(this.bulk_update_stock_popup_delete)).toBeEnabled();
+    // input stock and click save
+    await this.page.fill(this.bulk_update_stock_popup_price_field, await product[x].product_capital_price);
+    await this.page.click(this.bulk_update_stock_popup_save);
+    // waiting for success bulk update popup
+    await this.page.locator(this.stock_in_bulk_update_snackbar).first().waitFor();
+    await expect(this.page.locator(this.stock_in_bulk_update_snackbar)).toHaveText('Berhasil update sekaligus');
+    // validate product stock in for each product
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        await expect(this.page.locator(this.product_list_total_stock_in)).toHaveValue(await product[x].product_stock_in_stock);
+        await this.page.fill(this.keyword_search_field,'');
+    }
+}
+
 async selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3,product_variant4){
     await this.page.click(this.add_sku_master);
     await this.page.waitForTimeout(1000);
@@ -253,7 +305,7 @@ async stockOutRusakDanHilang(...product){
     await this.stockOutCategorySelectBarangRusak();
     await this.selectAndAddProductFromPopup(...product);
     await this.singleUpdateStockOut(...product);
-    // await this.saveStockOut(); 
+    await this.saveStockOut(); 
 }
 
 async stockOutAddAndRemoveProductFromPopup(new_product,...product){

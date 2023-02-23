@@ -131,6 +131,9 @@ test('Validate stock out using product with variant( tags: @melaka-product-list 
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to stock out page
+    await managementInventoryProductListPage.accessNewStockMovementStockOut();
+    // access to stock out product with variant
+    await managementInventoryStockOutPage.stockOutProductWithVariant();
 });
 
 test('Validate Stock out using bulk update( tags: @melaka-product-list )', async ({page})=>
@@ -145,10 +148,18 @@ test('Validate Stock out using bulk update( tags: @melaka-product-list )', async
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to stock out page
+    await managementInventoryProductListPage.accessNewStockMovementStockOut();
+    // add the product
+    await managementInventoryStockOutPage.selectAndAddProductFromPopup(product1, product2);
+    // change product stock using bulk update and validate
+    await managementInventoryStockOutPage.validateProductStockBulkUpdate(product1, product2);
 });
 
 test('Validate Stock out using single update( tags: @melaka-product-list )', async ({page})=>
 {
+    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
     // saas-221
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -159,5 +170,14 @@ test('Validate Stock out using single update( tags: @melaka-product-list )', asy
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to stock out page
+    await managementInventoryProductListPage.accessNewStockMovementStockOut();
+    // input stock in form
+    await managementInventoryStockOutPage.stockOutCategorySelectBarangRusak();
+    // add the product
+    await managementInventoryStockOutPage.selectAndAddProductFromPopup(product1,product2);
+    // input single stock and harga modal
+    await managementInventoryStockOutPage.singleUpdateStockOut(product1,product2);
+    // validate product in product list
+    await managementInventoryStockOutPage.validateProductAddedToProductList(product1,product2);
 });
 

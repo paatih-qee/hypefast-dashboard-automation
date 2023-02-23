@@ -45,9 +45,172 @@ constructor(page){
     this.variant_total_selling_price_movement_list = '[data-testid="inventory-stock-movement__text__variant-total-selling-price"]';
     this.variant_purchasing_price_movement_list = '[data-testid="inventory-stock-movement__text__variant-purchasing-price"]';
     this.variant_total_purchasing_price_movement_list = '[data-testid="inventory-stock-movement__text__variant-total-purchasing-price"]';
-
 }
 
+async stockMovementPageStaticText(){
+    await expect(this.page.locator(this.stock_movement_title)).toHaveText('Pergerakan Stok');
+    await expect(this.page.locator(this.stock_movement_subtitle)).toHaveText('Seluruh pergerakan stok masuk dan stok keluar produk produkmu.');
+    await expect(this.page.locator(this.all_stock_movement_filter)).toHaveText('Semua');
+    await expect(this.page.locator(this.stock_in_stock_movement_filter)).toHaveText('Stok Masuk');
+    await expect(this.page.locator(this.stock_out_stock_movement_filter)).toHaveText('Stok Keluar');
+    await expect(this.page.locator(this.add_stock_movement)).toBeEnabled();
+}
+
+async validateClickStockInFilter(){
+    await this.page.click(this.stock_movement_popup_continue);
+    await this.page.locator(this.all_stock_in_stock_movement_filter).first().waitFor();
+    await expect(this.page.locator(this.all_stock_in_stock_movement_filter)).toBeEnabled();
+    await expect(this.page.locator(this.returning_stock_in_stock_movement_filter)).toBeEnabled();
+    await expect(this.page.locator(this.purchasing_stock_in_stock_movement_filter)).toBeEnabled();
+}
+
+async validateClickStockOutFilter(){
+    await this.page.click(this.stock_movement_popup_continue);
+    await this.page.locator(this.all_stock_out_stock_movement_filter).first().waitFor();
+    await expect(this.page.locator(this.all_stock_out_stock_movement_filter)).toBeEnabled();
+    await expect(this.page.locator(this.selling_stock_out_stock_movement_filter)).toBeEnabled();
+    await expect(this.page.locator(this.damage_and_lost_stock_out_stock_movement_filter)).toBeEnabled();
+}
+
+async validateProductStockInPembelian(product){
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Masuk");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Pembelian");
+    product.product_name = await this.page.textContent(this.product_name_movement_list+">> nth=0");
+    product.product_sku = await this.page.textContent(this.product_sku_movement_list+">> nth=0");
+    product.total_stock_in = await this.page.textContent(this.total_product_movement_list+">> nth=0");
+    product.initial_cost_price = await this.page.textContent(this.purchasing_price_movement_list+">> nth=0");
+    product.total_cost_price = await this.page.textContent(this.total_purchasing_price_movement_list+">> nth=0");
+}
+
+async validateProductStockInPengembalian(product){
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Masuk");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Pengembalian");
+    product.product_name = await this.page.textContent(this.product_name_movement_list+">> nth=0");
+    product.product_sku = await this.page.textContent(this.product_sku_movement_list+">> nth=0");
+    product.total_stock_in = await this.page.textContent(this.total_product_movement_list+">> nth=0");
+    product.initial_cost_price = await this.page.textContent(this.purchasing_price_movement_list+">> nth=0");
+    product.total_cost_price = await this.page.textContent(this.total_purchasing_price_movement_list+">> nth=0");
+}
+
+async getProductVarianNameInList(){
+    let product_varian_names = [];
+    // get product varian name in list
+    let productVariantNumbers = await this.page.locator(this.variant_name_movement_list).count();
+    for (let i = 0; i < productVariantNumbers; i++)  {
+        product_varian_names.push(await this.page.locator(this.variant_name_movement_list).nth(i).textContent());
+    }
+    return product_varian_names
+}
+
+async validatePengembalianProductWithVariantStockMovement(product, ...product_variant){
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Masuk");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Pengembalian");
+    await expect(this.page.locator(this.product_name_movement_list+">> nth=0")).toHaveText(product.product_name);
+    await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product_sku);
+    // click expand variant
+    await this.page.click(this.available_variant_movement_list);
+    await this.page.locator(this.variant_name_movement_list).first().waitFor();
+    let product_varian_names = await this.getProductVarianNameInList();
+    for (let y = 0; y < product_variant.length; y++) {
+        let index = product_varian_names.indexOf(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.variant_name_movement_list).nth(index)).toHaveText(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.variant_sku_movement_list).nth(index)).toHaveText(await product_variant[y].variant_sku);
+        await expect(this.page.locator(this.variant_total_stock_in_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_stock_in);
+        await expect(this.page.locator(this.variant_purchasing_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_modal_price);
+        await expect(this.page.locator(this.variant_total_purchasing_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_modal_price);    
+    }
+    // click expand variant
+    await this.page.click(this.available_variant_movement_list);
+}
+
+async validateDamageAndLostProductStockMovement(product){
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Keluar");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Barang Rusak atau Hilang");
+    await expect(this.page.locator(this.product_name_movement_list+">> nth=0")).toHaveText(product.product_name);
+    await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product.product_namesku);
+    await expect(this.page.locator(this.total_stock_out_movement_list+">> nth=0")).toHaveText(product.total_stock_out);
+    await expect(this.page.locator(this.selling_price_movement_list+">> nth=0")).toHaveText(product.selling_price);
+    await expect(this.page.locator(this.total_selling_price_movement_list+">> nth=0")).toHaveText(product.total_selling_price);
+}
+
+async validateDamageAndLostProductWithVariantStockMovement(product, ...product_variant){
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Keluar");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Barang Rusak atau Hilang");
+    await expect(this.page.locator(this.product_name_movement_list+">> nth=0")).toHaveText(product.product_name);
+    await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product_sku);
+    // click expand variant
+    await this.page.click(this.available_variant_movement_list);
+    await this.page.locator(this.variant_name_movement_list).first().waitFor();
+    let product_varian_names = await this.getProductVarianNameInList();
+    for (let y = 0; y < product_variant.length; y++) {
+        let index = product_varian_names.indexOf(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.variant_name_movement_list).nth(index)).toHaveText(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.variant_sku_movement_list).nth(index)).toHaveText(await product_variant[y].variant_sku);
+        await expect(this.page.locator(this.variant_total_stock_out_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_stock_out_movement_list);
+        await expect(this.page.locator(this.variant_selling_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_selling_price);
+        await expect(this.page.locator(this.variant_total_selling_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_selling_price);    
+    }
+    // click expand variant
+    await this.page.click(this.available_variant_movement_list);
+}
+
+async validateProductStockoutDamageAndLost(product){
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Keluar");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Barang Rusak atau Hilang");
+    product.product_name = await this.page.textContent(this.product_name_movement_list+">> nth=0");
+    product.product_sku = await this.page.textContent(this.product_sku_movement_list+">> nth=0");
+    product.total_stock_out = await this.page.textContent(this.total_stock_out_movement_list+">> nth=0");
+    product.initial_selling_price = await this.page.textContent(this.selling_price_movement_list+">> nth=0");
+    product.total_selling_price = await this.page.textContent(this.total_selling_price_movement_list+">> nth=0");
+}
+
+async validateProductStockOutSelling(product){
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Masuk");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Penjualan");
+    product.product_name = await this.page.textContent(this.product_name_movement_list+">> nth=0");
+    product.product_sku = await this.page.textContent(this.product_sku_movement_list+">> nth=0");
+    product.total_stock_out = await this.page.textContent(this.total_stock_out_movement_list+">> nth=0");
+    product.initial_selling_price = await this.page.textContent(this.selling_price_movement_list+">> nth=0");
+    product.total_selling_price = await this.page.textContent(this.total_selling_price_movement_list+">> nth=0");
+}
+
+async validateStockInFilter(product){
+    await this.validateClickStockInFilter();
+    await this.page.click(this.purchasing_stock_in_stock_movement_filter);
+    await this.validateProductStockInPembelian(product);
+    await this.page.click(this.returning_stock_in_stock_movement_filter);
+    await this.validateProductStockInPengembalian(product);
+}
+
+async validateStockOutFilter(product){
+    await this.validateClickStockOutFilter();
+    await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
+    await this.validateProductStockoutDamageAndLost(product);
+    await this.page.click(this.selling_stock_out_stock_movement_filter);
+    await this.validateProductStockOutSelling(product);
+}
+
+async validateStockInPembelianWithVariant(product, product_variant1, product_variant2){
+    await this.validateClickStockInFilter();
+    await this.page.click(this.purchasing_stock_in_stock_movement_filter);
+    await this.validatePengembalianProductWithVariantStockMovement(product, product_variant1, product_variant2);
+}
+
+async validateStockOutProductDamageAndLost(product){
+    await this.validateClickStockOutFilter();
+    await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
+    await this.validateDamageAndLostProductStockMovement();
+}
+
+async stockMovementClickLihatDetail(){
+    await this.page.click(this.see_detail_movement_list);
+}
+
+async validateStockOutDamageLostWithVariant(product, product_variant1, product_variant2){
+    await this.validateClickStockOutFilter();
+    await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
+    await this.validateDamageAndLostProductWithVariantStockMovement(product, product_variant1, product_variant2);
+}
 
 }
 

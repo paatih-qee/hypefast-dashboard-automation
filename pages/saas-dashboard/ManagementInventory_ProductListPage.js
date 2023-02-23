@@ -6,7 +6,7 @@ constructor(page) {
     this.page = page;
     // Product list title
     this.product_list_title = '[data-testid="product-list__text__title"]';
-    this.product_list_subtitle = '[data-testid="inventory-product-list__text__subtitle"]';
+    this.product_list_subtitle = '[data-testid="product-list__text__subtitle"]';
     // no connection placeholder
     this.no_connection_title = '[data-testid="inventory-product-list__text__no-connection__title"]';
     this.no_connection_subtitle = '[data-testid="inventory-product-list__text__no-connection__content"]';
@@ -101,11 +101,12 @@ constructor(page) {
 
 async validateProductListPageStaticText(){
     await expect(this.page.locator(this.product_list_title)).toHaveText('Daftar Produk');
-    //await expect(this.page.locator(this.product_list_subtitle)).toHaveText('Seluruh produk beserta stok yang kamu miliki disemua channel penjualanmu.');
+    await expect(this.page.locator(this.product_list_subtitle)).toHaveText('Seluruh produk berserta stok yang kamu miliki disemua channel penjualanmu.');
     //await expect(this.page.locator(this.total_product_title)).toHaveText('Total Produk');
     //await expect(this.page.locator(this.inventory_value_title)).toHaveText('Nilai Inventori');
     //await expect(this.page.locator(this.total_stock_title)).toHaveText('Total Stok');
-    //await expect(this.page.locator(this.list_product_and_stock_title)).toHaveText('Daftar Produk dan Stok');
+    await expect(this.page.locator(this.list_product_and_stock_title)).toHaveText('Daftar Produk dan Stok');
+    await expect(this.page.locator(this.warehouse_location_unavailable)).toHaveText('Akan Datang');
 }
 
 async validateNoConnectionEmptyProduct(){
@@ -205,6 +206,10 @@ async validateBackToProductPage(product){
 async productListClickChannelAndStock(){
     await this.page.locator(this.channel_stock_setting).first().waitFor();
     await this.page.click(this.channel_stock_setting);
+}
+
+async productListClickPergerakanStock(){
+    await this.page.click(this.stock_movement_button);
 }
 
 async productListTokopediaOnly(){
