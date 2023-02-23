@@ -36,8 +36,7 @@ test('Tiktok expired email redirect login user to Melaka connection page ( tags:
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.verifySuccessLogin();
     // Verify opened Melaka URL page after clicking email expired notification
-    // await mailtrapPage.verifyExpiredEmailConnection('Tiktok',  'login, 'Koneksi TikTok Kedaluwarsa!') https://hypefast-it.atlassian.net/browse/SAAS-3129
-    await mailtrapPage.verifyExpiredEmailConnection(tiktok, 'login', '[Melaka] Anda memiliki koneksi toko online yang kadaluarsa');
+    await mailtrapPage.verifyExpiredEmailConnection(tiktok,  'login', 'Koneksi TikTok Shop-mu Kedaluwarsa');
 });
 
 test('Tiktok expired email redirect logout user to Melaka login page ( tags:  @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
@@ -51,6 +50,5 @@ test('Tiktok expired email redirect logout user to Melaka login page ( tags:  @m
     await editProfilePage.clickLogoutButton();
     await loginPage.verifySucessLogout();
     // Verify opened Melaka URL page after clicking email expired notification
-    // await mailtrapPage.verifyExpiredEmailConnection('Tiktok', 'Koneksi TikTok Kedaluwarsa!') https://hypefast-it.atlassian.net/browse/SAAS-3129
-    await mailtrapPage.verifyExpiredEmailConnection(tiktok, 'logout', '[Melaka] Anda memiliki koneksi toko online yang kadaluarsa');
+    await mailtrapPage.verifyExpiredEmailConnection(tiktok,  'logout', 'Koneksi TikTok Shop-mu Kedaluwarsa');
 });

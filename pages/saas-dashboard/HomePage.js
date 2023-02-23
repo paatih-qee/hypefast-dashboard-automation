@@ -267,7 +267,7 @@ async verifyDefaultFilterMainDashboard() {
     // Mobile filter check
     await this.checkFilterOnMobile();
     // Assert toko online default value
-    await expect(this.page.locator(this.toko_online_dropdown+">> nth=0")).toHaveText('Semua');
+    await expect.soft(this.page.locator(this.toko_online_dropdown+">> nth=0")).toHaveText('Semua'); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
     // Assert tipe promosi default value
     await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText('Semua');
     // Assert start time default value
