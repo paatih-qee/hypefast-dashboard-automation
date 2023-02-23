@@ -1,0 +1,20 @@
+Feature : Verified user have both tokopedia and shopee channel problem and user do stock in
+
+    // SAAS-1710
+    Precondition :
+    GIVEN User edit stock in shopee marketplace more than melaka stock
+    /hypefast-dashboard-automation/testcase/melaka/management-inventory-basic-stock/problematic-stock/User edit stock in shopee marketplace more than melaka stock.txt
+    AND  User edit stock in tokopedia marketplace more than melaka stock
+    /hypefast-dashboard-automation/testcase/melaka/management-inventory-basic-stock/problematic-stock/User edit stock in tokopedia marketplace more than melaka stock.txt
+
+    Scenario: 
+    WHEN User login on product list page with problematic stock error banner
+    AND User click lihat pemetaan stock
+    THEN It should redirect to stock mapping page
+    AND It will show stock mapping problematic stock banner
+    AND It have link text Stock Masuk Baru
+    WHEN User click Stock Masuk Baru
+    THEN It should redirect to stock in form page
+    AND It should carried all product with stock issues
+    AND stock should be prefilled with the bigger different stock missing from Melaka and both active channel
+    
