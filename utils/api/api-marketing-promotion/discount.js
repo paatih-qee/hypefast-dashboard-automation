@@ -42,16 +42,6 @@ async getDiscountDetailsProductList(cookies, discount_id){
     expect(response.status()).toEqual(200);
 }
 
-async createDiscount(cookies){}
-
-async getDetailsDiscount(cookies,id){}
-
-async editDetailsDiscount(cookies,id){}
-
-async deleteDiscount(cookies,id){}
-
-async getDiscountAlreadyDeleted(cookies,id){}
-
 async getDiscountDetails(cookies, discount_id){
     let endpoint = '/discounts/'+discount_id;
     let response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint, {
@@ -83,7 +73,7 @@ async getAllDiscountList(cookies){
     console.log('response: '+ JSON.stringify(apiResponse));
 
     // assertion
-    expect(response.status()).toEqual(200);
+    expect.soft(response.status()).toEqual(200);
 }
 
 async getDiscountWithStatus(cookies,state){
@@ -100,7 +90,7 @@ async getDiscountWithStatus(cookies,state){
     console.log('response: '+ JSON.stringify(apiResponse));
 
     // assertion
-    expect(response.status()).toEqual(200);
+    expect.soft(response.status()).toEqual(200);
     return apiResponse
 }
 
@@ -118,11 +108,7 @@ async deleteDiscount(cookies,id){
     console.log('response: '+ JSON.stringify(apiResponse));
 
     // assertion
-    try {
-        expect(response.status()).toEqual(200);
-    } catch (error) {
-        console.log(`deletion failed with status : ${response.status()}`);
-    }
+    expect.soft(response.status()).toEqual(200);
 }
 
 async endDiscount(cookies,id){
@@ -139,7 +125,7 @@ async endDiscount(cookies,id){
     console.log('response: '+ JSON.stringify(apiResponse));
 
     // assertion
-    expect(response.status()).toEqual(200);
+    expect.soft(response.status()).toEqual(200);
 }
 
 async deleteAllDiscount(cookies,state){

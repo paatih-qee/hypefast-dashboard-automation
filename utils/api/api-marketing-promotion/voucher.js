@@ -165,7 +165,7 @@ async getAllVouchersByStatus(cookies,state){
     console.log('response: '+ JSON.stringify(apiResponse));
 
     // assertion
-    expect(response.status()).toEqual(200);
+    expect.soft(response.status()).toEqual(200);
     return apiResponse
 }
 
@@ -182,12 +182,7 @@ async deleteVouchers(cookies,id){
     console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint);
     console.log('response: '+ JSON.stringify(apiResponse));
 
-    // assertion
-    try {
-        expect(response.status()).toEqual(200);
-    } catch (error) {
-        console.log(`deletion failed with status : ${response.status()}`);
-    }
+    expect.soft(response.status()).toEqual(200);
 }
 
 async endVouchers(cookies,id){
@@ -204,7 +199,7 @@ async endVouchers(cookies,id){
     console.log('response: '+ JSON.stringify(apiResponse));
 
     // assertion
-    expect(response.status()).toEqual(200);
+    expect.soft(response.status()).toEqual(200);
 }
 
 async deleteAllVouchers(cookies, state){

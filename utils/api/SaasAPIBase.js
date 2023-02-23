@@ -40,7 +40,7 @@ async loginViaAPI(email,password){
     expect(login.ok()).toBeTruthy();
 
     let response_header = await login.headersArray();
-    let cookies = response_header[7].value;
+    let cookies = response_header[3].value;
     console.log('cookies : ' + cookies);
     return cookies;
 }

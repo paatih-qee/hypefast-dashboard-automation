@@ -141,6 +141,7 @@ async clickDaftarWebinar(newPage){
 async clickSeeDetailsAsParticipant(newPage){
     this.page = newPage === 'Guest' ? this.page : newPage
     await this.page.click(this.popup_success_participate_see_details_button);
+    await this.page.waitForTimeout(2000);
 }
 
 async clickShareViaWhatsapp(newPage){
