@@ -1,4 +1,4 @@
-Validate cancel add new manual notes and continue form submission
+Validate failed add new manual notes
 
     Precondition:
     GIVEN Verified user already connected to marketplace
@@ -9,7 +9,7 @@ Validate cancel add new manual notes and continue form submission
     GIVEN Login with verified user already connected to marketplace
     WHEN User access "Catatan Keuangan" menu
     AND User click "Tambah Catatan" button
-    THEN User should be redirected to Add new notes page with default source
+    THEN User should be redirected to Add new notes page with "Tulis Catatan Manual" as default source
     AND "Kategori Catatan", "Total", "Keterangan" field is empty as default
     AND "Tanggal" field is today as default
     WHEN User fill manual add new note form with following value:
@@ -17,10 +17,6 @@ Validate cancel add new manual notes and continue form submission
         | not empty        | not empty  | not empty  | not empty |
         | not empty        | not empty  | empty      | not empty |
     THEN "Simpan dan Tambah Baru" should be enabled
-    WHEN User click "Batal" button
-    THEN cancel confirmation popup should be displayed with two buttons: "Lanjutkan Pengisian" and "Kembali Ke Halaman Awal"
-    AND cancel confirmation title should be "Kamu yakin mau membatalkan catatan?"
-    AND cancel confirmation description should be "Dengan membatalkan catatan kamu tidak akan tersimpan."
-    WHEN User click "Lanjutkan Pengisian" button
-    THEN cancel confirmation will be closed
-    AND User should be back to form submission with previous state
+    WHEN User click "Simpan dan Tambah Baru" button
+    AND notes failed to be created
+    THEN User should see negative snackbar "" #copy text belum ready

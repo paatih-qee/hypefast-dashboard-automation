@@ -1,0 +1,20 @@
+Validate accounting journal when user add marketplace connection that has order data
+
+    Precondition:
+        GIVEN User has no marketplace connection
+        AND The marketplace that wants to be connected has order data in current month
+
+    Scenario:
+        GIVEN Verified User logged-in to Melaka dashboard
+        AND User access "Koneksikan Toko Online" menu
+        AND User add <marketplace> connection
+            Example:
+            | marketplace |
+            | shopee      |
+            | tokopedia   |
+            | tiktok      |
+        AND marketplace connection status is connected
+        AND sync order data is finished
+        WHEN User navigates to "Catatan Keuangan" menu
+        THEN User should see list of "catatan keuangan" based on order data
+        AND User should see default period is current month

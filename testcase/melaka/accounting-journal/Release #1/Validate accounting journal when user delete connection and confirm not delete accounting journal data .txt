@@ -1,0 +1,21 @@
+Validate accounting journal when user delete connection and confirm not delete accounting journal data
+
+    Precondition:
+        GIVEN User only has 1 marketplace connected
+
+
+    Scenario:
+        GIVEN Verified User logged-in to Melaka dashboard
+        AND User access "Koneksikan Toko Online" menu
+        WHEN User delete <marketplace> connection
+            Example:
+            | marketplace |
+            | shopee      |
+            | tokopedia   |
+            | tiktok      |
+        AND User confirm to delete accounting journal data
+        AND marketplace connection status is deleted
+        AND sync order data is finished
+        AND User navigates to "Catatan Keuangan" menu
+        THEN User should see list of "catatan keuangan" based on previous accounting journal data
+        AND User should see default period is current month

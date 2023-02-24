@@ -1,0 +1,24 @@
+Delete an accounting journal data on the list
+
+    Precondition:
+    GIVEN User has accounting journal data on current month from order or entry
+
+    Scenario:
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User have accessed "Catatan Keuangan" menu before
+    AND User has order data from marketplace that already connected on current month
+    WHEN User access "Catatan Keuangan" menu
+    THEN User should see list of "catatan keuangan" based on order data
+    AND User should see default period is current month
+    WHEN User click an accounting journal data from <source> on the list
+        Example:
+        |  source  |
+        |  order   |
+        |  entry   |
+    THEN show popup details of particular data
+    AND "Hapus" button is enabled
+    WHEN User click "Hapus" button
+    AND User confirm to delete particular data
+    THEN particular data is deleted
+    AND User redirected to "Catatan Keuangan" page
+    AND User shold not see particular data that has been deleted

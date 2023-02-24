@@ -1,0 +1,19 @@
+Verified user cancel filter accounting journal period by month
+
+    Precondition:
+        GIVEN User has marketplace connection
+        AND User has no accounting journal data on January and February 2023
+
+    Scenario:
+        GIVEN Verified User logged-in to Melaka dashboard
+        AND User have accessed "Catatan Keuangan" menu before
+        AND User has order data from marketplace that already connected on current month
+        WHEN User access "Catatan Keuangan" menu
+        THEN User should see list of "catatan keuangan" based on order data
+        AND User should see default period is current month
+        WHEN User click filter period
+        THEN Filter popup should be appears
+        AND "Terapkan" button should be enabled
+        AND "Batalkan" button should be enabled
+        WHEN User click filter "Batalkan" button
+        THEN Redirected to "Catatan Keuangan" page with previous period filter

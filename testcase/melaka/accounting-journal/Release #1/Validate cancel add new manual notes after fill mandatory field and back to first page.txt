@@ -1,4 +1,4 @@
-Validate cancel add new manual notes and back to first page
+Validate cancel add new manual notes after fill mandatory field and back to first page
 
     Precondition:
     GIVEN Verified user already connected to marketplace
@@ -9,7 +9,7 @@ Validate cancel add new manual notes and back to first page
     GIVEN Login with verified user already connected to marketplace
     WHEN User access "Catatan Keuangan" menu
     AND User click "Tambah Catatan" button
-    THEN User should be redirected to Add new notes page with default source
+    THEN User should be redirected to Add new notes page with "Tulis Catatan Manual" as default source
     AND "Kategori Catatan", "Total", "Keterangan" field is empty as default
     AND "Tanggal" field is today as default
     WHEN User fill manual add new note form with following value:
@@ -23,4 +23,4 @@ Validate cancel add new manual notes and back to first page
     AND cancel confirmation description should be "Dengan membatalkan catatan kamu tidak akan tersimpan."
     WHEN User click "Kembali Ke Halaman Awal" button
     THEN cancel confirmation will be closed
-    AND User should be redirected to "Catatan Keuangan" page
+    AND User should be redirected to "Catatan Keuangan" page with previous period filter

@@ -1,4 +1,4 @@
-Validate failed add new manual notes
+Validate cancel add new manual notes before fill mandatory field
 
     Precondition:
     GIVEN Verified user already connected to marketplace
@@ -9,14 +9,8 @@ Validate failed add new manual notes
     GIVEN Login with verified user already connected to marketplace
     WHEN User access "Catatan Keuangan" menu
     AND User click "Tambah Catatan" button
-    THEN User should be redirected to Add new notes page with default source
+    THEN User should be redirected to Add new notes page with "Tulis Catatan Manual" as default source
     AND "Kategori Catatan", "Total", "Keterangan" field is empty as default
     AND "Tanggal" field is today as default
-    WHEN User fill manual add new note form with following value:
-        | Kategori Catatan | Total      | Keterangan | Tanggal   |
-        | not empty        | not empty  | not empty  | not empty |
-        | not empty        | not empty  | empty      | not empty |
-    THEN "Simpan dan Tambah Baru" should be enabled
-    WHEN User click "Simpan dan Tambah Baru" button
-    AND notes failed to be created
-    THEN User should see negative snackbar "" #copy text belum ready
+    WHEN User click "Batal" button
+    THEN User should be redirected to "Catatan Keuangan" page with previous period filter
