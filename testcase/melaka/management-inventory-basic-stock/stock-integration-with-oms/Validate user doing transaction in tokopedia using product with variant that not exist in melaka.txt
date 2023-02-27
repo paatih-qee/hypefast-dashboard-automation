@@ -1,0 +1,15 @@
+Feature : Validate user do transaction in tokopedia using product with variant that not exist in melaka.txt
+
+    // SAAS-2423
+    Precondition : 
+    GIVEN User order a product with variant from tokopedia
+    testcase/melaka/order-management-system/User order 1 product 2 variant from Tokopedia marketplace.txt
+    AND The product is not exist in Melaka (not synced yet)
+
+    WHEN User login to melaka
+    AND User access to product list page
+    AND User search for selected product
+    THEN The product should be created in melaka product list
+    AND The variant should be created
+    AND Melaka stock for product and variant should be same with stock from marketplace after deducted by transaction stock
+    AND stock for selected marketplace should be same with from marketplace after deducted by transaction stock

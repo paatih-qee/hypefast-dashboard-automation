@@ -96,7 +96,8 @@ constructor(page) {
     this.stock_movement_popup_cancel = '[data-testid="stock-movement-popup__button__cancel"]';
     this.stock_movement_popup_continue = '[data-testid="stock-movement-popup__button__continue"]';
     // stock allocation snackbar
-    this.stock_allocation_success_snackbar = '[data-testid="inventory-product-list__text__stock-allocation-success-snackbar"]';
+    //this.stock_allocation_success_snackbar = '[data-testid="inventory-product-list__text__stock-allocation-success-snackbar"]';
+    this.stock_allocation_success_snackbar = '//html/body/div/div/div[3]/main/div[1]/div/div/div/span';
 }
 
 async validateProductListPageStaticText(){

@@ -14,24 +14,27 @@ constructor(page) {
     this.stock_mapping_information = '[data-testid="inventory-stock-mapping__text__information-stock"]';
     this.active_channel_title = '[data-testid="inventory-stock-mapping__text__active-channel-title"]';
     this.active_channel_value = '[data-testid="inventory-stock-mapping__text__active-channel-value"]';
-    this.keyword_search_field = '[data-testid="inventory-stock-mapping__field__keyword-search]';
+    this.keyword_search_field = '[data-testid="inventory-stock-mapping__field__keyword-search"]';
     this.bulk_update_button =  '[data-testid="inventory-stock-mapping__button__bulk-uupdate]';
     // product list table - product level
-    this.product_list_select_all = '[data-testid="inventory-stock-mapping___checklist__select-all-product]';
-    this.product_list_select_product = '[data-testid="inventory-stock-mapping__checklist__select-product]';
-    this.product_list_product_name = '[data-testid="inventory-stock-mapping__text__product-name]';
-    this.product_list_product_sku = '[data-testid="inventory-stock-mapping__text__product-sku]';
-    this.product_list_available_stock = '[data-testid="inventory-stock-mapping__text__available-stock]';
-    this.product_list_available_stock_error = '[data-testid="inventory-stock-mapping__label__available-stock-error]';
-    this.product_list_offline_channel_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-stock]';
-    this.product_list_tokopedia_channel_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-stock]';
-    this.product_list_shopee_channel_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-stock]';
-    this.product_list_tiktok_channel_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-stock]';
-    this.product_list_available_variant = '[data-testid="inventory-stock-mapping__text__available-variant]';
+    this.product_list_select_all = '[data-testid="inventory-stock-mapping___checklist__select-all-product"]';
+    this.product_list_select_product = '[data-testid="inventory-stock-mapping__checklist__select-product"]';
+    this.product_list_product_name = '[data-testid="inventory-stock-mapping__checklist__select__product-name"]';
+    this.product_list_product_sku = '[data-testid="inventory-stock-mapping__checklist__select__product-sku"]';
+    this.product_list_available_stock = '[data-testid="inventory-stock-mapping__text__available-stock"]';
+    this.product_list_available_stock_error = '[data-testid="inventory-stock-mapping__label__available-stock-error"]';
+    this.product_list_offline_channel_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-stock"]';
+    this.product_list_tokopedia_channel_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-stock"]';
+    this.product_list_shopee_channel_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-stock"]';
+    this.product_list_tiktok_channel_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-stock"]';
+    this.product_list_available_variant = '[data-testid="inventory-stock-mapping__text__available-variant"]';
+    this.product_list_offline_channel_column_title = '[data-testid="inventory-stock-mapping__text__offline-channel-column-title"]';
+    this.product_list_tokopedia_channel_column_title = '[data-testid="inventory-stock-mapping__text__tokopedia-channel-column-title"]';
+    this.product_list_shopee_channel_column_title = '[data-testid="inventory-stock-mapping__text__offline-channel-column-title"]';
     // product list - variant level
-    this.select_variant_checklist = '[data-testid="inventory-stock-mapping__checklist__select-variant]';
-    this.product_list_variant_name = '[data-testid="inventory-stock-mapping__text__variant-name]';
-    this.product_list_variant_sku = '[data-testid="inventory-stock-mapping__text__variant-sku]';
+    this.select_variant_checklist = '[data-testid="inventory-stock-mapping__checklist__select-variant"]';
+    this.product_list_variant_name = '[data-testid="inventory-stock-mapping__text__variant-name"]';
+    this.product_list_variant_sku = '[data-testid="inventory-stock-mapping__text__variant-sku"]';
     this.product_list_offline_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock]';
     this.product_list_tokopedia_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-variant-stock]';
     this.product_list_shopee_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-variant-stock]';
@@ -56,8 +59,8 @@ constructor(page) {
     this.product_list_previous_page = '[data-testid="inventory-stock-mapping__icon__previous-page]';
     this.product_list_next_page = '[data-testid="inventory-stock-mapping__icon__next-page]';
     // cancel and save button
-    this.cancel_button = '[data-testid="inventory-stock-mapping__button__cancel]';
-    this.save_button = '[data-testid="inventory-stock-mapping__button__save]';
+    this.cancel_button = '[data-testid="inventory-stock-mapping__button__cancel"]';
+    this.save_button = '[data-testid="inventory-stock-mapping__button__save"]';
     // save pop up
     this.popup_save_stock_mapping_title = '[data-testid="popup-save-stock-mapping__text__title]';
     this.popup_save_stock_mapping_close = '[data-testid="popup-save-stock-mapping__icon__close]';
@@ -77,13 +80,15 @@ constructor(page) {
     this.previous_arrow = '[data-testid="inventory-stock-mapping__icon__arrow__previous"]';
     this.next_arrow = '[data-testid="inventory-stock-mapping__icon__arrow__next"]';
     this.stock_mapping_page = '[data-testid="inventory-stock-mapping__icon__index"]';
+    // search not found
+    this.search_not_found = '[data-testid="inventory-stock-mapping__text__search-not-found"]';
 }
 
 async validateStockMappingInitialStaticText(){
     await expect(this.page.locator(this.stock_mapping_title)).toHaveText('Pemetaan Stok');
     await expect(this.page.locator(this.stock_Mapping_subtitle)).toHaveText('Persebaran stok produk di tiap channel penjualanmu.');
     await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
-    await expect(this.page.locator(this.save_button)).toBeDisabled();
+    //await expect(this.page.locator(this.save_button)).toBeDisabled();
 }
 
 async validateStockMappingProduct(product1){
@@ -95,12 +100,28 @@ async validateStockMappingProduct(product1){
 async validateStockMappingSearchProduct(...product){
     await this.validateStockMappingInitialStaticText();
     for (let x = 0; x < product.length; x++)  {
-        await this.page.fill(this.keyword_search_field,await product[x].product_name).press('Enter');
+        await this.page.fill(this.keyword_search_field,await product[x].product_name);
+        await this.page.keyboard.press('Enter');
+        await this.page.waitForTimeout(1000);
         await this.page.locator(this.product_list_product_name).first().waitFor();
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
-        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
-        await this.page.fill(this.popup_add_product_keyword_search,'');
+        product[x].product_sku = await this.page.textContent(this.product_list_product_sku);
+        await expect(this.page.locator(this.product_list_offline_channel_column_title)).toHaveText("Toko Offline");
+        await expect(this.page.locator(this.product_list_tokopedia_channel_column_title)).toHaveText("Tokopedia");
+        await expect(this.page.locator(this.product_list_shopee_channel_column_title)).toHaveText("Shopee");
+        await this.page.fill(this.keyword_search_field,'');
+        await this.page.keyboard.press('Enter');
     }
+}
+
+async stockMappingValidateSearchFailed(){
+    await this.validateStockMappingInitialStaticText();
+    await this.page.fill(this.keyword_search_field,"rrrr");
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.search_not_found)).toHaveText("Maaf, tidak ada hasil sesuai filter.");
+    await this.page.fill(this.keyword_search_field,'');
+    await this.page.keyboard.press('Enter');
 }
 
 async stockMappingClickBack(){

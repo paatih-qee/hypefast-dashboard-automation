@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryChannelAndStockAllocationPage = saasDashboard.getManagementInventoryChannelAndStockAllocation();
 });
 
-test('Verified User click Channel setting icon( tags: @melaka-product-list)', async ({page})=>
+test('Verified User click Channel setting icon( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // saas-228
     // Go to login page from landing page
@@ -38,9 +38,9 @@ test('Verified User click Channel setting icon( tags: @melaka-product-list)', as
     await managementInventoryChannelAndStockAllocationPage.validateChannelAndAllocationStaticPage();
 });
 
-test('Verified User change and save offline channel allocation( tags: @melaka-product-list)', async ({page})=>
+test('Verified User change and save offline channel allocation( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
-    const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
+    const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
     // saas-228
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -64,9 +64,10 @@ test('Verified User change and save offline channel allocation( tags: @melaka-pr
     await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
-test('Verified User change and save Tokopedia channel allocation( tags: @melaka-product-list)', async ({page})=>
+test('Verified User change and save Tokopedia channel allocation( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
-    const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
+    const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
+
     // saas-228
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -90,9 +91,10 @@ test('Verified User change and save Tokopedia channel allocation( tags: @melaka-
     await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
-test('Verified User change and save Shopee channel allocation( tags: @melaka-product-list)', async ({page})=>
+test('Verified User change and save Shopee channel allocation( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
-    const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
+    const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
+
     // saas-228
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -116,9 +118,10 @@ test('Verified User change and save Shopee channel allocation( tags: @melaka-pro
     await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
-test('Verified User change and save Tiktok channel allocation( tags: @melaka-product-list)', async ({page})=>
+test('Verified User change and save Tiktok channel allocation( tags: @melaka-product-list@melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
-    const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
+    const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
+
     // saas-228
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -142,9 +145,10 @@ test('Verified User change and save Tiktok channel allocation( tags: @melaka-pro
     await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
-test('Verified User changes and save All active channel allocation( tags: @melaka-product-list)', async ({page})=>
+test('Verified User changes and save All active channel allocation( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
-    const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
+    const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
+
     // saas-228
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -170,8 +174,9 @@ test('Verified User changes and save All active channel allocation( tags: @melak
 
 test('Verified user edit channel allocation and then cancel channel allocation( tags: @melaka-product-list)', async ({page})=>
 {
-    const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
-    // saas-228
+    const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
+
+    // saas-228 // saa-2722
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -189,7 +194,8 @@ test('Verified user edit channel allocation and then cancel channel allocation( 
 test('Verified User edit channel allocation go to another page( tags: @melaka-product-list)', async ({page})=>
 {
     const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
-    // saas-228
+
+    // saas-228 // saas-2722
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -207,7 +213,7 @@ test('Verified User edit channel allocation go to another page( tags: @melaka-pr
 test('Verified User save Tokopedia as channel priority and change it back( tags: @melaka-product-list)', async ({page})=>
 {
     const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
-    // saas-228
+    // saas-228 // saas-2722
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();

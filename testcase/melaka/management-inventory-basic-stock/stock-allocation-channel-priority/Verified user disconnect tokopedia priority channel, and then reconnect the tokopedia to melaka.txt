@@ -1,0 +1,28 @@
+Feature : Verified user disconnect tokopedia priority channel, and then reconnect the tokopedia to melaka
+
+    // SAAS-228
+    Precondition :
+    GIVEN Verified user change channel priority to tokopedia and validate it
+    /hypefast-dashboard-automation/testcase/melaka/Verified user change channel priority to tokopedia and validate it.txt
+
+    Scenario: 
+    WHEN User on product list page
+    AND Tokopedia is selected as Priority channel
+    AND User click marketplace connection
+    THEN Page will be redirect to marketplace connection page
+    AND will show tokopedia channel is connected
+    WHEN User click action button on tokopedia
+    AND User click Hapus
+    AND User proceed to delete tokopedia connection
+    AND Wait until tokopedia is fully disconnected and removed from marketplace connection list
+    THEN Tokopedia conection has been deleted
+    AND Tokopedia information is removed from marketplace connection page
+    WHEN User access to Product list page
+    THEN it tokopedia should be removed from active channel
+    WHEN User access to marketplace connection page
+    AND User add tokopedia connection
+    AND User wait until tokopedia is connected
+    THEN Tokopedia connection is connected
+    WHEN User access to product list page
+    THEN Tokopedia channel information should be shown on active channel
+    AND Tokopedia should not have tag priority channel

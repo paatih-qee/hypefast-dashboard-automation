@@ -46,7 +46,8 @@ test('Verified User click stock mapping on product and validate back button( tag
 
 test('Verified User click stock mapping on channel allocation and validate back button( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
 {
-    const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = { product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = { product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-453
     // Go to login page from landing page
@@ -63,9 +64,10 @@ test('Verified User click stock mapping on channel allocation and validate back 
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // validate it redirect to stock mapping page
     await managementInventoryStockMapping.validateStockAllocationAndMappingPaging();
-    // await managementInventoryStockMapping.validateStockMappingSearchProduct(product1); //not implemented yet
+    await managementInventoryStockMapping.validateStockMappingSearchProduct(product1, product2); 
+    await managementInventoryStockMapping.stockMappingValidateSearchFailed();
     // click back
-    // await managementInventoryStockMapping.stockMappingClickBack();
+    // await managementInventoryStockMapping.stockMappingClickBack(); //not implemented yet
     // validate it redirect stock allocation page
     // await managementInventoryChannelAndStockAllocationPage.validateChannelAndAllocationStaticPage();
 });

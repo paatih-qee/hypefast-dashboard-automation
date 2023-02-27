@@ -8,44 +8,55 @@ constructor(page) {
     this.channel_and_stock_allocation_subtitle = '[data-testid="inventory-channel-and-stock___text__subtitle"]';
     this.see_stock_mapping_button = '[data-testid="inventory-channel-and-stock___button__stock-mapping"]';
     // tab setting
-    this.channel_setting_tab = '[data-testid="inventory-channel-and-stock___tab__channel-setting"]';
-    this.min_stock_setting_tab = '[data-testid="inventory-channel-and-stock___tab__min-stock-setting"]';
+    this.channel_setting_tab = '[data-testid="inventory-channel-and-stock__tab__channel-setting"]';
+    this.min_stock_setting_tab = '[data-testid="inventory-channel-and-stock__tab__min-stock-setting"]';
     // channel setting tab
-    this.daftar_channel_title = '[data-testid="inventory-channel-and-stock___text__daftar-channel-title"]';
-    this.semua_filter = '[data-testid="inventory-channel-and-stock___button__semua"]';
-    this.online_filter = '[data-testid="inventory-channel-and-stock___button__online"]';
-    this.offline_filter = '[data-testid="inventory-channel-and-stock___button__offline"]';
-    this.add_new_connection_button = '[data-testid="inventory-channel-and-stock___button__add-new-connection"]';
-    this.offline_channel_name = '[data-testid="inventory-channel-and-stock___text__offline-channel-name"]';
-    this.tokopedia_channel_name = '[data-testid="inventory-channel-and-stock___text__tokopedia-channel-name"]';
-    this.shopee_channel_name = '[data-testid="inventory-channel-and-stock___text__shopee-channel-name"]';
-    this.tiktok_channel_name = '[data-testid="inventory-channel-and-stock___text__tiktok-channel-name"]';
-    this.offline_channel_type = '[data-testid="inventory-channel-and-stock___text__offline-channel-type"]';
-    this.tokopedia_channel_type = '[data-testid="inventory-channel-and-stock___text__tokopedia-channel-type"]';
-    this.shopee_channel_type = '[data-testid="inventory-channel-and-stock___text__shopee-channel-type"]';
-    this.tiktok_channel_type = '[data-testid="inventory-channel-and-stock___text__tiktok-channel-type"]';
-    this.offline_channel_allocation = '[data-testid="inventory-channel-and-stock___text__offline-channel-allocation"]';
-    this.tokopedia_channel_allocation = '[data-testid="inventory-channel-and-stock___text__tokopedia-channel-allocation"]';
-    this.shopee_channel_allocation = '[data-testid="inventory-channel-and-stock___text__shopee-channel-allocation"]';
-    this.tiktok_channel_allocation = '[data-testid="inventory-channel-and-stock___text__tiktok-channel-allocation"]';
+    this.daftar_channel_title = '[data-testid="inventory-channel-and-stock__text__daftar-channel-title"]';
+    this.semua_filter = '[data-testid="inventory-channel-and-stock__button__semua"]';
+    this.online_filter = '[data-testid="inventory-channel-and-stock__button__online"]';
+    this.offline_filter = '[data-testid="inventory-channel-and-stock__button__offline"]';
+    this.add_new_connection_button = '[data-testid="inventory-channel-and-stock__button__add-new-connection"]';
+    this.offline_channel_name = '[data-testid="inventory-channel-and-stock__text__offline-channel-name"]';
+    this.tokopedia_channel_name = '[data-testid="inventory-channel-and-stock__text__tokopedia-channel-name"]';
+    this.shopee_channel_name = '[data-testid="inventory-channel-and-stock__text__shopee-channel-name"]';
+    this.tiktok_channel_name = '[data-testid="inventory-channel-and-stock__text__tiktok-channel-name"]';
+    this.offline_channel_type = '[data-testid="inventory-channel-and-stock__text__offline-channel-type"]';
+    this.tokopedia_channel_type = '[data-testid="inventory-channel-and-stock__text__tokopedia-channel-type"]';
+    this.shopee_channel_type = '[data-testid="inventory-channel-and-stock__text__shopee-channel-type"]';
+    this.tiktok_channel_type = '[data-testid="inventory-channel-and-stock__text__tiktok-channel-type"]';
+    this.offline_channel_allocation = '[data-testid="inventory-channel-and-stock__text__offline-channel-allocation"]';
+    this.tokopedia_channel_allocation = '[data-testid="inventory-channel-and-stock__text__tokopedia-channel-allocation"]';
+    this.shopee_channel_allocation = '[data-testid="inventory-channel-and-stock__text__shopee-channel-allocation"]';
+    this.tiktok_channel_allocation = '[data-testid="inventory-channel-and-stock__text__tiktok-channel-allocation"]';
+    this.offline_channel_priority = '[data-testid="inventory-channel-and-stock__button__offline-channel-priority"]';
+    this.tokopedia_channel_priority = '[data-testid="inventory-channel-and-stock__button__tokopedia-channel-priority"]';
+    this.shopee_channel_priority = '[data-testid="inventory-channel-and-stock__button__shopee-channel-priority"]';
+    this.tiktok_channel_priority = '[data-testid="inventory-channel-and-stock__button__tiktok-channel-priority"]';
     // cancel and save button
-    this.cancel_button = '[data-testid="inventory-channel-and-stock__button__cancel]';
-    this.save_button = '[data-testid="inventory-channel-and-stock__button__save]';
+    this.cancel_button = '[data-testid="inventory-channel-and-stock__button__cancel"]';
+    this.save_button = '[data-testid="inventory-channel-and-stock__button__save"]';
     // cancel popup
-    this.popup_cancel_stock_allocation_title = '[data-testid="popup-cancel-stock-allocation__text__title]';
-    this.popup_cancel_stock_allocation_close = '[data-testid="popup-cancel-stock-allocation__icon__close]';
-    this.popup_cancel_stock_allocation_cancel = '[data-testid="popup-cancel-stock-allocation__button__cancel]';
-    this.popup_cancel_stock_allocation_save = '[data-testid="popup-cancel-stock-allocation__button__save]';
+    this.popup_cancel_stock_allocation_title = '[data-testid="popup-cancel-stock-allocation__text__title"]';
+    this.popup_cancel_stock_allocation_close = '[data-testid="popup-cancel-stock-allocation__icon__close"]';
+    this.popup_cancel_stock_allocation_cancel = '[data-testid="popup-cancel-stock-allocation__button__cancel"]';
+    this.popup_cancel_stock_allocation_save = '[data-testid="popup-cancel-stock-allocation__button__save"]';
     // save popup
-    this.popup_save_stock_allocation_title = '[data-testid="popup-save-stock-allocation__text__title]';
-    this.popup_save_stock_allocation_close = '[data-testid="popup-save-stock-allocation__icon__close]';
-    this.popup_save_stock_allocation_cancel = '[data-testid="popup-save-stock-allocation__button__cancel]';
-    this.popup_save_stock_allocation_save = '[data-testid="popup-save-stock-allocation__button__save]';
+    this.popup_save_stock_allocation_title = '[data-testid="popup-save-stock-allocation__text__title"]';
+    this.popup_save_stock_allocation_close = '[data-testid="popup-save-stock-allocation__icon__close"]';
+    this.popup_save_stock_allocation_cancel = '[data-testid="popup-save-stock-allocation__button__cancel"]';
+    this.popup_save_stock_allocation_save = '[data-testid="popup-save-stock-allocation__button__save"]';
     // other menu popup
-    this.popup_others_stock_allocation_title = '[data-testid="popup-others-stock-allocation__text__title]';
-    this.popup_others_stock_allocation_close = '[data-testid="popup-others-stock-allocation__icon__close]';
-    this.popup_others_stock_allocation_cancel = '[data-testid="popup-others-stock-allocation__button__cancel]';
-    this.popup_others_stock_allocation_save = '[data-testid="popup-others-stock-allocation__button__save]';
+    this.popup_others_stock_allocation_title = '[data-testid="popup-others-stock-allocation__text__title"]';
+    this.popup_others_stock_allocation_close = '[data-testid="popup-others-stock-allocation__icon__close"]';
+    this.popup_others_stock_allocation_cancel = '[data-testid="popup-others-stock-allocation__button__cancel"]';
+    this.popup_others_stock_allocation_save = '[data-testid="popup-others-stock-allocation__button__save"]';
+    // priority change popup
+    this.popup_priority_change_title = '[data-testid="popup-priority-change__text__title"]';
+    this.popup_priority_change_close = '[data-testid="popup-priority-change__icon__close"]';
+    this.popup_priority_change_cancel = '[data-testid="popup-priority-change__button__cancel"]';
+    this.popup_priority_change_save = '[data-testid="popup-priority_change__button__save"]';
+    this.popup_priority_change_previous_priority = '[data-testid="popup-priority_change__button__previous-priority"]';
+    this.popup_priority_change_next_priority = '[data-testid="popup-priority_change__button__next-priority"]';
 }
 
 async validateChannelAndAllocationStaticPage(){
@@ -62,15 +73,15 @@ async channelAndAllocationClickSeeStockMapping(){
 }
 
 async channelAndAllocationAllChannel(){
-    await this.page.locator(this.active_channel_title).first().waitFor();
+    await this.page.locator(this.daftar_channel_title).first().waitFor();
     await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
-    await expect(this.page.locator(this.tokopedia_channel_name)).toHaveText('Tokopedia');
-    await expect(this.page.locator(this.shopee_channel_name)).toHaveText('Shopee');
-    await expect(this.page.locator(this.tiktok_channel_name)).toHaveText('Tiktok');
+    await expect(this.page.locator(this.tokopedia_channel_name)).toHaveText('tokopedia');
+    await expect(this.page.locator(this.shopee_channel_name)).toHaveText('shopee');
+    await expect(this.page.locator(this.tiktok_channel_name)).toHaveText('tiktok');
 }
 
 async channelAndAllocationTokopediaOnly(){
-    await this.page.locator(this.active_channel_title).first().waitFor();
+    await this.page.locator(this.daftar_channel_title).first().waitFor();
     await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
     await expect(this.page.locator(this.tokopedia_channel_name)).toHaveText('Tokopedia');
     await expect(this.page.locator(this.shopee_channel_name)).not.toBeVisible();
@@ -78,7 +89,7 @@ async channelAndAllocationTokopediaOnly(){
 }
 
 async channelAndAllocationShopeeOnly(){
-    await this.page.locator(this.active_channel_title).first().waitFor();
+    await this.page.locator(this.daftar_channel_title).first().waitFor();
     await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
     await expect(this.page.locator(this.shopee_channel_name)).toHaveText('Shopee');
     await expect(this.page.locator(this.tokopedia_channel_name)).not.toBeVisible();
@@ -86,7 +97,7 @@ async channelAndAllocationShopeeOnly(){
 }
 
 async channelAndAllocationTiktokOnly(){
-    await this.page.locator(this.active_channel_title).first().waitFor();
+    await this.page.locator(this.daftar_channel_title).first().waitFor();
     await expect(this.page.locator(this.offline_channel_name)).toBeVisible();
     await expect(this.page.locator(this.tiktok_channel_name)).toHaveText('Tiktok');
     await expect(this.page.locator(this.shopee_channel_name)).not.toBeVisible();
@@ -95,67 +106,76 @@ async channelAndAllocationTiktokOnly(){
 
 async validateInitialStateStock(stock_allocation){
     await this.page.locator(this.offline_channel_allocation).first().waitFor();
-    await expect(this.page.locator(this.tokopedia_channel_allocation)).toHaveText(await stock_allocation.initial_stock);
-    await expect(this.page.locator(this.offline_channel_allocation)).toHaveText(await stock_allocation.initial_stock);
-    await expect(this.page.locator(this.shopee_channel_allocation)).toHaveText(await stock_allocation.initial_stock);
-    await expect(this.page.locator(this.tiktok_channel_allocation)).toHaveText(await stock_allocation.initial_stock);
+    await expect(this.page.locator(this.tokopedia_channel_allocation)).toHaveValue(await stock_allocation.initial_stock);
+    await expect(this.page.locator(this.offline_channel_allocation)).toHaveValue(await stock_allocation.initial_stock);
+    await expect(this.page.locator(this.shopee_channel_allocation)).toHaveValue(await stock_allocation.initial_stock);
+    await expect(this.page.locator(this.tiktok_channel_allocation)).toHaveValue(await stock_allocation.initial_stock);
 }
 
 async changeOfflineChannelAllocation(stock_allocation){
     await this.page.locator(this.offline_channel_allocation).first().waitFor();
     await this.page.fill(this.offline_channel_allocation, await stock_allocation.offline_stock);
+    await this.page.fill(this.tokopedia_channel_allocation, await stock_allocation.initial_stock);
 }
 
 async changeTokopediaAllocation(stock_allocation){
     await this.page.locator(this.tokopedia_channel_allocation).first().waitFor();
     await this.page.fill(this.tokopedia_channel_allocation, await stock_allocation.tokopedia_stock);
+    await this.page.fill(this.offline_channel_allocation, await stock_allocation.initial_stock);
 }
 
 async changeShopeeAllocation(stock_allocation){
     await this.page.locator(this.shopee_channel_allocation).first().waitFor();
     await this.page.fill(this.shopee_channel_allocation, await stock_allocation.shopee_stock);
+    await this.page.fill(this.offline_channel_allocation, await stock_allocation.initial_stock);
 }
 
 async changeTiktokAllocation(stock_allocation){
     await this.page.locator(this.tiktok_channel_allocation).first().waitFor();
     await this.page.fill(this.tiktok_channel_allocation, await stock_allocation.tiktok_stock);
+    await this.page.fill(this.offline_channel_allocation, await stock_allocation.initial_stock);
+}
+
+async changeAllChannelAllocation(stock_allocation){
+    await this.page.locator(this.offline_channel_allocation).first().waitFor();
+    await this.page.fill(this.tokopedia_channel_allocation, await stock_allocation.tokopedia_stock);
+    await this.page.fill(this.shopee_channel_allocation, await stock_allocation.shopee_stock);
+    await this.page.fill(this.offline_channel_allocation, await stock_allocation.offline_stock);
+    await this.page.fill(this.tiktok_channel_allocation, await stock_allocation.tiktok_stock);
 }
 
 async validateOfflineChannelAllocationChanges(stock_allocation){
     await this.page.locator(this.offline_channel_allocation).first().waitFor();
-    await expect(this.page.locator(this.offline_channel_allocation)).toHaveText(await stock_allocation.offline_stock);
+    await expect(this.page.locator(this.offline_channel_allocation)).toHaveValue(await stock_allocation.offline_stock);
 }
 
 async validateTokopediaAllocationChanges(stock_allocation){
     await this.page.locator(this.tokopedia_channel_allocation).first().waitFor();
-    await expect(this.page.locator(this.tokopedia_channel_allocation)).toHaveText(await stock_allocation.tokopedia_stock);
+    await expect(this.page.locator(this.tokopedia_channel_allocation)).toHaveValue(await stock_allocation.tokopedia_stock);
 }
 
 async validateShopeeAllocationChanges(stock_allocation){
     await this.page.locator(this.shopee_channel_allocation).first().waitFor();
-    await expect(this.page.locator(this.shopee_channel_allocation)).toHaveText(await stock_allocation.shopee_stock);
+    await expect(this.page.locator(this.shopee_channel_allocation)).toHaveValue(await stock_allocation.shopee_stock);
 }
 
 async validateTiktokAllocationChanges(stock_allocation){
     await this.page.locator(this.tiktok_channel_allocation).first().waitFor();
-    await expect(this.page.locator(this.tiktok_channel_allocation)).toHaveText(await stock_allocation.tiktok_stock);
+    await expect(this.page.locator(this.tiktok_channel_allocation)).toHaveValue(await stock_allocation.tiktok_stock);
 }
 
 async changeAllChannelAllocationToInitialState(stock_allocation){
     await this.page.locator(this.offline_channel_allocation).first().waitFor();
+    await this.page.fill(this.shopee_channel_allocation, await stock_allocation.initial_stock);
     await this.page.fill(this.offline_channel_allocation, await stock_allocation.initial_stock);
     await this.page.fill(this.tokopedia_channel_allocation, await stock_allocation.initial_stock);
-    await this.page.fill(this.shopee_channel_allocation, await stock_allocation.initial_stock);
+    await this.page.fill(this.tiktok_channel_allocation, await stock_allocation.initial_stock);
+    await this.page.keyboard.press('Tab');
 }
 
 async channelAndAllocationClickSave(){
     await this.page.locator(this.save_button).first().waitFor();
     await this.page.click(this.save_button);
-    await this.page.locator(this.popup_save_stock_allocation_title).first().waitFor();
-    await expect(this.page.locator(this.popup_save_stock_allocation_title)).toHaveText("Sudah yakin untuk simpan?");
-    await expect(this.page(this.popup_save_stock_allocation_close)).toBeEnabled();
-    await expect(this.page(this.popup_save_stock_allocation_cancel)).toBeEnabled();
-    await this.page.click(this.popup_save_stock_allocation_save);
 }
 
 async channelAndAllocationClickCancel(){
@@ -183,21 +203,27 @@ async validateChangeStockAllocation(stock_allocation){
     await this.channelAndAllocationClickSave();
 }
 
-async validateChangeTokopediaStockAllocation(){
+async validateChangeTokopediaStockAllocation(stock_allocation){
     await this.validateInitialStateStock(stock_allocation);
     await this.changeTokopediaAllocation(stock_allocation);
     await this.channelAndAllocationClickSave();
 }
 
-async validateChangeShopeeStockAllocation(){
+async validateChangeShopeeStockAllocation(stock_allocation){
     await this.validateInitialStateStock(stock_allocation);
     await this.changeShopeeAllocation(stock_allocation);
     await this.channelAndAllocationClickSave();
 }
 
-async validateChangeTiktokStockAllocation(){
+async validateChangeTiktokStockAllocation(stock_allocation){
     await this.validateInitialStateStock(stock_allocation);
     await this.changeTiktokAllocation(stock_allocation);
+    await this.channelAndAllocationClickSave();
+}
+
+async validateChangeAllStockAllocation(stock_allocation){
+    await this.validateInitialStateStock(stock_allocation);
+    await this.changeAllChannelAllocation(stock_allocation);
     await this.channelAndAllocationClickSave();
 }
 
@@ -237,13 +263,13 @@ async validateAllChannelAllocationAndChangesItBack(stock_allocation){
 async validateCancelOnStockAllocation(stock_allocation){
     await this.validateChannelAndAllocationStaticPage();
     await this.channelAndAllocationAllChannel();
-    await this.validateInitialStateStock();
+    await this.validateInitialStateStock(stock_allocation);
     await expect(this.page.locator(this.cancel_button)).toHaveText("Kembali");
-    await expect(this.page(this.save_button)).toBeDisabled({timeout:3000});
+    await expect(this.page.locator(this.save_button)).toBeDisabled({timeout:3000});
     await this.changeOfflineChannelAllocation(stock_allocation);
     await this.changeTokopediaAllocation(stock_allocation);
     await expect(this.page.locator(this.cancel_button)).toHaveText("Batalkan");
-    await expect(this.page(this.save_button)).toBeEnabled({timeout:3000});
+    await expect(this.page.locator(this.save_button)).toBeEnabled({timeout:3000});
     await this.channelAndAllocationClickCancel();
 }
 

@@ -1,0 +1,15 @@
+Feature : Verified User search product on product stock mapping failed
+
+    // SAAS-2269
+    Precondition :
+    GIVEN User see channnel and stock allocation page
+    /hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Verified user see channnel and stock allocation page.txt
+
+    Scenario: 
+    WHEN User click on Click lihat pemetaan stock
+    THEN It will redirect to Pemetaan stock page
+    AND It will include all melaka product
+    AND it will show information about melaka stock, offline channel stock and other active channel stock (tiktok will be hidden)
+    WHEN User fill search keyword with random keyword "rrrr"
+    AND User press enter
+    THEN It should show information about "Maaf, tidak ada hasil sesuai filter."

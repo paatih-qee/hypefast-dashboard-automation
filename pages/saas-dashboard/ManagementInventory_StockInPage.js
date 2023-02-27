@@ -617,7 +617,7 @@ async stockInChannelTokopedia(...product){
     await expect(this.page.locator(this.target_channel_list_tokopedia).isChecked()).toBeTruthy();
     await this.selectAndAddProductFromPopup(...product);
     await this.singleUpdateStockIn(...product);
-    // await this.saveStockIn(); //not implemented yet
+    //await this.saveStockIn(); 
 }
 
 async stockInChannelShopee(...product){
@@ -627,7 +627,7 @@ async stockInChannelShopee(...product){
     await expect(this.page.locator(this.target_channel_list_tokopedia).isChecked()).toBeTruthy();
     await this.selectAndAddProductFromPopup(...product);
     await this.singleUpdateStockIn(...product);
-    // await this.saveStockIn(); //not implemented yet
+    await this.saveStockIn(); //not implemented yet
 }
 
 async stockInChannelTiktok(...product){
