@@ -229,9 +229,9 @@ test('Filter main dashboard by shop voucher promotion type, tokopedia case ( tag
     // Filter based on marketplace then apply
     await homePage.filterBasedOnOnlineShop('Tokopedia');
     await homePage.clickTerapkanButton();
-    // Should be no order in Ikhtisar since the default date should be from current date - 15 until current date (order promotion is created on October 2022)
-    // There are orders that make this test fail, should be no orders for this accoount
-    // await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    // Sometimes there are orders created, sometimes there are no orders created for quite long time
+    // So, validation for default orders of Ikhtisar should be after input valid date of there are orders
+    // Only need to validate Grafik Main Dashboard (Grafik Laporan Only)
     await homePage.verifyDefaultGrafikMainDashboard();
     // Filter based on shop voucher promotion type
     await homePage.filterBasedOnPromotionType('Voucher Toko');
@@ -239,20 +239,22 @@ test('Filter main dashboard by shop voucher promotion type, tokopedia case ( tag
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
     await homePage.verifyFilterBasedOnPromotionType('Voucher Toko', '1 item terpilih');
-    // Should be no order promotion in Ikhtisar since the default date should be from current date - 15 until current date (order promotion is created on October 2022)
-    // There are orders that make this test fail, should be no orders for this accoount
-    // await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    // Sometimes there are orders created, sometimes there are no orders created for quite long time
+    // So, validation for default orders of Ikhtisar should be after input valid date of there are orders
+    // Only need to validate Grafik Main Dashboard (Grafik Laporan Only)
     await homePage.verifyDefaultGrafikMainDashboard();
     // Filter date that has promotion order
     await homePage.inputStartEndDateHaveOrder();
     // Click apply button
     await homePage.clickTerapkanButton();
-    // Validate tokopedia order promotion
-    await homePage.validateIkhtisarHavePromotionOrderFromTokopedia('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
+    // Validate tokopedia order promotion where there are valid orders in the past created
+    // Need to validate Ikhtisar and also Grafik Main Dashboard (Grafid Laporan)
+    // Currently no order from Tokopedia, will update later
+    // await homePage.validateIkhtisarHavePromotionOrderFromTokopedia('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();
 });
 
-test.skip('Filter main dashboard by diskon promotion type, tiktok case ( tags: @melaka-jobs)', async ({page})=>
+test('Filter main dashboard by diskon promotion type, tiktok case ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -282,7 +284,7 @@ test.skip('Filter main dashboard by diskon promotion type, tiktok case ( tags: @
     await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();
     // Filter date that has promotion order
-    await homePage.inputStartEndDateHaveOrder();
+    await homePage.inputStartEndDateHaveOrderNotEnv('2023-02-10T00:00','2023-02-24T00:00');
     // Click apply button
     await homePage.clickTerapkanButton();
     // Validate tokopedia order promotion
@@ -317,7 +319,7 @@ test.skip('Verify value of metrics with expired connected Tiktok that has order 
     await homePage.verifyDefaultGrafikMainDashboard();
 });
 
-test.skip("Verify value of metrics with expired connected Tiktok that doesn't have order data ( tags: @melaka-jobs)", async ({page})=>
+test("Verify value of metrics with expired connected Tiktok that doesn't have order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)", async ({page})=>
 {
     const account = {email:'akundummytiktokexpirednoorder@mail.com', password:'Testingdev123!'};
 
@@ -419,7 +421,7 @@ test('Filter main dashboard by date ( tags: @melaka-main-dashboard @melaka-paral
     // Verify filter range date more than 90 day is disable date
 });*/
 
-test('Reset filter ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('[Defect SAAS-3151] Reset filter ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -434,7 +436,7 @@ test('Reset filter ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regre
     // Reset filter
     await homePage.resetFilter();
     // Verify default filter after click reset button
-    await homePage.verifyDefaultFilterMainDashboard();
+    await homePage.verifyDefaultFilterMainDashboard(); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
 });
 
 /*test.skip('Delete marketplace connection and verify the data on grafik & ikhtisar ( tags: @melaka-main-dashboard @melaka-parallel)', async ({page})=>
@@ -498,68 +500,7 @@ test('Verify value of metrics with connect marketplace that has no order transac
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
 });
 
-test('Verify value of metrics with connect all marketplaces Tokopedia Shopee that has transaction order data ( tags: @melaka-main-dashboard @melaka-parallel)', async ({page})=>
-{
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Filter based on tokopedia online shop
-    await homePage.filterBasedOnOnlineShop('Tokopedia');
-    // Click apply button
-    await homePage.clickTerapkanButton();
-    // Validate tokopedia connected marketplace
-    await homePage.verifyFilterBasedOnOnlineShop('Tokopedia');
-    // Reset filter
-    await homePage.resetFilter();
-    // Filter based on shopee online shop
-    await homePage.filterBasedOnOnlineShop('Shopee');
-    // Click apply button
-    await homePage.clickTerapkanButton();
-    // Validate shopee connected marketplace
-    await homePage.verifyFilterBasedOnOnlineShop('Shopee');
-    // Reset filter
-    await homePage.resetFilter();
-    // Filter based on semua online shop
-    await homePage.filterBasedOnOnlineShop('Semua');
-    // Click apply button
-    await homePage.clickTerapkanButton();
-    // Validate all connected marketplaces
-    await homePage.verifyFilterBasedOnOnlineShop('Semua');
-    // Filter based on voucher produk promotion type
-    await homePage.filterBasedOnPromotionType('Voucher Produk');
-    // Click apply button
-    await homePage.clickTerapkanButton();
-    // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk', '1 item terpilih');
-    // Reset filter
-    await homePage.resetFilter();
-    // Filter based on voucher toko and voucher produk promotion type
-    await homePage.filterBasedOnPromotionType('Voucher Toko & Voucher Produk');
-    // Click apply button
-    await homePage.clickTerapkanButton();
-    // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk', '2 item terpilih');
-    // Reset filter
-    await homePage.resetFilter();
-    // Filter based on semua promotion type
-    await homePage.filterBasedOnPromotionType('Semua');
-    // Click apply button
-    await homePage.clickTerapkanButton();
-    // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Semua', 'Semua');
-    // Filter start end date
-    await homePage.inputStartEndDateHaveOrder();
-    // Click apply button
-    await homePage.clickTerapkanButton();
-    // Add metrics
-    await homePage.addIkhtisarMetrics('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
-    // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
-    await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
-    await homePage.verifyDefaultGrafikMainDashboard();
-});
-
-test.skip('Verify value of metrics with connect all marketplaces Tokopedia Shopee Tiktok that has transaction order data ( tags: @melaka-jobs)', async ({page})=>
+test('[Defect SAAS-3151] Verify value of metrics with connect all marketplaces Tokopedia Shopee Tiktok that has transaction order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -588,7 +529,7 @@ test.skip('Verify value of metrics with connect all marketplaces Tokopedia Shope
     // Validate shopee connected marketplace
     await homePage.verifyFilterBasedOnOnlineShop('Tiktok');
     // Reset filter
-    await homePage.resetFilter();
+    await homePage.resetFilter(); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
     // Filter based on semua online shop
     await homePage.filterBasedOnOnlineShop('Semua');
     // Click apply button

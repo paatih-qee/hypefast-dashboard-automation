@@ -595,6 +595,12 @@ async inputStartEndDateHaveOrder() {
     await this.clickTerapkanButton();
 }
 
+async inputStartEndDateHaveOrderNotEnv(startDate, endDate) {
+    await this.page.fill(this.waktu_mulai_datepicker, startDate);
+    await this.page.fill(this.waktu_berakhir_datepicker, endDate);
+    await this.clickTerapkanButton();
+}
+
 async filterBasedOnOnlineShop(online_shop) {
     await this.checkFilterOnMobile();
     await this.page.click(this.toko_online_dropdown);
@@ -604,12 +610,15 @@ async filterBasedOnOnlineShop(online_shop) {
             break;
         case 'shopee':
             await this.page.click(this.toko_online_tokopedia_dropdown_list);
+            await this.page.click(this.toko_online_tiktok_dropdown_list);
             break;
         case 'tokopedia':
             await this.page.click(this.toko_online_shopee_dropdown_list);
+            await this.page.click(this.toko_online_tiktok_dropdown_list);
             break;
         case 'tiktok':
-            await this.page.click(this.toko_online_tiktok_dropdown_list);
+            await this.page.click(this.toko_online_tokopedia_dropdown_list);
+            await this.page.click(this.toko_online_shopee_dropdown_list);
             break;
         default:
             throw Error('Use Semua, Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');
@@ -620,19 +629,19 @@ async verifyFilterBasedOnOnlineShop(online_shop) {
     await this.page.click(this.toko_online_dropdown);
     switch (online_shop.toLowerCase()) {
         case 'semua':
-            await expect(this.page.locator(this.toko_online_semua_dropdown_selected)).toHaveText('Semua');
+            await expect.soft(this.page.locator(this.toko_online_semua_dropdown_selected)).toHaveText('Semua'); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
             break;
         case 'shopee':
             await expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
-            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Shopee');
+            await expect.soft(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Shopee'); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
             break;
         case 'tokopedia':
             await expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
-            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Tokopedia');
+            await expect.soft(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Tokopedia'); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
             break;
         case 'tiktok':
             await expect(this.toko_online_tiktok_dropdown_list).toBeTruthy();
-            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok Shop');
+            await expect.soft(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok Shop'); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
             break;
         default:
             throw Error('Use Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');

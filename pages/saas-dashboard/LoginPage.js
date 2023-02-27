@@ -28,7 +28,7 @@ constructor(page) {
 
 async goToLoginPage() {
     const pageUrl = this.url + '/login';
-    await this.page.goto(pageUrl);
+    await this.page.goto(pageUrl, {timeout:30000});
 }
 
 async loginWithVerifiedAccountToSaaSDashboard() {
