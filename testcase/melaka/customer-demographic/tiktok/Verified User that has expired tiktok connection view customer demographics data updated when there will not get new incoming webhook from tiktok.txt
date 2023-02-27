@@ -1,0 +1,13 @@
+Verified User that has expired tiktok connection view customer demographics data updated when there will not get new incoming webhook from tiktok
+
+  Precondition:
+    Given user has tiktok connection expired but already has order data
+    ../testcase/melaka/customer-demographic/tiktok/Verified User view customer demographics when has tiktok connection expired.txt
+
+  Scenario:
+    Given user is a verified user with expired Tiktok Shop connection and already have Tiktok order data
+    When user log in to the main dashboard and click on the "Demografis Pelanggan" menu on the left
+    Then the page should go to "Demografis Pelanggan" overview and the Tiktok checkbox filter should be active and checked
+    And the "Lokasi Pelanggan," "Nominal Transaksi," "Jenis Kelamin," "Frekuensi Pembelian," and footer sections should contain TikTok Shop data
+    And user create an order to Tiktok Shop until processed
+    Then the "Lokasi Pelanggan," "Nominal Transaksi," "Jenis Kelamin," "Frekuensi Pembelian," and footer sections should still contain TikTok Shop data, but NOT including the new order data.

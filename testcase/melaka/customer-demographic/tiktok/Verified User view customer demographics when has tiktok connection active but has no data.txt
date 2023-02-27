@@ -1,0 +1,16 @@
+Verified User view customer demographics when has tiktok connection active but has no data
+
+  Precondition:
+    Given user add tiktok connection and automatically synced order
+    ../testcase/melaka/customer-demographic/tiktok/Auto sync order will be triggered after user successfully add tiktok connection.txt
+
+  Scenario:
+    Given user has no Tiktok order data
+    And user logs in to  main dashboard
+    When user clicks on  "Demografis Pelanggan" left menu
+    Then Tiktok checkbox filter is active and checked
+    And "Lokasi Pelanggan" section does not contain TikTok Shop data
+    And "Nominal Transaksi" section does not contain TikTok Shop data
+    And "Jenis Kelamin" section does not contain TikTok Shop data
+    And "Frekuensi Pembelian" section does not contain TikTok Shop data
+    And footer section does not contain TikTok Shop data

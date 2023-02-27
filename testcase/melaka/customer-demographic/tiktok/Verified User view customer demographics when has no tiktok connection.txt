@@ -1,0 +1,9 @@
+Verified User views customer demographics when they have no Tiktok connection
+
+  Scenario:
+    Given user has no Tiktok Shop connection
+    And user is logged in to the main dashboard
+    When user clicks on the left menu "Demografis Pelanggan"
+    And the page goes to "Demografis Pelanggan" overview
+    And tiktok checkbox filter is disabled
+    Then user sees no data from Tiktok Shop on "Demografis Pelanggan" page

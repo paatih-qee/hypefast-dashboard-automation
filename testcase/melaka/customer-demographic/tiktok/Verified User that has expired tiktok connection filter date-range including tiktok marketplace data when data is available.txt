@@ -1,0 +1,23 @@
+Verified User that has expired tiktok connection filter date-range including tiktok marketplace data when data is available 
+
+  Precondition:
+    Given user has tiktok connection expired but already has order data
+    ../testcase/melaka/customer-demographic/tiktok/Verified User view customer demographics when has tiktok connection expired.txt
+
+  Scenario:
+    Given a verified user that has an expired Tiktok Shop connection
+    And user has Tiktok order data
+    When user logs in to main dashboard
+    And user clicks on left menu "Demografis Pelanggan"
+    Then page will go to "Demografis Pelanggan" overview
+    And "Pilih Marketplace" section will be displayed with Tiktok checkbox filter active and checked
+    And user filters marketplace by checking only TikTok Shop
+    And user filters by date range that contains TikTok data on date range inputted
+    Then "Terapkan" button becomes enabled
+    And user clicks on "Terapkan" button
+    Then filter is applied
+    And "Lokasi Pelanggan" section displays data that only contains TikTok Shop data only between date range
+    And "Nominal Transaksi" section displays data that only contains TikTok Shop data only between date range
+    And "Jenis Kelamin" section displays data that only contains TikTok Shop data only between date range
+    And "Frekuensi Pembelian" section displays data that only contains TikTok Shop data only between date range
+    And footer section displays data that only contains TikTok Shop data only between date range
