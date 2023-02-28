@@ -100,7 +100,7 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Verified user fill stock in form for pembelian only for All channel and complete the stock in( tags: @melaka-product-list @basic-stock-smoke-parallel )', async ({page})=>
+test('Verified user fill stock in form for pembelian only for All channel and complete the stock in( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel )', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -233,7 +233,7 @@ test('Verified User select product for Pembelian ( tags: @melaka-product-list )'
     await managementInventoryStockInPage.validateProductAddedToProductList(product1);
 });    
 
-test('Verified User select product again for Pembelian and verified on product list( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User select product again for Pembelian and verified on product list( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -261,7 +261,7 @@ test('Verified User select product again for Pembelian and verified on product l
     await managementInventoryStockInPage.validateProductAddedToProductList(product1, product2);
 });
 
-test('Verified User search product on product list modal success and search failed( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User search product on product list modal success and search failed( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -283,7 +283,7 @@ test('Verified User search product on product list modal success and search fail
     await managementInventoryStockInPage.validateSearchOnAddProductPopup(product1);
 });
 
-test('Verified User remove product through product list modal( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User remove product through product list modal( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -306,7 +306,7 @@ test('Verified User remove product through product list modal( tags: @melaka-pro
     await managementInventoryStockInPage.addProductAndRemoveProductFromPopup(new_product, product1, product2);
 });
 
-test('Verified User remove variant from product through product list modal( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User remove variant from product through product list modal( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
     const product = {product_name:'Multi 2701', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -410,7 +410,7 @@ test('Verified User trigger refresh button after fill stock in form ( tags: @mel
     await managementInventoryStockInPage.validateStockInInitialPage();
 });
 
-test('Verified User edit product stock and cost price for Pembelian using single setting( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User edit product stock and cost price for Pembelian using single setting( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -436,7 +436,7 @@ test('Verified User edit product stock and cost price for Pembelian using single
     await managementInventoryStockInPage.validateProductAddedToProductList(product1,product2);
 });
 
-test('Verified User with product and variant edit stock and cost price for Pembelian using single setting( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User with product and variant edit stock and cost price for Pembelian using single setting( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
     const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -463,7 +463,7 @@ test('Verified User with product and variant edit stock and cost price for Pembe
     await managementInventoryStockInPage.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
 
-test('Verified User remove product for Pembelian from product list( tags: @melaka-product-list @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User remove product for Pembelian from product list( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}

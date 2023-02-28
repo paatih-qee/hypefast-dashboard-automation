@@ -94,13 +94,13 @@ constructor(page) {
     this.bulk_update_price_popup_close = '[data-testid="popup-bulk-update-price__icon__close"]';
     this.bulk_update_price_popup_price_field = '[data-testid="popup-bulk-update-price__field__price"]';
     this.bulk_update_price_popup_cancel = '[data-testid="popup-bulk-update-price__button__cancel"]';
-    this.bulk_update_price_popup_save = '[data-testid="popup-bulk-update-price__text__delete"]';
+    this.bulk_update_price_popup_save = '[data-testid="popup-bulk-update-price__text__save"]';
     // bulk update popup stock
     this.bulk_update_stock_popup_title = '[data-testid="popup-bulk-update-stock__text__title"]';
     this.bulk_update_stock_popup_close = '[data-testid="popup-bulk-update-stock__icon__close"]';
     this.bulk_update_stock_popup_price_field = '[data-testid="popup-bulk-update-stock__field__stock"]';
     this.bulk_update_stock_popup_cancel = '[data-testid="popup-bulk-update-stock__button__cancel"]';
-    this.bulk_update_stock_popup_save = '[data-testid="popup-bulk-update-stock__text__delete"]';
+    this.bulk_update_stock_popup_save = '[data-testid="popup-bulk-update-stock__text__save"]';
     // bulk update snackbar
     this.stock_in_bulk_update_snackbar = '[data-testid="inventory-stock-in__snackbar__bulk-update-success"]';
     // import data order popup

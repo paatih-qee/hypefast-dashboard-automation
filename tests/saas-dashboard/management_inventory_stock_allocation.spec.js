@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryChannelAndStockAllocationPage = saasDashboard.getManagementInventoryChannelAndStockAllocation();
 });
 
-test('Verified User click Channel setting icon( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Verified User click Channel setting icon( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     // saas-228
     // Go to login page from landing page
@@ -38,7 +38,7 @@ test('Verified User click Channel setting icon( tags: @melaka-product-list @mela
     await managementInventoryChannelAndStockAllocationPage.validateChannelAndAllocationStaticPage();
 });
 
-test('Verified User change and save offline channel allocation( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Verified User change and save offline channel allocation( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
     // saas-228
@@ -64,7 +64,7 @@ test('Verified User change and save offline channel allocation( tags: @melaka-pr
     await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
-test('Verified User change and save Tokopedia channel allocation( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Verified User change and save Tokopedia channel allocation( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial))', async ({page})=>
 {
     const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
 
@@ -91,7 +91,7 @@ test('Verified User change and save Tokopedia channel allocation( tags: @melaka-
     await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
-test('Verified User change and save Shopee channel allocation( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Verified User change and save Shopee channel allocation( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial))', async ({page})=>
 {
     const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
 
@@ -118,7 +118,7 @@ test('Verified User change and save Shopee channel allocation( tags: @melaka-pro
     await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
-test('Verified User change and save Tiktok channel allocation( tags: @melaka-product-list@melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Verified User change and save Tiktok channel allocation( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial))', async ({page})=>
 {
     const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
 
@@ -145,7 +145,7 @@ test('Verified User change and save Tiktok channel allocation( tags: @melaka-pro
     await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
-test('Verified User changes and save All active channel allocation( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Verified User changes and save All active channel allocation( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial))', async ({page})=>
 {
     const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
 

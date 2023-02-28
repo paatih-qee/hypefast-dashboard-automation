@@ -341,6 +341,28 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-basic-stock-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Basic Stock Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-regression-basic-stock-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-basic-stock-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Basic Stock Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-regression-basic-stock-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -527,6 +549,17 @@ steps:
         - node
       script:
         - npx playwright test -g @basic-stock-smoke-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
+      name: 'E2E Test Melaka Dashboard - Smoke Test Basic Stock Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @basic-stock-smoke-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -792,6 +825,8 @@ pipelines:
         - step: *saas-nightly-desktop-inventory-multi-worker
         - step: *saas-nightly-desktop-selling-ideas-multi-worker
         - step: *saas-nightly-desktop-mission-onboarding-multi-worker
+        - step: *saas-nightly-desktop-basic-stock-single-worker
+        - step: *saas-nightly-desktop-basic-stock-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -823,6 +858,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
