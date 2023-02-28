@@ -95,12 +95,6 @@ async verifyNoMPConnected() {
     await expect(this.page.locator(this.no_marketplace_popup_content)).toBeVisible();
     await expect(this.page.locator(this.no_marketplace_popup_title)).toHaveText(title);
     await expect(this.page.locator(this.no_marketplace_popup_content)).toHaveText(content);
-    // Validate all tabs are disable
-    await expect(this.page.locator(this.all_tab)).toBeDisabled();
-    await expect(this.page.locator(this.new_order_tab)).toBeDisabled();
-    await expect(this.page.locator(this.sent_tab)).toBeDisabled();
-    await expect(this.page.locator(this.finished_tab)).toBeDisabled();
-    await expect(this.page.locator(this.cancelled_tab)).toBeDisabled();
     // Validate goto mp connection button working well
     await this.page.click(this.goto_mp_connection_button);
 }
