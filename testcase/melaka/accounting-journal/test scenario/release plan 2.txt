@@ -1,0 +1,83 @@
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2694 : Change note source
+DONE #1 Scenario : when there is a mandatory field not filled can directly change
+DONE #2 Scenario : when all mandatory field is filled showing popup confirmation and choose change source
+DONE #3 Scenario : when all mandatory field is filled showing popup confirmation and choose save
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2623
+#1 Scenario : Validate chips option mingguan and bulanan
+#2 Scenario : Filter mingguan with empty data
+#2 Scenario : Filter mingguan with available data
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2652
+#1 Scenario : With a marketplace connection -> validate no marketplace options
+#2 Scenario : Without a marketplace connection -> validate has marketplace options
+#3 Scenario : When all marketplace already connected -> validate default is Melaka
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2612
+#1 Scenario : Verified User select Shopee import tab on import form -> Validate instruction
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2613
+#1 Scenario : Verified User select Tiktok import tab on import form -> Validate instruction
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2619
+#1 Scenario : Verified User select Melaka import tab on import form -> Validate instruction
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2620
+#1 Scenario : Validate download csv template for Melaka
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2622
+#1 Scenario : Verified User select Tokopedia import tab on import form -> Validate instruction
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2621 -> included SAAS-2612, SAAS-2613
+#1 Scenario : Upload Success
+#2 Scenario : Upload Incorrect format (.csv / .xlsx)
+#3 Scenario : Upload Failed General
+#4 Scenario : Validate only first 100 data processed info
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2655 -> included SAAS-2621
+#1 Scenario : Import Success
+#2 Scenario : Import Wrong Value in File
+    - Wrong header
+    - Wrong data type
+#3 Scenario : Duplikasi Data ( Re-import file yang sama )
+#4 Scenario : Validate only first 100 data processed
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2625
+#1 Scenario : validate summary details based on category overview pages
+#2 Scenario : Tooltip Laba/Rugi
+#3 Scenario : Tooltip Catatan Keuangan
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2689
+#1 Scenario : validate gross profit value
+#2 Scenario : validate gross loss value
+#3 Scenario : validate gross profit value when draw
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2690
+#1 Scenario : validate nett profit value
+#2 Scenario : validate nett loss value
+#3 Scenario : validate nett profit value when draw
+#4 Scenario : validate nett profit value when incompleteness data
+
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2691
+#1 Scenario : validate margin percentage profit value
+#2 Scenario : validate margin percentage loss value
+#3 Scenario : validate margin percentage profit value when draw
+#4 Scenario : validate margin percentage profit value when incompleteness data
+
+=================================================================================================================
+
+##R3 https://hypefast-it.atlassian.net/browse/SAAS-2616 : List of products with base price equal to 0 should be displayed
+#1 Scenario : When has stock-in data :
+    Select Category Harga Pokok -> select product masuk from list product, category selected and product field shown
+#2 Scenario : When has no stock-in data :
+    Select Category Harga Pokok -> select product masuk ?? , category selected and no product field shown
+#3 Scenario : When has stock-in data which already has base price: ??
+#4 Scenario : Date changeable or not ??
+#5 Scenario : length catatan max brp free text?
+#6 Scenario : Kalo ada data product yang base pricenya di rubah
+
+##R3 https://hypefast-it.atlassian.net/browse/SAAS-2695
+#1 Scenario : set general base price by fix amount
+#2 Scenario : set general base price by percentage
+#3 Scenario : skip set general base price
+Import dlu apa set base price dulu?
