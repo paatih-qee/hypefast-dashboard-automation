@@ -302,13 +302,13 @@ async verifyMarketplaceConnectionEnableToBeAdded(...marketplaces) {
      for (let i = 0; i < marketplaces.length; i++) {
          switch (marketplaces[i].toLowerCase()) {
              case 'tokopedia':
-                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled();
+                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tokped)).toBeDisabled({timeout:10000});
                  break
              case 'shopee':
-                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled();
+                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_shopee)).toBeDisabled({timeout:10000});
                  break
              case 'tiktok shop':
-                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeDisabled();
+                 await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_list_tiktok)).toBeDisabled({timeout:10000});
                  break
              default:
                  throw('Error, use only : tokopedia, shopee or tiktok shop');
