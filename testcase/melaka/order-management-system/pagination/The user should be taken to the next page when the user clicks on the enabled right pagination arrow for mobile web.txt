@@ -1,0 +1,15 @@
+Sceanario : The user should be taken to the next page when the user clicks on the enabled right pagination arrow for mobile web
+
+    //SAAS-1932
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    GIVEN User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" menu in the mobile web
+    AND User is on the first page
+    AND User see right pagination arrow is enable
+    WHEN User click right pagination arrow
+    THEN User user should be taken to the next page

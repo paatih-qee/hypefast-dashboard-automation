@@ -1,0 +1,16 @@
+Scenario : Melaka receive new order (product with no variant) from Shopee that the product is not yet exist in melaka
+
+    //SAAS-1722
+    Precondition :
+    GIVEN User order from Shopee marketplace
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Shopee marketplace.txt
+
+    AND User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" menu in the desktop
+    AND User see the order (product with no variant) items that not yet exist on melaka data
+    THEN User validate Melaka will create the product data automatically

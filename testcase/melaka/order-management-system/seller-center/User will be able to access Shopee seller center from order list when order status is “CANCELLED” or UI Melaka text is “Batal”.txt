@@ -1,0 +1,14 @@
+Scenario : User will be able to access Shopee seller center from order list when order status is “CANCELLED” or UI Melaka text is “Batal”
+
+    //SAAS-1723
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Semua" tab
+    AND User choose Shopee order that have status "CANCELLED" and click enable button in order list
+    THEN User will be redirect to url "https://seller.shopee.co.id/portal/sale/order?type=cancelled" and Shopee seller center page will be displayed

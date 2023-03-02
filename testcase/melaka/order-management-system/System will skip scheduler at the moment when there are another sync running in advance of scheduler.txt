@@ -1,0 +1,14 @@
+Scenario : System will skip scheduler at the moment when there are another sync running in advance of scheduler
+
+    //SAAS-1481
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN Manual sync is still run
+    OR first time connect sync is still running
+    WHEN currently at 11pm JKT (GMT+7) or 11am JKT (GMT+7)
+    THEN skip the scheduler at the moment

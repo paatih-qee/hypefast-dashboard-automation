@@ -1,0 +1,16 @@
+User open a tab of "Order Baru" and open the default "Belum Diproses" child tab accordingly
+
+    //SAAS-1599
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    
+    Scenario :
+    AND User click my order menu and will be redirected to the my order page
+    WHEN User "Order Baru" tab
+    THEN User see child tab from "Order Baru" tab
+    AND User see the default "Belum diproses" child tab automatically
+    AND User see "Menunggu Pembayaran" child tab
+    AND User see "Belum Diproses" child tab
+    AND User see "Atur Pengiriman" child tab

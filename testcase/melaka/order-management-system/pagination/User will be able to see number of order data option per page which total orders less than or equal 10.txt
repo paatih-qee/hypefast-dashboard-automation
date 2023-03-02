@@ -1,0 +1,15 @@
+Scenario : User will be able to see number of order data option per page which total orders less than or equal 10
+
+    //SAAS-1933
+    Precondition :
+    GIVEN User login using verified account that have Shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Shopee conection.txt
+
+    AND User login using verified account that have Tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Tokopedia conection.txt
+
+    AND User click "Order Saya" menu
+    AND User are on particular page
+    AND The total order number is less than 10
+    THEN User validate the number of data per page option should be disable
+    AND User see the number of data per page option contains value exactly same as the number of order

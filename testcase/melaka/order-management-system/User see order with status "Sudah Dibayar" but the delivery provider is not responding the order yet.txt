@@ -1,0 +1,21 @@
+Scenario : User see order with status "Sudah Dibayar" but the delivery provider is not responding the order yet
+
+    //SAAS-1559
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Belum Diproses" child tab
+    THEN show all order tokopedia that has status "220" and Melaka will maaping the status to "PAID" and UI status text is "Sudah Dibayar"
+    AND User see "Atur Pengiriman" button will be disable if the status "PAID" and delivery provider is not appear yet
+    AND User see "Pengiriman belum dapat diatur karena masih menunggu informasi kurir. Silakan tunggu dan lakukan sinkronisasi beberapa saat lagi." info in the order list
+    THEN show all order shopee that has status "READY_TO_SHIP" and Melaka will maaping the status to "PAID" and UI status text is "Sudah Dibayar"
+    AND User see "Atur Pengiriman" button will be disable if the status "PAID" and delivery provider is not appear yet
+    AND User see "Pengiriman belum dapat diatur karena masih menunggu informasi kurir. Silakan tunggu dan lakukan sinkronisasi beberapa saat lagi." info in the order list
+    THEN show all order tokopedia that has status "221" and Melaka will maaping the status to "WAITING_3PL" and UI status text is "Sudah Dibayar"
+    AND User see "Atur Pengiriman" button will be disable if the status "WAITING_3PL" and delivery provider is not appear yet
+    AND User see "Pengiriman belum dapat diatur karena masih menunggu informasi kurir. Silakan tunggu dan lakukan sinkronisasi beberapa saat lagi." info in the order list

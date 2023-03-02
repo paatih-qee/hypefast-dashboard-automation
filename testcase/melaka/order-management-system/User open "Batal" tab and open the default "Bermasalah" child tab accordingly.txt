@@ -1,0 +1,23 @@
+User open "Batal" tab and open the default "Bermasalah" child tab accordingly
+
+    // SAAS-1601
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    GIVEN User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    Scenario :
+    AND User click my order menu and will be redirected to the my order page
+    WHEN User go to "Batal" tab
+    THEN User validate should be open the default "Bermasalah" child tab accordingly
+    AND User validate the list of order should be contain order that have status "Order Bermasalah" due to "SHIPPING_DISPUTE"
+    AND User validate the list of order should be contain order that have status "Order Bermasalah" due to "FRAUD_REVIEW"
+    AND User validate the list of order should be contain order that have status "Order Bermasalah" due to "CANCELLED_BY_FRAUD"
+    AND User validate the list of order should be contain order that have status "Order Diretur" due to "RETURN"
+    WHEN User click "Dibatalkan" child tab
+    THEN User validate the list of order should be contain order that have status "Batal" due to "CANCELLED"
+    AND User validate the list of order should be contain order that have status "Batal" due to "CANCELLED_SELLER"
+    AND User validate the list of order should be contain order that have status "Batal" due to "CANCELLED_OUT_OF_STOCK"
+    AND User validate the list of order should be contain order that have status "Order Telah Diretur" due to "RETURNED"

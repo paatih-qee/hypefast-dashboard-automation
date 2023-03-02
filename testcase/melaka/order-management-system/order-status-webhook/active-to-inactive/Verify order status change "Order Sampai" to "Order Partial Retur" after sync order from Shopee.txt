@@ -1,0 +1,21 @@
+Scenario : Verify order status change "Order Sampai" to "Order Partial Retur" after sync order from Shopee
+
+    //SAAS-1495
+    Precondition :
+    GIVEN User order from Shopee marketplace
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Shopee marketplace.txt
+
+    AND User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    AND User successfully pay the order from Shopee marketplace
+    AND User successfully set dropoff shipping the order from Shopee marketplace
+    AND User succesfully sent to buyer
+    WHEN User click "Order Baru" menu in the desktop
+    AND User will see the order with status "Order Sampai" from Shopee in the Melaka order list
+    AND User return the order from Shopee marketplace
+    AND User validate that order successfully return
+    THEN User will see the order change status from "Order Sampai" with status "Order Partial Retur" from Shopee in the Melaka order list

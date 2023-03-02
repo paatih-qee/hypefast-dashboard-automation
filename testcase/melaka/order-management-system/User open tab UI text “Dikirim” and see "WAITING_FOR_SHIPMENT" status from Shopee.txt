@@ -1,0 +1,11 @@
+Scenario : User open tab UI text “Dikirim” and see "WAITING_FOR_SHIPMENT" status from Shopee
+
+    //SAAS-1593
+    Precondition :
+    GIVEN User login using verified account that have Shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Shopee conection.txt
+
+    AND User click "Dikirim" tab
+    THEN show all order Shopee that has status "PROCESSED" and Melaka will maaping the status to "WAITING_FOR_SHIPMENT" and UI status text is "Menunggu Dikirim"
+    AND User see awb number in the order list
+    AND User see "Cetak Label Pengiriman" button

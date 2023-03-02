@@ -1,0 +1,14 @@
+Scenario : User open tab UI text "Order Baru" and child tab UI text "Atur Pengaturan" and see "REJECTED_RESI_INPUT" status from tokopedia
+
+    //SAAS-1592
+    Precondition :
+    GIVEN User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Belum Diproses" child tab
+    WHEN User click "Atur Pengaturan" child tab
+    THEN show all order tokopedia that has status "530" and Melaka will maaping the status to "REJECTED_RESI_INPUT" and UI status text is "Resi Tidak Dapat Dilacak"
+    AND User see info "Nomor resi tidak terlacak. Mohon ganti nomor resi." in the order list if the order status is "REJECTED_RESI_INPUT"
+    AND User see "Ganti Nomor resi" button and can edit awb number if the order status is "REJECTED_RESI_INPUT"
+    AND User see awb number in the order list

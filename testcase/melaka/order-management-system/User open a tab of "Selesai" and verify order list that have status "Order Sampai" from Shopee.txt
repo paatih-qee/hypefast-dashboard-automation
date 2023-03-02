@@ -1,0 +1,10 @@
+Scenario : User open a tab of "Selesai" and verify order list that have status "Order Sampai" from Shopee
+
+    //SAAS-1594
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Selesai" child tab
+    THEN Show all order shopee that has status "TO_CONFIRM_RECEIVE" and Melaka will maaping the status to "SHIPPING_ARRIVED" and UI status text is "Order Sampai"

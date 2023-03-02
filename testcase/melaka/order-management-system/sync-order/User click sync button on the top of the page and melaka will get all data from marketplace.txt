@@ -1,0 +1,14 @@
+Scenario : User click sync button on the top of the page and melaka will get all data from marketplace
+
+    //SAAS-1489
+    Precondition :
+    GIVEN User login using verified account that have Shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Shopee conection.txt
+
+    AND User login using verified account that have Tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Tokopedia conection.txt
+
+    AND User click "Order Saya" menu
+    WHEN User click "Sinkronisasi Order" button on top of the list
+    AND Sync all channel's store's orders that available in Melaka automatically
+    THEN the time range is from the last 3 days from today based on creation date

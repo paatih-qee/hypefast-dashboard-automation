@@ -1,0 +1,16 @@
+Scenario : User will be able to open the number of per page dropdown and the data is more than 50 and less than or equal 100
+
+    //SAAS-1933
+    Precondition :
+    GIVEN User login using verified account that have Shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Shopee conection.txt
+
+    AND User login using verified account that have Tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Tokopedia conection.txt
+
+    AND User click "Order Saya" menu
+    AND User are on particular page
+    AND The total order number is less than or equal 100
+    AND The total order number is more than 50
+    WHEN User click the dropdown option and dropdown otion will be shown
+    THEN User see the number of data per page option contains value of: 10, 20, 50, 100

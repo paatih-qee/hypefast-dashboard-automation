@@ -1,0 +1,12 @@
+Scenario : User open tab UI text “Dikirim” and see "WAITING_FOR_SHIPMENT" status from Tokopedia
+
+    //SAAS-1593
+    Precondition :
+    GIVEN User login using verified account that have Tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Tokopedia conection.txt
+
+    AND User click "Dikirim" tab
+    THEN show all order Tokopedia that has status "450" and Melaka will maaping the status to "WAITING_FOR_SHIPMENT" and UI status text is "Menunggu Dikirim"
+    AND User see awb number in the order list
+    AND User see "Cetak Label Pengiriman" button
+    AND User see "Lacak" button

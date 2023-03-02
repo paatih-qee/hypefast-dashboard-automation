@@ -1,0 +1,14 @@
+Scenario : System will do scheduled bulk synchronization on all Marketplace stores at 11 pm
+
+    //SAAS-1481
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN The cron of autosync is active
+    AND currently at 11pm JKT (GMT+7)
+    THEN Get all order in all store between today at 11am (GMT+7) and today 11pm JKT (GMT+7)
+    AND Sync the orders to Melaka automatically

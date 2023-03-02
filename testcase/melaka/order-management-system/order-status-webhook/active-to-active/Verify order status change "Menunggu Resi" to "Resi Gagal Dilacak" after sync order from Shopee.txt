@@ -1,0 +1,21 @@
+Scenario : Verify order status change "Menunggu Resi" to "Resi Gagal Dilacak" after sync order from Shopee
+
+    //SAAS-1495
+    Precondition :
+    GIVEN User order from Shopee marketplace
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Shopee marketplace.txt
+
+    AND User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    AND User pay the order from Shopee marketplace
+    AND User validate that order successfully paid
+    AND User set dropoff shipping order from Shopee marketplace
+    AND User input invalid awb in the marketplace
+    WHEN User click "Order Baru" menu in the desktop
+    AND User will see the order with status "Menunggu Resi" from Shopee in the Melaka order list
+    AND User keep the order until get info from delivery courier that awb is invalid
+    THEN User will see the order change status from "Menunggu Resi" with status "Resi Gagal Dilacak" from Shopee in the Melaka order list
