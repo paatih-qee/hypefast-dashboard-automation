@@ -11,9 +11,10 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saaSDashboard.getLoginPage();
     sellingIdeaPage = saaSDashboard.getSellingIdeaPage();
     loginPopupPage = saaSDashboard.getLoginPopupPage();
+    env = process.env.ENV;
 });
 
-test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-parallel @melaka-regression-selling-ideas-parallel)', async ({page})=>
+test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-parallel @melaka-regression-selling-ideas-parallel @melaka-production)', async ({page})=>
 {
     const inquiry_240 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan biru. Jika pembelian diatas 12 pcs mendapat harga grosir';
     const inquiry_241 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan hijau. Jika pembelian diatas 12 pcs mendapat harga grosir';
@@ -58,7 +59,7 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     await sellingIdeaPage.openPolicyLink();
 });
 
-test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-parallel @melaka-regression-selling-ideas-parallel)', async ({page})=>
+test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-parallel @melaka-regression-selling-ideas-parallel @melaka-production)', async ({page})=>
 {
     // https://hypefast-it.atlassian.net/browse/QB-1395 https://hypefast-it.atlassian.net/browse/QB-1398
     const inquiry_240 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan biru. Jika pembelian diatas 12 pcs mendapat harga grosir';
@@ -72,11 +73,11 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     const category = 'Konten Marketing'
     const category2 = 'Fotografi'
     const category3 = 'Riset Produk'
-    const user = process.env['SELLING_IDEA_USERNAME'];
-    const account = {email:user, password:'Testingdev123!'};
+    const email = process.env[env+'_SELLING_IDEA_USER_NAME'];
+    const password = process.env[env+'_SELLING_IDEA_PASSWORD'];
 
     await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.clickGoToLandingPage();
     await landingPage.goToSellingIdeasPageFromHeader();
     // https://hypefast-it.atlassian.net/browse/QB-1447
@@ -150,7 +151,7 @@ test('As a Logged-in User access Selling Idea from sidebar submit inquiry until 
     const inquiry_208 = 'Baju anak-anak berbahan katun yang berkualitas premium, model keren, harga bersaing cocok untuk dijual kembali, dan memiliki variasi gambar lucu yang banyak. Jika pembelian diatas 12 pcs mendapat harga grosir';
     const topic = 'Inspirasi Caption & Hashtag Untuk Tiktok Video';
     const category = 'Copywriting'
-    const account = {email:'', password:''};
+    const account = {email:'singide@mail.com', password:'Testingdev123!'};
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -266,7 +267,7 @@ test('As a Logged-in User access Selling Idea when User quota is Insufficient( t
 {
     const inquiry_240 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan biru. Jika pembelian diatas 12 pcs mendapat harga grosir';
     const topic = 'Inspirasi Caption & Hashtag Untuk Tiktok Video';
-    const account = {email:'', password:''};
+    const account = {email:'singide@mail.com', password:'Testingdev123!'};
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
