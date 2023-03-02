@@ -104,7 +104,13 @@ async validateStockMappingSearchProduct(...product){
         await this.page.keyboard.press('Enter');
         await this.page.waitForTimeout(1000);
         await this.page.locator(this.product_list_product_name).first().waitFor();
-        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+
+        // Validation search result should give 1 search product only, not 2 products
+        // To handle previous Defect SAAS-3302
+        await expect(this.page.locator(this.product_list_product_name).nth(0)).toBeVisible();
+        await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_name).nth(1)).not.toBeVisible();
+
         product[x].product_sku = await this.page.textContent(this.product_list_product_sku);
         // await expect(this.page.locator(this.product_list_offline_channel_column_title)).toHaveText("Toko Offline"); // defect saas-3298
         await expect(this.page.locator(this.product_list_tokopedia_channel_column_title)).toHaveText("Tokopedia");
