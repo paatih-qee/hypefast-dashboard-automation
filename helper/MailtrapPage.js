@@ -56,7 +56,12 @@ constructor(page) {
 }
 
 async loginToMailtrap(inbox) {
-    await this.page.goto(this.url);
+    try {
+        await this.page.goto(this.url, {timeout:10000});
+      } catch (err) {
+        console.log('will reload, load mailtrap page is timed out:', err);
+        await this.page.reload();
+      }
     await this.page.waitForSelector(this.email_text_field);
     // input email
     await this.page.click(this.email_text_field);

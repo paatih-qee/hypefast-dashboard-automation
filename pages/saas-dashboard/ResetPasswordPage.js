@@ -101,6 +101,7 @@ async inputValidPassword(password) {
     ]);
     await newPage.waitForLoadState();
     // form title
+    await newPage.waitForTimeout(3000); // flaky loading from mailtrap
     await newPage.waitForSelector(this.reset_password_title_text);
     await expect(newPage.locator(this.reset_password_title_text)).toContainText('Atur Ulang Kata Sandi');
     // input valid password
