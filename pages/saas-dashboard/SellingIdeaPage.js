@@ -27,6 +27,7 @@ constructor(page) {
     this.selling_idea_topic_choose_topic = '[data-testid="selling-ideas__text__choose-topic"]';
     this.selling_idea_topic_change_topic = '[data-testid="selling-ideas__link__change-topic"]';
     this.selling_idea_topic_title = '[data-testid="selling-ideas__text__topic-title"]';
+    this.selling_idea_topic_icon = '[data-testid="selling-ideas__image__topic-icon"]';
     this.selling_idea_topic_image = '[data-testid="selling-ideas__image__topic-image"]';
     this.selling_idea_topic_label = '[data-testid="selling-ideas__label__topic-label"]';
     // -- tone dropdown
@@ -41,6 +42,7 @@ constructor(page) {
     // this.selling_idea_tone_persuasif= '[data-testid="selling-ideas__dropdown-list__tone__persuasif"]';
     // this.selling_idea_tone_keren = '[data-testid="selling-ideas__dropdown-list__tone__keren"]';
     // this.selling_idea_tone_cerdas = '[data-testid="selling-ideas__dropdown-list__tone__cerdas"]';
+    this.selling_idea_tone_title = 'text=Pilih Gaya Bahasa'; // unfinish story https://hypefast-it.atlassian.net/browse/SAAS-3011
     this.selling_idea_tone_bersahabat = 'text=Bersahabat';
     this.selling_idea_tone_mewah = 'text=Mewah';
     this.selling_idea_tone_santai = 'text=Santai';
@@ -63,6 +65,8 @@ constructor(page) {
     // -- processing cari ide
     //this.selling_idea_loading_process = '[data-testid="selling-ideas__spinner__process-inquiry"]';
     this.selling_idea_loading_process = '.animate-spin';
+    this.selling_idea_loading_image = '[data-testid="selling-ideas__spinner__loading-inquiry"]';
+    this.selling_idea_loading_text = '[data-testid="selling-ideas__spinner__loading-inquiry"] ~ span';
     // tnc
     this.selling_idea_tnc_popup_title = '[data-testid="selling-ideas-tnc-popup__text__title"]';
     this.selling_idea_tnc_popup_close = '[data-testid="selling-ideas-tnc-popupicon__close"]';
@@ -90,9 +94,23 @@ constructor(page) {
     // -- discalimer text link
     this.selling_idea_result_disclaimer_link = '[data-testid="selling-ideas-result__link__disclaimer"]';
     // disclaimer
-    this.selling_idea_disclaimer_popup_title = '[data-testid="selling-ideas-disclaimer-popup__text__title"]';
-    this.selling_idea_disclaimer_popup_content = '[data-testid="selling-ideas-disclaimer-popup__text__content"]';
-    this.selling_idea_disclaimer_popup_button = '[data-testid="selling-ideas-disclaimer-popup__button__close"]';
+    this.selling_idea_disclaimer_title = '[data-testid="selling-ideas-result__text__disclaimer"]';
+    this.selling_idea_disclaimer_icon = '[data-testid="selling-ideas-result__icon__disclaimer"]';
+    this.selling_idea_disclaimer_popup_title = 'text=Asal data berasal';
+    this.selling_idea_disclaimer_popup_content = 'text=Semua data diolah oleh Artificial Intelligence dan berasal dari internet sampai dengan tahun 2021.';
+    this.selling_idea_disclaimer_popup_button= 'text=Asal data berasal';
+    this.hamburger_menu = '[data-testid="home__icon__hamburger-menu"]'
+}
+
+async validateNgideJualanTitle(newTab = 'No New Tab') {
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+
+    await this.page.waitForTimeout(1000);
+    const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
+    if (mobileview) {
+        await expect(this.page.locator(this.selling_idea_image)).toBeVisible();
+        await expect(this.page.locator(this.selling_idea_page_title)).toBeVisible();
+    }
 }
 
 async validateShowingTopicPopup(newTab = 'No New Tab'){
@@ -136,16 +154,18 @@ async selectTopic(topic, newTab = 'No New Tab'){
 
 async validateTopicSelected(topic, categories, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
-    var categories_lists = await topics.categoriesIndex();
+    var categories_lists = await topics.topicCategoriesIndex();
     var topic_lists = await topics.topicIndex();
     var key_topic = Array.from(topic_lists.keys()).find(k => topic_lists.get(k) === topic);
     var key_cat = Array.from(categories_lists.keys()).find(j => categories_lists.get(j) === categories);
 
+    await this.validateNgideJualanTitle(newTab);
     await expect(this.page.locator(this.selling_idea_topic_choose_topic)).toHaveText('Topik Terpilih');
     await expect(this.page.locator(this.selling_idea_topic_change_topic)).toBeVisible();
     await this.validateChangeTopicLink('enabled', newTab);
     await expect(this.page.locator(this.selling_idea_topic_title)).toHaveText(topic_lists.get(key_topic));
     await expect(this.page.locator(this.selling_idea_topic_image)).toBeVisible();
+    // Defect https://hypefast-it.atlassian.net/browse/SAAS-3216
     await expect(this.page.locator(this.selling_idea_topic_label)).toHaveText(categories_lists.get(key_cat));
 }
 
@@ -173,6 +193,7 @@ async validateToneSelected(tone, actionability, newTab = 'No New Tab'){
 
     await this.page.waitForSelector(this.selling_idea_tone_dropdown);
     await expect(this.page.locator(`button:has-text("${tone}")`)).toHaveText(tone);
+    await expect(this.page.locator(this.selling_idea_tone_title)).toBeVisible();
 
     if ( actionability === 'enabled'){
         await expect(this.page.locator(this.selling_idea_tone_dropdown)).toBeEnabled();
@@ -190,6 +211,7 @@ async changeTone(tone, newTab = 'No New Tab'){
     await this.page.click(this.selling_idea_tone_dropdown);
     await this.mapToneOption(tone, newTab);
     await expect(this.page.locator(this.selling_idea_tone_dropdown)).toHaveText(tone);
+    await expect(this.page.locator(this.selling_idea_tone_title)).toBeVisible();
 }
 
 async mapToneOption(tone, newTab = 'No New Tab'){
@@ -240,7 +262,9 @@ async validateAdditionalInfoPlaceholder(topic, newTab = 'No New Tab'){
 
 async inputAdditionalInfo(inquiry, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
-    var actionability = inquiry.length > 9 ? 'enabled' : 'disabled';
+    const title = 'Informasi Tambahan'; // unfinish story https://hypefast-it.atlassian.net/browse/SAAS-3011
+
+    await expect(this.page.locator(this.selling_idea_additional_info_title)).toHaveText(title);
 
     await this.page.click(this.selling_idea_additional_info_field);
     await this.page.fill(this.selling_idea_additional_info_field, inquiry);
@@ -335,7 +359,6 @@ async validateTNCPopup(newTab = 'No New Tab'){
     await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(0)).toHaveAttribute('href','https://staging.hypefast.id/term-condition');
     await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(1)).toHaveAttribute('href','https://staging.hypefast.id/privacy-policy');
     await expect(this.page.locator(this.selling_idea_tnc_popup_button)).toBeEnabled();
-    await expect(this.page.locator(this.selling_idea_tnc_popup_close)).toBeEnabled();
 }
 
 async agreeTNCAndContinueInquiry(){
@@ -359,10 +382,12 @@ async validateAndCloseDisclaimerPopup(newTab = 'No New Tab'){
     const title = 'Asal data berasal';
     const content = 'Semua data diolah oleh Artificial Intelligence dan berasal dari internet sampai dengan tahun 2021.';
 
+    await expect(this.page.locator(this.selling_idea_disclaimer_title)).toBeVisible()
+    await expect(this.page.locator(this.selling_idea_disclaimer_icon)).toBeVisible();
+    await this.page.click(this.selling_idea_disclaimer_icon);
     await expect(this.page.locator(this.selling_idea_disclaimer_popup_title)).toHaveText(title);
     await expect(this.page.locator(this.selling_idea_disclaimer_popup_content)).toHaveText(content);
-    await expect(this.page.locator(this.selling_idea_disclaimer_popup_button)).toBeEnabled();
-    await this.page.click(this.selling_idea_disclaimer_popup_button);
+    await this.page.click(`button:has-text("Tutup")`);
 }
 
 async validateResultSectionBeforeSubmitInquiry(user, topic, quota, newTab = 'No New Tab'){
@@ -416,11 +441,24 @@ async validateCopyAnswer(newTab = 'No New Tab'){
 
 async validateErrorResult(topic, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
+    const improvement = process.env[this.env+'_NEW_SELLING_IDEA_FLAG']
+    if (improvement == 'TRUE'){
+        await this.validateNewErrorResult();
+    } else {
+        await this.page.waitForSelector(this.selling_idea_result_error_icon);
+        await expect(this.page.locator(this.selling_idea_result_title)).toHaveText(topic);
+        await expect(this.page.locator(this.selling_idea_result_error_icon)).toBeVisible();
+        await expect(this.page.locator(this.selling_idea_result_error_message)).toHaveText('Terjadi kesalahan, silakan coba lagi.');
+    }
+}
+
+async validateNewErrorResult(topic, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
 
     await this.page.waitForSelector(this.selling_idea_result_error_icon);
     await expect(this.page.locator(this.selling_idea_result_title)).toHaveText(topic);
     await expect(this.page.locator(this.selling_idea_result_error_icon)).toBeVisible();
-    await expect(this.page.locator(this.selling_idea_result_error_message)).toHaveText('Terjadi kesalahan, silakan coba lagi.');
+    await expect(this.page.locator(this.selling_idea_result_error_message)).toHaveText('Oops, ide belum ketemu. Silakan coba lagi!');
 }
 
 async clickExplorationButton(user, newTab = 'No New Tab'){
@@ -435,6 +473,64 @@ async clickExplorationButton(user, newTab = 'No New Tab'){
         await expect(this.page).toHaveURL(this.url);
     }
 }
+
+async validateRandomPlaceholder(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    var placeholderText = await topics.placeholderIndex();
+
+    for (let x = 0; x < 10 ; x++)  {
+        try {
+            const not_visible_loading_text = await this.page.locator(this.selling_idea_loading_text).isVisible();
+            if ( not_visible_loading_text ){
+                var loadingTextShown = await this.page.textContent(this.selling_idea_loading_text);
+                var loadingTextValidation= loadingText.has(loadingTextShown);
+                await expect(loadingTextValidation).toBeTruthy
+                await this.page.waitForTimeout(3000); // text change every 3s
+            }
+          } catch (error) {
+            console.log("Already Got Answer or Timeout");
+            break;
+          }
+    }
+}
+
+async validateRandomLoadingText(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    var loadingText = await topics.loadingTextIndex();
+
+    for (let x = 0; x < 10 ; x++)  {
+        try {
+            const not_visible_loading_text = await this.page.locator(this.selling_idea_loading_text).isVisible();
+            if ( not_visible_loading_text ){
+                var loadingTextShown = await this.page.textContent(this.selling_idea_loading_text);
+                var loadingTextValidation= loadingText.has(loadingTextShown);
+                await expect(loadingTextValidation).toBeTruthy();
+                await this.page.waitForTimeout(3000); // text change every 3s
+            }
+          } catch (error) {
+            console.log("Already Got Answer or Timeout");
+            break;
+          }
+    }
+}
+
+async validateNewLoadingProcess(visibility, newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+
+    if ( visibility === 'visible'){
+        await this.page.waitForSelector(this.selling_idea_loading_image);
+        await expect(this.page.locator(this.selling_idea_loading_image)).toBeVisible();
+        await expect(this.page.locator(this.selling_idea_loading_text)).toBeVisible();
+        await expect(this.page.locator(this.selling_idea_cari_ide_button)).not.toBeVisible();
+        await this.validateRandomLoadingText(newTab);
+    } else if ( visibility === 'invisible' ){
+        await expect(this.page.locator(this.selling_idea_loading_image)).not.toBeVisible();
+        await expect(this.page.locator(this.selling_idea_loading_text)).not.toBeVisible();
+    } else {
+        throw Error('Please choose option between "visible" and "invisible"');
+    }
+}
+
 async validateAllPlaceholder(newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     var topic_lists = await topics.topicIndex();

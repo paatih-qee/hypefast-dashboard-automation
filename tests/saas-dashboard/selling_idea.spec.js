@@ -68,7 +68,7 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     const inquiry_0 = '';
     const topic = 'Ide Konten Email Marketing Campaigns';
     const topic2 = 'Ide Teknik Fotografi Untuk Katalog Produk di Tokopedia'
-    const topic3 = 'Ide Produk Untuk Dijual'
+    const topic3 = 'Riset Produk Untuk Dijual'
     const category = 'Konten Marketing'
     const category2 = 'Fotografi'
     const category3 = 'Riset Produk'
@@ -135,7 +135,7 @@ test('As a Guest User access Selling Idea from header and submit inquiry for the
     await sellingIdeaPage.clickSearchIdea();
     await sellingIdeaPage.validateTNCPopup();
     await sellingIdeaPage.agreeTNCAndContinueInquiry();
-    await sellingIdeaPage.validateLoadingProcess('visible');
+    await sellingIdeaPage.validateNewLoadingProcess('visible');
     // https://hypefast-it.atlassian.net/browse/QB-1459
     await sellingIdeaPage.validateResultAfterSubmitInquiry('Guest', topic, '0');
     // https://hypefast-it.atlassian.net/browse/QB-1453

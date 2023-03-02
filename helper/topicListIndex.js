@@ -1,6 +1,6 @@
 const topicIndex = async ()  => {
     var topicMapsIndex = new Map();
-    topicMapsIndex.set(1, 'Riset produk untuk dijual');
+    topicMapsIndex.set(1, 'Riset Produk Untuk Dijual');
     topicMapsIndex.set(2, 'Ide Skrip Video Untuk Promosi Produk di TikTok');
     topicMapsIndex.set(3, 'Ide Skrip Video Untuk Promosi Produk di Instagram Story');
     topicMapsIndex.set(4, 'Ide Skrip Video Untuk Promosi Produk di Instagram Reels');
@@ -52,9 +52,9 @@ const categoriesIndex = async ()  => {
 const topicCategoriesIndex = async ()  => {
     var catMapsIndex = new Map();
     catMapsIndex.set(1, 'Riset Produk');
-    catMapsIndex.set(2, 'Skrip Video');
-    catMapsIndex.set(3, 'Skrip Video');
-    catMapsIndex.set(4, 'Skrip Video');
+    catMapsIndex.set(2, 'Scriptwriting'); // Should be Skrip Video Defect https://hypefast-it.atlassian.net/browse/SAAS-3216
+    catMapsIndex.set(3, 'Scriptwriting'); // Should be Skrip Video Defect https://hypefast-it.atlassian.net/browse/SAAS-3216
+    catMapsIndex.set(4, 'Scriptwriting'); // Should be Skrip Video Defect https://hypefast-it.atlassian.net/browse/SAAS-3216
     catMapsIndex.set(5, 'Videografi');
     catMapsIndex.set(6, 'Videografi');
     catMapsIndex.set(7, 'Videografi');
@@ -69,4 +69,42 @@ const topicCategoriesIndex = async ()  => {
     return catMapsIndex
 }
 
-module.exports = {topicIndex, categoriesIndex, placeholderIndex, topicCategoriesIndex}
+const newPlaceholderIndex = async () => {
+    var plMapsIndex = new Map();
+    plMapsIndex.set(1, 'Baju pria kantoran yang unik dan tidak mahal berbahan adem');
+    plMapsIndex.set(2, 'Baju cowok anak muda berbahan katun cocok untuk sehari-hari beragam warna dan ukuran');
+    plMapsIndex.set(3, 'Diskon 50% Celana Jeans merek Volcom design terbaru berbahan cinos nyaman dan stretch');
+    plMapsIndex.set(4, 'Diskon hingga 50 ribu Baju distro home industri di Bandung yang nyaman dan berkualitas');
+    plMapsIndex.set(5, 'Jam tangan fossil Tillie Three-Hand Gold-Tone diskon 20% selama februari');
+    plMapsIndex.set(6, 'Baju H&M keluaran terbaru dengan berbagai ukuran');
+    plMapsIndex.set(7, 'Handphone Samsung merek A45 terbaru spek dewa free tampered glass');
+    plMapsIndex.set(8, 'Baju dengan merek Roughneck untuk pria atletis bergaya casual');
+    plMapsIndex.set(9, 'Baju dengan merek Uniqlo untuk anak muda yang modis');
+    plMapsIndex.set(10, 'Mainan Lego berbentuk Pesawat Luar Angkasa berbentuk Millenium Falcon');
+    plMapsIndex.set(11, 'Mainan Squishy original berbentuk buah-buahan yang aman buat anak kecil');
+    plMapsIndex.set(12, 'Skincare dengan merk Luxcrime, dengan bahan Alami dan cocok buat mereka yang berkulit berminyak');
+    plMapsIndex.set(13, 'Parfum Pria dengan wangi maskulin cocok untuk mereka yang suka berolahraga');
+    plMapsIndex.set(14, 'Baju daster bahan katun berbagai motif slim fit all size untuk dirumah. Harga reseller 167 ribu');
+    plMapsIndex.set(15, 'Gamis wanita slim fit modis berbagai style dan warna keluaran terbaru');
+    plMapsIndex.set(16, 'Aksesoris untuk mempercantik diri saat jalan-jalan ke mall');
+    plMapsIndex.set(17, 'Make up dan alat kecantikan yang murah dan bersertifikat BPOM');
+    return plMapsIndex
+}
+
+const loadingTextIndex = async ()  => {
+    var loadTextIndex = new Map();
+    loadTextIndex.set('Terobosan Terbaru: 10 Fakta Unik tentang AI yang Harus Kamu Tahu!',1);
+    loadTextIndex.set('Mampu Prediksi Kesuksesan Film hingga Mendiagnosis Penyakit: AI Mengubah Dunia Teknologi!',2);
+    loadTextIndex.set('Menakjubkan! Teknologi AI yang Mampu Menghasilkan Gambar Baru dengan Cara yang Mencengangkan!',3);
+    loadTextIndex.set('AI Meningkatkan Efisiensi dan Produktivitas Berbagai Industri, Bisnismu Berikutnya?',4);
+    loadTextIndex.set('AI & Seni: Teknologi Baru yang Memvisualisasikan Karya Seni dalam Waktu Singkat!',5);
+    loadTextIndex.set('Sushi Sempurna di Jepang? Ya, Berkat Robot Pembuat Sushi yang Canggih!',6);
+    loadTextIndex.set('AI vs Manusia: Siapa Lebih Unggul dalam Menyelesaikan Tugas?',7);
+    loadTextIndex.set('Teknologi AI Baru yang Mampu Memprediksi Perilaku Konsumen dengan Tingkat Akurasi Tinggi!',8);
+    loadTextIndex.set('AI Masa Depan: Belum Tahu? Ini Dia Teknologi yang Mengubah Berbagai Industri!',9);
+    loadTextIndex.set('Jangan Lewatkan! 10 Fakta Seru tentang AI yang Bakal Bikin Kamu Kagum!',10);
+    return loadTextIndex
+}
+
+
+module.exports = {topicIndex, categoriesIndex, placeholderIndex, topicCategoriesIndex, newPlaceholderIndex, loadingTextIndex}

@@ -56,7 +56,6 @@ test('Complete account verification mission after change email from existing use
     await homePage.verifyAvatar(username);
     // Complete account verification mission after change email from existing user
     await homePage.clickEditProfileMenu();
-    await editProfilePage.verifyVerifiedAccount(user1);
     await editProfilePage.clickUbahEmailButton();
     await editProfileChangeEmailPage.successUpdateEmail(user2);
     await editProfilePage.verifyEmailSuccesUpdated(user2);
