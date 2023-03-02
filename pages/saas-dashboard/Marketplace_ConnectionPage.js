@@ -716,7 +716,7 @@ async reconnectExpiredConnectionUntilMarketplaceLandingpage(...marketplace) {
     // Click button of Aksi then Reconnect
     for (let i = 0; i < marketplace.length; i++) {
         await this.page.click(`//*[text()='${marketplace[i].name}']` + this.marketplace_connection_list_action);
-        await this.page.click(this.marketplace_connection_list_reconnect);
+        await this.page.click(this.marketplace_connection_list_reconnect, {timeout:10000});
         if (marketplace[i].name.toString().toLowerCase() === 'tiktok shop') {
             await this.validateAddTiktokConnectionUntilTiktokAuthorize();
         }
