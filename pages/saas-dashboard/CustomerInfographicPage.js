@@ -465,13 +465,13 @@ async filterByMarketplace(marketplace){
             await this.page.waitForTimeout(5000);
             break;
         case 'tokopedia':
-            await this.page.click(this.tokopedia_checkbox);
             await this.validateCheckboxNotChecked('tokopedia');
+            await this.page.click(this.tokopedia_checkbox);
             await this.page.waitForTimeout(5000);
             break;
         case 'tiktok':
-            await this.page.click(this.tiktok_checkbox);
             await this.validateCheckboxNotChecked('tiktok');
+            await this.page.click(this.tiktok_checkbox);
             await this.page.waitForTimeout(5000);
             break;
         case 'no marketplace':

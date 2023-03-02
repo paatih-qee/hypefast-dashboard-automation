@@ -142,7 +142,7 @@ async registerNewUserToSAASDashboard(user) {
     await expect(this.page.locator(this.register_complete_text)).toHaveText('Sekarang, kamu bisa memulai menggunakan Melaka. Yuk, mulai eksplorasimu!');
     // goes to homepage
     await this.page.click(this.register_complete_lanjut_ke_dashboard_button);
-    await expect(this.page).toHaveURL(this.url);
+    await expect(this.page).toHaveURL(this.url, {timeout:10000});
 }
 
 async failedToAddRegisteredEmail(user) {

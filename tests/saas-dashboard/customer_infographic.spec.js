@@ -113,20 +113,18 @@ test('Customer Infographic - User have no marketplace connection can access to m
     await mpConnectionPage.verifyNoMarketplaceConnected()
 });
 
-test.skip('Customer Infographic - Verify customer infographic with user that only connected to expired Tiktok and have order data ( tags: @melaka-jobs )', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that only connected to expired Tiktok and have order data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
-    const startDate = '';
-    const endDate = '';
-    const province1 = {name:'', order:''};
-    const province2 = {name:'', order:''};
-    const aov1 = '';
-    const aov2 = '';
-    const orderFreq1 = [];
-    const orderFreq2 = [];
-    const gender1 = [];
-    const gender2 = [];
+    const startDate = '2023-02-01';
+    const endDate = '2023-02-28';
+    const province1 = { name:'DKI JAKARTA', order:'1'};
+    const province2 = { name:'JAWA TENGAH', order:'1'};
+    const province3 = { name: 'BANTEN', order: '1'};
+    const aov = 'Rp 200.000';
+    const orderFreq = [['1x','3'],['2x','0'],['3x','0'],['>3x','0']];
+    const gender = [['Wanita','33.3%'],['Pria','33.3%'],['Tidak Diketahui','33.3%']];
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -139,27 +137,34 @@ test.skip('Customer Infographic - Verify customer infographic with user that onl
     // Verify marketplace filter checkbox of Shopee Tokopedia is disabled and unchecked
     await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
     // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    await customerInfographicPage.verifyHeaderCustomerInfographicPage();
+    await customerInfographicPage.verifySellerAcademyTextLink();
+    await customerInfographicPage.verifyDefaultTransactionPeriodFilter();
+    await customerInfographicPage.verifyCustomerLocationProvincesDataVisible();
+    await customerInfographicPage.verifyNominalTransactionDataVisible();
+    await customerInfographicPage.verifyOrderFrequenciesDataVisible();
+    await customerInfographicPage.verifyFooterData();
     // Validate all data
-    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1);
-    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov1);
-    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq1);
-    await customerInfographicPage.verifyGenderDataSpecificValue(gender1);
+    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
+    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
+    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq);
+    await customerInfographicPage.verifyGenderDataSpecificValue(gender);
     // Filter by Marketplace Tiktok to be checked
     await customerInfographicPage.filterByMarketplace('Tiktok')
     // Validate all data
-    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1);
-    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov1);
-    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq1);
-    await customerInfographicPage.verifyGenderDataSpecificValue(gender1);
+    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
+    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
+    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq);
+    await customerInfographicPage.verifyGenderDataSpecificValue(gender);
     // Filter by Date
     await customerInfographicPage.filterByDate(startDate, endDate);
     // Validate specific data
-    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province2);
-    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov2);
-    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq2);
-    await customerInfographicPage.verifyGenderDataSpecificValue(gender2);
+    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
+    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
+    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq);
+    await customerInfographicPage.verifyGenderDataSpecificValue(gender);
     // Filter by Marketplace Tiktok to be unchecked
+    await customerInfographicPage.resetFilter();
     await customerInfographicPage.filterByMarketplace('No Marketplace');
     // Verify customer infografic overview page
     await customerInfographicPage.verifyAllsectionNoOrderData();
@@ -177,33 +182,13 @@ test('Customer Infographic - Verify customer infographic with user that only con
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify marketplace filter checkbox of Tiktok is enabled and checked
-    // await customerInfographicPage.verifyConnectedMarketplaceFilter('Tiktok'); Defect https://hypefast-it.atlassian.net/browse/SAAS-3172
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Tiktok');
     // Verify marketplace filter checkbox of Shopee Tokopedia is disabled and unchecked
     await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
     // Verify customer infography visibility have no data
-    // await customerInfographicPage.verifyAllsectionNoOrderData(); Defect https://hypefast-it.atlassian.net/browse/SAAS-3172
+    await customerInfographicPage.verifyAllsectionNoOrderData();
     // Filter by Marketplace Tiktok to be checked
-    // await customerInfographicPage.filterByMarketplace('Tiktok') Defect https://hypefast-it.atlassian.net/browse/SAAS-3172
-    // Verify customer infography visibility have no data
-    // await customerInfographicPage.verifyAllsectionNoOrderData(); Defect https://hypefast-it.atlassian.net/browse/SAAS-3172
-});
-
-test('Customer Infographic - Verify customer infographic with user that only connected to Shopee and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
-{
-    // Test data
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographicMenu();
-    // Verify marketplace filter checkbox of Shopee is checked
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee');
-    // Verify marketplace filter checkbox of Tokopedia is checked
-    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Tokopedia');
-    // Verify customer infography visibility have no data
+    await customerInfographicPage.filterByMarketplace('Tiktok');
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
@@ -283,41 +268,7 @@ test('Customer Infographic - Verify customer infographic with user only connecte
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-
-test('Customer Infographic - Filter data by marketplaces( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
-{
-    // Test data
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographicMenu();
-    // Verify customer infografic overview page
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia', 'Tiktok');
-    // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
-    // Filter by Shopee
-    await customerInfographicPage.filterByMarketplace('Shopee');
-    // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
-    // Filter by Tokopedia
-    await customerInfographicPage.filterByMarketplace('Tokopedia');
-    // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
-    // Filter by Shopee and Tokopedia
-    await customerInfographicPage.filterByMarketplace('All');
-    // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
-    // Filter by Uncheck All Marketplace
-    await customerInfographicPage.filterByMarketplace('No Marketplace');
-    // Verify customer infografic overview page
-    await customerInfographicPage.verifyAllsectionNoOrderData();
-});
-
-test.skip('Customer Infographic - Filter data by all connected marketplaces ( tags: @melaka-jobs )', async ({page})=>
+test('Customer Infographic - Filter data by all connected marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
@@ -352,55 +303,20 @@ test.skip('Customer Infographic - Filter data by all connected marketplaces ( ta
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Filter data by date range ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
-{
-    // Test data
-    // Need to fill the data
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const start_date = '2022-11-13';
-    const end_date = '2022-11-17';
-    const ex_date = '2022-11-14';
-    const dkijakarta = {name:'DKI JAKARTA',order:'2'};
-    const sumbar = {name:'SUMATERA BARAT',order:'1'};
-    const aov = 'Rp 130.000';
-    const order_freq = [['1x','7'],['2x','1'],['3x','2'],['>3x','2']];
-    const gender = [['Wanita','25.0%'],['Pria','66.7%'],['Tidak Diketahui','8.3%']];
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify user can access customer infographic menu
-    await homePage.clickCustomerInfographicMenu();
-    // Verify customer infographic pages
-    await customerInfographicPage.verifyHeaderCustomerInfographicPage();
-    await customerInfographicPage.verifySellerAcademyTextLink();
-    // Filter by Date
-    await customerInfographicPage.filterByDate(start_date, ex_date);
-    await customerInfographicPage.resetFilter();
-    await customerInfographicPage.verifyDefaultTransactionPeriodFilter();
-    await customerInfographicPage.filterByDate(start_date, end_date);
-    // Validate specific data
-    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(dkijakarta,sumbar);
-    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
-    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(order_freq);
-    await customerInfographicPage.verifyGenderDataSpecificValue(gender);
-    await customerInfographicPage.verifyFooterData();
-});
-
-test.skip('Customer Infographic - Filter data by date range for all marketplaces ( tags: @melaka-jobs )', async ({page})=>
+test('Customer Infographic - Filter data by date range for all marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data
     const account = { email:'akuna@mail.com', password:'Testingdev123!'};
-    const startDate = ''; // Will be created later after there are orders from Tiktok
-    const endDate1 = ''; // Will be created later after there are orders from Tiktok
-    const endDate2 = ''; // Will be created later after there are orders from Tiktok
-    const province1 = { name:'', order:''}; // Will be created later after there are orders from Tiktok
-    const province2 = { name:'', order:''}; // Will be created later after there are orders from Tiktok
-    const province3 = { name: '', order: ''}; // Will be created later after there are orders from Tiktok
-    const aov = ''; // Will be created later after there are orders from Tiktok
-    const order_freq = []; // Will be created later after there are orders from Tiktok
-    const gender = []; // Will be created later after there are orders from Tiktok
+    const startDate = '2022-11-13';
+    const endDate1 = '2022-11-17';
+    const endDate2 = '2023-02-26';
+    const province1 = { name:'DKI JAKARTA', order:'15'};
+    const province2 = { name:'JAWA TENGAH', order:'6'};
+    const province3 = { name: 'PAPUA BARAT', order: '4'};
+    const aov = 'Rp 83.439';
+    const order_freq = [['1x','38'],['2x','5'],['3x','1'],['>3x','1']];
+    const gender = [['Wanita','21.8%'],['Pria','65.5%'],['Tidak Diketahui','12.7%']];
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -411,10 +327,10 @@ test.skip('Customer Infographic - Filter data by date range for all marketplaces
     await customerInfographicPage.verifyHeaderCustomerInfographicPage();
     await customerInfographicPage.verifySellerAcademyTextLink();
     // Filter by Date
-    await customerInfographicPage.filterByDate(startDate, endDate2);
+    await customerInfographicPage.filterByDate(startDate, endDate1);
     await customerInfographicPage.resetFilter();
     await customerInfographicPage.verifyDefaultTransactionPeriodFilter();
-    await customerInfographicPage.filterByDate(startDate, endDate1);
+    await customerInfographicPage.filterByDate(startDate, endDate2);
     // Validate specific data
     await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
     await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
@@ -423,46 +339,19 @@ test.skip('Customer Infographic - Filter data by date range for all marketplaces
     await customerInfographicPage.verifyFooterData();
 });
 
-test('Customer Infographic - Verify DKI Jakarta detail infographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
-{
-   // Test data
-   // Need to fill the data
-   const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-   const start_date = '2022-11-13';
-   const end_date = '2022-11-17';
-   const jakarta_barat = {name:'KOTA JAKARTA BARAT',order:'0'}
-   const jakarta_pusat = {name:'KOTA JAKARTA PUSAT',order:'1'};
-   const jakarta_selatan = {name:'KOTA JAKARTA SELATAN',order:'1'};
-   const jakarta_timur = {name:'KOTA JAKARTA TIMUR',order:'0'}
-   const jakarta_utara = {name:'KOTA JAKARTA UTARA',order:'0'}
-   const dkijakarta_data = {name:'DKI JAKARTA',order:'2',cities:[jakarta_pusat,jakarta_selatan,jakarta_barat,jakarta_timur,jakarta_utara]};
-   // Go to login page
-   await loginPage.goToLoginPage();
-   // Login using verified email
-   await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-   // Verify user can access customer infographic menu
-   await homePage.clickCustomerInfographicMenu();
-   // Verify customer infographic pages
-   await customerInfographicPage.verifyHeaderCustomerInfographicPage();
-   //await this.verifySellerAcademyTextLink();
-   // Filter by Date
-   await customerInfographicPage.filterByDate(start_date, end_date);
-   await customerInfographicPage.validateDKIData(dkijakarta_data);
-});
-
-test.skip('Customer Infographic - Verify DKI Jakarta detail infographic for all marketplaces ( tags: @melaka-jobs )', async ({page})=>
+test('Customer Infographic - Verify DKI Jakarta detail infographic for all marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const startDate = ''; // Start date will be added later after there are Tiktok's orders
-    const endDate = ''; // End date will be added later after there are Tiktok's orders
-    const jakBar = {name:'KOTA JAKARTA BARAT', order:''}; // Order will be added later after there are Tiktok's orders
-    const jakPus = {name:'KOTA JAKARTA PUSAT', order:''}; // Order will be added later after there are Tiktok's orders
-    const jakSel = {name:'KOTA JAKARTA SELATAN', order:''}; // Order will be added later after there are Tiktok's orders
-    const jakTim = {name:'KOTA JAKARTA TIMUR', order:''}; // Order will be added later after there are Tiktok's orders
-    const jakUt = {name:'KOTA JAKARTA UTARA', order:''}; // Order will be added later after there are Tiktok's orders
-    const jakartaData = {name:'DKI JAKARTA', order:'', cities:[jakPus, jakSel, jakBar, jakTim, jakUt]}; // Order will be added later after there are Tiktok's orders
+    const startDate = '2022-11-13';
+    const endDate = '2023-02-24';
+    const jakBar = {name:'KOTA JAKARTA BARAT', order:'1'};
+    const jakPus = {name:'KOTA JAKARTA PUSAT', order:'9'};
+    const jakSel = {name:'KOTA JAKARTA SELATAN', order:'5'};
+    const jakTim = {name:'KOTA JAKARTA TIMUR', order:'0'};
+    const jakUt = {name:'KOTA JAKARTA UTARA', order:'0'};
+    const jakartaData = {name:'DKI JAKARTA', order:'15', cities:[jakPus, jakSel, jakBar, jakTim, jakUt]};
 
     // Go to login page
     await loginPage.goToLoginPage();
