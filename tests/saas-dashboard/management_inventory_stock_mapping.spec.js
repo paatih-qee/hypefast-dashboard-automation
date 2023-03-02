@@ -46,8 +46,8 @@ test('Verified User click stock mapping on product and validate back button( tag
 
 test('Verified User click stock mapping on channel allocation and validate back button( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
-    const product1 = { product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = { product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = { product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = { product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-453
     // Go to login page from landing page

@@ -11,6 +11,7 @@ constructor(page) {
     this.warehouse_value = '[data-testid="inventory-stock-in__text-field__warehouse-value"]';
     this.category_activity_title = '[data-testid="inventory-stock-in__text__category-activity-title"]';
     this.category_activity_dropdown = '[data-testid="inventory-stock-in__dropdown__category-activity"]';
+    this.category_selected = '//div[@data-testid="inventory-stock-in__dropdown__category-activity"]/descendant::*[text()="Stock Masuk/ Pembelian"]';
     this.category_activity_dropdown_list = '[data-testid="inventory-stock-in__text__category-activity-list"]';
     this.activity_date_title = '[data-testid="inventory-stock-in__text__activity-date-title"]';
     this.activity_date_value = '[data-testid="inventory-stock-in__date-picker__activity-date"]';
@@ -153,6 +154,7 @@ async validateStockInInitialPage(){
 
 async validateStockInAfterSelectCategory(){
     await this.page.locator(this.activity_date_value).first().waitFor();
+    //await expect(this.page.locator(this.category_selected)).toHaveText("Stok Masuk/Pembelian"); // defect SAAS-3390
     await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
     await this.page.locator(this.target_channel_list_offline).first().waitFor();
     await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();

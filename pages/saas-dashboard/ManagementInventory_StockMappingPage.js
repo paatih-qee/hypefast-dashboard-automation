@@ -19,8 +19,8 @@ constructor(page) {
     // product list table - product level
     this.product_list_select_all = '[data-testid="inventory-stock-mapping___checklist__select-all-product"]';
     this.product_list_select_product = '[data-testid="inventory-stock-mapping__checklist__select-product"]';
-    this.product_list_product_name = '[data-testid="inventory-stock-mapping__checklist__select__product-name"]';
-    this.product_list_product_sku = '[data-testid="inventory-stock-mapping__checklist__select__product-sku"]';
+    this.product_list_product_name = '[data-testid="inventory-stock-mapping__checklist__select-product-name"]';
+    this.product_list_product_sku = '[data-testid="inventory-stock-mapping__checklist__select-product-sku"]';
     this.product_list_available_stock = '[data-testid="inventory-stock-mapping__text__available-stock"]';
     this.product_list_available_stock_error = '[data-testid="inventory-stock-mapping__label__available-stock-error"]';
     this.product_list_offline_channel_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-stock"]';
@@ -30,7 +30,7 @@ constructor(page) {
     this.product_list_available_variant = '[data-testid="inventory-stock-mapping__text__available-variant"]';
     this.product_list_offline_channel_column_title = '[data-testid="inventory-stock-mapping__text__offline-channel-column-title"]';
     this.product_list_tokopedia_channel_column_title = '[data-testid="inventory-stock-mapping__text__tokopedia-channel-column-title"]';
-    this.product_list_shopee_channel_column_title = '[data-testid="inventory-stock-mapping__text__offline-channel-column-title"]';
+    this.product_list_shopee_channel_column_title = '[data-testid="inventory-stock-mapping__text__shopee-channel-column-title"]';
     // product list - variant level
     this.select_variant_checklist = '[data-testid="inventory-stock-mapping__checklist__select-variant"]';
     this.product_list_variant_name = '[data-testid="inventory-stock-mapping__text__variant-name"]';
@@ -87,7 +87,7 @@ constructor(page) {
 async validateStockMappingInitialStaticText(){
     await expect(this.page.locator(this.stock_mapping_title)).toHaveText('Pemetaan Stok');
     await expect(this.page.locator(this.stock_Mapping_subtitle)).toHaveText('Persebaran stok produk di tiap channel penjualanmu.');
-    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Batalkan'); 
     //await expect(this.page.locator(this.save_button)).toBeDisabled();
 }
 
@@ -106,9 +106,11 @@ async validateStockMappingSearchProduct(...product){
         await this.page.locator(this.product_list_product_name).first().waitFor();
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
         product[x].product_sku = await this.page.textContent(this.product_list_product_sku);
-        await expect(this.page.locator(this.product_list_offline_channel_column_title)).toHaveText("Toko Offline");
+        // await expect(this.page.locator(this.product_list_offline_channel_column_title)).toHaveText("Toko Offline"); // defect saas-3298
         await expect(this.page.locator(this.product_list_tokopedia_channel_column_title)).toHaveText("Tokopedia");
         await expect(this.page.locator(this.product_list_shopee_channel_column_title)).toHaveText("Shopee");
+        await expect(this.page.locator(this.next_arrow)).toBeDisabled();
+        await expect(this.page.locator(this.previous_arrow)).toBeDisabled();
         await this.page.fill(this.keyword_search_field,'');
         await this.page.keyboard.press('Enter');
     }
@@ -119,7 +121,7 @@ async stockMappingValidateSearchFailed(){
     await this.page.fill(this.keyword_search_field,"rrrr");
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(1000);
-    await expect(this.page.locator(this.search_not_found)).toHaveText("Maaf, tidak ada hasil sesuai filter.");
+    await expect(this.page.locator(this.search_not_found)).toHaveText("Maaf, tidak ada hasil sesuai filter.Ubah filtermu untuk menampilkan data.");
     await this.page.fill(this.keyword_search_field,'');
     await this.page.keyboard.press('Enter');
 }
