@@ -487,10 +487,10 @@ test('Verified User remove product for Pembelian from product list( tags: @melak
     await managementInventoryStockInPage.validateRemoveProductFromList(product1,product2);
 });
 
-test('Verified User click pilih semua and reset button( tags: @melaka-product-list )', async ({page})=>
+test('Verified User click pilih semua and reset button( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-2291
     // Go to login page from landing page
@@ -506,16 +506,16 @@ test('Verified User click pilih semua and reset button( tags: @melaka-product-li
     // input stock in form
     await managementInventoryStockInPage.stockInSelectPembelian();
     // add the product
-    await managementInventoryStockInPage.selectAndAddProductFromPopup(...product);
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(product1, product2);
     // validate bulk update and reset checklist
     await managementInventoryStockInPage.validateBulkUpdateAndReset();
     
 });
 
-test('Verified User bulk remove product for Pembelian( tags: @melaka-product-list )', async ({page})=>
+test('Verified User bulk remove product for Pembelian( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-2291
     // Go to login page from landing page
@@ -531,15 +531,15 @@ test('Verified User bulk remove product for Pembelian( tags: @melaka-product-lis
     // input stock in form
     await managementInventoryStockInPage.stockInSelectPembelian();
     // add the product
-    await managementInventoryStockInPage.selectAndAddProductFromPopup(...product);
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(product1, product2);
     // remove the product using bulk update
-    await managementInventoryStockInPage.validateRemoveBulkUpdate(...product);
+    await managementInventoryStockInPage.validateRemoveBulkUpdate(product1, product2);
 });
 
-test('Verified User bulk edit product cost price for Pembelian( tags: @melaka-product-list )', async ({page})=>
+test('Verified User bulk edit product cost price for Pembelian( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-2291
     // Go to login page from landing page
@@ -560,10 +560,10 @@ test('Verified User bulk edit product cost price for Pembelian( tags: @melaka-pr
     await managementInventoryStockInPage.validateProductCostBulkUpdate(product1, product2)
 });
 
-test('Verified User bulk edit product stock for Pembelian( tags: @melaka-product-list )', async ({page})=>
+test('Verified User bulk edit product stock for Pembelian( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
-    const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
+    const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:'3'}
+    const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:'3'}
 
     // saas-2291
     // Go to login page from landing page

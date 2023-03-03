@@ -64,7 +64,7 @@ test('Verified User change and save offline channel allocation( tags: @melaka-pr
     await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
-test('Verified User change and save Tokopedia channel allocation( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial))', async ({page})=>
+test('Verified User change and save Tokopedia channel allocation( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
 
@@ -91,7 +91,7 @@ test('Verified User change and save Tokopedia channel allocation( tags: @melaka-
     await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
-test('Verified User change and save Shopee channel allocation( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial))', async ({page})=>
+test('Verified User change and save Shopee channel allocation( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const stock_allocation = {offline_stock:'90%', tokopedia_stock:'90%', shopee_stock:'90%',tiktok_stock:'90%',initial_stock:'100%'}
 
