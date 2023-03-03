@@ -50,6 +50,8 @@ constructor(page) {
     this.order_list_detail_order_base_button_text = '[data-testid="promotion__base_button_text__order-detail"]';
     this.order_list_product_order_price_label = '[data-testid="my-order__text__order-list--order-price__label"]';
     this.order_list_product_order_price_value = '[data-testid="my-order__text__order-list--order-price__value"]';
+    this.order_list_product_tooltip = '[data-testid="my-order__tooltip__icon"]'
+    this.order_list_product_tooltip_info = '[data-testid="my-order__tooltip__info"]'
     this.set_delivery_button = '[data-testid="my-order__button__set-delivery"]';
     this.popup_tokopedia_pickup_title = '[data-testid="my-order-popup__text__tokopedia-pickup-title"]';
     this.popup_tokopedia_pickup_address_label = '[data-testid="my-order-popup__text__tokopedia-pickup-address__label"]';
@@ -85,6 +87,14 @@ constructor(page) {
     this.bulk_action_bar_pickup_button = '[data-testid="my-order-bulk_action_bar__button__pickup"]'
     this.bulk_action_bar_print_shipping_label = '[data-testid="my-order-bulk_action_bar__button__print-shpping-label"]'
     this.select_all_checkbox = '[data-testid="my-order-bulk_action_bar__checkbox__select-all"]'
+    this.next_arrow = '[data-testid="__arrow__next"]'
+    this.previous_arrow = '[data-testid="__arrow__previous"]'
+    this.pickup_popup_order_id = '[data-testid="my-order-pickup-popup__text__order-id"]';
+    this.pickup_popup_store_name = '[data-testid="my-order-pickup-popup__text__store-name"]';
+    this.pickup_popup_product_name = '[data-testid="my-order-pickup-popup__text__product-name"]';
+    this.pickup_popup_variant_name = '[data-testid="my-order-pickup-popup__text__variant-name"]';
+    this.pickup_popup_sku = '[data-testid="my-order-pickup-popup__text__sku"]';
+    this.pickup_popup_action = '[data-testid="my-order-pickup-popup__text__action"]';
 }
 
 async verifyNoMPConnected() {
@@ -429,7 +439,6 @@ async validateEnableToCancelOrderDueToEmptyStock() {
     await this.page.click(this.popup_cancel_order_button);
     await expect(this.page.locator(this.popup_cancel_title)).not.toBeVisible();
 }
-async uncheckAllCheckbox() {}
 
 async validateBulkActionBarAfterSelectAllOrder() {
     await this.page.click(this.select_all_checkbox);
@@ -448,6 +457,87 @@ async validateBulkActionBarAfterSelectAllOrder() {
     await expect(this.page.locator(this.bulk_action_bar_pickup_button)).toHaveText("Atur Pengiriman Pickup (3)");
     await expect(this.page.locator(this.bulk_action_bar_pickup_button)).toHaveText("Cetak Label Pengiriman (1)");
 }
+
+async clickPaginationNextArrow() {
+    await this.page.click(this.next_arrow);
+}
+
+async clickPaginationPrevousArrow() {
+    await this.page.click(this.previous_arrow);
+} 
+
+async validateBulkActionPopupDisappeared() {
+    await expect(this.page.locator(this.bulk_action_bar_total_order)).not.toBeVisible();
+}
+
+async selectAvailableBulkPickupAction() {
+    await expect(this.page.locator(this.bulk_action_bar_pickup_button)).toHaveText("Atur Pengiriman Pickup (3)");
+    await this.page.click(this.bulk_action_bar_pickup_button);
+}
+
+async getOrderIdInList(){
+    let order_id_list = [];
+    // get product variant in list
+    let product_total = await this.page.locator(this.pickup_popup_order_id).count();
+    for (let i = 0; i < product_total; i++)  {
+        order_id_list.push(await this.page.locator(this.pickup_popup_order_id).nth(i).textContent());
+    }
+    return order_id_list
+}
+
+async verifyProducttDataInTheBulkPopup (...product) {
+    let total_product = product.length;
+    let product_data = await this.getOrderIdInList();
+    for (let i = 0; i < total_product; i++)  {
+        let index = product_data.indexOf(await product[i].order_id);
+        await expect(this.page.locator(this.pickup_popup_order_id).nth(index)).toHaveText(await product[i].order_id);
+        await expect(this.page.locator(this.pickup_popup_store_name).nth(index)).toHaveText(await product[i].store_name);
+        await expect(this.page.locator(this.pickup_popup_product_name).nth(index)).toHaveText(await product[i].product_name);
+        await expect(this.page.locator(this.pickup_popup_variant_name).nth(index)).toHaveText(await product[i].variant_name);
+        await expect(this.page.locator(this.pickup_popup_sku).nth(index)).toHaveText(await product[i].sku);
+    }
+}
+
+async verifyProductActionInTheDropoffBulkPopup (...product) {
+    let total_product = product.length;
+    let product_data = await this.getOrderIdInList();
+    for (let i = 0; i < total_product; i++)  {
+        let index = product_data.indexOf(await product[i].order_id);
+        await expect(this.page.locator(this.pickup_popup_action).nth(index)).toHaveText(await product[i].action);
+    }
+}
+
+async verifyButtonInThePopup () {
+    // Verify cancel and save button is visible
+    await expect(this.page.locator(this.popup_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
+}
+
+async verifyCancelBasedOnReason () {
+switch (product.marketplace.toLowerCase()) {
+    case 'Area di Luar jangkauan':
+        await this.page.click(this.popup_cancel_out_of_range_radio_button);
+        break;
+    case 'COD Tidak Tersedia':
+        await this.page.click(this.popup_cancel_cod_not_available_radio_button);
+        break;
+    case 'Pembeli Mengajukan Pembatalan':
+        await this.page.click(this.popup_cancel_request_from_buyer_radio_button);
+        break;
+    case 'Stok habis (Semua stok akan dianggap habis di dalam order)':
+            await this.page.click(this.popup_cancel_empty_stock_radio_button);
+            break;
+    default:
+        throw Error('Product marketplace unrecognized, use : Area di Luar jangkauan, COD Tidak Tersedia, Pembeli Mengajukan Pembatalan or Stok habis (Semua stok akan dianggap habis di dalam order)');
+    }
+}
+
+async hoverOrderCreationAndSeeExactDateTime (creation_order_time) {
+    await this.page.click(this.order_list_product_tooltip);
+    await expect(this.page.locator(this.order_list_product_tooltip_info)).toHaveText(creation_order_time);
+}
+    
 }
 
 module.exports = {MyOrderPage};
+

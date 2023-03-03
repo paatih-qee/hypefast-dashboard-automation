@@ -523,4 +523,150 @@ test.skip('User select all order that able to take an action then validate total
     await homePage.goToMyOrderMenu();
     // Check all order using choose all checkbox and valdiate bulk action bar
     await myOrderPage.validateBulkActionBarAfterSelectAllOrder();
+    // Validate bulk action popup disappear when user go to the other page
+    await myOrderPage.clickPaginationNextArrow();
+    await myOrderPage.validateBulkActionPopupDisappeared();
+    // Validate bulk action popup appeared when user go to the previous page
+    await myOrderPage.clickPaginationNextArrow();
+    await myOrderPage.validateBulkActionBarAfterSelectAllOrder();
+});
+
+test.skip('User select all order from shopee that available to set pickup courier and do set pickup order bulky ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const address = 'Jln. Rabbit 12 No 22 Rt 11 Rw 12 Bandung Utara Bandung'
+    const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001' };
+    const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002' };
+    const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003' };
+    
+    // SAAS-1754
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Check all order using choose all checkbox and valdiate bulk action bar
+    await myOrderPage.validateBulkActionBarAfterSelectAllOrder();
+    // Select bulk pickup action
+    await myOrderPage.selectAvailableBulkPickupAction();
+    // Validate popup contain for Tokpoedia pickup popup and click cancel button
+    await myOrderPage.verifyProducttDataInTheBulkPopup(product1, product2, product3);
+    await myOrderPage.validatePickupPopup(address);
+});
+
+test.skip('User select all order from shopee and tokopedia that available to set dropoff courier and do set dropoff order bulky shopee ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const address = 'Jln. Rabbit 12 No 22 Rt 11 Rw 12 Bandung Utara Bandung'
+    const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001', action:'Drop off' };
+    const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'Drop off' };
+    const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
+    const product4 = {order_id:'2716266', store_name :'avengers_store4', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds xl', variant_name:'WMPlus Orange', sku:'SUM-DRS-000003', action:'' };
+    
+    // SAAS-1755
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Check all order using choose all checkbox and valdiate bulk action bar
+    await myOrderPage.validateBulkActionBarAfterSelectAllOrder();
+    // Select bulk dropoff action
+    await myOrderPage.selectAvailableBulkPickupAction();
+    // Validate popup product data contain for Shopee & Tokpoedia in the dropoff popup
+    await myOrderPage.verifyProducttDataInTheBulkPopup(product1, product2, product3, product4);
+    // Validate popup action contain for Shopee & Tokpoedia in the dropoff popup
+    await myOrderPage.verifyProductActionInTheDropoffBulkPopup(product1, product2, product3, product4);
+    await myOrderPage.verifyButtonInThePopup();
+});
+
+test.skip('User select all order from shopee that available to set dropoff courier and do set dropoff order bulky shopee ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'shopeeonly@mail.com', password:'Testingdev123!'};
+    const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001', action:'' };
+    const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'' };
+    const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
+    const product4 = {order_id:'2716266', store_name :'avengers_store4', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds xl', variant_name:'WMPlus Orange', sku:'SUM-DRS-000003', action:'' };
+    
+    // SAAS-1755
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Check all order using choose all checkbox and valdiate bulk action bar
+    await myOrderPage.validateBulkActionBarAfterSelectAllOrder();
+    // Select bulk dropoff action
+    await myOrderPage.selectAvailableBulkPickupAction();
+    // Validate popup product data contain for Shopee & Tokpoedia in the dropoff popup
+    await myOrderPage.verifyProducttDataInTheBulkPopup(product1, product2, product3, product4);
+    // Validate popup action contain for Shopee & Tokpoedia in the dropoff popup
+    await myOrderPage.verifyProductActionInTheDropoffBulkPopup(product1, product2, product3, product4);
+    await myOrderPage.verifyButtonInThePopup();
+});
+
+test.skip('User select all order from tokopedia that available to set dropoff courier and do set dropoff order bulky shopee ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'tokopediaonly@mail.com', password:'Testingdev123!'};
+    const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001', action:'' };
+    const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'' };
+    const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
+    const product4 = {order_id:'2716266', store_name :'avengers_store4', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds xl', variant_name:'WMPlus Orange', sku:'SUM-DRS-000003', action:'' };
+    
+    // SAAS-1755
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Check all order using choose all checkbox and valdiate bulk action bar
+    await myOrderPage.validateBulkActionBarAfterSelectAllOrder();
+    // Select bulk dropoff action
+    await myOrderPage.selectAvailableBulkPickupAction();
+    // Validate popup product data contain for Shopee & Tokpoedia in the dropoff popup
+    await myOrderPage.verifyProducttDataInTheBulkPopup(product1, product2, product3, product4);
+    // Validate popup action contain for Shopee & Tokpoedia in the dropoff popup
+    await myOrderPage.verifyProductActionInTheDropoffBulkPopup(product1, product2, product3, product4);
+    await myOrderPage.verifyButtonInThePopup();
+});
+
+test.skip('User select all order from shopee and tokopedia that available to bulky cancel order ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001', action:'' };
+    const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'' };
+    const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
+    const product4 = {order_id:'2716266', store_name :'avengers_store4', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds xl', variant_name:'WMPlus Orange', sku:'SUM-DRS-000003', action:'' };
+    
+    // SAAS-1756
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Check all order using choose all checkbox and valdiate bulk action bar
+    await myOrderPage.validateBulkActionBarAfterSelectAllOrder();
+    // Select bulk dropoff action
+    await myOrderPage.selectAvailableBulkPickupAction();
+    // Validate popup product data contain for Shopee & Tokpoedia in the dropoff popup
+    await myOrderPage.verifyProducttDataInTheBulkPopup(product1, product2, product3, product4);
+    // Validate cancel option out of range
+    await myOrderPage.verifyCancelBasedOnReason('Area di Luar jangkauan');
+    await myOrderPage.verifyButtonInThePopup();
+    // Validate cancel cod not available
+    await myOrderPage.verifyCancelBasedOnReason('COD Tidak Tersedia');
+    await myOrderPage.verifyButtonInThePopup();
+    // Validate cancel request from buyer
+    await myOrderPage.verifyCancelBasedOnReason('Pembeli Mengajukan Pembatalan');
+    await myOrderPage.verifyButtonInThePopup();
+    // Validate cancel due to empty stock
+    await myOrderPage.verifyCancelBasedOnReason('Stok Habis (Semua stok akan dianggap habis di dalam order)');
+    await myOrderPage.verifyButtonInThePopup();
+});
+
+test.skip('User hover the order creation time and see the exact date time of order created ( tags: @melaka-my-order )', async ({page})=>
+{
+    const creation_order_time = '23 Jan 2023'
+    // SAAS-1654
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Check all order using choose all checkbox and valdiate bulk action bar
+    await myOrderPage.hoverOrderCreationAndSeeExactDateTime(creation_order_time);
 });
