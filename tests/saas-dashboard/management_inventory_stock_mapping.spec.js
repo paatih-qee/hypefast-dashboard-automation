@@ -48,6 +48,7 @@ test('Verified User click stock mapping on channel allocation and validate back 
 {
     const product1 = { product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = { product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product3 = { product_name:'Auto', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-453
     // Go to login page from landing page
@@ -64,8 +65,9 @@ test('Verified User click stock mapping on channel allocation and validate back 
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // validate it redirect to stock mapping page
     await managementInventoryStockMapping.validateStockAllocationAndMappingPaging();
-    await managementInventoryStockMapping.validateStockMappingSearchProduct(product1, product2); 
     await managementInventoryStockMapping.stockMappingValidateSearchFailed();
+    await managementInventoryStockMapping.validateStockMappingSearchProduct(product1, product2);
+    await managementInventoryStockMapping.validateStockMappingSimilarProduct(product3);
     // click back
     // await managementInventoryStockMapping.stockMappingClickBack(); //not implemented yet
     // validate it redirect stock allocation page

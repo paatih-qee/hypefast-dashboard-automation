@@ -10,6 +10,7 @@ constructor(page) {
     this.error_stock_snackbar_title = '[data-testid="inventory-stock-mapping__text__error-stock-title"]';
     this.error_stock_snackbar_content = '[data-testid="inventory-stock-mapping__text__error-stock-content"]';
     this.error_stock_snackbar_stock_in = '[data-testid="inventory-stock-mapping__text__error-stock-stock-in"]';
+    this.error_stock_snackbar_unexpected = '//*[contains(text(),"Sebuah kesalahan telah terjadi")]';
     // stock mapping information
     this.stock_mapping_information = '[data-testid="inventory-stock-mapping__text__information-stock"]';
     this.active_channel_title = '[data-testid="inventory-stock-mapping__text__active-channel-title"]';
@@ -80,6 +81,7 @@ constructor(page) {
     this.previous_arrow = '[data-testid="inventory-stock-mapping__icon__arrow__previous"]';
     this.next_arrow = '[data-testid="inventory-stock-mapping__icon__arrow__next"]';
     this.stock_mapping_page = '[data-testid="inventory-stock-mapping__icon__index"]';
+    this.last_page = '//*[@data-testid="inventory-stock-mapping__icon__arrow__next"]/preceding-sibling::*[1]';
     // search not found
     this.search_not_found = '[data-testid="inventory-stock-mapping__text__search-not-found"]';
 }
@@ -119,6 +121,25 @@ async validateStockMappingSearchProduct(...product){
         await expect(this.page.locator(this.previous_arrow)).toBeDisabled();
         await this.page.fill(this.keyword_search_field,'');
         await this.page.keyboard.press('Enter');
+    }
+}
+
+async validateStockMappingSimilarProduct(...product) {
+    await this.validateStockMappingInitialStaticText();
+    for (let x = 0; x < product.length; x++) {
+        await this.page.fill(this.keyword_search_field, await product[x].product_name);
+        await this.page.keyboard.press('Enter');
+        await expect(this.page.locator(this.product_list_product_name).nth(0)).toContainText(await product[x].product_name, {timeout:10000});
+
+        product[x].product_sku = await this.page.textContent(this.product_list_product_sku);
+        // await expect(this.page.locator(this.product_list_offline_channel_column_title)).toHaveText("Toko Offline"); // defect saas-3298
+        await expect(this.page.locator(this.product_list_tokopedia_channel_column_title)).toHaveText("Tokopedia");
+        await expect(this.page.locator(this.product_list_shopee_channel_column_title)).toHaveText("Shopee");
+
+        // Validation do search result, click last page then shouldn't show broken web (Sebuah kesalahan telah terjadi)
+        // Handle Defect SAAS-3303
+        await this.page.locator(this.last_page).click();
+        await expect(this.page.locator(this.error_stock_snackbar_unexpected)).not.toBeVisible();
     }
 }
 
