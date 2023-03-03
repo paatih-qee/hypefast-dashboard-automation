@@ -349,6 +349,7 @@ async validateTooltipAdditionalInfo(newTab = 'No New Tab'){
 async validateTNCPopup(newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     const title = 'Syarat dan Ketentuan';
+    const url = this.env == 'STAGING' ? 'https://staging.hypefast.id' : 'https://melaka.app';
 
     await expect(this.page.locator(this.selling_idea_tnc_popup_title )).toHaveText(title);
     await expect(this.page.locator(this.selling_idea_tnc_popup_content).nth(0)).toHaveText('Saya telah membaca dan sepakat untuk terikat dengan');
@@ -356,8 +357,8 @@ async validateTNCPopup(newTab = 'No New Tab'){
     await expect(this.page.locator(this.selling_idea_tnc_popup_content).nth(2)).toHaveText('melaka.app');
     await expect(this.page.locator(this.selling_idea_tnc_popup_link).nth(0)).toHaveText('Syarat & Ketentuan');
     await expect(this.page.locator(this.selling_idea_tnc_popup_link).nth(1)).toHaveText('Kebijakan Privasi');
-    await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(0)).toHaveAttribute('href','https://staging.hypefast.id/term-condition');
-    await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(1)).toHaveAttribute('href','https://staging.hypefast.id/privacy-policy');
+    await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(0)).toHaveAttribute('href',`${url}/term-condition`);
+    await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(1)).toHaveAttribute('href',`${url}/privacy-policy`);
     await expect(this.page.locator(this.selling_idea_tnc_popup_button)).toBeEnabled();
 }
 

@@ -110,7 +110,7 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     await sellingIdeaPage.inputAdditionalInfo(inquiry_10, newTab);
     await sellingIdeaPage.inputAdditionalInfo(inquiry_241, newTab);
     await sellingIdeaPage.inputAdditionalInfo(inquiry_240, newTab);
-    await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry(account.email, topic3, '4', newTab);
+    await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry(email, topic3, '4', newTab);
     await sellingIdeaPage.changeTone('Berani', newTab);
     await sellingIdeaPage.validateToneSelected('Berani', 'enabled', newTab);
     await sellingIdeaPage.validateChangeTopicLink('enabled', newTab);
