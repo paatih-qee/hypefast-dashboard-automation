@@ -173,7 +173,7 @@ steps:
         - playwright-report/**
         - test-results/**
   # SAAS / Melaka Production
-  - step: &e2e-production-dashboard
+  - step: &e2e-production-dashboard-user-onb
       name: 'Production E2E Test Melaka Dashboard - User Onboarding'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
@@ -181,7 +181,31 @@ steps:
         - node
       script:
         - ENV="PRODUCTION"
-        - npx playwright test --grep @melaka-production --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-onb-production --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-production-dashboard-promotion
+      name: 'Production E2E Test Melaka Dashboard - Promotion'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @melaka-promotion-production --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-production-dashboard-others-parallel
+      name: 'Production E2E Test Melaka Dashboard - Others - Paralel'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @melaka-parallel-production --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -820,7 +844,9 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *e2e-production-landing
-        - step: *e2e-production-dashboard
+        - step: *e2e-production-dashboard-user-onb
+        - step: *e2e-production-dashboard-promotion
+        - step: *e2e-production-dashboard-others-parallel
     melaka-nightly-test-automation-test-non-promotion:
       - step: *install-dependencies
       - parallel:
