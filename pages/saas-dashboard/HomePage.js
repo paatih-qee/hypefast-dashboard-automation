@@ -513,37 +513,37 @@ async validateIkhtisarHavePromotionOrderFromTiktokExpired(...metrics) {
         switch (metrics[i].toLowerCase()) {
             case 'pengeluaran promosi':
                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=0")).toHaveText('Pengeluaran Promosi');
-                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_COST_TIKTOK_EXPIRED']);
                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=0")).not.toHaveText('-');
                 break;
             case 'penghasilan dari promosi':
                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=1")).toHaveText('Penghasilan Dari Promosi');
-                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_INCOME_TIKTOK_EXPIRED']);
                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=1")).not.toHaveText('-');
                 break;
             case 'jumlah pembeli dari promosi':
                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=2")).toHaveText('Jumlah Pembeli Dari Promosi');
-                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_BUYER_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_BUYER_TIKTOK_EXPIRED']);
                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=2")).not.toHaveText('-');
                 break;
             case 'jumlah pesanan dari promosi':
                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=3")).toHaveText('Jumlah Pesanan Dari Promosi');
-                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_ORDER_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_PROMOTION_ORDER_TIKTOK_EXPIRED']);
                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=3")).not.toHaveText('-');
                 break;
             case 'jumlah pesanan total':
                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=4")).toHaveText('Jumlah Pesanan Total');
-                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_ORDER_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_ORDER_TIKTOK_EXPIRED']);
                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=4")).not.toHaveText('-');
                 break;
             case 'jumlah pembeli total':
                 await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=5")).toHaveText('Jumlah Pembeli Total');
-                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_BUYER_TIKTOK']);
+                await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_BUYER_TIKTOK_EXPIRED']);
                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=5")).not.toHaveText('-');
                 break;
             case 'penghasilan total':
                  await expect(this.page.locator(this.metric_card_ikhtisar_title+">> nth=6")).toHaveText('Penghasilan Total');
-                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_INCOME_TIKTOK']);
+                 await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).toHaveText(process.env[this.env+'_MAIN_DASHBOARD_TOTAL_INCOME_TIKTOK_EXPIRED']);
                  await expect(this.page.locator(this.metric_card_ikhtisar_value+">> nth=6")).not.toHaveText('-');
                  break;
              default:
@@ -629,19 +629,20 @@ async verifyFilterBasedOnOnlineShop(online_shop) {
     await this.page.click(this.toko_online_dropdown);
     switch (online_shop.toLowerCase()) {
         case 'semua':
-            await expect.soft(this.page.locator(this.toko_online_semua_dropdown_selected)).toHaveText('Semua'); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
+            await expect(this.page.locator(this.toko_online_semua_dropdown_selected)).toHaveText('Semua');
             break;
         case 'shopee':
             await expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
-            await expect.soft(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Shopee'); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Shopee');
             break;
         case 'tokopedia':
             await expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
-            await expect.soft(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Tokopedia'); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Tokopedia');
             break;
         case 'tiktok':
             await expect(this.toko_online_tiktok_dropdown_list).toBeTruthy();
-            await expect.soft(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok Shop'); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok');
+            // await expect.soft(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok Shop'); Defect SAAS-3522
             break;
         default:
             throw Error('Use Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');

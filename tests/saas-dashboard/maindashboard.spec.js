@@ -292,7 +292,7 @@ test('Filter main dashboard by diskon promotion type, tiktok case ( tags: @melak
     await homePage.verifyDefaultGrafikMainDashboard();
 });
 
-test.skip('Verify value of metrics with expired connected Tiktok that has order data ( tags: @melaka-jobs)', async ({page})=>
+test('Verify value of metrics with expired connected Tiktok that has order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
 
@@ -311,7 +311,7 @@ test.skip('Verify value of metrics with expired connected Tiktok that has order 
     await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();
     // Filter date that has promotion order
-    await homePage.inputStartEndDateHaveOrder();
+    await homePage.inputStartEndDateHaveOrderNotEnv('2023-02-10T00:00','2023-02-24T00:00');
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
@@ -421,7 +421,7 @@ test('Filter main dashboard by date ( tags: @melaka-main-dashboard @melaka-paral
     // Verify filter range date more than 90 day is disable date
 });*/
 
-test('[Defect SAAS-3151] Reset filter ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Reset filter ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'verified@mail.com', password:'Testingdev123!'};
 
@@ -436,7 +436,7 @@ test('[Defect SAAS-3151] Reset filter ( tags: @melaka-main-dashboard @melaka-par
     // Reset filter
     await homePage.resetFilter();
     // Verify default filter after click reset button
-    await homePage.verifyDefaultFilterMainDashboard(); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
+    await homePage.verifyDefaultFilterMainDashboard();
 });
 
 /*test.skip('Delete marketplace connection and verify the data on grafik & ikhtisar ( tags: @melaka-main-dashboard @melaka-parallel)', async ({page})=>
@@ -500,7 +500,7 @@ test('Verify value of metrics with connect marketplace that has no order transac
     await homePage.verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace();
 });
 
-test('[Defect SAAS-3151] Verify value of metrics with connect all marketplaces Tokopedia Shopee Tiktok that has transaction order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Verify value of metrics with connect all marketplaces Tokopedia Shopee Tiktok that has transaction order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -529,7 +529,7 @@ test('[Defect SAAS-3151] Verify value of metrics with connect all marketplaces T
     // Validate shopee connected marketplace
     await homePage.verifyFilterBasedOnOnlineShop('Tiktok');
     // Reset filter
-    await homePage.resetFilter(); // Defect https://hypefast-it.atlassian.net/browse/SAAS-3151
+    await homePage.resetFilter();
     // Filter based on semua online shop
     await homePage.filterBasedOnOnlineShop('Semua');
     // Click apply button
