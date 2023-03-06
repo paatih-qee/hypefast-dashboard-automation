@@ -39,8 +39,8 @@ test('Verified user add stock in validate stock in form page( tags: @melaka-prod
 
 test('Verified user fill stock in form for pembelian only for Tokopedia and complete the stock in( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>
 {
-    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'only product tokped 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'only product tokped 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-193 saas-2292
     // Go to login page from landing page
@@ -60,8 +60,8 @@ test('Verified user fill stock in form for pembelian only for Tokopedia and comp
 
 test('Verified user fill stock in form for pembelian only for Shopee and complete the stock in( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>
 {
-    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'only product shopee 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-193 saas-2292
     // Go to login page from landing page
@@ -102,8 +102,8 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
 
 test('Verified user fill stock in form for pembelian only for All channel and complete the stock in( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel )', async ({page})=>
 {
-    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-193 saas-2289 saas-2292
     // Go to login page from landing page
@@ -121,11 +121,13 @@ test('Verified user fill stock in form for pembelian only for All channel and co
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Verified user fill stock in form for pembelian using product with variant only for Tokopedia & validate the result to the MP( tags: @melaka-product-list )', async ({page})=>
+test('Verified user fill stock in form for pembelian using product with variant only for Tokopedia & validate the result to the MP( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial)', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
-    const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant3 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'20000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant4 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'15000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     
     // saas-193 saas-2292
     // Go to login page from landing page
@@ -139,15 +141,17 @@ test('Verified user fill stock in form for pembelian using product with variant 
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input for tokopedia product with variant 
-    await managementInventoryStockInPage.stockInProductWithVariantTokopedia(...product)
+    await managementInventoryStockInPage.stockInProductWithVariantTokopedia(product, product_variant1, product_variant2, product_variant3, product_variant4);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Verified user fill stock in form for pembelian using product with variant only for Shopee & validate the result to the MP ( tags: @melaka-product-list )', async ({page})=>
+test('Verified user fill stock in form for pembelian using product with variant only for Shopee & validate the result to the MP ( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
-    const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant3 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'20000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant4 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'15000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
 
     // saas-193 saas-2292
     // Go to login page from landing page
@@ -161,7 +165,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input for shopee product with variant 
-    await managementInventoryStockInPage.stockInProductWithVariantShopee(...product)
+    await managementInventoryStockInPage.stockInProductWithVariantShopee(product, product_variant1, product_variant2, product_variant3, product_variant4)
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
@@ -187,11 +191,13 @@ test('Verified user fill stock in form for pembelian using product with variant 
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Verified user fill stock in form for pembelian using product with variant for all active channel & validate the result to the MP ( tags: @melaka-product-list )', async ({page})=>
+test('Verified user fill stock in form for pembelian using product with variant for all active channel & validate the result to the MP ( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
-    const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
-    const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant3 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'20000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant4 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'15000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
 
     // saas-193 saas-2292
     // Go to login page from landing page
@@ -205,11 +211,11 @@ test('Verified user fill stock in form for pembelian using product with variant 
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input for all active channel product with variant 
-    await managementInventoryStockInPage.stockInProductWithVariantAllChannel(...product)
+    await managementInventoryStockInPage.stockInProductWithVariantAllChannel(product, product_variant1, product_variant2, product_variant3, product_variant4);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Verified User select product for Pembelian ( tags: @melaka-product-list )', async ({page})=>
+test('Verified User select product for Pembelian ( tags: @melaka-product-list @melaka-regression-basic-stock-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}

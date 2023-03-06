@@ -100,7 +100,6 @@ constructor(page) {
     this.bulk_update_stock_popup_title = '[data-testid="popup-bulk-update-stock__text__title"]';
     this.bulk_update_stock_popup_close = '[data-testid="popup-bulk-update-stock__icon__close"]';
     this.bulk_update_stock_popup_stock_field = '[data-testid="popup-bulk-update-stock__field__stock"]';
-    //this.bulk_update_stock_popup_stock_field = '[name="stock"]';
     this.bulk_update_stock_popup_cancel = '[data-testid="popup-bulk-update-stock__button__cancel"]';
     this.bulk_update_stock_popup_save = '[data-testid="popup-bulk-update-stock__button__delete"]';
     // bulk update snackbar
@@ -270,7 +269,7 @@ async singleUpdateStockIn(...product){
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
         await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
         await this.page.fill(this.product_list_total_stock_in, '2');
-        await this.page.fill(this.product_list_modal_price, '100000');
+        await this.page.fill(this.product_list_modal_price, '10000');
         const product_total_modal_price = await this.page.textContent(this.product_list_total_modal_price);
         product[x].product_total_modal_price = product_total_modal_price.replace("Rp",'');
         await this.page.fill(this.keyword_search_field,'');
@@ -622,7 +621,7 @@ async stockInChannelTokopedia(...product){
     await expect(this.page.locator(this.target_channel_list_tokopedia).isChecked()).toBeTruthy();
     await this.selectAndAddProductFromPopup(...product);
     await this.singleUpdateStockIn(...product);
-    //await this.saveStockIn(); 
+    await this.saveStockIn(); 
 }
 
 async stockInChannelShopee(...product){
@@ -649,22 +648,22 @@ async stockInChannelAllChannel(...product){
     await this.page.fill(this.activity_date_value, await this.setDateAndTimeNew(0, -1));
     await this.selectAndAddProductFromPopup(...product);
     await this.singleUpdateStockIn(...product);
-    // await this.saveStockIn(); // not implemented yet SAAS-2292
+    await this.saveStockIn(); 
 }
 
-async stockInProductWithVariantTokopedia(...product){
+async stockInProductWithVariantTokopedia(product, product_variant1, product_variant2, product_variant3, product_variant4){
     await this.stockInSelectPembelian();
     // select channel tokopedia
-    await this.selectAndAddProductWithVariantFromPopup(...product);
-    await this.singleUpdateProductWithVariantStockIn(...product);
+    await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    await this.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2, product_variant3, product_variant4);
     await this.saveStockIn();
 }
 
-async stockInProductWithVariantShopee(...product){
+async stockInProductWithVariantShopee(product, product_variant1, product_variant2, product_variant3, product_variant4){
     await this.stockInSelectPembelian();
     // select channel shopee
-    await this.selectAndAddProductWithVariantFromPopup(...product);
-    await this.singleUpdateProductWithVariantStockIn(...product);
+    await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    await this.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2, product_variant3, product_variant4);
     await this.saveStockIn();
 }
 
@@ -676,11 +675,11 @@ async stockInProductWithVariantTiktok(...product){
     await this.saveStockIn();
 }
 
-async stockInProductWithVariantAllChannel(...product){
+async stockInProductWithVariantAllChannel(product, product_variant1, product_variant2 , product_variant3, product_variant4){
     await this.stockInSelectPembelian();
     // select channel all active channel
-    await this.selectAndAddProductWithVariantFromPopup(...product);
-    await this.singleUpdateProductWithVariantStockIn(...product);
+    await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2 , product_variant3, product_variant4);
+    await this.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2 , product_variant3, product_variant4);
     await this.saveStockIn();
 }
 

@@ -136,13 +136,13 @@ test('Verified User change and save Tiktok channel allocation( tags: @melaka-pro
     // User validate change channel allocation stock
     await managementInventoryChannelAndStockAllocationPage.validateChangeTiktokStockAllocation(stock_allocation);
     // validate snack bar success in product list page
-    await managementInventoryProductListPage.stockAllocationChanngeSuccess();
+    // await managementInventoryProductListPage.stockAllocationChanngeSuccess(); // its not implemented yet on basic stock R1
     // access to setting page
-    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // await managementInventoryProductListPage.productListClickChannelAndStock();
     // validate stock changes and change it back to initial state 
-    await managementInventoryChannelAndStockAllocationPage.validateTiktokAllocationAndChangesItBack(stock_allocation);
+    // await managementInventoryChannelAndStockAllocationPage.validateTiktokAllocationAndChangesItBack(stock_allocation);
     // validate snack bar success in product list page
-    await managementInventoryProductListPage.stockAllocationChanngeSuccess();
+    // await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
 
 test('Verified User changes and save All active channel allocation( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial))', async ({page})=>

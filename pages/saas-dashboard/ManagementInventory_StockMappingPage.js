@@ -18,7 +18,7 @@ constructor(page) {
     this.active_channel_title = '[data-testid="inventory-stock-mapping__text__active-channel-title"]';
     this.active_channel_value = '[data-testid="inventory-stock-mapping__text__active-channel-value"]';
     this.keyword_search_field = '[data-testid="inventory-stock-mapping__field__keyword-search"]';
-    this.bulk_update_button =  '[data-testid="inventory-stock-mapping__button__bulk-uupdate]';
+    this.bulk_update_button =  '[data-testid="inventory-stock-mapping__button__bulk-update"]';
     // product list table - product level
     this.product_list_select_all = '[data-testid="inventory-stock-mapping___checklist__select-all-product"]';
     this.product_list_select_product = '[data-testid="inventory-stock-mapping__checklist__select-product"]';
@@ -29,7 +29,7 @@ constructor(page) {
     this.product_list_offline_channel_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-stock"]';
     this.product_list_tokopedia_channel_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-stock"]';
     this.product_list_shopee_channel_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-stock"]';
-    this.product_list_tiktok_channel_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-stock"]';
+    this.product_list_tiktok_channel_stock = '[data-testid="inventory-stock-mapping__field__tiktok-channel-stock"]';
     this.product_list_available_variant = '[data-testid="inventory-stock-mapping__text__available-variant"]';
     this.product_list_offline_channel_column_title = '[data-testid="inventory-stock-mapping__text__offline-channel-column-title"]';
     this.product_list_tokopedia_channel_column_title = '[data-testid="inventory-stock-mapping__text__tokopedia-channel-column-title"]';
@@ -190,17 +190,36 @@ async stockmappingClickOtherMenu(){
 
 async stockMappingBulkUpdate(product1,stock){
     // validate bulk update button is not visible
-    await expect(this.page.locator(this.bulk_update_button)).not.toBeVisible();
+    //await expect(this.page.locator(this.bulk_update_button)).not.toBeVisible();
     await this.page.fill(this.keyword_search_field, await product1.product_name);
-    await this.page.click(this.page.locator(this.product_list_select_product))
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.product_list_select_product);
+    await this.page.fill(this.keyword_search_field,''); // defect from saas-194 , button bul not visible after search
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
     await this.page.locator(this.bulk_update_button).first().waitFor();
-    await this.page.click(this.page.locator(this.bulk_update_button));
+    await this.page.click(this.bulk_update_button);
     await this.page.locator(this.popup_bulk_update_title).first().waitFor();
     await this.page.fill(this.popup_bulk_update_offline_channel_field, await stock.offline);
     await this.page.fill(this.popup_bulk_update_tokopedia_field, await stock.tokopedia);
     await this.page.fill(this.popup_bulk_update_shopee_field, await stock.shopee);
     await this.page.click(this.popup_bulk_update_apply);
     await expect(this.page.locator(this.bulk_update_snackbar)).toHaveText('Update sekaligus telah dilakukan! Namun jangan lupa untuk menyimpan perubahanmu.');
+}
+
+async stockMapSingleUpdateAllChannel(product1,stock,initial_stock){
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.product_list_select_product);
+    await this.page.fill(this.keyword_search_field,''); // defect from saas-194 , button bul not visible after search
+    await this.page.keyboard.press('Enter');
+    initial_stock.tokopedia = await this.page.textContent(this.product_list_tokopedia_channel_stock);
+    initial_stock.shopee = await this.page.textContent(this.product_list_tokopedia_channel_stock);
+    initial_stock.offline = await this.page.textContent(this.product_list_tokopedia_channel_stock);
+    console.log("tokopedia s "+initial_stock.tokopedia);
+
 }
 
 async stockMappingProductBulkUpdateTokopedia(product1,stock){

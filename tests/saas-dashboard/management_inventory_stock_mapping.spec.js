@@ -76,8 +76,8 @@ test('Verified User click stock mapping on channel allocation and validate back 
 
 test('Verified User upload product stock to all channels use update sekaligus( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const stock ={ offline:'50', tokopedia:'50', shopee:'50' }
+    const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const stock ={ offline:'2', tokopedia:'2', shopee:'2' }
 
     // saas-194
     // Go to login page from landing page
@@ -89,7 +89,11 @@ test('Verified User upload product stock to all channels use update sekaligus( t
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // Search selected product and click stock mapping
-    await managementInventoryProductListPage.searchProductAndClickStockMapping(product1);
+    // await managementInventoryProductListPage.searchProductAndClickStockMapping(product1); // search is not implemented yet
+    // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // click stock mapping button
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // user bulk update all product
     await managementInventoryStockMapping.stockMappingProductBulkUpdate(product1, stock);
 });
@@ -180,8 +184,9 @@ test('Verified User upload product stock to tiktok use update sekaligus( tags: @
 
 test('Verified User upload product stock to all channel use update one by one( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const stock ={ offline:'50', tokopedia:'50', shopee:'50'}
+    const product1 = { product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const stock ={ offline:'2', tokopedia:'2', shopee:'2'}
+    const iniatial_stock = { offline:'', tokopedia:'', shopee:''}
 
     // saas-194
     // Go to login page from landing page
@@ -193,13 +198,18 @@ test('Verified User upload product stock to all channel use update one by one( t
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // Search selected product and click stock mapping
-    await managementInventoryProductListPage.searchProductAndClickStockMapping(product1);
-    // validate upload stock using one by one
+    // await managementInventoryProductListPage.searchProductAndClickStockMapping(product1); // search is not implemented yet
+    // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // click stock mapping button
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
+    // search the product
+    await managementInventoryStockMapping.stockMapSingleUpdateAllChannel(product1, stock, iniatial_stock);
 });
 
 test('Verified User upload product stock cancelled and User upload product stock click other menu( tags: @melaka-product-list )', async ({page})=>
 {
-    const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = { product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-194
     // Go to login page from landing page
@@ -211,7 +221,11 @@ test('Verified User upload product stock cancelled and User upload product stock
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // Search selected product and click stock mapping
-    await managementInventoryProductListPage.searchProductAndClickStockMapping(product1);
+    //await managementInventoryProductListPage.searchProductAndClickStockMapping(product1); // search is not implemented yet
+    // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // click stock mapping button
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // validate click cancel
     await managementInventoryStockMapping.stockMappingCancel(product1);
     // Search selected product and click stock mapping

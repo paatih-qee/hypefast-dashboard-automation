@@ -109,7 +109,7 @@ async validateInitialStateStock(stock_allocation){
     await expect(this.page.locator(this.tokopedia_channel_allocation)).toHaveValue(await stock_allocation.initial_stock);
     await expect(this.page.locator(this.offline_channel_allocation)).toHaveValue(await stock_allocation.initial_stock);
     await expect(this.page.locator(this.shopee_channel_allocation)).toHaveValue(await stock_allocation.initial_stock);
-    await expect(this.page.locator(this.tiktok_channel_allocation)).toHaveValue(await stock_allocation.initial_stock);
+    await expect(this.page.locator(this.tiktok_channel_allocation)).toHaveValue("Akan Datang");
 }
 
 async changeOfflineChannelAllocation(stock_allocation){
@@ -132,7 +132,7 @@ async changeShopeeAllocation(stock_allocation){
 
 async changeTiktokAllocation(stock_allocation){
     await this.page.locator(this.tiktok_channel_allocation).first().waitFor();
-    await this.page.fill(this.tiktok_channel_allocation, await stock_allocation.tiktok_stock);
+    await expect(this.page.locator(this.tiktok_channel_allocation)).toHaveValue("Akan Datang");
     await this.page.fill(this.offline_channel_allocation, await stock_allocation.initial_stock);
 }
 
@@ -141,7 +141,6 @@ async changeAllChannelAllocation(stock_allocation){
     await this.page.fill(this.tokopedia_channel_allocation, await stock_allocation.tokopedia_stock);
     await this.page.fill(this.shopee_channel_allocation, await stock_allocation.shopee_stock);
     await this.page.fill(this.offline_channel_allocation, await stock_allocation.offline_stock);
-    await this.page.fill(this.tiktok_channel_allocation, await stock_allocation.tiktok_stock);
 }
 
 async validateOfflineChannelAllocationChanges(stock_allocation){
@@ -161,7 +160,7 @@ async validateShopeeAllocationChanges(stock_allocation){
 
 async validateTiktokAllocationChanges(stock_allocation){
     await this.page.locator(this.tiktok_channel_allocation).first().waitFor();
-    await expect(this.page.locator(this.tiktok_channel_allocation)).toHaveValue(await stock_allocation.tiktok_stock);
+    await expect(this.page.locator(this.tiktok_channel_allocation)).toHaveValue("Akan Datang");
 }
 
 async changeAllChannelAllocationToInitialState(stock_allocation){
@@ -169,7 +168,6 @@ async changeAllChannelAllocationToInitialState(stock_allocation){
     await this.page.fill(this.shopee_channel_allocation, await stock_allocation.initial_stock);
     await this.page.fill(this.offline_channel_allocation, await stock_allocation.initial_stock);
     await this.page.fill(this.tokopedia_channel_allocation, await stock_allocation.initial_stock);
-    await this.page.fill(this.tiktok_channel_allocation, await stock_allocation.initial_stock);
     await this.page.keyboard.press('Tab');
 }
 
@@ -218,7 +216,6 @@ async validateChangeShopeeStockAllocation(stock_allocation){
 async validateChangeTiktokStockAllocation(stock_allocation){
     await this.validateInitialStateStock(stock_allocation);
     await this.changeTiktokAllocation(stock_allocation);
-    await this.channelAndAllocationClickSave();
 }
 
 async validateChangeAllStockAllocation(stock_allocation){
