@@ -10,7 +10,9 @@ constructor(page) {
     this.error_stock_snackbar_title = '[data-testid="inventory-stock-mapping__text__error-stock-title"]';
     this.error_stock_snackbar_content = '[data-testid="inventory-stock-mapping__text__error-stock-content"]';
     this.error_stock_snackbar_stock_in = '[data-testid="inventory-stock-mapping__text__error-stock-stock-in"]';
-    this.error_stock_snackbar_unexpected = '//*[contains(text(),"Sebuah kesalahan telah terjadi")]';
+    // error stock notif bar
+    this.error_stock_notif_unexpected = '//*[contains(text(),"Sebuah kesalahan telah terjadi")]';
+    this.error_stock_notif_problem_stock_title = '//*[@data-testid and contains(text(),"Wah, ada stok yang bermasalah")]';
     // stock mapping information
     this.stock_mapping_information = '[data-testid="inventory-stock-mapping__text__information-stock"]';
     this.active_channel_title = '[data-testid="inventory-stock-mapping__text__active-channel-title"]';
@@ -139,7 +141,7 @@ async validateStockMappingSimilarProduct(...product) {
         // Validation do search result, click last page then shouldn't show broken web (Sebuah kesalahan telah terjadi)
         // Handle Defect SAAS-3303
         await this.page.locator(this.last_page).click();
-        await expect(this.page.locator(this.error_stock_snackbar_unexpected)).not.toBeVisible();
+        await expect(this.page.locator(this.error_stock_notif_unexpected)).not.toBeVisible();
     }
 }
 
@@ -361,6 +363,14 @@ async validateStockAllocationAndMappingPaging(){
     await this.page.click(this.stock_mapping_page+">> nth=0");
     await expect(this.page.locator(this.previous_arrow)).toBeDisabled();
     await expect(this.page.locator(this.next_arrow)).toBeEnabled();
+}
+
+async validateProblemStockNotif() {
+    // Validation do search result, click list problem stock button
+    // Then shouldn't show pop up bulk update (title of update stok sekaligus)
+    // Handle Defect SAAS-3388
+    await expect(this.page.locator(this.popup_bulk_update_title)).not.toBeVisible();
+    await expect(this.page.locator(this.error_stock_notif_problem_stock_title)).toBeVisible();
 }
     
 }

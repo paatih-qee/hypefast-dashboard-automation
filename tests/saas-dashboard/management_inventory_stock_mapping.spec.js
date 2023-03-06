@@ -264,6 +264,21 @@ test('Verified User upload stock mapping using stock more than melaka value usin
     // validate change stok using bulk update more than melaka value
 });
 
+test('Verified User gets the problematic stock ( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using Akun B
+    await loginPage.loginWithPromotionVoucherAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate problem stock notif
+    await managementInventoryProductListPage.productListClickProblemStockButton();
+    await managementInventoryStockMapping.validateProblemStockNotif();
+});
+
 test('Verified User validate only selected product that can be edited in stock mapping( tags: @melaka-product-list )', async ({page})=>
 {
     const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}

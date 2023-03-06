@@ -11,6 +11,8 @@ constructor(page) {
     this.no_connection_title = '[data-testid="inventory-product-list__text__no-connection__title"]';
     this.no_connection_subtitle = '[data-testid="inventory-product-list__text__no-connection__content"]';
     this.add_marketplace_connection = '[data-testid="inventory-product-list__text__add-marketplace-connection"]';
+    // error stock notif bar
+    this.product_list_problem_stock_button = '//*[@data-testid and contains(text(),"stok yang bermasalah")]/following::*[text()="LIHAT PEMETAAN STOK"]';
     // summary card section
     this.total_product_title = '[data-testid="inventory-product-list__text__total-product-title"]';
     this.total_product = '[data-testid="inventory-product-list__text__total-product-value"]';
@@ -204,6 +206,10 @@ async validateBackToProductPage(product){
     await this.validateTheProduct(product);
 }
 
+async productListClickProblemStockButton() {
+    await this.page.locator(this.product_list_problem_stock_button).click();
+}
+
 async productListClickChannelAndStock(){
     await this.page.locator(this.channel_stock_setting).first().waitFor();
     await this.page.click(this.channel_stock_setting);
@@ -237,6 +243,10 @@ async productListTiktokOnly(){
 async stockAllocationChanngeSuccess(){
     await expect(this.page.locator(this.stock_allocation_success_snackbar)).toHaveText('Berhasil update pengaturan channel!');
     await this.validateProductListPageStaticText();
+}
+
+async seeProblemStockMappingButton() {
+    await this.page.log(this.error_stock_snackbar_stock_mapping_button).click({timeout:10000});
 }
 
 }
