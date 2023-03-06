@@ -1,6 +1,8 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -14,7 +16,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-parallel @melaka-regression-selling-ideas-parallel @melaka-production)', async ({page})=>
+test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-production)', async ({page})=>
 {
     const inquiry_240 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan biru. Jika pembelian diatas 12 pcs mendapat harga grosir';
     const inquiry_241 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan hijau. Jika pembelian diatas 12 pcs mendapat harga grosir';
@@ -39,19 +41,17 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     await sellingIdeaPage.selectTopic(topic);
     await sellingIdeaPage.validateTopicSelected(topic, category);
     await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled');
-    await sellingIdeaPage.validateAdditionalInfoPlaceholder(topic);
     // https://hypefast-it.atlassian.net/browse/QB-1448
     await sellingIdeaPage.validateTooltipAdditionalInfo();
     await sellingIdeaPage.validateSearchIdeasButton(inquiry_0);
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_9);
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_10);
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_241);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_9);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_10);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_241);
     await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest', topic, '1');
     await sellingIdeaPage.changeTone('Cerdas');
     await sellingIdeaPage.validateToneSelected('Cerdas', 'enabled');
     await sellingIdeaPage.validateChangeTopicLink('enabled');
-    await sellingIdeaPage.validateAllPlaceholder();
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_240);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_240);
     await sellingIdeaPage.clickSearchIdea();
     // https://hypefast-it.atlassian.net/browse/QB-1435
     await sellingIdeaPage.validateTNCPopup();
@@ -59,7 +59,20 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     await sellingIdeaPage.openPolicyLink();
 });
 
-test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-parallel @melaka-regression-selling-ideas-parallel @melaka-production)', async ({page})=>
+test('Selling Idea placeholder validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-production)', async ({page})=>
+{
+    const topic = 'Inspirasi Caption & Hashtag Untuk Tiktok Video';
+    test.slow();
+    await landingPage.goToLandingpage();
+    // https://hypefast-it.atlassian.net/browse/QB-1393 https://hypefast-it.atlassian.net/browse/QB-1397
+    await landingPage.goToSellingIdeasPageFromHeader();
+    // https://hypefast-it.atlassian.net/browse/QB-1446
+    await sellingIdeaPage.validateShowingTopicPopup();
+    await sellingIdeaPage.selectTopic(topic);
+    await sellingIdeaPage.validateAllPlaceholder();
+});
+
+test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-production)', async ({page})=>
 {
     // https://hypefast-it.atlassian.net/browse/QB-1395 https://hypefast-it.atlassian.net/browse/QB-1398
     const inquiry_240 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan biru. Jika pembelian diatas 12 pcs mendapat harga grosir';
@@ -84,14 +97,12 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     await sellingIdeaPage.validateShowingTopicPopup();
     await sellingIdeaPage.selectTopic(topic);
     await sellingIdeaPage.validateTopicSelected(topic, category);
-    await sellingIdeaPage.validateAdditionalInfoPlaceholder(topic);
     await landingPage.goToHomePage();
     // https://hypefast-it.atlassian.net/browse/QB-1396
     await landingPage.goToSellingIdeasPageFromBanner();
     await sellingIdeaPage.validateShowingTopicPopup();
     await sellingIdeaPage.selectTopic(topic2);
     await sellingIdeaPage.validateTopicSelected(topic2, category2);
-    await sellingIdeaPage.validateAdditionalInfoPlaceholder(topic2);
     await landingPage.goToDashboardPage();
     // https://hypefast-it.atlassian.net/browse/QB-1445
     const newTab = await homePage.goToSellingIdeasMenu();
@@ -101,20 +112,34 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     await sellingIdeaPage.validateTopicSelected(topic3, category3, newTab);
     await sellingIdeaPage.validateChangeTopicLink('enabled', newTab);
     await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled', newTab);
-    // // https://hypefast-it.atlassian.net/browse/QB-1431
-    await sellingIdeaPage.validateAdditionalInfoPlaceholder(topic3, newTab);
     // // https://hypefast-it.atlassian.net/browse/QB-1449
     await sellingIdeaPage.validateTooltipAdditionalInfo(newTab);
     await sellingIdeaPage.validateSearchIdeasButton(inquiry_0, newTab);
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_9, newTab);
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_10, newTab);
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_241, newTab);
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_240, newTab);
+    await sellingIdeaPage.inputAdditionalInfo(topic3, inquiry_9, newTab);
+    await sellingIdeaPage.inputAdditionalInfo(topic3, inquiry_10, newTab);
+    await sellingIdeaPage.inputAdditionalInfo(topic3, inquiry_241, newTab);
+    await sellingIdeaPage.inputAdditionalInfo(topic3, inquiry_240, newTab);
     await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry(email, topic3, '4', newTab);
     await sellingIdeaPage.changeTone('Berani', newTab);
     await sellingIdeaPage.validateToneSelected('Berani', 'enabled', newTab);
     await sellingIdeaPage.validateChangeTopicLink('enabled', newTab);
-    await sellingIdeaPage.validateAllPlaceholder(newTab);
+});
+
+test('Selling Idea placeholder validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-production)', async ({page})=>
+{
+    const topic = 'Ide Konten Email Marketing Campaigns';
+    const email = process.env[env+'_SELLING_IDEA_USER_NAME'];
+    const password = process.env[env+'_SELLING_IDEA_PASSWORD'];
+    test.slow();
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.clickGoToLandingPage();
+    await landingPage.goToSellingIdeasPageFromHeader();
+    // https://hypefast-it.atlassian.net/browse/QB-1447
+    await sellingIdeaPage.validateShowingTopicPopup();
+    await sellingIdeaPage.selectTopic(topic);
+    await sellingIdeaPage.validateAllPlaceholder();
 });
 
 test('As a Guest User access Selling Idea from header and submit inquiry for the first time until result validation ( tags: @melaka-selling-idea )', async ({page})=>
@@ -129,9 +154,9 @@ test('As a Guest User access Selling Idea from header and submit inquiry for the
     await sellingIdeaPage.selectTopic(topic);
     await sellingIdeaPage.validateTopicSelected(topic, category);
     await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled');
-    await sellingIdeaPage.validateAdditionalInfoPlaceholder(topic);
+    await sellingIdeaPage.validateRandomPlaceholder(topic);
     await sellingIdeaPage.validateLoadingProcess('invisible');
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_240);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_240);
     await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest', topic, '1');
     await sellingIdeaPage.clickSearchIdea();
     await sellingIdeaPage.validateTNCPopup();
@@ -160,9 +185,9 @@ test('As a Logged-in User access Selling Idea from sidebar submit inquiry until 
     await sellingIdeaPage.selectTopic();
     await sellingIdeaPage.validateTopicSelected();
     await sellingIdeaPage.validateToneSelected();
-    await sellingIdeaPage.validateAdditionalInfoPlaceholder();
+    await sellingIdeaPage.validateRandomPlaceholder();
     await sellingIdeaPage.validateLoadingProcess('invisible');
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_240);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_240);
     await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry(topic)
     await sellingIdeaPage.clickSearchIdea();
     await sellingIdeaPage.validateLoadingProcess('visible');
@@ -177,7 +202,7 @@ test('As a Logged-in User access Selling Idea from sidebar submit inquiry until 
     await sellingIdeaPage.validateLoadingProcess('visible');
     await sellingIdeaPage.validateResultAfterSubmitInquiry(topic, '2');
     // https://hypefast-it.atlassian.net/browse/QB-1452
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_208);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_208);
     await sellingIdeaPage.validateLoadingProcess('visible');
     await sellingIdeaPage.validateResultAfterSubmitInquiry(topic, '3');
 });
@@ -196,9 +221,9 @@ test('As a Guest User access Selling Idea from banner and submit inquiry not for
     await sellingIdeaPage.selectTopic(topic);
     await sellingIdeaPage.validateTopicSelected(topic, category);
     await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled');
-    await sellingIdeaPage.validateAdditionalInfoPlaceholder(topic);
+    await sellingIdeaPage.validateRandomPlaceholder(topic);
     await sellingIdeaPage.validateLoadingProcess('invisible');
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_240);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_240);
     await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest', topic, '0');
     await sellingIdeaPage.clickSearchIdea();
     await sellingIdeaPage.validateTNCPopup();
@@ -223,9 +248,9 @@ test('As a Guest User access Selling Idea from header and submit inquiry not for
     await sellingIdeaPage.selectTopic(topic);
     await sellingIdeaPage.validateTopicSelected(topic, category);
     await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled');
-    await sellingIdeaPage.validateAdditionalInfoPlaceholder(topic);
+    await sellingIdeaPage.validateRandomPlaceholder(topic);
     await sellingIdeaPage.validateLoadingProcess('invisible');
-    await sellingIdeaPage.inputAdditionalInfo(inquiry_240);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_240);
     await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry(topic)
     await sellingIdeaPage.clickSearchIdea();
     // https://hypefast-it.atlassian.net/browse/QB-1439

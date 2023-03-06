@@ -20,21 +20,39 @@ const topicIndex = async ()  => {
 
 const placeholderIndex = async ()  => {
     var placeholderMapsIndex = new Map();
-    placeholderMapsIndex.set(1, 'Fashion pria untuk anak muda, range harga 300 ribuan, ngehits di tiktok');
-    placeholderMapsIndex.set(2, 'Baju pria murah dengan 3 pilihan warna bahan lembut dan awet');
-    placeholderMapsIndex.set(3, 'Baju pria murah dengan 3 pilihan warna bahan lembut dan awet');
-    placeholderMapsIndex.set(4, 'Baju pria murah dengan 3 pilihan warna bahan lembut dan awet');
-    placeholderMapsIndex.set(5, 'Baju pria murah dengan 3 pilihan warna bahan lembut dan awet');
-    placeholderMapsIndex.set(6, 'Baju pria murah dengan 3 pilihan warna bahan lembut dan awet');
-    placeholderMapsIndex.set(7, 'Baju pria murah dengan 3 pilihan warna bahan lembut dan awet');
-    placeholderMapsIndex.set(8, 'Menampilkan baju dengan merek xxx pria berbagai ukuran dengan 3 pilihan warna. Brand H&M');
-    placeholderMapsIndex.set(9, 'Menampilkan baju dengan merek xxx pria berbagai ukuran dengan 3 pilihan warna. Brand H&M');
-    placeholderMapsIndex.set(10, 'Menampilkan baju dengan merek xxx pria berbagai ukuran dengan 3 pilihan warna. Brand H&M');
-    placeholderMapsIndex.set(11, 'Baju pria murah dengan 3 pilihan warna bahan lembut dan awet');
-    placeholderMapsIndex.set(12, 'Baju pria murah dengan 3 pilihan warna bahan lembut dan awet');
-    placeholderMapsIndex.set(13, 'Baju pria murah dengan 3 pilihan warna bahan lembut dan awet');
-    placeholderMapsIndex.set(14, 'Baju pria murah 3 pilihan warna bahan lembut dan awet Merek h&m');
-    placeholderMapsIndex.set(15, 'Baju pria murah 3 pilihan warna bahan lembut dan awet Merek h&m');
+    var copywriting = ['Baju dengan merek Roughneck untuk pria atletis bergaya casual',
+    'Baju dengan merek Uniqlo untuk anak muda yang modis',
+    'Mainan Lego berbentuk Pesawat Luar Angkasa berbentuk Millenium Falcon'];
+    var fotografi = ['Skincare dengan merk Luxcrime, dengan bahan Alami dan cocok buat mereka yang berkulit berminyak',
+    'Parfum Pria dengan wangi maskulin cocok untuk mereka yang suka berolahraga',
+    'Mainan Squishy original berbentuk buah-buahan yang aman buat anak kecil'];
+    var videografi = ['Baju H&M keluaran terbaru dengan berbagai ukuran',
+    'Handphone Samsung merek A45 terbaru spek dewa free tampered glass',
+    'Jam tangan fossil Tillie Three-Hand Gold-Tone diskon 20% selama februari'];
+    var scriptwriting = ['Diskon 50% Celana Jeans merek Volcom design terbaru berbahan cinos nyaman dan stretch',
+    'Diskon hingga 50 ribu Baju distro home industri di Bandung yang nyaman dan berkualitas',
+    'Baju cowok anak muda berbahan katun cocok untuk sehari-hari beragam warna dan ukuran'];
+    var marketing = ['Baju daster bahan katun berbagai motif slim fit all size untuk dirumah. Harga reseller 167 ribu',
+    'Gamis wanita slim fit modis berbagai style dan warna keluaran terbaru'];
+    var research = ['Baju pria kantoran yang unik dan tidak mahal berbahan adem',
+    'Aksesoris untuk mempercantik diri saat jalan-jalan ke mall',
+    'Make up dan alat kecantikan yang murah dan bersertifikat BPOM'];
+
+    placeholderMapsIndex.set(1, research);
+    placeholderMapsIndex.set(2, scriptwriting);
+    placeholderMapsIndex.set(3, scriptwriting);
+    placeholderMapsIndex.set(4, scriptwriting);
+    placeholderMapsIndex.set(5, videografi);
+    placeholderMapsIndex.set(6, videografi);
+    placeholderMapsIndex.set(7, videografi);
+    placeholderMapsIndex.set(8, copywriting);
+    placeholderMapsIndex.set(9, copywriting);
+    placeholderMapsIndex.set(10, copywriting);
+    placeholderMapsIndex.set(11, fotografi);
+    placeholderMapsIndex.set(12, fotografi);
+    placeholderMapsIndex.set(13, fotografi);
+    placeholderMapsIndex.set(14, marketing);
+    placeholderMapsIndex.set(15, marketing);
     return placeholderMapsIndex
 }
 
@@ -52,9 +70,9 @@ const categoriesIndex = async ()  => {
 const topicCategoriesIndex = async ()  => {
     var catMapsIndex = new Map();
     catMapsIndex.set(1, 'Riset Produk');
-    catMapsIndex.set(2, 'Scriptwriting'); // Should be Skrip Video Defect https://hypefast-it.atlassian.net/browse/SAAS-3216
-    catMapsIndex.set(3, 'Scriptwriting'); // Should be Skrip Video Defect https://hypefast-it.atlassian.net/browse/SAAS-3216
-    catMapsIndex.set(4, 'Scriptwriting'); // Should be Skrip Video Defect https://hypefast-it.atlassian.net/browse/SAAS-3216
+    catMapsIndex.set(2, 'Skrip Video');
+    catMapsIndex.set(3, 'Skrip Video');
+    catMapsIndex.set(4, 'Skrip Video');
     catMapsIndex.set(5, 'Videografi');
     catMapsIndex.set(6, 'Videografi');
     catMapsIndex.set(7, 'Videografi');
@@ -69,26 +87,24 @@ const topicCategoriesIndex = async ()  => {
     return catMapsIndex
 }
 
-const newPlaceholderIndex = async () => {
-    var plMapsIndex = new Map();
-    plMapsIndex.set(1, 'Baju pria kantoran yang unik dan tidak mahal berbahan adem');
-    plMapsIndex.set(2, 'Baju cowok anak muda berbahan katun cocok untuk sehari-hari beragam warna dan ukuran');
-    plMapsIndex.set(3, 'Diskon 50% Celana Jeans merek Volcom design terbaru berbahan cinos nyaman dan stretch');
-    plMapsIndex.set(4, 'Diskon hingga 50 ribu Baju distro home industri di Bandung yang nyaman dan berkualitas');
-    plMapsIndex.set(5, 'Jam tangan fossil Tillie Three-Hand Gold-Tone diskon 20% selama februari');
-    plMapsIndex.set(6, 'Baju H&M keluaran terbaru dengan berbagai ukuran');
-    plMapsIndex.set(7, 'Handphone Samsung merek A45 terbaru spek dewa free tampered glass');
-    plMapsIndex.set(8, 'Baju dengan merek Roughneck untuk pria atletis bergaya casual');
-    plMapsIndex.set(9, 'Baju dengan merek Uniqlo untuk anak muda yang modis');
-    plMapsIndex.set(10, 'Mainan Lego berbentuk Pesawat Luar Angkasa berbentuk Millenium Falcon');
-    plMapsIndex.set(11, 'Mainan Squishy original berbentuk buah-buahan yang aman buat anak kecil');
-    plMapsIndex.set(12, 'Skincare dengan merk Luxcrime, dengan bahan Alami dan cocok buat mereka yang berkulit berminyak');
-    plMapsIndex.set(13, 'Parfum Pria dengan wangi maskulin cocok untuk mereka yang suka berolahraga');
-    plMapsIndex.set(14, 'Baju daster bahan katun berbagai motif slim fit all size untuk dirumah. Harga reseller 167 ribu');
-    plMapsIndex.set(15, 'Gamis wanita slim fit modis berbagai style dan warna keluaran terbaru');
-    plMapsIndex.set(16, 'Aksesoris untuk mempercantik diri saat jalan-jalan ke mall');
-    plMapsIndex.set(17, 'Make up dan alat kecantikan yang murah dan bersertifikat BPOM');
-    return plMapsIndex
+const fieldTitleIndex = async () => {
+    var fieldIndex = new Map();
+    fieldIndex.set(1, 'Jelasin informasi produk  yang mau kamu jual:');
+    fieldIndex.set(2, 'Jelasin vidio kamu:');
+    fieldIndex.set(3, 'Jelasin vidio kamu:');
+    fieldIndex.set(4, 'Jelasin vidio kamu:');
+    fieldIndex.set(5, 'Jelasin tujuan video kamu:');
+    fieldIndex.set(6, 'Jelasin tujuan video kamu:');
+    fieldIndex.set(7, 'Jelasin tujuan video kamu:');
+    fieldIndex.set(8, 'Jelaskan secara singkat konten kamu:');
+    fieldIndex.set(9, 'Jelaskan secara singkat konten kamu:');
+    fieldIndex.set(10, 'Jelaskan secara singkat konten kamu:');
+    fieldIndex.set(11, 'Jelasin produk kamu:');
+    fieldIndex.set(12, 'Jelasin produk kamu:');
+    fieldIndex.set(13, 'Jelasin produk kamu:');
+    fieldIndex.set(14, 'Jelasin informasi campaign kamu:');
+    fieldIndex.set(15, 'Jelasin informasi campaign kamu:');
+    return fieldIndex
 }
 
 const loadingTextIndex = async ()  => {
@@ -107,4 +123,4 @@ const loadingTextIndex = async ()  => {
 }
 
 
-module.exports = {topicIndex, categoriesIndex, placeholderIndex, topicCategoriesIndex, newPlaceholderIndex, loadingTextIndex}
+module.exports = {topicIndex, categoriesIndex, placeholderIndex, topicCategoriesIndex, fieldTitleIndex, loadingTextIndex}
