@@ -1,0 +1,23 @@
+Validate shopee form import instruction
+
+    Scenario :
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User has no shopee connection
+    WHEN User access "Catatan Keuangan" menu
+    AND User click "Tambah Catatan" button
+    THEN User should be redirected to "Tambah Catatan" page with "Tulis Catatan Manual" as default source
+    WHEN User click "Ganti" on note source field
+    THEN "Sumber Catatan" option is displayed
+    WHEN User click "Impor Dokumen .CSV / .XLSX"
+    THEN Import entry form will be displayed with shopee as default source
+    AND User should see following download shopee report instruction :
+        " Langkah - langkah mendownload laporan dari toko online Shopee
+          1. Ke Shopee Seller Center.
+          2. Pilih menu Pesanan Saya.
+          3. Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.
+          4. Lalu Pilih Download. "
+    AND Upload button should be enabled
+    AND User should see hint text "Hanya bisa impor dokumen dengan ekstensi .xlsx & hanya 100 data pertama yang akan terimpor."
+    AND "Simpan dan Tambah Baru" should be disabled
+    AND "Batal" should be enabled
+

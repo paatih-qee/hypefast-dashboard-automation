@@ -1,0 +1,30 @@
+Verified user filter accounting journal period by week
+
+    Precondition:
+        GIVEN User has marketplace connection
+        AND User has accounting journal data on 6 - 12 Februari 2023
+
+    Scenario:
+        GIVEN Verified User logged-in to Melaka dashboard
+        AND User have accessed "Catatan Keuangan" menu before
+        AND User has order data from marketplace that already connected on current month
+        WHEN User access "Catatan Keuangan" menu
+        THEN User should see list of "catatan keuangan" based on order data
+        AND User should see default period is current month
+        WHEN User click filter period
+        THEN Filter popup should be appears
+        AND "Pilih periode" option is displayed
+        WHEN User click "Migguan" option
+        AND User click datepicker field
+        THEN Datepicker should show available week to filter
+        THEN User should see "6 - 12 Februari 2023" is enabled
+        WHEN User choose "6 - 12 Februari 2023"
+        THEN filter date picker value should be "6 - 12 Februari 2023"
+        AND hint text should be "Mulai Senin, 06 Februari - Minggu, 12 Februari 2023"
+        WHEN User click "Terapkan" button
+        THEN Redirected to "Catatan Keuangan" page with "Minggu ke-X 2023" period filter
+        AND showing accounting journal data based on period filter
+
+
+
+

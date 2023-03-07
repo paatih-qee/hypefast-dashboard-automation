@@ -1,0 +1,15 @@
+Validate change note source when file already uploaded and confirm to save it
+
+    Precondition:
+    GIVEN Validate change note source when file not uploaded yet
+    ../../accounting-journal/Verified user has marketplace connection with available data access to laporan keuangan page.txt
+
+    Scenario:
+    GIVEN User Validate change note source when file not uploaded yet
+    WHEN User upload file to import
+    THEN "Simpan dan Tambah Baru" should be enabled
+    WHEN User click "Ganti" on note source field
+    THEN Popup confirmation "Kamu yakin mau ganti sumber catatan?" is displayed
+    WHEN User click "Simpan dan Tambah Baru" button
+    THEN User redirected back to "Tambah Catatan" page
+    AND import enrty should be processed

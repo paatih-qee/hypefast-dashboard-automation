@@ -1,0 +1,27 @@
+Validate import entry marketplace with wrong format
+
+    Precondition:
+    Given User has validate marketplace form import instruction
+    ../testcase/melaka/accounting-journal/Release #2/Validate shopee form import instruction.txt
+    OR ../testcase/melaka/accounting-journal/Release #2/Validate tiktok form import instruction.txt
+    OR ../testcase/melaka/accounting-journal/Release #2/Validate tokopedia form import instruction.txt
+
+    Scenario Outline:
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User has no <marketplace> connection
+    Example:
+        |  marketplace |
+        |  Shopee      |
+        |  Tiktok      |
+        |  Tokopedia   |
+    AND User has validate <marketplace> form import instruction
+    Example:
+        |  marketplace |
+        |  Shopee      |
+        |  Tiktok      |
+        |  Tokopedia   |
+    WHEN User click "Upload Dokumen" button
+    AND User provide wrong format
+    THEN User should see warning notification bar
+    AND notification bar title should be "Ada kesalahan impor dokumen"
+    AND notification bar content should be "Mohon impor dokumen menggunakan ekstensi .csv atau .xlsx"

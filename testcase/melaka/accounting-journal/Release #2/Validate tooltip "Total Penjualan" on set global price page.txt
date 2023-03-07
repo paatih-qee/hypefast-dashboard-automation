@@ -1,0 +1,36 @@
+Validate tooltip "Total Penjualan" on set global price page
+
+    Precondition:
+    Given User has validate marketplace form import instruction
+    ../testcase/melaka/accounting-journal/Release #2/Validate shopee form import instruction.txt
+    OR ../testcase/melaka/accounting-journal/Release #2/Validate tiktok form import instruction.txt
+    OR ../testcase/melaka/accounting-journal/Release #2/Validate tokopedia form import instruction.txt
+
+    Scenario Outline:
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User has no <marketplace> connection
+    Example:
+        |  marketplace |
+        |  Shopee      |
+        |  Tiktok      |
+        |  Tokopedia   |
+    AND User has validate <marketplace> form import instruction
+    Example:
+        |  marketplace |
+        |  Shopee      |
+        |  Tiktok      |
+        |  Tokopedia   |
+    WHEN User click "Upload Dokumen" button
+    AND User provide correct document
+    AND Upload is successfully
+    THEN "Simpan dan Tambah Baru" button should be enabled
+    WHEN user click "Simpan dan Tambah Baru" button
+    THEN Popup "Ubah Total Harga Modal" is displayed
+    AND "Total Penjualan" is displayed
+    AND Jumlah pasti as a default of "Tipe Total Harga Modal"
+    AND "Jumlah Produk Diberi Harga" is displayed
+    AND "Harga Modal Per Produk" is 0
+    AND "Ya, Simpan Harga Modal" button is enabled
+    AND "Simpan Tanpa Ubah Harga Modal" is enabled
+    WHEN User click tooltip beside "Total Penjualan" title
+    THEN User should see message "Total Penjualan = Semua order {Shopee/Tokopedia/TikTok} Kamu yang berstatus Selesai"

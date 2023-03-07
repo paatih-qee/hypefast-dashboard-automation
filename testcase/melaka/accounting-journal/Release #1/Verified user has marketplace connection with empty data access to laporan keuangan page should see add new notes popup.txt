@@ -7,4 +7,4 @@ Verified user has marketplace connection with empty data access to laporan keuan
     WHEN User access "Catatan Keuangan" menu
     THEN "Tidak ada order di Toko Online" popup should be appear with "Tambah Catatan Manual" button
     WHEN User click "Tambah Catatan Manual" button
-    THEN User should be redirected to Add new notes page with "Tulis Catatan Manual" as default source
+    THEN User should be redirected to "Tambah Catatan" page with "Tulis Catatan Manual" as default source

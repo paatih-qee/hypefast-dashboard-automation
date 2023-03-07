@@ -9,7 +9,7 @@ Validate successfuly add new expense manual notes
     GIVEN Login with verified user already connected to marketplace
     WHEN User access "Catatan Keuangan" menu
     AND User click "Tambah Catatan" button
-    THEN User should be redirected to Add new notes page with "Tulis Catatan Manual" as default source
+    THEN User should be redirected to "Tambah Catatan" page with "Tulis Catatan Manual" as default source
     AND "Kategori Catatan", "Total", "Keterangan" field is empty as default
     AND "Tanggal" field is today as default
     WHEN User click "Pilih Pengeluaran/Pemasukan" dropdown on "Kategori Catatan" field

@@ -7,4 +7,4 @@ Verified with no connection user see marketplace connection popup and add new no
     WHEN User access "Catatan Keuangan" menu
     THEN "Koneksikan Toko Online Sekarang" popup should be appear with two buttons: "Koneksi Toko Online" and "Tambah Catatan Manual"
     WHEN User click "Tambah Catatan Manual" button
-    THEN User should be redirected to Add new notes page with "Tulis Catatan Manual" as default source
+    THEN User should be redirected to "Tambah Catatan" page with "Tulis Catatan Manual" as default source

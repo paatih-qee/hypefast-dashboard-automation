@@ -1,0 +1,19 @@
+Validate marketplace option when selects Import as the note source
+
+    Scenario Outline:
+    GIVEN Verified User logged-in to Melaka dashboard
+    WHEN User access "Catatan Keuangan" menu
+    AND User click "Tambah Catatan" button
+    THEN User should be redirected to "Tambah Catatan" page with "Tulis Catatan Manual" as default source
+    WHEN User click "Ganti" on note source field
+    THEN "Sumber Catatan" option is displayed
+    WHEN User click "Impor Dokumen .CSV / .XLSX"
+    AND User already has marketplace connection to <channels>
+    THEN Import entry form will be displayed with <default_channel> as default source
+        Example:
+        | channels            |  default_channel  |
+        | Shopee only         |  Tiktok           |
+        | Shopee and Tiktok   |  Tokopedia        |
+        | Tiktok or Tokopedia |  Shopee           |
+        | All marketplace     |  Melaka           |
+    AND connected marketplace option should be hidden

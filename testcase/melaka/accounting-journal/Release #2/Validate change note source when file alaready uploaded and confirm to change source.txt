@@ -1,0 +1,20 @@
+Validate change note source when file alaready uploaded and confirm to change source
+
+    Precondition:
+    GIVEN Validate change note source when file not uploaded yet
+    ../../accounting-journal/Verified user has marketplace connection with available data access to laporan keuangan page.txt
+
+    Scenario:
+    GIVEN User Validate change note source when file not uploaded yet
+    WHEN User upload file to import
+    THEN "Simpan dan Tambah Baru" should be enabled
+    WHEN User click "Ganti" on note source field
+    THEN Popup confirmation "Kamu yakin mau ganti sumber catatan?" is displayed
+    WHEN User click "Ganti Sumber Catatan"
+    THEN "Sumber Catatan" option is displayed
+    WHEN User click "Tulis Catatan Manual"
+    THEN User should be redirected to "Tambah Catatan" page with "Tulis Catatan Manual" as new source
+    AND "Kategori Catatan", "Total", "Keterangan" field is empty as default
+    AND "Tanggal" field is today as default
+
+
