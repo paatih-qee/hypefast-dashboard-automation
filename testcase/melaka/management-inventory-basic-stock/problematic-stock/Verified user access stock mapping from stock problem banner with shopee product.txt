@@ -1,0 +1,13 @@
+Feature : Verified user access stock mapping from stock problem banner with shopee product
+
+    // SAAS-219
+    Precondition :
+    GIVEN user see the channel stock problem for shopee product
+    /hypefast-dashboard-automation/testcase/melaka/management-inventory-basic-stock/Verified user see the channel stock problem for shopee product.txt
+
+    Scenario: 
+    WHEN User click "Lihat Pemetaan Stok" on problematic stock banner
+    THEN It will redirect to stock mapping page
+    AND It will carried all product with problematic stock
+    AND It will show shopee stock is more than melaka stock
+    

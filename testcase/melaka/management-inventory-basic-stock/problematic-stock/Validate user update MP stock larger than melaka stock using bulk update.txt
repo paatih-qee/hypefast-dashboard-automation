@@ -1,0 +1,15 @@
+Feature : Validate user update MP stock larger than Melaka stock using bulk update
+
+    // SAAS-219
+    Precondition :
+    GIVEN User access stock mapping from stock problem banner with more than 1 problematic product
+    /hypefast-dashboard-automation/testcase/melaka/management-inventory-basic-stock/Verified user access stock mapping from stock problem banner with more than 1 problematic product.txt
+
+    Scenario: 
+    WHEN User on stock mapping page with product with problematic stock
+    AND User click select product for selected product
+    AND Button "Update Stok Sekaligus" will be showed up
+    AND User click "Update Stok Sekaligus" button
+    AND It will showed popup bulk update
+    AND User filled tokopedia stock with value more than melaka stock
+    THEN It will show error message "Tidak boleh lebih dari stok tersedia"
