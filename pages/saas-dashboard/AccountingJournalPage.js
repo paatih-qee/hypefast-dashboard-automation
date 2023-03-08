@@ -56,6 +56,9 @@ constructor(page) {
     this.journal_popup_connection_image= '[data-testid="journal-connection-popup__img"]';
     this.journal_popup_connection_title= '[data-testid="journal-connection-popup__text__title"]';
     this.journal_popup_connection_desc= '[data-testid="journal-connection-popup__text__desc"]';
+    this.journal_popup_connection_warning_notitifaction = '[data-testid="journal-connection-popup__warning-notification"]';
+    this.journal_popup_connection_notitifaction_title = '[data-testid="journal-connection-popup__warning-notification__title"]';
+    this.journal_popup_connection_notitifaction_content = '[data-testid="journal-connection-popup__warning-notification__content"]';
     this.journal_popup_connection_connect_button= '[data-testid="journal-connection-popup__button__connect"]';
     this.journal_popup_connection_add_note_button= '[data-testid="journal-connection-popup__button__add-notes"]';
     // Popup empty data
@@ -93,12 +96,12 @@ constructor(page) {
     // -- Import form
     this.journal_import_form_chips_shopee='[data-testid="journal-import-form__button__shopee]';
     this.journal_import_form_chips_tiktok='[data-testid="journal-import-form__button__tiktok]';
-    // this.journal_import_form_chips_tokopedia='[data-testid="journal-import-form__button__tokopedia]';
-    // this.journal_import_form_chips_melaka='[data-testid="journal-import-form__button__melaka]';
+    this.journal_import_form_chips_tokopedia='[data-testid="journal-import-form__button__tokopedia]';
+    this.journal_import_form_chips_melaka='[data-testid="journal-import-form__button__melaka]';
     this.journal_import_form_instruction_shopee='[data-testid="journal-import-form__text__instruction-shopee]';
     this.journal_import_form_instruction_tiktok='[data-testid="journal-import-form__text__instruction-tiktok]';
-    // this.journal_import_form_instruction_tokopedia='[data-testid="journal-import-form__text__instruction-tokopedia]';
-    // this.journal_import_form_instruction_melaka='[data-testid="journal-import-form__text__instruction-melaka]';
+    this.journal_import_form_instruction_tokopedia='[data-testid="journal-import-form__text__instruction-tokopedia]';
+    this.journal_import_form_instruction_melaka='[data-testid="journal-import-form__text__instruction-melaka]';
     this.journal_import_form_upload_field_title='[data-testid="journal-import-form__text__upload-field-title"]';
     this.journal_import_form_upload_filed_desc='[data-testid="journal-import-form__text__upload-field-desc"]';
     this.journal_import_form_filename='[data-testid="journal-import-form__text__filename"]';
@@ -136,6 +139,78 @@ constructor(page) {
     this.journal_details_result_net_variable= '[data-testid="journal-summary-details__text__result-net-variable"]';
     this.journal_details_result_net_value= '[data-testid="journal-summary-details__text__result-net-value"]';
     this.journal_details_close_button= '[data-testid="journal-summary-details__button__close"]';
+}
+
+async validateConnectionPopup() {
+    const title = 'Koneksikan Toko Onlinemu Sekarang';
+    const content = 'Koneksikan Toko Online Kamu atau Tambah catatan untuk melihat catatan keuangan.';
+    const notitifaction_title = 'Perhatian!';
+    const notitifaction_content = 'Setelah selesai koneksi Toko Online, data impor manual Kamu akan terganti oleh data terbaru dari koneksi Toko Onlinemu.';
+    // Validate Popup connection
+    await this.page.waitForSelector(this.journal_popup_connection_title)
+    await expect(this.page.locator(this.journal_popup_connection_image)).toBeVisible();
+    await expect(this.page.locator(this.journal_popup_connection_title)).toHaveText(title);
+    await expect(this.page.locator(this.journal_popup_connection_desc)).toHaveText(content);
+    await expect(this.page.locator(this.journal_popup_connection_warning_notitifaction)).toBeVisible();
+    await expect(this.page.locator(this.journal_popup_connection_notitifaction_title)).toHaveText(notitifaction_title);
+    await expect(this.page.locator(this.journal_popup_connection_notitifaction_content)).toHaveText(notitifaction_content);
+    await expect(this.page.locator(this.journal_popup_connection_connect_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_popup_connection_add_note_button)).toBeEnabled();
+}
+
+async clickAddMarketplaceConnectionButton(){
+    await this.page.click(this.journal_popup_connection_connect_button);
+    await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/)
+}
+
+async clickAddNotesButton(){
+    await this.page.click(this.journal_popup_connection_add_note_button);
+    await expect(this.page).toHaveURL(/.\/accounting\/new-entry/)
+}
+
+async validateEmptyDataPopup() {
+    const title = 'Tidak ada order di Toko Online';
+    const content = 'Mulai atur produk atau mulai tambah catatan keuangan.';
+    // Validate Popup empty data
+    await this.page.waitForSelector(this.journal_popup_connection_title)
+    await expect(this.page.locator(this.journal_popup_connection_image)).toBeVisible();
+    await expect(this.page.locator(this.journal_popup_connection_title)).toHaveText(title);
+    await expect(this.page.locator(this.journal_popup_connection_desc)).toHaveText(content);
+    await expect(this.page.locator(this.journal_popup_connection_warning_notitifaction)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_popup_connection_notitifaction_title)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_popup_connection_notitifaction_content)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_popup_connection_connect_button)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_popup_connection_add_note_button)).toBeEnabled();
+}
+
+async validateDisclaimerPopup(visibility='visible') {
+    const title = 'Disclaimer';
+    const content = 'Fitur catatan keuangan ini hanya menonjolkan beberapa aspek/perhitungan tertentu dari standar akuntansi sebagaimana diatur dalam Pernyataan Standar Akuntansi Keuangan (PSAK) / International Financial Reporting Standards (IFRS), dan mungkin tidak lengkap, benar, dan/atau komprehensif. Pengguna disarankan dengan tegas untuk tidak mengandalkan/mengacu kepada ringkasan/catatan keuangan ini, dan sangat disarankan untuk menghubungi penasihat profesional untuk mendapatkan layanan yang memadai dalam menghasilkan bentuk laporan keuangan yang dibakukan berdasarkan peraturan yang berlaku. Pengguna dengan ini menyatakan bahwa Pengguna akan menanggung sendiri serta membebaskan (Kami atau PT Melaka Commerce Technologies) dari segala risiko yang mungkin timbul dari penggunaan fitur catatan keuangan dan/atau catatan keuangan yang dihasilkan.';
+    const hint ='*Disclaimer hanya muncul sekali';
+
+    await this.page.waitForTimeout(1000);
+
+    if (visibility === 'visible') {
+        // Validate disclaimer popup
+        await this.page.waitForSelector(this.journal_popup_disclaimer_title);
+        await expect(this.page.locator(this.journal_popup_disclaimer_title)).toHaveText(title);
+        await expect(this.page.locator(this.journal_popup_disclaimer_content)).toHaveText(content);
+        await expect(this.page.locator(this.journal_popup_disclaimer_hint)).toHaveText(hint);
+        await expect(this.page.locator(this.journal_popup_disclaimer_button)).toBeEnabled();
+    } else if (visibility === 'not visible'){
+        await expect(this.page.locator(this.journal_popup_disclaimer_title)).not.toBeVisible();
+        await expect(this.page.locator(this.journal_popup_disclaimer_content)).not.toBeVisible();
+        await expect(this.page.locator(this.journal_popup_disclaimer_hint)).not.toBeVisible();
+        await expect(this.page.locator(this.journal_popup_disclaimer_button)).not.toBeVisible();
+    } else {
+        console.error('wrong params, it should be "visible" or "not visible"');
+    }
+
+}
+
+async clickAgreeAndContinueDisclaimer(){
+    await this.page.click(this.journal_popup_connection_add_note_button);
+    await this.validateDisclaimerPopup('not visible');
 }
 
 }

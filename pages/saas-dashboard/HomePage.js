@@ -28,6 +28,8 @@ constructor(page) {
     this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
     this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible'
     this.accounting_journal_menu = '[data-testid="home__menu__journal"]:visible'
+    this.journal_indicator_menu= '[data-testid="journal__icon__indicator-menu"]';
+    this.journal_indicator_hamburger= '[data-testid="journal__icon__indicator-hamburger"]';
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -1178,6 +1180,28 @@ async validateSnackbarEmailVerificationSent() {
     const message = 'Link verifikasi sudah terkirim! Harap cek email untuk melakukan verifikasi.'
     await this.page.waitForSelector(this.success_sent_verification_link_snackbar);
     await expect(this.page.locator(this.success_sent_verification_link_snackbar )).toHaveText(message);
+}
+
+async verifyNewMenuIndicator() {
+    // verify new menu indicatior
+    await this.page.waitForTimeout(1000);
+    const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
+    if (mobileview) {
+        await expect(this.page.locator(this.journal_indicator_hamburger)).toBeVisible();
+        await this.page.click(this.hamburger_menu);
+        await expect(this.page.locator(this.journal_indicator_menu)).toHaveText('Baru');
+    } else {
+        await expect(this.page.locator(this.journal_indicator_menu)).toBeVisible();
+        await this.page.hover(this.journal_indicator_menu);
+        await expect(this.page.locator(this.journal_indicator_menu)).toHaveText('Baru');
+    }
+}
+
+async goToAccountingJournalMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to promosi saya
+    await this.page.click(this.accounting_journal_menu);
 }
 
 }
