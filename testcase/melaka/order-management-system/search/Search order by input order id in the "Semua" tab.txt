@@ -1,0 +1,16 @@
+Scenario : Search order by input order id in the "Semua" tab
+
+    //SAAS-1487
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Semua" tab
+    WHEN User click "Search" field
+    AND User choose dropdown as "Order id"
+    AND User input the order id in the "Search" field
+    THEN User will see the order based on the specific order id

@@ -1,0 +1,16 @@
+Scenario : User validate there are metrics on top of the page regarding an average order processing time around 12-24 hour
+
+    //SAAS-1491
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see there are no order from all marketplace
+    THEN User see "Speed Metrics" info on the top section
+    AND User validate if the average speed interval time is 1-12 hour around month to date
+    AND User see text "14 Jam" in "Kecepatan Pengemasan" section
+    AND User see highlight text "Mantappppp 👍, Lanjutkan!" in below of "Kecepatan Pengemasan" section

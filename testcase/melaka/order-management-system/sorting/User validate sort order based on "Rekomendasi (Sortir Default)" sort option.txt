@@ -1,0 +1,23 @@
+Scenario : User validate sort order based on "Rekomendasi (Sortir Default)" sort option
+
+    //SAAS-1504
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see there are order from all marketplace
+    WHEN User click "Sort" icon
+    THEN User will see "Urutkan berdasarkan" popup
+    AND User validate that "Rekomendasi (Sortir Default)" sort option as a default selected
+    AND User validate that "Order ID (Nilai Terkecil - Terbesar)" sort option not selected
+    AND User validate that "Order ID (Nilai Terbesar - Terkecil)" sort option not selected
+    AND User validate that "Order Terlama" sort option not selected
+    AND User validate that "Order Terbaru" sort option not selected
+    AND User validate that "Total Bayar Terkecil" sort option not selected
+    AND User validate that "Total Bayar Terbesar" sort option not selected
+    AND User see "Batalkan" button is enable
+    AND User see "Terapkan" button is enable

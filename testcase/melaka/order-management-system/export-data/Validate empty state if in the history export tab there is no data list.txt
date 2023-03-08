@@ -1,0 +1,19 @@
+Scenario : Validate empty state if in the history export tab there is no data list
+
+    //SAAS-2275
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    THEN User see there are no order from all marketplace
+    AND User see "Export Data" button is enable
+    WHEN User click "Export Data" button
+    AND User will see "Export Data" popup
+    AND User see "Mulai Proses Export" button is disable if total order equal 0
+    AND User see "Batalkan" button is enable
+    WHEN User click "Riwayat Export" tab
+    THEN User will see text "Belum ada riwayat export." below image no data

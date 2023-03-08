@@ -1,0 +1,16 @@
+Scenario : Validate end date will be disable when start date is empty
+
+    //SAAS-1484
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Semua" tab
+    WHEN User click "Filter" icon
+    AND User will see "Filter" popup
+    THEN User will see "Mulai Tanggal" is enable and empty
+    AND User will see "Hingga Tanggal" is disable

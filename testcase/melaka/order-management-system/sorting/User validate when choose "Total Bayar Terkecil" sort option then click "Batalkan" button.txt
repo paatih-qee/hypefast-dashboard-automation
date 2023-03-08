@@ -1,0 +1,11 @@
+Scenario : User validate when choose "Total Bayar Terkecil" sort option then click "Batalkan" button
+
+    //SAAS-1485
+    Precondition :
+    GIVEN User open sort and validate default option sort
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/sorting/User open sort pop up and validate default option is recomendation.txt
+
+    WHEN User choose "Order ID (Nilai Terkecil - Terbesar)" sort option
+    AND User click "Batalkan" button
+    AND "Urutkan berdasarkan" popup will be dismiss
+    THEN "Rekomendasi" label will be displayed beside sort icon

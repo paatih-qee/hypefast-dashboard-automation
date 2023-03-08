@@ -1,0 +1,26 @@
+Scenario : Validate field filter in the popup filter when user in the "Selesai" tab
+
+    //SAAS-1484
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Semua" tab
+    AND User click "Selesai" tab
+    WHEN User click "Filter" icon
+    AND User will see "Filter" popup
+    THEN User see "Status" dropdown is disable in the "Filter" popup
+    AND User see "Jasa Pengiriman" dropdown is enable in the "Filter" popup
+    AND User see "Status Cetak" dropdown is enable in the "Filter" popup
+    AND User see "Toko Online" dropdown is enable in the "Filter" popup
+    AND User see "Catatan Pembeli" dropdown is enable in the "Filter" popup
+    AND User see "Order Dibuat" datepicker is enable in the "Filter" popup
+    AND User see "Order Dikirim" datepicker is enable in the "Filter" popup
+    AND User see "Order Tiba" datepicker is enable in the "Filter" popup
+    AND User see "Atur Ulang" button is enable in the "Filter" popup
+    AND User see "Batalkan" button is enable in the "Filter" popup
+    AND User see "Terapkan" button is enable in the "Filter" popup

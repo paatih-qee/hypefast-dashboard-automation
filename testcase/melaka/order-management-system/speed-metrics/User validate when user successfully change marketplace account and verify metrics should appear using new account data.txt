@@ -1,0 +1,18 @@
+Scenario : User validate when user successfully change marketplace account and verify metrics should appear using new account data
+
+    //SAAS-1491
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see there are no order from all marketplace
+    THEN User see "Speed Metrics" info on the top section
+    AND User validate if the average speed interval time is 1-12 hour around month to date
+    AND User see text "> 1,5 Hari" in "Kecepatan Pengemasan" section
+    AND User see highlight text "Ayo kamu bisa lebih cepat 😉" in below of "Kecepatan Pengemasan" section
+    WHEN User success remove old marketplace account and connect to the new marketplace account
+    THEN User validate metrics should appear using new marketplace account data

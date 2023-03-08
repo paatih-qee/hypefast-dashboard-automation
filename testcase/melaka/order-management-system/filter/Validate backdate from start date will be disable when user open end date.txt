@@ -1,0 +1,21 @@
+Scenario : Validate backdate from start date will be disable when user open end date
+
+    //SAAS-1484
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Semua" tab
+    WHEN User click "Filter" icon
+    AND User will see "Filter" popup
+    AND User will see "Mulai Tanggal" is enable and empty
+    AND User will see "Hingga Tanggal" is disable
+    WHEN User click "Mulai Tanggal" datepicker
+    THEN User will see today + 1 date is disable
+    WHEN User select "Mulai Tanggal" and already selected
+    AND User click "Hingga Tanggal" datepicker
+    THEN User will see date is disable if "Hingga Tanggal" more than "Mulai Tanggal"

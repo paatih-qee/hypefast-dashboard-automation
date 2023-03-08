@@ -1,0 +1,16 @@
+Scenario : Search order by input awb number only 3 character of invoice number on search field
+
+    //SAAS-1487
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Semua" tab
+    WHEN User click "Search" field
+    AND User choose dropdown as "AWB"
+    AND User input 3 or more than 3 char in the "Search" field
+    THEN User will see search results containing 3 characters that have been input

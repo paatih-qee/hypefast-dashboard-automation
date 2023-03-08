@@ -1,0 +1,15 @@
+Scenario : Validate counter total export and other info for the first time export data in the history export tab
+
+    //SAAS-2275
+    Precondition :
+    GIVEN User d
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/export-data/User can export the report into csv of order if there are order data.txt
+
+    WHEN User click "Riwayat Export" tab
+    THEN User will see date of time user export the data
+    AND User will see and validate total number of times the data is exported should 0
+    AND User will see "Lihat spesifikasi data" arrow
+    AND User will see export proccessing progress icon
+    AND User will see total line of order the data is exported
+    AND User see "Mulai Proses Export" button is disable
+    AND User see "Batalkan" button is enable
