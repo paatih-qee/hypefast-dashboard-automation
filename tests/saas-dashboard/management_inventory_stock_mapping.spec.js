@@ -74,10 +74,10 @@ test('Verified User click stock mapping on channel allocation and validate back 
     // await managementInventoryChannelAndStockAllocationPage.validateChannelAndAllocationStaticPage();
 });
 
-test('Verified User upload product stock to all channels use update sekaligus( tags: @melaka-product-list )', async ({page})=>
+test('Verified User upload product stock to all channels use update sekaligus // defect saas-3599( tags:@done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const stock ={ offline:'2', tokopedia:'2', shopee:'2' }
+    const stock ={ offline:'2', tokopedia:'2', shopee:'2', melaka:'' }
 
     // saas-194
     // Go to login page from landing page
@@ -95,15 +95,22 @@ test('Verified User upload product stock to all channels use update sekaligus( t
     // click stock mapping button
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // user bulk update all product
-    await managementInventoryStockMapping.stockMappingProductBulkUpdate(product1, stock);
+    await managementInventoryStockMapping.stockMappingProductBulkUpdate(stock, product1);
+    await homePage.goToProductListSubmenu();
+    // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // click stock mapping button
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
+    // user validate the stock change and change back the stock
+    await managementInventoryStockMapping.stockMappingChangeback(stock, product1);
 });
 
-test('Verified User upload variant stock to all channels use update sekaligus( tags: @melaka-product-list )', async ({page})=>
+test('Verified User upload variant stock to all channels use update sekaligus // defect saas-3602 ( tags:@done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
-    const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variants:[]}
-    const stock = { offline:'50', tokopedia:'50', shopee:'50'}
-    const variants1 = { variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    const variants2 = {variant_name:'variant B', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product1 = { product_name:'Auto basic stock variant 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variants:[]}
+    const stock = { offline:'2', tokopedia:'2', shopee:'2'}
+    const variants1 = { variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const variants2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
 
     // saas-194
     // Go to login page from landing page
@@ -115,10 +122,12 @@ test('Verified User upload variant stock to all channels use update sekaligus( t
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // Search selected product and click stock mapping
-    await managementInventoryProductListPage.searchProductAndClickStockMapping(product1);
-    // Search sproduct with variant and click stock mapping
-    await managementInventoryProductListPage.searchProductAndClickStockMapping(product1);
-    // user bulk update all product
+    // await managementInventoryProductListPage.searchProductAndClickStockMapping(product1);// search is not implemented yet
+    // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // click stock mapping button
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
+    // user bulk update product with variant
     await managementInventoryStockMapping.stockMappingVariantBulkUpdate(product1, stock, variants1, variants2);
 });
 
@@ -182,10 +191,10 @@ test('Verified User upload product stock to tiktok use update sekaligus( tags: @
     await managementInventoryStockMapping.stockMappingProductBulkUpdateTiktok(product1, stock);
 });
 
-test('Verified User upload product stock to all channel use update one by one( tags: @melaka-product-list )', async ({page})=>
+test('Verified User upload product stock to all channel use update one by one // defect saas-3608 ( tags:@done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const stock ={ offline:'2', tokopedia:'2', shopee:'2'}
+    const stock ={ offline:'2', tokopedia:'2', shopee:'2', melaka:''}
     const iniatial_stock = { offline:'', tokopedia:'', shopee:''}
 
     // saas-194
@@ -205,6 +214,15 @@ test('Verified User upload product stock to all channel use update one by one( t
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // search the product
     await managementInventoryStockMapping.stockMapSingleUpdateAllChannel(product1, stock, iniatial_stock);
+    // validate product list
+    await managementInventoryProductListPage.validateProductListPageStaticText();
+    await homePage.goToProductListSubmenu();
+    // Access to channel allocation page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // click stock mapping button
+    await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
+    // user validate the stock change and change back the stock
+    await managementInventoryStockMapping.stockMappingChangeback(stock, product1);
 });
 
 test('Verified User upload product stock cancelled and User upload product stock click other menu( tags: @melaka-product-list )', async ({page})=>
@@ -234,11 +252,12 @@ test('Verified User upload product stock cancelled and User upload product stock
     await managementInventoryStockMapping.stockMappingClickOtherMenu(product1);
 });
 
-test('Verified User upload stock mapping using stock more than melaka value using single update( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
+test('Verified User upload stock mapping using stock more than melaka value using single update // defect saas-3611 ( tags:@done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
-    const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const stock ={ offline:'100', tokopedia:'100', shopee:'100', melaka:'' }
 
-    // saas-453
+    // saas-453 // saas-194
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -251,16 +270,16 @@ test('Verified User upload stock mapping using stock more than melaka value usin
     await managementInventoryProductListPage.productListClickChannelAndStock();
     // click stock mapping button
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
-    // click stock mapping button
-    // validate change stok one by one more than melaka value
-    // validate change stok using bulk update more than melaka value
+    // validate single update more than melaka stock
+    await managementInventoryStockMapping.validateSingleUpdateError(stock, product1);
 });
 
-test('Verified User upload stock mapping using stock more than melaka value using bulk update( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
+test('Verified User upload stock mapping using stock more than melaka value using bulk update( tags:@done-adjust @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
-    const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const stock ={ offline:'100', tokopedia:'100', shopee:'100', melaka:'' }
 
-    // saas-453
+    // saas-453 // saas-194
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -273,13 +292,13 @@ test('Verified User upload stock mapping using stock more than melaka value usin
     await managementInventoryProductListPage.productListClickChannelAndStock();
     // click stock mapping button
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
-    // click stock mapping button
-    // validate change stok one by one more than melaka value
-    // validate change stok using bulk update more than melaka value
+    // validate bulk update more than melaka stock
+    await managementInventoryStockMapping.validateBulkUpdateError(stock, product1);
 });
 
-test('Verified User gets the problematic stock ( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
+test('Verified User gets the problematic stock ( tags:@done-adjust @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
+    // saas-219
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -293,11 +312,12 @@ test('Verified User gets the problematic stock ( tags: @melaka-product-list @bas
     await managementInventoryStockMapping.validateProblemStockNotif();
 });
 
-test('Verified User validate only selected product that can be edited in stock mapping( tags: @melaka-product-list )', async ({page})=>
+test('Verified User validate only selected product that can be edited in stock mapping( tags:@done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
-    const product1 = { product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const stock ={ offline:'2', tokopedia:'2', shopee:'2', melaka:'' }
 
-    // saas-453
+    // saas-453 // saas-194
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -310,7 +330,6 @@ test('Verified User validate only selected product that can be edited in stock m
     await managementInventoryProductListPage.productListClickChannelAndStock();
     // click stock mapping button
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
-    // click stock mapping button
-    // search product
-    // validate 
+    // search product and validate
+    await managementInventoryStockMapping.validateProductChecklist(stock, product1);
 });
