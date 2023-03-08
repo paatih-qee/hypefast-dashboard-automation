@@ -13,8 +13,8 @@ constructor(page) {
     this.journal_description = '[data-testid="journal__text__description"]';
     // -- period filter
     this.journal_filter_period= '[data-testid="journal__icon__filter"]';
-    this.journal_filter_period= '[data-testid="journal__text__filter-title"]';
-    this.journal_filter_period= '[data-testid="journal__text__filter-value"]';
+    this.journal_filter_period_title= '[data-testid="journal__text__filter-title"]';
+    this.journal_filter_period_value= '[data-testid="journal__text__filter-value"]';
     // -- export csv button
     this.journal_filter_period= '[data-testid="journal__button__export-csv"]';
     // -- summary card
@@ -27,8 +27,8 @@ constructor(page) {
     this.journal_summary_details_button= '[data-testid="journal__button__summary-details"]';
     // -- journal details table
     this.journal_table_header_rincian= '[data-testid="journal__table__text__header-details"]';
-    this.journal_table_header_rincian= '[data-testid="journal__table__text__header-income"]';
-    this.journal_table_header_rincian= '[data-testid="journal__table__text__header-expense"]';
+    this.journal_table_header_income= '[data-testid="journal__table__text__header-income"]';
+    this.journal_table_header_expense= '[data-testid="journal__table__text__header-expense"]';
     this.journal_table_dates= '[data-testid="journal__table__text__dates"]';
     this.journal_table_items= '[data-testid="journal__table__text__items"]';
     this.journal_table_values_income= '[data-testid="journal__table__text__incomes"]';
@@ -213,5 +213,104 @@ async clickAgreeAndContinueDisclaimer(){
     await this.validateDisclaimerPopup('not visible');
 }
 
+async validateAccountingJournalPage(){
+    await this.page.waitForSelector(this.journal_title);
+    await expect(this.page.locator(this.journal_title)).toHaveText('Catatan Keuangan');
+    await expect(this.page.locator(this.journal_description)).toHaveText('Rekapitulasi transaksi keuangan kamu dari toko online dan transaksi manual.');
+    await expect(this.page.locator(this.journal_add_notes_button)).toBeEnabled();
+}
+
+async validatePeriodValue(period=''){
+    var currentMonth = ''; // to do current month helper
+    period = period === '' ? currentMonth : period
+    await expect(this.page.locator(this.journal_filter_period)).toBeVisible();
+    await expect(this.page.locator(this.journal_filter_period_title)).toHaveText('Periode:');
+    await expect(this.page.locator(this.journal_filter_period_value)).toHaveText(period);
+}
+
+async filterPeriodByMonth(period){
+    await this.page.click(this.journal_filter_period);
+    // validate filter popup
+    await this.page.waitForSelector(this.journal_filter_title);
+    await expect(this.page.locator(this.journal_filter_period_title)).toHaveText('Filter Periode Terpilih');
+    await expect(this.page.locator(this.journal_filter_desc)).toHaveText('Tentukan periode catatan keuanganmu.');
+    await expect(this.page.locator(this.journal_filter_hint_period)).toBeVisible();
+    await expect(this.page.locator(this.journal_filter_date_picker_period)).toBeVisible();
+    await expect(this.page.locator(this.journal_filter_atur_ulang_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_filter_terapkan_button)).toBeEnabled();
+    // set filter (to do how to handle datepicker)
+    // await this.page.click(this.journal_filter_date_picker_period);
+    await this.page.fill(this.journal_filter_date_picker_period, period)
+}
+
+async validateSummaryTableIsProfit(){
+    const total_income = ''; // to do dummy data
+    const total_expense = ''; // to do dummy data
+    const profit= ''; // to do dummy data
+
+    // validate summary is profit
+    await this.page.waitForSelector(this.journal_income_variable)
+    await expect(this.page.locator(this.journal_income_variable)).toHaveText('Pemasukan');
+    await expect(this.page.locator(this.journal_income_value)).toHaveText(total_income);
+    await expect(this.page.locator(this.journal_income_value)).toHaveAttribute('color','green');
+    await expect(this.page.locator(this.journal_expense_variable)).toHaveText('Pengeluaran');
+    await expect(this.page.locator(this.journal_expense_value)).toHaveText(total_expense);
+    await expect(this.page.locator(this.journal_expense_value)).toHaveAttribute('color','red');
+    await expect(this.page.locator(this.journal_result_variable)).toHaveText('Keuntungan');
+    await expect(this.page.locator(this.journal_result_value)).toHaveText(profit);
+    await expect(this.page.locator(this.journal_result_variable)).toHaveAttribute('color','green');
+    await expect(this.page.locator(this.journal_result_value)).toHaveAttribute('color','green');
+}
+
+async validateSummaryTableIsLoss(){
+    const total_income = ''; // to do dummy data
+    const total_expense = ''; // to do dummy data
+    const loss= ''; // to do dummy data
+
+    // validate summary is profit
+    await this.page.waitForSelector(this.journal_income_variable)
+    await expect(this.page.locator(this.journal_income_variable)).toHaveText('Pemasukan');
+    await expect(this.page.locator(this.journal_income_value)).toHaveText(total_income);
+    await expect(this.page.locator(this.journal_income_value)).toHaveAttribute('color','green');
+    await expect(this.page.locator(this.journal_expense_variable)).toHaveText('Pengeluaran');
+    await expect(this.page.locator(this.journal_expense_value)).toHaveText(total_expense);
+    await expect(this.page.locator(this.journal_expense_value)).toHaveAttribute('color','red');
+    await expect(this.page.locator(this.journal_result_variable)).toHaveText('Keuntungan');
+    await expect(this.page.locator(this.journal_result_value)).toHaveText(loss);
+    await expect(this.page.locator(this.journal_result_variable)).toHaveAttribute('color','orange');
+    await expect(this.page.locator(this.journal_result_value)).toHaveAttribute('color','orange');
+}
+
+async validateSummaryTableIsDraw(){
+    const total_income = ''; // to do dummy data
+    const total_expense = ''; // to do dummy data
+
+    // validate summary is profit
+    await this.page.waitForSelector(this.journal_income_variable)
+    await expect(this.page.locator(this.journal_income_variable)).toHaveText('Pemasukan');
+    await expect(this.page.locator(this.journal_income_value)).toHaveText(total_income);
+    await expect(this.page.locator(this.journal_income_value)).toHaveAttribute('color','green');
+    await expect(this.page.locator(this.journal_expense_variable)).toHaveText('Pengeluaran');
+    await expect(this.page.locator(this.journal_expense_value)).toHaveText(total_expense);
+    await expect(this.page.locator(this.journal_expense_value)).toHaveAttribute('color','red');
+    await expect(this.page.locator(this.journal_result_variable)).toHaveText('Anda memiliki cashflow netral.');
+    await expect(this.page.locator(this.journal_result_value)).toHaveText('Rp 0');
+    await expect(this.page.locator(this.journal_result_variable)).toHaveAttribute('color','black');
+    await expect(this.page.locator(this.journal_result_value)).toHaveAttribute('color','black');
+}
+
+async validateTableIsNoDataEntries(){
+    await this.page.waitForSelector(this.journal_empty_date_image);
+    await expect(this.page.locator(this.journal_empty_date_image)).toBeVisible();
+    await expect(this.page.locator(this.journal_empty_data_text)).toHaveText('Belum ada catatan keuangan. Buat catatan keuanganmu disini');
+    // validate no journal details table
+    await expect(this.page.locator(this.journal_table_header_rincian)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_table_header_income)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_table_header_expense)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_table_dates)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_table_dates)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_table_values_income)).not.toBeVisible();
+    await expect(this.page.locator(tthis.journal_table_values_expense)).not.toBeVisible();
+}
 }
 module.exports = {AccountingJournalPage};

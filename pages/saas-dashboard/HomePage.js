@@ -28,8 +28,8 @@ constructor(page) {
     this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
     this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible'
     this.accounting_journal_menu = '[data-testid="home__menu__journal"]:visible'
-    this.journal_indicator_menu= '[data-testid="journal__icon__indicator-menu"]';
-    this.journal_indicator_hamburger= '[data-testid="journal__icon__indicator-hamburger"]';
+    this.journal_indicator_menu= '[data-testid="journal__icon__indicator-menu"]:visible';
+    this.journal_indicator_hamburger= '[data-testid="journal__icon__indicator-hamburger"]:visible';
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -173,7 +173,7 @@ constructor(page) {
 
 async clickEditProfileMenu() {
     // Click akunku menu
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(5000);
     await this.page.click(this.akunku_menu);
     // Click edit profil menu
     await this.page.click(this.edit_profile_from_akunku_menu);

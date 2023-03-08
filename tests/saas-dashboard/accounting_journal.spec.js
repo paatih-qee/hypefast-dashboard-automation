@@ -15,7 +15,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate new feature accounting journal indicator ( tags: @melaka-journal )', async ({page})=>
+test('Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-register-parallel @melaka-mobile-smoke-test-parallel )', async ({page})=>
 {
     const email = process.env[env+'_AJ_NEW_USERNAME'];
     const password = process.env[env+'_AJ_NEW_PASSWORD'];
@@ -89,20 +89,67 @@ test('Validate empty data popup ( tags: @melaka-journal )', async ({page})=>
 
 test('Validate accounting journal filter profit summary ( tags: @melaka-journal )', async ({page})=>
 {
- // TO DO SPLIT PR
- // INCLUDING FILTER
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    await journalPage.validateSummaryTableIsProfit();
 });
 
 test('Validate accounting journal filter draw summary ( tags: @melaka-journal )', async ({page})=>
 {
- // TO DO SPLIT PR
- // INCLUDING FILTER
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    await journalPage.validateSummaryTableIsDraw();
 });
 
 test('Validate accounting journal filter loss summary ( tags: @melaka-journal )', async ({page})=>
 {
- // TO DO SPLIT PR
- // INCLUDING FILTER
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    await journalPage.validateSummaryTableIsLoss();
+
+});
+
+test('Validate accounting journal filter no data ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    await journalPage.validateTableIsNoDataEntries();
 });
 
 test('Validate form submission accounting journal ( tags: @melaka-journal )', async ({page})=>
