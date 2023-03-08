@@ -33,7 +33,7 @@ test('User success register without phone number data ( tags: @melaka-register @
     await homePage.verifyAvatar(await new_user2.name);
 });
 
-test('Form register validation ( tags: @melaka-register @melaka-parallel @melaka-onb-production @melaka-regression-register-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Form register validation ( tags: @melaka-register @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel )', async ({page})=>
 {
     await registerPage.failedToAddRegisteredEmail(new_user1);
     await registerPage.validateRegisterFormWithEmptyText();
@@ -45,12 +45,12 @@ test('Go to Login page from Register page ( tags: @melaka-register @melaka-paral
     await registerPage.goToLoginPageFromRegisterPage();
 });
 
-test('Go to TnC page from Register page ( tags: @melaka-register @melaka-parallel @melaka-onb-production @melaka-regression-register-parallel)', async ({page})=>
+test('Go to TnC page from Register page ( tags: @melaka-register @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel)', async ({page})=>
 {
     await registerPage.goToSyaratdanKentuanPageFromRegisterPage();
 });
 
-test('Go to Landing page from Register page ( tags: @melaka-register @melaka-parallel @melaka-onb-production @melaka-regression-register-parallel)', async ({page})=>
+test('Go to Landing page from Register page ( tags: @melaka-register @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel)', async ({page})=>
 {
     await registerPage.goToHomeFromRegisterPage();
 });

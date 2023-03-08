@@ -588,13 +588,35 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
-      name: 'E2E Test Melaka Dashboard - Smoke Test Selling Ideas Multi Worker'
+      name: 'Mobile E2E Test Melaka Dashboard - Smoke Test Selling Ideas Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-selling-ideas-parallel --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test -g @melaka-smoke-test-selling-ideas-parallel --retries=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-mobile-single-worker
+      name: 'Mobile E2E Test Melaka Dashboard - Mobile Smoke Test Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-mobile-smoke-test-serial --retries=1 --workers=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
+      name: 'Mobile E2E Test Melaka Dashboard - Mobile Smoke Test Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-mobile-smoke-test-parallel --retries=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -897,6 +919,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:

@@ -16,7 +16,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production)', async ({page})=>
+test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production )', async ({page})=>
 {
     const inquiry_240 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan biru. Jika pembelian diatas 12 pcs mendapat harga grosir';
     const inquiry_241 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan hijau. Jika pembelian diatas 12 pcs mendapat harga grosir';
@@ -59,7 +59,7 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     await sellingIdeaPage.openPolicyLink();
 });
 
-test('Selling Idea placeholder validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production)', async ({page})=>
+test('Selling Idea placeholder validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production )', async ({page})=>
 {
     const topic = 'Inspirasi Caption & Hashtag Untuk Tiktok Video';
     test.slow();
@@ -72,7 +72,7 @@ test('Selling Idea placeholder validation as a Guest User ( tags: @melaka-sellin
     await sellingIdeaPage.validateAllPlaceholder();
 });
 
-test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production)', async ({page})=>
+test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production)', async ({page})=>
 {
     // https://hypefast-it.atlassian.net/browse/QB-1395 https://hypefast-it.atlassian.net/browse/QB-1398
     const inquiry_240 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan biru. Jika pembelian diatas 12 pcs mendapat harga grosir';
@@ -125,7 +125,7 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     await sellingIdeaPage.validateChangeTopicLink('enabled', newTab);
 });
 
-test('Selling Idea placeholder validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production)', async ({page})=>
+test('Selling Idea placeholder validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production )', async ({page})=>
 {
     const topic = 'Ide Konten Email Marketing Campaigns';
     const email = process.env[env+'_SELLING_IDEA_USER_NAME'];
