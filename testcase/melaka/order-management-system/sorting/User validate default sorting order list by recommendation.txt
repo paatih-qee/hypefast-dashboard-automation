@@ -1,0 +1,20 @@
+Scenario : User validate default sorting order list by recommendation
+
+    //SAAS-2952
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Semua" tab
+    WHEN User validate default sorting order list by recommendation
+    AND User validate sort order which melaka status is PAID
+    AND User validate sort order which melaka status is REJECTED_RESI_INPUT
+    AND User validate sort order which melaka status is SHIPPING_DISPUTE
+    AND User validate sort order which melaka status is ACCEPTED
+    AND User validate sort order which melaka status is WAITING_RESI_INPUT
+    AND User validate sort order which melaka status is RETURN
+    AND User validate sort order which melaka status is newest order created
