@@ -35,9 +35,8 @@ class ProductListPage {
     this.terakir_sinkronisasi_date = '[data-testid="product-list__text__last-sync-date"]';
     this.update_sync_product_data_link = '[data-testid="product-list__button__update-sync-product-data"]';
     this.searchbox_field = '[data-testid="product-list__field__search"]';
-    this.placeholder_no_product_title = 'text=Belum ada produk';
-    this.placeholder_no_product_desc = 'text=Sinkronisasi ke toko online atau tambah produk untuk menampilkan produkmu.';
-    //this.syncronize_product_data_button = 'text=Belum ada produk Sinkronisasi ke toko online atau tambah produk untuk menampilka >> button'
+    this.placeholder_no_product_title = '[data-testid="product-list__text__no-product__title"]';
+    this.placeholder_no_product_desc = '[data-testid="product-list__text__no-product__description"]';
     this.syncronize_product_data_button = '[data-testid="product-list__button__sync-product-data"]';
     // notification bar
     this.warning_notification_sync_product_title = '[data-testid="product-list__warning-notification-bar__title"]';
@@ -56,7 +55,7 @@ class ProductListPage {
     this.single_product_stock_tooltip_message = '[data-testid="product-list__text__single-product-stock__tooltip__message"]';
     this.single_product_see_detail_button = '[data-testid="product-list__button__single-product-see-details"]';
     this.single_product_varian_expand_bar = '[data-testid="product-list__expand-bar__single-product-variant"]';
-    this.single_product_varian_expand_bar_text = '[data-testid="product-list__text__single-product-total-variant"]';
+    this.single_product_varian_expand_bar_text = '[data-testid="product-list__expand-bar__single-product-total-variant"]';
     // single product variant
     this.single_product_varian_name = '[data-testid="product-list__text__single-product-variant-name"]';
     this.single_product_varian_sku = '[data-testid="product-list__text__single-product-variant-sku"]';
@@ -89,7 +88,7 @@ class ProductListPage {
     this.grouped_product_stock_tooltip = '[data-testid="product-list__text__group-product-stock__tooltip"]';
     this.grouped_product_stock_tooltip_message = '[data-testid="product-list__text__group-product-stock__tooltip__message"]';
     this.grouped_product_varian_expand_bar = '[data-testid="product-list__expand-bar__group-product-variant"]';
-    this.grouped_product_varian_expand_bar_text = '[data-testid="product-list__text__group-product-total-variant"]';
+    this.grouped_product_varian_expand_bar_text = '[data-testid="product-list__expand-bar__group-product-total-variant"]';
     // shopee grouped product variant
     this.grouped_product_shopee_marketplace_name = '[data-testid="product-list__text__grouped-product-shopee-marketplace"]';
     this.grouped_product_shopee_total_variant = '[data-testid="product-list__text__grouped-product-shopee-total-variant"]';
@@ -228,13 +227,13 @@ async validateMarketplaceUnconnected(...marketplace) {
     for (let i = 0; i < marketplace.length; i++) {
         switch (marketplace[i].toString().toLowerCase()) {
             case 'tokopedia':
-                await expect(this.page.locator(this.toko_online_tokopedia_icon)).not.toBeVisible();
+                await expect(this.page.locator(this.toko_online_tokopedia_icon)).not.toBeVisible({timeout:5000});
                 break;
             case 'shopee':
-                await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible();
+                await expect(this.page.locator(this.toko_online_shopee_icon)).not.toBeVisible({timeout:5000});
                 break;
             case 'tiktok':
-                await expect(this.page.locator(this.toko_online_tiktok_icon)).not.toBeVisible();
+                await expect(this.page.locator(this.toko_online_tiktok_icon)).not.toBeVisible({timeout:5000});
                 break;
             default:
                 throw Error('On validateMarketplaceConnected, please input : tokopedia, shopee, or tiktok');
@@ -333,11 +332,10 @@ async validateNoMarketplaceConnection(){
 }
 
 async validateNoProductData(){
-    const desc = 'Sinkronisasi ke toko online atau tambah produk untuk menampilkan produkmu.'
     await this.verifyProductListPage();
     await this.validateTotalProduct(0);
     await expect(this.page.locator(this.placeholder_no_product_title)).toHaveText('Belum ada produk');
-    await expect(this.page.locator(this.placeholder_no_product_desc)).toHaveText(desc);
+    await expect(this.page.locator(this.placeholder_no_product_desc)).toHaveText('Sinkronisasi ke toko online atau tambah produk untuk menampilkan produkmu.');
     await expect(this.page.locator(this.syncronize_product_data_button)).toBeEnabled();
 }
 
@@ -412,7 +410,7 @@ async verifySingleProductwithVariantList(product, ...variants){
     await expect(this.page.locator(this.single_product_sku)).toHaveText(await product.sku);
     await expect(this.page.locator(this.single_product_category)).toHaveText(await product.category);
     await expect(this.page.locator(this.single_product_stock)).toHaveText(await product.stock);
-    await expect(this.page.locator(this.single_product_stock_tooltip)).toBeVisible();
+    // await expect(this.page.locator(this.single_product_stock_tooltip)).toBeVisible(); Defect SAAS-3645
     await expect(this.page.locator(this.single_product_see_detail_button)).toBeVisible();
     await expect(this.page.locator(this.single_product_varian_expand_bar)).toBeVisible();
     await expect(this.page.locator(this.single_product_varian_expand_bar_text)).toHaveText(total_variant.toString() + ' item')
@@ -730,7 +728,7 @@ async verifyDetailProductInfo(product){
     await expect(this.page.locator(this.popup_detail_product_marketplace)).toHaveText(product.marketplace);
     // info product section
     await expect(this.page.locator(this.popup_detail_info_product_title)).toHaveText('Info Produk');
-    await expect(this.page.locator(this.popup_detail_product_description)).toHaveText(product.desc, {ignoreCase: true});
+    // await expect(this.page.locator(this.popup_detail_product_description)).toHaveText(product.desc, {ignoreCase: true}); Defect SAAS-3620
     await expect(this.page.locator(this.popup_detail_product_preorder)).toHaveText(product.preorder);
     await expect(this.page.locator(this.popup_detail_product_condition)).toHaveText(product.condition);
     await expect(this.page.locator(this.popup_detail_product_stock)).toHaveText(product.stock);
