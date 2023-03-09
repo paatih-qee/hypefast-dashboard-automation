@@ -210,7 +210,7 @@ test('Verified User edit channel allocation go to another page( tags: @melaka-pr
     await managementInventoryChannelAndStockAllocationPage.validateClickAnotherPageWhileEdit(stock_allocation);
 });
 
-test('Verified User save Tokopedia as channel priority and change it back( tags: @melaka-product-list)', async ({page})=>
+test('Verified User save Tokopedia as channel priority and change it back( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
     // saas-228 // saas-2722
@@ -225,9 +225,14 @@ test('Verified User save Tokopedia as channel priority and change it back( tags:
     // access to setting page
     await managementInventoryProductListPage.productListClickChannelAndStock();
     // User change priority channel to tokopedia
+    await managementInventoryChannelAndStockAllocationPage.changePriorityFromNoneToTokped();
+    // validate channel priority is tokped
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    await managementInventoryChannelAndStockAllocationPage.validatePriorityChangeTokopedia();
+
 });
 
-test('Verified User save Shopee as channel priority and change it back( tags: @melaka-product-list)', async ({page})=>
+test('Verified User save Shopee as channel priority and change it back( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial)', async ({page})=>
 {
     const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
     // saas-228
@@ -242,4 +247,8 @@ test('Verified User save Shopee as channel priority and change it back( tags: @m
     // access to setting page
     await managementInventoryProductListPage.productListClickChannelAndStock();
     // User change priority channel to shopee
+    await managementInventoryChannelAndStockAllocationPage.changePriorityFromNoneToShopee();
+    // validate channel priority is tokped
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    await managementInventoryChannelAndStockAllocationPage.validatePriorityChangeShopee();
 });

@@ -369,6 +369,7 @@ async createBasicInfoEmptyPeriod(promotion_data) {
     await this.page.click(this.toko_online_dropdown);
     await this.page.fill(this.nama_promosi_diskon_field, await promotion_data.promotion_name);
     await expect(this.page.locator(this.lanjutkan_button)).toBeDisabled();
+    await expect(this.page.locator(this.waktu_berakhir_field)).toBeDisabled();
     await this.basicInfoClickDraft();
 }
 
@@ -377,6 +378,7 @@ async validateBasicInfoEmptyPeriod(promotion_data) {
     await expect(this.page.locator(this.nama_promosi_diskon_field)).toHaveValue(await promotion_data.promotion_name);
     await expect(this.page.locator(this.toko_online_dropdown)).toContainText('1 toko online terpilih');
     await expect(this.page.locator(this.waktu_mulai_field)).toHaveValue("");
+    await expect(this.page.locator(this.waktu_berakhir_field)).toBeDisabled(); // add automation fo defect https://hypefast-it.atlassian.net/browse/SAAS-2366
     await expect(this.page.locator(this.waktu_berakhir_field)).toHaveValue("");
     await this.basicInfoClickDraft(); // add automation for defect https://hypefast-it.atlassian.net/browse/SAAS-2195
 }

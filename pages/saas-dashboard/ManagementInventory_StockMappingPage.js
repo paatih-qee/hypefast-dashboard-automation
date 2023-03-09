@@ -45,6 +45,7 @@ constructor(page) {
     this.product_list_tokopedia_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-variant-stock]';
     this.product_list_shopee_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-variant-stock]';
     this.product_list_tiktok_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock]';
+    this.product_list_variant_available_stock_error = '[data-testid="inventory-stock-mapping__label__variant-available-stock-error"]';
     // popup bulk update
     this.popup_bulk_update_title = '[data-testid="inventory-stock-mapping-bulk-popup__text__title"]';
     this.popup_bulk_update_close = '[data-testid="inventory-stock-mapping-bulk-popup__icon__close"]';
@@ -226,6 +227,7 @@ async stockMapSingleUpdateAllChannel(product1,stock,initial_stock){
     await this.page.fill(this.keyword_search_field, await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(1000);
+    product1.product_sku = await this.page.textContent(this.product_list_product_sku);
     initial_stock.tokopedia = await this.page.textContent(this.product_list_tokopedia_channel_stock);
     initial_stock.shopee = await this.page.textContent(this.product_list_shopee_channel_stock);
     initial_stock.offline = await this.page.textContent(this.product_list_offline_channel_stock);
@@ -352,17 +354,18 @@ async getProductVarianNameInList(){
 
 async validateStockMappingValueVariant(stock,product1,...variants){
     await this.validateStockMappingInitialStaticText();
-    await this.page.fill(this.keyword_search_field,await product1.product_name).press('Enter');
+    await this.page.fill(this.keyword_search_field,await product1.product_name);
+    await this.page.keyboard.press('Enter');
     await this.page.click(this.product_list_available_variant);
     let total_variant = variants.length;
-    let product_varian_names = await this.getShopeeProductVarianNameInList();
+    let product_varian_names = await this.getProductVarianNameInList();
     for (let i = 0; i < total_variant; i++)  {
         let index = product_varian_names.indexOf(await variants[i].name);
         await expect(this.page.locator(this.product_list_variant_name).nth(index)).toHaveText(await variants[i].name);
         await expect(this.page.locator(this.product_list_variant_sku).nth(index)).toHaveText(await variants[i].sku);
-        await expect(this.page.locator(this.product_list_offline_channel_variant_stock).nth(index)).toHaveText(await stock.offline);
-        await expect(this.page.locator(this.product_list_tokopedia_channel_variant_stock).nth(index)).toHaveText(await stock.tokopedia);
-        await expect(this.page.locator(this.product_list_shopee_channel_variant_stock).nth(index)).toHaveText(await stock.shopee);
+        await expect(this.page.locator(this.product_list_offline_channel_variant_stock).nth(index)).toHaveValue(await stock.offline);
+        await expect(this.page.locator(this.product_list_tokopedia_channel_variant_stock).nth(index)).toHaveValue(await stock.tokopedia);
+        await expect(this.page.locator(this.product_list_shopee_channel_variant_stock).nth(index)).toHaveValue(await stock.shopee);
     }
     await this.page.click(this.product_list_available_variant);
     await this.page.fill(this.keyword_search_field,'').press('Enter');
@@ -473,7 +476,35 @@ async validateProblemStockNotif() {
     // Handle Defect SAAS-3388
     await expect(this.page.locator(this.popup_bulk_update_title)).not.toBeVisible();
     await expect(this.page.locator(this.error_stock_notif_problem_stock_title)).toBeVisible();
-    //await expect(this.page.locator(this.error_stock_snackbar_stock_in)).toHaveText("Stok Masuk Baru"); // defect saas-3597 low defect
+    await expect(this.page.locator(this.error_stock_snackbar_stock_in)).toHaveText("Stok Masuk Baru"); // defect saas-3597 low defect
+}
+
+async problematicStockAccessStockIn(product1){
+    await this.page.click(this.error_stock_snackbar_stock_in);
+}
+
+async validateProductMappingProductWithStockProblem(product1, product2){
+    // search product without variant
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.product_list_available_stock_error)).toBeVisible();
+    await expect(this.page.locator(this.product_list_available_stock_error)).toHaveText('Stok bermasalah');
+    await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveText('12');
+    await this.page.click(this.product_list_select_product);
+    await expect(this.page.locator(this.product_list_select_product)).toHaveAttribute('aria-checked', 'true'); // Defect SAAS-3572
+    await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue('12');
+    await this.page.click(this.product_list_select_product);
+    await this.page.fill(this.keyword_search_field,'');
+    await this.page.keyboard.press('Enter');
+    // search product with variant 
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.product_list_available_variant);
+    await expect(this.page.locator(this.product_list_variant_available_stock_error)).toBeVisible();
+    await expect(this.page.locator(this.product_list_variant_available_stock_error)).toHaveText('Stok bermasalah'); // Defect SAAS-3646
+    await this.page.fill(this.keyword_search_field,'');
+    await this.page.keyboard.press('Enter');
 }
     
 async stockMappingChangeback(stock,product1) {

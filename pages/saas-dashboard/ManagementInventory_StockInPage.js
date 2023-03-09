@@ -47,6 +47,8 @@ constructor(page) {
     this.popup_add_product_back_button = '[data-testid="popup-add-product-stock-in__button__back"]';
     this.popup_add_product_add_sku = '[data-testid="popup-add-product-stock-in__button__add-sku"]';
     this.popup_add_product_product_not_found = '[data-testid="popup-add-product-stock-in__text__product-not-found"]';
+    this.popup_add_product_next_page = '[data-testid="__arrow__next"]';
+    this.popup_add_product_previous_page = '[data-testid="__arrow__previous"]';
     // product list product level
     this.product_list_bulk_update = '[data-testid="inventory-stock-in-product-list__button__bulk-update"]';
     this.product_list_bulk_update_price = '[data-testid="inventory-stock-in-product-list__button__bulk-update-capital-price"]';
@@ -185,10 +187,20 @@ async validateStockInExpand(){
     await this.validatePrefilledDateAndChannel();
 }
 
-async validateAddProductPopup(){
+async validateAddProductPopup(product1){
+    await this.page.click(this.add_sku_master);
     await this.page.locator(this.popup_add_product_title).first().waitFor();
-    await expect(this.page.locator(this.popup_add_product_title)).toHaveText('Pilih master SKU');
+    await expect(this.page.locator(this.popup_add_product_title)).toHaveText('Pilih Master SKU');
     await expect(this.page.locator(this.popup_add_product_close_icon)).toBeEnabled();
+    await expect(this.page.locator(this.popup_add_product_previous_page)).toBeDisabled();
+    await expect(this.page.locator(this.popup_add_product_next_page)).toBeEnabled();
+    await this.page.click(this.popup_add_product_next_page);
+    await expect(this.page.locator(this.popup_add_product_previous_page)).toBeEnabled();
+    await this.page.fill(this.popup_add_product_keyword_search,await product1.product_name); // add automation for defect SAAS-3016
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.popup_add_product_previous_page)).toBeDisabled();
+    await expect(this.page.locator(this.popup_add_product_next_page)).toBeDisabled();
+    await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product1.product_name);
 }
 
 async selectAndAddProductFromPopup(...product){
@@ -765,6 +777,18 @@ async pengembalianValidateImportDataOrder(order_data){
     await expect(this.page.locator(this.import_order_popup_shipping_name)).toHaveText(await order_data.import_order_popup_shipping_name);
     await expect(this.page.locator(this.import_order_popup_shipping_id)).toHaveText(await order_data.import_order_popup_shipping_id);
     await expect(this.page.locator(this.import_order_popup_product_name)).toHaveText(await order_data.product_name);
+}
+
+async validateStockInProblematicStock(product1){
+    // defect SAAS-3420
+    // await expect(this.page.locator(this.stock_in_title)).toHaveText('Stok Masuk Baru'); // defect SAAS-2751
+    await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
+    await expect(this.page.locator(this.target_channel_list_shopee)).toHaveAttribute('aria-checked', 'false');
+    await expect(this.page.locator(this.add_sku_master)).toBeDisabled();
+    await this.page.fill(this.keyword_search_field,await product1.product_name);
+    await this.page.click(this.product_list_available_variant);
+    await expect(this.page.locator(this.product_list_variant_total_stock_in+">> nth=0")).toHaveValue('2');
+    await expect(this.page.locator(this.product_list_variant_total_stock_in+">> nth=1")).toHaveValue('0');
 }
 
 }

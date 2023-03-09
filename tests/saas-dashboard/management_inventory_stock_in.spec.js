@@ -20,6 +20,8 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('Verified user add stock in validate stock in form page( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
+    const product1 = {product_name:'only product tokped 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
     // saas-193 // saas-233
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -35,6 +37,7 @@ test('Verified user add stock in validate stock in form page( tags: @melaka-prod
     // validate stock in page
     await managementInventoryStockInPage.validateStockInInitialPage();
     await managementInventoryStockInPage.validateStockInExpand();
+    await managementInventoryStockInPage.validateAddProductPopup(product1);
 });
 
 test('Verified user fill stock in form for pembelian only for Tokopedia and complete the stock in( tags: @melaka-product-list @melaka-parallel @melaka-regression-products-parallel )', async ({page})=>

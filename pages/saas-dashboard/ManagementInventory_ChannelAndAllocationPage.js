@@ -282,6 +282,62 @@ async validateClickAnotherPageWhileEdit(stock_allocation){
     await this.channelAndAllocationClickOtherMenu();
 }
 
+async changePriorityFromNoneToTokped(){
+    await this.page.locator(this.tokopedia_channel_priority).first().waitFor();
+    await expect(this.page.locator(this.tokopedia_channel_priority)).toHaveAttribute('aria-checked', 'false');
+    await this.page.click(this.tokopedia_channel_priority);
+    await expect(this.page.locator(this.tokopedia_channel_priority)).toHaveAttribute('aria-checked', 'true');
+    await this.channelAndAllocationClickSave();
+}
+
+async changePriorityFromNoneToShopee(){
+    await this.page.locator(this.shopee_channel_priority).first().waitFor();
+    await expect(this.page.locator(this.shopee_channel_priority)).toHaveAttribute('aria-checked', 'false');
+    await this.page.click(this.shopee_channel_priority);
+    await expect(this.page.locator(this.shopee_channel_priority)).toHaveAttribute('aria-checked', 'true');
+    await this.channelAndAllocationClickSave();
+}
+
+async changePriorityFromTokpedToShope(){
+    await expect(this.page.locator(this.shopee_channel_priority)).toHaveAttribute('aria-checked', 'false');
+    await this.page.click(this.shopee_channel_priority);
+    await this.page.locator(this.popup_priority_change_title).first().waitFor();
+    await expect(this.page.locator(this.popup_priority_change_title)).toHaveText("Ubah channel prioritas?");
+    await expect(this.page.locator(this.popup_priority_change_previous_priority)).toHaveText("tokopedia");
+    await expect(this.page.locator(this.popup_priority_change_next_priority)).toHaveText("shopee");
+    await this.page.click(this.popup_priority_change_save);
+    await expect(this.page.locator(this.shopee_channel_priority)).toHaveAttribute('aria-checked', 'true');
+}
+
+async changePriorityFromShopeeToTokped(){
+    await expect(this.page.locator(this.tokopedia_channel_priority)).toHaveAttribute('aria-checked', 'false');
+    await this.page.click(this.tokopedia_channel_priority);
+    await this.page.locator(this.popup_priority_change_title).first().waitFor();
+    await expect(this.page.locator(this.popup_priority_change_title)).toHaveText("Ubah channel prioritas?");
+    await expect(this.page.locator(this.popup_priority_change_previous_priority)).toHaveText("shopee");
+    await expect(this.page.locator(this.popup_priority_change_next_priority)).toHaveText("tokopedia");
+    await this.page.click(this.popup_priority_change_save);
+    await expect(this.page.locator(this.tokopedia_channel_priority)).toHaveAttribute('aria-checked', 'true');
+}
+
+async validatePriorityChangeTokopedia(){
+    await this.page.locator(this.tokopedia_channel_priority).first().waitFor();
+    await expect(this.page.locator(this.tokopedia_channel_priority)).toHaveAttribute('aria-checked', 'true');
+    await this.changePriorityFromTokpedToShope()
+    await this.page.click(this.shopee_channel_priority);
+    await expect(this.page.locator(this.shopee_channel_priority)).toHaveAttribute('aria-checked', 'false');
+    await this.channelAndAllocationClickSave();
+}
+
+async validatePriorityChangeShopee(){
+    await this.page.locator(this.shopee_channel_priority).first().waitFor();
+    await expect(this.page.locator(this.shopee_channel_priority)).toHaveAttribute('aria-checked', 'true');
+    await this.changePriorityFromShopeeToTokped()
+    await this.page.click(this.tokopedia_channel_priority);
+    await expect(this.page.locator(this.tokopedia_channel_priority)).toHaveAttribute('aria-checked', 'false');
+    await this.channelAndAllocationClickSave();
+}
+
 }
 
 module.exports = {ManagementInventoryChannelAndStockAllocationPage}
