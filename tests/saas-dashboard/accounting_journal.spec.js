@@ -140,18 +140,99 @@ test('Validate accounting journal filter loss summary ( tags: @melaka-journal )'
 
 test('Validate details manual notes entry ( tags: @melaka-journal )', async ({page})=>
 {
-    // TO DO
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+    const entry_data = {}; // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // validate detail entry
+    await journalPage.validateManualEntryDetails(entry_data);
 });
 
-test('Validate details order notes entry ( tags: @melaka-journal )', async ({page})=>
+test('Validate details order notes entry shopee marketplace ( tags: @melaka-journal )', async ({page})=>
 {
-    // TO DO
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+    const entry_data_shopee = {marketplace: 'Shopee', category:'', label:'', date:'', total_income:'', deduction:'', invoice_id:'', order_id:''};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // validate detail entry order shopee
+    await journalPage.validateOrderEntryDetails(entry_data_shopee);
+    await journalPage.clickCloseOrderEntryDetails();
+    await journalPage.validateOrderEntryDetails(entry_data_shopee);
+    await journalPage.clickDeleteOrderEntryDetails();
+    await journalPage.clickCancelDeleteOrderEntryDetails();
+    await journalPage.clickDeleteOrderEntryDetails();
+    await journalPage.clickConfirmGoToMarketplaceOrderEntryDetails();
+});
+
+test('Validate details order notes entry tokopedia marketplace ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+    const entry_data_tokped = {marketplace: 'Tokped', category:'', label:'', date:'', total_income:'', deduction:'', invoice_id:'', order_id:''};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // validate detail entry order shopee
+    await journalPage.validateOrderEntryDetails(entry_data_tokped);
+    await journalPage.clickCloseOrderEntryDetails();
+    await journalPage.validateOrderEntryDetails(entry_data_tokped);
+    await journalPage.clickDeleteOrderEntryDetails();
+    await journalPage.clickCancelDeleteOrderEntryDetails();
+    await journalPage.clickDeleteOrderEntryDetails();
+    await journalPage.clickConfirmGoToMarketplaceOrderEntryDetails();
+});
+
+test('Validate details order notes entry tiktok marketplace ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+    const entry_data_tiktok = {marketplace: 'Tiktok', category:'', label:'', date:'', total_income:'', deduction:'', invoice_id:'', order_id:''};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // validate detail entry order shopee
+    await journalPage.validateOrderEntryDetails(entry_data_tiktok);
+    await journalPage.clickCloseOrderEntryDetails();
+    await journalPage.validateOrderEntryDetails(entry_data_tiktok);
+    await journalPage.clickDeleteOrderEntryDetails();
+    await journalPage.clickCancelDeleteOrderEntryDetails();
+    await journalPage.clickDeleteOrderEntryDetails();
+    await journalPage.clickConfirmGoToMarketplaceOrderEntryDetails();
 });
 
 test('Validate form submission accounting journal ( tags: @melaka-journal )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    const entry_data = {}; // to do
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -173,18 +254,25 @@ test('Validate form submission accounting journal ( tags: @melaka-journal )', as
     await journalPage.validateSelectAllCategories();
     // fill all mandatory field
     const category = await journalPage.chooseRandomCategories();
-    await journalPage.validateFillAllMandatoryFormManualEntry(category);
+    await journalPage.validateFillAllMandatoryFormManualEntry(entry_data);
     // validate cancel with mandatory field add new entry
     await journalPage.clickCancelEntryButton();
-    // validate confirmation popup batalkan
-    // validate confirmation save entry
-    // validate new entries
+    await journalPage.validateConfirmCancelEntryPopop();
+    // validate confirmation popup lanjutkan
+    await journalPage.clickConfirmContinueEntryButton();
+    // validate cancel with mandatory field add new entry
+    await journalPage.clickCancelEntryButton();
+    await journalPage.validateConfirmCancelEntryPopop();
+    // validate confirmation popup delete
+    await journalPage.clickConfirmDeleteEntryButton();
 });
 
 test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    const entry_data = {}; // to do
+    const edited_entry_data = {}; // to do
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -195,10 +283,20 @@ test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal
     await journalPage.clickAddNewNotesButton();
     // fill all mandatory field
     const category = await journalPage.chooseRandomCategories();
-    await journalPage.validateFillAllMandatoryFormManualEntry(category);
+    await journalPage.validateFillAllMandatoryFormManualEntry(entry_data);
     // submit new entry
     await journalPage.clickSaveEntryButton();
-    // to do validate details
-    // edit
-    // delete
+    // validate details entry
+    await journalPage.validateManualEntryDetails(entry_data);
+    // edit manual entry
+    await journalPage.clickChangeManualEntryDetails();
+    await journalPage.validateExisitingFormManualEntry(entry_data);
+    await journalPage.EditFormManualEntry(edited_entry_data);
+    // validate details entry
+    await journalPage.validateManualEntryDetails(entry_data);
+    // validate delete
+    await journalPage.clickDeleteManualEntryDetails();
+    await journalPage.clickConfirmDeleteManualEntryDetails();
+    // validate details entry
+    await journalPage.validateDeletedManualEntryDetails(entry_data);
 });

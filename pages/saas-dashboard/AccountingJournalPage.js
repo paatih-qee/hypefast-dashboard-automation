@@ -116,7 +116,7 @@ constructor(page) {
     // Popup Cancel Confirmation
     this.journal_popup_cancel_confirmation_title= '[data-testid="journal-cancel-confirm-popup__text__title"]';
     this.journal_popup_cancel_confirmation_desc= '[data-testid="journal-cancel-confirm-popup__text__desc"]';
-    this.journal_popup_cancel_confirmation_save= '[data-testid="journal-cancel-confirm-popup__button__save"]';
+    this.journal_popup_cancel_confirmation_continue= '[data-testid="journal-cancel-confirm-popup__button__save"]';
     this.journal_popup_cancel_confirmation_back= '[data-testid="journal-cancel-confirm-popup__button__back"]';
     // Popup Change Source Confirmation
     this.journal_popup_change_source_title= '[data-testid="journal-change-source-popup__text__title"]';
@@ -145,6 +145,37 @@ constructor(page) {
     this.journal_details_result_net_variable= '[data-testid="journal-summary-details__text__result-net-variable"]';
     this.journal_details_result_net_value= '[data-testid="journal-summary-details__text__result-net-value"]';
     this.journal_details_close_button= '[data-testid="journal-summary-details__button__close"]';
+    // manual notes details entry
+    this.journal_entries_details_title = '[data-testid="journal-entries-details__text__title"]';
+    this.journal_entries_details_category_title = '[data-testid="journal-entries-details__text__category-title"]';
+    this.journal_entries_details_category_icon = '[data-testid="journal-entries-details__text__category-icon"]';
+    this.journal_entries_details_marketplace = '[data-testid="journal-entries-details__text__marketplace]';
+    this.journal_entries_details_marketplace_icon = '[data-testid="journal-entries-details__text__marketplace-icon"]';
+    this.journal_entries_details_category_value = '[data-testid="journal-entries-details__text__category-value"]';
+    this.journal_entries_details_category_label = '[data-testid="journal-entries-details__label__category-label"]';
+    this.journal_entries_details_date_title = '[data-testid="journal-entries-details__text__date-title"]';
+    this.journal_entries_details_date_value = '[data-testid="journal-entries-details__text__date-value"]';
+    this.journal_entries_details_notes_title = '[data-testid="journal-entries-details__text__notes-title"]';
+    this.journal_entries_details_notes_value = '[data-testid="journal-entries-details__text__notes-value"]';
+    this.journal_entries_details_total_title = '[data-testid="journal-entries-details__text__total-title"]';
+    this.journal_entries_details_total_value = '[data-testid="journal-entries-details__text__total-value"]';
+    this.journal_entries_details_deduction_title = '[data-testid="journal-entries-details__text__deduction-title"]';
+    this.journal_entries_details_deduction_value = '[data-testid="journal-entries-details__text__deduction-value"]';
+    this.journal_entries_details_additional_info_title = '[data-testid="journal-entries-details__text__additional-title"]';
+    this.journal_entries_details_additional_profit_title = '[data-testid="journal-entries-details__text__profit-title"]';
+    this.journal_entries_details_additional_profit_value = '[data-testid="journal-entries-details__text__profit-value"]';
+    this.journal_entries_details_additional_stock_title = '[data-testid="journal-entries-details__text__stock-title"]';
+    this.journal_entries_details_additional_stock_value = '[data-testid="journal-entries-details__text__stock-value"]';
+    this.journal_entries_details_order_information = '[data-testid="journal-entries-details__text__order-info"]';
+    this.journal_entries_details_delete_button = '[data-testid="journal-entries-details__button__delete"]';
+    this.journal_entries_details_change_button = '[data-testid="journal-entries-details__button__change"]';
+    // -- confirm delete notes details entry
+    this.journal_entries_details_confirm_delete_question = '[data-testid="journal-entries-details__text__question"]';
+    this.journal_entries_details_confirm_delete_button = '[data-testid="journal-entries-details__button__confirm-delete"]';
+    this.journal_entries_details_confirm_cancel_button = '[data-testid="journal-entries-details__button__confirm-cancel"]';
+    // order notes details entry
+    this.journal_entries_details_close_button = '[data-testid="journal-entries-details__button__close"]';
+    this.journal_entries_details_confirm_goto_marketplace_button = '[data-testid="journal-entries-details__button__goto-connection"]';
 }
 
 async validateConnectionPopup() {
@@ -289,9 +320,8 @@ async validateCategoryModal(){
     await expect(this.page.locator(this.journal_category_pendapatan_lain)).toHaveText('Pendapatan Lainnya');
 }
 
-async validateFillAllMandatoryFormManualEntry(category){
+async validateFillAllMandatoryFormManualEntry(entry_data){
     var today = ''; // to do date today
-    var total = '100000';
     // form title
     await this.page.waitForSelector(this.journal_form_title);
     await expect(this.page.locator(this.journal_form_title)).toHaveText('Tambah Catatan');
@@ -300,15 +330,15 @@ async validateFillAllMandatoryFormManualEntry(category){
     await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
     await expect(this.page.locator(this.journal_form_change_source_link)).toBeDisabled();
     // fill mandatory data
-    await this.chooseCategories(category);
+    await this.chooseCategories(entry_data.category);
     await this.page.fill(this.journal_manual_form_total_field, total);
     // validate value input form manual
     await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
-    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText(category);
+    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText(entry_data.category);
     await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
-    await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp '+total);
+    await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp '+entry_data.total);
     await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
-    await expect(this.page.locator(this.journal_manual_form_notes_field)).toHaveAttribute('placeholder', 'Tulis keterangan')
+    await expect(this.page.locator(this.journal_manual_form_notes_field)).toHaveAttribute('placeholder', entry_data.notes)
     await expect(this.page.locator(this.journal_manual_form_date_title)).toHaveText('Tanggal');
     await expect(this.page.locator(this.journal_manual_form_date_value)).toHaveText(today);
     // validate default save and cancel button form
@@ -322,6 +352,23 @@ async clickSaveEntryButton(){
 
 async clickCancelEntryButton(){
     await this.page.click(this.journal_form_cancel_button);
+}
+
+async validateConfirmCancelEntryPopop(){
+    const desc = 'Kamu sudah sampai setengah pengisian. Lanjutkan catatan untuk melanjutkan pengisian catatan Kamu.';
+
+    await expect(this.page.locator(this.journal_popup_cancel_confirmation_title)).toHaveText('Batal');
+    await expect(this.page.locator(this.journal_popup_cancel_confirmation_desc)).toHaveText(desc);
+    await expect(this.page.locator(this.journal_popup_cancel_confirmation_continue)).toBeEnabled();
+    await expect(this.page.locator(this.journal_popup_cancel_confirmation_back)).toBeEnabled();
+}
+
+async clickConfirmContinueEntryButton(){
+    await this.page.click(this.journal_popup_cancel_confirmation_continue);
+}
+
+async clickConfirmDeleteEntryButton(){
+    await this.page.click(this.journal_popup_cancel_confirmation_back);
 }
 
 async validateAccountingJournalPage(){
@@ -414,18 +461,177 @@ async validateSummaryTableIsDraw(){
     await expect(this.page.locator(this.journal_result_value)).toHaveAttribute('color','black');
 }
 
-async validateTableIsNoDataEntries(){
-    await this.page.waitForSelector(this.journal_empty_date_image);
-    await expect(this.page.locator(this.journal_empty_date_image)).toBeVisible();
-    await expect(this.page.locator(this.journal_empty_data_text)).toHaveText('Belum ada catatan keuangan. Buat catatan keuanganmu disini');
-    // validate no journal details table
-    await expect(this.page.locator(this.journal_table_header_rincian)).not.toBeVisible();
-    await expect(this.page.locator(this.journal_table_header_income)).not.toBeVisible();
-    await expect(this.page.locator(this.journal_table_header_expense)).not.toBeVisible();
-    await expect(this.page.locator(this.journal_table_dates)).not.toBeVisible();
-    await expect(this.page.locator(this.journal_table_dates)).not.toBeVisible();
-    await expect(this.page.locator(this.journal_table_values_income)).not.toBeVisible();
-    await expect(this.page.locator(tthis.journal_table_values_expense)).not.toBeVisible();
+async validateTableEntries(){
+    // table header
+    await expect(this.page.locator(this.journal_table_header_rincian)).toHaveText('Rincian');
+    await expect(this.page.locator(this.journal_table_header_income)).toHaveText('Pemasukan');
+    await expect(this.page.locator(this.journal_table_header_expense)).toHaveText('Pengeluaran');
+    // table row
+    await expect(this.page.locator(this.journal_table_dates)).toBeVisible();
+    await expect(this.page.locator(this.journal_table_items)).toBeVisible();
+    await expect(this.page.locator(this.journal_table_values_income)).toBeVisible();
+    await expect(this.page.locator(this.journal_table_values_expense)).toBeVisible();
 }
+
+async validateEntryOnTable(entryType, entryName, entryValues){
+    await this.validateTableEntries();
+    if (entryType === 'Income') {
+        await expect(this.page.locator(this.journal_table_items).nth(0)).toHaveText(entryName);
+        await expect(this.page.locator(this.journal_table_values_income).nth(0)).toHaveText(entryValues);
+    } else if (entryType === 'Expense') {
+        await expect(this.page.locator(this.journal_table_items).nth(0)).toHaveText(entryName);
+        await expect(this.page.locator(this.journal_table_values_expense).nth(0)).toHaveText(entryValues);
+    } else {
+        console.error(`${entryType} is wrong entry type, only Income or Expense allowed`);
+    }
+}
+
+async validateDeletedManualEntryDetails(entry_data){
+    await this.validateTableEntries();
+    if (entry_data.category_type === 'Income') {
+        await expect(this.page.locator(this.journal_table_items).nth(0)).not.toHaveText(entry_data.category);
+        await expect(this.page.locator(this.journal_table_values_income).not.nth(0)).toHaveText(entry_data.value);
+    } else if (entryType === 'Expense') {
+        await expect(this.page.locator(this.journal_table_items).nth(0)).not.toHaveText(entry_data.category);
+        await expect(this.page.locator(this.journal_table_values_expense).nth(0)).not.toHaveText(entry_data.value);
+    } else {
+        console.error(`${entryType} is wrong entry type, only Income or Expense allowed`);
+    }
+}
+
+async validateManualEntryDetails(entry_data){
+    // manual notes details entry
+    await expect(this.page.locator(this.journal_entries_details_title)).toHaveText('Rincian Catatan');
+    await expect(this.page.locator(this.journal_entries_details_category_title)).toHaveText('Kategori Catatan');
+    await expect(this.page.locator(this.journal_entries_details_category_icon)).toBeVisible();
+    await expect(this.page.locator(this.journal_entries_details_category_value)).toHaveText(entry_data.category);
+    await expect(this.page.locator(this.journal_entries_details_category_label)).toHaveText(entry_data.category_type);
+    await expect(this.page.locator(this.journal_entries_details_date_title)).toHaveText('Tanggal');
+    await expect(this.page.locator(this.journal_entries_details_date_value)).toHaveText(entry_data.date);
+    await expect(this.page.locator(this.journal_entries_details_note_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_entries_details_note_value)).toHaveText(entry_data.note);
+    await expect(this.page.locator(this.journal_entries_details_total_title)).toHaveText('Total');
+    await expect(this.page.locator(this.journal_entries_details_total_value)).toHaveText(entry_data.value);
+    await expect(this.page.locator(this.journal_entries_details_delete_button)).toBeVisible();
+    await expect(this.page.locator(this.journal_entries_details_change_button)).toBeVisible();
+}
+
+async clickDeleteManualEntryDetails(){
+    const question = 'Apakah Kamu yakin ingin menghapus rincian ini?';
+    this.page.click(this.journal_entries_details_delete_button);
+    await expect(this.page.locator(this.journal_entries_details_confirm_delete_question)).toHaveText(question);
+    await expect(this.page.locator(this.journal_entries_details_confirm_delete_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_entries_details_confirm_cancel_button)).toBeEnabled();
+}
+
+async clickConfirmDeleteManualEntryDetails(){
+    this.page.click(this.journal_entries_details_confirm_delete_button);
+}
+
+async clickCancelDeleteManualEntryDetails(){
+    this.page.click(this.journal_entries_details_confirm_cancel_button);
+}
+
+async clickChangeManualEntryDetails(){
+    this.page.click(this.journal_entries_details_change_button);
+}
+
+async validateExisitingFormManualEntry(entry_data){
+    var today = ''; // to do date today
+    // form title
+    await this.page.waitForSelector(this.journal_form_title);
+    await expect(this.page.locator(this.journal_form_title)).toHaveText('Tambah Catatan');
+    // validate default note source and disabled link for R1
+    await expect(this.page.locator(this.journal_form_source_title)).toHaveText('Sumber Catatan');
+    await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
+    await expect(this.page.locator(this.journal_form_change_source_link)).toBeDisabled();
+    // validate value input form manual
+    await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
+    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText(entry_data.category);
+    await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
+    await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp '+entry_data.total);
+    await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_manual_form_notes_field)).toHaveAttribute('placeholder', entry_data.notes)
+    await expect(this.page.locator(this.journal_manual_form_date_title)).toHaveText('Tanggal');
+    await expect(this.page.locator(this.journal_manual_form_date_value)).toHaveText(today);
+    // validate default save and cancel button form
+    await expect(this.page.locator(this.journal_form_save_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_form_cancel_button)).toBeEnabled();
+}
+
+async EditFormManualEntry(entry_data){
+    var today = ''; // to do date today
+    // form title
+    await this.page.waitForSelector(this.journal_form_title);
+    await expect(this.page.locator(this.journal_form_title)).toHaveText('Tambah Catatan');
+    // validate default note source and disabled link for R1
+    await expect(this.page.locator(this.journal_form_source_title)).toHaveText('Sumber Catatan');
+    await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
+    await expect(this.page.locator(this.journal_form_change_source_link)).toBeDisabled();
+    // fill mandatory data
+    await this.chooseCategories(entry_data.category);
+    await this.page.fill(this.journal_manual_form_total_field, total);
+    // validate value input form manual
+    await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
+    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText(entry_data.category);
+    await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
+    await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp '+entry_data.total);
+    await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_manual_form_notes_field)).toHaveAttribute('placeholder', entry_data.notes)
+    await expect(this.page.locator(this.journal_manual_form_date_title)).toHaveText('Tanggal');
+    await expect(this.page.locator(this.journal_manual_form_date_value)).toHaveText(today);
+    // validate default save and cancel button form
+    await expect(this.page.locator(this.journal_form_save_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_form_cancel_button)).toBeEnabled();
+}
+
+async validateOrderEntryDetails(entry_data){
+    // order notes details entry
+    await expect(this.page.locator(this.journal_entries_details_title)).toHaveText('Rincian Catatan');
+    await expect(this.page.locator(this.journal_entries_details_category_title)).toHaveText('Kategori Catatan');
+    await expect(this.page.locator(this.journal_entries_details_category_value)).toHaveText(entry_data.category);
+    await expect(this.page.locator(this.journal_entries_details_marketplace_icon)).toBeVisible();
+    await expect(this.page.locator(this.journal_entries_details_marketplace)).toHaveText(entry_data.marketplace);
+    await expect(this.page.locator(this.journal_entries_details_category_label)).toHaveText(entry_data.category_type);
+    await expect(this.page.locator(this.journal_entries_details_date_title)).toHaveText('Tanggal');
+    await expect(this.page.locator(this.journal_entries_details_date_value)).toHaveText(entry_data.date);
+    await expect(this.page.locator(this.journal_entries_details_note_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_entries_details_order_id)).toHaveText(entry_data.order_id);
+    await expect(this.page.locator(this.journal_entries_details_invoice_id)).toHaveText(entry_data.invoice_id);
+    await expect(this.page.locator(this.journal_entries_details_total_title)).toHaveText('Total Pemasukan');
+    await expect(this.page.locator(this.journal_entries_details_total_value)).toHaveText(entry_data.value);
+    await expect(this.page.locator(this.journal_entries_details_deduction_title)).toHaveText(`Potongan Penjualan (${entry_data.promotion_name}) & Biaya lainnya `);
+    await expect(this.page.locator(this.journal_entries_details_deduction_value)).toHaveText(entry_data.deduction);
+    await expect(this.page.locator(this.journal_entries_details_additional_info_title)).toHaveText('Info Tambahan');
+    await expect(this.page.locator(this.journal_entries_details_additional_profit_title)).toHaveText('Profit');
+    await expect(this.page.locator(this.journal_entries_details_additional_profit_value)).toHaveText(entry_data.profit);
+    await expect(this.page.locator(this.journal_entries_details_additional_stock_title)).toHaveText('Stok');
+    await expect(this.page.locator(this.journal_entries_details_additional_stock_value)).toHaveText(entry_data.stock);
+    await expect(this.page.locator(this.journal_entries_details_order_information)).toHaveText('Kamu tidak dapat mengubah catatan yang berasal dari Impor Dokumen Toko Online.');
+    await expect(this.page.locator(this.journal_entries_details_delete_button)).toBeVisible();
+    await expect(this.page.locator(this.journal_entries_details_change_button)).toBeVisible();
+}
+
+async clickCloseOrderEntryDetails(){
+    this.page.click(this.journal_entries_details_close_button);
+}
+
+async clickDeleteOrderEntryDetails(){
+    const question = "Penghapusan data dari orderan Toko Online tidak didukung. Untuk menghapus data, lakukan diskoneksi akun Toko Online. Klik 'Ya' untuk menuju halaman manajemen koneksi Toko Online.";
+    this.page.click(this.journal_entries_details_delete_button);
+    await expect(this.page.locator(this.journal_entries_details_confirm_delete_question)).toHaveText(question);
+    await expect(this.page.locator(this.journal_entries_details_confirm_goto_marketplace_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_entries_details_confirm_cancel_button)).toBeEnabled();
+
+}
+
+async clickConfirmGoToMarketplaceOrderEntryDetails(){
+    this.page.click(this.journal_entries_details_confirm_goto_marketplace_button);
+}
+
+async clickCancelDeleteOrderEntryDetails(){
+    this.page.click(this.journal_entries_details_confirm_cancel_button);
+}
+
 }
 module.exports = {AccountingJournalPage};
