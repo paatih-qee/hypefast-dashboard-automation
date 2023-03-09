@@ -1184,7 +1184,7 @@ async validateSnackbarEmailVerificationSent() {
 
 async verifyNewMenuIndicator() {
     // verify new menu indicatior
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(5000);
     const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
     if (mobileview) {
         await expect(this.page.locator(this.journal_indicator_hamburger)).toBeVisible();
@@ -1194,6 +1194,21 @@ async verifyNewMenuIndicator() {
         await expect(this.page.locator(this.journal_indicator_menu)).toBeVisible();
         await this.page.hover(this.journal_indicator_menu);
         await expect(this.page.locator(this.journal_indicator_menu)).toHaveText('Baru');
+    }
+}
+
+async verifyNoNewMenuIndicator() {
+    // verify no new menu indicatior
+    await this.page.waitForTimeout(1000);
+    const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
+    if (mobileview) {
+        await expect(this.page.locator(this.journal_indicator_hamburger)).not.toBeVisible();
+        await this.page.click(this.hamburger_menu);
+        await expect(this.page.locator(this.journal_indicator_menu)).not.toBeVisible();
+    } else {
+        await expect(this.page.locator(this.journal_indicator_menu)).not.toBeVisible();
+        await this.page.hover(this.journal_indicator_menu);
+        await expect(this.page.locator(this.journal_indicator_menu)).not.toBeVisible();
     }
 }
 

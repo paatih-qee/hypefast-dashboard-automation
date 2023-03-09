@@ -71,16 +71,22 @@ constructor(page) {
     this.journal_source_option_import= '[data-testid="journal-source-option__button__import"]';
     // Input form general
     this.journal_form_title='[data-testid="journal-form__text__title"]';
-    this.journal_form_source_value='[data-testid="journal-form__text__source"]';
+    this.journal_form_source_title ='[data-testid="journal-form__text__source-title"]';
+    this.journal_form_source_value ='[data-testid="journal-form__text__source-value"]';
     this.journal_form_change_source_link='[data-testid="journal-form__text-link__change"]';
+    // -- Input form manual
+    this.journal_manual_form_category_title='[data-testid="journal-manual-form__text__category-title"]';
+    this.journal_manual_form_category_field='[data-testid="journal-manual-form__field__category-value"]';
+    this.journal_manual_form_total_title='[data-testid="journal-manual-form__text__total-title"]';
+    this.journal_manual_form_total_field='[data-testid="journal-manual-form__field__total-value"]';
+    this.journal_manual_form_notes_title='[data-testid="journal-manual-form__text__notes-title"]'
+    this.journal_manual_form_notes_field='[data-testid="journal-manual-form__field__notes-value"]';
+    this.journal_manual_form_date_title='[data-testid="journal-manual-form__text__date-title"]';
+    this.journal_manual_form_date_value='[data-testid="journal-manual-form__text__date-value"]';
+    this.journal_manual_form_date_datepicker='[data-testid="journal-manual-form__datepicker__date"]';
     // -- save and cancel button form
     this.journal_form_save_button='[data-testid="journal-form__button__save"]';
     this.journal_form_cancel_button='[data-testid="journal-form__button__cancel"]';
-    // -- Input form manual
-    this.journal_manual_form_category_dropdown='[data-testid="journal-manual-form__dropdown__category"]';
-    this.journal_manual_form_total_field='[data-testid="journal-manual-form__field__total"]';
-    this.journal_manual_form_notes_field='[data-testid="journal-manual-form__field__notes"]';
-    this.journal_manual_form_date='[data-testid="journal-manual-form__datepicker__date"]';
     // -- Category
     this.journal_category_title = '[data-testid="journal-manual-form__text__select-category-title"]'
     this.journal_category_expese_subtitle = '[data-testid="journal-manual-form__text__expense-category-title"]'
@@ -213,11 +219,120 @@ async clickAgreeAndContinueDisclaimer(){
     await this.validateDisclaimerPopup('not visible');
 }
 
+async validateDefaultFormManualEntry(){
+    var today = ''; // to do date today
+    // form title
+    await this.page.waitForSelector(this.journal_form_title);
+    await expect(this.page.locator(this.journal_form_title)).toHaveText('Tambah Catatan');
+    // validate default note source and disabled link for R1
+    await expect(this.page.locator(this.journal_form_source_title)).toHaveText('Sumber Catatan');
+    await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
+    await expect(this.page.locator(this.journal_form_change_source_link)).toBeDisabled();
+    // validate default input form manual
+    await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
+    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText('Pilih Pengeluaran/Pemasukan');
+    await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
+    await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveAttribute('placeholder', 'Rp 0');
+    await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_manual_form_notes_field)).toHaveAttribute('placeholder', 'Tulis keterangan')
+    await expect(this.page.locator(this.journal_manual_form_date_title)).toHaveText('Tanggal');
+    await expect(this.page.locator(this.journal_manual_form_date_value)).toHaveText(today);
+    // validate default save and cancel button form
+    await expect(this.page.locator(this.journal_form_save_button)).toBeDisabled();
+    await expect(this.page.locator(this.journal_form_cancel_button)).toBeEnabled();
+}
+
+async chooseCategories(categories){
+    // categories should be following text on category option, example : "Harga Pokok Penjualan", except for "Sewa Kantor / Tempat Usaha" just mention "Sewa Kantor"
+    categories = categories.replace(/\s+/g, '_').toLocaleLowerCase();
+    console.log(`selected category : ${categories}`);
+    // select categories
+    await this.page.click(this.journal_manual_form_category_field);
+    await this.validateCategoryModal();
+    await this.page.click(this[`journal_category_${categories}`]);
+    // validate categories already selected
+    await this.waitForSelector(this.journal_manual_form_category_field);
+    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText(categories);
+}
+
+async validateSelectAllCategories(){
+    let categories = ['Harga Pokok Penjualan','Pemasaran','Transportasi','Sewa Kantor','Upah Pegawai','Biaya Lainnya','Pemasukan','Pendapatan Lainnya']
+
+    for (let i = 0; i < categories.length; i++) {
+        chooseCategories(categories[i]);
+    }
+}
+
+async chooseRandomCategories(){
+    const categories = ['Harga Pokok Penjualan', 'Pemasaran', 'Transportasi', 'Sewa Kantor', 'Upah Pegawai', 'Biaya Lainnya', 'Pemasukan', 'Pendapatan Lainnya'];
+    const category = categories[Math.floor(Math.random() * categories.length)];
+
+    return category
+}
+
+async validateCategoryModal(){
+    await this.page.waitForSelector(this.journal_category_title);
+    await expect(this.page.locator(this.journal_category_title)).toHaveText('Pilih Kategori Catatan');
+    // validate category expense
+    await expect(this.page.locator(this.journal_category_expese_subtitle)).toHaveText('Pengeluaran');
+    await expect(this.page.locator(this.journal_category_expese_subtitle)).toHaveAttribute('color','red');
+    await expect(this.page.locator(this.journal_category_harga_pokok_penjualan)).toHaveText('Harga Pokok Penjualan');
+    await expect(this.page.locator(this.journal_category_pemasaran)).toHaveText('Pemasaran');
+    await expect(this.page.locator(this.journal_category_transportasi)).toHaveText('Transportasi');
+    await expect(this.page.locator(this.journal_category_sewa_kantor)).toHaveText('Sewa Kantor / Tempat Usaha');
+    await expect(this.page.locator(this.journal_category_upah_pegawai)).toHaveText('Upah Pegawai');
+    await expect(this.page.locator(this.journal_category_biaya_lain)).toHaveText('Biaya Lainnya');
+    // validate category income
+    await expect(this.page.locator(this.journal_category_income_subtitle)).toHaveText('Pemasukan');
+    await expect(this.page.locator(this.journal_category_income_subtitle)).toHaveAttribute('color','green');
+    await expect(this.page.locator(this.journal_category_penjualan)).toHaveText('Penjualan');
+    await expect(this.page.locator(this.journal_category_pendapatan_lain)).toHaveText('Pendapatan Lainnya');
+}
+
+async validateFillAllMandatoryFormManualEntry(category){
+    var today = ''; // to do date today
+    var total = '100000';
+    // form title
+    await this.page.waitForSelector(this.journal_form_title);
+    await expect(this.page.locator(this.journal_form_title)).toHaveText('Tambah Catatan');
+    // validate default note source and disabled link for R1
+    await expect(this.page.locator(this.journal_form_source_title)).toHaveText('Sumber Catatan');
+    await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
+    await expect(this.page.locator(this.journal_form_change_source_link)).toBeDisabled();
+    // fill mandatory data
+    await this.chooseCategories(category);
+    await this.page.fill(this.journal_manual_form_total_field, total);
+    // validate value input form manual
+    await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
+    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText(category);
+    await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
+    await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp '+total);
+    await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_manual_form_notes_field)).toHaveAttribute('placeholder', 'Tulis keterangan')
+    await expect(this.page.locator(this.journal_manual_form_date_title)).toHaveText('Tanggal');
+    await expect(this.page.locator(this.journal_manual_form_date_value)).toHaveText(today);
+    // validate default save and cancel button form
+    await expect(this.page.locator(this.journal_form_save_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_form_cancel_button)).toBeEnabled();
+}
+
+async clickSaveEntryButton(){
+    await this.page.click(this.journal_form_save_button);
+}
+
+async clickCancelEntryButton(){
+    await this.page.click(this.journal_form_cancel_button);
+}
+
 async validateAccountingJournalPage(){
     await this.page.waitForSelector(this.journal_title);
     await expect(this.page.locator(this.journal_title)).toHaveText('Catatan Keuangan');
     await expect(this.page.locator(this.journal_description)).toHaveText('Rekapitulasi transaksi keuangan kamu dari toko online dan transaksi manual.');
     await expect(this.page.locator(this.journal_add_notes_button)).toBeEnabled();
+}
+
+async clickAddNewNotesButton(){
+    await this.page.click(this.journal_add_notes_button);
 }
 
 async validatePeriodValue(period=''){

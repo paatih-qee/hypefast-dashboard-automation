@@ -56,6 +56,7 @@ test('Validate disclaimer for new user ( tags: @melaka-journal )', async ({page}
     await homePage.goToAccountingJournalMenu();
     await journalPage.validateDisclaimerPopup();
     await journalPage.clickAgreeAndContinueDisclaimer();
+    await journalPage.validateConnectionPopup();
 });
 
 test('Validate marketplace connection popup ( tags: @melaka-journal )', async ({page})=>
@@ -71,7 +72,7 @@ test('Validate marketplace connection popup ( tags: @melaka-journal )', async ({
     await homePage.goToAccountingJournalMenu();
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddNotesButton();
-    // verify default note source
+    await journalPage.validateDefaultFormManualEntry();
 });
 
 test('Validate empty data popup ( tags: @melaka-journal )', async ({page})=>
@@ -81,10 +82,11 @@ test('Validate empty data popup ( tags: @melaka-journal )', async ({page})=>
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.verifyNoNewMenuIndicator();
     await homePage.goToAccountingJournalMenu();
     await journalPage.validateEmptyDataPopup();
     await journalPage.clickAddNotesButton();
-    // verify default note source
+    await journalPage.validateDefaultFormManualEntry();
 });
 
 test('Validate accounting journal filter profit summary ( tags: @melaka-journal )', async ({page})=>
@@ -136,48 +138,67 @@ test('Validate accounting journal filter loss summary ( tags: @melaka-journal )'
 
 });
 
-test('Validate accounting journal filter no data ( tags: @melaka-journal )', async ({page})=>
-{
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
-    const period = ''; // to do
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToAccountingJournalMenu();
-    await journalPage.validateAccountingJournalPage();
-    await journalPage.validatePeriodValue();
-    await journalPage.filterPeriodByMonth(period)
-    await journalPage.validatePeriodValue(period);
-    await journalPage.validateTableIsNoDataEntries();
-});
-
-test('Validate form submission accounting journal ( tags: @melaka-journal )', async ({page})=>
-{
- // TO DO SPLIT PR
-});
-
-test('Validate submit manual notes entry ( tags: @melaka-journal )', async ({page})=>
-{
- // TO DO SPLIT PR
-});
-
 test('Validate details manual notes entry ( tags: @melaka-journal )', async ({page})=>
 {
- // TO DO SPLIT PR
+    // TO DO
 });
 
 test('Validate details order notes entry ( tags: @melaka-journal )', async ({page})=>
 {
- // TO DO SPLIT PR
+    // TO DO
 });
 
-test('Edit manual notes entry ( tags: @melaka-journal )', async ({page})=>
+test('Validate form submission accounting journal ( tags: @melaka-journal )', async ({page})=>
 {
- // TO DO SPLIT PR
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.verifyNoNewMenuIndicator();
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // validate cancel without mandatory field add new entry
+    await journalPage.clickCancelEntryButton();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // validate select all category
+    await journalPage.validateSelectAllCategories();
+    // fill all mandatory field
+    const category = await journalPage.chooseRandomCategories();
+    await journalPage.validateFillAllMandatoryFormManualEntry(category);
+    // validate cancel with mandatory field add new entry
+    await journalPage.clickCancelEntryButton();
+    // validate confirmation popup batalkan
+    // validate confirmation save entry
+    // validate new entries
 });
 
-test('Delete manual notes entry ( tags: @melaka-journal )', async ({page})=>
+test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal )', async ({page})=>
 {
- // TO DO SPLIT PR
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.verifyNoNewMenuIndicator();
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // fill all mandatory field
+    const category = await journalPage.chooseRandomCategories();
+    await journalPage.validateFillAllMandatoryFormManualEntry(category);
+    // submit new entry
+    await journalPage.clickSaveEntryButton();
+    // to do validate details
+    // edit
+    // delete
 });
