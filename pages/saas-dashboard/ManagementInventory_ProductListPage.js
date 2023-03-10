@@ -170,7 +170,9 @@ async validateStockMovementPopup(){
 async accessNewStockMovementStockIn(){
     await this.page.click(this.stock_movement_button);
     await this.validateStockMovementPopup();
+    await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toBeDisabled(); // Defect SAAS-3525
     await this.page.click(this.stock_movement_popup_stock_in_content);
+    await this.validateStockMovementPopup(); // Defect SAAS-3525
     await this.page.click(this.stock_movement_popup_continue);
 }
 
