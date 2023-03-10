@@ -1,0 +1,17 @@
+Scenario : User receive new order 1 product 1 variant from Tokopedia and the stock is empty in Melaka.txt
+
+    //SAAS-1721
+    Precondition :
+    GIVEN User update empty stock in the spesific product in Melaka dashboard
+    hypefast-dashboard-automation/testcase/melaka/............txt
+
+    AND User order 1 product 1 variant from Tokopedia marketplace
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Tokopedia marketplace.txt
+
+    WHEN User click "Order Baru" tab
+    AND User wil see selected default is "Semua" tab
+    THEN User will see order card from Tokopedia that have status "Sudah Dibayar" in the order list
+    AND User will see "error" icon and text "Stok produk bermasalah" info with red background beside first variant name in first product
+    AND User will see text "Stok produk bermasalah" info with red background beside error icon
+    AND User will see "Batalkan" button is enable
+    AND User will see "Tambah Stok" button is enable
