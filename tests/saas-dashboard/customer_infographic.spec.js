@@ -18,6 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     mpConnectionPage = saasDashboard.getMarketplaceConnectionPage();
     customerInfographicPage = saasDashboard.getCustomerInfographicPage();
     mailtrapPage = saasDashboard.getMailtrapPage();
+    env = process.env.ENV;
 });
 
 test('Customer Infographic - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-demographics @melaka-smoke-test-serial-onb)', async ({page})=>
@@ -82,7 +83,7 @@ test('Customer Infographic - User not login and directly access to the customer 
 test('Customer Infographic - Login with User access seller academy from customer demographic( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -271,7 +272,7 @@ test('Customer Infographic - Verify customer infographic with user only connecte
 test('Customer Infographic - Filter data by all connected marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
 {
     // Test data
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -307,7 +308,7 @@ test('Customer Infographic - Filter data by date range for all marketplaces ( ta
 {
     // Test data
     // Need to fill the data
-    const account = { email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const startDate = '2022-11-13';
     const endDate1 = '2022-11-17';
     const endDate2 = '2023-02-26';
@@ -343,7 +344,7 @@ test('Customer Infographic - Verify DKI Jakarta detail infographic for all marke
 {
     // Test data
     // Need to fill the data
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const startDate = '2022-11-13';
     const endDate = '2023-02-24';
     const jakBar = {name:'KOTA JAKARTA BARAT', order:'1'};
