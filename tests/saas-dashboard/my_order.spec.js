@@ -670,3 +670,116 @@ test.skip('User hover the order creation time and see the exact date time of ord
     // Check all order using choose all checkbox and valdiate bulk action bar
     await myOrderPage.hoverOrderCreationAndSeeExactDateTime(creation_order_time);
 });
+
+test.skip('Reset search field ( tags: @melaka-my-order )', async ({page})=>
+{
+    // SAAS-3443
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search less than 3 char
+    await myOrderPage.searchOrder('Order Id', '22');
+    await myOrderPage.validateHintText();
+    // Search using invalid order id and no result found
+    await myOrderPage.searchOrder('Order Id', 'absa2uu');
+    await myOrderPage.validateNoSearchResultFound();
+    // Reset search field
+    await myOrderPage.validateResetSearch();
+});
+
+test.skip('Search order based on Order Id ( tags: @melaka-my-order )', async ({page})=>
+{
+    const order_1 = {order_id:'12323232', order_status:'Batal', marketplace:'Shopee', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+    const order_2 = {order_id:'12323233', order_status:'Selesai', marketplace:'Shopee', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+    const order_3 = {order_id:'12323234', order_status:'Menunggu Pembayaran', marketplace:'Shopee', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+
+    // SAAS-3443
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order based on order id with less than 3 char
+    await myOrderPage.searchOrder('Order Id', '32');
+    await myOrderPage.validateHintText();
+    // Search order based on valid order id in "Semua" tab
+    await myOrderPage.searchOrder('Order Id', await order_1.order_id);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_1);
+    // Search order based on valid order id in particular tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.searchOrder('Order Id', await order_2.order_id);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_2);
+    // Search order based on valid order id in particular child tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    await myOrderPage.searchOrder('Order Id', await order_3.order_id);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_3);
+    // Search order by input order id whose status is outside of the particular tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.searchOrder('Order Id', await order_2.order_id);
+    await myOrderPage.validateNoSearchResultFound();
+});
+
+test.skip('Search order based on AWB ( tags: @melaka-my-order )', async ({page})=>
+{
+    const order_1 = {invoice_number:'INV/20230308/MPL/3096578775', order_id:'12323232', order_status:'Batal', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+    const order_2 = {invoice_number:'INV/20230308/MPL/3096578776', order_id:'12323233', order_status:'Selesai', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+    const order_3 = {invoice_number:'INV/20230308/MPL/3096578777', order_id:'12323234', order_status:'Menunggu Pembayaran', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+
+    // SAAS-3443
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order based on order id with less than 3 char
+    await myOrderPage.searchOrder('Invoice', '32');
+    await myOrderPage.validateHintText();
+    // Search order based on valid order id in "Semua" tab
+    await myOrderPage.searchOrder('Invoice', await order_1.invoice_number);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_1);
+    // Search order based on valid order id in particular tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.searchOrder('Invoice', await order_2.invoice_number);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_2);
+    // Search order based on valid order id in particular child tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    await myOrderPage.searchOrder('Invoice', await order_3.invoice_number);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_3);
+    // Search order by input order id whose status is outside of the particular tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.searchOrder('Invoice', await order_2.invoice_number);
+    await myOrderPage.validateNoSearchResultFound();
+});
+
+test.skip('Search order based on AWB ( tags: @melaka-my-order )', async ({page})=>
+{
+    const order_1 = {awb_number:'456728626262', order_id:'12323232', order_status:'Batal', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+    const order_2 = {awb_number:'456728626263', order_id:'12323233', order_status:'Selesai', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+    const order_3 = {awb_number:'456728626264', order_id:'12323234', order_status:'Menunggu Pembayaran', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+
+    // SAAS-3443
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order based on order id with less than 3 char
+    await myOrderPage.searchOrder('AWB', '32');
+    await myOrderPage.validateHintText();
+    // Search order based on valid order id in "Semua" tab
+    await myOrderPage.searchOrder('AWB', await order_1.awb_number);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_1);
+    // Search order based on valid order id in particular tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.searchOrder('AWB', await order_2.awb_number);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_2);
+    // Search order based on valid order id in particular child tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    await myOrderPage.searchOrder('AWB', await order_3.awb_number);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_3);
+    // Search order by input order id whose status is outside of the particular tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.searchOrder('AWB', await order_2.awb_number);
+    await myOrderPage.validateNoSearchResultFound();
+});

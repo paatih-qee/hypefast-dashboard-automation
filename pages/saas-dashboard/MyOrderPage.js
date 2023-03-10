@@ -11,7 +11,6 @@ constructor(page) {
     this.no_marketplace_popup_content = '[data-testid="no-connection-popup__text__content"]';
     this.download_data_button = '[data-testid="my-order__button__download-data"]';
     this.sync_order_button = '[data-testid="my-order__button__sync-order"]';
-    this.search_order_field = '[data-testid="my-order__field__search-order"]';
     this.packaging_speed_label = '[data-testid="my-order__text__packaging-speed__label"]';
     this.packaging_speed_value = '[data-testid="my-order__text__packaging-speed__value"]';
     this.packaging_speed_value = '[data-testid="my-order__text__packaging-speed__highlight"]';
@@ -81,20 +80,29 @@ constructor(page) {
     this.popup_cancel_all_checkbox = '[data-testid="my-order-popup-cancel__checkbox__select-all"]';
     this.popup_cancel_checkbox = '[data-testid="my-order-popup-cancel__checkbox__product"]';
     this.my_order_breadcrumb = '[data-testid="breadcrumbs"]';
-    this.bulk_action_bar_total_order = '[data-testid="my-order-bulk_action_bar__text__total-order"]'
-    this.bulk_action_bar_cancel_order_button = '[data-testid="my-order-bulk_action_bar__button__cancel-order"]'
-    this.bulk_action_bar_dropoff_button = '[data-testid="my-order-bulk_action_bar__button__dropoff"]'
-    this.bulk_action_bar_pickup_button = '[data-testid="my-order-bulk_action_bar__button__pickup"]'
-    this.bulk_action_bar_print_shipping_label = '[data-testid="my-order-bulk_action_bar__button__print-shpping-label"]'
-    this.select_all_checkbox = '[data-testid="my-order-bulk_action_bar__checkbox__select-all"]'
-    this.next_arrow = '[data-testid="__arrow__next"]'
-    this.previous_arrow = '[data-testid="__arrow__previous"]'
+    this.bulk_action_bar_total_order = '[data-testid="my-order-bulk_action_bar__text__total-order"]';
+    this.bulk_action_bar_cancel_order_button = '[data-testid="my-order-bulk_action_bar__button__cancel-order"]';
+    this.bulk_action_bar_dropoff_button = '[data-testid="my-order-bulk_action_bar__button__dropoff"]';
+    this.bulk_action_bar_pickup_button = '[data-testid="my-order-bulk_action_bar__button__pickup"]';
+    this.bulk_action_bar_print_shipping_label = '[data-testid="my-order-bulk_action_bar__button__print-shpping-label"]';
+    this.select_all_checkbox = '[data-testid="my-order-bulk_action_bar__checkbox__select-all"]';
+    this.next_arrow = '[data-testid="__arrow__next"]';
+    this.previous_arrow = '[data-testid="__arrow__previous"]';
     this.pickup_popup_order_id = '[data-testid="my-order-pickup-popup__text__order-id"]';
     this.pickup_popup_store_name = '[data-testid="my-order-pickup-popup__text__store-name"]';
     this.pickup_popup_product_name = '[data-testid="my-order-pickup-popup__text__product-name"]';
     this.pickup_popup_variant_name = '[data-testid="my-order-pickup-popup__text__variant-name"]';
     this.pickup_popup_sku = '[data-testid="my-order-pickup-popup__text__sku"]';
     this.pickup_popup_action = '[data-testid="my-order-pickup-popup__text__action"]';
+    this.search_type_dropdown = '[data-testid="my-order__dropdown__search-type"]';
+    this.search_order_id_type = '[data-testid="my-order__text__search-order-id-type"]';
+    this.search_invoice_type = '[data-testid="my-order__text__search-invoice-type"]';
+    this.search_awb_type = '[data-testid="my-order__text__awb"]';
+    this.search_order_field = '[data-testid="my-order__field__search-order"]';
+    this.search_hint_text = '[data-testid="my-order__text__search-hint"]';
+    this.no_search_result_found_title = '[data-testid="my-order__text__no_search-result-found-text"]';
+    this.no_search_result_found_highlight = '[data-testid="my-order__text__no_search-result-found-highlight"]';
+    this.reset_search_icon = '[data-testid="my-order__icon__reset-search"]';
 }
 
 async verifyNoMPConnected() {
@@ -536,6 +544,58 @@ async hoverOrderCreationAndSeeExactDateTime (creation_order_time) {
     await this.page.click(this.order_list_product_tooltip);
     await expect(this.page.locator(this.order_list_product_tooltip_info)).toHaveText(creation_order_time);
 }
+
+async searchOrder(search_type, search_value) {
+    await this.page.click(this.search_type_dropdown);
+    switch (search_type) {
+        case 'Order Id':
+            await this.page.click(this.search_order_id_type);
+            await expect(this.page.locator(this.search_type_dropdown)).toHaveText('Order Id');
+            break;
+        case 'Invoice':
+            await this.page.click(this.search_invoice_type);
+            await expect(this.page.locator(this.search_type_dropdown)).toHaveText('Invoice');
+            break;
+        case 'AWB':
+            await this.page.click(this.search_awb_type);
+            await expect(this.page.locator(this.search_type_dropdown)).toHaveText('Nomor Resi');
+            break;
+    }
+    await this.page.fill(this.search_order_field, search_value);
+    await this.page.waitForTimeout(2000);
+}
+
+async validateHintText() {
+    await expect(this.page.locator(this.search_hint_text)).toHaveText('Masukkan minimal 3 karakter untuk mencari');
+}
+
+async validateNoSearchResultFound() {
+    await expect(this.page.locator(this.no_search_result_found_title)).toHaveText('Maaf, tidak ada hasil sesuai pencarian.');
+    await expect(this.page.locator(this.no_search_result_found_highlight)).toHaveText('Ubah pencarian untuk menampilkan data.');
+}
+
+async resetSearch() {
+    await this.page.click(this.reset_search_icon);
+    await expect(this.page.locator(this.search_type_dropdown)).toHaveText('Order Id');
+    await expect(this.page.locator(this.no_search_result_found_title)).not.toBeVisible();
+    await expect(this.page.locator(this.no_search_result_found_highlight)).not.toBeVisible();
+}
+
+async validateOrderIdExistInTheOrderList(order_data) {
+    await expect(this.page.locator(this.order_list_orderid)).toContainText(await order_data.order_id);
+    await expect(this.page.locator(this.order_list_status)).toContainText(await order_data.order_status);
+    await expect(this.page.locator(this.order_list_time)).toBeVisible();
+    await expect(this.page.locator(this.order_list_marketplace_name)).toContainText(await order_data.marketplace);
+    await expect(this.page.locator(this.order_list_marketplace_store_name)).toContainText(await order_data.store_name);
+    await expect(this.page.locator(this.order_list_product_name)).toContainText(await order_data.store_name);
+    await expect(this.page.locator(this.order_list_product_variant_name)).toContainText(await order_data.variant_name);
+    await expect(this.page.locator(this.order_list_product_variant_sku_value)).toContainText(await order_data.sku);
+    await expect(this.page.locator(this.order_list_product_variant_price)).toContainText(await order_data.product_price);
+    await expect(this.page.locator(this.order_list_product_variant_total)).toContainText(await order_data.total_order);
+    await expect(this.page.locator(this.order_list_product_order_price_value)).toContainText(await order_data.total_order_price);
+    await expect(this.page.locator(this.order_list_product_tooltip)).toBeVisible();
+}
+
     
 }
 
