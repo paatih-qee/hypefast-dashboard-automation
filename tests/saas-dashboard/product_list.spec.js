@@ -257,13 +257,15 @@ test.skip('Search and view detail on grouped product shopee, tokopedia and tikto
 
 test('Already connected with shopee and have no data from marketplace ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel)', async ({page})=>
 {
-    const account = {email:'seller_shopee@mail.com', password:'Testingdev123!'};
+    const account = {email:'shopee_only_dummy@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceUnconnected('shopee');
+    await productListPage.validateMarketplaceUnconnected('tokopedia', 'tiktok');
     await productListPage.validateNoProductData();
     await productListPage.filterByMarketplace('tokopedia');
+    await productListPage.validateProductNotFound();
+    await productListPage.filterByMarketplace('tiktok');
     await productListPage.validateProductNotFound();
 });
 
@@ -324,7 +326,7 @@ test('Search and Filter by marketplace when already connected to shopee only ( t
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const tokped_single_product = {name:'Auto Tokped Single With Varian', sku:'', marketplace:'Tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', stock:'200', desc:'Product Automation Tokped Only With Variant', preorder:'Ya', condition:'Baru', weight:'0.2 Kg', price:'Rp 80.000',min_order:'1', wholesale_price:[]};
-    const shopee_single_product = {name:'Tempat Sampah Kaleng', sku:'', marketplace:'Shopee', category:'Perlengkapan Rumah/Perawatan Rumah/Tempat Sampah', stock:'1.000', desc:'Tempat Sampah Kaleng Tapi Bukan Kaleng Kaleng', preorder:'Tidak', condition:'Baru', weight:'8 Kg', price:'Rp 50.000',min_order:'0', total_variant:'0', wholesale_price:[]};
+    const shopee_single_product = {name:'Auto Tempat Sampah Kaleng', sku:'', marketplace:'Shopee', category:'Perlengkapan Rumah/Perawatan Rumah/Tempat Sampah', stock:'1.100', desc:'Tempat Sampah Kaleng Tapi Bukan Kaleng Kaleng', preorder:'Tidak', condition:'Baru', weight:'8 Kg', price:'Rp 50.000',min_order:'0', total_variant:'0', wholesale_price:[]};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
