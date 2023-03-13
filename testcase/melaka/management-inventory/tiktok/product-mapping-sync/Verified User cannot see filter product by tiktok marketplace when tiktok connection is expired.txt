@@ -1,0 +1,17 @@
+Verified User cannot see filter product by tiktok marketplace when tiktok connection is expired
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given the user is logged in
+    And the Tiktok Shop connection has expired
+    When the user clicks "Manajemen Inventori" side menu
+    And clicks "Pemetaan Produk (Live)"
+    Then the "Pemetaan Produk (Live)" page should be displayed
+    And the "Pemetaan Produk (Live)" header should be shown
+    And the "Total Produk" should be displayed
+    And the "Toko online tersinkronisasi" should be displayed
+    When the user clicks the filter by "Toko Online"
+    Then a dropdown list with options "Tokopedia", "Shopee", and "Tiktok Shop" should be displayed

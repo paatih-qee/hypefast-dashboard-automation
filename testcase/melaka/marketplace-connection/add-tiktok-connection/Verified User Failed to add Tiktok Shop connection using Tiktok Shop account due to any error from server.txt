@@ -1,0 +1,28 @@
+Verified User Failed to add Tiktok Shop connection using Tiktok Shop account due to any error from server
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given user credentials (have no connection to Tiktok Shop) to login to main dashboard
+    When user accesses "Profile" menu and goes to "Koneksi Toko Online" menu
+    Then user should be redirected to "Koneksi Toko Online" page and see that marketplace connection list does not have a connection to Tiktok Shop
+    When user clicks "Tambah Toko Online" button on "Koneksi Toko Online" page
+    Then a "Koneksi Toko Online" popup should appear with a dropdown for "Toko Online" and a disabled "Lanjutkan Proses Koneksi" button
+    When user chooses "Tiktok Shop" option from the "Toko Online" dropdown
+    Then a "Koneksi Toko Online" popup with Tiktok Shop connection instructions should appear, and the "Lanjutkan Proses Koneksi" button should be enabled
+    When user clicks the "Lanjutkan Proses Koneksi" button
+    Then user should be redirected to Tiktok Shop Authorization page
+    When user authorizes Tiktok Shop account by following instructions on the Tiktok Shop authorization page
+    Then the authorization should fail due to any error from the server, and user should be redirected back to Melaka
+    And user should see a notification bar message "Disarankan untuk mengisi durasi koneksi paling lama (1 tahun)"
+    And user should validate that the Tiktok Shop connection failed
+    And the Tiktok Shop page should be closed, and user should be redirected back to the previous Malaka page to "Koneksi Toko Online" page
+    And user should validate the error snack bar "TikTok Shop gagal terkoneksi."
+    And if the user already has connections with Tokopedia or Shopee, user should validate that the number of online stores connected is 1 or 2
+    And marketplace list table header should have columns "Toko Online", "Toko", "URL slug Toko", "Status", "Aksi"
+    And the marketplace list table should have rows with connected Tokopedia and Shopee data
+    And if the user has no connections with Tokopedia or Shopee, user should validate that the number of online stores connected is 0
+    And marketplace list should be empty with content "Belum ada toko online terkoneksi" and "Koneksikan toko online untuk menampilkan produkmu"
+    And the "Tambah Toko Online" button should be enabled

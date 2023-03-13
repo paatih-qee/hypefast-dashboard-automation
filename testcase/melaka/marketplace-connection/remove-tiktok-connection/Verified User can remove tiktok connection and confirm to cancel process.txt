@@ -1,0 +1,24 @@
+Verified User can remove tiktok connection and confirm to cancel process
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given the user has an active TikTok Shop connection
+    When the user accesses the "Koneksi Toko Online" menu on the "Profile" page
+    Then the user should see the marketplace connection page with:
+      - validation that "jumlah toko online yang sudah terkoneksi" is 1, 2, or 3 (in case of connection with another marketplace)
+      - validation that TikTok Shop connection status is "Terkoneksi"
+    When the user clicks the "Aksi" button and selects "Hapus" button on TikTok Shop connection
+    Then a "Hapus toko online" popup should appear with:
+      - validation of the popup title "Hapus koneksi TikTok Shop?"
+      - validation of the notification bar:
+         title: "Update status TikTok Shop membutuhkan waktu"
+         content: "Jika kamu masih melihat koneksi TikTok meskipun sudah diputuskan dari TikTok Shop Seller Center, harap tunggu sejenak hingga status koneksi diupdate menjadi ‘Kedaluwarsa’."
+      - validation of the popup content text: "Untuk memutuskan koneksi, perlu melakukannya secara manual melalui TikTok Shop Seller Center."
+      - validation of the buttons:
+         first button: "Arahkan ke TikTok Shop Seller Center"
+         second button: "Batalkan"
+    When the user clicks the "Batalkan" button on the "Hapus toko online" popup
+    Then the process should be cancelled and the marketplace connection page should not have changed

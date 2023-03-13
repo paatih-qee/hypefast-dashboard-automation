@@ -1,0 +1,13 @@
+Click expired tiktok info warning notification bar from any page in melaka
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+  Scenario:
+    Given user melaka A already expired connection Tiktok
+    And user logs in to main dashboard
+    And the warning notification bar appears on any page containing an expired Tiktok connection
+    When the user clicks the "LIHAT KONEKSI TOKO ONLINE" link
+    Then the user should be redirected to the "Koneksi Toko Online" page
+    And the Tiktok Shop connection status should be "Kadaluarsa"

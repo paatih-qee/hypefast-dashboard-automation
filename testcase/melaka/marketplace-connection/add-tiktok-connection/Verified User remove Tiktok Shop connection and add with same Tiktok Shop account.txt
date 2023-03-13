@@ -1,0 +1,37 @@
+Verified User remove Tiktok Shop connection and add with same Tiktok Shop account
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given User already connect to Tiktok Shop and then delete the connection
+    And Tiktok Shop account is Tiktok Shop A
+    When User access the "Koneksi Toko Online" menu in the "Profile" menu
+    Then User should be redirected to the "Koneksi Toko Online" page
+    And User can see that the marketplace connection list does not have a connection to Tiktok Shop
+    When User clicks the "Tambah Toko Online" button on the "Koneksi Toko Online" page
+    Then User should see a "Koneksi Toko Online" popup
+    And the popup should contain a dropdown with the option "Tiktok Shop"
+    And the popup should contain an instruction section with the title "Instruksi Koneksi TikTok Shop"
+    And the "Lanjutkan Proses Koneksi" button should be disabled
+    When User selects the "Tiktok Shop" option from the dropdown
+    And User clicks the "Lanjutkan Proses Koneksi" button
+    Then User should be redirected to the Tiktok Shop Authorization page
+    And User should authorize the Tiktok Shop account by following the instructions on the page
+    And the authorization should be successful
+    And User should be redirected back to the "Koneksi Toko Online" page in Melaka
+    And User should see a success snackbar message: "TikTok Shop berhasil terkoneksi!"
+    And if the user already has connections with Tokopedia or Shopee
+      Then User should see that the number of connected marketplaces is 2 or 3
+      And User should see a marketplace list table with the headers: Toko Online, Toko, URL slug Toko, Status, Aksi
+      And User should see a row in the table with data for Tokopedia
+      And User should see a row in the table with data for Shopee
+      And User should see a row in the table with data for Tiktok Shop
+    And if the user does not have connections with Tokopedia or Shopee
+      Then User should see that the number of connected marketplaces is 1 or 2
+      And User should see a marketplace list table with the headers: Toko Online, Toko, URL slug Toko, Status, Aksi
+      And User should see a row in the table with data for Tiktok Shop
+    When User accesses the management inventory page
+    Then User should validate that the Tiktok Shop product is already synced
+    And User should validate that the Tiktok Shop order data is already synced after the product sync

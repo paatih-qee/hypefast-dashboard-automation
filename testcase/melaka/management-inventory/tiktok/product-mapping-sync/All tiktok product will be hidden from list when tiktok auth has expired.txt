@@ -1,0 +1,12 @@
+All tiktok product will be hidden from list when tiktok auth has expired
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given user credentials with an expired Tiktok Shop connection
+    When user logs in to the main dashboard
+    And clicks "Manajemen Inventori" Side menu
+    And clicks "Pemetaan Produk (Live)"
+    Then no Tiktok products are displayed in every page number

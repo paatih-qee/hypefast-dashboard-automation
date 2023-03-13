@@ -1,0 +1,13 @@
+Manual sync get data promotion from tiktok but hidden on promotion list
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given the user has an active Tiktok Shop connection and ongoing promotions
+    And the user is logged in to the main dashboard
+    When the user goes to "Promosi Saya" menu
+    And clicks "Sinkronisasi Promosi Saya"
+    And the synchronization is finished
+    Then the Tiktok Shop promotion should not be visible on the promotion list

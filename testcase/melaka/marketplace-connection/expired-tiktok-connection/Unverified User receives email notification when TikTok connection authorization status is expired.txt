@@ -1,4 +1,8 @@
-Unverified User receives email notification when TikTok connection authorization status is expired
+Verified logged in user receives email notification when TikTok connection status changes to expired
+
+Precondition :
+    GIVEN User login using unverified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using unverified account.txt
 
   Scenario:
     Given User Melaka A is unverified but already connected to Tiktok Shop account

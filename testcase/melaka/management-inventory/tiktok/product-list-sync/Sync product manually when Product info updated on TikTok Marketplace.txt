@@ -1,0 +1,32 @@
+Sync product manually when Product info updated on TikTok Marketplace
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given I have an active Tiktok Shop connection
+    And there was an update on product info in Product A
+    And the product name changed from "Product A" to "Product New A"
+    And the description changed from "Product Description A" to "Product Description New A"
+    When I login to the main dashboard
+    And click "Manajemen Inventori" side menu
+    And click "Pemetaan Produk (Live)"
+    Then I should see the "Product A" in the list
+    And I should see the product name and description as "Product A" and "Product Description A"
+    And I click the link "Perbarui Sinkronisasi Data Dengan Toko Online Sekarang"
+    And I should see the popup with title "Sinkronisasi Data Toko Online" and dropdown title "Sinkronisasi dengan:"
+    And I should see the info data to sync
+    And I should see the button "Batalkan, Sinkronisasi Sekarang"
+    And I click the "Sinkronisasi Sekarang" button on the popup
+    Then I should see the sync in progress
+    And the system will update the product info sync with the marketplace except Tiktok
+    And I refresh until the synchronization product is done
+    And I should see the sync process is successful
+    And I should see "Toko Online Tersinkronisasi(1/2/3):" display Tiktok logo
+    And I should see the "Total Produk"
+    And I should see the "terakhir disinkronisasikan pada : <date>"
+    And I should see the product list showing "Product New A"
+    And I search for "Product A" and not found
+    And I search for "Product New A"
+    And I should see the product name and description as "Product New A" and "Product Description New A"

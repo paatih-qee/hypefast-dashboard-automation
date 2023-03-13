@@ -1,0 +1,56 @@
+Verified User remove Tiktok Shop connection and add new different Tiktok Shop account
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given User is already connected to Tiktok Shop and has deleted the connection
+    And User has no Tiktok Shop connection
+    When User accesses the "Koneksi Toko Online" menu under the "Profile" menu
+    Then User should be redirected to the "Koneksi Toko Online" page
+    And the marketplace connection list should not have a connection to Tiktok Shop
+    When User clicks the "Tambah Toko Online" button on the "Koneksi Toko Online" page
+    Then a "Koneksi Toko Online" popup should appear with the following details:
+    - Title: Koneksikan toko online
+    - Subtitle: Toko online apa yang mau kamu koneksikan?
+    - Dropdown: Toko Online
+    - Button: kembali (enabled), Lanjutkan Proses Koneksi (disabled)
+    When User clicks the "Toko Online" dropdown and chooses "Tiktok Shop" option on the "Koneksi Toko Online" popup
+    Then the "Koneksi Toko Online" popup should appear with the following details:
+    - Instruction Section:
+    - Instruction title: Instruksi Koneksi TikTok Shop
+    - Instruction content:
+    1. Pilih TikTok Shop sebagai Toko Online
+    2. Pilih “Lanjutkan Proses Koneksi.”
+    3. Kamu akan diarahkan ke halaman TikTok Shop, harap Login dan ikuti proses dari TikTok Shop.
+    4. Koneksi selesai.
+    - Dropdown value: Tiktok Shop
+    - Notification bar message: Disarankan untuk mengisi durasi koneksi paling lama (1 tahun).
+    - Button: kembali (enabled), Lanjutkan Proses Koneksi (enabled)
+    When User clicks the "Lanjutkan Proses Koneksi" button
+    Then User should be redirected to Tiktok Shop authorization page
+    When User authorizes Tiktok Shop account by following the instruction on Tiktok Shop authorization page using different Tiktok Shop Account (Tiktok Shop B)
+    Then authorization should be successful
+    And User should be back to Melaka
+    And a success snackbar message should be displayed: TikTok Shop berhasil terkoneksi!
+    When User accesses the management inventory page
+    Then Tiktok Shop product should already be synced
+    And Tiktok Shop order data should already be synced after product sync
+    And if User already has a connection with Tokopedia or Shopee, then:
+    - Jumlah toko online yang sudah terkoneksi should be validated as 2 or 3
+    - Marketplace list table should contain the following details for Tokopedia:
+    - Toko Online: [Logo Tokopedia] Tokopedia
+    - Toko: <Nama Toko Tokopedia>
+    - URL slug Toko: <url toko>
+    - Status: Terkoneksi | copy icon
+    - Aksi: Hapus Icon
+    - Marketplace list table should contain the following details for Shopee:
+    - Toko Online: [Logo Shopee] Shopee
+    - Toko: <Nama Toko Shopee>
+    - URL slug Toko: <url toko>
+    - Status: Terkoneksi | copy icon
+    - Aksi: Hapus Icon
+    - Marketplace list table should contain the following details for Tiktok Shop:
+    - Toko Online: [Logo Tiktok] Tiktok Shop
+    - Toko: <Nama Toko Tiktok Shop>
+    - URL slug

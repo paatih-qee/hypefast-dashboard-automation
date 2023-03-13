@@ -1,0 +1,23 @@
+All tiktok product will be deleted after remove tiktok connection
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given the user has expired Tiktok Shop connection
+    When the user logs in to the main dashboard
+    And clicks "Manajemen Inventori" Side menu
+    And clicks "Pemetaan Produk (Live)" submenu
+    Then the user should see the "Pemetaan Produk (Live)" header page
+    And validate that there are no Tiktok products shown
+    And clicks "Aksi" button and chooses "Hapus" button on Tiktok Shop connection
+    Then the user should see the "Hapus toko online" popup with the correct title and content text
+    And validates the "Batalkan" and "Hapus" buttons are displayed
+    And clicks "Hapus" on the "Hapus toko online" popup
+    Then the user should be redirected to the marketplace connection page
+    And sees the success snackbar message "Toko online berhasil dihapus!"
+    And validates the number of connected marketplaces is updated correctly
+    And validates the Tiktok Shop connection is removed from the list
+    And goes to the "Pemetaan Produk (Live)" submenu
+    Then the user should validate that the Tiktok products are removed

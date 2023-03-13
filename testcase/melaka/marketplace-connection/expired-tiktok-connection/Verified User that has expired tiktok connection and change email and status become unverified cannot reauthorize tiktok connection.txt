@@ -1,0 +1,19 @@
+Verified User that has expired tiktok connection and change email and status become unverified cannot reauthorize tiktok connection
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+  Scenario:
+    Given User has expired Tiktok Shop connection
+    And User is logged in as verified user
+    When User accesses "Profile" menu and "Koneksi Toko Online" menu
+    And User sees the "jumlah toko online yang sudah terkoneksi" equals to 1, 2 or 3 (in case already connected with another marketplace)
+    And Connection status of Tiktok Shop is "Terkoneksi"
+    And all buttons are enabled
+    And User accesses "Profile" menu and "Edit Profile" menu
+    And User changes email successfully and status becomes unverified
+    And User accesses "Profile" menu and "Koneksi Toko Online" menu
+    Then User sees the "jumlah toko online yang sudah terkoneksi" equals to 1, 2 or 3 (in case already connected with another marketplace)
+    And Connection status of Tiktok Shop is "Kadaluarsa"
+    And all buttons are disabled

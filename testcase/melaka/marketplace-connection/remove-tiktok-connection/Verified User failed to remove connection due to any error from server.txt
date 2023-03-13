@@ -1,0 +1,20 @@
+Verified User failed to remove connection due to any error from server
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given User has an expired Tiktok Shop connection
+    When User logs in to the main dashboard
+    And User goes to "Profile" menu and access "Koneksi Toko Online" menu
+    Then User should be able to access the marketplace connection page
+    And validate "jumlah toko online yang sudah terkoneksi" = 1, 2 or 3 (in case already connected with another marketplace)
+    And validate Tiktok Shop connection status is "Kadaluarsa"
+    When User clicks "Aksi" button and chooses "Hapus" button on Tiktok Shop connection
+    Then "Hapus toko online" popup will appear
+    And validate popup title: "Hapus toko online?"
+    And validate popup content text: "Pastikan produk toko online terpilih tidak termasuk dalam promosi apapun. Harap diingat juga bahwa seluruh data produk dan stok akan terhapus juga dan tidak dapat dikembalikan lagi ke pengaturan awal, tetap lanjut hapus?"
+    And validate buttons:
+        left button: "Batalkan"
+        right button: "Hapus"

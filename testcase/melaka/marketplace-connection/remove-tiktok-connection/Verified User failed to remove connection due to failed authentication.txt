@@ -1,0 +1,16 @@
+Verified User failed to remove connection due to failed authentication
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given User has active Tiktok Shop connection
+    When User logs in to the main dashboard
+    And accesses the "Profile" menu and then the "Koneksi Toko Online" menu
+    And clicks the "Aksi" button and chooses "Hapus" on the Tiktok Shop connection
+    And clicks "Arahkan ke TikTok Shop Seller Center" on the "Hapus toko online" popup
+    And is redirected to Tiktok Seller Center (wrong authorization)
+    And goes back to Melaka and accesses the "Koneksi Toko Online" menu
+    Then the "jumlah toko online yang sudah terkoneksi" should be 1, 2, or 3 (in case already connected with another marketplace)
+    And the Tiktok Shop connection status should still be "Terkoneksi"

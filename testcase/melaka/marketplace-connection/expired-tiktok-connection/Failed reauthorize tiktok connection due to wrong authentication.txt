@@ -1,0 +1,16 @@
+Failed reauthorize tiktok connection due to wrong authentication
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+  Scenario:
+    Given user credentials have expired Tiktok Shop connection
+    When user logs in to the main dashboard
+    And navigates to "Profile" > "Koneksi Toko Online" menu
+    And clicks on "Aksi" button and chooses "Koneksi Ulang" button on Tiktok Shop connection
+    And authorizes Tiktok Shop account by following instruction on Tiktok Shop authorization page with invalid credentials
+    Then user should be redirected to reauthorize Tiktok SSO page
+    And authorization should fail
+    And user should be back to Melaka and access "Koneksi Toko Online" menu
+    And Tiktok Shop connection status should be "Kadaluarsa"

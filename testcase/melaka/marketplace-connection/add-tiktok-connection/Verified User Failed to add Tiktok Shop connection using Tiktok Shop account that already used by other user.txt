@@ -1,0 +1,50 @@
+Verified User Failed to add Tiktok Shop connection using Tiktok Shop account that already used by other user
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given user is logged in to the main dashboard with user credentials that have no connection to Tiktok Shop
+    When user goes to the "Profile" menu and accesses the "Koneksi Toko Online" menu
+    Then user should be redirected to the "Koneksi Toko Online" page and should not have a connection to Tiktok Shop in the marketplace connection list
+    When user clicks the "Tambah Toko Online" button on the "Koneksi Toko Online" page
+    Then a "Koneksi Toko Online" popup should appear with the following details:
+        Title: Koneksikan toko online
+        Subtitle: Toko online apa yang mau kamu koneksikan?
+        Dropdown: Toko Online
+        Button: kembali (enabled), Lanjutkan Proses Koneksi (disabled)
+    When user clicks on the "Toko Online" dropdown and chooses the "Tiktok Shop" option on the "Koneksi Toko Online" popup
+    Then the "Koneksi Toko Online" popup should show an instruction section with the following details:
+        Instruction title: Instruksi Koneksi TikTok Shop
+        Instruction content: Pilih TikTok Shop sebagai Toko Online
+            Pilih “Lanjutkan Proses Koneksi.”
+            Kamu akan diarahkan ke halaman TikTok Shop, harap Login dan ikuti proses dari TikTok Shop.
+            Koneksi selesai.
+        Dropdown value: Tiktok Shop
+        Notification bar message: Disarankan untuk mengisi durasi koneksi paling lama (1 tahun).
+        Button: kembali (enabled), Lanjutkan Proses Koneksi (enabled)
+    When user clicks on the "Lanjutkan Proses Koneksi" button
+    Then user should be redirected to the Tiktok Shop Authorization page
+    When user authorizes the Tiktok Shop account by following the instruction on the Tiktok Shop authorization page but doing wrong authorization (wrong phone no / email / password)
+    Then Tiktok Shop account should already be connected to another Malaka account with active products and authorization should fail due to wrong authorization
+    And user should be redirected back to Malaka and the Tiktok Shop page should be closed and redirected to the previous "Koneksi Toko Online" page
+    And user should see an error snack bar message:
+        "Koneksi gagal, toko sudah terkoneksi oleh akun Melaka lainnya"
+    When user already has a connection with Tokopedia or Shopee
+    Then the following should be validated:
+        Jumlah toko online yang sudah terkoneksi should be 1 or 2
+        Marketplace list table header: Toko Online, Toko, URL slug Toko, Status, Aksi
+        Marketplace list table row contains Tokopedia data:
+            Toko Online: [Logo Tokopedia] Tokopedia
+            Toko: <Nama Toko Tokopedia>
+            URL slug Toko: <url toko>
+            Status: Terkoneksi | copy icon
+            Aksi: Hapus Icon
+        Marketplace list table row contains Shopee data:
+            Toko Online: [Logo Shopee] Shopee
+            Toko: <Nama Toko Shopee>
+            URL slug Toko: <url toko>
+            Status: Terkoneksi | copy icon
+            Aksi: Hapus Icon
+    
+    

@@ -1,5 +1,9 @@
 Verified logged in user receives email notification when TikTok connection status changes to expired
 
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
   Scenario:
     Given User Melaka A is already connected to Tiktok Shop account
     And the cron job has been executed and the Tiktok Connection status on User Melaka A has changed to expired

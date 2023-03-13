@@ -1,0 +1,15 @@
+Warning notification bar on every page in melaka when tiktok account has expired except koneksi toko online page
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+  Scenario:
+    Given user melaka A already expired connection Tiktok
+    When user logs in to main dashboard
+    Then warning notification bar should not exist on the top of the page
+    And warning notification bar should appear on the "Edit Profile", "Beranda", "Demografis Pembeli", "Order Saya", "Promosi Saya", "Daftar Produk", and "Pemetaan Produk (Live)" pages
+    And the warning notification bar should have the title "Koneksi TikTok Shop-mu kedaluwarsa!"
+    And the warning notification bar should have the content "Harap periksa koneksi toko online dan lakukan koneksi ulang."
+    And the warning notification bar should have the link "LIHAT KONEKSI TOKO ONLINE"
+    And the warning notification bar should redirect to the "Koneksi Toko Online" page

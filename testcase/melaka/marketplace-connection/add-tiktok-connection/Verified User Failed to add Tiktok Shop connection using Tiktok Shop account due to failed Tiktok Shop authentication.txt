@@ -1,0 +1,22 @@
+Verified User Failed to add Tiktok Shop connection using Tiktok Shop account due to failed Tiktok Shop authentication
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given the user is logged in to the main dashboard with user credentials that have no connection to Tiktok Shop
+    When the user accesses the "Koneksi Toko Online" menu under the "Profile" menu
+    Then the user should be redirected to the "Koneksi Toko Online" page where the marketplace connection list should not have a connection to Tiktok Shop
+    And the user clicks the "Tambah Toko Online" button on the "Koneksi Toko Online" page
+    And the user selects "Tiktok Shop" option from the "Toko Online" dropdown on the "Koneksi Toko Online" Popup
+    And the user clicks the "Lanjutkan Proses Koneksi" button
+    Then the user should be redirected to the Tiktok Shop Authorization page
+    And the user authorizes the Tiktok Shop account by following the instructions on the Tiktok Shop authorization page
+    And the Tiktok Shop account has not connected to another Melaka account and has an active product
+    But the authorization fails due to wrong authorization
+    Then the user is redirected back to the Melaka page
+    And if the user already has a connection with Tokopedia or Shopee, the number of connected online stores should be 1 or 2
+    And the marketplace list table should contain the connected Tokopedia and Shopee stores, including their logos, names, URL slugs, status, and actions (copy and delete icons)
+    And if the user has no connection with Tokopedia or Shopee, the number of connected online stores should be 0
+    And the marketplace list should be empty, with a message "Belum ada toko online terkoneksi" and a button "Tambah Toko Online"

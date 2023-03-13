@@ -1,0 +1,14 @@
+Verifed User already has tiktok connecton can not filter promotion by tiktok marketplace
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given User has an active Tiktok Shop connection
+    And Tiktok shop has ongoing promotions
+    When User goes to "Promosi Saya" menu
+    Then There should be no Tiktok Shop promotion
+    When User clicks on the filter by "Toko Online"
+    Then User should validate that there is no Tiktok Shop option on the dropdown list option
+    And User can successfully login

@@ -1,0 +1,18 @@
+Verified User add new Tiktok Shop connection when user already has tiktok, tokopedia and shopee connection
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+  Given user credentials already has connection to tokopedia, shopee and tiktok shop
+  And the user goes to the "Profile" menu and selects "Koneksi Toko Online" menu
+  And the user should be redirected to the "Koneksi Toko Online" page and see the Tokopedia, Shopee, and Tiktok Shop connection information in the marketplace connection list
+  When the user clicks the "Tambah toko online" button
+  And the "Koneksi Toko Online" popup should appear with following details
+    Title : Koneksikan toko online
+    Subtitle : Toko online apa yang mau kamu koneksikan?
+    Dropdown : Toko Online
+    Button : kembali (enabled), Lanjutkan Proses Koneksi (disabled)
+  And the user clicks the "Toko online" dropdown
+  Then the Tokopedia, Shopee, and Tiktok options should be DISABLED on the dropdown list
