@@ -1,0 +1,17 @@
+Verified user get notif pemetaan stok belum tersedia untuk Tiktok
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given user have connection to Tiktok marketplace
+    When user access Daftar Produk page
+    Then user get warning notification of "Pemetaan stok belum tersedia untuk TikTok."
+    And user see the notification warning icon
+    And user see the notification close button
+    When use click the notificaiton close button
+    Then user see warning notification is disappeared
+    When user access other Melaka pages
+    And user access again Daftar Produk page
+    Then user get again warning notification of "Pemetaan stok belum tersedia untuk TikTok."

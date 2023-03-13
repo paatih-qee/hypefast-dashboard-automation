@@ -1,0 +1,17 @@
+Verified user see Channel and Alokasi Stok for Tiktok is inactive
+
+Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+Scenario:
+    Given user have connection to Tiktok marketplace
+    When user access Daftar Produk page
+    And user access Channel dan Alokasi Stok page
+    Then user see Tiktok on Nama Channel column
+    And user see disabled Pilih Channel Tiktok's Channel Prioritas
+    And user see disabled input's Tiktok value on Alokasi Stok column
+    And user see "Akan Datang" text on Alokasi Stok column
+    And user see tooltip's Tiktok on Alokasi Stok column
+    When user click tooltip's Tiktok
+    Then user see text of "Fitur dalam pengembangan."
