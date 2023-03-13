@@ -109,9 +109,10 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
     await homePage.backToBerandaFromUnverifiedPopupNotification();
 });
 
-test.skip('Login using account that already connected to marketplace then change email and verify order list when the status account still in unverified ( tags: @melaka-my-order )', async ({page})=>
+test('Login using account that already connected to marketplace then change email and verify order list when the status account still in unverified ( tags: @melaka-my-order @melaka-regression-serial )', async ({page})=>
 {
-    const account = {name:'Account E', email:'akune@mail.com', phone:'+6285797686753', password:'Testingdev123!'}
+    const account = {name:'saprul inkole', email:'saprul@mail.com', phone:'+6287856788765', password:'Testingdev123!'}
+    const account1 = {name:'saprul inkole', email:'saprul1@mail.com', phone:'+6287856788765', password:'Testingdev123!'}
 
     // SAAS-1519
     // Login to Melaka dashboard
@@ -125,13 +126,23 @@ test.skip('Login using account that already connected to marketplace then change
     // Click ubah email button
     await editProfilePage.clickUbahEmailButton();
     // Update email using random email and verify email success updated
+    await editProfileChangeEmailPage.successUpdateEmail(account1);
+    // Update email using random email and verify email success updated in edit profile page
+    await editProfilePage.verifyEmailSuccesUpdated(account1);
+    // Verify unverified icon email on edit profile page
+    await editProfilePage.verifyUnverifiedAccount(account1);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Click ubah email button
+    await editProfilePage.clickUbahEmailButton();
+    // Update email using random email and verify email success updated
     await editProfileChangeEmailPage.successUpdateEmail(account);
     // Update email using random email and verify email success updated in edit profile page
     await editProfilePage.verifyEmailSuccesUpdated(account);
-    // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(account);
-    // Go to my order page
-    await homePage.validateOrderMenuIsInvisible();
     // Change unverified to verified account
     await editProfilePage.clickSendLinkVerificationNotificationBar();
     // Verify email on mailtrap
@@ -142,11 +153,15 @@ test.skip('Login using account that already connected to marketplace then change
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
     await editProfilePage.verifyVerifiedAccount(account);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate there is no order in the list
+    await myOrderPage.verifyNoOrderInTheList();
 });
 
 test.skip('Verify order list that only connected to Shopee account ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'onlyshopee@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -178,7 +193,7 @@ test.skip('Verify order list that only connected to Shopee account ( tags: @mela
 
 test.skip('Verify order list that only connected to Tokopedia account ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -210,7 +225,7 @@ test.skip('Verify order list that only connected to Tokopedia account ( tags: @m
 
 test.skip('Verify order list that connected to Shopee and Tokopedia account ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -268,7 +283,7 @@ test.skip('Verify order list that connected to Shopee and Tokopedia account ( ta
 
 test.skip('Verify the order card that consist of 1 product and 1 variant from Shopee ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'onlyshopee@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Shopee', store_name:'Store Name'};
     const product1 = {name:'Product Shopee Name'};
     const variant1 = {name:'Variant 1', sku:'PSN01', price:'Rp30.000', total:'1'};
@@ -288,7 +303,7 @@ test.skip('Verify the order card that consist of 1 product and 1 variant from Sh
 
 test.skip('Verify the order card that consist of 1 product and 2 variant from Shopee ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'onlyshopee@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Shopee', store_name:'Store Name'};
     const product1 = {name:'Product Shopee Name'};
     const variant1 = {name:'Variant 1', sku:'PSN01', price:'Rp30.000', total:'1'};
@@ -309,7 +324,7 @@ test.skip('Verify the order card that consist of 1 product and 2 variant from Sh
 
 test.skip('Verify the order card that consist of 1 product and 5 variant from Shopee ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'onlyshopee@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Shopee', store_name:'Store Name'};
     const product1 = {name:'Product Shopee Name'};
     const variant1 = {name:'Variant 1', sku:'PSN01', price:'Rp30.000', total:'1'};
@@ -333,7 +348,7 @@ test.skip('Verify the order card that consist of 1 product and 5 variant from Sh
 
 test.skip('Verify the order card that consist of 1 product and 1 variant from Tokopedia ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Tokopedia Store Name'};
     const product1 = {name:'Product Tokopedia Name'};
     const variant1 = {name:'Variant 1', sku:'PTN01', price:'Rp30.000', total:'1'};
@@ -353,7 +368,7 @@ test.skip('Verify the order card that consist of 1 product and 1 variant from To
 
 test.skip('Verify the order card that consist of 1 product and 2 variant from Tokopedia ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Tokopedia Store Name'};
     const product1 = {name:'Product Tokopedia Name'};
     const variant1 = {name:'Variant 1', sku:'PTN01', price:'Rp30.000', total:'1'};
@@ -374,7 +389,7 @@ test.skip('Verify the order card that consist of 1 product and 2 variant from To
 
 test.skip('Verify the order card that consist of 1 product and 5 variant from Tokopedia ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Tokopedia Store Name'};
     const product1 = {name:'Product Tokopedia Name'};
     const variant1 = {name:'Variant 1', sku:'PTN01', price:'Rp30.000', total:'1'};
@@ -398,7 +413,7 @@ test.skip('Verify the order card that consist of 1 product and 5 variant from To
 
 test.skip('Validate popup contain for Tokpoedia pickup popup and click cancel button ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const address = 'Jln. Rabbit 12 No 22 Rt 11 Rw 12 Bandung Utara Bandung'
 
     // SAAS-1561
@@ -415,7 +430,7 @@ test.skip('Validate popup contain for Tokpoedia pickup popup and click cancel bu
 
 test.skip('Validate popup contain for Tokopedia dropoff popup and click cancel button ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'onlytokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const valid_resi = '12823872989128'
 
     // SAAS-1590
@@ -432,7 +447,7 @@ test.skip('Validate popup contain for Tokopedia dropoff popup and click cancel b
 
 test.skip('Validate popup contain for Shopee available for two type of shipping validate Set Delivery popup contain ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
     // SAAS-1589
     // Login to Melaka dashboard
@@ -449,7 +464,7 @@ test.skip('Validate popup contain for Shopee available for two type of shipping 
 
 test.skip('Validate cancel popup content on order status that available can be cancelled and validate cancel order button is disable ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id_for_paid_order = '123456789'
     const shopee_order_id_for_waiting_for_shipment_order = '123456789'
     const tokopedia_order_id_for_paid_order = '123456789'
@@ -479,9 +494,9 @@ test.skip('Validate cancel popup content on order status that available can be c
     await myOrderPage.validateCancelOptionPopupAndCancelOrderIsDisable(tokopedia_order_id_for_waiting_for_shipment_order);
 });
 
-test.skip('Input reason text more than 200 char ( tags: @melaka-my-order )', async ({page})=>
+test('Input reason text more than 200 char ( tags: @melaka-my-order @melaka-regression-serial )', async ({page})=>
 {
-    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id_for_paid_order = '123456789'
     
     // SAAS-1589
@@ -490,14 +505,14 @@ test.skip('Input reason text more than 200 char ( tags: @melaka-my-order )', asy
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Search order from Shopee that have status paid by order id
-    await myOrderPage.searchbyOrderId(shopee_order_id_for_paid_order);
+    // await myOrderPage.searchOrder('Order Id', shopee_order_id_for_paid_order); // feature still development in progress
     // Validate content cancel popup
     await myOrderPage.verifyMaximumLengthCancelReason();
 });
 
 test.skip('Validate user can cancel due to empty stock after select product and fill cancel reason ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id_for_paid_order = '123456789'
     
     // SAAS-1589
@@ -513,7 +528,7 @@ test.skip('Validate user can cancel due to empty stock after select product and 
 
 test.skip('User select all order that able to take an action then validate total order calculation is selected and action button ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id_for_paid_order = '123456789'
     
     // SAAS-1589
@@ -533,7 +548,7 @@ test.skip('User select all order that able to take an action then validate total
 
 test.skip('User select all order from shopee that available to set pickup courier and do set pickup order bulky ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const address = 'Jln. Rabbit 12 No 22 Rt 11 Rw 12 Bandung Utara Bandung'
     const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001' };
     const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002' };
@@ -555,7 +570,7 @@ test.skip('User select all order from shopee that available to set pickup courie
 
 test.skip('User select all order from shopee and tokopedia that available to set dropoff courier and do set dropoff order bulky shopee ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const address = 'Jln. Rabbit 12 No 22 Rt 11 Rw 12 Bandung Utara Bandung'
     const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001', action:'Drop off' };
     const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'Drop off' };
@@ -580,7 +595,7 @@ test.skip('User select all order from shopee and tokopedia that available to set
 
 test.skip('User select all order from shopee that available to set dropoff courier and do set dropoff order bulky shopee ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'shopeeonly@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001', action:'' };
     const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'' };
     const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
@@ -604,7 +619,7 @@ test.skip('User select all order from shopee that available to set dropoff couri
 
 test.skip('User select all order from tokopedia that available to set dropoff courier and do set dropoff order bulky shopee ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'tokopediaonly@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001', action:'' };
     const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'' };
     const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
@@ -628,7 +643,7 @@ test.skip('User select all order from tokopedia that available to set dropoff co
 
 test.skip('User select all order from shopee and tokopedia that available to bulky cancel order ( tags: @melaka-my-order )', async ({page})=>
 {
-    const account = {email:'shopeetokopedia@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001', action:'' };
     const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'' };
     const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
@@ -661,7 +676,9 @@ test.skip('User select all order from shopee and tokopedia that available to bul
 
 test.skip('User hover the order creation time and see the exact date time of order created ( tags: @melaka-my-order )', async ({page})=>
 {
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const creation_order_time = '23 Jan 2023'
+
     // SAAS-1654
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -673,6 +690,8 @@ test.skip('User hover the order creation time and see the exact date time of ord
 
 test.skip('Reset search field ( tags: @melaka-my-order )', async ({page})=>
 {
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
     // SAAS-3443
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -690,6 +709,7 @@ test.skip('Reset search field ( tags: @melaka-my-order )', async ({page})=>
 
 test.skip('Search order based on Order Id ( tags: @melaka-my-order )', async ({page})=>
 {
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const order_1 = {order_id:'12323232', order_status:'Batal', marketplace:'Shopee', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
     const order_2 = {order_id:'12323233', order_status:'Selesai', marketplace:'Shopee', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
     const order_3 = {order_id:'12323234', order_status:'Menunggu Pembayaran', marketplace:'Shopee', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
@@ -720,8 +740,9 @@ test.skip('Search order based on Order Id ( tags: @melaka-my-order )', async ({p
     await myOrderPage.validateNoSearchResultFound();
 });
 
-test.skip('Search order based on AWB ( tags: @melaka-my-order )', async ({page})=>
+test.skip('Search order based on Invoice ( tags: @melaka-my-order )', async ({page})=>
 {
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const order_1 = {invoice_number:'INV/20230308/MPL/3096578775', order_id:'12323232', order_status:'Batal', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
     const order_2 = {invoice_number:'INV/20230308/MPL/3096578776', order_id:'12323233', order_status:'Selesai', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
     const order_3 = {invoice_number:'INV/20230308/MPL/3096578777', order_id:'12323234', order_status:'Menunggu Pembayaran', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
@@ -754,6 +775,7 @@ test.skip('Search order based on AWB ( tags: @melaka-my-order )', async ({page})
 
 test.skip('Search order based on AWB ( tags: @melaka-my-order )', async ({page})=>
 {
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const order_1 = {awb_number:'456728626262', order_id:'12323232', order_status:'Batal', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
     const order_2 = {awb_number:'456728626263', order_id:'12323233', order_status:'Selesai', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
     const order_3 = {awb_number:'456728626264', order_id:'12323234', order_status:'Menunggu Pembayaran', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};

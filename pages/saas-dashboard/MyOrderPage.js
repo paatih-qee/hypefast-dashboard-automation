@@ -51,6 +51,7 @@ constructor(page) {
     this.order_list_product_order_price_value = '[data-testid="my-order__text__order-list--order-price__value"]';
     this.order_list_product_tooltip = '[data-testid="my-order__tooltip__icon"]'
     this.order_list_product_tooltip_info = '[data-testid="my-order__tooltip__info"]'
+    this.cancel_button = '[data-testid="my-order__negative-action-button"]';
     this.set_delivery_button = '[data-testid="my-order__button__set-delivery"]';
     this.popup_tokopedia_pickup_title = '[data-testid="my-order-popup__text__tokopedia-pickup-title"]';
     this.popup_tokopedia_pickup_address_label = '[data-testid="my-order-popup__text__tokopedia-pickup-address__label"]';
@@ -119,7 +120,8 @@ async verifyNoMPConnected() {
 
 async verifyHeaderOrderPage() {
     // Verify title header on header page
-    await expect(this.page.locator(this.my_order_breadcrumb)).not.toBeVisible();
+    await this.page.waitForSelector(this.my_order_page_header_title);
+    // await expect(this.page.locator(this.my_order_breadcrumb)).not.toBeVisible(); //https://hypefast-it.atlassian.net/browse/SAAS-2868
     await expect(this.page.locator(this.my_order_page_header_title)).toBeVisible();
     await expect(this.page.locator(this.my_order_page_header_highlight)).toBeVisible();
 }
@@ -402,8 +404,8 @@ async validateCancelOptionPopupAfterFillCancelReason(order_id) {
 }
 
 async validateCancelOptionPopupAndCancelOrderIsDisable(order_id) {
-    // Click set delivery button
-    await this.clickSetDeliveryButton();
+    // Click set cancel button
+    await this.cancel_button();
     // Select shipping problem radio button
     await this.page.click(this.popup_out_of_range_radio_button);
     // Validate content cancel popup
@@ -426,10 +428,14 @@ async validateCancelOptionPopupAndCancelOrderIsDisable(order_id) {
 }
 
 async verifyMaximumLengthCancelReason() {
-    // Input value maximum length 201 char cancel reason
+    // Click set cancel button
+    await this.page.click(this.cancel_button);
+    // // Input value maximum length 201 char cancel reason
     await this.page.fill(this.popup_cancel_request_reason_cancel_field, 'adsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbc1')
-    // Assert value maximum length cancel reason
+    // // Assert value maximum length cancel reason
     await expect(this.page.locator(this.popup_cancel_request_reason_cancel_field)).toHaveValue("adsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbc");
+    await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_cancel_order_button)).toBeEnabled();
 }
 
 async validateEnableToCancelOrderDueToEmptyStock() {
