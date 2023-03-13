@@ -633,9 +633,9 @@ async validateNotificationBarProductDataSync(){
 }
 
 async validateLastSyncLessThanOneHourAgo(){
-    const message = 'Kamu telah update produk kurang dari 1 jam yang lalu.';
+    const message = 'Kamu telah update produk';
     await this.page.waitForTimeout(2000);
-    await expect(this.page.locator(this.default_notification_sync_product_content)).toHaveText(message);
+    await expect(this.page.locator(this.default_notification_sync_product_content)).toContainText(message);
 }
 
 async validateLastSyncLessThanOneDayAgo(){

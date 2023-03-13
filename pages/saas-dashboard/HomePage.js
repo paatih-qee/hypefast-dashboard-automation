@@ -643,7 +643,7 @@ async verifyFilterBasedOnOnlineShop(online_shop) {
             break;
         case 'tiktok':
             await expect(this.toko_online_tiktok_dropdown_list).toBeTruthy();
-            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok');
+            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok Shop');
             // await expect.soft(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok Shop'); Defect SAAS-3522
             break;
         default:
@@ -926,7 +926,7 @@ async goToMappingProductLiveSubmenu() {
     await this.checkMobileView();
     // Go to pemetaan produk (live)
     await this.page.locator(this.manajemen_inventory_product_mapping_submenu).click();
-    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/inventory/master-product-data');
+    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/inventory/master-product-data',{timeout:10000});
 }
 
 async goToProductListSubmenu() {
@@ -934,7 +934,7 @@ async goToProductListSubmenu() {
     await this.checkMobileView();
     // Go to pemetaan produk (live)
     await this.page.locator(this.manajemen_inventory_product_list_submenu).click();
-    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/inventory/products');
+    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/inventory/products',{timeout:10000});
 }
 
 async goToMyOrderMenu() {

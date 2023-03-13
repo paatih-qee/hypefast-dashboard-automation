@@ -220,6 +220,13 @@ async productListClickPergerakanStock(){
     await this.page.click(this.stock_movement_button);
 }
 
+async productListTokopediaShopeeTiktok(){
+    await this.page.locator(this.active_channel_title).first().waitFor();
+    await expect(this.page.locator(this.active_channel_tokopedia)).toHaveText('Tokopedia');
+    await expect(this.page.locator(this.active_channel_shopee)).toHaveText('Shopee');
+    await expect(this.page.locator(this.active_channel_tiktok)).toHaveText('TikTok Shop');
+}
+
 async productListTokopediaOnly(){
     await this.page.locator(this.active_channel_title).first().waitFor();
     await expect(this.page.locator(this.active_channel_tokopedia)).toHaveText('Tokopedia');
@@ -236,7 +243,7 @@ async productListShopeeOnly(){
 
 async productListTiktokOnly(){
     await this.page.locator(this.active_channel_title).first().waitFor();
-    await expect(this.page.locator(this.active_channel_tiktok)).toHaveText('Tiktok');
+    await expect(this.page.locator(this.active_channel_tiktok)).toHaveText('TikTok Shop');
     await expect(this.page.locator(this.active_channel_tokopedia)).not.toBeVisible();
     await expect(this.page.locator(this.active_channel_shopee)).not.toBeVisible();
 }

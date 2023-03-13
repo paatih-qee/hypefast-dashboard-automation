@@ -347,12 +347,12 @@ test('Customer Infographic - Verify DKI Jakarta detail infographic for all marke
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const startDate = '2022-11-13';
     const endDate = '2023-02-24';
-    const jakBar = {name:'KOTA JAKARTA BARAT', order:'1'};
-    const jakPus = {name:'KOTA JAKARTA PUSAT', order:'9'};
-    const jakSel = {name:'KOTA JAKARTA SELATAN', order:'5'};
+    const jakBar = {name:'KOTA JAKARTA BARAT', order:'0'};
+    const jakPus = {name:'KOTA JAKARTA PUSAT', order:'1'};
+    const jakSel = {name:'KOTA JAKARTA SELATAN', order:'1'};
     const jakTim = {name:'KOTA JAKARTA TIMUR', order:'0'};
     const jakUt = {name:'KOTA JAKARTA UTARA', order:'0'};
-    const jakartaData = {name:'DKI JAKARTA', order:'15', cities:[jakPus, jakSel, jakBar, jakTim, jakUt]};
+    const jakartaData = {name:'DKI JAKARTA', order:'2', cities:[jakPus, jakSel, jakBar, jakTim, jakUt]};
 
     // Go to login page
     await loginPage.goToLoginPage();

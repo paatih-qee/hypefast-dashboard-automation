@@ -59,7 +59,7 @@ test('Verify load default data main dashboard without connect to marketplace ( t
 
 test('Verify load default data main dashboard with connect marketplace no order transaction ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -71,7 +71,7 @@ test('Verify load default data main dashboard with connect marketplace no order 
 
 test('Verify load default data main dashboard with connect marketplace there is transaction order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel )', async ({page})=>
 {
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -214,7 +214,7 @@ test('Filter main dashboard by voucher product promotion type ( tags: @melaka-ma
 
 test('Filter main dashboard by shop voucher promotion type, tokopedia case ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -256,7 +256,7 @@ test('Filter main dashboard by shop voucher promotion type, tokopedia case ( tag
 
 test('Filter main dashboard by diskon promotion type, tiktok case ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -502,7 +502,7 @@ test('Verify value of metrics with connect marketplace that has no order transac
 
 test('Verify value of metrics with connect all marketplaces Tokopedia Shopee Tiktok that has transaction order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

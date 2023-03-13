@@ -68,7 +68,7 @@ test('Search and view detail on product tiktok only with variant ( tags: @melaka
 });
 
 
-test('Defect SAAS-3647 - Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Test Product Auto Grouped', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 30.000',min_order:'0', stock:'300', total_variant:'3', wholesale_price:[]};
@@ -82,8 +82,7 @@ test('Defect SAAS-3647 - Search and view detail on grouped product shopee and to
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('shopee','tokopedia');
-    // await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok'); Commented until Titok is released on Staging
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await shopee_product.name);
     await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product);
@@ -167,8 +166,7 @@ test('Search and view detail on product tokopedia only with no variant ( tags: @
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('shopee','tokopedia');
-    // await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok'); Commented until Titok is released on Staging
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
     await productListPage.verifySingleProductwithNoVariantList(product);
@@ -182,8 +180,7 @@ test('Search and view detail on product shopee only with no variant ( tags: @mel
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('shopee','tokopedia');
-    // await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok'); Commented until Titok is released on Staging
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
     await productListPage.verifySingleProductwithNoVariantList(await product);
@@ -228,8 +225,7 @@ test('Search and view detail on grouped product shopee and tokopedia with no var
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('shopee','tokopedia');
-    // await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok'); Commented until Titok is released on Staging
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(shopee_product.name);
     await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product);
@@ -351,8 +347,7 @@ test('Search and Filter by marketplace when already connected to shopee and toko
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('shopee','tokopedia');
-    // await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok'); Commented until Titok is released on Staging
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
     await productListPage.filterByMarketplace('shopee');
     await productListPage.searchByProductName(shopee_product.name);
@@ -394,8 +389,7 @@ test('Filter by product stock ( tags: @melaka-inventory @melaka-parallel @melaka
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('shopee','tokopedia');
-    // await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok'); Commented until Titok is released on Staging
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
     await productListPage.filterByMinimumStock(min_stock);
     await productListPage.filterByMaximumStock(max_stock);
@@ -418,20 +412,18 @@ test('Sync product data when already connected to shopee and tokopedia ( tags: @
 {
     test.slow();
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'',sku:''}
+    const product = {name:'Auto Tokped Single No Varian', sku:'OTOTEST01', marketplace:'Tokopedia', category:'Film & Musik/Musik/CD & DVD Musik',desc:'Product Only On Tokopedia And Have No Varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'1', stock:'0', wholesale_price:[['20','49','45.000'],['50','99','40.000'],['100','10.000','35.000']]};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('shopee','tokopedia');
-    // await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok'); Commented until Titok is released on Staging
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.clickSyncronizeProductDataLink();
     await productListPage.validateSyncProductInProgress();
     await productListPage.validateSyncProductFinished();
-    // access to inventory product list and check
-    //await homePage.goToInventoryManagementMenu(); //waiting SAAS-671
-    //await homePage.goToProductListSubmenu();
-    //await managementInventoryProductListPage.validateTheProduct(product);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
+    await productListPage.searchByProductName(product.name);
 });
 
 test('Go to product list page with unverified user ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>

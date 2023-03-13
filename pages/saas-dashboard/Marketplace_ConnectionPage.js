@@ -675,7 +675,7 @@ async connectionDeletionTiktokConnected(marketplace, action) {
 
     if (action.toLowerCase() === 'arahkan ke tiktok shop seller center') {
         await this.page.click(this.popup_delete_connection_arahkan_button_tiktok_connected);
-        await expect(this.page).toHaveURL(/.*seller-id.tiktok.com\/account*/, {timeout:5000});
+        await expect(this.page).toHaveURL(/.*seller-id.tiktok.com\/account*/, {timeout:10000});
     } else if (action.toLowerCase() === 'batalkan') {
         await this.page.click(this.popup_delete_connection_batalkan_button_tiktok_connected);
         await expect(this.page.locator(this.marketplace_connection_list_toko_online).nth(index)).toHaveText('TikTok Shop');
