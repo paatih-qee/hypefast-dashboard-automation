@@ -64,20 +64,10 @@ DONE #3 Scenario : when all mandatory field is filled showing popup confirmation
 #3 Scenario : validate margin percentage profit value when draw
 #4 Scenario : validate margin percentage profit value when incompleteness data
 
-=================================================================================================================
-
-##R3 https://hypefast-it.atlassian.net/browse/SAAS-2616 : List of products with base price equal to 0 should be displayed
-#1 Scenario : When has stock-in data :
-    Select Category Harga Pokok -> select product masuk from list product, category selected and product field shown
-#2 Scenario : When has no stock-in data :
-    Select Category Harga Pokok -> select product masuk ?? , category selected and no product field shown
-#3 Scenario : When has stock-in data which already has base price: ??
-#4 Scenario : Date changeable or not ??
-#5 Scenario : length catatan max brp free text?
-#6 Scenario : Kalo ada data product yang base pricenya di rubah
-
-##R3 https://hypefast-it.atlassian.net/browse/SAAS-2695
+##R2 https://hypefast-it.atlassian.net/browse/SAAS-2695
 #1 Scenario : set general base price by fix amount
 #2 Scenario : set general base price by percentage
 #3 Scenario : skip set general base price
 Import dlu apa set base price dulu?
+
+=================================================================================================================
