@@ -1,0 +1,12 @@
+Feature : User input valid product price
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario : 
+    WHEN User click "Harga Produk" field
+    AND User fill "Harga Produk" with valid input
+    AND User click to another field
+    THEN  "Harga Produk" should be filled with the input
+    AND There is no error sign on the "harga Produk Field"

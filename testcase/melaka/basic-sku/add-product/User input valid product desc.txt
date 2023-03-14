@@ -1,0 +1,11 @@
+Feature : User input valid product desc
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario : 
+    WHEN User click "Deskripsi Produk" field
+    AND User input "Deskripsi Produk" with valid input
+    AND User click to another field
+    THEN "Deskripsi Produk" should be inputed with valid input

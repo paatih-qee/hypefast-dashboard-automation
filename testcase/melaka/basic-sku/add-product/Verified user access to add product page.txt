@@ -1,0 +1,17 @@
+Feature : Verified user access to add product page
+
+    // SAAS-224
+    GIVEN Verified user access to product list page
+    hypefast-dashboard-automation/testcase/melaka/management-inventory-basic-stock/product-list/Verified user access to product list page.txt
+
+    Scenario : 
+    WHEN User click "+ Buat Entri baru"
+    AND User click to select "Product Baru"
+    AND User click "Lanjutkan" button
+    THEN It will redirect to "Buat Produk Baru" page
+    AND It will show section "Informasi Dasar" with all the empty field
+    AND It will show section "Media (Foto Produk)" with empty image field
+    AND It will show section "Detail Produk dan Penjualan" with all empty field
+    AND It will show section "Berat Produk" in gram with empty field
+    AND It will show section "Keterangan Lainnya" with empty field
+    

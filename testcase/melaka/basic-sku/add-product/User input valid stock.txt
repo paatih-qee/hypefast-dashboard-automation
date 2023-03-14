@@ -1,0 +1,12 @@
+Feature : User input valid stock
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario : 
+    WHEN User click "Stok Produk" field
+    AND User fill t"Stok Produk" with valid input
+    AND User click to another field
+    THEN  "Stok Produk" should be filled with the input
+    AND There is no error sign on the "Stok Produk Field"

@@ -1,0 +1,46 @@
+
+## ------------------------------ ##
+SAAS-2661 Verified User click SKU Mapping
+SAAS-2661 Verified User see SKU Mapping after add Melaka Product
+SAAS-2661 Verified User see SKU Mapping after edit Melaka Product
+
+// SAAS-2661 additional
+Validate active channel
+Validate product not exist in tokopedia
+Validate product not exist in shopee
+Validate product not exist in tokopedia
+
+
+## ------------------------------ ##
+SAAS-224 Verified User click Add Product - to validate add product page
+SAAS-224 Verified User Add Product success
+SAAS-224 Verified User Add Product failed
+SAAS-224 Verified User Add Product cancel
+SAAS-224 Verified User Add Product go to another page
+
+// SAAS-224 Additional
+Validate Maximum total image per product
+Validate Image size and type
+Add Product with variant
+Validate variant with different variant image
+
+
+## ------------------------------ ##
+SAAS-2658 Verified User click Edit Product
+SAAS-2658 Verified User Edit Product success
+SAAS-2658 Verified User Edit Product failed
+SAAS-2658 Verified User Edit Product cancel
+SAAS-2658 Verified User Edit Product go to another page
+
+// SAAS-2658 Additional
+Validate Edit SKU?
+Validate Edit name
+
+
+
+
+
+## ------------------------------ ##
+SAAS-2664 Verified User click Add Product
+SAAS-2664 Verified User click Add Product New Variant
+SAAS-2664 Verified User click Edit Product New Variant

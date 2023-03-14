@@ -1,0 +1,10 @@
+Feature : User validate add another image after have 9 image on the box
+
+    SAAS-224
+    GIVEN User validate add 9 image at once
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/User validate add 9 image at once.txt
+
+    Scenario : 
+    WHEN User already have 9 image
+    THEN User should validate there is no box to add image left
+    AND User cant add another image

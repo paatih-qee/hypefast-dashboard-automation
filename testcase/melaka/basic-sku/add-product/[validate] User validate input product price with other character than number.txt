@@ -1,0 +1,12 @@
+Feature : User validate input product price with other character than number
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario :
+    WHEN User click "Harga Produk" field
+    AND User input "Harga Produk" with character other than number
+    THEN It should show [validate error]
+    WHEN User input "Harga Produk" with valid price
+    THEN It should not show [validate error]

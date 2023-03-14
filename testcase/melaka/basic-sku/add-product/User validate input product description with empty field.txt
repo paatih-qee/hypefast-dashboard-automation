@@ -1,0 +1,14 @@
+Feature : User validate input product description with empty field
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario :
+    WHEN User click "Deskripsi Produk " field
+    AND Leave it blank
+    AND User click to another field
+    THEN It should show [validate error]
+    WHEN User input "Deskripsi Produk" with some name
+    AND User delete the input in "Deskripsi Produk"
+    THEN It should show [validate error]

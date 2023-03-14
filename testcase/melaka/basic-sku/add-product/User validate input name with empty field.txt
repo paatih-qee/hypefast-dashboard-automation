@@ -1,0 +1,15 @@
+Feature : User validate input name with empty field
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario :
+    WHEN User click "Nama Produk" field
+    AND Leave it blank
+    AND User click to another field
+    THEN It should show [validate error]
+    WHEN User input "Nama Produk" with some name
+    AND User delete the input in "Nama Produk"
+    THEN It should show [validate error]
+

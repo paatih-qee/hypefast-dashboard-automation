@@ -1,0 +1,12 @@
+Feature : User validate input name less than 5
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario :
+    WHEN User click "Nama Produk" field
+    AND User fill the field with only 4 characters
+    AND User click to another field
+    THEN It should show [validate error] on "Nama Produk"
+    

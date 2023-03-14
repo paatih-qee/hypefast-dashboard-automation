@@ -1,0 +1,11 @@
+Feature : User validate add image with format jpg
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario : 
+    WHEN User click on image icon
+    AND User select the image.jpg on local drive
+    AND User click Add image
+    THEN The image will be added and show on the image box

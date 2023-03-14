@@ -1,0 +1,13 @@
+Feature : User validate input name more than 255
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+    
+    Scenario :
+    WHEN User click "Nama Produk" field
+    AND User fill the field with 256 characters
+    AND User click to another field
+    THEN It should show [validate error] on "Nama Produk"
+    WHEN User field the field with 255 characters
+    THEN [validate error] will not show up

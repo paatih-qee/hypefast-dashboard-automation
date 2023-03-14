@@ -1,0 +1,14 @@
+Feature : validate popup create new product
+
+    // SAAS-224
+    GIVEN Verified user access to product list page
+    hypefast-dashboard-automation/testcase/melaka/management-inventory-basic-stock/product-list/Verified user access to product list page.txt
+
+    Scenario : 
+    WHEN User click "+ Buat Entri baru"
+    THEN It will show popup "Mau buat entri baru apa?"
+    AND It will show 2 option "Produk Baru" and "Pergerakan Stok"
+    AND Initial state is no option selected
+    AND Button "Lanjutkan" is Disabled
+    AND Button "Kembali" is enabled
+    

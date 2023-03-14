@@ -1,0 +1,13 @@
+Feature : User validate input minimum purchase more than maximum value
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario :
+    WHEN User click "Pembelian Minimal" field
+    AND User input "Pembelian Minimal" more than max value
+    AND User click to another field
+    THEN It should show [validate error]
+    WHEN User input "Pembelian Minimal" with valid value
+    THEN It should not show [validate error]

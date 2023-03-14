@@ -1,0 +1,17 @@
+Feature : User validate add image with invalid ratio(4:3 , 16:9)
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario : 
+    WHEN User click on image icon
+    AND User select the image with ratio 4:3 on local drive
+    AND User click Add image
+    THEN [validate result]
+    AND there will be [validate error]
+    WHEN User click on image icon
+    AND User select the image with ratio 16:9 on local drive
+    AND User click Add image
+    THEN [validate result]
+    AND there will be [validate error]
