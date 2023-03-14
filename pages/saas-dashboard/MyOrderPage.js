@@ -20,11 +20,11 @@ constructor(page) {
     this.total_order_value = '[data-testid="my-order__text__total-order__value"]';
     this.order_completed_label = '[data-testid="my-order__text__order-completed__label"]';
     this.order_completed_value = '[data-testid="my-order__text__order-completed__value"]';
-    this.all_tab = '[data-testid="my-order__text__tab"]:nth-child(1)>span';
-    this.new_order_tab = '[data-testid="my-order__text__tab"]:nth-child(2)>span';
-    this.sent_tab = '[data-testid="my-order__text__tab"]:nth-child(3)>span';
-    this.finished_tab = '[data-testid="my-order__text__tab"]:nth-child(4)>span';
-    this.cancelled_tab = '[data-testid="my-order__text__tab"]:nth-child(5)>span';
+    this.all_tab = '[data-testid="my-order__text__tab"]:nth-child(1)';
+    this.new_order_tab = '[data-testid="my-order__text__tab"]:nth-child(2)';
+    this.sent_tab = '[data-testid="my-order__text__tab"]:nth-child(3)';
+    this.finished_tab = '[data-testid="my-order__text__tab"]:nth-child(4)';
+    this.cancelled_tab = '[data-testid="my-order__text__tab"]:nth-child(5)';
     this.filter_icon = '[data-testid="my-order__icon__filter"]';
     this.sort_icon = '[data-testid="my-order__icon__sort"]';
     this.waiting_for_payment_child_tab = '[data-testid="my-order__text__waiting-for-payment-child-tab"]';
@@ -213,18 +213,23 @@ async selectSpesificTab(tab){
     switch (tab) {
         case 'Semua':
             await this.page.click(this.all_tab);
+            await expect(this.page.locator(this.all_tab)).toHaveAttribute('aria-selected','true');
             break;
         case 'Order Baru':
             await this.page.click(this.new_order_tab);
+            await expect(this.page.locator(this.new_order_tab)).toHaveAttribute('aria-selected','true');
             break;
         case 'Dikirim':
             await this.page.click(this.sent_tab);
+            await expect(this.page.locator(this.sent_tab)).toHaveAttribute('aria-selected','true');
             break;
         case 'Selesai':
             await this.page.click(this.finished_tab);
+            await expect(this.page.locator(this.finished_tab)).toHaveAttribute('aria-selected','true');
             break;
         case 'Batal':
             await this.page.click(this.cancelled_tab);
+            await expect(this.page.locator(this.cancelled_tab)).toHaveAttribute('aria-selected','true');
             break;
     }
 }
@@ -602,7 +607,10 @@ async validateOrderIdExistInTheOrderList(order_data) {
     await expect(this.page.locator(this.order_list_product_tooltip)).toBeVisible();
 }
 
-    
+async validateDefaultTab() {
+    await expect(this.page.locator(this.all_tab)).toHaveAttribute('aria-selected','true');
+}
+
 }
 
 module.exports = {MyOrderPage};

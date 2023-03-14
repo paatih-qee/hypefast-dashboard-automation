@@ -805,3 +805,21 @@ test.skip('Search order based on AWB ( tags: @melaka-my-order )', async ({page})
     await myOrderPage.searchOrder('AWB', await order_2.awb_number);
     await myOrderPage.validateNoSearchResultFound();
 });
+
+test('Validate default selecting after click my Order menu is in all tab ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search order based on valid order id in particular tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+});
