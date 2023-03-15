@@ -209,7 +209,7 @@ test('Filter main dashboard by voucher product promotion type ( tags: @melaka-ma
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk', '1 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk', '1 Item Terpilih');
 });
 
 test('Filter main dashboard by shop voucher promotion type, tokopedia case ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -238,7 +238,7 @@ test('Filter main dashboard by shop voucher promotion type, tokopedia case ( tag
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko', '1 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko', '1 Item Terpilih');
     // Sometimes there are orders created, sometimes there are no orders created for quite long time
     // So, validation for default orders of Ikhtisar should be after input valid date of there are orders
     // Only need to validate Grafik Main Dashboard (Grafik Laporan Only)
@@ -279,7 +279,7 @@ test('Filter main dashboard by diskon promotion type, tiktok case ( tags: @melak
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Diskon', '1 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Diskon', '1 Item Terpilih');
     // Should be no order promotion in Ikhtisar since the default date should be from current date - 15 until current date (order promotion is created on October 2022)
     await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();
@@ -357,7 +357,7 @@ test('Filter main dashboard by discount promotion type ( tags: @melaka-main-dash
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Diskon', '1 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Diskon', '1 Item Terpilih');
 });
 
 test('Filter main dashboard by discount and shop voucher promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -371,7 +371,7 @@ test('Filter main dashboard by discount and shop voucher promotion type ( tags: 
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Diskon & Voucher Toko', '2 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Diskon & Voucher Toko', '2 Item Terpilih');
 });
 
 test('Filter main dashboard by discount and voucher product promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -385,7 +385,7 @@ test('Filter main dashboard by discount and voucher product promotion type ( tag
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Diskon & Voucher Produk', '2 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Diskon & Voucher Produk', '2 Item Terpilih');
 });
 
 test('Filter main dashboard by shop voucher and voucher product promotion type ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -399,7 +399,7 @@ test('Filter main dashboard by shop voucher and voucher product promotion type (
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk', '2 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk', '2 Item Terpilih');
 });
 
 test('Filter main dashboard by date ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -541,7 +541,7 @@ test('Verify value of metrics with connect all marketplaces Tokopedia Shopee Tik
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk', '1 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Produk', '1 Item Terpilih');
     // Reset filter
     await homePage.resetFilter();
     // Filter based on voucher toko and voucher produk promotion type
@@ -549,7 +549,7 @@ test('Verify value of metrics with connect all marketplaces Tokopedia Shopee Tik
     // Click apply button
     await homePage.clickTerapkanButton();
     // Verify filter based on promotion type
-    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk', '2 item terpilih');
+    await homePage.verifyFilterBasedOnPromotionType('Voucher Toko & Voucher Produk', '2 Item Terpilih');
     // Reset filter
     await homePage.resetFilter();
     // Filter based on semua promotion type

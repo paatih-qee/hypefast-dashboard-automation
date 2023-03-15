@@ -58,11 +58,14 @@ constructor(page) {
     // filter
     this.filter_button_mobile = '[data-testid="main-dashboard__button__filter"]';
     this.toko_online_dropdown = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span';
-    this.toko_online_semua_dropdown_list = '//*[contains(@id, "listbox-options")]/descendant::*[text()="Semua"]'
+    this.toko_online_semua_dropdown_list = '//*[@data-testid="main-dashboard__dropdown__marketplace"]/descendant::*[text()="Semua"][1]';
     this.toko_online_shopee_dropdown_list = '[data-testid="main-dashboard__dropdownlist__shopee"]';
     this.toko_online_tokopedia_dropdown_list = '[data-testid="main-dashboard__dropdownlist__tokopedia"]';
     this.toko_online_tiktok_dropdown_list = '[data-testid="main-dashboard__dropdownlist__tiktok"]';
-    this.toko_online_semua_dropdown_selected = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span.text-base';
+    this.toko_online_semua_dropdown_selected = '//*[@data-testid="main-dashboard__dropdown__marketplace"]/descendant::*[text()="Semua"][2]';
+    this.toko_online_shopee_dropdown_selected = '//*[@data-testid="main-dashboard__dropdown__marketplace"]/descendant::*[text()="Shopee"]';
+    this.toko_online_tokopedia_dropdown_selected = '//*[@data-testid="main-dashboard__dropdown__marketplace"]/descendant::*[text()="Tokopedia"]';
+    this.toko_online_tiktok_dropdown_selected = '//*[@data-testid="main-dashboard__dropdown__marketplace"]/descendant::*[text()="TikTok Shop"]';
     this.toko_online_dropdown_selected = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span>div>span'
     this.tipe_promosi_dropdown = '[data-testid="main-dashboard__dropdown__main-dashboard-type"]>button>span';
     this.tipe_promosi_semua_dropdownlist = '//*[contains(@id, "listbox-option")]/descendant::*[text()="Semua"]'
@@ -631,20 +634,20 @@ async verifyFilterBasedOnOnlineShop(online_shop) {
     await this.page.click(this.toko_online_dropdown);
     switch (online_shop.toLowerCase()) {
         case 'semua':
+            await expect(this.page.locator(this.toko_online_semua_dropdown_list)).toBeTruthy();
             await expect(this.page.locator(this.toko_online_semua_dropdown_selected)).toHaveText('Semua');
             break;
         case 'shopee':
             await expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
-            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Shopee');
+            await expect(this.page.locator(this.toko_online_shopee_dropdown_selected)).toHaveText('Shopee');
             break;
         case 'tokopedia':
             await expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
-            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('Tokopedia');
+            await expect(this.page.locator(this.toko_online_tokopedia_dropdown_selected)).toHaveText('Tokopedia');
             break;
         case 'tiktok':
             await expect(this.toko_online_tiktok_dropdown_list).toBeTruthy();
-            await expect(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok Shop');
-            // await expect.soft(this.page.locator(this.toko_online_dropdown_selected)).toHaveText('TikTok Shop'); Defect SAAS-3522
+            await expect(this.page.locator(this.toko_online_tiktok_dropdown_selected)).toHaveText('TikTok Shop');
             break;
         default:
             throw Error('Use Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');

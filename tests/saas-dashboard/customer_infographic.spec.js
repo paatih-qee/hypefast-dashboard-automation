@@ -312,12 +312,12 @@ test('Customer Infographic - Filter data by date range for all marketplaces ( ta
     const startDate = '2022-11-13';
     const endDate1 = '2022-11-17';
     const endDate2 = '2023-02-26';
-    const province1 = { name:'DKI JAKARTA', order:'15'};
-    const province2 = { name:'JAWA TENGAH', order:'6'};
-    const province3 = { name: 'PAPUA BARAT', order: '4'};
-    const aov = 'Rp 83.439';
-    const order_freq = [['1x','38'],['2x','5'],['3x','1'],['>3x','1']];
-    const gender = [['Wanita','21.8%'],['Pria','65.5%'],['Tidak Diketahui','12.7%']];
+    const province1 = { name:'JAWA TENGAH', order:'2'};
+    const province2 = { name:'BANTEN', order:'2'};
+    const province3 = { name: 'DKI JAKARTA', order: '2'};
+    const aov = 'Rp 125.083';
+    const order_freq = [['1x','6'],['2x','4'],['3x','2'],['>3x','2']];
+    const gender = [['Wanita','27.6%'],['Pria','62.1%'],['Tidak Diketahui','10.3%']];
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
