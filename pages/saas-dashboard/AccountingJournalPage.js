@@ -78,7 +78,7 @@ constructor(page) {
     this.journal_form_change_source_link='[data-testid="journal-form__text-link__change"]';
     // -- Input form manual
     this.journal_manual_form_category_title='[data-testid="journal-manual-form__text__category-title"]';
-    this.journal_manual_form_category_field='[data-testid="journal-manual-form__field__category-value"]';
+    this.journal_manual_form_category_link='[data-testid="journal-manual-form__link__category-value"]';
     this.journal_manual_form_total_title='[data-testid="journal-manual-form__text__total-title"]';
     this.journal_manual_form_total_field='[data-testid="journal-manual-form__field__total-value"]';
     this.journal_manual_form_notes_title='[data-testid="journal-manual-form__text__notes-title"]'
@@ -106,14 +106,21 @@ constructor(page) {
     this.journal_import_form_chips_tiktok='[data-testid="journal-import-form__button__tiktok]';
     this.journal_import_form_chips_tokopedia='[data-testid="journal-import-form__button__tokopedia]';
     this.journal_import_form_chips_melaka='[data-testid="journal-import-form__button__melaka]';
+    this.journal_import_form_instruction_title='[data-testid="journal-import-form__text__instruction-title]';
     this.journal_import_form_instruction_shopee='[data-testid="journal-import-form__text__instruction-shopee]';
     this.journal_import_form_instruction_tiktok='[data-testid="journal-import-form__text__instruction-tiktok]';
     this.journal_import_form_instruction_tokopedia='[data-testid="journal-import-form__text__instruction-tokopedia]';
     this.journal_import_form_instruction_melaka='[data-testid="journal-import-form__text__instruction-melaka]';
+    this.journal_import_form_melaka_download_button='[data-testid="journal-import-form__button__download]';
     this.journal_import_form_upload_field_title='[data-testid="journal-import-form__text__upload-field-title"]';
     this.journal_import_form_upload_filed_desc='[data-testid="journal-import-form__text__upload-field-desc"]';
+    this.journal_import_form_upload_submit_button='[data-testid="journal-import-form__button__upload]';
+    this.journal_import_form_upload_input_file='[data-testid="journal-import-form__input__file]';
     this.journal_import_form_filename='[data-testid="journal-import-form__text__filename"]';
     this.journal_import_form_change_file_button='[data-testid="journal-import-form__button__change-file"]';
+    this.journal_import_error_notification_bar='[data-testid="journal-import-form__warning-notification-bar"]';
+    this.journal_import_error_notification_bar_title ='[data-testid="journal-import-form__warning-notification-bar__title"]';
+    this.journal_import_error_notification_bar_content ='[data-testid="journal-import-form__warning-notification-bar__content"]';
     this.journal_import_form_filename_hint='[data-testid="journal-import-form__text__filename-hint"]';
     // Popup Cancel Confirmation
     this.journal_popup_cancel_confirmation_title= '[data-testid="journal-cancel-confirm-popup__text__title"]';
@@ -178,6 +185,28 @@ constructor(page) {
     // order notes details entry
     this.journal_entries_details_close_button = '[data-testid="journal-entries-details__button__close"]';
     this.journal_entries_details_confirm_goto_marketplace_button = '[data-testid="journal-entries-details__button__goto-connection"]';
+    // snackbar
+    this.journal_snackbar_success = '[data-testid="journal__snackbar__success]';
+    this.journal_snackbar_failed = '[data-testid="journal__snackbar__failed"]';
+    // set global COGS
+    this.journal_change_cogs_title = '[data-testid="journal-cogs__text__title"]';
+    this.journal_change_cogs_desc = '[data-testid="journal-cogs__text__desc"]';
+    this.journal_change_cogs_total_sales_title = '[data-testid="journal-cogs__text__sales-title"]';
+    this.journal_change_cogs_total_sales_value = '[data-testid="journal-cogs__text__sales-value"]';
+    this.journal_change_cogs_total_sales_tooltip_icon = '[data-testid="journal-cogs__icon__sales-tooltip"]';
+    this.journal_change_cogs_total_sales_tooltip_content = '[data-testid="journal-cogs__text__sales-tooltip-content"]';
+    this.journal_change_cogs_type_title = '[data-testid="journal-cogs__text__type-title"]';
+    this.journal_change_cogs_type_dropdown = '[data-testid="journal-cogs__dropdown__type"]';
+    this.journal_change_cogs_type_option_fix_amount = '[data-testid="journal-cogs__dropdown-option__fix-amount"]';
+    this.journal_change_cogs_type_option_percentage = '[data-testid="journal-cogs__dropdown-option__percentage"]';
+    this.journal_change_cogs_total_cogs_field_title = '[data-testid="journal-cogs__text__total-cogs-title"]';
+    this.journal_change_cogs_total_cogs_field= '[data-testid="journal-cogs__field__total-cogs"]';
+    this.journal_change_cogs_total_product_title= '[data-testid="journal-cogs__text__total-product-title"]';
+    this.journal_change_cogs_total_product_value = '[data-testid="journal-cogs__text__total-product-value"]';
+    this.journal_change_cogs_calculated_cogs_title = '[data-testid="journal-cogs__text__calculated-cogs-title"]';
+    this.journal_change_cogs_calculated_cogs_value= '[data-testid="journal-cogs__text__calculated-cogs-value"]';
+    this.journal_change_cogs_save_button= '[data-testid="journal-cogs__button__save"]';
+    this.journal_change_cogs_skip_button= '[data-testid="journal-cogs__button__skip"]';
 }
 
 async validateConnectionPopup() {
@@ -696,14 +725,264 @@ async confirmChangeNoteSourceAndSaveCurrentInput(){
     this.page.click(this.journal_popup_change_source_save_button);
 }
 
+async chooseMarketplace(marketplace){
+    switch (marketplace){
+        case ('shopee'):
+            await this.page.waitForSelector(this.journal_import_form_chips_shopee);
+            await this.page.click(this.journal_import_form_chips_shopee);
+            break;
+        case ('tokopedia'):
+            await this.page.waitForSelector(this.journal_import_form_chips_tokopedia);
+            await this.page.click(this.journal_import_form_chips_tokopedia);
+            break;
+        case ('tiktok'):
+            await this.page.waitForSelector(this.journal_import_form_chips_tiktok);
+            await this.page.click(this.journal_import_form_chips_tiktok);
+            break;
+        case ('melaka'):
+            await this.page.waitForSelector(this.journal_import_form_chips_melaka);
+            await this.page.click(this.journal_import_form_chips_melaka);
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async validateSelectedMarketplace(marketplace){
+    switch (marketplace){
+        case ('shopee'):
+            await this.page.waitForSelector(this.journal_import_form_chips_shopee)
+            await expect(this.page.locator(this.journal_import_form_chips_shopee)).toHaveText('Shopee');
+            await expect(this.page.locator(this.journal_import_form_chips_shopee)).toBeChecked();
+            break;
+        case ('tokopedia'):
+            await this.page.waitForSelector(this.journal_import_form_chips_tokopedia)
+            await expect(this.page.locator(this.journal_import_form_chips_tokopedia)).toHaveText('Tokopedia');
+            await expect(this.page.locator(this.journal_import_form_chips_tokopedia)).toBeChecked();
+            break;
+        case ('tiktok'):
+            await this.page.waitForSelector(this.journal_import_form_chips_tiktok)
+            await expect(this.page.locator(this.journal_import_form_chips_tiktok)).toHaveText('TikTok');
+            await expect(this.page.locator(this.journal_import_form_chips_tiktok)).toBeChecked();
+            break;
+        case ('melaka'):
+            await this.page.waitForSelector(this.journal_import_form_chips_melaka)
+            await expect(this.page.locator(this.journal_import_form_chips_melaka)).toHaveText('TikTok');
+            await expect(this.page.locator(this.journal_import_form_chips_melaka)).toBeChecked();
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
 async validateInstruction(marketplace){
-    // TO DO NEXT PR
+    await this.validateSelectedMarketplace(marketplace);
+    await expect(this.page.locator(this.journal_import_form_instruction_title)).toHaveText('Langkah Mendapatkan Dokumen');
+    switch (marketplace){
+        case ('shopee'):
+            await this.validateShopeeInstruction();
+            // validateHint
+            await expect(this.page.locator(this.journal_import_form_filename_hint)).toHaveText('Hanya bisa impor dokumen dengan ekstensi .xlsx & hanya 100 data pertama yang akan terimpor.')
+            break;
+        case ('tokopedia'):
+            await this.validateTokopediaInstruction();
+             // validateHint
+             await expect(this.page.locator(this.journal_import_form_filename_hint)).toHaveText('Hanya bisa impor dokumen dengan ekstensi .xlsx & hanya 100 data pertama yang akan terimpor.')
+            break;
+        case ('tiktok'):
+            await this.validateTikTokInstruction();
+             // validateHint
+             await expect(this.page.locator(this.journal_import_form_filename_hint)).toHaveText('Hanya bisa impor dokumen dengan ekstensi .csv & hanya 100 data pertama yang akan terimpor.')
+            break;
+        case ('melaka'):
+            await this.validateMelakaInstruction();
+             // validateHint
+             await expect(this.page.locator(this.journal_import_form_filename_hint)).toHaveText('Hanya bisa impor dokumen dengan ekstensi .csv & hanya 100 data pertama yang akan terimpor.')
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+
+    await this.validateUploadSection(marketplace);
+    await expect(this.page.locator(this.journal_form_save_button)).toBeDisabled();
+    await expect(this.page.locator(this.journal_form_cancel_button)).toBeEnabled();
 }
+
+async validateShopeeInstruction(){
+    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online Shopee';
+    const instructions_1 = '1. Ke Shopee Seller Center.';
+    const instructions_2 = '2. Pilih menu Pesanan Saya.';
+    const instructions_3 = '3. Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
+    const instructions_4 = '4. Lalu pilih Download.';
+
+    await expect(this.page.locator(this.journal_import_form_instruction_shopee)).toContainText(instructions_title);
+    await expect(this.page.locator(this.journal_import_form_instruction_shopee)).toContainText(instructions_1);
+    await expect(this.page.locator(this.journal_import_form_instruction_shopee)).toContainText(instructions_2);
+    await expect(this.page.locator(this.journal_import_form_instruction_shopee)).toContainText(instructions_3);
+    await expect(this.page.locator(this.journal_import_form_instruction_shopee)).toContainText(instructions_4);
+}
+
+async validateTokopediaInstruction(){
+    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online Tokopedia';
+    const instructions_1 = '1. Ke Tokopedia Seller Center.';
+    const instructions_2 = '2. Pilih menu Pesanan Saya.';
+    const instructions_3 = '3. Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
+    const instructions_4 = '4. Lalu pilih Download.';
+
+    await expect(this.page.locator(this.journal_import_form_instruction_tokopedia)).toContainText(instructions_title);
+    await expect(this.page.locator(this.journal_import_form_instruction_tokopedia)).toContainText(instructions_1);
+    await expect(this.page.locator(this.journal_import_form_instruction_tokopedia)).toContainText(instructions_2);
+    await expect(this.page.locator(this.journal_import_form_instruction_tokopedia)).toContainText(instructions_3);
+    await expect(this.page.locator(this.journal_import_form_instruction_tokopedia)).toContainText(instructions_4);
+}
+
+async validateTikTokInstruction(){
+    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online TikTok';
+    const instructions_1 = '1. Ke TikTok Seller Center.';
+    const instructions_2 = '2. Pilih menu Pesanan Saya.';
+    const instructions_3 = '3. Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
+    const instructions_4 = '4. Lalu pilih Download.';
+
+    await expect(this.page.locator(this.journal_import_form_instruction_tiktok)).toContainText(instructions_title);
+    await expect(this.page.locator(this.journal_import_form_instruction_tiktok)).toContainText(instructions_1);
+    await expect(this.page.locator(this.journal_import_form_instruction_tiktok)).toContainText(instructions_2);
+    await expect(this.page.locator(this.journal_import_form_instruction_tiktok)).toContainText(instructions_3);
+    await expect(this.page.locator(this.journal_import_form_instruction_tiktok)).toContainText(instructions_4);
+}
+
+async validateMelakaInstruction(){
+    const instructions_1 = 'Download template yang kami sediakan dalam bentuk dokumen CSV.';
+    const instructions_2 = 'Sesuaikan isi dokumen CSV dengan kebutuhanmu.';
+    const instructions_3 = 'Pilih kategori yang sesuai dari daftar yang ada di lembar ke-2 dokumen CSV.';
+    const instructions_4 = 'Upload dokumen CSV yang sudah disesuaikan melalui tombol upload dokumen.';
+
+    await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_1);
+    await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_2);
+    await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_3);
+    await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_4);
+    await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_4);
+    await expect(this.page.locator(this.journal_import_form_melaka_download_button)).toHaveText('Download template');
+    await expect(this.page.locator(this.journal_import_form_melaka_download_button)).toBeEnabled();
+}
+
+async validateUploadSection(marketplace){
+    const non_melaka = 'Pilih salah satu laporan pesanan toko online Kamu untuk melihat keuntungan dari penjualan.'
+    const melaka = 'Impor dokumen Melaka kamu disini.'
+
+    await expect(this.page.locator(this.journal_import_form_upload_field_title)).toHaveText('Impor Dokumen Pemasukan');
+    await expect(this.page.locator(this.journal_import_form_upload_button)).toBeEnabled('Upload Dokumen');
+    await expect(this.page.locator(this.journal_import_form_upload_button)).toBeEnabled();
+
+    if (marketplace === 'melaka'){
+        await expect(this.page.locator(this.journal_import_form_upload_filed_desc)).toHaveText(melaka);
+    } else {
+        await expect(this.page.locator(this.journal_import_form_upload_filed_desc)).toHaveText(non_melaka);
+    }
+}
+
 async uploadOrderEntriesFile(marketplace){
-    // TO DO NEXT PR
+    let filePath = '';
+    switch (marketplace){
+        case ('shopee'):
+            filePath = '/path/to/shopee.xlsx';
+            break;
+        case ('tokopedia'):
+            filePath = '/path/to/tokopedia.xlsx';
+            break;
+         case ('tokopedia_wrong_file'):
+            filePath = '/path/to/tokopedia_error.xlsx';
+            break;
+        case ('tiktok'):
+            filePath = '/path/to/tiktok.csv';
+            break;
+        case ('tiktok_wrong_file'):
+            filePath = '/path/to/tiktok_error.csv';
+            break;
+        case ('melaka'):
+            filePath = '/path/to/melaka.csv';
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+    // Locate the file input element and set the file path to upload
+    await this.page.locator(this.journal_import_form_upload_input_file).setInputFiles(filePath);
+    await this.page.click(this.journal_import_form_upload_submit_button);
 }
+
 async validateUploadSuccess(){
-    // TO DO NEXT PR
+    await this.page.waitForSelector(this.snackbar_success);
+    await expect(this.page.locator(this.snackbar_success)).toHaveText('Upload dokumen berhasil!');
+}
+
+async validateSetCOGSPopup(data){
+    await this.page.waitForSelector(this.journal_change_cogs_title);
+    await expect(this.page.locator(this.journal_change_cogs_title)).toHaveText('Ubah Total Harga Modal');
+    await expect(this.page.locator(this.journal_change_cogs_desc)).toHaveText('Apakah kamu ingin mengubah total harga modal dari produk yang diimpor?');
+    await expect(this.page.locator(this.journal_change_cogs_total_sales_title)).toHaveText('Total Penjualan');
+    await expect(this.page.locator(this.journal_change_cogs_total_sales_value)).toHaveText(data.total_sales);
+    await expect(this.page.locator(this.journal_change_cogs_total_sales_tooltip_icon)).toBeVisible();
+    await expect(this.page.locator(this.journal_change_cogs_type_title)).toHaveText('Tipe Total Harga Modal');
+    await expect(this.page.locator(this.journal_change_cogs_type_dropdown)).toHaveText('Jumlah Pasti (Rp)');
+    await expect(this.page.locator(this.journal_change_cogs_total_cogs_field_title)).toHaveText('Total Harga Modal dalam Rupiah');
+    await expect(this.page.locator(this.journal_change_cogs_total_cogs_field)).toBeVisible();
+    await expect(this.page.locator(this.journal_change_cogs_total_product_title)).toHaveText('Jumlah Produk Diberi Harga');
+    await expect(this.page.locator(this.journal_change_cogs_total_product_value)).toHaveText(data.total_product);
+    await expect(this.page.locator(this.journal_change_cogs_calculated_cogs_title)).toHaveText('Harga Modal Per Produk');
+    await expect(this.page.locator(this.journal_change_cogs_calculated_cogs_value)).toHaveText('Rp 0');
+    await expect(this.page.locator(this.journal_change_cogs_save_button)).toBeEnabled()
+    await expect(this.page.locator(this.journal_change_cogs_skip_button)).toBeEnabled();
+}
+
+async notSetGlobalCOGS(data){
+    // validate cogs popup
+    await this.validateSetCOGSPopup(data);
+    // click not set cogs
+    await this.page.click(this.journal_change_cogs_skip_button);
+}
+
+async setGlobalCOGS(data, type, value){
+    // validate cogs popup
+    await this.validateSetCOGSPopup(data);
+    if (type == 'percentage'){
+        await this.page.click(this.journal_change_cogs_type_dropdown);
+        await this.page.waitForSelector(this.journal_change_cogs_type_option_fix_amount);
+        await expect(this.page.locator(this.journal_change_cogs_type_option_fix_amount)).toBeVisible();
+        await expect(this.page.locator(this.journal_change_cogs_type_option_percentage)).toBeVisible();
+        // set percentage
+        await this.page.click(this.journal_change_cogs_type_option_percentage);
+        await expect(this.page.locator(this.journal_change_cogs_type_dropdown)).toHaveText('Persentase');
+    }
+    // set cogs
+    await this.page.click(this.journal_change_cogs_total_cogs_field);
+    await this.page.fill(this.journal_change_cogs_total_cogs_field, value);
+    // click not set cogs
+    await this.page.click(this.journal_change_cogs_save_button);
+}
+
+async clickDownload(){
+    await this.page.click(this.journal_import_form_melaka_download_button);
+}
+
+async validateDownloadSuccess(){
+    await this.page.waitForSelector(this.snackbar_success);
+    await expect(this.page.locator(this.snackbar_success)).toHaveText('Download template berhasil!');
+}
+
+async validateAddEntrySuccess(){
+    await this.page.waitForSelector(this.snackbar_success);
+    await expect(this.page.locator(this.snackbar_success)).toHaveText('Tambah catatan berhasil!');
+}
+
+async validateWrongFormatFile(){
+    await this.page.waitForSelector(this.journal_import_error_notification_bar);
+    await expect(this.page.locator(this.journal_import_error_notification_bar_title)).toHaveText('Ada kesalahan impor dokumen');
+    await expect(this.page.locator(this.journal_import_error_notification_bar_content)).toHaveText('Mohon impor dokumen menggunakan ekstensi .csv atau .xlsx');
+}
+
+async validateWrongContentFile(){
+    await this.page.waitForSelector(this.journal_import_error_notification_bar);
+    await expect(this.page.locator(this.journal_import_error_notification_bar_title)).toHaveText('Ada kesalahan impor dokumen');
+    await expect(this.page.locator(this.journal_import_error_notification_bar_content)).toHaveText('Kesalahan pada baris ke 100 kolom Kategori. Silakan periksa kembali dokumen Kamu.');
 }
 
 

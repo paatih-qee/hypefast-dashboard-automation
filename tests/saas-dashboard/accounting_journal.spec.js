@@ -286,6 +286,7 @@ test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal
     await journalPage.validateFillAllMandatoryFormManualEntry(entry_data);
     // submit new entry
     await journalPage.clickSaveEntryButton();
+    await journalPage.validateAddEntrySuccess();
     // validate details entry
     await journalPage.validateManualEntryDetails(entry_data);
     // edit manual entry
@@ -372,6 +373,7 @@ test('Change note source when after upload file( tags: @melaka-journal )', async
     await journalPage.validateNoteSource('import');
     await journalPage.validateInstruction('shopee');
     await journalPage.uploadOrderEntriesFile('shopee');
+    await journalPage.notSetGlobalCOGS();
     await journalPage.validateUploadSuccess();
     // change note source without saving current input
     await journalPage.clickChangeNoteSourceLink();
@@ -384,6 +386,7 @@ test('Change note source when after upload file( tags: @melaka-journal )', async
     await journalPage.validateNoteSource('import');
     await journalPage.validateInstruction('shopee');
     await journalPage.uploadOrderEntriesFile('shopee');
+    await journalPage.notSetGlobalCOGS();
     await journalPage.validateUploadSuccess();
     // change note source and saving current input
     await journalPage.clickChangeNoteSourceLink();
@@ -404,7 +407,17 @@ test('Validate form upload instructions( tags: @melaka-journal )', async ({page}
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('melaka');
+    await journalPage.validateInstruction('melaka');
+    await journalPage.chooseMarketplace('tiktok');
+    await journalPage.validateInstruction('tiktok');
+    await journalPage.chooseMarketplace('tokopedia');
+    await journalPage.validateInstruction('tokopedia');
+    await journalPage.chooseMarketplace('shopee');
+    await journalPage.validateInstruction('shopee');
 });
 
 test('Validate download melaka template( tags: @melaka-journal )', async ({page})=>
@@ -419,7 +432,15 @@ test('Validate download melaka template( tags: @melaka-journal )', async ({page}
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('melaka');
+    // Download
+    await journalPage.clickDownload();
+    await journalPage.validateDownloadSuccess();
 });
 
 test('Import entries data with wrong format file( tags: @melaka-journal )', async ({page})=>
@@ -434,7 +455,18 @@ test('Import entries data with wrong format file( tags: @melaka-journal )', asyn
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('tiktok');
+    await journalPage.validateInstruction('tiktok');
+    await journalPage.uploadOrderEntriesFile('shopee');
+    await journalPage.validateWrongFormatFile(); // not ready
+    await journalPage.chooseMarketplace('shopee');
+    await journalPage.validateInstruction('shopee');
+    await journalPage.uploadOrderEntriesFile('shopee');
+    await journalPage.uploadOrderEntriesFile('tiktok');
+    await journalPage.validateWrongFormatFile(); // not ready
 });
 
 test('Import entries data with wrong content file( tags: @melaka-journal )', async ({page})=>
@@ -449,13 +481,26 @@ test('Import entries data with wrong content file( tags: @melaka-journal )', asy
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('tiktok');
+    await journalPage.validateInstruction('tiktok');
+    await journalPage.uploadOrderEntriesFile('tiktok_wrong_file');
+    await journalPage.validateWrongContentFile();
+    await journalPage.chooseMarketplace('shopee');
+    await journalPage.validateInstruction('shopee');
+    await journalPage.uploadOrderEntriesFile('shopee_wrong_file');
+    await journalPage.validateWrongContentFile();
 });
 
 test('Successfully import shopee data and set cogs by fix amount( tags: @melaka-journal )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    const cogs_data = {};
+    const amount = '';
+
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
@@ -464,13 +509,25 @@ test('Successfully import shopee data and set cogs by fix amount( tags: @melaka-
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('shopee');
+    await journalPage.validateInstruction('shopee');
+    await journalPage.uploadOrderEntriesFile('shopee');
+    await journalPage.validateUploadSuccess();
+    await journalPage.clickSaveEntryButton();
+    await journalPage.setGlobalCOGS(cogs_data, 'fix amount', amount);
+    await journalPage.validateAddEntrySuccess();
 });
 
 test('Successfully import shopee data and set cogs by percentage( tags: @melaka-journal )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    const percentage = '';
+    const cogs_data = {};
+
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
@@ -479,13 +536,25 @@ test('Successfully import shopee data and set cogs by percentage( tags: @melaka-
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('shopee');
+    await journalPage.validateInstruction('shopee');
+    await journalPage.uploadOrderEntriesFile('shopee');
+    await journalPage.validateUploadSuccess();
+    await journalPage.clickSaveEntryButton();
+    await journalPage.setGlobalCOGS(cogs_data, 'percentage', percentage);
+    await journalPage.validateAddEntrySuccess();
 });
 
 test('Successfully import tiktok data by fix amount( tags: @melaka-journal )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    const cogs_data = {};
+    const amount = '';
+
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
@@ -494,13 +563,25 @@ test('Successfully import tiktok data by fix amount( tags: @melaka-journal )', a
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('tiktok');
+    await journalPage.validateInstruction('tiktok');
+    await journalPage.uploadOrderEntriesFile('tiktok');
+    await journalPage.validateUploadSuccess();
+    await journalPage.clickSaveEntryButton();
+    await journalPage.setGlobalCOGS(cogs_data, 'fix amount', amount);
+    await journalPage.validateAddEntrySuccess();
 });
 
 test('Successfully import tiktok data by fix percentage( tags: @melaka-journal )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    const cogs_data = {};
+    const percentage = '';
+
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
@@ -509,13 +590,25 @@ test('Successfully import tiktok data by fix percentage( tags: @melaka-journal )
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('tiktok');
+    await journalPage.validateInstruction('tiktok');
+    await journalPage.uploadOrderEntriesFile('tiktok');
+    await journalPage.validateUploadSuccess();
+    await journalPage.clickSaveEntryButton();
+    await journalPage.setGlobalCOGS(cogs_data, 'percentage', percentage);
+    await journalPage.validateAddEntrySuccess();
 });
 
 test('Successfully import tokopedia data by fix amount( tags: @melaka-journal )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    const cogs_data = {};
+    const amount = '';
+
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
@@ -524,13 +617,25 @@ test('Successfully import tokopedia data by fix amount( tags: @melaka-journal )'
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('tokopedia');
+    await journalPage.validateInstruction('tokopedia');
+    await journalPage.uploadOrderEntriesFile('tokopedia');
+    await journalPage.validateUploadSuccess();
+    await journalPage.clickSaveEntryButton();
+    await journalPage.setGlobalCOGS(cogs_data, 'fix amount', amount);
+    await journalPage.validateAddEntrySuccess();
 });
 
 test('Successfully import tokopedia data by percentage( tags: @melaka-journal )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    const cogs_data = {};
+    const percentage = '';
+
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
@@ -539,13 +644,23 @@ test('Successfully import tokopedia data by percentage( tags: @melaka-journal )'
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('tokopedia');
+    await journalPage.validateInstruction('tokopedia');
+    await journalPage.uploadOrderEntriesFile('tokopedia');
+    await journalPage.validateUploadSuccess();
+    await journalPage.clickSaveEntryButton();
+    await journalPage.setGlobalCOGS(cogs_data, 'percentage', percentage);
+    await journalPage.validateAddEntrySuccess();
 });
 
 test('Successfully import melaka data( tags: @melaka-journal )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
@@ -554,5 +669,13 @@ test('Successfully import melaka data( tags: @melaka-journal )', async ({page})=
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
-    // TO DO NEXT PR
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.chooseMarketplace('melaka');
+    await journalPage.validateInstruction('melaka');
+    await journalPage.uploadOrderEntriesFile('melaka');
+    await journalPage.validateUploadSuccess();
+    await journalPage.clickSaveEntryButton();
+    await journalPage.validateAddEntrySuccess();
 });
