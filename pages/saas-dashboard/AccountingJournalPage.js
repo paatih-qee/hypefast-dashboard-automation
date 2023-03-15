@@ -66,7 +66,9 @@ constructor(page) {
     this.journal_popup_empty_data_title= '[data-testid="journal-empty-data-popup__text__title"]';
     this.journal_popup_empty_data_desc= '[data-testid="journal-empty-data-popup__text__desc"]';
     this.journal_popup_empty_data_add_note_button= '[data-testid="journal-empty-data-popup__button__add-notes"]';
-    // Source option
+    // Source option modal
+    this.journal_source_option_title= '[data-testid="journal-source-option__text__title"]';
+    this.journal_source_option_close= '[data-testid="journal-source-option__icon__close"]';
     this.journal_source_option_manual= '[data-testid="journal-source-option__button__manual"]';
     this.journal_source_option_import= '[data-testid="journal-source-option__button__import"]';
     // Input form general
@@ -632,6 +634,78 @@ async clickConfirmGoToMarketplaceOrderEntryDetails(){
 async clickCancelDeleteOrderEntryDetails(){
     this.page.click(this.journal_entries_details_confirm_cancel_button);
 }
+
+async clickChangeNoteSourceLink(){
+    this.page.click(this.journal_form_change_source_link);
+}
+async changeNoteSource(new_source){
+    await this.page.waitForSelector(this.journal_source_option_title);
+    await expect(this.page.locator(this.journal_source_option_title)).toHaveText('Sumber Catatan');
+    await expect(this.page.locator(this.journal_source_option_close)).toBeVisible();
+    await expect(this.page.locator(this.journal_source_option_manual)).toHaveText('Tulis Catatan Manual');
+    await expect(this.page.locator(this.journal_source_option_import)).toHaveText('Impor Dokumen .CSV / .XLSX');
+
+    if ( new_source ===  'manual'){
+        this.page.click(this.journal_source_option_manual);
+    } else if (new_source === 'import'){
+        this.page.click(this.journal_source_option_import);
+    } else {
+        console.error('params not available, change to "manual" or "import".')
+    }
+}
+
+async validateNoteSource(new_source){
+    // form title
+    await this.page.waitForSelector(this.journal_form_title);
+    await expect(this.page.locator(this.journal_form_title)).toHaveText('Tambah Catatan');
+    // validate default note source and disabled link for R1
+    await expect(this.page.locator(this.journal_form_source_title)).toHaveText('Sumber Catatan');
+
+    if ( new_source ===  'manual'){
+        await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
+    } else if (new_source === 'import'){
+        await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Impor Dokumen .CSV / .XLSX');
+    } else {
+        console.error('params not available, change to "manual" or "import".')
+    }
+}
+
+async confirmChangeNoteSourceWithoutSaveCurrentInput(){
+    // validate change note source confirmation modal
+    await this.page.waitForSelector(this.journal_popup_change_source_title);
+    await expect(this.page.locator(this.journal_popup_change_source_title)).toHaveText('Kamu yakin mau ganti catatan?');
+    await expect(this.page.locator(this.journal_popup_change_source_desc)).toHaveText('Dengan mengganti sumber catatan, catatan saat ini tidak akan tersimpan. Simpan dan tambah baru untuk menyimpan catatan.');
+    await expect(this.page.locator(this.journal_popup_change_source_save_button)).toHaveText('Simpan dan Tambah Baru');
+    await expect(this.page.locator(this.journal_popup_change_source_change_button)).toHaveText('Ganti Sumber Catatan');
+    await expect(this.page.locator(this.journal_popup_change_source_save_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_popup_change_source_change_button)).toBeEnabled();
+    // click ganti sumber catatan button
+    this.page.click(this.journal_popup_change_source_change_button);
+}
+
+async confirmChangeNoteSourceAndSaveCurrentInput(){
+    // validate change note source confirmation modal
+    await this.page.waitForSelector(this.journal_popup_change_source_title);
+    await expect(this.page.locator(this.journal_popup_change_source_title)).toHaveText('Kamu yakin mau ganti catatan?');
+    await expect(this.page.locator(this.journal_popup_change_source_desc)).toHaveText('Dengan mengganti sumber catatan, catatan saat ini tidak akan tersimpan. Simpan dan tambah baru untuk menyimpan catatan.');
+    await expect(this.page.locator(this.journal_popup_change_source_save_button)).toHaveText('Simpan dan Tambah Baru');
+    await expect(this.page.locator(this.journal_popup_change_source_change_button)).toHaveText('Ganti Sumber Catatan');
+    await expect(this.page.locator(this.journal_popup_change_source_save_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_popup_change_source_change_button)).toBeEnabled();
+    // click simpan dan tambah baru button
+    this.page.click(this.journal_popup_change_source_save_button);
+}
+
+async validateInstruction(marketplace){
+    // TO DO NEXT PR
+}
+async uploadOrderEntriesFile(marketplace){
+    // TO DO NEXT PR
+}
+async validateUploadSuccess(){
+    // TO DO NEXT PR
+}
+
 
 }
 module.exports = {AccountingJournalPage};

@@ -4,6 +4,11 @@
 #2 Scenario : When has no stock-in data :
     Select Category Harga Pokok -> category selected and no product field shown  -> no ac
 
+Q: Harga pokok nempelnya di parent product atau variant?
+Q: Kalo per variant, brati hanya variant yang cogsnya 0 aja yg muncul?
+Q: Bagaimana kalo productnya dihapus?
+Q: Product baru yg baru masuk dari order, akan muncul di list atau ngga?
+
 ##R3 https://hypefast-it.atlassian.net/browse/SAAS-2714:
 #1 Scenario : Submit entries with HPP category and pick product and Set COGS successfully
 #2 Scenario : Submit entries with HPP category and pick product and NOT Set COGS successfully  -> no ac
@@ -13,16 +18,18 @@
 Q: How if after created HPP entries from stock-in data, user doing stock-in and has different price ?
 Q: How if input cogs at the same time (race condition) with process on stock-in ?
 Q: Is there any possibility for process to update price is failed?
+Q: Kalo ngeset ulang, harga yg gajadi di set COGS pas submit pertama, akan tetep muncul atau ngga di list product?
 
 ##R3 https://hypefast-it.atlassian.net/browse/SAAS-2627:
 #1 Scenario : Success export
 #2 Scenario : Failed export -> no ac
+Q: Gimana kalo race condition?
 Q: File format is .csv or .xlsx
 
 ##R3 https://hypefast-it.atlassian.net/browse/SAAS-2578:
 #1 Scenario : Verified User tracks stock in data with base price for a product
 #2 Scenario : Validate race condition -> no ac
-
+Q: kalo ada 2x stock in dengan product yg sama, apakah jd gabung atau entry terpisah?
 Q: new incoming stock-in data will replace previous price / entry or not?
 
 ##R3 https://hypefast-it.atlassian.net/browse/SAAS-3068:
@@ -31,6 +38,7 @@ Q: new incoming stock-in data will replace previous price / entry or not?
 #3 Scenario : Edit Delete ? -> no ac
 
 Q : When has stock-in data which already has base price: ??
+Q : When has stock-in data which has no base price ?
 Q : Data editable or not ??
 Q : if editable -> date editable ?
 Q : if editable -> length catatan max brp free text?

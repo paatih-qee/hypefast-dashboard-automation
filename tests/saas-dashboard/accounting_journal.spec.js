@@ -300,3 +300,259 @@ test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal
     // validate details entry
     await journalPage.validateDeletedManualEntryDetails(entry_data);
 });
+
+test('Change note source when all mandatory field is filled( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    const category = await journalPage.chooseRandomCategories();
+    await journalPage.validateFillAllMandatoryFormManualEntry(entry_data);
+    // change note source without saving current input
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.confirmChangeNoteSourceWithoutSaveCurrentInput();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    // change and input manual entry
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('manual');
+    await journalPage.validateNoteSource('manual');
+    await journalPage.validateFillAllMandatoryFormManualEntry(entry_data);
+    // change note source and saving current input
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.confirmChangeNoteSourceAndSaveCurrentInput();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+});
+
+test('Change note source when NOT all mandatory field is filled and before upload file ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // validate change source modal
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('manual');
+    await journalPage.validateNoteSource('manual');
+});
+
+test('Change note source when after upload file( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.validateInstruction('shopee');
+    await journalPage.uploadOrderEntriesFile('shopee');
+    await journalPage.validateUploadSuccess();
+    // change note source without saving current input
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.confirmChangeNoteSourceWithoutSaveCurrentInput();
+    await journalPage.changeNoteSource('manual');
+    await journalPage.validateNoteSource('manual');
+    // change and upload order entries file
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.changeNoteSource('import');
+    await journalPage.validateNoteSource('import');
+    await journalPage.validateInstruction('shopee');
+    await journalPage.uploadOrderEntriesFile('shopee');
+    await journalPage.validateUploadSuccess();
+    // change note source and saving current input
+    await journalPage.clickChangeNoteSourceLink();
+    await journalPage.confirmChangeNoteSourceAndSaveCurrentInput();
+    await journalPage.changeNoteSource('manual');
+    await journalPage.validateNoteSource('manual');
+});
+
+test('Validate form upload instructions( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});
+
+test('Validate download melaka template( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});
+
+test('Import entries data with wrong format file( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});
+
+test('Import entries data with wrong content file( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});
+
+test('Successfully import shopee data and set cogs by fix amount( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});
+
+test('Successfully import shopee data and set cogs by percentage( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});
+
+test('Successfully import tiktok data by fix amount( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});
+
+test('Successfully import tiktok data by fix percentage( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});
+
+test('Successfully import tokopedia data by fix amount( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});
+
+test('Successfully import tokopedia data by percentage( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});
+
+test('Successfully import melaka data( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
+    const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // validate new entry default
+    await journalPage.validateDefaultFormManualEntry();
+    // TO DO NEXT PR
+});

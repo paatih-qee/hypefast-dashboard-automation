@@ -70,4 +70,6 @@ DONE #3 Scenario : when all mandatory field is filled showing popup confirmation
 #3 Scenario : skip set general base price
 Import dlu apa set base price dulu?
 
+Q: Product datanya ikut melaka atau marketplace ?
+
 =================================================================================================================
