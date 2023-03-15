@@ -1,0 +1,14 @@
+Feature : User validate pre-order select yes
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario
+    WHEN User on add product 
+    AND User validate pre-order initial selection
+    AND user select pre-order "Ya"
+    THEN Pre-order radio button "Ya" should be selected
+    AND It should shown another field "Lama Proses"
+    AND Field "Lama Proses" should be prefilled with 7 days
+

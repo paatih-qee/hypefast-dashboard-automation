@@ -1,0 +1,14 @@
+verify page with no connection to any marketplace
+
+    Precondition :
+    GIVEN User login using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+
+    Scenario :
+    WHEN User go to "Profile" menu and access to "Koneksi Toko Online" menu
+    AND System will be redirected to "Koneksi Toko Online" page
+    THEN user see there is no information in marketplace conection list
+    AND User validate jumlah toko online yang sudah terkoneksi = 0
+    AND User validate "Belum ada toko online terkoneksi" on marketplace connection list
+    AND User see button "+ Tambah Toko Online" on marketplace connection list
+    

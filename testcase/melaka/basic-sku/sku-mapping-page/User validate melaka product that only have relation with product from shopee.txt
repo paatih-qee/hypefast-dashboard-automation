@@ -1,0 +1,13 @@
+Feature : User validate melaka product that only have relation with product from Shopee
+
+    // SAAS-2261
+    GIVEN User connect to all marketplace access sku mapping page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/sku-mapping-page/Validate user connect to all marketplace access sku mapping page.txt
+    
+    Scenario : 
+    WHEN User search for selected product on sku mapping page
+    THEN It will show product information on melaka product column
+    AND It will show product information on offline channel column
+    AND It will show product information on shopee column
+    AND It will show "+" icon on tokopedia column
+    

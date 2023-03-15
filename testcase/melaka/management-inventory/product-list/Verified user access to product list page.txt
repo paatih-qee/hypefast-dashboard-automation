@@ -1,4 +1,4 @@
-Feature : Verified user access to product list page
+Feature : Validate user not connect to any marketplace access sku mapping page
 
     // SAAS-224
     GIVEN User login using verified account that have Shopee connection

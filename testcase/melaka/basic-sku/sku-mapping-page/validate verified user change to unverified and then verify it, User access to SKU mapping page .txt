@@ -1,0 +1,32 @@
+Feature : validate verified user change to unverified and then verify it, User access to SKU mapping page 
+
+    // SAAS-2261
+    GIVEN User connect to all marketplace access sku mapping page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/user validate melaka product that have relation with product from all marketplace.txt
+    
+    Scenario : 
+    WHEN User click profile icon
+    AND User click Edit profil
+    AND User click "Ubah" on email field
+    AND User filled new email
+    AND User click "Ubah Email"
+    THEN Email change should be success
+    AND Melaka account will be unverified
+    WHEN User click "Manajemen Inventori" side menu
+    AND User click "Daftar Produk"
+    THEN There will be a popup verification
+    AND User cant access product list page
+    WHEN User access to new email
+    AND User click to verify the melaka account
+    THEN Melaka account will be veirified
+    WHEN User click "Manajemen Inventori" side menu
+    AND User click "Daftar Produk"
+    THEN User should be able to access product list page
+    WHEN User access to SKU Mapping page
+    AND User search for selected product
+    THEN The product will be showm on SKU mapping page list
+    AND It will show product information on melaka product column
+    AND It will show product information on offline channel column
+    AND It will show product information on tokopedia column
+    AND It will show product information on shopee column
+    

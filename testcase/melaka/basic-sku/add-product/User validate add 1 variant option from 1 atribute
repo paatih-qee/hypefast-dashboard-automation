@@ -1,0 +1,14 @@
+Feature : User validate add 1 variant option from 1 atribute
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/User validate add 1 variant attribute.txt
+
+    Scenario : 
+    WHEN User filled variant option in atribute "warna" with "Putih"
+    THEN variant "Putih" will be added to the variant list
+    WHEN User Delete field variant option
+    THEN It will show [validate error]
+    AND variant name "Putih" on variant list will be deleted
+    WHEN User filled variant option in atribute "warna" with "Hitam"
+    THEN variant "Hitam" will be added to the variant list

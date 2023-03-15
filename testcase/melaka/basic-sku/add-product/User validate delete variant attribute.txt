@@ -1,0 +1,13 @@
+Feature : User validate delete variant attribute
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/User validate add 2 variant attribute.txt
+
+    Scenario : 
+    WHEN User click on "x" icon on variant atribute 2
+    THEN Variant atribute 2 will be closed
+    AND Button "Tambah Variant" should be shown
+    WHEN User click on "x' icon on variant atribute 1
+    THEN Variant atribute 1 will be closed
+    AND variant togle will be changed to inactive

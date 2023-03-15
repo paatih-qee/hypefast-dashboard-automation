@@ -25,59 +25,7 @@ Validate tag for "Perlu diupdate" for updated melaka product
 validate verified user change to unverified and then verify it, User access to SKU mapping page
     [tc] validate product still same with condition before the user change email
 
-validate add product with variant , validate product view level on sku mapping page
-    [tc] SKU mapping page is only for product level
-
-[tc] validate action button melaka have 2 action
-    [tc] validate click delete product from melaka
-       [tc] validate it deleted from each active channel
-    [tc] validate click edit product, it redirect to edit melaka product
-
-[tc] validate action button on channel
-    [tc] validate delete button
-        [tc] validate it only deleted the product on selected channel
-    [tc] validate edit product(channel)
-        [tc] validate it only change product detail from selected channel
-
-User add product on selected channel
-    [tc] validate stock mapping in melaka and in tokopedia MP
-    [tc] validate stock mapping in melaka and in shopee MP
-
-[tc] validate stock mapping pagination
-
-[tc] validate access +stock masuk baru
-
-
---//--
-what if user change the detail product from marketplace, it it will change the view in sku mapping?
-
-what if user disconnect the tokopedia, and the status is menunggu dihapus
-    what will show in sku mapping page regarding tokopedia column?
-    can user edit it, or is the setting button disabled?
-
-what if user connect to tokopedia, and the status is menunggu konfirmasi
-    what will show in sku mapping page regarding tokopedia column?
-    is it still hidden?
-
-[tc] is label "perlu diupdate" will be re-appeared if user already close it?
-
-User have product product mangkuk etnik 
-    user delete from marketplace, what will happen with the product on selected channel
-
-User add identical product from same MP
-    what will happen in melaka regarding SKU and product detail
-
-
-Edit while the product in the midle of transaction or promotion
-    edit harga
-    edit stock
-    
-
-
-
-
-
-2## -------------ADD Product----------------- ##
+## ------------------------------ ##
 SAAS-224 Verified User click Add Product - to validate add product page
 SAAS-224 Verified User Add Product success
 SAAS-224 Verified User Add Product failed
@@ -291,13 +239,7 @@ validate product name max character for each marketplace
     shopee 255 characters
     tokopedia 70 characters
 
-Add product
-    shopee have preview page while create procces
-    tokopedia should create to have preview page
-
-
-
-3## ----------Edit Product-------------------- ##
+## ------------------------------ ##
 SAAS-2658 Verified User click Edit Product
 SAAS-2658 Verified User Edit Product success
 SAAS-2658 Verified User Edit Product failed
@@ -479,30 +421,48 @@ User have product apple for melaka, shopee and tokopedia
                 validate sku mapping 
     
 
+validate user edit sku from marketplace, it will change sku in product channel
+
+validate user edit product sku from marketplace, and make the sku empty
+    if this product already have generated sku, it will used curent generated sku (from melaka product)
+    if this product is a new product, it will generated a new sku
+
+validate user edit sku from marketplace, and make the sku same with sku from other product
+    validate sku product will be changed in melaka, but the product still on the same group
+
+validate user have product apple for melaka , shopee, and tokped
+    User disconnect shopee , edit apple in shopee (edit sku and name)
+        reconnect to same shopee to melaka
+            validate product still on the same sku mapping
+    User disconnect tokopedia , edit apple in tokopedia (edit sku and name)
+        reconnect same tokopedia to melaka
+            validate product still on the same sku mapping
+
+
+User have product apple for melaka, shopee and tokopedia with maximum image
+    User edit from shopee change the 1 image(primary image)
+        Sync in melaka, validate sku mapping
+            validate product detail form melaka and shopee product
+                validate variant image
+
+User have product apple for melaka, shopee and tokopedia
+    User edit melaka product, validate others channel have information to need updated
+        User remove shopee channel , validate shopee information should be hidden
+            User reconnect with other shopee account
+
+User have product apple for melaka, shopee and tokopedia
+    User disconnet shopee, 
+        User edit apple melaka product (change name and sku)
+            User reconnect to same shopee
+                validate sku mapping 
+    
+
 --//--
 Validate which field that can be edited and not
 Validate edited melaka product  not change on marketplace side
 Validate edited melaka product only affected selected channel
 Validate changes on Mp side after melaka product has been edited
-
-[?]validate user edit category for melaka product
-    apply the changes to shopee channel product
-        is the product will have another field?
-
-
-validate user have apple product with variant for melaka, shopee, and tokped
-    User edit product in shopee, remove variant
-        validate the sku mapping in melaka
-
-validate user have apple product without variant for melaka, shopee, and tokped
-    User edit product in shopee, add variant to shopee product
-        validate the sku mapping in melaka
-
-User have product apple for melaka, shopee and tokopedia
-    User edit melaka product
-        User delete the product from shopee
-            Validate the product channel shopee in melaka sku mapping
-
+is SKU can be edited?
 
 ?Harga grosir
     in sku mapping view there is no field for harga grosir
@@ -514,7 +474,7 @@ User have product apple for melaka, shopee and tokopedia
             - validate each harga grosir
 
 
-4## ----------Generate SKU-------------------- ##
+## ------------------------------ ##
 SAAS-2664 Verified User click Add Product
 SAAS-2664 Verified User click Add Product New Variant
 SAAS-2664 Verified User click Edit Product New Variant
@@ -823,6 +783,15 @@ validate to tiktok marketplace, melaka product that have been added to the tikto
 
 validate after user add the product channel(MP), user disconnect the channel and then reconnect with same shop 
 validate after user add the product channel(MP), user disconnect the channel and then reconnect with different shop 
+
+[?] validate add product to the Channel
+    - user disconnect the channel while user is still in process add product for channel
+
+[?] delete the product from marketplace
+    - is it delete the product?
+
+
+
 
 [?] validate add product to the Channel
     - user disconnect the channel while user is still in process add product for channel

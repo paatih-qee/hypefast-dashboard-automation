@@ -59,26 +59,32 @@ validate Add pembelian minimal
     [v][tc][?] User validate input minimum purchase more than maximum value
     [v][tc][?] User validate input minimum purchase with character other than number
     [tc] User input valid minimum purchase
-    [?] validate input pembelian number with 2
+    [v][?] validate input pembelian number with 2
         [?] validate the view when user order the product
 validate pre order
-    [?] how to set pre order 
-    [?] edit pre order change it to togle on
-        [?] validate the view when user order the product
+    [v][tc][?] User validate pre-order prefilled sellected no 
+    [v][tc][?] User validate pre-order select yes
+    [v][tc][?]User validate input pre-order proccess less than 7 days
+    [v][tc][?]User validate input pre-order proccess more than than 30 days
+    [v][tc][?]User validate input pre-order proccess with empty value
+    [v][tc][?]User validate input pre-order proccess with character other numbers
+    [v][tc][?]User validate input pre-order proccess negative value
+        
     [?] edit pre order change it to togle off
 validate add variant
-    [tc] validate change togle variant to inactive
+    [v][tc]User validate variant togle initial state
         - validate its not showing variant information field
-    [tc] validate change togle variant to active
-        [tc] validate add variant option
-        [tc] validate delete variant option
+    [v][tc]User validate change variant togle to active
+        [v][tc] User validate add 1 variant attribute
+        [v][tc] User validate add 2 variant attribute
+        [v][tc] User validate delete variant attribute
+        [tc] User validate delete variant option
+        [v][tc] User validate add 1 variant option from 1 atribute
+        [v][tc] User validate add 2 variant option from 1 atribute
+
         [tc][?] validate maximum variant option
         [tc][?] validate minimum variant option
-        [tc] validate delete variant atribute
-        [tc] validate add variant atribute
-        [tc][?] validate maximum variant atribute
-        [tc][?] validate minimum variant atribute
-    [tc][?] validate button tambah varian if have maximum variant atribute
+
     [tc] validate checklist select all variant
     [tc] validate checklist each variant
     [tc] validate edit price variant using bulk update
@@ -122,8 +128,9 @@ validate add variant
         - in tokopedia there are setup for inactive variant
     
 validate add product weight
-    [tc] validate delete product weight
-    [tc][?] validate minimum product weight
-    [tc][?] validate maximum product weight
-    [tc][?] validate input product weight with other than number
+    [v][tc] User input valid product weight
+    [v][tc] User validate input product field with empty field
+    [v][tc][?] validate minimum product weight
+    [v][tc][?] validate maximum product weight
+    [v][tc][?] User validate input product weight with character other than number
 

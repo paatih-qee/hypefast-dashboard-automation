@@ -1,0 +1,10 @@
+Feature : User validate pre-order prefilled sellected no 
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+
+    Scenario
+    WHEN User on add product 
+    AND User validate Pre-order initial selection
+    THEN Pre-order radio button should be prefilled select "Tidak"

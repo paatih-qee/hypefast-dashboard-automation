@@ -1,0 +1,21 @@
+Feature : Validate user only connect to shopee access sku mapping page
+
+    // SAAS-2261
+    GIVEN User login using verified account that have Shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Shopee conection.txt
+    
+    Scenario : 
+    WHEN User click "Manajemen Inventori" side menu
+    AND It will expand and showing sub menu "Daftar Produk" and "Pemetaan Produck(live)
+    AND User click "Daftar Produk"
+    THEN It will redirect to "Daftar Produk" page
+    AND User should validate product summary
+    AND User should validate active channel
+    AND User should validate product list
+    AND User should validate its not connected to any marketplace yet
+    WHEN User click to access stock mapping page
+    THEN It will redirect to stock mapping page
+    AND User should validate column for melaka product
+    AND User should validate column for offline channel
+    AND User should validate column for shopee 
+    AND User should validate column for tokopedia its not shown

@@ -1,0 +1,25 @@
+Feature : User add product only to Melaka
+
+    SAAS-224
+    GIVEN user access to add product page
+    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/Verified user access to add product page.txt
+    AND User input valid name
+    AND User Input valid product description
+    AND User add image with format jpg
+    AND User input valid SKU
+    AND User Input valid stock
+    AND User Input valid minimum purchase
+    AND User input valid product weight
+
+    Scenario :
+    WHEN User click "Lanjutkan" button
+    THEN There will be a popup "Mau upload produk ini ke channel penjualanmu?"
+    AND There will be 2 option with radio button "Simpan di Melaka saja" and "Upload juga di channel/toko online aktif"
+    AND It will be pre-select "Simpan di Melaka saja"
+    WHEN User select "Simpan di Melaka saja"
+    AND click "OK" button
+    THEN It will redirect to stock mapping page
+    AND There will be snack bar notification "Berhasil tambah produk baru di Melaka!"
+    AND Product will be shown on SKU mapping
+    AND Offline channel will also have same product information
+    AND There will be icon "+" on other active channel
