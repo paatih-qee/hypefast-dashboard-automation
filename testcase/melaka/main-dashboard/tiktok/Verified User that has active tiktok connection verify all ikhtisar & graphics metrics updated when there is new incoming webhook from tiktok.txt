@@ -1,0 +1,18 @@
+Verified User that has active tiktok connection verify all ikhtisar & graphics metrics updated when there is new incoming webhook from tiktok
+
+  Precondition:
+    Auto sync order will be triggered after user successfully add tiktok connection
+    ../testcase/melaka/main-dashboard/tiktok/Auto sync order will be triggered after user successfully add tiktok connection.txt
+
+  Scenario:
+    Given user has already received Tiktok order data
+    And user login as verified account
+    When user clicks on "Beranda" menu
+    Then user should be taken to "Beranda" overview page
+    And all "Ikhtisar" metrics should contain Tiktok shop data
+    And all "Graphics" metrics should contain Tiktok shop data
+    And user creates a new order to Tiktok shop until processed
+    And new order triggers a new webhook
+    And all "Ikhtisar" metrics should contain Tiktok shop data including new order
+    And all "Graphics" metrics should contain Tiktok shop data including new order
+

@@ -1,0 +1,13 @@
+Verified User that has expired less than 15 days tiktok connection can filter by tiktok marketplace (default date)
+
+  Precondition:
+    Verified logged in user receives email notification when TikTok connection status changes to expired
+    ../testcase/melaka/marketplace-connection/expired-tiktok-connection/Verified logged in user receives email notification when TikTok connection status changes to expired.txt
+
+  Scenario:
+    Given user login as verified account
+    And user logs in to main dashboard and goes to Beranda overview
+    When user clicks on "Toko Online" filter and selects "TikTok Shop"
+    Then user should see selected filter value is "TikTok Shop"
+    And user should see metrics data from TikTok Shop under "Ikhtisar" and "Graphics" sections
+

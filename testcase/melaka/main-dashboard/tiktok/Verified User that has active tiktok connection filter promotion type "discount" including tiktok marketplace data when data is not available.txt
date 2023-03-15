@@ -1,0 +1,15 @@
+Verified User that has active tiktok connection filter promotion type "discount" including tiktok marketplace data when data is not available
+
+  Precondition:
+    Auto sync order will be triggered after user successfully add tiktok connection
+    ../testcase/melaka/main-dashboard/tiktok/Auto sync order will be triggered after user successfully add tiktok connection.txt
+
+  Scenario:
+    Given user has Tiktok order data
+    And user logs in to main dashboard and goes to Beranda overview
+    When user filters by a date range that includes TikTok data
+    And filters by promotion type "Diskon" and clicks "Terapkan" button
+    Then TikTok Shop should be selected in "Toko Online" filter
+    And all "Ikhtisar" metrics should not contain data for selected promotion type
+    And all "Graphics" metrics should not contain data for selected promotion type
+

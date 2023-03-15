@@ -1,0 +1,13 @@
+Verified User that has active tiktok connection can filter by tiktok marketplace (default date)
+
+  Precondition:
+    Auto sync order will be triggered after user successfully add tiktok connection
+    ../testcase/melaka/main-dashboard/tiktok/Auto sync order will be triggered after user successfully add tiktok connection.txt
+
+  Scenario:
+    Given user has no Tiktok Shop connection
+    And user logs in to main dashboard
+    And navigates to "Beranda" overview page
+    When selects "Tiktok Shop" option from "Toko Online" filter
+    Then "Ikhtisar" metrics should have no data
+    And "Graphics" metrics should have no data

@@ -1,0 +1,14 @@
+Verified User that has active tiktok connection filter date-range including tiktok marketplace data when data is not available & reset filter date range
+
+  Precondition:
+    Auto sync order will be triggered after user successfully add tiktok connection
+    ../testcase/melaka/main-dashboard/tiktok/Auto sync order will be triggered after user successfully add tiktok connection.txt
+
+  Scenario:
+    Given user has Tiktok order data
+    And user login as verified account
+    And user logs in to main dashboard and goes to Beranda overview
+    When user filters by a date range that does not include TikTok data and clicks "Terapkan" button
+    Then user should see no metrics data from TikTok Shop for selected date range under "Ikhtisar" and "Graphics" sections
+    And user clicks on "Atur Ulang" button to reset filter
+    And user should see metrics data from TikTok Shop for default date range (15 days) under "Ikhtisar" and "Graphics" sections

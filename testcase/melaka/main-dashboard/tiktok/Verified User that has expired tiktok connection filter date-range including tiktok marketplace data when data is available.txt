@@ -1,0 +1,13 @@
+Verified User that has expired tiktok connection filter date-range including tiktok marketplace data when data is available
+
+  Precondition:
+    Verified logged in user receives email notification when TikTok connection status changes to expired
+    ../testcase/melaka/marketplace-connection/expired-tiktok-connection/Verified logged in user receives email notification when TikTok connection status changes to expired.txt
+
+  Scenario:
+    Given user has Tiktok order data
+    And user login as verified account
+    And clicks on "Beranda" menu
+    When filters data by a date range containing TikTok data
+    Then "Terapkan" button is enabled
+    And "Ikhtisar" and "Graphics" metrics only contain data from TikTok Shop within date range
