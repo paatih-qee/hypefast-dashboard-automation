@@ -406,11 +406,10 @@ async verifySingleProductwithVariantList(product, ...variants){
     const total_variant = variants.length;
     await this.page.waitForTimeout(3000);
     await this.checkMarketplaceSingleProduct(product.marketplace);
-    await expect(this.page.locator(this.single_product_name)).toHaveText(await product.name);
+    await expect(this.page.locator(this.single_product_name)).toHaveText(await product.name,{timeout:5000});
     await expect(this.page.locator(this.single_product_sku)).toHaveText(await product.sku);
     await expect(this.page.locator(this.single_product_category)).toHaveText(await product.category);
     await expect(this.page.locator(this.single_product_stock)).toHaveText(await product.stock);
-    // await expect(this.page.locator(this.single_product_stock_tooltip)).toBeVisible(); Defect SAAS-3645
     await expect(this.page.locator(this.single_product_see_detail_button)).toBeVisible();
     await expect(this.page.locator(this.single_product_varian_expand_bar)).toBeVisible();
     await expect(this.page.locator(this.single_product_varian_expand_bar_text)).toHaveText(total_variant.toString() + ' item')
@@ -486,6 +485,8 @@ async verifyGroupedProductwithVariantList(...marketplace_product) {
 
     // Verify grouped product variant expand bar
     await expect(this.page.locator(this.grouped_product_varian_expand_bar)).toBeVisible();
+    await expect(this.page.locator(this.grouped_product_stock_tooltip)).toBeVisible();
+
     await this.page.click(this.grouped_product_varian_expand_bar);
 
     // Verify for total item variant
@@ -723,12 +724,12 @@ async verifyDetailProductInfo(product){
     await expect(this.page.locator(this.popup_detail_product_title)).toHaveText('Detail SKU');
     await expect(this.page.locator(this.popup_detail_close_icon)).toBeVisible();
     // general product section
-    await expect(this.page.locator(this.popup_detail_product_name)).toHaveText(product.name);
+    await expect(this.page.locator(this.popup_detail_product_name)).toHaveText(product.name,{timeout:3000});
     await expect(this.page.locator(this.popup_detail_product_sku)).toHaveText(product.sku);
     await expect(this.page.locator(this.popup_detail_product_marketplace)).toHaveText(product.marketplace);
     // info product section
     await expect(this.page.locator(this.popup_detail_info_product_title)).toHaveText('Info Produk');
-    // await expect(this.page.locator(this.popup_detail_product_description)).toHaveText(product.desc, {ignoreCase: true}); Defect SAAS-3620
+    // await expect(this.page.locator(this.popup_detail_product_description)).toHaveText(product.desc); Defect SAAS-3620
     await expect(this.page.locator(this.popup_detail_product_preorder)).toHaveText(product.preorder);
     await expect(this.page.locator(this.popup_detail_product_condition)).toHaveText(product.condition);
     await expect(this.page.locator(this.popup_detail_product_stock)).toHaveText(product.stock);
@@ -766,7 +767,7 @@ async verifyDetailProductVariant(variant){
     let product_varian_names = await this.getProductVarianDetail();
     for (let i = 0; i < total_variant; i++)  {
         let index = product_varian_names.indexOf(await variant[i].name);
-        await expect(this.page.locator(this.popup_detail_variant_name).nth(index)).toHaveText(await variant[i].name);
+        await expect(this.page.locator(this.popup_detail_variant_name).nth(index)).toHaveText(await variant[i].name,{timeout:3000});
         await expect(this.page.locator(this.popup_detail_variant_sku).nth(index)).toHaveText(await variant[i].sku);
         let price = await this.page.locator(this.popup_detail_variant_price).nth(index).textContent();
         await expect(price.replace(/\s/g, '')).toEqual(await variant[i].price);
