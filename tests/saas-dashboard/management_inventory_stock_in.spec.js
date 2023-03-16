@@ -103,7 +103,7 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Verified user fill stock in form for pembelian only for All channel and complete the stock in( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel )', async ({page})=>
+test('Verified user fill stock in form for pembelian only for All channel and complete the stock in( tags: @melaka-product-list @basic-stock-smoke-serial @melaka-regression-basic-stock-serial )', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -545,7 +545,7 @@ test('Verified User bulk remove product for Pembelian( tags: @melaka-product-lis
     await managementInventoryStockInPage.validateRemoveBulkUpdate(product1, product2);
 });
 
-test('Verified User bulk edit product cost price for Pembelian( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User bulk edit product cost price for Pembelian( tags:  @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -569,7 +569,7 @@ test('Verified User bulk edit product cost price for Pembelian( tags: @melaka-pr
     await managementInventoryStockInPage.validateProductCostBulkUpdate(product1, product2)
 });
 
-test('Verified User bulk edit product stock for Pembelian( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User bulk edit product stock for Pembelian( tags:  @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:'3'}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:'3'}

@@ -61,18 +61,18 @@ constructor(page) {
     this.product_list_product_sku = '[data-testid="inventory-stock-in-product-list__text__product-sku"]';
     this.product_list_available_stock = '[data-testid="inventory-stock-in-product-list__field__available-stock"]';
     this.product_list_product_not_found = '[data-testid="inventory-stock-in-product-list__text__product-not-found"]';
-    this.product_list_modal_price = '[data-testid="inventory-stock-in-product-list__field__modal-price"]';
+    this.product_list_modal_price = '[data-testid="inventory-stock-in-product-list__field__cost-price"]';
     this.product_list_total_stock_in = '[data-testid="inventory-stock-in-product-list__field__total-stock-in"]';
-    this.product_list_total_modal_price = '[data-testid="inventory-stock-in-product-list__field__total-modal-price"]';
+    this.product_list_total_modal_price = '[data-testid="inventory-stock-in-product-list__field__total-cost-price"]';
     this.product_list_remove_icon = '[data-testid="inventory-stock-in-product-list__icon__remove"]';
     this.product_list_available_variant = '[data-testid="inventory-stock-in-product-list__text__available-variant"]';
     // product list variant level
     this.product_list_variant_name = '[data-testid="inventory-stock-in-product-list__text__variant-name"]';
     this.product_list_variant_sku = '[data-testid="inventory-stock-in-product-list__text__variant-sku"]';
     this.product_list_variant_available_stock = '[data-testid="inventory-stock-in-product-list__field__variant-available-stock"]';
-    this.product_list_variant_modal_price = '[data-testid="inventory-stock-in-product-list__field__variant-modal-price"]';
+    this.product_list_variant_modal_price = '[data-testid="inventory-stock-in-product-list__field__variant-cost-price"]';
     this.product_list_variant_total_stock_in = '[data-testid="inventory-stock-in-product-list__field__variant-total-stock-in"]';
-    this.product_list_variant_total_modal_price = '[data-testid="inventory-stock-in-product-list__field__variant-total-modal-price"]';
+    this.product_list_variant_total_modal_price = '[data-testid="inventory-stock-in-product-list__field__variant-total-cost-price"]';
     this.product_list_variant_remove_icon = '[data-testid="inventory-stock-in-product-list__icon__variant-remove"]';
     // button save and batalkan
     this.cancel_button = '[data-testid="inventory-stock-in__button__cancel"]';
@@ -558,11 +558,15 @@ async validateProductCostBulkUpdate(...product){
     await expect(this.page.locator(this.stock_in_bulk_update_snackbar)).toHaveText('Berhasil update sekaligus!');
     // validate product cost price for each product
     for (let x = 0; x < product.length; x++)  {
+        await this.page.waitForTimeout(1000);
         await this.page.fill(this.keyword_search_field,await product[x].product_name);
+        await this.page.waitForTimeout(1000);
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
         await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
         await expect(this.page.locator(this.product_list_modal_price)).toHaveValue(await product[x].product_capital_price);
+        await this.page.waitForTimeout(1000);
         await this.page.fill(this.keyword_search_field,'');
+        await this.page.waitForTimeout(1000);
     }
 }
 
@@ -611,11 +615,15 @@ async validateProductStockBulkUpdate(...product){
     await expect(this.page.locator(this.stock_in_bulk_update_snackbar)).toHaveText('Berhasil update sekaligus!');
     // validate product stock in for each product
     for (let x = 0; x < product.length; x++)  {
+        await this.page.waitForTimeout(1000);
         await this.page.fill(this.keyword_search_field,await product[x].product_name);
+        await this.page.waitForTimeout(1000);
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
         await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
         await expect(this.page.locator(this.product_list_total_stock_in)).toHaveValue(await product[x].product_stock_in_stock);
+        await this.page.waitForTimeout(1000);
         await this.page.fill(this.keyword_search_field,'');
+        await this.page.waitForTimeout(1000);
     }
 }
 

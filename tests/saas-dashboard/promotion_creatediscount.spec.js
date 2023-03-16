@@ -339,6 +339,7 @@ test('Discount - Create tokopedia discount with discount nominal single setting 
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     /*await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
@@ -378,6 +379,7 @@ test('Discount - Create shopee discount with discount nominal single setting ( t
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
@@ -392,7 +394,7 @@ test('Discount - Create shopee discount with discount nominal single setting ( t
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create tokped & shopee discount with discount nominal single setting ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
+test('Discount - Create tokped & shopee discount with discount nominal single setting ( tags:@flacky-night @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -681,6 +683,7 @@ test('Discount - Create shopee discount with discount nominal & no limit stock (
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
@@ -864,6 +867,7 @@ test('Discount - Create tokopedia discount setting with bulk then change the val
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     /*await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
@@ -903,6 +907,7 @@ test('Discount - Create tokopedia discount with single setting, then change with
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     /*await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
@@ -942,6 +947,7 @@ test('Discount - Create shopee discount setting with bulk then change the value 
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
@@ -981,6 +987,7 @@ test('Discount - Create shopee discount with single setting, then change with bu
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
@@ -1646,6 +1653,7 @@ test('Discount - Create tokopedia discount with variant and then deactive varian
     // verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
@@ -1691,6 +1699,7 @@ test.skip('Discount - Create tokopedia discount with variant and then delete var
     /// verify promotion detail
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
     await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
