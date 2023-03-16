@@ -161,13 +161,13 @@ async verifyConnectedMarketplaceFilter(...connectedMarketplaces) {
     for (let i = 0; i < connectedMarketplaces.length; i++) {
         switch (connectedMarketplaces[i].toLowerCase()) {
             case ('shopee'):
-                await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled({timeout:3000});
+                await expect(this.page.locator(this.shopee_checkbox)).toBeEnabled({timeout:5000});
                 break;
             case ('tokopedia'):
-                await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled({timeout:3000});
+                await expect(this.page.locator(this.tokopedia_checkbox)).toBeEnabled({timeout:5000});
                 break;
             case ('tiktok'):
-                await expect(this.page.locator(this.tiktok_checkbox)).toBeEnabled({timeout:3000});
+                await expect(this.page.locator(this.tiktok_checkbox)).toBeEnabled({timeout:5000});
                 break;
             default:
                 throw Error('Please input : shopee, tokopedia, and tiktok');

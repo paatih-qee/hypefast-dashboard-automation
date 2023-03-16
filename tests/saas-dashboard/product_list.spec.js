@@ -26,9 +26,7 @@ test('Search and view detail on product tokopedia only with variant ( tags: @mel
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('tokopedia','shopee');
-    // await productListPage.validateMarketplaceConnected('tokopedia','shopee','tiktok'); Commented until Titok is released on Staging
-    await productListPage.validateProductIsExist();
+    await productListPage.validateMarketplaceConnected('tokopedia','shopee','tiktok');
     await productListPage.searchByProductName(await product.name);
     await productListPage.verifySingleProductwithVariantList(product,variant1,variant2);
     await productListPage.viewDetailSingleProductwithVariant(product,variant1,variant2);
@@ -43,8 +41,7 @@ test('Search and view detail on product shopee only with variant ( tags: @melaka
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
-    await productListPage.validateMarketplaceConnected('tokopedia','shopee');
-    // await productListPage.validateMarketplaceConnected('tokopedia','shopee','tiktok'); Commented until Titok is released on Staging
+    await productListPage.validateMarketplaceConnected('tokopedia','shopee','tiktok');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(await product.name);
     await productListPage.verifySingleProductwithVariantList(product,variant1,variant2);
@@ -94,37 +91,60 @@ test('Search and view detail on grouped product shopee and tokopedia with varian
     await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1,variant_tokped2);
 });
 
-// This TC search and view grouped shopee, tokopedia and tiktok will replace TC above of search and view grouped shopee and tokopedia
+// SAAS-3704 (in progress development) - Scenario 2 - First Grouping (Green Color)
 test.skip('Search and view detail on grouped product shopee, tokopedia and tiktok with variant ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const shopee_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Test Product Auto Grouped', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 30.000',min_order:'0', stock:'300', total_variant:'3', wholesale_price:[]};
-    const variant_shopee1 = {name:'POP',sku:'OTOTEST04A',stock:'100',price:'Rp30.000'};
-    const variant_shopee2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'100',price:'Rp30.000'};
-    const variant_shopee3 = {name:'ROCK',sku:'OTOTEST04C',stock:'100',price:'Rp30.000'};
-    const tokped_product = {name:'Auto Grouped With Varian', sku:'', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto product grouped with varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 30.000',min_order:'1', stock:'500', total_variant:'3', wholesale_price:[['120','239','20.000'],['240','10.000','18.000']]};
-    const variant_tokped1 = {name:'POP',sku:'OTOTEST04A',stock:'100',price:'Rp30.000'};
-    const variant_tokped2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'100',price:'Rp30.000'};
-    const variant_tokped3 = {name:'ROCK',sku:'OTOTEST04C',stock:'300',price:'Rp30.000'};
-    const tiktok_product = {name:'Auto Grouped With Varian Good Condition', sku: '', marketplace:'tiktok', category:'Toys & Hobbies - Musical Instruments & Accessories - Music Accessories', desc:'Tiktok Auto product grouped with varian', preorder:'', condition:'', weight:'0.1 Kg', price:'Rp 30.000',min_order:'', stock:'300', total_variant:'3', wholesale_price:[]};
-    const variant_tiktok1 = {name:'POP',sku:'OTOTEST04A',stock:'100',price:'Rp30.000'};
-    const variant_tiktok2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'100',price:'Rp30.000'};
-    const variant_tiktok3 = {name:'ROCK',sku:'OTOTEST04C',stock:'300',price:'Rp30.000'};
+    const shopee_product = {name:'Auto Grouped Variant Smartphone Case', sku:'AUTO-GROUP-VARIANT-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Variant Smartphone Case', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'0', stock:'100', total_variant:'2', wholesale_price:[]};
+    const variant_shopee1 = {name:'hitam',sku:'AUTO-GROUP-VARIANT-CASE',stock:'50',price:'Rp50.000'};
+    const variant_shopee2 = {name:'merah',sku:'AUTO-GROUP-VARIANT-CASE',stock:'50',price:'Rp50.000'};
+    const tokped_product = {name:'Different A Auto Grouped Variant Smartphone Case', sku:'AUTO-GROUP-VARIANT-CASE', marketplace:'tokopedia', category:'Handphone & Tablet/Power Bank/Power Case', desc:'Different A Auto Grouped Variant Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'1', stock:'100', total_variant:'1', wholesale_price:[]};
+    const variant_tokped1 = {name:'Hitam',sku:'AUTO-GROUP-VARIANT-CASE',stock:'100',price:'Rp100.000'};
+    const tiktok_product = {name:'Auto Grouped Variant Smartphone Case', sku:'', marketplace:'tiktok', category:'Phones & Electronics - Phone Accessories - Cases, Screen Protectors & Stickers', desc:'Auto Grouped Variant Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 30.000',min_order:'', stock:'200', total_variant:'2', wholesale_price:[]};
+    const variant_tiktok1 = {name:'Black',sku:'',stock:'100',price:'Rp50.000'};
+    const variant_tiktok2 = {name:'Red',sku:'',stock:'100',price:'Rp50.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
-    await productListPage.searchByProductName(tiktok_product.name);
+    await productListPage.searchByProductName(tokped_product.name);
     await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product, tiktok_product);
-    await productListPage.searchByProductName(tiktok_product.sku);
+    await productListPage.filterByMarketplace('shopee');
+    await productListPage.searchByProductName(shopee_product.sku);
     await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product, tiktok_product);
-    await productListPage.verifyGroupedProductVariantShopee(shopee_product,variant_shopee1,variant_shopee2,variant_shopee3);
-    await productListPage.verifyGroupedProductVariantTokopedia(tokped_product,variant_tokped1,variant_tokped2,variant_tokped3);
-    await productListPage.verifyGroupedProductVariantTiktok(tiktok_product,variant_tiktok1,variant_tiktok2,variant_tiktok3);
+    await productListPage.verifyGroupedProductVariantShopee(shopee_product,variant_shopee1,variant_shopee2);
+    await productListPage.verifyGroupedProductVariantTokopedia(tokped_product,variant_tokped1);
+    await productListPage.verifyGroupedProductVariantTiktok(tiktok_product,variant_tiktok1,variant_tiktok2);
     await productListPage.viewDetailGroupedProductwithVariant(shopee_product,variant_shopee1,variant_shopee2);
-    await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1,variant_tokped2);
+    await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1);
     await productListPage.viewDetailGroupedProductwithVariant(tiktok_product,variant_tiktok1,variant_tiktok2);
+});
+
+// SAAS-3704 (in progress development) - Scenario 2 - Second Grouping (Blue Color)
+test.skip('Search and view detail on grouped product shopee, tokopedia and tiktok with single ( tags: @melaka-jobs)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const shopee_product = {name:'Auto Grouped Single Smartphone Case', sku:'AUTO-GROUP-SINGLE-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Single Smartphone Case', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'0', stock:'50', wholesale_price:[]};
+    const tokped_product = {name:'Different A Auto Grouped Single Smartphone Case', sku:'AUTO-GROUP-SINGLE-CASE', marketplace:'tokopedia', category:'Handphone & Tablet/Power Bank/Power Case', desc:'Different A Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'1', stock:'100', wholesale_price:[]};
+    const tiktok_product = {name:'Auto Grouped Single Smartphone Case', sku:'', marketplace:'tiktok', category:'Phones & Electronics - Phone Accessories - Cases, Screen Protectors & Stickers', desc:'Auto Grouped Single Smartphone Case', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 500.000',min_order:'', stock:'500 ', wholesale_price:[]};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToMappingProductLiveSubmenu();
+    await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
+    await productListPage.validateProductIsExist();
+    await productListPage.searchByProductName(tokped_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product, tiktok_product);
+    await productListPage.viewDetailGroupedProductwithNoVariant(shopee_product);
+    await productListPage.viewDetailGroupedProductwithNoVariant(tokped_product);
+    await productListPage.viewDetailGroupedProductwithNoVariant(tiktok_product);
+    await productListPage.filterByMarketplace('tiktok');
+    await productListPage.searchByProductName(tiktok_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product, tiktok_product);
+    await productListPage.viewDetailGroupedProductwithNoVariant(shopee_product);
+    await productListPage.viewDetailGroupedProductwithNoVariant(tokped_product);
+    await productListPage.viewDetailGroupedProductwithNoVariant(tiktok_product);
 });
 
 test.skip('Search and view detail on grouped product shopee, tokopedia and tiktok with variant. But tiktok connection expired ( tags: @melaka-jobs)', async ({page})=>
