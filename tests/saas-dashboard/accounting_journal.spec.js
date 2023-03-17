@@ -103,6 +103,10 @@ test('Validate accounting journal filter profit summary ( tags: @melaka-journal 
     await journalPage.filterPeriodByMonth(period)
     await journalPage.validatePeriodValue(period);
     await journalPage.validateSummaryTableIsProfit();
+    // Check details summaries Release #2
+    // await journalPage.clickDetailsSummary();
+    // await journalPage.validateDetailsSummaryIsProfit();
+
 });
 
 test('Validate accounting journal filter draw summary ( tags: @melaka-journal )', async ({page})=>
@@ -119,6 +123,9 @@ test('Validate accounting journal filter draw summary ( tags: @melaka-journal )'
     await journalPage.filterPeriodByMonth(period)
     await journalPage.validatePeriodValue(period);
     await journalPage.validateSummaryTableIsDraw();
+    // Check details summaries Release #2
+    // await journalPage.clickDetailsSummary();
+    // await journalPage.validateDetailsSummaryIsDraw();
 });
 
 test('Validate accounting journal filter loss summary ( tags: @melaka-journal )', async ({page})=>
@@ -135,6 +142,9 @@ test('Validate accounting journal filter loss summary ( tags: @melaka-journal )'
     await journalPage.filterPeriodByMonth(period)
     await journalPage.validatePeriodValue(period);
     await journalPage.validateSummaryTableIsLoss();
+    // Check details summaries Release #2
+    // await journalPage.clickDetailsSummary();
+    // await journalPage.validateDetailsSummaryIsLoss();
 
 });
 
@@ -461,12 +471,12 @@ test('Import entries data with wrong format file( tags: @melaka-journal )', asyn
     await journalPage.chooseMarketplace('tiktok');
     await journalPage.validateInstruction('tiktok');
     await journalPage.uploadOrderEntriesFile('shopee');
-    await journalPage.validateWrongFormatFile(); // not ready
+    await journalPage.validateWrongFormatFile();
     await journalPage.chooseMarketplace('shopee');
     await journalPage.validateInstruction('shopee');
     await journalPage.uploadOrderEntriesFile('shopee');
     await journalPage.uploadOrderEntriesFile('tiktok');
-    await journalPage.validateWrongFormatFile(); // not ready
+    await journalPage.validateWrongFormatFile();
 });
 
 test('Import entries data with wrong content file( tags: @melaka-journal )', async ({page})=>
@@ -678,4 +688,23 @@ test('Successfully import melaka data( tags: @melaka-journal )', async ({page})=
     await journalPage.validateUploadSuccess();
     await journalPage.clickSaveEntryButton();
     await journalPage.validateAddEntrySuccess();
+});
+
+test('Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByWeek(period);
+    await journalPage.validatePeriodValue(period);
+    await journalPage.validateSummaryTableIsProfit();
+    // Check details summaries Release #2
+    // await journalPage.clickDetailsSummary();
+    // await journalPage.validateDetailsSummaryIsNoOpsValue(data);
 });

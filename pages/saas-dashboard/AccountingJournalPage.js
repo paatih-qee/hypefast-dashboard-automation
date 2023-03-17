@@ -133,27 +133,42 @@ constructor(page) {
     this.journal_popup_change_source_save_button= '[data-testid="journal-change-source-popup__button__save-add-new"]';
     this.journal_popup_change_source_change_button= '[data-testid="journal-change-source-popup__button__change-source"]';
     // Journal summary details
-    this.journal_details_period_title= '[data-testid="journal-summary-details__text__period-title"]';
-    this.journal_details_period_value= '[data-testid="journal-summary-details__text__period-value"]';
-    this.journal_details_selected_date_title= '[data-testid="journal-summary-details__text__selected-date-title"]';
-    this.journal_details_selected_date_title= '[data-testid="journal-summary-details__text__selected-date-value"]';
-    this.journal_details_export_pdf= '[data-testid="journal-summary-details__button__export-pdf"]';
-    this.journal_details_total_income_variable= '[data-testid="journal-summary-details__text__total-income-variable"]';
-    this.journal_details_total_income_value= '[data-testid="journal-summary-details__text__total-income-value"]';
-    this.journal_details_category_income_variable= '[data-testid="journal-summary-details__text__category-income-variable"]';
-    this.journal_details_category_income_value= '[data-testid="journal-summary-details__text__category-income-value"]';
-    this.journal_details_total_expense_variable= '[data-testid="journal-summary-details__text__total-expense-variable"]';
-    this.journal_details_total_expense_value= '[data-testid="journal-summary-details__text__total-expense-value"]';
-    this.journal_details_category_expense_variable= '[data-testid="journal-summary-details__text__category-expense-variable"]';
-    this.journal_details_category_expense_value= '[data-testid="journal-summary-details__text__category-expense-value"]';
-    this.journal_details_result_subtitle= '[data-testid="journal-summary-details__text__result-subtitle"]';
-    this.journal_details_result_tooltip_icon= '[data-testid="journal-summary-details__tooltip__icon__result-subtitle"]';
-    this.journal_details_result_tooltip_message= '[data-testid="journal-summary-details__tooltip__message__result-subtitle"]';
-    this.journal_details_result_gross_variable= '[data-testid="journal-summary-details__text__result-gross-variable"]';
-    this.journal_details_result_gross_value= '[data-testid="journal-summary-details__text__result-gross-value"]';
-    this.journal_details_result_net_variable= '[data-testid="journal-summary-details__text__result-net-variable"]';
-    this.journal_details_result_net_value= '[data-testid="journal-summary-details__text__result-net-value"]';
-    this.journal_details_close_button= '[data-testid="journal-summary-details__button__close"]';
+    this.journal_summary_details_title='[data-testid="journal-summary-details__text__title"]';
+    this.journal_summary_details_period_title= '[data-testid="journal-summary-details__text__period-title"]';
+    this.journal_summary_details_period_value= '[data-testid="journal-summary-details__text__period-value"]';
+    this.journal_summary_details_selected_date_title= '[data-testid="journal-summary-details__text__selected-date-title"]';
+    this.journal_summary_details_selected_date_title= '[data-testid="journal-summary-details__text__selected-date-value"]';
+    // details income summaries
+    this.journal_summary_details_export_pdf= '[data-testid="journal-summary-details__button__export-pdf"]';
+    this.journal_summary_details_total_income_variable= '[data-testid="journal-summary-details__text__total-income-variable"]';
+    this.journal_summary_details_total_income_value= '[data-testid="journal-summary-details__text__total-income-value"]';
+    this.journal_summary_details_nett_income_variable= '[data-testid="journal-summary-details__text__nett-income-variable"]';
+    this.journal_summary_details_nett_income_value= '[data-testid="journal-summary-details__text__nett-income-value"]';
+    this.journal_summary_details_gross_income_variable= '[data-testid="journal-summary-details__text__gross-income-variable"]';
+    this.journal_summary_details_gross_income_value= '[data-testid="journal-summary-details__text__gross-income-value"]';
+    this.journal_summary_details_income_deduction_variable= '[data-testid="journal-summary-details__text__income-deduction-variable"]';
+    this.journal_summary_details_income_deduction_value= '[data-testid="journal-summary-details__text__income-deduction-variable"]';
+    this.journal_summary_details_other_income_variable= '[data-testid="journal-summary-details__text__other-income-variable"]';
+    this.journal_summary_details_other_income_value= '[data-testid="journal-summary-details__text__other-income-value"]';
+    // details expense summaries
+    this.journal_summary_details_total_expense_variable= '[data-testid="journal-summary-details__text__total-expense-variable"]';
+    this.journal_summary_details_total_expense_value= '[data-testid="journal-summary-details__text__total-expense-value"]';
+    this.journal_summary_details_hpp_expense_variable= '[data-testid="journal-summary-details__text__hpp-expense-variable"]';
+    this.journal_summary_details_hpp_expense_value= '[data-testid="journal-summary-details__text__hpp-expense-value"]';
+    this.journal_summary_details_ops_expense_variable= '[data-testid="journal-summary-details__text__ops-expense-variable"]';
+    this.journal_summary_details_ops_expense_value= '[data-testid="journal-summary-details__text__ops-expense-value"]';
+    this.journal_summary_details_result_title= '[data-testid="journal-summary-details__text__result-title"]';
+    this.journal_summary_details_result_tooltip_icon= '[data-testid="journal-summary-details__tooltip__icon__result-subtitle"]';
+    this.journal_summary_details_result_tooltip_message= '[data-testid="journal-summary-details__tooltip__message__result-subtitle"]';
+    this.journal_summary_details_result_gross_title= '[data-testid="journal-summary-details__text__result-gross-variable"]';
+    this.journal_summary_details_result_gross_value= '[data-testid="journal-summary-details__text__result-gross-value"]';
+    this.journal_summary_details_result_nett_title= '[data-testid="journal-summary-details__text__result-nett-variable"]';
+    this.journal_summary_details_result_nett_value= '[data-testid="journal-summary-details__text__result-nett-value"]';
+    this.journal_summary_details_result_margin_title= '[data-testid="journal-summary-details__text__result-margin-variable"]';
+    this.journal_summary_details_result_margin_value= '[data-testid="journal-summary-details__text__result-margin-value"]';
+    this.journal_summary_details_result_draw_info= '[data-testid="journal-summary-details__text__result-draw-info"]';
+    this.journal_summary_details_result_no_ops_info= '[data-testid="journal-summary-details__text__result-no-ops-info"]';
+    this.journal_summary_details_close_button= '[data-testid="journal-summary-details__button__close"]';
     // manual notes details entry
     this.journal_entries_details_title = '[data-testid="journal-entries-details__text__title"]';
     this.journal_entries_details_category_title = '[data-testid="journal-entries-details__text__category-title"]';
@@ -431,6 +446,22 @@ async filterPeriodByMonth(period){
     await expect(this.page.locator(this.journal_filter_date_picker_period)).toBeVisible();
     await expect(this.page.locator(this.journal_filter_atur_ulang_button)).toBeEnabled();
     await expect(this.page.locator(this.journal_filter_terapkan_button)).toBeEnabled();
+    // set filter (to do how to handle datepicker)
+    // await this.page.click(this.journal_filter_date_picker_period);
+    await this.page.fill(this.journal_filter_date_picker_period, period)
+}
+
+async filterPeriodByWeek(period){
+    await this.page.click(this.journal_filter_period);
+    // validate filter popup
+    await this.page.waitForSelector(this.journal_filter_title);
+    await expect(this.page.locator(this.journal_filter_period_title)).toHaveText('Filter Periode Terpilih');
+    await expect(this.page.locator(this.journal_filter_desc)).toHaveText('Tentukan periode catatan keuanganmu.');
+    await expect(this.page.locator(this.journal_filter_hint_period)).toBeVisible();
+    await expect(this.page.locator(this.journal_filter_date_picker_period)).toBeVisible();
+    await expect(this.page.locator(this.journal_filter_atur_ulang_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_filter_terapkan_button)).toBeEnabled();
+    await this.page.click(this.journal_filter_chips_weekly);
     // set filter (to do how to handle datepicker)
     // await this.page.click(this.journal_filter_date_picker_period);
     await this.page.fill(this.journal_filter_date_picker_period, period)
@@ -860,7 +891,6 @@ async validateMelakaInstruction(){
     await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_2);
     await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_3);
     await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_4);
-    await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_4);
     await expect(this.page.locator(this.journal_import_form_melaka_download_button)).toHaveText('Download template');
     await expect(this.page.locator(this.journal_import_form_melaka_download_button)).toBeEnabled();
 }
@@ -955,7 +985,7 @@ async setGlobalCOGS(data, type, value){
     // set cogs
     await this.page.click(this.journal_change_cogs_total_cogs_field);
     await this.page.fill(this.journal_change_cogs_total_cogs_field, value);
-    // click not set cogs
+    // click save set cogs
     await this.page.click(this.journal_change_cogs_save_button);
 }
 
@@ -985,6 +1015,137 @@ async validateWrongContentFile(){
     await expect(this.page.locator(this.journal_import_error_notification_bar_content)).toHaveText('Kesalahan pada baris ke 100 kolom Kategori. Silakan periksa kembali dokumen Kamu.');
 }
 
+async clickDetailsSummary(){
+    await this.page.waitForSelector(this.journal_form_change_source_link);
+    await expect(this.page.locator(this.journal_form_change_source_link)).toHaveText('Ringkasan Catatan Keuangan');
+    await this.page.click(this.journal_form_change_source_link);
+}
 
+async validateDetailsSummary(data){
+    await this.page.waitForSelector(this.journal_summary_details_title);
+    // Release 3 -> await expect(this.page.locator(his.journal_summary_details_export_pdf)).toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_title)).toHaveText('Catatan Keuangan');
+    await expect(this.page.locator(this.journal_summary_details_period_title)).toHaveText('Periode terpilih:');
+    await expect(this.page.locator(this.journal_summary_details_period_value)).toHaveText(data.period);
+    await expect(this.page.locator(this.journal_summary_details_selected_date_title)).toHaveText('Tanggal terpilih:');
+    await expect(this.page.locator(this.journal_summary_details_selected_date_value)).toHaveText(data.date_range);
+    // income
+    await expect(this.page.locator(this.journal_summary_details_total_income_variable)).toHaveText('Pemasukan');
+    await expect(this.page.locator(this.journal_summary_details_total_income_value)).toHaveText(data.total_income);
+    await expect(this.page.locator(this.journal_summary_details_nett_income_variable)).toHaveText('Penjualan Bersih');
+    await expect(this.page.locator(this.journal_summary_details_nett_income_value)).toHaveText(data.nett_income);
+    await expect(this.page.locator(this.journal_summary_details_gross_income_variable)).toHaveText('Penjualan Kotor');
+    await expect(this.page.locator(this.journal_summary_details_gross_income_value)).toHaveText(data.gross_income);
+    await expect(this.page.locator(this.journal_summary_details_income_deduction_variable)).toHaveText('Potongan Penjualan (Diskon, Voucher & Biaya Lainnya)');
+    await expect(this.page.locator(this.journal_summary_details_income_deduction_value)).toHaveText(data.income_deduction);
+    await expect(this.page.locator(this.journal_summary_details_other_income_variable)).toHaveText('Pendapatan Lainnya');
+    await expect(this.page.locator(this.journal_summary_details_other_income_value)).toHaveText(data.other_income);
+    // expense
+    await expect(this.page.locator(this.journal_summary_details_total_expense_variable)).toHaveText('Pengeluaran');
+    await expect(this.page.locator(this.journal_summary_details_total_expense_value)).toHaveText(data.total_expense);
+    await expect(this.page.locator(this.journal_summary_details_hpp_expense_variable)).toHaveText('Harga Pokok Penjualan');
+    await expect(this.page.locator(this.journal_summary_details_hpp_expense_value)).toHaveText(data.hpp_expense);
+    await expect(this.page.locator(this.journal_summary_details_ops_expense_variable)).toHaveText('Operasional');
+    await expect(this.page.locator(this.journal_summary_details_ops_expense_value)).toHaveText(data.ops_expense);
+}
+
+async validateDetailsSummaryIsDraw(data){
+    const tooltip_content_gross = 'Laba/Rugi Kotor = Total Pemasukan - Harga Pokok Penjualan';
+    const tooltip_content_nett = 'Laba/Rugi Bersih = Total Pemasukan - Total Pengeluaran';
+    const tooltip_content_margin = 'Margin = Laba/Rugi Bersih ÷ Total Pemasukan';
+
+    await this.validateDetailsSummary(data);
+    await expect(this.page.locator(this.journal_summary_details_result_title)).toHaveText('Laba/Rugi');
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_icon)).toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_result_gross_title)).toHaveText('Laba Kotor');
+    await expect(this.page.locator(this.journal_summary_details_result_gross_value)).toHaveText(data.result_gross);
+    // TO DO add validation css orange color background
+    await expect(this.page.locator(this.journal_summary_details_result_nett_title)).toHaveText('Laba Bersih');
+    await expect(this.page.locator(this.journal_summary_details_result_nett_value)).toHaveText('Rp 0');
+    await expect(this.page.locator(this.journal_summary_details_result_margin_title)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_result_margin_value)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_result_draw_info)).toHaveText('Sepertinya kamu perlu atur kembali penjualan Kamu.')
+    await expect(this.page.locator(this.journal_summary_details_close_button)).toHaveText('Tutup');
+    await expect(this.page.locator(this.journal_summary_details_close_button)).toBeEnabled();
+    // click tooltip
+    await this.page.click(this.journal_summary_details_result_tooltip_icon)
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_gross);
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_nett);
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_margin);
+}
+
+async validateDetailsSummaryIsProfit(){
+    const tooltip_content_gross = 'Laba/Rugi Kotor = Total Pemasukan - Harga Pokok Penjualan';
+    const tooltip_content_nett = 'Laba/Rugi Bersih = Total Pemasukan - Total Pengeluaran';
+    const tooltip_content_margin = 'Margin = Laba/Rugi Bersih ÷ Total Pemasukan';
+
+    await this.validateDetailsSummary(data);
+    await expect(this.page.locator(this.journal_summary_details_result_title)).toHaveText('Laba/Rugi');
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_icon)).toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_result_gross_title)).toHaveText('Laba Kotor');
+    await expect(this.page.locator(this.journal_summary_details_result_gross_value)).toHaveText(data.result_gross);
+    // TO DO add validation css green color background
+    await expect(this.page.locator(this.journal_summary_details_result_nett_title)).toHaveText('Laba Bersih');
+    await expect(this.page.locator(this.journal_summary_details_result_nett_value)).toHaveText(data.result_nett);
+    await expect(this.page.locator(this.journal_summary_details_result_margin_title)).toHaveText('Margin Kamu sebesar');
+    await expect(this.page.locator(this.journal_summary_details_result_margin_value)).toHaveText(data.result_margin);
+    await expect(this.page.locator(this.journal_summary_details_close_button)).toHaveText('Tutup');
+    await expect(this.page.locator(this.journal_summary_details_close_button)).toBeEnabled();
+    // click tooltip
+    await this.page.click(this.journal_summary_details_result_tooltip_icon)
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_gross);
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_nett);
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_margin);
+
+}
+
+async validateDetailsSummaryIsLoss(){
+    const tooltip_content_gross = 'Laba/Rugi Kotor = Total Pemasukan - Harga Pokok Penjualan';
+    const tooltip_content_nett = 'Laba/Rugi Bersih = Total Pemasukan - Total Pengeluaran';
+    const tooltip_content_margin = 'Margin = Laba/Rugi Bersih ÷ Total Pemasukan';
+
+    await this.validateDetailsSummary(data);
+    await expect(this.page.locator(this.journal_summary_details_result_title)).toHaveText('Laba/Rugi');
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_icon)).toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_result_gross_title)).toHaveText('Laba Kotor');
+    await expect(this.page.locator(this.journal_summary_details_result_gross_value)).toHaveText(data.result_gross);
+    await expect(this.page.locator(this.journal_summary_details_result_nett_title)).toHaveText('Laba Bersih');
+    await expect(this.page.locator(this.journal_summary_details_result_nett_value)).toHaveText(data.result_nett);
+    await expect(this.page.locator(this.journal_summary_details_result_margin_title)).toHaveText('Margin Kamu sebesar');
+    await expect(this.page.locator(this.journal_summary_details_result_margin_value)).toHaveText(data.result_margin);
+    // TO DO add validation css red color background
+    await expect(this.page.locator(this.journal_summary_details_close_button)).toHaveText('Tutup');
+    await expect(this.page.locator(this.journal_summary_details_close_button)).toBeEnabled();
+    // click tooltip
+    await this.page.click(this.journal_summary_details_result_tooltip_icon)
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_gross);
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_nett);
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_margin);
+}
+
+async validateDetailsSummaryIsNoOpsValue(data){
+    const tooltip_content_gross = 'Laba/Rugi Kotor = Total Pemasukan - Harga Pokok Penjualan';
+    const tooltip_content_nett = 'Laba/Rugi Bersih = Total Pemasukan - Total Pengeluaran';
+    const tooltip_content_margin = 'Margin = Laba/Rugi Bersih ÷ Total Pemasukan';
+
+    await this.validateDetailsSummary(data);
+    await expect(this.page.locator(this.journal_summary_details_result_title)).toHaveText('Laba/Rugi');
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_icon)).toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_result_gross_title)).toHaveText('Laba Kotor');
+    await expect(this.page.locator(this.journal_summary_details_result_gross_value)).toHaveText(data.result_gross);
+    await expect(this.page.locator(this.journal_summary_details_result_nett_title)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_result_nett_value)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_result_margin_title)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_result_margin_value)).not.toBeVisible();
+    await expect(this.page.locator(this.journal_summary_details_result_no_ops_info)).toHaveText('Data pengeluaran belum lengkap. Isi pengeluaran operasional dan modal penjualan untuk menghitung Laba Bersih.')
+    // TO DO add validation css red color background
+    await expect(this.page.locator(this.journal_summary_details_close_button)).toHaveText('Tutup');
+    await expect(this.page.locator(this.journal_summary_details_close_button)).toBeEnabled();
+    // click tooltip
+    await this.page.click(this.journal_summary_details_result_tooltip_icon)
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_gross);
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_nett);
+    await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_margin);
+}
 }
 module.exports = {AccountingJournalPage};

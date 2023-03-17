@@ -1,0 +1,25 @@
+Validate accounting journal summaries details when metrics calculation is have no ops
+
+    Precondition:
+        GIVEN User has marketplace connection
+        AND User has order data from marketplace or accounting journal notes that has same income and expense in current month/week
+        OR .../testcase/melaka/accounting-journal/Release #2/Validate accounting journal summaries details when metrics calculation is profit.txt
+
+    Scenario:
+        GIVEN Verified User logged-in to Melaka dashboard
+        WHEN User access "Catatan Keuangan" menu
+        THEN User should see summary of "catatan keuangan" section
+        WHEN User click "Ringkasan Catatan Keuangan"
+        THEN Details summaries will be displayed
+        AND User should see details total income
+        AND User should see details nett income
+        AND User should see details gross income
+        AND User should see details income deduction
+        AND User should see details total expense
+        AND User should see details hpp expense
+        AND User should see details ops expense
+        AND User should see details result gross profit
+        AND User should NOT see details result nett profit
+        AND User should NOT see details result margin profit
+        AND User should see details have no ops info text :
+            "Data pengeluaran belum lengkap. Isi pengeluaran operasional dan modal penjualan untuk menghitung Laba Bersih."
