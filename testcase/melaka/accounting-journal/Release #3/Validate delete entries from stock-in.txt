@@ -1,0 +1,25 @@
+Validate delete entries from stock-in
+
+    Precondition:
+    GIVEN User has accounting journal data on current month from stock-in entry
+
+    Scenario:
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User has stock-in from marketplace
+    AND the stock in data contains a base price for each product
+    WHEN the current time is 11pm JKT
+    THEN record the base price for each product in the stock in data as an expense
+    AND set the stock in date as the transaction date for each expense entry
+    WHEN User access "Catatan Keuangan" menu
+    THEN User should see list of "catatan keuangan"
+    AND User should see stock in entries as expense HPP category entry
+    WHEN User click a stock in entry
+    THEN Details entry will be displayed as expense HPP category entry
+    AND Details entry contain product name / product variant name info
+    AND Details entry contain total stock-in info
+    AND "Hapus" button is enabled
+    WHEN User click "Hapus" button
+    AND User confirm to delete particular data
+    THEN particular data is deleted
+    AND User redirected to "Catatan Keuangan" page
+    AND User shold not see particular data that has been deleted

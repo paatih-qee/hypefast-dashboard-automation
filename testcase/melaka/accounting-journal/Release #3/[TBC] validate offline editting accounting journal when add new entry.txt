@@ -1,0 +1,20 @@
+[TBC] validate offline editting accounting journal when add new entry
+
+    Scenario:
+    GIVEN Login with verified user already connected to marketplace
+    WHEN User access "Catatan Keuangan" menu
+    AND User click "Tambah Catatan" button
+    THEN User should be redirected to "Tambah Catatan" page with "Tulis Catatan Manual" as default source
+    AND "Kategori Catatan", "Total", "Keterangan" field is empty as default
+    AND "Tanggal" field is today as default
+    WHEN User has no internet connection
+    THEN User still able to input form
+    AND User fill manual add new note form with following value:
+        | Kategori Catatan | Total      | Keterangan | Tanggal   |
+        | not empty        | not empty  | not empty  | not empty |
+        | not empty        | not empty  | empty      | not empty |
+    THEN "Simpan dan Tambah Baru" should be enabled
+    WHEN User click "Simpan dan Tambah Baru" button
+    THEN submit will be failed
+    AND snackbar error will be shown
+    AND input value still displayed not being deleted

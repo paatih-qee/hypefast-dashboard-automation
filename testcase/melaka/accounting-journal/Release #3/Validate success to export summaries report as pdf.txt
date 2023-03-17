@@ -1,0 +1,17 @@
+Validate success to export summaries report as pdf
+
+    Precondition:
+        GIVEN User has marketplace connection
+        AND User has order data from marketplace or accounting journal notes that has same income and expense in current month/week
+        OR ../testcase/melaka/accounting-journal/Release #1/Validate accounting journal when metrics calculation is draw.txt
+
+    Scenario:
+        GIVEN Verified User logged-in to Melaka dashboard
+        WHEN User access "Catatan Keuangan" menu
+        THEN User should see summary of "catatan keuangan" section
+        WHEN User click "Ringkasan Catatan Keuangan"
+        THEN Details summaries will be displayed
+        WHEN User click "Export PDF" button
+        THEN File will be downloaded successfully
+        AND User should see positive snackbar
+        AND file will contains data based on current summaried based on template as PDF file

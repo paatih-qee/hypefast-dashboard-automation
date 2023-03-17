@@ -1,0 +1,20 @@
+Validate showing product list when add new hpp (stock-in) notes if has product with cogs 0
+
+    Precondition:
+    GIVEN Verified user already connected to marketplace and has product with cogs / base price 0
+    OR Verified user has marketplace connection with available data access to laporan keuangan page scenario
+    ../../accounting-journal/Verified user has marketplace connection with available data access to laporan keuangan page.txt
+
+    Scenario:
+    GIVEN Login with verified user already connected to marketplace
+    AND has product with cogs / base price 0
+    WHEN User access "Catatan Keuangan" menu
+    AND User click "Tambah Catatan" button
+    THEN User should be redirected to "Tambah Catatan" page with "Tulis Catatan Manual" as default source
+    AND "Kategori Catatan", "Total", "Keterangan" field is empty as default
+    AND "Tanggal" field is today as default
+    WHEN User select "Harga Pokok Produk" as category
+    THEN Product list with cogs 0 will be shown grouped by date
+    AND Product list info contains product variant name
+    AND Product list info contains product SKU
+    AND Product list info contains total product stock-in per variant
