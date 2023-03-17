@@ -375,6 +375,9 @@ test('Search and Filter by marketplace when already connected to shopee and toko
     await productListPage.filterByMarketplace('tokopedia');
     await productListPage.searchByProductName(tokped_product.name);
     await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product);
+    await productListPage.filterByMultipleMarketplace('shopee & tokopedia');
+    await productListPage.searchByProductName(shopee_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product);
 });
 
 test.skip('Search and Filter by marketplace when already connected to shopee, tokopedia and tiktok ( tags: @melaka-jobs)', async ({page})=>

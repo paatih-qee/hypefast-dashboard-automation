@@ -280,6 +280,31 @@ async filterByMarketplace(marketplace){
     await this.page.click(this.terapkan_button);
 }
 
+async filterByMultipleMarketplace(marketplace) {
+    // Select marketplaces filter
+    await this.page.click(this.toko_online_dropdown);
+    await this.page.click(this.toko_online_semua_dropdown_list);
+
+    switch (marketplace.toLowerCase()) {
+        case 'shopee & tokopedia':
+            await this.page.click(this.toko_online_tiktok_dropdown_list);
+            break;
+        case 'shopee & tiktok':
+            await this.page.click(this.toko_online_tokopedia_dropdown_list);
+            break;
+        case 'tokopedia & tiktok':
+            await this.page.click(this.toko_online_tokopedia_dropdown_list);
+            await this.page.click(this.toko_online_shopee_dropdown_list);
+            break;
+        default:
+            throw Error('Your keyword is invalid, please input : shopee & tokopedia - shopee & tiktok - or tokopedia & tiktok')
+    }
+    await expect(this.page.locator(this.toko_online_dropdown)).toContainText('2 Toko Terpilih');
+
+    // click apply button
+    await this.page.click(this.terapkan_button);
+}
+
 async filterByMinimumStock(min_stock){
     // input minimum stock
     await this.page.click(this.jumlah_stok_minimal_field);
