@@ -42,8 +42,10 @@ constructor(page){
     this.popup_return_order_import_order = '[data-testid="popup-return-order-stock-out__button__import_order"]';
     this.selected_product_title = '[data-testid="inventory-stock-out__text__selected-product-title"]';
     this.selected_product_content = '[data-testid="inventory-stock-out__text__selected-product-content"]';
-    this.keyword_search_field = '[data-testid="inventory-stock-out__field__keyword-search"]'; 
-    this.add_sku_master = '[data-testid="inventory-stock-out__button__add-sku-master"]';
+    // this.keyword_search_field = '[data-testid="inventory-stock-out__field__keyword-search"]'; 
+    this.keyword_search_field = '[data-testid="inventory-stock-out-product-list__keyword-search"]';
+    //this.add_sku_master = '[data-testid="inventory-stock-out__button__add-sku-master"]';
+    this.add_sku_master = '[data-testid="promotion__button__buat_promosi_baru"]'
     // order list product level
     this.product_list_bulk_update = '[data-testid="inventory-stock-out-product-list__button__bulk-update"]';
     this.product_list_bulk_update_price = '[data-testid="inventory-stock-out-product-list__button__bulk-update-capital-price"]';
@@ -58,6 +60,7 @@ constructor(page){
     this.product_list_selling_price = '[data-testid="inventory-stock-out-product-list__field__selling-price"]';
     this.product_list_total_selling_price = '[data-testid="inventory-stock-out-product-list__field__total-selling-price"]';
     this.product_list_available_variant = '[data-testid="inventory-stock-out-product-list__text__available-variant"]';
+    this.product_list_product_not_found = '[data-testid="inventory-stock-out-product-list__text__product-not-found"]';
     // product list variant level
     this.product_list_variant_name = '[data-testid="inventory-stock-out-product-list__text__variant-name"]';
     this.product_list_variant_sku = '[data-testid="inventory-stock-out-product-list__text__variant-sku"]';
@@ -67,20 +70,34 @@ constructor(page){
     // add sku master popup
     this.popup_add_product_title = '[data-testid="popup-add-product-stock-out__text__title"]';
     this.popup_add_product_close_icon = '[data-testid="popup-add-product-stock-out__icon__close"]';
-    this.popup_add_product_keyword_search = '[data-testid="popup-add-product-stock-out__field__keyword-search"]';
-    this.popup_add_product_select_all = '[data-testid="popup-add-product-stock-out__checklist__select-all"]';
-    this.popup_add_product_select_first_list = '[data-testid="popup-add-product-stock-out__checklist__select-product"]';
-    this.popup_add_product_product_name = '[data-testid="popup-add-product-stock-out__text__product-name"]';
-    this.popup_add_product_product_sku = '[data-testid="popup-add-product-stock-out__text__product-sku"]';
-    this.popup_add_product_available_variant = '[data-testid="popup-add-product-stock-out__text__available-variant"]';
-    this.popup_add_product_variant_name = '[data-testid="popup-add-product-stock-out__text__variant-name"]';
-    this.popup_add_product_variant_sku = '[data-testid="popup-add-product-stock-out__text__variant-sku"]';
-    this.popup_add_product_select_variant = '[data-testid="popup-add-product-stock-out__checklist__select-variant"]';
-    this.popup_add_product_list_of_total_product_page = '[data-testid="popup-add-product-stock-out__text__list-of total-product-page"]';
-    this.popup_add_product_total_sku_selected = '[data-testid="popup-add-product-stock-out__text__total-sku-selected"]';
-    this.popup_add_product_back_button = '[data-testid="popup-add-product-stock-out__button__back"]';
-    this.popup_add_product_add_sku = '[data-testid="popup-add-product-stock-out__button__add-sku"]';
-    this.popup_add_product_product_not_found = '[data-testid="popup-add-product-stock-out__text__product-not-found"]';
+    //this.popup_add_product_keyword_search = '[data-testid="popup-add-product-stock-out__field__keyword-search"]';
+    this.popup_add_product_keyword_search = '[data-testid="popup-add-product-stock-in__field__keyword-search"]';
+    //this.popup_add_product_select_all = '[data-testid="popup-add-product-stock-out__checklist__select-all"]';
+    this.popup_add_product_select_all = '[data-testid="popup-add-product-stock-in__checklist__select-all"]';
+    //this.popup_add_product_select_first_list = '[data-testid="popup-add-product-stock-out__checklist__select-product"]';
+    this.popup_add_product_select_first_list = '[data-testid="popup-add-product-stock-in__checklist__select-product"]';
+    //this.popup_add_product_product_name = '[data-testid="popup-add-product-stock-out__text__product-name"]';
+    this.popup_add_product_product_name = '[data-testid="popup-add-product-stock-in__text__product-name"]';
+    //this.popup_add_product_product_sku = '[data-testid="popup-add-product-stock-out__text__product-sku"]';
+    this.popup_add_product_product_sku = '[data-testid="popup-add-product-stock-in__text__product-sku"]';
+    //this.popup_add_product_available_variant = '[data-testid="popup-add-product-stock-out__text__available-variant"]';
+    this.popup_add_product_available_variant = '[data-testid="popup-add-product-stock-in__text__available-variant"]';
+    //this.popup_add_product_variant_name = '[data-testid="popup-add-product-stock-out__text__variant-name"]';
+    this.popup_add_product_variant_name = '[data-testid="popup-add-product-stock-in__text__variant-name"]';
+    //this.popup_add_product_variant_sku = '[data-testid="popup-add-product-stock-out__text__variant-sku"]';
+    this.popup_add_product_variant_sku = '[data-testid="popup-add-product-stock-in__text__variant-sku"]';
+    //this.popup_add_product_select_variant = '[data-testid="popup-add-product-stock-out__checklist__select-variant"]';
+    this.popup_add_product_select_variant = '[data-testid="popup-add-product-stock-in__checklist__select-variant"]';
+    //this.popup_add_product_list_of_total_product_page = '[data-testid="popup-add-product-stock-out__text__list-of total-product-page"]';
+    this.popup_add_product_list_of_total_product_page = '[data-testid="popup-add-product-stock-in__text__list-of total-product-page"]';
+    //this.popup_add_product_total_sku_selected = '[data-testid="popup-add-product-stock-out__text__total-sku-selected"]';
+    this.popup_add_product_total_sku_selected = '[data-testid="popup-add-product-stock-in__text__total-sku-selected"]';
+    //this.popup_add_product_back_button = '[data-testid="popup-add-product-stock-out__button__back"]';
+    this.popup_add_product_back_button = '[data-testid="popup-add-product-stock-in__button__back"]';
+    //this.popup_add_product_add_sku = '[data-testid="popup-add-product-stock-out__button__add-sku"]';
+    this.popup_add_product_add_sku = '[data-testid="popup-add-product-stock-in__button__add-sku"]';
+    //this.popup_add_product_product_not_found = '[data-testid="popup-add-product-stock-out__text__product-not-found"]';
+    this.popup_add_product_product_not_found = '[data-testid="popup-add-product-stock-in__text__product-not-found"]';
     // button save and batalkan
     this.cancel_button = '[data-testid="inventory-stock-out__button__cancel"]';
     this.save_button = '[data-testid="inventory-stock-out__button__save"]';
@@ -148,12 +165,17 @@ async validateStockOutAfterSelectCategory(){
     await this.page.locator(this.activity_date_value).first().waitFor();
     await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
     await expect(this.page.locator(this.saving_notes_value)).toBeVisible();
+    await this.page.waitForTimeout(5000);
+    await expect(this.page.locator(this.add_sku_master)).toBeVisible();
+    await expect(this.page.locator(this.keyword_search_field)).toBeVisible();
+    await expect(this.page.locator(this.product_list_product_not_found)).toHaveText('Maaf, tidak ada hasil sesuai filter.Ubah filtermu untuk menampilkan data.');
 }
 
 async stockOutCategorySelectBarangRusak(){
     await this.validateStockOutInitialPage();
     await this.page.click(this.category_activity_dropdown);
     await this.page.click(this.category_activity_dropdown_barang_rusak);
+    await this.page.waitForTimeout(1000);
     await this.validateStockOutAfterSelectCategory();
 }
 

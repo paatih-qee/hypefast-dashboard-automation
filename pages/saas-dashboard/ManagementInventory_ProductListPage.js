@@ -1,9 +1,11 @@
 const { expect } = require("@playwright/test");
+const {ManagementInventoryStockMovementPage} = require('./ManagementInventory_StockMovementPage');
 
 class ManagementInventoryProductListPage {
 
 constructor(page) {
     this.page = page;
+    this.access = new ManagementInventoryStockMovementPage(this.page);
     // Product list title
     this.product_list_title = '[data-testid="product-list__text__title"]';
     this.product_list_subtitle = '[data-testid="product-list__text__subtitle"]';
@@ -14,9 +16,9 @@ constructor(page) {
     // error stock notif bar
     this.product_list_problem_stock_button = '//*[@data-testid and contains(text(),"stok yang bermasalah")]/following::*[text()="LIHAT PEMETAAN STOK"]';
     // summary card section
-    this.total_product_title = '[data-testid="inventory-product-list__text__total-product-title"]';
+    this.total_product_title = '[data-testid="inventory-product-list__text__total-product-label"]';
     this.total_product = '[data-testid="inventory-product-list__text__total-product-value"]';
-    this.inventory_value_title = '[data-testid="inventory-product-list__text__inventory-value-title"]';
+    this.inventory_value_title = '[data-testid="inventory-product-list__text__inventory-label"]';
     this.inventory_value = '[data-testid="inventory-product-list__text__inventory-value"]';
     this.active_channel_title = '[data-testid="inventory-product-list__text__active-channel-title"]';
     this.active_channel_list = '[data-testid="inventory-product-list__text__active-channel-list"]';
@@ -104,11 +106,14 @@ constructor(page) {
 async validateProductListPageStaticText(){
     await expect(this.page.locator(this.product_list_title)).toHaveText('Daftar Produk');
     await expect(this.page.locator(this.product_list_subtitle)).toHaveText('Seluruh produk berserta stok yang kamu miliki disemua channel penjualanmu.');
-    //await expect(this.page.locator(this.total_product_title)).toHaveText('Total Produk');
-    //await expect(this.page.locator(this.inventory_value_title)).toHaveText('Nilai Inventori');
-    //await expect(this.page.locator(this.total_stock_title)).toHaveText('Total Stok');
+    await expect(this.page.locator(this.total_product_title)).toHaveText('Total Produk');
+    await expect(this.page.locator(this.inventory_value_title)).toHaveText('Nilai Inventori');
+    await expect(this.page.locator(this.total_stock_title)).toHaveText('Total Stok');
     await expect(this.page.locator(this.list_product_and_stock_title)).toHaveText('Daftar Produk dan Stok');
     await expect(this.page.locator(this.warehouse_location_unavailable)).toHaveText('Akan Datang');
+    await expect(this.page.locator(this.total_product)).not.toBeEmpty();
+    await expect(this.page.locator(this.inventory_value)).not.toBeEmpty();
+    await expect(this.page.locator(this.total_stock_value)).not.toBeEmpty();
 }
 
 async validateNoConnectionEmptyProduct(){
@@ -168,19 +173,38 @@ async validateStockMovementPopup(){
 }
 
 async accessNewStockMovementStockIn(){
-    await this.page.click(this.stock_movement_button);
-    await this.validateStockMovementPopup();
-    await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toBeEnabled(); 
-    await this.page.click(this.stock_movement_popup_stock_in_content);
-    await this.validateStockMovementPopup(); // Defect SAAS-3525
-    await this.page.click(this.stock_movement_popup_continue);
+    var flag = process.env['NEW_ACCESS_STOCK_MOVEMENT'];
+
+    if (flag === 'TRUE'){
+        await this.accessStockMovement();
+        await this.access.stockMovementClickStockIn();
+    } else {
+        await this.page.click(this.stock_movement_button);
+        await this.validateStockMovementPopup();
+        await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toBeEnabled(); 
+        await this.page.click(this.stock_movement_popup_stock_in_content);
+        await this.validateStockMovementPopup(); // Defect SAAS-3525
+        await this.page.click(this.stock_movement_popup_continue);
+    }
 }
 
 async accessNewStockMovementStockOut(){
+    var flag = process.env['NEW_ACCESS_STOCK_MOVEMENT'];
+
+    if (flag === 'TRUE'){
+        await this.accessStockMovement();
+        await this.access.stockMovementClickStockOut();
+    } else {
+        await this.page.click(this.stock_movement_button);
+        await this.validateStockMovementPopup();
+        await this.page.click(this.stock_movement_popup_stock_out_content);
+        await this.page.click(this.stock_movement_popup_continue);
+    }
+}
+
+async accessStockMovement(){
+    await this.validateProductListPageStaticText();
     await this.page.click(this.stock_movement_button);
-    await this.validateStockMovementPopup();
-    await this.page.click(this.stock_movement_popup_stock_out_content);
-    await this.page.click(this.stock_movement_popup_continue);
 }
 
 async searchProductAndClickStockMapping(product){

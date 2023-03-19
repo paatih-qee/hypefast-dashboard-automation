@@ -7,9 +7,9 @@ constructor(page){
     this.stock_movement_title = '[data-testid="inventory-stock-movement__text__title"]';
     this.stock_movement_subtitle = '[data-testid="inventory-stock-movement__text__subtitle"]';
     this.add_stock_movement = '[data-testid="inventory-stock-movement__button__add-stock-movement"]';
-    this.all_stock_movement_filter = '[data-testid="inventory-stock-movement__text__all-filter"]';
-    this.stock_in_stock_movement_filter = '[data-testid="inventory-stock-movement__text__stock-in-filter"]';
-    this.stock_out_stock_movement_filter = '[data-testid="inventory-stock-movement__text__stock-out-filter"]';
+    this.all_stock_movement_filter = '[data-testid="inventory-stock-movement__tab"]:nth-child(1)';
+    this.stock_in_stock_movement_filter = '[data-testid="inventory-stock-movement__tab"]:nth-child(2)';
+    this.stock_out_stock_movement_filter = '[data-testid="inventory-stock-movement__tab"]:nth-child(3)';
     this.all_stock_in_stock_movement_filter = '[data-testid="inventory-stock-movement__text__all-stock-in-filter"]';
     this.purchasing_stock_in_stock_movement_filter = '[data-testid="inventory-stock-movement__text__purchasing-stock-in-filter"]';
     this.returning_stock_in_stock_movement_filter = '[data-testid="inventory-stock-movement__text__returning-stock-in-filter"]';
@@ -45,11 +45,19 @@ constructor(page){
     this.variant_total_selling_price_movement_list = '[data-testid="inventory-stock-movement__text__variant-total-selling-price"]';
     this.variant_purchasing_price_movement_list = '[data-testid="inventory-stock-movement__text__variant-purchasing-price"]';
     this.variant_total_purchasing_price_movement_list = '[data-testid="inventory-stock-movement__text__variant-total-purchasing-price"]';
+    // stock movement popup
+    this.stock_movement_popup_title = '[data-testid="stock-movement-popup__text__title"]';
+    this.stock_movement_popup_stock_in_content = '[data-testid="stock-movement-popup__text__stock-in-content"]';
+    this.stock_movement_popup_stock_in_subcontent = '[data-testid="stock-movement-popup__text__stock-in-subcontent"]';
+    this.stock_movement_popup_stock_out_content = '[data-testid="stock-movement-popup__text__stock-out-content"]';
+    this.stock_movement_popup_stock_out_subcontent = '[data-testid="stock-movement-popup__text__stock-out-subcontent"]';
+    this.stock_movement_popup_cancel = '[data-testid="stock-movement-popup__button__cancel"]';
+    this.stock_movement_popup_continue = '[data-testid="stock-movement-popup__button__continue"]';
 }
 
 async stockMovementPageStaticText(){
     await expect(this.page.locator(this.stock_movement_title)).toHaveText('Pergerakan Stok');
-    await expect(this.page.locator(this.stock_movement_subtitle)).toHaveText('Seluruh pergerakan stok masuk dan stok keluar produk produkmu.');
+    await expect(this.page.locator(this.stock_movement_subtitle)).toHaveText('Seluruh pergerakan stok masuk dan stok keluar produk-produkmu.');
     await expect(this.page.locator(this.all_stock_movement_filter)).toHaveText('Semua');
     await expect(this.page.locator(this.stock_in_stock_movement_filter)).toHaveText('Stok Masuk');
     await expect(this.page.locator(this.stock_out_stock_movement_filter)).toHaveText('Stok Keluar');
@@ -210,6 +218,33 @@ async validateStockOutDamageLostWithVariant(product, product_variant1, product_v
     await this.validateClickStockOutFilter();
     await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
     await this.validateDamageAndLostProductWithVariantStockMovement(product, product_variant1, product_variant2);
+}
+
+async validateNewMovementPopUp(){
+    await this.page.locator(this.stock_movement_popup_title).first().waitFor();
+    await expect(this.page.locator(this.stock_movement_popup_title)).toHaveText('Pergerakan Stok Baru');
+    await expect(this.page.locator(this.stock_movement_popup_stock_in_content)).toHaveText('Stok Masuk');
+    await expect(this.page.locator(this.stock_movement_popup_stock_in_subcontent)).toHaveText('Segala kegiatan yang menambah jumlah stok.');
+    await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toHaveText('Stok Keluar');
+    await expect(this.page.locator(this.stock_movement_popup_stock_out_subcontent)).toHaveText('Segala kegiatan yang mengurangi jumlah stok.');
+}
+
+async stockMovementClickStockIn(){
+    await this.stockMovementPageStaticText();
+    await this.page.click(this.add_stock_movement);
+    await this.validateNewMovementPopUp();
+    await this.page.click(this.stock_movement_popup_stock_in_content);
+    await this.validateNewMovementPopUp();
+    await this.page.click(this.stock_movement_popup_continue);
+}
+
+async stockMovementClickStockOut(){
+    await this.stockMovementPageStaticText();
+    await this.page.click(this.add_stock_movement);
+    await this.validateNewMovementPopUp();
+    await this.page.click(this.stock_movement_popup_stock_out_content);
+    await this.validateNewMovementPopUp();
+    await this.page.click(this.stock_movement_popup_continue);
 }
 
 }

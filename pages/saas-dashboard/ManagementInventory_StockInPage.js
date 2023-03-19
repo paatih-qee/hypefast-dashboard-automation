@@ -204,6 +204,7 @@ async validateAddProductPopup(product1){
 }
 
 async selectAndAddProductFromPopup(...product){
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.add_sku_master);
     await this.page.waitForTimeout(1000);
     
