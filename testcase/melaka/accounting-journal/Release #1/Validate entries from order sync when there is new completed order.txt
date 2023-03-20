@@ -1,0 +1,13 @@
+Validate entries from order sync when there is new completed order
+
+    Precondition:
+    GIVEN User has new completed order from connected marketplace
+
+    Scenario:
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User has new completed order
+    WHEN User sync order on "Order Saya" menu
+    THEN record new completed orders data as an income entries
+    WHEN User access "Catatan Keuangan" menu
+    THEN User should see list of "catatan keuangan"
+    AND User should see new income entries from completed orders

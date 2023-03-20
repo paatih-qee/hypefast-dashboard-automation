@@ -1,0 +1,27 @@
+Validate details income entries from order data without deduction
+
+    Precondition:
+    GIVEN User has accounting journal income data on current month from order data without deduction
+
+    Scenario:
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User have accessed "Catatan Keuangan" menu before
+    AND User has accounting journal income data on current month from order sync
+    WHEN User access "Catatan Keuangan" menu
+    THEN User should see list of "catatan keuangan" based on order data
+    AND User should see default period is current month
+    WHEN User click an accounting journal data from manual on the list
+    THEN show popup details of particular data
+    AND popup details title is "Rincian Catatan"
+    AND icon category based on entries is shown
+    AND "Kategori Catatan" should contains "Penjualan" based on order data
+    AND marketplace info based on entries is shown
+    AND label with green color and value should be "Pemasukan"
+    AND "Tanggal" should contains date (DD/MM/YYYY) based on order data
+    AND "Keterangan" should contains order ID and Invoice ID based on order data
+    AND "Total Pemasukan" should contains value Rp.XX based on order data
+    AND "Potongan Penjualan (VOUCHERCODE) & Biaya lainnya" should be Rp.0
+    AND "Info Tambahan" should contains "Stok" value "-X Produk" based on order data
+    AND should show information : "Kamu tidak dapat mengubah catatan yang berasal dari Impor Dokumen Toko Online."
+    AND icon delete button is shown
+    AND "Tutup" button is shown

@@ -708,3 +708,126 @@ test('Validate accounting journal summaries details when no ops expense ( tags: 
     // await journalPage.clickDetailsSummary();
     // await journalPage.validateDetailsSummaryIsNoOpsValue(data);
 });
+
+test('Validate add hpp when has NO product with cogs 0 ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // choose hpp categories
+    await journalPage.chooseCategories('Harga Pokok Penjualan');
+    // validate entry without product field
+    await journalPage.validateFormManualEntryWithoutProduct();
+});
+
+test('Validate add hpp when has product with cogs 0 ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_STOCK_IN_USERNAME'];
+    const password = process.env[env+'_AJ_STOCK_IN_PASSWORD'];
+    const period = ''; // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // choose hpp categories
+    await journalPage.chooseCategories('Harga Pokok Penjualan');
+    // validate form with product field
+    await journalPage.validateFormManualEntryWithProduct();
+});
+
+test('Validate submit edit and delete hpp stock in entry without set cogs ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_STOCK_IN_USERNAME'];
+    const password = process.env[env+'_AJ_STOCK_IN_PASSWORD'];
+    const period = ''; // to do
+    const base_price = ''; //to do
+    const products_data = {date_stock_in:'', product_name:'', product_variant_name:'', product_variant_sku:'', product_total_stock_in:''} // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    // click add new notes
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.clickAddNewNotesButton();
+    // choose hpp categories
+    await journalPage.chooseCategories('Harga Pokok Penjualan');
+    // validate form with product field
+    await journalPage.validateFormManualEntryWithProduct();
+    // validate product list
+    await journalPage.clickChooseProduct();
+    await journalPage.validateProductWithoutCOGSDisplayed(products_data);
+    await journalPage.chooseProductWithoutCOGS();
+    await journalPage.validateProductSelectedOnForm(products_data.product_variant_name);
+    // submit
+    await journalPage.clickSaveEntryButton();
+    // skip set cogs
+    await journalPage.validateConfirmSetCOGSSelectedProduct(products_data, base_price);
+    await journalPage.clickContinueWithoutSaveCOGSSelectedProduct();
+    await journalPage.validateAddEntrySuccess();
+});
+
+test('Validate export accounting journal entries as xlsx ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // export excel
+    await journalPage.clickExportToExcel();
+    await journalPage.validateExportToExcelSuccess();
+});
+
+test('Validate export accounting journal summaries as pdf ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // open detail summary
+    await journalPage.clickDetailsSummary();
+    // click export pdf
+    await journalPage.clickExportDetailsSummariesToPDF();
+    await journalPage.validateExportToPDFSuccess();
+});
+
+test('View details hpp stock-in entries ( tags: @melaka-journal )', async ({page})=>
+{
+    const email = process.env[env+'_DUMMY_USERNAME'];
+    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const period = ''; // to do
+    const entry_data = {date:'', product_variant_name:'', value:''};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // validate detail entry
+    await journalPage.validateStockInEntryDetails(entry_data);
+});

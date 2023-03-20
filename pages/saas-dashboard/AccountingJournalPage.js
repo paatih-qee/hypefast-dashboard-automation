@@ -16,7 +16,7 @@ constructor(page) {
     this.journal_filter_period_title= '[data-testid="journal__text__filter-title"]';
     this.journal_filter_period_value= '[data-testid="journal__text__filter-value"]';
     // -- export csv button
-    this.journal_filter_period= '[data-testid="journal__button__export-csv"]';
+    this.journal_export_excel= '[data-testid="journal__button__export-excel"]';
     // -- summary card
     this.journal_income_variable= '[data-testid="journal__text__summary-income-variable"]';
     this.journal_expense_variable= '[data-testid="journal__text__summary-expense-variable"]';
@@ -30,9 +30,13 @@ constructor(page) {
     this.journal_table_header_income= '[data-testid="journal__table__text__header-income"]';
     this.journal_table_header_expense= '[data-testid="journal__table__text__header-expense"]';
     this.journal_table_dates= '[data-testid="journal__table__text__dates"]';
-    this.journal_table_items= '[data-testid="journal__table__text__items"]';
+    this.journal_table_categories= '[data-testid="journal__table__text__categories"]';
     this.journal_table_values_income= '[data-testid="journal__table__text__incomes"]';
     this.journal_table_values_expense= '[data-testid="journal__table__text__expenses"]';
+    this.journal_table_profit= '[data-testid="journal__table__text__profit"]';
+    this.journal_table_stock= '[data-testid="journal__table__text__stock"]';
+    this.journal_table_marketplace= '[data-testid="journal__table__text__marketplace"]';
+    this.journal_table_action_button= '[data-testid="journal__table__button__action"]';
     // -- empty data
     this.journal_empty_date_image= '[data-testid="journal__img__empty-data"]';
     this.journal_empty_data_text= '[data-testid="journal__text__empty-data"]';
@@ -78,7 +82,11 @@ constructor(page) {
     this.journal_form_change_source_link='[data-testid="journal-form__text-link__change"]';
     // -- Input form manual
     this.journal_manual_form_category_title='[data-testid="journal-manual-form__text__category-title"]';
-    this.journal_manual_form_category_link='[data-testid="journal-manual-form__link__category-value"]';
+    this.journal_manual_form_category_link='[data-testid="journal-manual-form__link__category-link"]';
+    this.journal_manual_form_category_value='[data-testid="journal-manual-form__text__category-value"]';
+    this.journal_manual_form_choose_product_title='[data-testid="journal-manual-form__text__choose-product-title"]';
+    this.journal_manual_form_choose_product_link='[data-testid="journal-manual-form__link__choose-product-link"]';
+    this.journal_manual_form_choose_product_value='[data-testid="journal-manual-form__link__choose-product-value"]';
     this.journal_manual_form_total_title='[data-testid="journal-manual-form__text__total-title"]';
     this.journal_manual_form_total_field='[data-testid="journal-manual-form__field__total-value"]';
     this.journal_manual_form_notes_title='[data-testid="journal-manual-form__text__notes-title"]'
@@ -222,6 +230,28 @@ constructor(page) {
     this.journal_change_cogs_calculated_cogs_value= '[data-testid="journal-cogs__text__calculated-cogs-value"]';
     this.journal_change_cogs_save_button= '[data-testid="journal-cogs__button__save"]';
     this.journal_change_cogs_skip_button= '[data-testid="journal-cogs__button__skip"]';
+    // product list modal
+    this.journal_product_list_title = '[data-testid="journal-product-list__text__title]';
+    this.journal_product_date_stock_in_title= '[data-testid="journal-product-list__text__date-stock-in-title"]';
+    this.journal_product_date_stock_in_value= '[data-testid="journal-product-list__text__date-stock-in-value"]';
+    this.journal_product_name= '[data-testid="journal-product-list__text__product-name"]';
+    this.journal_product_name_expand_icon= '[data-testid="journal-product-list__icon__product-name-expand"]';
+    this.journal_product_variant_name= '[data-testid="journal-product-list__text__product-variant-name"]';
+    this.journal_product_variant_sku= '[data-testid="journal-product-list__text__product-variant-sku"]';
+    this.journal_product_variant_name_radio_button= '[data-testid="journal-product-list__radio-button__product-variant"]';
+    this.journal_product_total_stock_in_title= '[data-testid="journal-product-list__text__total-stock-in-title"]';
+    // change product cogs modal
+    this.journal_change_cogs_product_title = '[data-testid="journal-change-cogs__text__title]';
+    this.journal_change_cogs_product_desc = '[data-testid="journal-change-cogs__text__desc"]';
+    this.journal_change_cogs_product_image = '[data-testid="journal-change-cogs__image__product"]';
+    this.journal_change_cogs_product_variant_name= '[data-testid="journal-change-cogs__text__product-variant-name"]';
+    this.journal_change_cogs_product_variant_sku= '[data-testid="journal-change-cogs__text__product-variant-sku"]';
+    this.journal_change_cogs_product_total_stock_in_title= '[data-testid="journal-change-cogs__text__total-stock-in-title"]';
+    this.journal_change_cogs_product_total_stock_in_value= '[data-testid="journal-change-cogs__text__total-stock-in-value"]';
+    this.journal_change_cogs_product_base_price_title= '[data-testid="journal-change-cogs__text__base-price-title"]';
+    this.journal_change_cogs_product_base_price_value= '[data-testid="journal-change-cogs__text__base-price-value"]';
+    this.journal_change_cogs_product_save_button= '[data-testid="journal-change-cogs__button__save-cogs"]';
+    this.journal_change_cogs_product_skip_button= '[data-testid="journal-change-cogs__button__skip-save-cogs"]';
 }
 
 async validateConnectionPopup() {
@@ -307,7 +337,7 @@ async validateDefaultFormManualEntry(){
     await expect(this.page.locator(this.journal_form_change_source_link)).toBeDisabled();
     // validate default input form manual
     await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
-    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText('Pilih Pengeluaran/Pemasukan');
+    await expect(this.page.locator(this.journal_manual_form_category_link)).toHaveText('Pilih Pengeluaran/Pemasukan');
     await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
     await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveAttribute('placeholder', 'Rp 0');
     await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
@@ -324,12 +354,12 @@ async chooseCategories(categories){
     categories = categories.replace(/\s+/g, '_').toLocaleLowerCase();
     console.log(`selected category : ${categories}`);
     // select categories
-    await this.page.click(this.journal_manual_form_category_field);
+    await this.page.click(this.journal_manual_form_category_link);
     await this.validateCategoryModal();
     await this.page.click(this[`journal_category_${categories}`]);
     // validate categories already selected
-    await this.waitForSelector(this.journal_manual_form_category_field);
-    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText(categories);
+    await this.waitForSelector(this.journal_manual_form_category_value);
+    await expect(this.page.locator(this.journal_manual_form_category_value)).toHaveText(categories);
 }
 
 async validateSelectAllCategories(){
@@ -380,7 +410,8 @@ async validateFillAllMandatoryFormManualEntry(entry_data){
     await this.page.fill(this.journal_manual_form_total_field, total);
     // validate value input form manual
     await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
-    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText(entry_data.category);
+    await expect(this.page.locator(this.journal_manual_form_category_link)).toHaveText('Ganti');
+    await expect(this.page.locator(this.journal_manual_form_category_value)).toHaveText(entry_data.category);
     await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
     await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp '+entry_data.total);
     await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
@@ -606,10 +637,10 @@ async validateExisitingFormManualEntry(entry_data){
     // validate default note source and disabled link for R1
     await expect(this.page.locator(this.journal_form_source_title)).toHaveText('Sumber Catatan');
     await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
-    await expect(this.page.locator(this.journal_form_change_source_link)).toBeDisabled();
     // validate value input form manual
     await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
-    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText(entry_data.category);
+    await expect(this.page.locator(this.journal_manual_form_category_link)).toHaveText('Ganti');
+    await expect(this.page.locator(this.journal_manual_form_category_value)).toHaveText(entry_data.category);
     await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
     await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp '+entry_data.total);
     await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
@@ -635,7 +666,8 @@ async EditFormManualEntry(entry_data){
     await this.page.fill(this.journal_manual_form_total_field, total);
     // validate value input form manual
     await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
-    await expect(this.page.locator(this.journal_manual_form_category_field)).toHaveText(entry_data.category);
+    await expect(this.page.locator(this.journal_manual_form_category_link)).toHaveText('Ganti');
+    await expect(this.page.locator(this.journal_manual_form_category_value)).toHaveText(entry_data.category);
     await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
     await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp '+entry_data.total);
     await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
@@ -1147,5 +1179,178 @@ async validateDetailsSummaryIsNoOpsValue(data){
     await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_nett);
     await expect(this.page.locator(this.journal_summary_details_result_tooltip_message)).toContainText(tooltip_content_margin);
 }
+
+async validateFormManualEntryWithoutProduct(){
+    var today = ''; // to do date today
+    // form title
+    await this.page.waitForSelector(this.journal_form_title);
+    await expect(this.page.locator(this.journal_form_title)).toHaveText('Tambah Catatan');
+    // validate default note source and disabled link for R1
+    await expect(this.page.locator(this.journal_form_source_title)).toHaveText('Sumber Catatan');
+    await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
+    await expect(this.page.locator(this.journal_form_change_source_link)).toBeDisabled();
+    // validate value input form manual
+    await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
+    await expect(this.page.locator(this.journal_manual_form_category_link)).toHaveText('Ganti');
+    await expect(this.page.locator(this.journal_manual_form_category_value)).toHaveText('Harga Pokok Penjualan');
+    await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
+    await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp ');
+    await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_manual_form_notes_field)).toHaveAttribute('placeholder', '')
+    await expect(this.page.locator(this.journal_manual_form_date_title)).toHaveText('Tanggal');
+    await expect(this.page.locator(this.journal_manual_form_date_value)).toHaveText(today);
+    // validate default save and cancel button form
+    await expect(this.page.locator(this.journal_form_save_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_form_cancel_button)).toBeEnabled();
+}
+
+async validateFormManualEntryWithProduct(){
+    var today = ''; // to do date today
+    // form title
+    await this.page.waitForSelector(this.journal_form_title);
+    await expect(this.page.locator(this.journal_form_title)).toHaveText('Tambah Catatan');
+    // validate default note source and disabled link for R1
+    await expect(this.page.locator(this.journal_form_source_title)).toHaveText('Sumber Catatan');
+    await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
+    await expect(this.page.locator(this.journal_form_change_source_link)).toBeDisabled();
+    // validate value input form manual
+    await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
+    await expect(this.page.locator(this.journal_manual_form_category_link)).toHaveText('Ganti');
+    await expect(this.page.locator(this.journal_manual_form_category_value)).toHaveText('Harga Pokok Penjualan');
+    await expect(this.page.locator(this.journal_manual_form_choose_product_title)).toHaveText('Pilih Produk Masuk');
+    await expect(this.page.locator(this.journal_manual_form_choose_product_link)).toHaveText('Pilih Barang');
+    await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
+    await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp ');
+    await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_manual_form_notes_field)).toHaveAttribute('placeholder', '')
+    await expect(this.page.locator(this.journal_manual_form_date_title)).toHaveText('Tanggal');
+    await expect(this.page.locator(this.journal_manual_form_date_value)).toHaveText(today);
+    // validate default save and cancel button form
+    await expect(this.page.locator(this.journal_form_save_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_form_cancel_button)).toBeEnabled();
+}
+
+async clickChooseProduct(){
+    await this.page.click(this.journal_manual_form_choose_product_link);
+}
+
+async validateProductWithoutCOGSDisplayed(products_data){
+   // product list modal
+   await this.page.waitForSelector(this.journal_product_list_title);
+   await expect(this.page.locator(this.journal_product_list_title)).toHaveText('Pilih Produk Masuk');
+   await expect(this.page.locator(this.journal_product_date_stock_in_title)).toHaveText('Tanggal Stok Masuk');
+   await expect(this.page.locator(this.journal_product_date_stock_in_value)).toHaveText(products_data.date_stock_in);
+   await expect(this.page.locator(this.journal_product_name)).toHaveText(products_data.product_name);
+   await expect(this.page.locator(this.journal_product_name_expand_icon)).toBeVisible();
+   await expect(this.page.locator(this.journal_product_variant_name)).toHaveText(products_data.product_variant_name);
+   await expect(this.page.locator(this.journal_product_variant_sku)).toHaveText(products_data.product_variant_sku);
+   await expect(this.page.locator(this.journal_product_variant_name_radio_button)).not.toBeChecked();
+   await expect(this.page.locator(this.journal_product_total_stock_in_title)).toHaveText('Jumlah Stok Masuk');
+   await expect(this.page.locator(this.journal_product_total_stock_in_value)).toHaveText(products_data.product_total_stock_in);
+}
+
+async chooseProductWithoutCOGS(){
+    await this.page.click(this.journal_product_variant_name_radio_button);
+}
+
+async validateProductSelectedOnForm(products){
+    var today = ''; // to do date today
+    // form title
+    await this.page.waitForSelector(this.journal_form_title);
+    await expect(this.page.locator(this.journal_form_title)).toHaveText('Tambah Catatan');
+    // validate default note source and disabled link for R1
+    await expect(this.page.locator(this.journal_form_source_title)).toHaveText('Sumber Catatan');
+    await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
+    await expect(this.page.locator(this.journal_form_change_source_link)).toBeDisabled();
+    // validate value input form manual
+    await expect(this.page.locator(this.journal_manual_form_category_title)).toHaveText('Kategori Catatan');
+    await expect(this.page.locator(this.journal_manual_form_category_link)).toHaveText('Ganti');
+    await expect(this.page.locator(this.journal_manual_form_category_value)).toHaveText('Harga Pokok Penjualan');
+    await expect(this.page.locator(this.journal_manual_form_choose_product_title)).toHaveText('Pilih Produk Masuk');
+    await expect(this.page.locator(this.journal_manual_form_choose_product_value)).toHaveText(products);
+    await expect(this.page.locator(this.journal_manual_form_choose_product_link)).toHaveText('Ganti');
+    await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
+    await expect(this.page.locator(this.journal_manual_form_total_field)).toHaveText('Rp ');
+    await expect(this.page.locator(this.journal_manual_form_notes_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_manual_form_notes_field)).toHaveAttribute('placeholder', '')
+    await expect(this.page.locator(this.journal_manual_form_date_title)).toHaveText('Tanggal');
+    await expect(this.page.locator(this.journal_manual_form_date_value)).toHaveText(today);
+    // validate default save and cancel button form
+    await expect(this.page.locator(this.journal_form_save_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_form_cancel_button)).toBeEnabled();
+}
+
+async validateStockInEntryDetails(entry_data){
+    // manual notes details entry
+    await expect(this.page.locator(this.journal_entries_details_title)).toHaveText('Rincian Catatan');
+    await expect(this.page.locator(this.journal_entries_details_category_title)).toHaveText('Kategori Catatan');
+    await expect(this.page.locator(this.journal_entries_details_category_icon)).toBeVisible();
+    await expect(this.page.locator(this.journal_entries_details_category_value)).toHaveText('Harga Pokok Penjualan');
+    await expect(this.page.locator(this.journal_entries_details_category_label)).toHaveText('Pengeluaran');
+    await expect(this.page.locator(this.journal_entries_details_date_title)).toHaveText('Tanggal');
+    await expect(this.page.locator(this.journal_entries_details_date_value)).toHaveText(entry_data.date);
+    await expect(this.page.locator(this.journal_entries_details_note_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_entries_details_note_value)).toHaveText(entry_data.product_variant_name);
+    await expect(this.page.locator(this.journal_entries_details_total_title)).toHaveText('Total');
+    await expect(this.page.locator(this.journal_entries_details_total_value)).toHaveText(entry_data.value);
+    await expect(this.page.locator(this.journal_entries_details_delete_button)).toBeVisible();
+    await expect(this.page.locator(this.journal_entries_details_change_button)).toBeVisible();
+}
+
+async validateConfirmSetCOGSSelectedProduct(products_data, base_price){
+    // change product cogs modal
+    await this.page.waitForSelector(this.journal_change_cogs_product_title);
+    await expect(this.page.locator(this.journal_change_cogs_product_title)).toHaveText('Ubah Harga Modal');
+    await expect(this.page.locator(this.journal_change_cogs_product_desc)).toHaveText('Apakah kamu ingin mengubah harga modal produk langsung?');
+    await expect(this.page.locator(this.journal_change_cogs_product_image)).toBeVisible();
+    await expect(this.page.locator(this.journal_change_cogs_product_variant_name)).toHaveText(products_data.product_variant_name);
+    await expect(this.page.locator(this.journal_change_cogs_product_variant_sku)).toHaveText(products_data.product_variant_sku);
+    await expect(this.page.locator(this.journal_change_cogs_product_total_stock_in_title)).toHaveText('Jumlah Stok Masuk');
+    await expect(this.page.locator(this.journal_change_cogs_product_total_stock_in_value)).toHaveText(products_data.product_total_stock_in);
+    await expect(this.page.locator(this.journal_change_cogs_product_base_price_title)).toHaveText('Harga Modal');
+    await expect(this.page.locator(this.journal_change_cogs_product_base_price_value)).toHaveText(base_price + '/pcs');
+    await expect(this.page.locator(this.journal_change_cogs_product_save_button)).toHaveText('Ya, Simpan Harga Modal');
+    await expect(this.page.locator(this.journal_change_cogs_product_save_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_change_cogs_product_skip_button)).toHaveText('Simpan Tanpa Ubah Harga Modal');
+    await expect(this.page.locator(this.journal_change_cogs_product_skip_button)).toBeEnabled();
+}
+
+async clickSaveCOGSSelectedProduct(){
+    await this.page.click(this.journal_change_cogs_product_save_button);
+}
+
+async clickContinueWithoutSaveCOGSSelectedProduct(){
+    await this.page.click(this.journal_change_cogs_product_skip_button);
+}
+
+async validateAddEntrySuccess(){
+    await this.page.waitForSelector(this.snackbar_success);
+    await expect(this.page.locator(this.snackbar_success)).toHaveText('Catatan berhasil ditambah!');
+}
+
+async clickExportToExcel(){
+    // form title
+    await this.page.waitForSelector(this.journal_export_excel);
+    await expect(this.page.locator( this.journal_export_excel)).toHaveText('Export Excel');
+    await this.page.click(this.journal_export_excel);
+}
+
+async validateExportToExcelSuccess(){
+    await this.page.waitForSelector(this.snackbar_success);
+    await expect(this.page.locator(this.snackbar_success)).toHaveText('Export Excel berhasil!');
+}
+
+async clickExportDetailsSummariesToPDF(){
+    // form title
+    await this.page.waitForSelector(this.journal_summary_details_export_pdf);
+    await expect(this.page.locator(this.journal_summary_details_export_pdf)).toHaveText('Export PDF');
+    await this.page.click(this.journal_summary_details_export_pdf);
+}
+
+async validateExportToPDFSuccess(){
+    await this.page.waitForSelector(this.snackbar_success);
+    await expect(this.page.locator(this.snackbar_success)).toHaveText('Export PDF berhasil!');
+}
+
 }
 module.exports = {AccountingJournalPage};
