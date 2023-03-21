@@ -75,7 +75,7 @@ constructor(page) {
     this.product_list_latest_stock_out_date = '[data-testid="inventory-product-list__text__latest-stock-out-date"]';
     this.product_list_product_action_button = '[data-testid="inventory-product-list__button__action"]';
     // product action button dropdown menu
-    this.product_list_action_stock_movement = '[data-testid="inventory-product-list__button__stock-movement"]';
+    this.product_list_action_stock_movement = '[data-testid="inventory-product-list__button__action-stock-movement"]';
     this.product_list_action_stock_mapping = '[data-testid="inventory-product-list__button__action-stock-mapping"]';
     // product list variant level
     this.product_list_no_product_title = '[data-testid="inventory-product-list__text__no-product-title"]';
@@ -279,6 +279,16 @@ async stockAllocationChanngeSuccess(){
 
 async seeProblemStockMappingButton() {
     await this.page.log(this.error_stock_snackbar_stock_mapping_button).click({timeout:10000});
+}
+
+async accessSpecificStockMovement(product1){
+    product1.product_name = await this.page.textContent(this.product_list_product_name+">>nth=0");
+    product1.product_sku = await this.page.textContent(this.product_list_product_sku+">>nth=0");
+    await this.page.click(this.product_list_product_action_button);
+    await this.page.locator(this.product_list_action_stock_movement).first().waitFor();
+    await expect(this.page.locator(this.product_list_action_stock_movement)).toBeVisible();
+    await expect(this.page.locator(this.product_list_action_stock_mapping)).toBeVisible();
+    await this.page.click(this.product_list_action_stock_movement);
 }
 
 }

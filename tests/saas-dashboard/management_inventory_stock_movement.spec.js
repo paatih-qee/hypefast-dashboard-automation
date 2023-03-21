@@ -20,10 +20,8 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
 });
 
-test('Verified user click stock movement all( tags: @melaka-product-list )', async ({page})=>
+test('Verified user click stock movement all and filter( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {
-    const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
-
     // saas-2126 // saas-434
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -37,17 +35,18 @@ test('Verified user click stock movement all( tags: @melaka-product-list )', asy
     await managementInventoryProductListPage.productListClickPergerakanStock();
     await managementInventoryStockMovementPage.stockMovementPageStaticText();
     // validate stock in card
-    await managementInventoryStockMovementPage.validateStockInFilter(product);
+    await managementInventoryStockMovementPage.validateStaticStockInFilter();
     // validate stock out card
-    await managementInventoryStockMovementPage.validateStockOutFilter(product);
+    await managementInventoryStockMovementPage.validateStaticStockOutFilter();
     // validate popup import data and search
 });
 
-test('Verified user see stock movement specific product( tags: @melaka-product-list )', async ({page})=>
+test('Verified user see stock movement specific product // Defect SAAS-3867 & SAAS-3868( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {
-    const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
+    const product1 = {product_name:'', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
+    const movement = {total_product:''}
 
-    // saas-2126 saas-2083
+    // saas-2126 saas-2083 saas-2816
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -57,14 +56,14 @@ test('Verified user see stock movement specific product( tags: @melaka-product-l
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to stock movement page
-    // search the product 
-    // validate the card
+    await managementInventoryProductListPage.accessSpecificStockMovement(product1);
+    // access to stock movement stock out and validate the card more than 5 product
+    await managementInventoryStockMovementPage.validateFiveProductStockOut(product1,movement);
 });
 
-test('Validate stock movement for stock out barang rusak atau hilang( tags: @melaka-product-list )', async ({page})=>
+test('Validate stock movement for stock out barang rusak atau hilang //defect saas-3786( tags: @stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {
-    const product1 = {product_name:'', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',total_stock_out:'2',cost_price:'111',total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-2126 // saas-2083
     // Go to login page from landing page
@@ -78,18 +77,20 @@ test('Validate stock movement for stock out barang rusak atau hilang( tags: @mel
     // access to stock out page
     await managementInventoryProductListPage.accessNewStockMovementStockOut();
     // validate add stock out using category barang hilang atau rusak
-    await managementInventoryStockOutPage.stockOutRusakDanHilang(product1,product2);
-    // access to stock movement
-    await managementInventoryProductListPage.productListClickPergerakanStock();
-    // validate on stock movement
-    await managementInventoryStockMovementPage.validateStockOutProductDamageAndLost();
+    await managementInventoryStockOutPage.stockOutWithCostPriceRusakDanHilang(product1);
+    // access stock movement 
+    await managementInventoryStockMovementPage.validateStockOutProductDamageAndLost(product1);
+    // access to stock movement detail
+    await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
+    // validate stock out movement detail
+    //await managementInventoryProductListPage.productListClickPergerakanStock(); // movement details not done yet
 });
 
-test('Validate stock movement for stock in pembelian product with variant( tags: @melaka-product-list )', async ({page})=>
+test('Validate stock movement for stock in pembelian product with variant( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {
-    const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
-    const product_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    const product_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product = {product_name:'Auto basic stock variant 01', product_sku:'', product_available_stock:'',product_cost_price:'',product_total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_in:'2',variant_cost_price:'121', variant_total_cost_price:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_in:'2',variant_cost_price:'121', variant_total_cost_price:''}
 
     // saas-2126 // saas-2083
     // Go to login page from landing page
@@ -103,21 +104,19 @@ test('Validate stock movement for stock in pembelian product with variant( tags:
     // access to stock in page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input for shopee product with variant 
-    await managementInventoryStockInPage.stockInProductWithVariantShopee(product)
-    // click lihat pemetaan stock
-    await managementInventoryProductListPage.productListClickPergerakanStock();
+    await managementInventoryStockInPage.stockInWithCostProductWithVariant(product, product_variant1, product_variant2);
     // validate stock in pembelian variant in stock movement page
-    await managementInventoryStockMovementPage.validateStockInPembelianWithVariant();
+    await managementInventoryStockMovementPage.validateStockInPembelianWithVariant(product, product_variant1, product_variant2);
     // validate click lihat detail
     await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
-    // validate lihat detail
+    // validate detail stock in
 });
 
-test('Validate stock movement for stock out barang rusak atau hilang product with variant( tags: @melaka-product-list )', async ({page})=>
+test('Validate stock movement for stock out barang rusak atau hilang product with variant( tags: @stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {
-    const product = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
-    const product_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    const product_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product = {product_name:'Auto basic stock variant 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_out:'2',variant_cost_price:'111', variant_total_cost_price:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_out:'2',variant_cost_price:'111', variant_total_cost_price:''}
 
     // saas-2126 // saas-2083
     // Go to login page from landing page
@@ -131,9 +130,9 @@ test('Validate stock movement for stock out barang rusak atau hilang product wit
     // access to stock out page
     await managementInventoryProductListPage.accessNewStockMovementStockOut();
     // access to stock movement page
-    await managementInventoryStockOutPage.stockOutProductWithVariant();
-    // validate stock in pembelian variant in stock movement page
-    await managementInventoryStockMovementPage.validateStockOutDamageLostWithVariant();
+    await managementInventoryStockOutPage.stockOutWithCostProductWithVariant(product, product_variant1, product_variant2);
+    // validate stock in pembelian variant out stock movement page
+    await managementInventoryStockMovementPage.validateStockOutDamageLostWithVariant(product, product_variant1, product_variant2);
     // validate click lihat detail
     await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
     // validate lihat detail

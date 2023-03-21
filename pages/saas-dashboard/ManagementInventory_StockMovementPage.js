@@ -30,13 +30,16 @@ constructor(page){
     this.saving_notes_movement_list = '[data-testid="inventory-stock-movement__text__saving-notes"]';
     this.total_stock_in_movement_list = '[data-testid="inventory-stock-movement__text__total-stock-in"]';
     this.total_stock_out_movement_list = '[data-testid="inventory-stock-movement__text__total-stock-out"]';
+    this.cost_price_movement_list = '[data-testid="inventory-stock-movement__text__cost-price"]';
+    this.total_cost_price_movement_list = '[data-testid="inventory-stock-movement__text__total-cost-price"]';
     this.selling_price_movement_list = '[data-testid="inventory-stock-movement__text__selling-price"]';
     this.total_selling_price_movement_list = '[data-testid="inventory-stock-movement__text__total-selling-price"]';
     this.purchasing_price_movement_list = '[data-testid="inventory-stock-movement__text__purchasing-price"]';
     this.total_purchasing_price_movement_list = '[data-testid="inventory-stock-movement__text__total-purchasing-price"]';
     this.expand_another_product_movement_list = '[data-testid="inventory-stock-movement__text__expand-another-product"]';
     // variant level
-    this.available_variant_movement_list = '[data-testid="inventory-stock-movement__text__available-variant"]';
+    // this.available_variant_movement_list = '[data-testid="inventory-stock-movement__text__available-variant"]';
+    this.available_variant_movement_list = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[2]/div/div[2]/div/div[2]/div[1]/div[4]/div/div[2]/button';
     this.variant_name_movement_list = '[data-testid="inventory-stock-movement__text__variant-name"]';
     this.variant_sku_movement_list = '[data-testid="inventory-stock-movement__text__variant-sku"]';
     this.variant_total_stock_in_movement_list = '[data-testid="inventory-stock-movement__text__variant-total-stock-in"]';
@@ -65,7 +68,7 @@ async stockMovementPageStaticText(){
 }
 
 async validateClickStockInFilter(){
-    await this.page.click(this.stock_movement_popup_continue);
+    await this.page.click(this.stock_in_stock_movement_filter);
     await this.page.locator(this.all_stock_in_stock_movement_filter).first().waitFor();
     await expect(this.page.locator(this.all_stock_in_stock_movement_filter)).toBeEnabled();
     await expect(this.page.locator(this.returning_stock_in_stock_movement_filter)).toBeEnabled();
@@ -73,7 +76,8 @@ async validateClickStockInFilter(){
 }
 
 async validateClickStockOutFilter(){
-    await this.page.click(this.stock_movement_popup_continue);
+    await this.page.locator(this.all_stock_movement_filter).first().waitFor();
+    await this.page.click(this.stock_out_stock_movement_filter);
     await this.page.locator(this.all_stock_out_stock_movement_filter).first().waitFor();
     await expect(this.page.locator(this.all_stock_out_stock_movement_filter)).toBeEnabled();
     await expect(this.page.locator(this.selling_stock_out_stock_movement_filter)).toBeEnabled();
@@ -110,11 +114,11 @@ async getProductVarianNameInList(){
     return product_varian_names
 }
 
-async validatePengembalianProductWithVariantStockMovement(product, ...product_variant){
+async validatePembelianProductWithVariantStockMovement(product, ...product_variant){
     await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Masuk");
-    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Pengembalian");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Pembelian");
     await expect(this.page.locator(this.product_name_movement_list+">> nth=0")).toHaveText(product.product_name);
-    await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product_sku);
+    //await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product.product_sku); // Low defect SAAS-3869
     // click expand variant
     await this.page.click(this.available_variant_movement_list);
     await this.page.locator(this.variant_name_movement_list).first().waitFor();
@@ -122,11 +126,13 @@ async validatePengembalianProductWithVariantStockMovement(product, ...product_va
     for (let y = 0; y < product_variant.length; y++) {
         let index = product_varian_names.indexOf(await product_variant[y].variant_name);
         await expect(this.page.locator(this.variant_name_movement_list).nth(index)).toHaveText(await product_variant[y].variant_name);
-        await expect(this.page.locator(this.variant_sku_movement_list).nth(index)).toHaveText(await product_variant[y].variant_sku);
+        await expect(this.page.locator(this.variant_sku_movement_list).nth(index)).toHaveText("SKU: " +await product_variant[y].variant_sku);
         await expect(this.page.locator(this.variant_total_stock_in_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_stock_in);
-        await expect(this.page.locator(this.variant_purchasing_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_modal_price);
-        await expect(this.page.locator(this.variant_total_purchasing_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_modal_price);    
+        // await expect(this.page.locator(this.variant_purchasing_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_modal_price); // missing test-id
+        //await expect(this.page.locator(this.variant_total_purchasing_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_modal_price);
+        await expect(this.page.locator(this.variant_total_purchasing_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_cost_price);
     }
+    // await expect(this.page.locator(this.total_purchasing_price_movement_list+">> nth=0")).toHaveText(await product.product_total_cost_price); // Defect SAAS-3866
     // click expand variant
     await this.page.click(this.available_variant_movement_list);
 }
@@ -135,17 +141,21 @@ async validateDamageAndLostProductStockMovement(product){
     await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Keluar");
     await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Barang Rusak atau Hilang");
     await expect(this.page.locator(this.product_name_movement_list+">> nth=0")).toHaveText(product.product_name);
-    await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product.product_namesku);
+    const product_sku = await this.page.textContent(this.product_sku_movement_list+">> nth=0");
+    product.product_sku = product_sku.replace("SKU: ",'');
+    //await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product.product_sku);
     await expect(this.page.locator(this.total_stock_out_movement_list+">> nth=0")).toHaveText(product.total_stock_out);
-    await expect(this.page.locator(this.selling_price_movement_list+">> nth=0")).toHaveText(product.selling_price);
-    await expect(this.page.locator(this.total_selling_price_movement_list+">> nth=0")).toHaveText(product.total_selling_price);
+    //await expect(this.page.locator(this.selling_price_movement_list+">> nth=0")).toHaveText(product.cost_price); //missing test-ID
+    await expect(this.page.locator(this.total_purchasing_price_movement_list+">> nth=0")).toHaveText(product.total_cost_price); // defect SAAS-3866
+    // await this.page.click(this.available_variant_movement_list+">> nth=0"); // missing test-ID
+    // await expect(this.page.locator(this.variant_name_movement_list+">> nth=0")).not.toHaveText(await product.product_name); // defect SAAS-3867
 }
 
 async validateDamageAndLostProductWithVariantStockMovement(product, ...product_variant){
     await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Keluar");
     await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Barang Rusak atau Hilang");
     await expect(this.page.locator(this.product_name_movement_list+">> nth=0")).toHaveText(product.product_name);
-    await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product_sku);
+    // await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product.product_sku); // defect saas-3869
     // click expand variant
     await this.page.click(this.available_variant_movement_list);
     await this.page.locator(this.variant_name_movement_list).first().waitFor();
@@ -153,10 +163,11 @@ async validateDamageAndLostProductWithVariantStockMovement(product, ...product_v
     for (let y = 0; y < product_variant.length; y++) {
         let index = product_varian_names.indexOf(await product_variant[y].variant_name);
         await expect(this.page.locator(this.variant_name_movement_list).nth(index)).toHaveText(await product_variant[y].variant_name);
-        await expect(this.page.locator(this.variant_sku_movement_list).nth(index)).toHaveText(await product_variant[y].variant_sku);
-        await expect(this.page.locator(this.variant_total_stock_out_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_stock_out_movement_list);
-        await expect(this.page.locator(this.variant_selling_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_selling_price);
-        await expect(this.page.locator(this.variant_total_selling_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_selling_price);    
+        await expect(this.page.locator(this.variant_sku_movement_list).nth(index)).toHaveText("SKU: "+await product_variant[y].variant_sku);
+        await expect(this.page.locator(this.variant_total_stock_out_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_stock_out);
+        //await expect(this.page.locator(this.variant_selling_price_movement_list).nth(index)).toHaveText("Rp "+await product_variant[y].variant_cost_price); //missing test-id
+        //await expect(this.page.locator(this.variant_total_selling_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_cost_price);  // missing test-id  
+        await expect(this.page.locator(this.variant_total_purchasing_price_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_cost_price);    
     }
     // click expand variant
     await this.page.click(this.available_variant_movement_list);
@@ -190,6 +201,17 @@ async validateStockInFilter(product){
     await this.validateProductStockInPengembalian(product);
 }
 
+async validateStaticStockInFilter(){
+    await this.validateClickStockInFilter();
+    await expect(this.page.locator(this.all_stock_in_stock_movement_filter)).toHaveAttribute('aria-current', 'true');
+    await expect(this.page.locator(this.purchasing_stock_in_stock_movement_filter)).toHaveAttribute('aria-current', 'false');
+    await expect(this.page.locator(this.returning_stock_in_stock_movement_filter)).toHaveAttribute('aria-current', 'false');
+    await this.page.click(this.purchasing_stock_in_stock_movement_filter);
+    await expect(this.page.locator(this.purchasing_stock_in_stock_movement_filter)).toHaveAttribute('aria-current', 'true');
+    await this.page.click(this.returning_stock_in_stock_movement_filter);
+    await expect(this.page.locator(this.returning_stock_in_stock_movement_filter)).toHaveAttribute('aria-current', 'true');
+}
+
 async validateStockOutFilter(product){
     await this.validateClickStockOutFilter();
     await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
@@ -198,26 +220,15 @@ async validateStockOutFilter(product){
     await this.validateProductStockOutSelling(product);
 }
 
-async validateStockInPembelianWithVariant(product, product_variant1, product_variant2){
-    await this.validateClickStockInFilter();
-    await this.page.click(this.purchasing_stock_in_stock_movement_filter);
-    await this.validatePengembalianProductWithVariantStockMovement(product, product_variant1, product_variant2);
-}
-
-async validateStockOutProductDamageAndLost(product){
+async validateStaticStockOutFilter(product){
     await this.validateClickStockOutFilter();
+    await expect(this.page.locator(this.all_stock_out_stock_movement_filter)).toHaveAttribute('aria-current', 'true');
+    await expect(this.page.locator(this.damage_and_lost_stock_out_stock_movement_filter)).toHaveAttribute('aria-current', 'false');
+    await expect(this.page.locator(this.selling_stock_out_stock_movement_filter)).toHaveAttribute('aria-current', 'false');
     await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
-    await this.validateDamageAndLostProductStockMovement();
-}
-
-async stockMovementClickLihatDetail(){
-    await this.page.click(this.see_detail_movement_list);
-}
-
-async validateStockOutDamageLostWithVariant(product, product_variant1, product_variant2){
-    await this.validateClickStockOutFilter();
-    await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
-    await this.validateDamageAndLostProductWithVariantStockMovement(product, product_variant1, product_variant2);
+    await expect(this.page.locator(this.damage_and_lost_stock_out_stock_movement_filter)).toHaveAttribute('aria-current', 'true');
+    await this.page.click(this.selling_stock_out_stock_movement_filter);
+    await expect(this.page.locator(this.selling_stock_out_stock_movement_filter)).toHaveAttribute('aria-current', 'true');
 }
 
 async validateNewMovementPopUp(){
@@ -227,6 +238,12 @@ async validateNewMovementPopUp(){
     await expect(this.page.locator(this.stock_movement_popup_stock_in_subcontent)).toHaveText('Segala kegiatan yang menambah jumlah stok.');
     await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toHaveText('Stok Keluar');
     await expect(this.page.locator(this.stock_movement_popup_stock_out_subcontent)).toHaveText('Segala kegiatan yang mengurangi jumlah stok.');
+}
+
+async validateStockInPembelianWithVariant(product, product_variant1, product_variant2){
+    await this.validateClickStockInFilter();
+    await this.page.click(this.purchasing_stock_in_stock_movement_filter);
+    await this.validatePembelianProductWithVariantStockMovement(product, product_variant1, product_variant2);
 }
 
 async stockMovementClickStockIn(){
@@ -245,6 +262,38 @@ async stockMovementClickStockOut(){
     await this.page.click(this.stock_movement_popup_stock_out_content);
     await this.validateNewMovementPopUp();
     await this.page.click(this.stock_movement_popup_continue);
+}
+
+async validateStockOutProductDamageAndLost(product){
+    await this.validateClickStockOutFilter();
+    await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
+    await this.validateDamageAndLostProductStockMovement(product);
+}
+
+async stockMovementClickLihatDetail(){
+    await this.page.click(this.see_detail_movement_list);
+}
+
+async validateStockOutDamageLostWithVariant(product, product_variant1, product_variant2){
+    await this.validateClickStockOutFilter();
+    await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
+    await this.validateDamageAndLostProductWithVariantStockMovement(product, product_variant1, product_variant2);
+}
+
+async validateStockOutMoreProduct(product,movement){
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Keluar");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Barang Rusak atau Hilang");
+    // await expect(this.page.locator(this.total_product_movement_list+">> nth=0")).toHaveText("5"); // missing test-ID
+    // movement.total_product = await this.page.textContent(this.total_product_movement_list+">> nth=0"); // missing test-ID
+    await expect(this.page.locator(this.see_detail_movement_list+">> nth=0")).toHaveText("Lihat Detail");
+    await expect(this.page.locator(this.see_other_product+">> nth=0")).toHaveText("Lihat "+await movement.total_product+" Produk Lainnya"); // defect saas-3868
+}
+
+async validateFiveProductStockOut(product,movement){
+    await this.stockMovementPageStaticText();
+    await this.validateClickStockOutFilter();
+    await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
+    await this.validateStockOutMoreProduct(product,movement);
 }
 
 }

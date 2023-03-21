@@ -18,6 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockInPage = saasDashboard.getManagementInventoryStockInPage();
     managementInventoryStockOutPage = saasDashboard.getManagementInventoryStockOutPage();
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
+    managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
 });
 
 test('Verified user fill stock in form for pengembalian( tags: @melaka-product-list )', async ({page})=>
@@ -39,9 +40,9 @@ test('Verified user fill stock in form for pengembalian( tags: @melaka-product-l
     await managementInventoryStockInPage.validateStockInAfterSelectPengembalian(order_data);
 });
 
-test('Verified User fill stock out form for Barang Rusak atau Hilang( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Verified User fill stock out form for Barang Rusak atau Hilang( tags: @stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {   
-    // saas-221 // saas-3162
+    // saas-221 // saas-3162 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -51,14 +52,14 @@ test('Verified User fill stock out form for Barang Rusak atau Hilang( tags:@stoc
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to stock out page
-    //await managementInventoryProductListPage.accessNewStockMovementStockOut();
+    ////await managementInventoryProductListPage.accessNewStockMovementStockOut();
     await managementInventoryProductListPage.accessStockMovement();
     await managementInventoryStockMovementPage.stockMovementClickStockOut();
     // select category
     await managementInventoryStockOutPage.stockOutCategorySelectBarangRusak();
 });
 
-test('Verified user add stock out( tags:@adjust-stock-out @melaka-product-list )', async ({page})=>
+test('Verified user add stock out( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -78,8 +79,10 @@ test('Verified user add stock out( tags:@adjust-stock-out @melaka-product-list )
     await managementInventoryStockOutPage.stockOutRusakDanHilang(product1,product2);
 });
 
-test('Validate product summary nilai inventori is decrased if there are stock movement (stock out)( tags: @melaka-product-list )', async ({page})=>
+test('Validate stock movement detail if there are stock movement //Defect SAAS-3866 (stock out)( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {
+    const product1 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',total_stock_out:'2',cost_price:'111',total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    
     // saas-227
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -93,17 +96,17 @@ test('Validate product summary nilai inventori is decrased if there are stock mo
     // access to stock out page
     await managementInventoryProductListPage.accessNewStockMovementStockOut();
     // validate add stock out using category barang hilang atau rusak
-    await managementInventoryStockOutPage.stockOutRusakDanHilang(product1,product2);
-    // access to daftar product page
-    await homePage.goToProductListSubmenu();
+    await managementInventoryStockOutPage.stockOutWithCostPriceRusakDanHilang(product1);
+    // access stock movement 
+    await managementInventoryStockMovementPage.validateStockOutProductDamageAndLost(product1);
     // validate summary
 });
 
-test('Validate user add and remove product for stock out( tags: @melaka-product-list )', async ({page})=>
+test('Validate user add and remove product for stock out( tags: @stock-out-done-adjust @melaka-product-list @paralel)', async ({page})=>
 {
-    const product1 = {product_name:'', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const new_product = {product_name:'', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const new_product = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-221
     // Go to login page from landing page
@@ -122,8 +125,14 @@ test('Validate user add and remove product for stock out( tags: @melaka-product-
     await managementInventoryStockOutPage.stockOutAddAndRemoveProductFromPopup(new_product, product1, product2);
 });
 
-test('Validate stock out using product with variant( tags: @melaka-product-list )', async ({page})=>
+test('Validate stock out using product with variant( tags:@stock-out-done-adjust @melaka-product-list @serial )', async ({page})=>
 {
+    const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant3 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'20000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant4 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'15000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+
     // saas-221
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -136,11 +145,14 @@ test('Validate stock out using product with variant( tags: @melaka-product-list 
     // access to stock out page
     await managementInventoryProductListPage.accessNewStockMovementStockOut();
     // access to stock out product with variant
-    await managementInventoryStockOutPage.stockOutProductWithVariant();
+    await managementInventoryStockOutPage.stockOutProductWithVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
 
-test('Validate Stock out using bulk update( tags: @melaka-product-list )', async ({page})=>
+test('Validate Stock out using bulk update( tags: @stock-out-done-adjust @melaka-product-list @paralel)', async ({page})=>
 {
+    const product1 = {product_name:'Auto basic stock 01',product_stock_out_stock:'2', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto basic stock 02',product_stock_out_stock:'2', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
     // saas-221
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -153,17 +165,18 @@ test('Validate Stock out using bulk update( tags: @melaka-product-list )', async
     // access to stock out page
     await managementInventoryProductListPage.accessNewStockMovementStockOut();
     // add the product
+    await managementInventoryStockOutPage.stockOutCategorySelectBarangRusak();
     await managementInventoryStockOutPage.selectAndAddProductFromPopup(product1, product2);
     // change product stock using bulk update and validate
     await managementInventoryStockOutPage.validateProductStockBulkUpdate(product1, product2);
 });
 
-test('Validate Stock out using single update( tags: @melaka-product-list )', async ({page})=>
+test('Validate Stock out using single update( tags:@stock-out-done-adjust @melaka-product-list @paralel)', async ({page})=>
 {
-    const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
-    // saas-221 // saas-3162 // saas-3164
+    // saas-221 // saas-3162 // saas-3164 // saas-3162 // saas-3164
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -184,7 +197,7 @@ test('Validate Stock out using single update( tags: @melaka-product-list )', asy
     await managementInventoryStockOutPage.validateProductAddedToProductList(product1,product2);
 });
 
-test('Verified User click pilih semua and reset button stock out ( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User click pilih semua and reset button stock out ( tags:@stock-out-done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -209,7 +222,7 @@ test('Verified User click pilih semua and reset button stock out ( tags: @melaka
     
 });
 
-test('Verified User bulk remove product for stock out( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User bulk remove product for stock out( tags:@stock-out-done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
