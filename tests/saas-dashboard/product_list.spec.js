@@ -51,9 +51,9 @@ test('Search and view detail on product shopee only with variant ( tags: @melaka
 test('Search and view detail on product tiktok only with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Auto Grouped With Variant', sku:'', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Iphone Case With Varian Good Condition Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 3.000', min_order:'0', stock:'196', total_variant:'2', wholesale_price:[]};
+    const product = {name:'Auto Grouped With Variant', sku:'', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Iphone Case With Varian Good Condition Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 3.000', min_order:'0', stock:'193', total_variant:'2', wholesale_price:[]};
     const variant1 = {name:'Black', sku:'OTOTEST04A', stock:'97', price:'Rp3.000'};
-    const variant2 = {name:'Red', sku:'OTOTEST04B', stock:'99', price:'Rp3.000'};
+    const variant2 = {name:'Red', sku:'OTOTEST04B', stock:'96', price:'Rp3.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
