@@ -255,6 +255,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-discount-shopee-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Discount Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-regression-discount-shopee-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &saas-nightly-desktop-register-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Register Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -916,6 +927,7 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *saas-nightly-desktop-discount-single-worker
+        - step: *saas-nightly-desktop-discount-shopee-single-worker
     melaka-nightly-test-automation-test-mobile-non-promotion:
       - step: *install-dependencies
       - parallel:
