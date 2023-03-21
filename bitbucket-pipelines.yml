@@ -387,6 +387,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-accounting-journal-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Mission Onboarding Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-regression-accjur-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -617,6 +628,17 @@ steps:
         - node
       script:
         - npx playwright test -g @melaka-mobile-smoke-test-parallel --retries=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
+      name: 'Mobile E2E Test Melaka Dashboard - Smoke Test Accounting Journal Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test -g @melaka-smoke-test-accjur-parallel --retries=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -907,6 +929,7 @@ pipelines:
         - step: *saas-nightly-mobile-phone-main-dashboard-multi-worker
         - step: *saas-nightly-mobile-phone-customer-demographics-multi-worker
         - step: *saas-nightly-mobile-phone-inventory-multi-worker
+        - step: *saas-nightly-desktop-accounting-journal-multi-worker
     melaka-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -920,6 +943,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:

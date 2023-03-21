@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas');
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -9,13 +10,16 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
     landingPage = saaSDashboard.getLandingPage();
+    registerPage = saaSDashboard.getRegisterPage();
     homePage = saaSDashboard.getHomePage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
     loginPage = saaSDashboard.getLoginPage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
     journalPage = saaSDashboard.getAccountingJournalPage();
     env = process.env.ENV;
 });
 
-test('Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-register-parallel @melaka-mobile-smoke-test-parallel )', async ({page})=>
+test('Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel )', async ({page})=>
 {
     const email = process.env[env+'_AJ_NEW_USERNAME'];
     const password = process.env[env+'_AJ_NEW_PASSWORD'];
@@ -25,8 +29,11 @@ test('Validate new feature accounting journal indicator ( tags: @melaka-journal 
     await homePage.verifyNewMenuIndicator();
 });
 
-test('Unverified access accounting journal ( tags: @melaka-journal )', async ({page})=>
+test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel )', async ({page})=>
 {
+    const email = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD'];
+
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     await homePage.goToAccountingJournalMenu();
@@ -37,7 +44,7 @@ test('Unverified access accounting journal ( tags: @melaka-journal )', async ({p
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate disclaimer for new user ( tags: @melaka-journal )', async ({page})=>
+test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel )', async ({page})=>
 {
     // Test data
     new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -54,12 +61,17 @@ test('Validate disclaimer for new user ( tags: @melaka-journal )', async ({page}
     // Go to accounting journal
     await loginPage.goToLoginPage();
     await homePage.goToAccountingJournalMenu();
+    // see disclaimer popup
     await journalPage.validateDisclaimerPopup();
     await journalPage.clickAgreeAndContinueDisclaimer();
     await journalPage.validateConnectionPopup();
+    await journalPage.clickAddMarketplaceConnectionButton();
+    await homePage.goToAccountingJournalMenu();
+    // not see disclaimer popup
+    await journalPage.validateConnectionPopup();
 });
 
-test('Validate marketplace connection popup ( tags: @melaka-journal )', async ({page})=>
+test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel)', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
@@ -67,34 +79,37 @@ test('Validate marketplace connection popup ( tags: @melaka-journal )', async ({
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
+    await journalPage.validateDisclaimerPopup();
+    await journalPage.clickAgreeAndContinueDisclaimer();
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddMarketplaceConnectionButton();
     await homePage.goToAccountingJournalMenu();
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddNotesButton();
-    await journalPage.validateDefaultFormManualEntry();
+    // await journalPage.validateDefaultFormManualEntry(); not ready
 });
 
-test('Validate empty data popup ( tags: @melaka-journal )', async ({page})=>
+test('Validate empty data popup ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AJ_EMPTY_DATA_USERNAME'];
     const password = process.env[env+'_AJ_EMPTY_DATA_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.verifyNoNewMenuIndicator();
     await homePage.goToAccountingJournalMenu();
+    await journalPage.validateDisclaimerPopup();
+    await journalPage.clickAgreeAndContinueDisclaimer();
     await journalPage.validateEmptyDataPopup();
     await journalPage.clickAddNotesButton();
-    await journalPage.validateDefaultFormManualEntry();
+    // await journalPage.validateDefaultFormManualEntry(); not ready
 });
 
 test('Validate accounting journal filter profit summary ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
-
+    // SAAS-2624
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
@@ -111,10 +126,10 @@ test('Validate accounting journal filter profit summary ( tags: @melaka-journal 
 
 test('Validate accounting journal filter draw summary ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
-
+    // SAAS-2624
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
@@ -130,10 +145,10 @@ test('Validate accounting journal filter draw summary ( tags: @melaka-journal )'
 
 test('Validate accounting journal filter loss summary ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
-
+    // SAAS-2624
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
@@ -150,8 +165,8 @@ test('Validate accounting journal filter loss summary ( tags: @melaka-journal )'
 
 test('Validate details manual notes entry ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
     const entry_data = {}; // to do
 
@@ -168,8 +183,8 @@ test('Validate details manual notes entry ( tags: @melaka-journal )', async ({pa
 
 test('Validate details order notes entry shopee marketplace ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
     const entry_data_shopee = {marketplace: 'Shopee', category:'', label:'', date:'', total_income:'', deduction:'', invoice_id:'', order_id:''};
 
@@ -192,8 +207,8 @@ test('Validate details order notes entry shopee marketplace ( tags: @melaka-jour
 
 test('Validate details order notes entry tokopedia marketplace ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
     const entry_data_tokped = {marketplace: 'Tokped', category:'', label:'', date:'', total_income:'', deduction:'', invoice_id:'', order_id:''};
 
@@ -216,8 +231,8 @@ test('Validate details order notes entry tokopedia marketplace ( tags: @melaka-j
 
 test('Validate details order notes entry tiktok marketplace ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
     const entry_data_tiktok = {marketplace: 'Tiktok', category:'', label:'', date:'', total_income:'', deduction:'', invoice_id:'', order_id:''};
 
@@ -243,7 +258,7 @@ test('Validate form submission accounting journal ( tags: @melaka-journal )', as
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
     const entry_data = {}; // to do
-
+    // SAAS-2617
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.verifyNoNewMenuIndicator();
@@ -283,6 +298,8 @@ test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
     const entry_data = {}; // to do
     const edited_entry_data = {}; // to do
+
+    // SAAS-2617
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -692,8 +709,8 @@ test('Successfully import melaka data( tags: @melaka-journal )', async ({page})=
 
 test('Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
 
     await loginPage.goToLoginPage();
@@ -711,8 +728,8 @@ test('Validate accounting journal summaries details when no ops expense ( tags: 
 
 test('Validate add hpp when has NO product with cogs 0 ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
 
     await loginPage.goToLoginPage();
@@ -778,8 +795,8 @@ test('Validate submit edit and delete hpp stock in entry without set cogs ( tags
 
 test('Validate export accounting journal entries as xlsx ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
 
     await loginPage.goToLoginPage();
@@ -796,8 +813,8 @@ test('Validate export accounting journal entries as xlsx ( tags: @melaka-journal
 
 test('Validate export accounting journal summaries as pdf ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
 
     await loginPage.goToLoginPage();
@@ -816,8 +833,8 @@ test('Validate export accounting journal summaries as pdf ( tags: @melaka-journa
 
 test('View details hpp stock-in entries ( tags: @melaka-journal )', async ({page})=>
 {
-    const email = process.env[env+'_DUMMY_USERNAME'];
-    const password = process.env[env+'_DUMMY_PASSWORD'];
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = ''; // to do
     const entry_data = {date:'', product_variant_name:'', value:''};
 

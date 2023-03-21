@@ -322,7 +322,7 @@ async validateDisclaimerPopup(visibility='visible') {
 }
 
 async clickAgreeAndContinueDisclaimer(){
-    await this.page.click(this.journal_popup_connection_add_note_button);
+    await this.page.click(this.journal_popup_disclaimer_button);
     await this.validateDisclaimerPopup('not visible');
 }
 
