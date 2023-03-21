@@ -281,21 +281,19 @@ test.skip('Verify order list that connected to Shopee and Tokopedia account ( ta
     await myOrderPage.verifyOrderListOnlyParticularStatus('Order Sampai', 'Order Selesai', 'Siap Diambil Pelanggan');
 });
 
-test.skip('Verify the order card that consist of 1 product and 1 variant from Shopee ( tags: @melaka-my-order )', async ({page})=>
+test('Verify the order card that consist of 1 product and 1 variant from Shopee ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const marketplace_data = {marketplace_name:'Shopee', store_name:'Store Name'};
-    const product1 = {name:'Product Shopee Name'};
-    const variant1 = {name:'Variant 1', sku:'PSN01', price:'Rp30.000', total:'1'};
+    const marketplace_data = {marketplace_name:'Shopee', store_name:'Dummy Order'};
+    const product1 = {name:'Jam weker'};
+    const variant1 = {name:'Jam weker', sku:'JW-01', price:'Rp 10.000', total:'1'};
 
-    // Precondition Create new order using api / create dummy data in the order list
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to my order page
     await homePage.goToMyOrderMenu();
-    // Validate order list display Shopee only
-    await myOrderPage.verifyOrderListOnlyDisplaySpesificMarketplace('Shopee');
     // Search by order id
+    await myOrderPage.searchOrder('Order Id', '230223R0GD0QN4999');
     // Validate order card that have 1 product and 1 variant
     await myOrderPage.verifyProductName(marketplace_data, product1);
     await myOrderPage.verifyProductVariantData(variant1);
@@ -494,7 +492,7 @@ test.skip('Validate cancel popup content on order status that available can be c
     await myOrderPage.validateCancelOptionPopupAndCancelOrderIsDisable(tokopedia_order_id_for_waiting_for_shipment_order);
 });
 
-test('Input reason text more than 200 char ( tags: @melaka-my-order @melaka-regression-serial )', async ({page})=>
+test('Input reason text more than 200 char ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id_for_paid_order = '123456789'
@@ -674,10 +672,11 @@ test.skip('User select all order from shopee and tokopedia that available to bul
     await myOrderPage.verifyButtonInThePopup();
 });
 
-test.skip('User hover the order creation time and see the exact date time of order created ( tags: @melaka-my-order )', async ({page})=>
+test('User hover the order creation time then see the exact date time of order created and hover order price( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const creation_order_time = '23 Jan 2023'
+    const creation_order_time = 'Waktu order dibuat 23 Feb 2023 11.19 WIB'
+    const order_price_info = 'Termasuk biaya Ongkos Kirim. Lihat detail pesanan untuk informasi lebih lengkap.'
 
     // SAAS-1654
     // Login to Melaka dashboard
@@ -686,6 +685,9 @@ test.skip('User hover the order creation time and see the exact date time of ord
     await homePage.goToMyOrderMenu();
     // Check all order using choose all checkbox and valdiate bulk action bar
     await myOrderPage.hoverOrderCreationAndSeeExactDateTime(creation_order_time);
+    // Validate tooltip order price
+    await myOrderPage.hoverOrderPrice(order_price_info);
+
 });
 
 test.skip('Reset search field ( tags: @melaka-my-order )', async ({page})=>
@@ -822,4 +824,26 @@ test('Validate default selecting after click my Order menu is in all tab ( tags:
     await homePage.goToMyOrderMenu();
     // Validate default selecting is in "Semua" tab
     await myOrderPage.validateDefaultTab();
+});
+
+test('Validate problmatic order card ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const shopee_order_id = '230223QT9DBUAU'
+    const tokopedia_order_id = '1517883140'
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Shopee order based on order id
+    await myOrderPage.searchOrder('Order Id', shopee_order_id);
+    // Validate problematic order card
+    await myOrderPage.validateProblematicOrder(shopee_order_id, 'Shopee');
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tokopedia_order_id);
+    // Validate problematic order card
+    await myOrderPage.validateProblematicOrder(tokopedia_order_id, 'Tokopedia');
 });

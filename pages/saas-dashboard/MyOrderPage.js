@@ -40,7 +40,7 @@ constructor(page) {
     this.order_list_marketplace_name = '[data-testid="my-order__text__order-list-marketplace-name"]';
     this.order_list_marketplace_store_name = '[data-testid="my-order__text__order-list-marketplace-store-name"]';
     this.order_list_courier_name = '[data-testid="my-order__text__order-list--courier-name"]';
-    this.order_list_product_name = '[data-testid="my-order__text__order-list-marketplace-product-name"]';
+    this.order_list_product_name = '[data-testid="my-order__text__order-list--marketplace-product-name"]';
     this.order_list_product_variant_sku_label = '[data-testid="my-order__text__order-list--product-variant-sku__label"]';
     this.order_list_product_variant_sku_value = '[data-testid="my-order__text__order-list-product-variant-sku__value"]';
     this.order_list_product_variant_name = '[data-testid="my-order__text__order-list-product-variant-name"]';
@@ -49,10 +49,13 @@ constructor(page) {
     this.order_list_detail_order_base_button_text = '[data-testid="promotion__base_button_text__order-detail"]';
     this.order_list_product_order_price_label = '[data-testid="my-order__text__order-list--order-price__label"]';
     this.order_list_product_order_price_value = '[data-testid="my-order__text__order-list--order-price__value"]';
-    this.order_list_product_tooltip = '[data-testid="my-order__tooltip__icon"]'
-    this.order_list_product_tooltip_info = '[data-testid="my-order__tooltip__info"]'
+    this.order_list_product_tooltip = '[data-testid="my-order__text__order-list-created-time__tooltip"]'
+    this.order_list_product_tooltip_info = '[data-testid="my-order__text__order-list-created-time__tooltip__message"]'
+    this.order_list_product_order_price_tooltip = '[data-testid="my-order__text__order-list-order-price__tooltip"]'
+    this.order_list_product_order_price_tooltip_info = '[data-testid="my-order__text__order-list-order-price__tooltip__message"]'
     this.cancel_button = '[data-testid="my-order__negative-action-button"]';
     this.set_delivery_button = '[data-testid="my-order__button__set-delivery"]';
+    this.open_seller_centre_button = '[data-testid="my-order__tertiary-action-button"]';
     this.popup_tokopedia_pickup_title = '[data-testid="my-order-popup__text__tokopedia-pickup-title"]';
     this.popup_tokopedia_pickup_address_label = '[data-testid="my-order-popup__text__tokopedia-pickup-address__label"]';
     this.popup_tokopedia_pickup_address_value = '[data-testid="my-order-popup__text__tokopedia-pickup-address__value"]';
@@ -98,12 +101,18 @@ constructor(page) {
     this.search_type_dropdown = '[data-testid="my-order__dropdown__search-type"]';
     this.search_order_id_type = '[data-testid="my-order__text__search-order-id-type"]';
     this.search_invoice_type = '[data-testid="my-order__text__search-invoice-type"]';
-    this.search_awb_type = '[data-testid="my-order__text__awb"]';
+    this.search_awb_type = '[data-testid="my-order__text__search-awb-type"]';
     this.search_order_field = '[data-testid="my-order__field__search-order"]';
     this.search_hint_text = '[data-testid="my-order__text__search-hint"]';
     this.no_search_result_found_title = '[data-testid="my-order__text__no_search-result-found-text"]';
     this.no_search_result_found_highlight = '[data-testid="my-order__text__no_search-result-found-highlight"]';
     this.reset_search_icon = '[data-testid="my-order__icon__reset-search"]';
+    this.my_order_awb_status = '[data-testid="my-order__text__awb-status"]';
+    this.my_order_awb_notification_first = '[data-testid="my-order__text__awb-notification"]>span>span:nth-child(1)';
+    this.my_order_awb_notification_second = '[data-testid="my-order__text__awb-notification"]>span>span:nth-child(3)';
+    this.my_order_support_link = '[data-testid="my-order__text__support_link"]';
+    this.my_order_problem_stock_notification = '[data-testid="my-order__text__problem-stock-notification"]';
+    this.my_order_add_stock_button = '[data-testid="my-order__button__add-stock"]';
 }
 
 async verifyNoMPConnected() {
@@ -249,8 +258,8 @@ async selectSpesificChildTab(child_tab){
 }
 
 async verifyProductName(marketplace_data, ...product) {
-    await expect(this.page.locator(this.order_list_marketplace_name)).toHaveText(marketplace_data.marketplace_name)
-    await expect(this.page.locator(this.order_list_marketplace_store_name)).toHaveText(marketplace_data.store_name)
+    await expect(this.page.locator(this.order_list_marketplace_name).nth(0)).toHaveText(marketplace_data.marketplace_name)
+    await expect(this.page.locator(this.order_list_marketplace_store_name).nth(0)).toHaveText(marketplace_data.store_name)
     let total_product = product.length;
     let product_names = await this.getProductNameInList();
     for (let i = 0; i < total_product; i++)  {
@@ -276,17 +285,17 @@ async verifyProductVariantData(...variant) {
         let index = product_variant_data.indexOf(await variant[i].name);
         await expect(this.page.locator(this.order_list_product_variant_name).nth(index)).toHaveText(await variant[i].name);
         await expect(this.page.locator(this.order_list_product_variant_sku_value).nth(index)).toHaveText(await variant[i].sku);
-        await expect(this.page.locator(this.order_list_product_order_price_value).nth(index)).toHaveText(await variant[i].price);
+        await expect(this.page.locator(this.order_list_product_variant_price).nth(index)).toHaveText(await variant[i].price);
         await expect(this.page.locator(this.order_list_product_variant_total).nth(index)).toHaveText(await variant[i].total);
     }
 }
 
 async getProductVariantNameInList(){
-    let product_variant_data = [];
+    let product_variant_names = [];
     // get product variant in list
     let variantTotal = await this.page.locator(this.order_list_product_variant_name).count();
     for (let i = 0; i < variantTotal; i++)  {
-        product_variant_data.push(await this.page.locator(this.order_list_product_variant_name).nth(i).textContent());
+        product_variant_names.push(await this.page.locator(this.order_list_product_variant_name).nth(i).textContent());
     }
     return product_variant_names
 }
@@ -552,8 +561,13 @@ switch (product.marketplace.toLowerCase()) {
 }
 
 async hoverOrderCreationAndSeeExactDateTime (creation_order_time) {
-    await this.page.click(this.order_list_product_tooltip);
+    await this.page.hover(this.order_list_product_tooltip);
     await expect(this.page.locator(this.order_list_product_tooltip_info)).toHaveText(creation_order_time);
+}
+
+async hoverOrderPrice(order_price_info) {
+    await this.page.hover(this.order_list_product_order_price_tooltip);
+    await expect(this.page.locator(this.order_list_product_order_price_tooltip_info)).toHaveText(order_price_info);
 }
 
 async searchOrder(search_type, search_value) {
@@ -561,7 +575,7 @@ async searchOrder(search_type, search_value) {
     switch (search_type) {
         case 'Order Id':
             await this.page.click(this.search_order_id_type);
-            await expect(this.page.locator(this.search_type_dropdown)).toHaveText('Order Id');
+            await expect(this.page.locator(this.search_type_dropdown)).toHaveText('Order ID');
             break;
         case 'Invoice':
             await this.page.click(this.search_invoice_type);
@@ -609,6 +623,51 @@ async validateOrderIdExistInTheOrderList(order_data) {
 
 async validateDefaultTab() {
     await expect(this.page.locator(this.all_tab)).toHaveAttribute('aria-selected','true');
+}
+
+async validateProblematicOrder(order_id, marketplace) {
+    const awb_status_info = 'Order Tidak Dapat Diproses'
+    const awb_notification_info_first = 'Order tidak dapat diproses. Mohon hubungi admin Melaka '
+    const awb_notification_info2_second = ' atau proses order di Marketplace seller center'
+    
+    await expect(this.page.locator(this.order_list_orderid)).toHaveText(order_id);
+    await expect(this.page.locator(this.my_order_awb_status)).toHaveText(awb_status_info);
+    await expect(this.page.locator(this.my_order_awb_notification_first)).toHaveText(awb_notification_info_first);
+    await expect(this.page.locator(this.my_order_awb_notification_second)).toHaveText(awb_notification_info2_second);
+    await expect(this.page.locator(this.open_seller_centre_button)).toBeVisible();
+    // Open order support link and will open new tab
+    await this.openSupportLinkFromOrderCard();
+    // Open order seller centre and will open new tab
+    await this.openSellerCentreFromOrderCard(marketplace);
+}
+
+async openSupportLinkFromOrderCard() {
+    const [newTab] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.click(this.my_order_support_link)
+    ]);
+    const url = await newTab.url();
+    expect(url).toContain("https://api.whatsapp.com/send/?phone=6287777760336&text&type=phone_number&app_absent=0");
+    await newTab.close();
+}
+
+async openSellerCentreFromOrderCard(marketplace) {
+    const [newTab1] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.click(this.open_seller_centre_button)
+    ]);
+    const url1 = await newTab1.url();
+    switch (marketplace){
+        case ('Shopee'):
+            expect(url1).toContain("https://seller.shopee.co.id/portal/sale/shipment?type=toship&source=to_process");
+            break;
+        case ('Tokopedia'):
+            expect(url1).toContain("https://seller.tokopedia.com/myshop_order?status=all_order&search=INV/20230301/MPL/3081260516");
+            break;
+        default:
+            throw Error('Please input : Shopee or Tokopedia');
+    }
+    await newTab1.close();
 }
 
 }
