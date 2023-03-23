@@ -99,7 +99,7 @@ constructor(page) {
     this.pickup_popup_sku = '[data-testid="my-order-pickup-popup__text__sku"]';
     this.pickup_popup_action = '[data-testid="my-order-pickup-popup__text__action"]';
     this.search_type_dropdown = '[data-testid="my-order__dropdown__search-type"]';
-    this.search_order_id_type = '[data-testid="my-order__text__search-order-id-type"]';
+    this.search_order_no_order = '[data-testid="[data-testid="my-order__text__search-order-no-type"]"]';
     this.search_invoice_type = '[data-testid="my-order__text__search-invoice-type"]';
     this.search_awb_type = '[data-testid="my-order__text__search-awb-type"]';
     this.search_order_field = '[data-testid="my-order__field__search-order"]';
@@ -573,9 +573,9 @@ async hoverOrderPrice(order_price_info) {
 async searchOrder(search_type, search_value) {
     await this.page.click(this.search_type_dropdown);
     switch (search_type) {
-        case 'Order Id':
-            await this.page.click(this.search_order_id_type);
-            await expect(this.page.locator(this.search_type_dropdown)).toHaveText('Order ID');
+        case 'No. Order':
+            await this.page.click(this.search_order_no_order);
+            await expect(this.page.locator(this.search_type_dropdown)).toHaveText('No. Order');
             break;
         case 'Invoice':
             await this.page.click(this.search_invoice_type);

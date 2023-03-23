@@ -830,7 +830,7 @@ test('Validate problmatic order card ( tags: @melaka-my-order @melaka-smoke-test
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id = '230223QT9DBUAU'
-    const tokopedia_order_id = '1517883140'
+    const tokopedia_order_id = 'INV/20230301/MPL/3081260516'
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
