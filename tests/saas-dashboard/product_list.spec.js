@@ -51,8 +51,8 @@ test('Search and view detail on product shopee only with variant ( tags: @melaka
 test('Search and view detail on product tiktok only with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Auto Grouped With Variant', sku:'', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Iphone Case With Varian Good Condition Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 3.000', min_order:'0', stock:'193', total_variant:'2', wholesale_price:[]};
-    const variant1 = {name:'Black', sku:'OTOTEST04A', stock:'97', price:'Rp3.000'};
+    const product = {name:'Auto Grouped With Variant', sku:'', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Iphone Case With Varian Good Condition Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 3.000', min_order:'0', stock:'194', total_variant:'2', wholesale_price:[]};
+    const variant1 = {name:'Black', sku:'OTOTEST04A', stock:'98', price:'Rp3.000'};
     const variant2 = {name:'Red', sku:'OTOTEST04B', stock:'96', price:'Rp3.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
@@ -91,60 +91,48 @@ test('Search and view detail on grouped product shopee and tokopedia with varian
     await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1,variant_tokped2);
 });
 
-// SAAS-3704 (in progress development) - Scenario 2 - First Grouping (Green Color)
-test.skip('Search and view detail on grouped product shopee, tokopedia and tiktok with variant ( tags: @melaka-jobs)', async ({page})=>
+// SAAS-3704 - Scenario 1
+test('Search and view detail on grouped product tiktok same name no sku, tokopedia same name have same sku and shopee same name have same sku ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const shopee_product = {name:'Auto Grouped Variant Smartphone Case', sku:'AUTO-GROUP-VARIANT-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Variant Smartphone Case', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'0', stock:'100', total_variant:'2', wholesale_price:[]};
-    const variant_shopee1 = {name:'hitam',sku:'AUTO-GROUP-VARIANT-CASE',stock:'50',price:'Rp50.000'};
-    const variant_shopee2 = {name:'merah',sku:'AUTO-GROUP-VARIANT-CASE',stock:'50',price:'Rp50.000'};
-    const tokped_product = {name:'Different A Auto Grouped Variant Smartphone Case', sku:'AUTO-GROUP-VARIANT-CASE', marketplace:'tokopedia', category:'Handphone & Tablet/Power Bank/Power Case', desc:'Different A Auto Grouped Variant Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'1', stock:'100', total_variant:'1', wholesale_price:[]};
-    const variant_tokped1 = {name:'Hitam',sku:'AUTO-GROUP-VARIANT-CASE',stock:'100',price:'Rp100.000'};
-    const tiktok_product = {name:'Auto Grouped Variant Smartphone Case', sku:'', marketplace:'tiktok', category:'Phones & Electronics - Phone Accessories - Cases, Screen Protectors & Stickers', desc:'Auto Grouped Variant Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 30.000',min_order:'', stock:'200', total_variant:'2', wholesale_price:[]};
-    const variant_tiktok1 = {name:'Black',sku:'',stock:'100',price:'Rp50.000'};
-    const variant_tiktok2 = {name:'Red',sku:'',stock:'100',price:'Rp50.000'};
+    const shopee_product = {name:'One Auto Grouped Single Smartphone Case', sku:'ONE-AUTO-GROUP-SINGLE-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
+    const tokped_product = {name:'One Auto Grouped Single Smartphone Case', sku:'ONE-AUTO-GROUP-SINGLE-CASE', marketplace:'tokopedia', category:'Handphone & Tablet/Power Bank/Power Case', desc:'Different Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'1', stock:'100', total_variant:'0', wholesale_price:[]};
+    const tiktok_product = {name:'One Auto Grouped Single Smartphone Case', sku:'', marketplace:'tiktok', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 1.000.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
     await productListPage.searchByProductName(tokped_product.name);
-    await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product, tiktok_product);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product,tokped_product,tiktok_product);
     await productListPage.filterByMarketplace('shopee');
     await productListPage.searchByProductName(shopee_product.sku);
-    await productListPage.verifyGroupedProductwithVariantList(shopee_product, tokped_product, tiktok_product);
-    await productListPage.verifyGroupedProductVariantShopee(shopee_product,variant_shopee1,variant_shopee2);
-    await productListPage.verifyGroupedProductVariantTokopedia(tokped_product,variant_tokped1);
-    await productListPage.verifyGroupedProductVariantTiktok(tiktok_product,variant_tiktok1,variant_tiktok2);
-    await productListPage.viewDetailGroupedProductwithVariant(shopee_product,variant_shopee1,variant_shopee2);
-    await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1);
-    await productListPage.viewDetailGroupedProductwithVariant(tiktok_product,variant_tiktok1,variant_tiktok2);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product,tokped_product,tiktok_product);
+    await productListPage.filterByMarketplace('tiktok');
+    await productListPage.searchByProductName(tiktok_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product,tokped_product,tiktok_product);
 });
 
-// SAAS-3704 (in progress development) - Scenario 2 - Second Grouping (Blue Color)
-test.skip('Search and view detail on grouped product shopee, tokopedia and tiktok with single ( tags: @melaka-jobs)', async ({page})=>
+// SAAS-3704 - Scenario 7
+test('Search and view detail on grouped product tiktok same name no sku, tokopedia different name have same sku and shopee same name have same sku ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const shopee_product = {name:'Auto Grouped Single Smartphone Case', sku:'AUTO-GROUP-SINGLE-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Single Smartphone Case', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'0', stock:'50', wholesale_price:[]};
-    const tokped_product = {name:'Different A Auto Grouped Single Smartphone Case', sku:'AUTO-GROUP-SINGLE-CASE', marketplace:'tokopedia', category:'Handphone & Tablet/Power Bank/Power Case', desc:'Different A Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'1', stock:'100', wholesale_price:[]};
-    const tiktok_product = {name:'Auto Grouped Single Smartphone Case', sku:'', marketplace:'tiktok', category:'Phones & Electronics - Phone Accessories - Cases, Screen Protectors & Stickers', desc:'Auto Grouped Single Smartphone Case', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 500.000',min_order:'', stock:'500 ', wholesale_price:[]};
-
+    const shopee_product = {name:'Seventh Auto Grouped Single Smartphone Case', sku:'SEVENTH-AUTO-GROUP-SINGLE-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'0', stock:'48', total_variant:'0', wholesale_price:[]};
+    const tokped_product = {name:'Different Seventh Auto Grouped Single Smartphone Case', sku:'SEVENTH-AUTO-GROUP-SINGLE-CASE', marketplace:'tokopedia', category:'Handphone & Tablet/Power Bank/Power Case', desc:'Different Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'1', stock:'48', total_variant:'0', wholesale_price:[]};
+    const tiktok_product = {name:'Seventh Auto Grouped Single Smartphone Case', sku:'', marketplace:'tiktok', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Seventh Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
     await productListPage.validateMarketplaceConnected('shopee','tokopedia','tiktok');
     await productListPage.validateProductIsExist();
-    await productListPage.searchByProductName(tokped_product.name);
-    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product, tiktok_product);
-    await productListPage.viewDetailGroupedProductwithNoVariant(shopee_product);
-    await productListPage.viewDetailGroupedProductwithNoVariant(tokped_product);
-    await productListPage.viewDetailGroupedProductwithNoVariant(tiktok_product);
-    await productListPage.filterByMarketplace('tiktok');
     await productListPage.searchByProductName(tiktok_product.name);
-    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product, tiktok_product);
-    await productListPage.viewDetailGroupedProductwithNoVariant(shopee_product);
-    await productListPage.viewDetailGroupedProductwithNoVariant(tokped_product);
-    await productListPage.viewDetailGroupedProductwithNoVariant(tiktok_product);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product,tokped_product,tiktok_product);
+    await productListPage.filterByMarketplace('tokopedia');
+    await productListPage.searchByProductName(tokped_product.name);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product,tokped_product,tiktok_product);
+    await productListPage.filterByMarketplace('shopee');
+    await productListPage.searchByProductName(shopee_product.sku);
+    await productListPage.verifyGroupedProductwithNoVariantList(shopee_product,tokped_product,tiktok_product);
 });
 
 test.skip('Search and view detail on grouped product shopee, tokopedia and tiktok with variant. But tiktok connection expired ( tags: @melaka-jobs)', async ({page})=>

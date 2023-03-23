@@ -448,7 +448,7 @@ async verifyGroupedProductwithNoVariantList(...marketplaceProduct){
     await this.#verifyGroupedProductDetailAndTotalStock(marketplaceProduct);
     await expect(this.page.locator(this.grouped_product_shopee_label_total_variant)).toHaveText(await this.#shopeeTotalVariant + ' variasi');
     await expect(this.page.locator(this.grouped_product_tokped_label_total_variant)).toHaveText(await this.#tokopediaTotalVariant + ' variasi');
-    // await expect(this.page.locator(this.grouped_product_tiktok_label_total_variant)).toHaveText(await this.#tiktokTotalVariant + ' variasi'); Commented until Tiktok is released on Staging
+    await expect(this.page.locator(this.grouped_product_tiktok_label_total_variant)).toHaveText(await this.#tiktokTotalVariant + ' variasi');
 
     // Verify grouped product varian bar is visible and have same value with number of marketplaces
     await expect(this.page.locator(this.grouped_product_varian_expand_bar)).toBeVisible();
@@ -728,7 +728,7 @@ async #verifyGroupedProductCardMarketplace(...groupedMarketplaceProduct) {
                 await expect(this.page.locator(this.grouped_product_tokped_stock)).toHaveText(await groupedMarketplaceProduct[0][i].stock);
                 break;
             case 'tiktok':
-                await expect(this.page.locator(this.grouped_product_tiktok_marketplace_name)).toHaveText('Tokopedia');
+                await expect(this.page.locator(this.grouped_product_tiktok_marketplace_name)).toHaveText('TikTok Shop');
                 await expect(this.page.locator(this.grouped_product_tiktok_total_variant)).not.toBeVisible();
                 await expect(this.page.locator(this.grouped_product_tiktok_total_stock)).not.toBeVisible();
                 await expect(this.page.locator(this.grouped_product_tiktok_see_detail_button)).toBeVisible();
