@@ -394,7 +394,7 @@ test('Discount - Complete create tokopedia discount until add product and then c
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Complete create shopee discount until add product and then change channel selection in basic info ( tags: @melaka-discount @melaka-create-discount-nontrx , @melaka-regression-discount-shopee-serial)', async ({page})=>
+test('Discount - Complete create shopee discount until add product and then change channel selection in basic info ( tags: @melaka-discount @melaka-create-discount-nontrx , @melaka-regression-discount-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -405,7 +405,7 @@ test('Discount - Complete create shopee discount until add product and then chan
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
+    await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     // Access to Create discount page
