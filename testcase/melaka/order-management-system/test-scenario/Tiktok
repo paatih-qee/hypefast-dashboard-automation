@@ -1,0 +1,322 @@
+Figma https://www.figma.com/file/1MM90TwYlMHzhXORjFpjm4/%5BHandoff%5D-PRD-Order-Management-System
+https://hypefast-it.atlassian.net/wiki/spaces/TECHPRODUC/pages/77037778/Technical+Research+-+Omnichannel+Order+Management+System
+
+---
+SAAS-2023
+When 1st time sync order Then show order for last 60 days based on order creation date with sort newest to latest
+When 2nd, 3rd etc.. Then show order for last 60 days based on order creation date with sort newest to latest
+When expired connection and sync order Then should not show order ?
+When re-sync after re-activate expired connection Then show order for last 60 days based on order creation date with sort newest to latest
+When see order page for 1st time Then default opened tab is semua with recommended sorting (create test case per status).
+- WAITING_PAYMENT_BUYER (addition)
+- PAID
+- WAITING_FOR_SHIPMENT
+- SHIPPING_ARRIVED
+- COMPLETED
+- CANCELLED
+- CANCELLED_SELLER
+- FULL REFUND ?
+- PARTIAL REFUND ?
+ - Variant ?
+ - Non Variant ?
+When tokopedia shopee tiktok connected Then orders from tokopedia shopee tiktok should be shown
+When no tiktok connection Then should not show orders from tiktok
+When reconnect after remove tiktok connection Then should show tiktok orders
+When re-sync but no changes in tiktok order Then should not show changes in tiktok orders
+When sync order is failed Then should show warning notification to try sync again
+When in progress sync order and there is update status order from seller center Then latest update order should be shown on oms
+#TODO Add transaction Tiktok without Promotion, check on Main Dashboard
+
+Questions
+Current OMS Toped & Shopee latest is 90 days not 60 days
+Refund case ? Manual Set Refund (only for Manual Order)
+Is there any partial refund for TikTok OMS ?
+Why Batal - Bermasalah is Active (Yes) not Inactive (No) ?
+
+---
+SAAS-2024
+When there is active orders Then oms should show that active orders
+When there is inactive orders Then oms should show that inactive orders.
+When seller center order status is changed from active to inactive Then order should be inactive
+When seller center order status is changed from inactive to active Then order should be active
+When seller center order status is changed Then oms order should be changed without refreshing the page ?
+When there is new order with order price Then should have order price (product price only, without discount and shipping price) and total order price (product price only x quantity order)
+When there is new order with order price without discount Then should have order price with discount (without shipping price) and total order price with discount (product price with discount x quantity order)
+Validate order card list
+ - 1 product without variant in 1 order
+ - 2 product without variant in 1 order
+ - 1 product with 1 variant in 1 order
+ - 1 product with 2 variant in 1 order
+ - 2 product with 2 variant in 1 order
+When there is new order Then order card Tiktok should show Order ID because in Seller Center it shows Order ID
+When there is new order Then Created date time tooltip in order card should sync with seller center
+
+Questions
+All orders should have order price with voucher (without shipping price) and total order price with voucher (product price with voucher x quantity order). Do we have voucher in Tiktok ?
+
+---
+SAAS-2025
+When there's order status changes and still in active state Then oms should show order status changes that still in active status with order status changes
+    Active to Active :
+    - Unpaid to Paid
+    - Paid to Waiting for Shipment
+    - Waiting for Shipment to Shipping
+    - Shipping to Order delivered but not confirmed by buyer
+    - Order delivered to Confirmed by buyer
+    ...
+When there's order status changes and still in inactive state Then oms should show order status changes that still in inactive status with order status changes
+    Inactve to Inactive :
+    - ... ?
+When there's order status changes from active to inactive state Then oms should show order status changes from active to inactive state
+    Active to Inactive :
+        Unpaid to Cancel by buyer
+        Paid to Cancel by buyer
+        Paid to Cancel by seller
+        Usual reject by seller
+        Empty stock reject by sellerf
+        Waiting For Shipment to Cancel
+        Shipping Arrived to Cancel
+When there's order status changes from inactive to active state Then oms should show order status changes from inactive to active state.
+When there's order status changes from active/inactive to active/inactive and connection is expired Then should not show on OMS
+When status changes to cancel (inactive) Then resi number should be still exist on Tiktok OMS (now defect on Toped Shopee OMS)
+
+Questions
+What is inactive to inactive state on Tiktok OMS ?
+Why there is no cancelled incoming order story ?
+
+---
+SAAS-2026
+When cron run on 11 a.m or p.m Then bulk sync order from seller center is run
+When there is a new order created from marketpalce (means from tokopedia, shopee and tiktok) Then new order data is received
+When there is existing order in melaka from marketplace (means from tokopedia, shopee and tiktok) Then existing order status is updated.
+When bulk sync on expired connection Then should not get sync bulk orders
+When latest order is on 10 a.m. Then automatic bulk on 11 p.m run, latest order on 10 a.m. should not get by TikTok OMS
+When latest order is on 11 a.m. Then automatic bulk on 11 p.m run, latest order on 11 a.m. should get by TikTok OMS
+
+Questions
+What is the correct latest order that can get by OMS, 12 hours or 24 hours ?
+What's the difference between sync bulk order and usual sync order ?
+
+---
+SAAS-2027
+When remove connection Then order data is soft delete and oms should not be shown
+When remove connection Then order data is soft delete and check on Main Dashboard
+When remove connection Then order data is soft delete and check on Customer Demographic
+When remove connection Then order data is soft delete and check on Product List
+When remove connection Then order data is soft delete and check on Product Mapping
+When on progress sync order Then still able to remove connection and sync order is stopped
+When remove TikTok connection from Seller Center Then Tiktok become expired and should not show on OMS
+When remove TikTok connection from Seller Center Then Tiktok become expired and check on Main Dashboard
+When remove TikTok connection from Seller Center Then Tiktok become expired and check on Customer Demographic
+When remove TikTok connection from Seller Center Then Tiktok become expired and check on Product List
+When remove TikTok connection from Seller Center Then Tiktok become expired and check on Product Mapping
+
+Questions
+Those 2 scenarios are same, what's the difference ?
+
+---
+SAAS-2030
+When click atur pengiriman and seller center is logging in Then redirected to seller center for new order
+When click atur pengiriman and seller center is logging in Then redirected to seller center for existing order (active or inactive) ?
+When click atur pengiriman and seller center is logging out Then open Tiktok seller center login page
+When on mobile view Then check view of action to order
+
+Questions
+How to handle when Tiktok seller center is login on different credential, will Melaka disable buttons and give warning info ?
+If there's complain in order, how to handle this
+Where is the entry points for this click atur pengiriman ? Order Baru? Semua? Dikirim? Selesai? Batal?
+
+---
+SAAS-2031
+When click filter button Then filter pop up is shown
+When open dropdown list Then there is tiktok option dropdown list
+When select Status, Jasa Pengiriman and Toko Online Then the fields option is multiple checkbox
+When select Status Cetak and Note Then the fields option is single selection
+When on semua tab Then all fields of filter should be default as empty or null.
+When on order baru tab Then should show default status on order baru and date field is for order order baru
+When on dikirim tab Then should show default status on dikirim and date field is for order dikirim
+When on selesai tab Then should show default status on selesai and date field is for order selesai
+When on batal tab Then should show default status on batal and date field is for order batal
+When click terapkan Then pop up filter button is close and back to oms page with applied filter on oms
+When expired connection and do filter Then filter toko Tiktok should not be shown and should show oms empty result
+When removed connection and do filter Then filter toko Tiktok should not be shown and should show oms empty result
+When select filter's Jasa Pengiriman Then compare to list of Jasa Pengiriman on Seller Center vs Melaka
+When select filter's Jasa Pengiriman JNE Express Then
+When select filter's Status and there is data click Terapkan Then show result of related filter's Status
+When select filter's Jasa Pengiriman and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman
+When select filter's Jasa Pengiriman JNE Express and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman JNE Express
+When select filter's Jasa Pengiriman J&T Express and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman J&T Express
+When select filter's Jasa Pengiriman Sicepat and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman Sicepat
+When select filter's Jasa Pengiriman Ninja Van and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman Ninja Van
+When select filter's Jasa Pengiriman JNE Express, J&T Express, Sicepat and Ninja Van and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman JNE Express, J&T Express, Sicepat and Ninja Van
+When select filter's Status Cetak and there is data and click Terapkan Then show result of related filter's Status Cetak
+When select filter's Toko Online and there is data and click Terapkan Then show result of related filter's Toko Online
+When select filter's Catatan Pembeli and there is data and click Terapkan Then show result of related filter's Catatan Pembeli
+When select filter's Order Dibuat and there is data and click Terapkan Then show result of related filter's Order Dibuat
+When select filter's Order Tiba and there is data and click Terapkan Then show result of related filter's Order Tiba
+When select filter's Order Dikirim and there is data and click Terapkan Then show result of related filter's Order Dikrim
+When select filter's Order Bermasalah and there is data and click Terapkan Then show result of related filter's Order Bermasalah
+When select filter's Status and no data click Terapkan Then show empty result
+When select filter's Jasa Pengiriman and no data and click Terapkan Then show empty result
+When select filter's Status Cetak and no data and click Terapkan Then show empty result
+When select filter's Toko Online and no data and click Terapkan Then show empty result
+When select filter's Catatan Pembeli and no data and click Terapkan Then show empty result
+When select filter's Order Dibuat and no data and click Terapkan Then show empty result
+When select filter's Order Tiba and no data and click Terapkan Then show empty result
+When select filter's Order Dikirim and no data and click Terapkan Then show empty result
+When select filter's Order Bermasalah and no data and click Terapkan Then show empty result
+When on mobile view Then check view of filter order
+
+Questions
+Is this filter order will be started implemented on Tiktok OMS ? Will it be on Release 1, Release 2, etc ?
+If Status is auto complete, why still need drop down and multiple select functionality ?
+Why the placement UI filter between Stage: Order Baru and Stage: Dikirim is not consistent ?
+What's the purpose of Status Cetak of Tidak (Tidak Tercetak), isn't Dikirim stage means it should be printed (Tercetak) ? Better naming of stage is Proses Pengiriman not Dikirim
+Combination of Tanggal Order's Order Dibuat, Order Tiba and Order Dikirim is too much and too complex (for example Stage: Selesai)
+Why there is only Order Bermasalah (Batal), there is no Order Dibatalkan (Batal) ? https://hypefast-it.atlassian.net/wiki/spaces/TECHPRODUC/pages/77037778/Technical+Research+-+Omnichannel+Order+Management+System#Status-Mapping
+When expired connection and do filter Then filter toko Tiktok should not be shown and should show oms empty result
+Validation of Today vs Filter Date ?
+Validation of Filter Date Order Dikirim > Order Order Dibuat ?
+What is the filter for tab of Semua ?
+Is it sure the mapping of these tabs ? Order Baru, Dikirim, Selesai, Batal
+
+---
+SAAS-2032
+When typing minimum 3 characters at order id Then search result automatically shown.
+When less than 3 characters then should show warning notification
+When select Order ID / Invoice / Nomor Resi and input valid query with exact id of order / invoice / no resi then should show result
+When select Order ID / Invoice / Nomor Resi and input valid query with similar id of order / invoice / no resi then should show result
+When select Order ID / Invoice / Nomor Resi and input invalid query then should show empty result
+When clear the query then should show all results
+When removed connection and search query Then should show empty results
+When expired connection and search query Then should show empty results
+When on mobile view Then check view of search order
+
+Questions
+Validation of testing this story in Tokopedia and Shopee, ask Adi
+
+---
+SAAS-2034
+When melaka get response endpoint shipping success from seller center Then oms should show latest status.
+
+Questions
+Where is the more detailed story for shipping? In this story also?
+When TikTok has responded the api request for shipping submission with failed 4XX Then should show related warning of 4XX
+When TikTok has responded the api request for shipping submission with failed 5XX Then should show related warning of 5XX
+
+--
+SAAS-2035
+When click bulk print of several orders Then open new tab with consist of selected orders that were selected.
+When select several orders for bulk print Then show how many orders are selected, no need to show how many numbers of Cetak Label Pengiriman
+When select several orders for bulk print that can not be handled by Melaka Then show warning notification
+When user want to cancel the bulky print process Then there is a cancel button
+When removed connection Then unable to bulk print shipping label
+When expired connection Then unable to bulk print shipping label
+When on mobile view Then check view of bulk print orders
+
+Questions
+When already generate print shipping label from tiktok Then melaka can detect it and count it in how many numbers of Cetak Label Pengiriman ?
+Why there is no dedicated bulk print button ?
+
+---
+SAAS-2037
+https://www.figma.com/file/1MM90TwYlMHzhXORjFpjm4/%5BHandoff%5D-PRD-Order-Management-System?node-id=368-63236&t=g9nZPAsFvxBe3RGp-0
+When user open oms page Then show Atur Pickup Otomatis button is enabled and Tidak Aktif button is disabled if no active Atur Pickup Otomatis
+When click bulk pick-up automatic button Then pop up bulk pick-up is shown
+When pop up bulk pick-up is shown Then should show :
+    Marketplace Icon
+    Marketplace Name
+    Lihat XX order terkait
+    Order Dipilih (show xx number)
+    Batalkan (should not show xx number)
+    Atur Pengiriman Dropoff (should not show xx number)
+    Atur Pengiriman Pickup (should not show xx number)
+    Kembali button is enabled
+    Konfirmasi button is disabled
+    Warning info (if any)
+When pop up bulk pick-up is shown and click Atur Pengiriman Pickup Then should show Atur Pengiriman Pickup page
+When select tanggal pickup Then default state is today
+When select waktu pickup Then default state is H+1 until H+4
+When select Kembali Then back to bulk pick up pop up
+When all tanggal and waktu pick up are filled Then konfirmasi button is enabled
+When atur pengiriman pickup page shown Then all alamat toko for each marketplaces are shown
+When atur pengiriman pickup page shown Then per each card is per shipping + type of shipment level
+When per each card of Lihat XX order terkait is shown Then there are :
+    Order ID
+        order id (number)
+        marketplace icon
+        marketplace name
+    Nama Produk
+        1st product name
+        2nd product name
+    Varian
+        1st variant from 1st product name
+        2nd variant from 1st product name
+        1st variant from 2nd product name
+        2nd variant from 2nd product name
+When bulk pick up success Then show success notif on oms page
+When bulk pick up failed Then show failed notif on oms page.
+When user check several orders and do batalkan Then user see several orders are unchecked
+When removed connection Then unable to bulk pickup
+When expired connection Then unable to bulk pickup
+When success bulk pickup Then check on related marketplace
+When success bulk pickup Then check on related main dashboard
+When success bulk pickup Then check on related customer demography
+When failed bulk pickup Then check on related marketplace
+When failed bulk pickup Then check on related main dashboard
+When failed bulk pickup Then check on related customer demography
+When on mobile view Then check view of bulk orders
+
+Questions
+This story is for bulk pick up, where is the story for bulk drop off ?
+Where is the Figma for bulk pick up for Tokopedia, Shopee and Tiktok (currently there is only for Tokopedia and Shopee) ?
+Is there any Minimum and maximum availability of Tanggal and Waktu pick up
+
+---
+SAAS-2039
+When user click Cetak Label Pengiriman button Then show new tab of attached TikTok printed awb.
+When user click Cetak Label Pengiriman and new tab of printing is success rendered Then should increment the total printed number
+When user click Cetak Label Pengiriman and new tab of printing is not rendered because internet problem Then should not increment the total printed number
+When success print cetak label Then compare to print cetak label from marketplace
+When removed connection Then unable to print tiktok order shipping
+When expired connection Then unable to print tiktok order shipping
+When on mobile view Then check view of new tab of printing shipping label
+
+Questions
+Where's Figma for TikTok user journey shipping label ?
+
+---
+SAAS-2040
+When user open page of order detail and there's order from Tiktok that's not variant Then user see Tiktok icon on that Tiktok order detail with no variant
+When user open page of order detail and there's order from Tiktok that's variant Then user see Tiktok icon on that Tiktok order detail with variant
+When user open page of order detail and there's bulk order from Tiktok that's not variant Then user see Tiktok icon on that Tiktok bulk order with no variant
+When user open page of order detail and there's bulk order from Tiktok that's variant Then user see Tiktok icon on that Tiktok bulk order with variant
+When removed connection then there is no tiktok icon and no tiktok order shown
+When expired connection then there is no tiktok icon and no tiktok order shown
+When on mobile view Then check view of tiktok icon of orders in single variant and multi variants
+
+Questions
+How important this feature to become a single story ?
+How many pixels size for Tiktok icon ?
+If the SKU is empty, display - or empty ?
+What is the text for Tiktok, is it Tiktok or TikTok Shop ?
+Order card should show Store Name beneath the Marketplace Icon
+
+---
+SAAS-2042
+When there's a buyer note from marketplace Then on order should show that buyer note
+When there's no buyer note from marketplace Then on order should hide that buyer note.
+When there's a buyer note with non alpha number (special character) from marketplace Then on order should show that special character buyer note
+When removed connection then there is no tiktok buyer note and no tiktok order shown
+When expired connection then there is no tiktok buyer note and no tiktok order shown
+When on mobile view Then check view of tiktok icon buyer notes
+
+Questions
+Scenario 1 and 2 details look same
+Where is the Figma ?
+If no buyer note, what's the best UI? To show but empty note or To hide the empty note
+
+---
+Overall
+PM needs to input what's the Figma screenshot for each story
+Do we need release 1, 2, 3 ? If yes, which stories do we need for release 1, 2, 3 ?
