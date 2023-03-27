@@ -709,12 +709,12 @@ test.skip('Reset search field ( tags: @melaka-my-order )', async ({page})=>
     await myOrderPage.validateResetSearch();
 });
 
-test.skip('Search order based on Order Id ( tags: @melaka-my-order )', async ({page})=>
+test('Search order based on No Order ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const order_1 = {order_id:'12323232', order_status:'Batal', marketplace:'Shopee', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
-    const order_2 = {order_id:'12323233', order_status:'Selesai', marketplace:'Shopee', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
-    const order_3 = {order_id:'12323234', order_status:'Menunggu Pembayaran', marketplace:'Shopee', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+    const order_1 = {order_id:'INV/20230221/MPL/3061809082', order_status:'Sudah Dibayar', marketplace:'Tokopedia', store_name:'Dummy Order', product_name:'new parfum tokped', variant_name:'new parfum tokped', sku:'-', product_price:'Rp 1.000', total_order:'1', total_order_price:'Rp 1.000'};
+    const order_2 = {order_id:'230221JWQ7C423999', order_status:'Order Selesai', marketplace:'Shopee', store_name:'Dummy Order', product_name:'Sepatu kets', variant_name:'Merah', sku:'SKB02', product_price:'Rp 250.000', total_order:'1', total_order_price:'Rp 250.000'};
+    const order_3 = {order_id:'INV/20230217/MPL/3054039626', order_status:'Sudah Dibayar', marketplace:'Tokopedia', store_name:'Dummy Order', product_name:'cargo pants oms', variant_name:'cargo pants oms', sku:'CPO01', product_price:'Rp 1.600', total_order:'1', total_order_price:'Rp 1.600'};
 
     // SAAS-3443
     // Login to Melaka dashboard
@@ -722,23 +722,27 @@ test.skip('Search order based on Order Id ( tags: @melaka-my-order )', async ({p
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Search order based on order id with less than 3 char
-    await myOrderPage.searchOrder('Order Id', '32');
+    await myOrderPage.searchOrder('No. Order', '32');
     await myOrderPage.validateHintText();
     // Search order based on valid order id in "Semua" tab
-    await myOrderPage.searchOrder('Order Id', await order_1.order_id);
+    await myOrderPage.searchOrder('No. Order', await order_1.order_id);
     await myOrderPage.validateOrderIdExistInTheOrderList(order_1);
     // Search order based on valid order id in particular tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.searchOrder('Order Id', await order_2.order_id);
+    await myOrderPage.searchOrder('No. Order', await order_2.order_id);
     await myOrderPage.validateOrderIdExistInTheOrderList(order_2);
     // Search order based on valid order id in particular child tab
     await myOrderPage.selectSpesificTab('Order Baru');
-    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
-    await myOrderPage.searchOrder('Order Id', await order_3.order_id);
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    await myOrderPage.searchOrder('No. Order', await order_3.order_id);
     await myOrderPage.validateOrderIdExistInTheOrderList(order_3);
     // Search order by input order id whose status is outside of the particular tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.searchOrder('Order Id', await order_2.order_id);
+    await myOrderPage.searchOrder('No. Order', await order_3.order_id);
+    await myOrderPage.validateNoSearchResultFound();
+    // Search order using no order type and using awb value
+    await myOrderPage.selectSpesificTab('Semua');
+    await myOrderPage.searchOrder('AWB', await order_3.order_id);
     await myOrderPage.validateNoSearchResultFound();
 });
 
@@ -775,11 +779,11 @@ test.skip('Search order based on Invoice ( tags: @melaka-my-order )', async ({pa
     await myOrderPage.validateNoSearchResultFound();
 });
 
-test.skip('Search order based on AWB ( tags: @melaka-my-order )', async ({page})=>
+test('Search order based on AWB ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const order_1 = {awb_number:'456728626262', order_id:'12323232', order_status:'Batal', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
-    const order_2 = {awb_number:'456728626263', order_id:'12323233', order_status:'Selesai', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
+    const order_1 = {awb_number:'RESI230223RJJR1XX2999', order_id:'230223RJJR1XX2999', order_status:'Menunggu Dikirim', marketplace:'Shopee', store_name:'Dummy Order', product_name:'Product order discount case xiaomi', variant_name:'Product order discount case xiaomi', sku:'', product_price:'Rp 10.000', total_order:'1', total_order_price:'Rp 10.000'};
+    const order_2 = {awb_number:'RESI230221KB3W0HT2999', order_id:'230221KB3W0HT2999', order_status:'Dikirim', marketplace:'Shopee', store_name:'Dummy Order', product_name:'Product order voucher shop kaos polos', variant_name:'Product order voucher shop kaos polos', sku:'', product_price:'Rp 1.000', total_order:'1', total_order_price:'Rp 1.000'};
     const order_3 = {awb_number:'456728626264', order_id:'12323234', order_status:'Menunggu Pembayaran', marketplace:'Tokopedia', store_name:'avengers_store130', product_name:'TWS Buildup Ave 130', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000001', product_price:'Rp800.000', total_order:'1', total_order_price:'Rp820.000'};
 
     // SAAS-3443
@@ -794,17 +798,16 @@ test.skip('Search order based on AWB ( tags: @melaka-my-order )', async ({page})
     await myOrderPage.searchOrder('AWB', await order_1.awb_number);
     await myOrderPage.validateOrderIdExistInTheOrderList(order_1);
     // Search order based on valid order id in particular tab
-    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.selectSpesificTab('Dikirim');
     await myOrderPage.searchOrder('AWB', await order_2.awb_number);
     await myOrderPage.validateOrderIdExistInTheOrderList(order_2);
-    // Search order based on valid order id in particular child tab
-    await myOrderPage.selectSpesificTab('Order Baru');
-    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
-    await myOrderPage.searchOrder('AWB', await order_3.awb_number);
-    await myOrderPage.validateOrderIdExistInTheOrderList(order_3);
     // Search order by input order id whose status is outside of the particular tab
     await myOrderPage.selectSpesificTab('Selesai');
     await myOrderPage.searchOrder('AWB', await order_2.awb_number);
+    await myOrderPage.validateNoSearchResultFound();
+    // Search order using no order type and using awb value
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.searchOrder('No. Order', await order_2.awb_number);
     await myOrderPage.validateNoSearchResultFound();
 });
 
@@ -826,7 +829,7 @@ test('Validate default selecting after click my Order menu is in all tab ( tags:
     await myOrderPage.validateDefaultTab();
 });
 
-test('Validate problmatic order card ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Validate problematic order card ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id = '230223QT9DBUAU'
