@@ -735,9 +735,16 @@ async stockInProductWithVariantShopee(product, product_variant1, product_variant
     await this.saveStockIn();
 }
 
+async getMovementInfo(movement_info){
+    var category = await this.page.textContent(this.category_activity_dropdown);
+    movement_info.category_activity = category.replace("Kategori Aktivitas Stok Masuk","").replace("PembelianPengembalian","");
+    console.log("category = "+await movement_info.category_activity);
+    await this.page.fill(this.saving_notes_value,await movement_info.saving_notes);
+}
 
-async stockInWithCostProductWithVariant(product, product_variant1, product_variant2){
+async stockInWithCostProductWithVariant(movement_info, product, product_variant1, product_variant2){
     await this.stockInSelectPembelian();
+    await this.getMovementInfo(movement_info);
     await this.selectAndAddProductWithCostVariantFromPopup(product, product_variant1, product_variant2);
     await this.singleUpdateProductWithCostVariantStockIn(product, product_variant1, product_variant2);
     await this.saveStockIn();

@@ -137,12 +137,14 @@ async validatePembelianProductWithVariantStockMovement(product, ...product_varia
     await this.page.click(this.available_variant_movement_list);
 }
 
-async validateDamageAndLostProductStockMovement(product){
+async validateDamageAndLostProductStockMovement(movement_info,product){
     await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Keluar");
     await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Barang Rusak atau Hilang");
     await expect(this.page.locator(this.product_name_movement_list+">> nth=0")).toHaveText(product.product_name);
     const product_sku = await this.page.textContent(this.product_sku_movement_list+">> nth=0");
     product.product_sku = product_sku.replace("SKU: ",'');
+    var activity = await this.page.textContent(this.activity_date_movement_list+">> nth=0");
+    movement_info.activity_date = activity.replace(' WIB','');
     //await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product.product_sku);
     await expect(this.page.locator(this.total_stock_out_movement_list+">> nth=0")).toHaveText(product.total_stock_out);
     //await expect(this.page.locator(this.selling_price_movement_list+">> nth=0")).toHaveText(product.cost_price); //missing test-ID
@@ -264,14 +266,14 @@ async stockMovementClickStockOut(){
     await this.page.click(this.stock_movement_popup_continue);
 }
 
-async validateStockOutProductDamageAndLost(product){
+async validateStockOutProductDamageAndLost(movement_info,product){
     await this.validateClickStockOutFilter();
     await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
-    await this.validateDamageAndLostProductStockMovement(product);
+    await this.validateDamageAndLostProductStockMovement(movement_info,product);
 }
 
 async stockMovementClickLihatDetail(){
-    await this.page.click(this.see_detail_movement_list);
+    await this.page.click(this.see_detail_movement_list+">> nth=0");
 }
 
 async validateStockOutDamageLostWithVariant(product, product_variant1, product_variant2){

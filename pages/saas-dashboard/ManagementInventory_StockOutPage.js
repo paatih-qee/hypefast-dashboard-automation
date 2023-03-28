@@ -182,6 +182,12 @@ async stockOutCategorySelectBarangRusak(){
     await this.validateStockOutAfterSelectCategory();
 }
 
+async getMovementInfoDetail(movement_info){
+    var category = await this.page.textContent(this.category_activity_dropdown);
+    movement_info.category_activity = category.replace("Kategori Aktivitas Stok Keluar","")
+    await this.page.fill(this.saving_notes_value,await movement_info.saving_notes);
+}
+
 async selectAndAddProductFromPopup(...product){
     await this.page.click(this.add_sku_master);
     await this.page.waitForTimeout(1000);
@@ -414,6 +420,14 @@ async stockOutRusakDanHilang(...product){
 
 async stockOutWithCostPriceRusakDanHilang(...product){
     await this.stockOutCategorySelectBarangRusak();
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateWithCostPriceStockOut(...product);
+    await this.saveStockOut(); 
+}
+
+async stockOutWithCostPriceRusakDanHilangAndDetails(movement_info,...product){
+    await this.stockOutCategorySelectBarangRusak();
+    await this.getMovementInfoDetail(movement_info);
     await this.selectAndAddProductFromPopup(...product);
     await this.singleUpdateWithCostPriceStockOut(...product);
     await this.saveStockOut(); 

@@ -1,6 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
+const { ManagementInventoryStockMovementDetailsPage } = require('../../pages/saas-dashboard/ManagementInventory_StockMovementDetailsPage');
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -18,6 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockInPage = saasDashboard.getManagementInventoryStockInPage();
     managementInventoryStockOutPage = saasDashboard.getManagementInventoryStockOutPage();
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
+    managementInventoryStockMovementDetailsPage = saasDashboard.getManagementInventoryStockMovementDetailsPage();
 });
 
 test('Verified user click stock movement all and filter( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
@@ -41,7 +43,7 @@ test('Verified user click stock movement all and filter( tags:@stock-out-done-ad
     // validate popup import data and search
 });
 
-test('Verified user see stock movement specific product // Defect SAAS-3867 & SAAS-3868( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Verified user see stock movement specific product( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {
     const product1 = {product_name:'', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
     const movement = {total_product:''}
@@ -61,9 +63,10 @@ test('Verified user see stock movement specific product // Defect SAAS-3867 & SA
     await managementInventoryStockMovementPage.validateFiveProductStockOut(product1,movement);
 });
 
-test('Validate stock movement for stock out barang rusak atau hilang //defect saas-3786( tags: @stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Validate stock movement for stock out barang rusak atau hilang // Defect SAAS-4150( tags:@details-done @stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',total_stock_out:'2',cost_price:'111',total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const movement_info = {category_activity:'', activity_date:'', saving_notes:'only for testing'};
 
     // saas-2126 // saas-2083
     // Go to login page from landing page
@@ -77,20 +80,25 @@ test('Validate stock movement for stock out barang rusak atau hilang //defect sa
     // access to stock out page
     await managementInventoryProductListPage.accessNewStockMovementStockOut();
     // validate add stock out using category barang hilang atau rusak
-    await managementInventoryStockOutPage.stockOutWithCostPriceRusakDanHilang(product1);
+    await managementInventoryStockOutPage.stockOutWithCostPriceRusakDanHilangAndDetails(movement_info,product1);
     // access stock movement 
-    await managementInventoryStockMovementPage.validateStockOutProductDamageAndLost(product1);
+    await managementInventoryStockMovementPage.validateStockOutProductDamageAndLost(movement_info,product1);
     // access to stock movement detail
     await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
     // validate stock out movement detail
-    //await managementInventoryProductListPage.productListClickPergerakanStock(); // movement details not done yet
+    await managementInventoryStockMovementDetailsPage.validateDetailStockOutProduct(movement_info, product1);
+    // click to access product list sub menu
+    //await homePage.goToProductListSubmenu();
+    // validate it moves to product list page
+    //await managementInventoryProductListPage.validateProductListPageStaticText(); // SAAS-4150
 });
 
-test('Validate stock movement for stock in pembelian product with variant( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Validate stock movement for stock in pembelian product with variant( tags: @details-done @stock-out-done-adjust @melaka-product-list )', async ({page})=>
 {
     const product = {product_name:'Auto basic stock variant 01', product_sku:'', product_available_stock:'',product_cost_price:'',product_total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_in:'2',variant_cost_price:'121', variant_total_cost_price:''}
     const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_in:'2',variant_cost_price:'121', variant_total_cost_price:''}
+    const movement_info = {category_activity:'', activity_date:'', saving_notes:'only for testing'};
 
     // saas-2126 // saas-2083
     // Go to login page from landing page
@@ -104,12 +112,13 @@ test('Validate stock movement for stock in pembelian product with variant( tags:
     // access to stock in page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input for shopee product with variant 
-    await managementInventoryStockInPage.stockInWithCostProductWithVariant(product, product_variant1, product_variant2);
+    await managementInventoryStockInPage.stockInWithCostProductWithVariant(movement_info, product, product_variant1, product_variant2);
     // validate stock in pembelian variant in stock movement page
     await managementInventoryStockMovementPage.validateStockInPembelianWithVariant(product, product_variant1, product_variant2);
     // validate click lihat detail
     await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
     // validate detail stock in
+    await managementInventoryStockMovementDetailsPage.validateDetailStockInVariantProduct(movement_info, product, product_variant1, product_variant2);
 });
 
 test('Validate stock movement for stock out barang rusak atau hilang product with variant( tags: @stock-out-done-adjust @melaka-product-list )', async ({page})=>

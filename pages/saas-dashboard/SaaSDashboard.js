@@ -33,6 +33,7 @@ const {LoginPopupPage} = require('./LoginPopupPage');
 const { ManagementInventoryStockOutPage } = require('./ManagementInventory_StockOutPage');
 const { ManagementInventoryStockMovementPage } = require('./ManagementInventory_StockMovementPage');
 const {AccountingJournalPage} = require('./AccountingJournalPage');
+const { ManagementInventoryStockMovementDetailsPage } = require('./ManagementInventory_StockMovementDetailsPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -72,6 +73,7 @@ constructor(page) {
     this.managementInventoryStockOutPage = new ManagementInventoryStockOutPage(this.page);
     this.managementInventoryStockMovementPage = new ManagementInventoryStockMovementPage(this.page);
     this.accountingJournalPage = new AccountingJournalPage(this.page);
+    this.managementInventoryStockMovementDetailsPage = new ManagementInventoryStockMovementDetailsPage(this.page);
 }
 
 getLandingPage(){
@@ -211,6 +213,10 @@ getManagementInventoryStockOutPage(){
 
 getManagementInventoryStockMovementPage(){
     return this.managementInventoryStockMovementPage;
+}
+
+getManagementInventoryStockMovementDetailsPage(){
+    return this.managementInventoryStockMovementDetailsPage;
 }
 
 }
