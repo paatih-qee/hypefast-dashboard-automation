@@ -137,3 +137,22 @@ test('Validate stock movement for stock out barang rusak atau hilang product wit
     await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
     // validate lihat detail
 });
+
+// Related defect SAAS-3992
+test('Validate bread crumb on stock in and stock out ( tags:@melaka-product-list )', async ({page})=>
+{
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (connect to all MP)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to stock in page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // back again to product list sub menu
+    await homePage.goToProductListSubmenu();
+    // access to stock out page
+    await managementInventoryProductListPage.accessNewStockMovementStockOut();
+});

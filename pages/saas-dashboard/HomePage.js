@@ -172,6 +172,9 @@ constructor(page) {
     this.notification_expired_marketplace_title = '[data-testid="notification__expired__marketplace__title"]';
     this.notification_expired_marketplace_content = '[data-testid="notification__expired__marketplace__content"]';
     this.notification_expired_marketplace_link = '[data-testid="notification__expired__marketplace__link"]';
+    // Breadcrumb
+    this.breadcrumb_manajemen_inventori_link = '//*[@data-testid="breadcrumbs" and text()="Manajemen Inventori"]';
+    this.breadcrumb_daftar_produk_link = '//*[@data-testid="breadcrumbs" and text()="Daftar Produk"]';
 }
 
 async clickEditProfileMenu() {
@@ -938,6 +941,9 @@ async goToProductListSubmenu() {
     // Go to pemetaan produk (live)
     await this.page.locator(this.manajemen_inventory_product_list_submenu).click();
     await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/inventory/products',{timeout:10000});
+    // Validate breadcrumbs of Manajemen Inventori and Daftar Produk
+    await expect(this.page.locator(this.breadcrumb_manajemen_inventori_link)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.breadcrumb_daftar_produk_link)).toBeVisible();
 }
 
 async goToMyOrderMenu() {

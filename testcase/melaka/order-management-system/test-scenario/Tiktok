@@ -220,9 +220,15 @@ Why there is no dedicated bulk print button ?
 
 ---
 SAAS-2037
-https://www.figma.com/file/1MM90TwYlMHzhXORjFpjm4/%5BHandoff%5D-PRD-Order-Management-System?node-id=368-63236&t=g9nZPAsFvxBe3RGp-0
-When user open oms page Then show Atur Pickup Otomatis button is enabled and Tidak Aktif button is disabled if no active Atur Pickup Otomatis
-When click bulk pick-up automatic button Then pop up bulk pick-up is shown
+When OMS shown Then floating button bulk pick up is hidden
+When user select only 1 card order Then floating button bulk pick up is hidden
+When user select more than 1 card order then floating button bulk pick up is shown
+When user select pilih semua order then floating button bulk pick up is shown
+When floating button bulk pick up is shown Then several buttons are shown :
+    Order Dipilih : xx number
+    Batalkan : (xx number) ?
+    Atur Pengiriman Dropoff : (xx number) ?
+    Atur Pengiriman Pickup : (xx number) ?
 When pop up bulk pick-up is shown Then should show :
     Marketplace Icon
     Marketplace Name
@@ -259,6 +265,7 @@ When bulk pick up failed Then show failed notif on oms page.
 When user check several orders and do batalkan Then user see several orders are unchecked
 When removed connection Then unable to bulk pickup
 When expired connection Then unable to bulk pickup
+When success bulk pickup Then check on related tab oms, should be moved
 When success bulk pickup Then check on related marketplace
 When success bulk pickup Then check on related main dashboard
 When success bulk pickup Then check on related customer demography
@@ -266,11 +273,20 @@ When failed bulk pickup Then check on related marketplace
 When failed bulk pickup Then check on related main dashboard
 When failed bulk pickup Then check on related customer demography
 When on mobile view Then check view of bulk orders
+When success bulk pickup Then check on related partial fail if there is success ?
 
 Questions
 This story is for bulk pick up, where is the story for bulk drop off ?
 Where is the Figma for bulk pick up for Tokopedia, Shopee and Tiktok (currently there is only for Tokopedia and Shopee) ?
-Is there any Minimum and maximum availability of Tanggal and Waktu pick up
+Is there any Minimum and maximum availability of Tanggal and Waktu pick up for TikTok ?
+In floating button pick up, why need these number values ?
+    Batalkan (3)
+    Atur Pengiriman Dropoff (2)
+    Atur Pengiriman Pickup (2)
+    Need to update Figma to refine this UI UX ?
+Where is the design Figma for failed bulk pick up ?
+Explore in TikTok, which courier shipping can be set for pick up ?
+If there is 2 orders for drop off and pick up, how to handle the scenario ?
 
 ---
 SAAS-2039
@@ -303,20 +319,158 @@ What is the text for Tiktok, is it Tiktok or TikTok Shop ?
 Order card should show Store Name beneath the Marketplace Icon
 
 ---
-SAAS-2042
-When there's a buyer note from marketplace Then on order should show that buyer note
-When there's no buyer note from marketplace Then on order should hide that buyer note.
+SAAS-4006
+When there's no buyer note from marketplace Then on order should hide that buyer note
+When there's a buyer note from marketplace of |Product| with |Variant| Then on order should show that buyer note |Product| with |Variant|
+    | Product |  | Variant     |
+    | Single  |  | Non Variant |
+    | Non Single | Variant     |
 When there's a buyer note with non alpha number (special character) from marketplace Then on order should show that special character buyer note
-When removed connection then there is no tiktok buyer note and no tiktok order shown
-When expired connection then there is no tiktok buyer note and no tiktok order shown
 When on mobile view Then check view of tiktok icon buyer notes
+Check the format in Melaka, is it good or not ? When already input a good format in TikTok
+Ask if there's TikTOk with variation : 1 product without variant, 1 product with 2 variants and 1 product with 1 variant
 
 Questions
-Scenario 1 and 2 details look same
-Where is the Figma ?
-If no buyer note, what's the best UI? To show but empty note or To hide the empty note
+Do we need scenario or Figma for variant and non variant combination cases ?
+Need to add test case for unverified user
+If empty notes, why not use - (strip) instead of empty
 
 ---
+SAAS-4010
+When click order detail on | Tab | Then show pop up order detail
+    | Tab        |
+    | Semua      |
+    | Order Baru |
+    | Dikirim    |
+    | Selesai    |
+    | Batal      |
+When click order detail on | Tab | Then show pop up order detail with tracking logistic
+    | Tab        |
+    | Dikirim    |
+    | Selesai    |
+    | Batal      |
+When click order detail on Lacak button Then show pop up order detail with tracking logistic
+When open pop order detail Then should show these fields
+    Icon Marketplace
+    Marketplace Name
+    No. Order
+    Jasa Kirim
+    Status
+    Penerima
+    Catatan
+    Rincian Harga
+        Harga Produk
+            Single Product
+                Single Variant
+                Multi Variant
+            Multi Product
+                Single Variant
+                Multi Variant
+    Ongkos Kirim
+    Biaya Layanan Pembeli
+    Potongan Penjualan
+    Voucher
+        Single Voucher
+        Multi Voucher
+    Harga Dibayarkan
+    Harga Pesanan
+    Timeline Order
+When order is in state order baru and user click detail pesanan Then user get detail pesanan that is in order baru (menunggu pembayaran, dibayarkan...)
+When order is in state order dikirim and user click detail pesanan Then user get detail pesanan that is in order dikirim (menunggu dikirim, dikirim...)
+When order is in state order selesai and user click detail pesanan Then user get detail pesanan that is in order selesai (completed, etc...)
+When order is in state order batal and user click detail pesanan Then user get detail pesanan that is in order batal (cancel by buyer, cancel by seller, etc...)
+
+Question
+Is there any entry point Order Detail on tab Batal ?
+There is 2 kind of cancellation : Pembatalan dan Bermasalah, how about those cases ?
+If cancel from TikTok, how is the handling ?
+
+---
+SAAS-4016
+When open pop up Atur Pengiriman and related shipping is available for pick up Then show Drop Off enabled and Pickup option enabled
+When open pop up Atur Pengiriman and related shipping is not available for pick up Then show Drop Off enabled and Pickup option disabled
+When select Drop Off or Pickup Then update the data to seller center ?
+When Pilih Tanggal dan Waktu Pickup Then get the data of them from seller center endpoint ?
+When Pilih Tanggal dan Waktu Pickup Then only 3 list for Tanggal and 5 list for Waktu ?
+When Pilih Tanggal dan Waktu Pickup and there are holidays date Then related holidays date are disabled or not shown ?
+When unverified try select atur pengiriman Then unverified user can't select atur pengiriman
+When select Pilih Tanggal Then should show from current time ? Contohnya, sekarang jam 3 sore, seharusnya ga muncul pilihan jam 10 pagi
+
+Question
+If already click the Simpan, can it be changed again ?
+Is maximum time of shipping in TikTok is 3 days, same as Tokopedia and Shopee ?
+Is there any validation of notification success after click Simpan ?
+
+---
+SAAS-4091
+When from marketplace order is expired or shipping plan is applied and user click set up plan (atur pengiriman otomatis) Then get notif error
+When from marketplace order is expired or shipping plan is applied and user click shipping plan (atur pengiriman) Then get notif error
+When from marketplace order is done or cancelled is applied and user click shipping plan (atur pengiriman) Then get notif error ?
+
+---
+SAAS-4099
+When get sync webhook and order is active Then stock in stock mapping channel is reduced
+When get sync webhook and order is inactive Then stock in stock mapping channel is not reduced ?
+
+---
+SAAS-4106
+When get sync webhook and order is from active to inactive before Then stock in stock mapping channel is increased
+
+---
+SAAS-4109
+When open desktop view and get sync webhook and order from marketplace is not cancelled yet and user click cancel order Then show pop up cancel
+When open desktop view and get get sync webhook and order from marketplace is already cancelled and user click cancel order Then show failed notification
+When open mobile view and get sync webhook and order from marketplace is not cancelled yet and user click cancel order Then show pop up cancel
+When open mobile view and get get sync webhook and order from marketplace is already cancelled and user click cancel order Then show failed notification
+
+---
+SAAS-4113
+When open pop up alasan batalkan order and select | Alasan | Then order become cancelled and related stock is increased on Melaka and Marketplace ?
+    | Alasan                        |
+    | Area di luar jangkauan        |
+    | COD tidak tersedia            |
+    | Pembeli mengajukan pembatalan |
+When open pop up alasan batalkan order and select | Alasan | with | Product | and | Variant |Then order become cancelled and related stock is 0 on Melaka and Marketplace ?
+    | Alasan        | Product   | Variant   |
+    | Stok Habis    | Single    | Single    |
+    |               | Multi     | Multi     |
+
+---
+SAAS-4116
+When user select several order and select floating button pick up and order is already expired, shipped or completed ? Then bulk pick up get notif warning error
+When user select several order and select floating button drop off and order is already expired, shipped or completed ? Then bulk drop off get notif warning error
+When user select several order and select floating button atur pengiriman and order is already expired, shipped or completed ? Then bulk atur pengiriman get notif warning error
+
+---
+SAAS-4118
+When user open bulk pick up page and connect to tokopedia, shopee and tiktok Then show related marketplaces (tokopedia, shopee, tiktok)
+When user select several orders from several courier, ex. anteraja and j&t and open bulk pick up page Then show related shipping courier and shipping level (ex. anteraja economy and j&t express)
+When user select several orders with | Product | and | Variant | and open bulk pick up page Then should show bulk pick up page with | Product | and | Variant |
+    | Product   | Variant   |
+    | Single    | Single    |
+    | Multi     | Multi     |
+When user open bulk pick up page and select Tanggal Pickup Then should show today Tanggal Pickup
+When user open bulk pick up page and select Waktu Pickup Then should current date until current date + 3 ? Waktu Pickup
+When user open bulk pick up page and click Kembali Then back to oms page with bulk pick up page is disappeared
+When user open bulk pick up page and open in mobile view Then should get proper mobile view
+
+---
+SAAS-4125
+When user select several orders and click bulk drop off Then bulk drop off page shown with these fields and their values should show (Order ID, Nama Produk, Varian (with sku), Aksi)
+When user open bulk drop off and click Kembali Then back to oms page and bulk drop off page disappeared
+When user open bulk drop off and doesn't input no resi for Tokopedia on Aksi field and click Konfirmasi button Then fail bulk drop off
+When user open bulk drop off and input no resi on Aksi field and click Konfirmasi button Then success bulk drop off
+When user open bulk drop off and click Konfirmasi and success Then show success notif of how many success
+When user open bulk drop off and click Konfirmasi and failed Then show failed notif ?
+
+Questions
+For TikTok, need to input AWB ?
+
+---
+SAAS-4131
+When user open bulk pick up and click Konfirmasi and success Then show success notif of how many success ?
+When user open bulk drop off and click Konfirmasi and failed Then show failed notif of how many failed ?
+
 Overall
 PM needs to input what's the Figma screenshot for each story
 Do we need release 1, 2, 3 ? If yes, which stories do we need for release 1, 2, 3 ?

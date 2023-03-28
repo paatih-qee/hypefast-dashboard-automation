@@ -101,6 +101,10 @@ constructor(page) {
     this.stock_movement_popup_continue = '[data-testid="stock-movement-popup__button__continue"]';
     // stock allocation snackbar
     this.stock_allocation_success_snackbar = '[data-testid="inventory-product-list__text__stock-allocation-success-snackbar"]';
+    // breadcrumb
+    this.breadcrumb_pergerakan_stok_link = '//*[@data-testid="breadcrumbs" and text()="Pergerakan Stok "]';
+    this.breadcrumb_stok_masuk_link = '//*[@data-testid="breadcrumbs" and text()="Pergerakan Stok: Stok Masuk Baru"]';
+    this.breadcrumb_stok_keluar_link = '//*[@data-testid="breadcrumbs" and text()="Pergerakan Stok: Stok Keluar Baru "]';
 }
 
 async validateProductListPageStaticText(){
@@ -178,6 +182,9 @@ async accessNewStockMovementStockIn(){
     if (flag === 'TRUE'){
         await this.accessStockMovement();
         await this.access.stockMovementClickStockIn();
+        await this.page.waitForTimeout(1000);
+        // await expect(this.page.locator(this.breadcrumb_pergerakan_stok_link)).toBeVisible({timeout:5000}); Defect SAAS-3992
+        await expect(this.page.locator(this.breadcrumb_stok_masuk_link)).toBeVisible({timeout:5000});
     } else {
         await this.page.click(this.stock_movement_button);
         await this.validateStockMovementPopup();
@@ -185,6 +192,9 @@ async accessNewStockMovementStockIn(){
         await this.page.click(this.stock_movement_popup_stock_in_content);
         await this.validateStockMovementPopup(); // Defect SAAS-3525
         await this.page.click(this.stock_movement_popup_continue);
+        await this.page.waitForTimeout(1000);
+        // await expect(this.page.locator(this.breadcrumb_pergerakan_stok_link)).toBeVisible({timeout:5000}); Defect SAAS-3992
+        await expect(this.page.locator(this.breadcrumb_stok_masuk_link)).toBeVisible({timeout:5000});
     }
 }
 
@@ -194,17 +204,24 @@ async accessNewStockMovementStockOut(){
     if (flag === 'TRUE'){
         await this.accessStockMovement();
         await this.access.stockMovementClickStockOut();
+        await this.page.waitForTimeout(1000);
+        // await expect(this.page.locator(this.breadcrumb_pergerakan_stok_link)).toBeVisible({timeout:5000}); Defect SAAS-3992
+        await expect(this.page.locator(this.breadcrumb_stok_keluar_link)).toBeVisible({timeout:5000});
     } else {
         await this.page.click(this.stock_movement_button);
         await this.validateStockMovementPopup();
         await this.page.click(this.stock_movement_popup_stock_out_content);
         await this.page.click(this.stock_movement_popup_continue);
+        await this.page.waitForTimeout(1000);
+        // await expect(this.page.locator(this.breadcrumb_pergerakan_stok_link)).toBeVisible({timeout:5000}); Defect SAAS-3992
+        await expect(this.page.locator(this.breadcrumb_stok_keluar_link)).toBeVisible({timeout:5000});
     }
 }
 
 async accessStockMovement(){
     await this.validateProductListPageStaticText();
     await this.page.click(this.stock_movement_button);
+    await expect(this.page.locator(this.breadcrumb_pergerakan_stok_link)).toBeVisible({timeout:5000});
 }
 
 async searchProductAndClickStockMapping(product){
