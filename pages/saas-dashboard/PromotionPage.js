@@ -153,7 +153,7 @@ async verifyPromotionStatusAlreadyChangedAndGoneFromList(promotion_data) {
         await expect(this.page.locator(this.promotion_list_end_time_promosi_text).nth(0)).not.toHaveText(await promotion_data.promotion_end_time);
 }
 
-async deleteSinglePromotion(promotion_name) {
+async deleteSinglePromotion(promotion_data) {
     await this.page.click(this.promotion_list_dropdownMobileDrawer+">> nth=0");
     await this.page.click(this.promotion_list_delete_dropdownItemProps+">> nth=0");
     // Delete popup confirmation
@@ -161,6 +161,8 @@ async deleteSinglePromotion(promotion_name) {
     // Assert snackbar success delete
     // Assert that promotion gone from promotion list
     await this.page.waitForTimeout(3000);
+    await this.page.fill(this.search_promotion_field, '');
+    await this.page.fill(this.search_promotion_field, await promotion_data.promotion_name);
     const noDataInformation = await this.page.locator(this.no_data_information).isVisible();
     const noDataInformation2 = await this.page.locator(this.no_data_information2).isVisible();
     if (noDataInformation) {
@@ -168,7 +170,7 @@ async deleteSinglePromotion(promotion_name) {
     } else if (noDataInformation2) {
         await expect(this.page.locator(this.no_data_information2)).toBeVisible();
     } else
-        await expect(this.page.locator(this.promotion_list_nama_promosi_text).nth(0)).not.toHaveText(await promotion_name.promotion_name);
+        await expect(this.page.locator(this.promotion_list_nama_promosi_text).nth(0)).not.toHaveText(await promotion_data.promotion_name);
 }
 
 async verifiedDraftDeleted(promotion_name) {

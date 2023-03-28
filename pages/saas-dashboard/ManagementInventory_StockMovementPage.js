@@ -36,7 +36,7 @@ constructor(page){
     this.total_selling_price_movement_list = '[data-testid="inventory-stock-movement__text__total-selling-price"]';
     this.purchasing_price_movement_list = '[data-testid="inventory-stock-movement__text__purchasing-price"]';
     this.total_purchasing_price_movement_list = '[data-testid="inventory-stock-movement__text__total-purchasing-price"]';
-    this.expand_another_product_movement_list = '[data-testid="inventory-stock-movement__text__expand-another-product"]';
+    this.expand_another_product_movement_list = '[data-testid="inventory-stock-movement__text__more-product"]';
     // variant level
     // this.available_variant_movement_list = '[data-testid="inventory-stock-movement__text__available-variant"]';
     this.available_variant_movement_list = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[2]/div/div[2]/div/div[2]/div[1]/div[4]/div/div[2]/button';
@@ -285,10 +285,12 @@ async validateStockOutDamageLostWithVariant(product, product_variant1, product_v
 async validateStockOutMoreProduct(product,movement){
     await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Keluar");
     await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Barang Rusak atau Hilang");
-    // await expect(this.page.locator(this.total_product_movement_list+">> nth=0")).toHaveText("5"); // missing test-ID
-    // movement.total_product = await this.page.textContent(this.total_product_movement_list+">> nth=0"); // missing test-ID
+    movement.total_product = await this.page.textContent(this.total_product_movement_list+">> nth=0");
+    // because link text is xx product, xx is equal to total product minus by 3
+    const tot_prod = parseInt(await movement.total_product) - 3;
+    console.log("total produk = " +tot_prod);
     await expect(this.page.locator(this.see_detail_movement_list+">> nth=0")).toHaveText("Lihat Detail");
-    await expect(this.page.locator(this.see_other_product+">> nth=0")).toHaveText("Lihat "+await movement.total_product+" Produk Lainnya"); // defect saas-3868
+    await expect(this.page.locator(this.expand_another_product_movement_list+">> nth=0")).toHaveText("Lihat "+tot_prod+" Produk Lainnya"); // defect saas-3868
 }
 
 async validateFiveProductStockOut(product,movement){
