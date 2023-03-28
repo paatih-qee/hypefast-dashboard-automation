@@ -31,6 +31,7 @@ constructor(page) {
     this.daftar_sekarang_button = '[data-testid="register__button__sign-up"]';
     this.syarat_dan_ketentuan_link = '[data-testid="register__text-link__tnc"] a';
     this.masuk_link = '[data-testid="register__text-link__login"] a';
+    this.register_tnc_checkbox= '[data-testid="register__checkbox__tnc"]';
     //success register
     this.register_complete_title_text = '[data-testid="register-complete__text__title"]';
     this.register_complete_email_verification_sticky_box = '[data-testid="register-complete__sticky-box__verification"]';
@@ -134,6 +135,7 @@ async registerNewUserToSAASDashboard(user) {
     await this.page.fill(this.kata_sandi_text_field, await user.password);
     await this.page.click(this.konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, await user.password);
+    await this.page.click(this.register_tnc_checkbox);
     await this.page.click(this.daftar_sekarang_button);
     // assert registration complete
     await expect(this.page.locator(this.register_complete_title_text)).toHaveText('Akunmu selesai dibuat!');
@@ -159,6 +161,9 @@ async failedToAddRegisteredEmail(user) {
     await this.page.fill(this.kata_sandi_text_field, await user.password);
     await this.page.click(this.konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, await user.password);
+    await expect(this.page.locator(this.daftar_sekarang_button)).toBeDisabled();
+    await this.page.click(this.register_tnc_checkbox);
+    await expect(this.page.locator(this.daftar_sekarang_button)).toBeEnabled();
     await this.page.click(this.daftar_sekarang_button);
     await expect(this.page.locator(this.email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
     await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
@@ -197,9 +202,12 @@ async goToLoginPageFromRegisterPage(){
 }
 
 async goToSyaratdanKentuanPageFromRegisterPage(){
-    await this.page.click(this.syarat_dan_ketentuan_link);
-    await this.page.waitForTimeout(2000);
-    await expect(this.page).toHaveURL(/.*\/term-condition/);
+    const [newTab] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await  this.page.click(this.syarat_dan_ketentuan_link)
+    ]);
+    const url = await newTab.url();
+    expect(url).toContain("term-condition");
 }
 
 async registerSaasDashboardUsingNewEmail(update_email_data) {
@@ -208,6 +216,7 @@ async registerSaasDashboardUsingNewEmail(update_email_data) {
     await this.page.fill(this.email_text_field, await update_email_data.email);
     await this.page.fill(this.kata_sandi_text_field, 'Testingdev123');
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, 'Testingdev123');
+    await this.page.click(this.register_tnc_checkbox);
     await this.page.click(this.daftar_sekarang_button);
     // assert registration complete
     await expect(this.page.locator(this.email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
