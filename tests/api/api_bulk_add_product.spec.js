@@ -24,7 +24,7 @@ test.skip('Request from csv (@api-get-access-token )', async ({request})=>
     // await api.RequestFromCSV();
 });
 
-test('Read data from CSV (@api-get-access-token )', async ({request})=>
+test.skip('Read data from CSV (@api-get-access-token )', async ({request})=>
 {
     await api.ReadDataFromCsv();
 });

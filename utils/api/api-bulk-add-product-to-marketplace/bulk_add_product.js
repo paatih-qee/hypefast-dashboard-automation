@@ -120,6 +120,342 @@ async BulkAddProductTokopedia() {
                          "url": "3T9DAOQIUDo"
                      }
                  ]
+               },
+               {
+                  "Name":"Product Testing 3",
+                  "condition":"NEW",
+                  "Description":"Product Testing 3 description",
+                  "sku":"TST1",
+                  "price":10000,
+                  "status":"LIMITED",
+                  "stock":900,
+                  "min_order":1,
+                  "category_id":1817,
+                  "price_currency":"IDR",
+                  "weight":200,
+                  "weight_unit":"GR",
+                  "is_free_return":false,
+                  "is_must_insurance":false,
+                  "pictures":[
+                     {
+                        "file_path":"https://ecs7.tokopedia.net/img/cache/700/product-1/2017/9/27/5510391/5510391_9968635e-a6f4-446a-84d0-ff3a98a5d4a2.jpg"
+                     }
+                  ],
+                  "wholesale":[
+                     {
+                        "min_qty":2,
+                        "price":9500
+                     },
+                     {
+                        "min_qty":3,
+                        "price":9000
+                     }
+                  ],
+                  "preorder":{
+                     "is_active":true,
+                     "duration":5,
+                     "time_unit":"DAY"
+                  },
+                  "videos": [
+                     {
+                         "source": "youtube",
+                         "url": "3T9DAOQIUDo"
+                     }
+                 ]
+               },
+               {
+                  "Name":"Product Testing 4",
+                  "condition":"NEW",
+                  "Description":"Product Testing 4 description",
+                  "sku":"TST1",
+                  "price":10000,
+                  "status":"LIMITED",
+                  "stock":900,
+                  "min_order":1,
+                  "category_id":1817,
+                  "price_currency":"IDR",
+                  "weight":200,
+                  "weight_unit":"GR",
+                  "is_free_return":false,
+                  "is_must_insurance":false,
+                  "pictures":[
+                     {
+                        "file_path":"https://ecs7.tokopedia.net/img/cache/700/product-1/2017/9/27/5510391/5510391_9968635e-a6f4-446a-84d0-ff3a98a5d4a2.jpg"
+                     }
+                  ],
+                  "wholesale":[
+                     {
+                        "min_qty":2,
+                        "price":9500
+                     },
+                     {
+                        "min_qty":3,
+                        "price":9000
+                     }
+                  ],
+                  "preorder":{
+                     "is_active":true,
+                     "duration":5,
+                     "time_unit":"DAY"
+                  },
+                  "videos": [
+                     {
+                         "source": "youtube",
+                         "url": "3T9DAOQIUDo"
+                     }
+                 ]
+               },
+               {
+                  "Name":"Product Testing 5",
+                  "condition":"NEW",
+                  "Description":"Product Testing 5 description",
+                  "sku":"TST1",
+                  "price":10000,
+                  "status":"LIMITED",
+                  "stock":900,
+                  "min_order":1,
+                  "category_id":1817,
+                  "price_currency":"IDR",
+                  "weight":200,
+                  "weight_unit":"GR",
+                  "is_free_return":false,
+                  "is_must_insurance":false,
+                  "pictures":[
+                     {
+                        "file_path":"https://ecs7.tokopedia.net/img/cache/700/product-1/2017/9/27/5510391/5510391_9968635e-a6f4-446a-84d0-ff3a98a5d4a2.jpg"
+                     }
+                  ],
+                  "wholesale":[
+                     {
+                        "min_qty":2,
+                        "price":9500
+                     },
+                     {
+                        "min_qty":3,
+                        "price":9000
+                     }
+                  ],
+                  "preorder":{
+                     "is_active":true,
+                     "duration":5,
+                     "time_unit":"DAY"
+                  },
+                  "videos": [
+                     {
+                         "source": "youtube",
+                         "url": "3T9DAOQIUDo"
+                     }
+                 ]
+               },
+               {
+                  "Name":"Product Testing 6",
+                  "condition":"NEW",
+                  "Description":"Product Testing 6 description",
+                  "sku":"TST1",
+                  "price":10000,
+                  "status":"LIMITED",
+                  "stock":900,
+                  "min_order":1,
+                  "category_id":1817,
+                  "price_currency":"IDR",
+                  "weight":200,
+                  "weight_unit":"GR",
+                  "is_free_return":false,
+                  "is_must_insurance":false,
+                  "pictures":[
+                     {
+                        "file_path":"https://ecs7.tokopedia.net/img/cache/700/product-1/2017/9/27/5510391/5510391_9968635e-a6f4-446a-84d0-ff3a98a5d4a2.jpg"
+                     }
+                  ],
+                  "wholesale":[
+                     {
+                        "min_qty":2,
+                        "price":9500
+                     },
+                     {
+                        "min_qty":3,
+                        "price":9000
+                     }
+                  ],
+                  "preorder":{
+                     "is_active":true,
+                     "duration":5,
+                     "time_unit":"DAY"
+                  },
+                  "videos": [
+                     {
+                         "source": "youtube",
+                         "url": "3T9DAOQIUDo"
+                     }
+                 ]
+               },
+               {
+                  "Name":"Product Testing 7",
+                  "condition":"NEW",
+                  "Description":"Product Testing 7 description",
+                  "sku":"TST1",
+                  "price":10000,
+                  "status":"LIMITED",
+                  "stock":900,
+                  "min_order":1,
+                  "category_id":1817,
+                  "price_currency":"IDR",
+                  "weight":200,
+                  "weight_unit":"GR",
+                  "is_free_return":false,
+                  "is_must_insurance":false,
+                  "pictures":[
+                     {
+                        "file_path":"https://ecs7.tokopedia.net/img/cache/700/product-1/2017/9/27/5510391/5510391_9968635e-a6f4-446a-84d0-ff3a98a5d4a2.jpg"
+                     }
+                  ],
+                  "wholesale":[
+                     {
+                        "min_qty":2,
+                        "price":9500
+                     },
+                     {
+                        "min_qty":3,
+                        "price":9000
+                     }
+                  ],
+                  "preorder":{
+                     "is_active":true,
+                     "duration":5,
+                     "time_unit":"DAY"
+                  },
+                  "videos": [
+                     {
+                         "source": "youtube",
+                         "url": "3T9DAOQIUDo"
+                     }
+                 ]
+               },
+               {
+                  "Name":"Product Testing 8",
+                  "condition":"NEW",
+                  "Description":"Product Testing 8 description",
+                  "sku":"TST1",
+                  "price":10000,
+                  "status":"LIMITED",
+                  "stock":900,
+                  "min_order":1,
+                  "category_id":1817,
+                  "price_currency":"IDR",
+                  "weight":200,
+                  "weight_unit":"GR",
+                  "is_free_return":false,
+                  "is_must_insurance":false,
+                  "pictures":[
+                     {
+                        "file_path":"https://ecs7.tokopedia.net/img/cache/700/product-1/2017/9/27/5510391/5510391_9968635e-a6f4-446a-84d0-ff3a98a5d4a2.jpg"
+                     }
+                  ],
+                  "wholesale":[
+                     {
+                        "min_qty":2,
+                        "price":9500
+                     },
+                     {
+                        "min_qty":3,
+                        "price":9000
+                     }
+                  ],
+                  "preorder":{
+                     "is_active":true,
+                     "duration":5,
+                     "time_unit":"DAY"
+                  },
+                  "videos": [
+                     {
+                         "source": "youtube",
+                         "url": "3T9DAOQIUDo"
+                     }
+                 ]
+               },
+               {
+                  "Name":"Product Testing 9",
+                  "condition":"NEW",
+                  "Description":"Product Testing 9 description",
+                  "sku":"TST1",
+                  "price":10000,
+                  "status":"LIMITED",
+                  "stock":900,
+                  "min_order":1,
+                  "category_id":1817,
+                  "price_currency":"IDR",
+                  "weight":200,
+                  "weight_unit":"GR",
+                  "is_free_return":false,
+                  "is_must_insurance":false,
+                  "pictures":[
+                     {
+                        "file_path":"https://ecs7.tokopedia.net/img/cache/700/product-1/2017/9/27/5510391/5510391_9968635e-a6f4-446a-84d0-ff3a98a5d4a2.jpg"
+                     }
+                  ],
+                  "wholesale":[
+                     {
+                        "min_qty":2,
+                        "price":9500
+                     },
+                     {
+                        "min_qty":3,
+                        "price":9000
+                     }
+                  ],
+                  "preorder":{
+                     "is_active":true,
+                     "duration":5,
+                     "time_unit":"DAY"
+                  },
+                  "videos": [
+                     {
+                         "source": "youtube",
+                         "url": "3T9DAOQIUDo"
+                     }
+                 ]
+               },
+               {
+                  "Name":"Product Testing 10",
+                  "condition":"NEW",
+                  "Description":"Product Testing 10 description",
+                  "sku":"TST1",
+                  "price":10000,
+                  "status":"LIMITED",
+                  "stock":900,
+                  "min_order":1,
+                  "category_id":1817,
+                  "price_currency":"IDR",
+                  "weight":200,
+                  "weight_unit":"GR",
+                  "is_free_return":false,
+                  "is_must_insurance":false,
+                  "pictures":[
+                     {
+                        "file_path":"https://ecs7.tokopedia.net/img/cache/700/product-1/2017/9/27/5510391/5510391_9968635e-a6f4-446a-84d0-ff3a98a5d4a2.jpg"
+                     }
+                  ],
+                  "wholesale":[
+                     {
+                        "min_qty":2,
+                        "price":9500
+                     },
+                     {
+                        "min_qty":3,
+                        "price":9000
+                     }
+                  ],
+                  "preorder":{
+                     "is_active":true,
+                     "duration":5,
+                     "time_unit":"DAY"
+                  },
+                  "videos": [
+                     {
+                         "source": "youtube",
+                         "url": "3T9DAOQIUDo"
+                     }
+                 ]
                }
             ]
          }
@@ -150,8 +486,8 @@ async BulkAddProductShopee() {
        },
        data :
        {
-         "description":"Product testing description 4",
-         "item_name":"Product Testing 4",
+         "description":"Product testing description 5",
+         "item_name":"Product Testing 5",
          "category_id":100419,
          "brand":{
              "brand_id":0,
@@ -259,32 +595,6 @@ async getAccessTokenInternal(user_id){
    expect(body.message).toBe(`success`);
 
    return [access_token, shop_id]
-}
-
-async RequestFromCSV() {
-//    const parseCsv = csv => {
-//   let lines = csv.split("\n");
-//   const header = lines.shift().split(",")
-//   return  lines.map(line => {
-//     const bits = JSON.parse("[" + line + "]")
-//     let obj = {};
-//     header.forEach((h, i) => obj[h] = bits[i]); // or use reduce here
-//     // optional:
-//     obj["includeInAuto"] = obj["includeInAuto"] === "true";
-//     return obj;
-//   });
-// };
-
-// const csv = `category,name,includeInAuto,srNumber,testType
-// "Test1","Name1","true",1,"type1"
-// "Test2","Name2","true",1,"type2"
-// "Test3","Name3","true",1,"type3"
-// "Test4","Name4","true",1,"type4"
-// "Test5","Name5","true",1,"type5"
-// "Test6","Name6","true",1,"type6"
-// "Test7","Name7","true",1,"type7"`
-
-// console.log(parseCsv(csv));
 }
 
 async ReadDataFromCsv() {
