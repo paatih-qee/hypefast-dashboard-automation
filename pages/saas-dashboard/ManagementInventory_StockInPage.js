@@ -50,6 +50,7 @@ constructor(page) {
     this.popup_add_product_next_page = '[data-testid="__arrow__next"]';
     this.popup_add_product_previous_page = '[data-testid="__arrow__previous"]';
     // product list product level
+    this.added_product = '[data-testid="inventory-stock-out-product-list__text__total-available-sku"]';
     this.product_list_bulk_update = '[data-testid="inventory-stock-in-product-list__button__bulk-update"]';
     this.product_list_bulk_update_price = '[data-testid="inventory-stock-in-product-list__button__bulk-update-capital-price"]';
     this.product_list_bulk_update_stock = '[data-testid="inventory-stock-in-product-list__button__bulk-update-stock-in"]';
@@ -218,6 +219,10 @@ async selectAndAddProductFromPopup(...product){
     }
     // click pilih SKU
     await this.page.click(this.popup_add_product_add_sku);
+    await this.page.waitForTimeout(1000);
+    // add toautomate SAAS-3879
+    let y = product.length;
+    await expect(this.page.locator(this.added_product)).toHaveText(y + " SKU tersedia");
 }
 
 async removeProductFromPopup(new_product,...product){
@@ -851,7 +856,7 @@ async pengembalianValidateImportDataOrder(order_data){
     await expect(this.page.locator(this.import_order_popup_product_name)).toHaveText(await order_data.product_name);
 }
 
-async validateStockInProblematicStock(product1){
+async validateStockInProblematicStock(product1,product2){
     // defect SAAS-3420
     // await expect(this.page.locator(this.stock_in_title)).toHaveText('Stok Masuk Baru'); // defect SAAS-2751
     await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
@@ -861,6 +866,12 @@ async validateStockInProblematicStock(product1){
     await this.page.click(this.product_list_available_variant);
     await expect(this.page.locator(this.product_list_variant_total_stock_in+">> nth=0")).toHaveValue('2');
     await expect(this.page.locator(this.product_list_variant_total_stock_in+">> nth=1")).toHaveValue('0');
+    await this.page.click(this.product_list_available_variant);
+    await this.page.fill(this.keyword_search_field,'');
+    await this.page.waitForTimeout(1000);
+    // add automation for saas-3865
+    await this.page.fill(this.keyword_search_field,await product2.product_name);
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product2.product_name);
 }
 
 }

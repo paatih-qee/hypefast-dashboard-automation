@@ -171,10 +171,11 @@ test('Validate Stock out using bulk update( tags: @stock-out-done-adjust @melaka
     await managementInventoryStockOutPage.validateProductStockBulkUpdate(product1, product2);
 });
 
-test('Validate Stock out using single update( tags:@stock-out-done-adjust @melaka-product-list @paralel)', async ({page})=>
+test('Validate Stock out using single update( tags: @stock-out-done-adjust @melaka-product-list @paralel)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product3 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-221 // saas-3162 // saas-3164 // saas-3162 // saas-3164
     // Go to login page from landing page
@@ -193,6 +194,9 @@ test('Validate Stock out using single update( tags:@stock-out-done-adjust @melak
     await managementInventoryStockOutPage.selectAndAddProductFromPopup(product1,product2);
     // input single stock and harga modal
     await managementInventoryStockOutPage.singleUpdateStockOut(product1,product2);
+    // add another product to check its not reset the curent value
+    // adjust toautomate SAAS-3880
+    await managementInventoryStockOutPage.selectAndAddProductFromPopup(product3);
     // validate product in product list
     await managementInventoryStockOutPage.validateProductAddedToProductList(product1,product2);
 });
@@ -222,7 +226,7 @@ test('Verified User click pilih semua and reset button stock out ( tags:@stock-o
     
 });
 
-test('Verified User bulk remove product for stock out( tags:@stock-out-done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User bulk remove product for stock out( tags: @stock-out-done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -244,4 +248,6 @@ test('Verified User bulk remove product for stock out( tags:@stock-out-done-adju
     await managementInventoryStockOutPage.selectAndAddProductFromPopup(product1, product2);
     // remove the product using bulk update
     await managementInventoryStockOutPage.validateRemoveBulkUpdate(product1, product2);
+    // re-add product after delete the product , adjust touatomate SAAS-3910
+    await managementInventoryStockOutPage.selectAndAddProductFromPopup(product1, product2);
 });

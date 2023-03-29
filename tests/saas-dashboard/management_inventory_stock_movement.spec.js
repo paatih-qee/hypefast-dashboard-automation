@@ -88,9 +88,9 @@ test('Validate stock movement for stock out barang rusak atau hilang // Defect S
     // validate stock out movement detail
     await managementInventoryStockMovementDetailsPage.validateDetailStockOutProduct(movement_info, product1);
     // click to access product list sub menu
-    //await homePage.goToProductListSubmenu();
+    await homePage.goToProductListSubmenu();
     // validate it moves to product list page
-    //await managementInventoryProductListPage.validateProductListPageStaticText(); // SAAS-4150
+    await managementInventoryProductListPage.validateProductListPageStaticText(); // SAAS-4150
 });
 
 test('Validate stock movement for stock in pembelian product with variant( tags: @details-done @stock-out-done-adjust @melaka-product-list )', async ({page})=>
