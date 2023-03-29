@@ -33,6 +33,8 @@ const {LoginPopupPage} = require('./LoginPopupPage');
 const { ManagementInventoryStockOutPage } = require('./ManagementInventory_StockOutPage');
 const { ManagementInventoryStockMovementPage } = require('./ManagementInventory_StockMovementPage');
 const {AccountingJournalPage} = require('./AccountingJournalPage');
+const {ManagementInventoryAddMelakaProductPage} = require('./ManagementInventory_AddMelakaProductPage');
+const {ManagementInventorySkuMappingPage} = require('./ManagementInventory_SkuMappingPage');
 const { ManagementInventoryStockMovementDetailsPage } = require('./ManagementInventory_StockMovementDetailsPage');
 
 class SaaSDashboard {
@@ -73,6 +75,8 @@ constructor(page) {
     this.managementInventoryStockOutPage = new ManagementInventoryStockOutPage(this.page);
     this.managementInventoryStockMovementPage = new ManagementInventoryStockMovementPage(this.page);
     this.accountingJournalPage = new AccountingJournalPage(this.page);
+    this.ManagementInventoryAddMelakaProductPage = new ManagementInventoryAddMelakaProductPage(this.page);
+    this.ManagementInventorySkuMappingPage = new ManagementInventorySkuMappingPage(this.page);
     this.managementInventoryStockMovementDetailsPage = new ManagementInventoryStockMovementDetailsPage(this.page);
 }
 
@@ -213,6 +217,14 @@ getManagementInventoryStockOutPage(){
 
 getManagementInventoryStockMovementPage(){
     return this.managementInventoryStockMovementPage;
+}
+
+getManagementInventoryAddMelakaProductPage(){
+    return this.ManagementInventoryAddMelakaProductPage;
+}
+
+getManagementInventorySkuMappingPage(){
+    return this.ManagementInventorySkuMappingPage;
 }
 
 getManagementInventoryStockMovementDetailsPage(){
