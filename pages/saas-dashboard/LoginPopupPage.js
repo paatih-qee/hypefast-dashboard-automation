@@ -35,6 +35,7 @@ constructor(page) {
     this.popup_register_daftar_sekarang_button = '[data-testid="event_detail_register_popup__button__sign-up"]';
     this.popup_register_syarat_dan_ketentuan_link = '[data-testid="event_detail_register_popup__text-link__tnc"]';
     this.popup_register_masuk_link = '[data-testid="event_detail_register_popup__text-link__login"]';
+    this.register_tnc_checkbox= '[data-testid="register__checkbox__tnc"]';
 }
 
 async validateLoginPopup(){
@@ -90,6 +91,9 @@ async registerToMelakaWithValidData(user) {
     await this.page.click(this.popup_register_konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.popup_register_konfirmasi_kata_sandi_text_field, await user.password);
     await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.popup_register_daftar_sekarang_button)).toBeDisabled();
+    await this.page.click(this.register_tnc_checkbox);
+    await expect(this.page.locator(this.popup_register_daftar_sekarang_button)).toBeEnabled();
     await this.page.click(this.popup_register_daftar_sekarang_button);
 }
 
@@ -109,6 +113,7 @@ async failedregisterToParticipatingEvents(user) {
     await this.page.fill(this.popup_register_kata_sandi_text_field, await user.password);
     await this.page.click(this.popup_register_konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.popup_register_konfirmasi_kata_sandi_text_field, await user.password);
+    await this.page.click(this.register_tnc_checkbox);
     await this.page.click(this.popup_register_daftar_sekarang_button);
     await expect(this.page.locator(this.popup_register_email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
     await expect(this.page.locator(this.popup_register_email_error_message)).toHaveAttribute('class', /text-red-R700/);
