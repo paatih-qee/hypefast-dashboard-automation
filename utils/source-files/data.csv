@@ -1,0 +1,16 @@
+{
+"expected_fields" : 3,
+"n_iso_8859_1" : 0,
+"n_utf8_longer_than_1byte" : 0,
+"n_wincp1252" : 0,
+"successfully_parsed" : 0,
+"total_errors" : 0,
+"total_records" : 0,
+"header" :  [ 
+    "abcd",
+    "efgh",
+    "1235"
+ ] 
+,
+"parsed_data":[
+]}
