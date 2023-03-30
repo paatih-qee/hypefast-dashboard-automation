@@ -1,6 +1,22 @@
 image: mcr.microsoft.com/playwright:v1.23.1-focal
 # default
 steps:
+  - step: &delete-cache
+      name: delete cache if changes in build dependencies
+      condition:
+        changesets:
+          includePaths:
+          - package.json
+          - package-lock.json
+      script:
+      - pipe: atlassian/bitbucket-clear-cache:3.2.0
+        variables:
+          BITBUCKET_USERNAME: $BITBUCKET_APP_USERNAME
+          BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+          CACHES:
+          - npm
+          - playwright
+          - node
   - step: &build-test
       name: Build and test
       script:
@@ -399,13 +415,13 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &saas-nightly-desktop-accounting-journal-multi-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Mission Onboarding Multi Worker'
+      name: 'E2E Test Melaka Dashboard - Nightly Mission Onboarding Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-accjur-parallel --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-accjur-parallel --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -643,13 +659,13 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
-      name: 'Mobile E2E Test Melaka Dashboard - Smoke Test Accounting Journal Multi Worker'
+      name: 'Mobile E2E Test Melaka Dashboard - Smoke Test Accounting Journal Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-accjur-parallel --retries=1 --project=phone --reporter=line,html
+        - npx playwright test -g @melaka-smoke-test-accjur-parallel --workers=1 --retries=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -859,6 +875,7 @@ steps:
 pipelines:
   default:
     - parallel:
+      - step: *delete-cache
       - step: *build-test
       - step: *lint
   custom:
