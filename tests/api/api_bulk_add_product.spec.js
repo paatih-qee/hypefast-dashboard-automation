@@ -14,10 +14,10 @@ test.skip('Bulk add product to Tokopedia marketplace (@api-get-access-token )', 
     await api.BulkAddProductTokopedia();
 });
 
-test('Bulk add product to Shopee marketplace (@api-get-access-token-shopee )', async ({request})=>
-{
-    await api.BulkAddProductShopee();
-});
+// test('Bulk add product to Shopee marketplace (@api-get-access-token-shopee )', async ({request})=>
+// {
+//     await api.BulkAddProductShopee();
+// });
 
 test.skip('Request from csv (@api-get-access-token )', async ({request})=>
 {

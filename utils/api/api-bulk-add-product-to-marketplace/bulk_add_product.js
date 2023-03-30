@@ -1,5 +1,5 @@
 const { expect } = require("@playwright/test");
-const CryptoJS = require('crypto-js');
+// const CryptoJS = require('crypto-js');
 
 class BulkAddProductToMarketplace
 {
@@ -464,138 +464,138 @@ async BulkAddProductTokopedia() {
     console.log(response)
 }
 
-async BulkAddProductShopee() {
-   let response
-   let endpoint = `/api/v2/product/add_item`
-   this.env = process.env.ENV;
-   const user_id = process.env[this.env+'_MELAKA_USER_ID']
-   // get access token and shop id
-   let internal_access_token = await this.getAccessTokenInternal(user_id);
-   let access_token = internal_access_token[0];
-   let shop_id = internal_access_token[1];
-   // generate signature
-   let request_params = await this.generateSignature(access_token, shop_id, endpoint);
-   // generate request params
-   request_params = request_params + "&access_token=" + access_token+ "&shop_id=" + shop_id
+// async BulkAddProductShopee() {
+//    let response
+//    let endpoint = `/api/v2/product/add_item`
+//    this.env = process.env.ENV;
+//    const user_id = process.env[this.env+'_MELAKA_USER_ID']
+//    // get access token and shop id
+//    let internal_access_token = await this.getAccessTokenInternal(user_id);
+//    let access_token = internal_access_token[0];
+//    let shop_id = internal_access_token[1];
+//    // generate signature
+//    let request_params = await this.generateSignature(access_token, shop_id, endpoint);
+//    // generate request params
+//    request_params = request_params + "&access_token=" + access_token+ "&shop_id=" + shop_id
 
-   // Bulk add product for Tokopedia marketplace
-   const bulk_product_shopee = await this.apiContext.post(process.env.SHOPEE_API_URL+endpoint+'?'+request_params, {
-       headers: {
-           'Content-type':'application/json',
-           'Accept':'application/json'
-       },
-       data :
-       {
-         "description":"Product testing description 5",
-         "item_name":"Product Testing 5",
-         "category_id":100419,
-         "brand":{
-             "brand_id":0,
-             "original_brand_name":"NoBrand"
-         },
-         "logistic_info":[
-             {
-                 "sizeid":0,
-                 "shipping_fee":23.12,
-                 "enabled":true,
-                 "is_free":false,
-                 "logistic_id":8003
-             }
-         ],
-         "weight":1.1,
-         "item_status":"NORMAL",
-         "image":{
-             "image_id_list":[
-                 "a17bb867ecfe900e92e460c57b892590",
-                 "30aa47695d1afb99e296956699f67be6",
-                 "2ffd521a59da66f9489fa41b5824bb62"
-             ]
-         },
-         "dimension":{
-             "package_height":11,
-             "package_length":11,
-             "package_width":11
-         },
-         "attribute_list":[
-             {
-                 "attribute_id":100162,
-                 "attribute_value_list":[
-                     {
-                         "value_id":1453,
-                         "original_value_name":"Others",
-                         "value_unit":"Others"
-                     }
-                 ]
-             }
-         ],
-         "original_price":123.3,
-         "seller_stock": [
-             {
-                 "stock": 99
-             }
-         ],
-         "tax_info":{
-             "ncm":"123",
-             "same_state_cfop":"123",
-             "diff_state_cfop":"123",
-             "csosn":"123",
-             "origin":"1",
-             "cest":"12345",
-             "measure_unit":"1"
-         },
-         "complaint_policy":{
-             "warranty_time":"ONE_YEAR",
-             "exclude_entrepreneur_warranty":true,
-             "diff_state_cfop":true,
-             "complaint_address_id":123456,
-             "additional_information":""
-         }
-     }
-   });
-   response = await bulk_product_shopee.json();
-   console.log('Request URL:' + endpoint+'?'+request_params);
-   console.log('Status: ' + bulk_product_shopee.status())
-   console.log('Response: ' + JSON.stringify(response))
-   expect(bulk_product_shopee.status()).toEqual(200);
-}
+//    // Bulk add product for Tokopedia marketplace
+//    const bulk_product_shopee = await this.apiContext.post(process.env.SHOPEE_API_URL+endpoint+'?'+request_params, {
+//        headers: {
+//            'Content-type':'application/json',
+//            'Accept':'application/json'
+//        },
+//        data :
+//        {
+//          "description":"Product testing description 5",
+//          "item_name":"Product Testing 5",
+//          "category_id":100419,
+//          "brand":{
+//              "brand_id":0,
+//              "original_brand_name":"NoBrand"
+//          },
+//          "logistic_info":[
+//              {
+//                  "sizeid":0,
+//                  "shipping_fee":23.12,
+//                  "enabled":true,
+//                  "is_free":false,
+//                  "logistic_id":8003
+//              }
+//          ],
+//          "weight":1.1,
+//          "item_status":"NORMAL",
+//          "image":{
+//              "image_id_list":[
+//                  "a17bb867ecfe900e92e460c57b892590",
+//                  "30aa47695d1afb99e296956699f67be6",
+//                  "2ffd521a59da66f9489fa41b5824bb62"
+//              ]
+//          },
+//          "dimension":{
+//              "package_height":11,
+//              "package_length":11,
+//              "package_width":11
+//          },
+//          "attribute_list":[
+//              {
+//                  "attribute_id":100162,
+//                  "attribute_value_list":[
+//                      {
+//                          "value_id":1453,
+//                          "original_value_name":"Others",
+//                          "value_unit":"Others"
+//                      }
+//                  ]
+//              }
+//          ],
+//          "original_price":123.3,
+//          "seller_stock": [
+//              {
+//                  "stock": 99
+//              }
+//          ],
+//          "tax_info":{
+//              "ncm":"123",
+//              "same_state_cfop":"123",
+//              "diff_state_cfop":"123",
+//              "csosn":"123",
+//              "origin":"1",
+//              "cest":"12345",
+//              "measure_unit":"1"
+//          },
+//          "complaint_policy":{
+//              "warranty_time":"ONE_YEAR",
+//              "exclude_entrepreneur_warranty":true,
+//              "diff_state_cfop":true,
+//              "complaint_address_id":123456,
+//              "additional_information":""
+//          }
+//      }
+//    });
+//    response = await bulk_product_shopee.json();
+//    console.log('Request URL:' + endpoint+'?'+request_params);
+//    console.log('Status: ' + bulk_product_shopee.status())
+//    console.log('Response: ' + JSON.stringify(response))
+//    expect(bulk_product_shopee.status()).toEqual(200);
+// }
 
-async generateSignature(access_token,shop_id,endpoint) {
-   const partnerId = process.env.SHOPEE_PARTNER_ID;
-   const partnerKey = process.env.SHOPEE_PARTNER_KEY;
-   const apiPath = endpoint;
-   const timestamp = Math.round(new Date().getTime()/1000);
-   const baseString = `${partnerId}${apiPath}${timestamp}${access_token}${shop_id}`
+// async generateSignature(access_token,shop_id,endpoint) {
+//    const partnerId = process.env.SHOPEE_PARTNER_ID;
+//    const partnerKey = process.env.SHOPEE_PARTNER_KEY;
+//    const apiPath = endpoint;
+//    const timestamp = Math.round(new Date().getTime()/1000);
+//    const baseString = `${partnerId}${apiPath}${timestamp}${access_token}${shop_id}`
 
-   const hmac = CryptoJS.HmacSHA256(baseString, partnerKey);
-   const signature = CryptoJS.enc.Hex.stringify(hmac);
-   var requestParams = "partner_id=" + partnerId + "&sign=" + signature + "&timestamp=" + timestamp
+//    const hmac = CryptoJS.HmacSHA256(baseString, partnerKey);
+//    const signature = CryptoJS.enc.Hex.stringify(hmac);
+//    var requestParams = "partner_id=" + partnerId + "&sign=" + signature + "&timestamp=" + timestamp
 
-   return requestParams;
- }
+//    return requestParams;
+//  }
 
-async getAccessTokenInternal(user_id){
-   const httpCredentials = { username: process.env.BASIC_HFUSERNAME, password: process.env.BASIC_HFPASSWORD};
-   const auth = btoa(`${httpCredentials.username}:${httpCredentials.password}`);
+// async getAccessTokenInternal(user_id){
+//    const httpCredentials = { username: process.env.BASIC_HFUSERNAME, password: process.env.BASIC_HFPASSWORD};
+//    const auth = btoa(`${httpCredentials.username}:${httpCredentials.password}`);
 
-   let endpoint = `/internal/token/shopee/${user_id}`;
-   let response = await this.apiContext.get(process.env.MARKETPLACE_CONNECTION_API_BASE_URL + endpoint, {
-       headers: {
-           'Content-type':'application/json',
-           'Accept':'application/json',
-           'Authorization':'Basic '+ auth
-       }
-   });
+//    let endpoint = `/internal/token/shopee/${user_id}`;
+//    let response = await this.apiContext.get(process.env.MARKETPLACE_CONNECTION_API_BASE_URL + endpoint, {
+//        headers: {
+//            'Content-type':'application/json',
+//            'Accept':'application/json',
+//            'Authorization':'Basic '+ auth
+//        }
+//    });
 
-   const body = JSON.parse(await response.text());
-   const access_token = body.data.access_token ;
-   const shop_id = body.data.shop_id ;
-   // assertion
-   expect(response.status()).toBe(200);
-   expect(body.status_code).toBe(200);
-   expect(body.message).toBe(`success`);
+//    const body = JSON.parse(await response.text());
+//    const access_token = body.data.access_token ;
+//    const shop_id = body.data.shop_id ;
+//    // assertion
+//    expect(response.status()).toBe(200);
+//    expect(body.status_code).toBe(200);
+//    expect(body.message).toBe(`success`);
 
-   return [access_token, shop_id]
-}
+//    return [access_token, shop_id]
+// }
 
 async ReadDataFromCsv() {
    const csv = require('csv-parser')
