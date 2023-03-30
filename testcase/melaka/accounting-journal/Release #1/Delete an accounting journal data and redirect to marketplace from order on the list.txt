@@ -1,0 +1,24 @@
+Delete an accounting journal data and redirect to marketplace from order on the list
+
+    Precondition:
+    GIVEN User has accounting journal data on current month from order or entry
+
+    Scenario:
+    GIVEN Verified User logged-in to Melaka dashboard
+    AND User have accessed "Catatan Keuangan" menu before
+    AND User has order data from marketplace that already connected on current month
+    WHEN User access "Catatan Keuangan" menu
+    THEN User should see list of "catatan keuangan" based on order data
+    AND User should see default period is current month
+    WHEN User click an accounting journal data from order on the list
+    THEN show popup details of particular data
+    AND "Hapus" button is enabled
+     WHEN User click "Hapus" button
+    THEN User will see confirmation :
+        "Penghapusan data dari orderan Toko Online tidak didukung.
+        Untuk menghapus data, lakukan diskoneksi akun Toko Online.
+        Klik 'Ya' untuk menuju halaman manajemen koneksi Toko Online."
+    AND see button "Ya, Menuju koneksi Toko Online" is enabled
+    AND see button "Batal" is enabled
+    WHEN User click "Ya, Menuju koneksi Toko Online" to redirect to marketplace connection
+    THEN  User redirected to "Koneksikan Toko Online" page
