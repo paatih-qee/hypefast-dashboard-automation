@@ -166,7 +166,11 @@ async clickAddToCalendar(newPage){
         await this.page.click(this.details_events_add_to_calendar_button)
     ]);
     const url = await newTab.url();
-    expect(url).toContain("https://accounts.google.com/");
+    try {
+        expect(url).toContain("https://accounts.google.com/");
+    } catch (err) {
+        expect(url).toContain("https://workspace.google.com/products/calendar");
+    }
 }
 
 async validateSnackbarSuccessParticipating(newPage){

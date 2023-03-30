@@ -135,6 +135,12 @@ async registerNewUserToSAASDashboard(user) {
     await this.page.fill(this.kata_sandi_text_field, await user.password);
     await this.page.click(this.konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, await user.password);
+
+    let isSelected = await this.page.locator(this.register_tnc_checkbox).isChecked();
+    if (isSelected) {
+        await this.page.locator(this.register_tnc_checkbox).uncheck();
+    }
+
     await this.page.click(this.register_tnc_checkbox);
     await this.page.click(this.daftar_sekarang_button);
     // assert registration complete
@@ -216,6 +222,12 @@ async registerSaasDashboardUsingNewEmail(update_email_data) {
     await this.page.fill(this.email_text_field, await update_email_data.email);
     await this.page.fill(this.kata_sandi_text_field, 'Testingdev123');
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, 'Testingdev123');
+
+    let isSelected = await this.page.locator(this.register_tnc_checkbox).isChecked();
+    if (isSelected) {
+        await this.page.locator(this.register_tnc_checkbox).uncheck();
+    }
+
     await this.page.click(this.register_tnc_checkbox);
     await this.page.click(this.daftar_sekarang_button);
     // assert registration complete
