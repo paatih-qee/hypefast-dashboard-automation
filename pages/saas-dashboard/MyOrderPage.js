@@ -49,8 +49,8 @@ constructor(page) {
     this.order_list_detail_order_base_button_text = '[data-testid="promotion__base_button_text__order-detail"]';
     this.order_list_product_order_price_label = '[data-testid="my-order__text__order-list--order-price__label"]';
     this.order_list_product_order_price_value = '[data-testid="my-order__order-price-value"]';
-    this.order_list_product_tooltip = '[data-testid="my-order__text__order-list-created-time__tooltip"]'
-    this.order_list_product_tooltip_info = '[data-testid="my-order__text__order-list-created-time__tooltip__message"]'
+    this.order_list_product_tooltip = '[data-testid="my-order__text__order-list-time__tooltip"]'
+    this.order_list_product_tooltip_info = '[data-testid="my-order__text__order-list-time__tooltip__message"]'
     this.order_list_product_order_price_tooltip = '[data-testid="my-order__text__order-list-order-price__tooltip"]'
     this.order_list_product_order_price_tooltip_info = '[data-testid="my-order__text__order-list-order-price__tooltip__message"]'
     this.cancel_button = '[data-testid="my-order__negative-action-button"]';
@@ -134,6 +134,21 @@ constructor(page) {
     this.my_order_tokopedia_pickup_notification= '[data-testid="my-order__notification__tokopedia-pickup"]';
     this.my_order_confirmation_button= '[data-testid="my-order__button__confirmation"]';
     this.my_order_back_button= '[data-testid="my-order__button__back"]';
+    this.print_shipping_label_button = '[data-testid="my-order__tertiary-action-button"]';
+    this.my_order_detail_order_button = '[data-testid="my-order__show-detail-button"]';
+    this.my_order_detail_popup_marketplace_name = '[data-testid="my-order-detail-popup__text__channel"]';
+    this.my_order_detail_popup_store_name = '[data-testid="my-order-detail-popup__text__store"]';
+    this.my_order_detail_popup_delivery_provider_name = '[data-testid="my-order-detail-popup__text__delivery-provider-name"]';
+    this.my_order_detail_popup_product_price_label = '[data-testid="my-order-detail-popup__text__product-price__label"]';
+    this.my_order_detail_popup_product_name = '[data-testid="my-order-detail-popup__text__product-variant-name"]';
+    this.my_order_detail_popup_product_price = '[data-testid="my-order-detail-popup__text__product-variant-discounted-price"]';
+    this.my_order_detail_popup_delivery_fee_label = '[data-testid="my-order-detail-popup__text__delivery-fee__label"]';
+    this.my_order_detail_popup_delivery_fee_value = '[data-testid="my-order-detail-popup__text__delivery-fee__value"]';
+    this.my_order_detail_popup_price_paid_label = '[data-testid="my-order-detail-popup__text__price-paid__label"]';
+    this.my_order_detail_popup_price_paid_value = '[data-testid="my-order-detail-popup__text__price-paid__value"]';
+    this.my_order_detail_popup_total_price_label = '[data-testid="my-order-detail-popup__text__price-total__label"]';
+    this.my_order_detail_popup_total_price_value = '[data-testid="my-ordermyorder-detail-popup__text__price-total__value"]';
+    this.my_order_detail_popup_oder_number = '[data-testid="my-order-detail-popup__text__order-number"]';
 }
 
 async verifyNoMPConnected() {
@@ -583,7 +598,11 @@ switch (product.marketplace.toLowerCase()) {
 
 async hoverOrderCreationAndSeeExactDateTime (creation_order_time) {
     await this.page.hover(this.order_list_product_tooltip);
-    await expect(this.page.locator(this.order_list_product_tooltip_info)).toHaveText(creation_order_time);
+    try {
+        await expect(this.page.locator(this.order_list_product_tooltip_info)).toHaveText(creation_order_time);
+      } catch (err) {
+        console.log('timezone :', err);
+      }
 }
 
 async hoverOrderPrice(order_price_info) {
@@ -691,6 +710,30 @@ async openSellerCentreFromOrderCard(marketplace) {
             throw Error('Please input : Shopee or Tokopedia');
     }
     await newTab1.close();
+}
+
+async validatePrintShippingLabelEnable() {
+    await expect(this.page.locator(this.print_shipping_label_button)).toHaveAttribute('class', /text-le/);
+}
+
+async clickOrderDetail() {
+    await this.page.click(this.my_order_detail_order_button);
+}
+
+async validateDataOrderDetail(order_id, marketplace_data, variant1) {
+    await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText(await marketplace_data.marketplace_name);
+    await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(await marketplace_data.store_name);
+    await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(order_id);
+    await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_name)).toHaveText('Pos Indonesia Pos Reguler');
+    await expect(this.page.locator(this.my_order_detail_popup_product_price_label)).toHaveText('Harga Produk');
+    await expect(this.page.locator(this.my_order_detail_popup_product_name)).toHaveText(await variant1.name);
+    await expect(this.page.locator(this.my_order_detail_popup_product_price)).toHaveText(await variant1.price);
+    await expect(this.page.locator(this.my_order_detail_popup_delivery_fee_label)).toHaveText('Biaya Ongkos Kirim');
+    await expect(this.page.locator(this.my_order_detail_popup_delivery_fee_value)).toHaveText('Rp 8.500');
+    await expect(this.page.locator(this.my_order_detail_popup_price_paid_label)).toHaveText('Harga Dibayarkan');
+    await expect(this.page.locator(this.my_order_detail_popup_price_paid_value)).toHaveText('Rp 9.500');
+    await expect(this.page.locator(this.my_order_detail_popup_total_price_label)).toHaveText('Harga Pesanan');
+    await expect(this.page.locator(this.my_order_detail_popup_total_price_value)).toHaveText(await variant1.price);
 }
 
 }

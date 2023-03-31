@@ -850,3 +850,45 @@ test('Validate problematic order card ( tags: @melaka-my-order @melaka-smoke-tes
     // Validate problematic order card
     await myOrderPage.validateProblematicOrder(tokopedia_order_id, 'Tokopedia');
 });
+
+test('Validate print shipping label button is enable when status order is waiting awb input for tokopedia ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const tokopedia_order_id = 'INV/20230327/MPL/1416341127999'
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tokopedia_order_id);
+    // Validate problematic order card
+    await myOrderPage.validatePrintShippingLabelEnable();
+});
+
+test('Validate total order data in order detail ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const tokopedia_order_id = 'INV/20230221/MPL/3061809082'
+    const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Dummy Order'};
+    const product1 = {name:'new parfum tokped'};
+    const variant1 = {name:'new parfum tokped', sku:'-', price:'Rp 1.000', total:'1'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tokopedia_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validayte data order in the order detail
+    await myOrderPage.validateDataOrderDetail(tokopedia_order_id, marketplace_data, variant1);
+});
