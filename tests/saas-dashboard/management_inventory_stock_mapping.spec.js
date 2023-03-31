@@ -109,7 +109,7 @@ test('Verified User upload product stock to all channels use update sekaligus //
     await managementInventoryStockMapping.stockMappingChangeback(stock, product1);
 });
 
-test('Verified User upload variant stock to all channels use update sekaligus // defect saas-3602 ( tags:  @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User upload variant stock to all channels use update sekaligus // defect saas-3602 ( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock variant 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variants:[]}
     const stock = { offline:'2', tokopedia:'2', shopee:'2'}

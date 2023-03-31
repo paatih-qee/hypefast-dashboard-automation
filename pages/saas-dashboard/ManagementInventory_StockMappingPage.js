@@ -41,10 +41,10 @@ constructor(page) {
     this.select_variant_checklist = '[data-testid="inventory-stock-mapping__checklist__select-variant"]';
     this.product_list_variant_name = '[data-testid="inventory-stock-mapping__text__variant-name"]';
     this.product_list_variant_sku = '[data-testid="inventory-stock-mapping__text__variant-sku"]';
-    this.product_list_offline_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock]';
-    this.product_list_tokopedia_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-variant-stock]';
-    this.product_list_shopee_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-variant-stock]';
-    this.product_list_tiktok_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock]';
+    this.product_list_offline_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock"]';
+    this.product_list_tokopedia_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-variant-stock"]';
+    this.product_list_shopee_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-variant-stock"]';
+    this.product_list_tiktok_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock"]';
     this.product_list_variant_available_stock_error = '[data-testid="inventory-stock-mapping__label__variant-available-stock-error"]';
     // popup bulk update
     this.popup_bulk_update_title = '[data-testid="inventory-stock-mapping-bulk-popup__text__title"]';
@@ -363,7 +363,6 @@ async validateStockMappingValueVariant(stock,product1,...variants){
     await this.page.fill(this.keyword_search_field,await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(1000);
-    await this.page.click(this.product_list_available_variant);
     let total_variant = variants.length;
     let product_varian_names = await this.getProductVarianNameInList();
     for (let i = 0; i < total_variant; i++)  {
@@ -375,7 +374,9 @@ async validateStockMappingValueVariant(stock,product1,...variants){
         await expect(this.page.locator(this.product_list_shopee_channel_variant_stock).nth(index)).toHaveValue(await stock.shopee);
     }
     await this.page.click(this.product_list_available_variant);
-    await this.page.fill(this.keyword_search_field,'').press('Enter');
+    await this.page.fill(this.keyword_search_field,'');
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
 }
 
 async searchAndValidateProductBeforeChecklist(stock,product1){

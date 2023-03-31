@@ -50,7 +50,7 @@ constructor(page) {
     this.popup_add_product_next_page = '[data-testid="__arrow__next"]';
     this.popup_add_product_previous_page = '[data-testid="__arrow__previous"]';
     // product list product level
-    this.added_product = '[data-testid="inventory-stock-out-product-list__text__total-available-sku"]';
+    this.added_product = '[data-testid="inventory-stock-in-product-list__text__total-available-sku"]';
     this.product_list_bulk_update = '[data-testid="inventory-stock-in-product-list__button__bulk-update"]';
     this.product_list_bulk_update_price = '[data-testid="inventory-stock-in-product-list__button__bulk-update-capital-price"]';
     this.product_list_bulk_update_stock = '[data-testid="inventory-stock-in-product-list__button__bulk-update-stock-in"]';
@@ -872,6 +872,16 @@ async validateStockInProblematicStock(product1,product2){
     // add automation for saas-3865
     await this.page.fill(this.keyword_search_field,await product2.product_name);
     await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product2.product_name);
+}
+
+async clickRemoveAddedProduct(...product){
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name);
+        await this.page.locator(this.product_list_select_first_list).first().waitFor();
+        await this.page.waitForTimeout(1000);
+        await this.page.click(this.product_list_remove_icon);
+        await this.page.fill(this.keyword_search_field,'');
+    }
 }
 
 }

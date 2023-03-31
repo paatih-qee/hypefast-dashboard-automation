@@ -1748,7 +1748,7 @@ test('Discount - Create shopee discount with discount nominal and validate email
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create tokped & shopee discount with discount nominal and validate email ( tags:@adjust-flacky @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-serial)', async ({page})=>
+test('Discount - Create tokped & shopee discount with discount nominal and validate email ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}

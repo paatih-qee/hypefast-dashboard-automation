@@ -264,8 +264,10 @@ test('Verified User select product again for Pembelian and verified on product l
     await managementInventoryStockInPage.selectAndAddProductFromPopup(product1);
     // validate product added 1
     await managementInventoryStockInPage.validateProductAddedToProductList(product1);
+    // validate delete product from product list
+    await managementInventoryStockInPage.clickRemoveAddedProduct(product1);
     // add 2nd product and validate
-    await managementInventoryStockInPage.selectAndAddProductFromPopup(product2);
+    await managementInventoryStockInPage.selectAndAddProductFromPopup(product1,product2);
     // search on product list and validate
     await managementInventoryStockInPage.validateProductAddedToProductList(product1, product2);
 });
@@ -545,7 +547,7 @@ test('Verified User bulk remove product for Pembelian( tags: @melaka-product-lis
     await managementInventoryStockInPage.validateRemoveBulkUpdate(product1, product2);
 });
 
-test('Verified User bulk edit product cost price for Pembelian( tags:  @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User bulk edit product cost price for Pembelian( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}

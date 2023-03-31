@@ -845,6 +845,10 @@ create new product from tokopedia without sku and then sync on melaka. validate 
 create new product from shopee without sku and then sync on melaka. validate the product will be added to melaka product with new sku
 validate generate sku button and then delete the generated SKU
 validate generate sku button, and then create another product using same sku
+[tc] User create product in shopee with empty SKU, validate the product in melaka after sync
+[tc] User create product in tokopedia with empty SKU, validate the product in melaka after sync
+[tc] User create product in shopee with empty SKU, create order with selected product without sync
+[tc] User create product in tokopedia with empty SKU, create order with selected product without sync
 
 --//--
 what is the format for generated SKU
