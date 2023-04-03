@@ -219,7 +219,7 @@ When already generate print shipping label from tiktok Then melaka can detect it
 Why there is no dedicated bulk print button ?
 
 ---
-SAAS-2037
+SAAS-2037 (dropped) same as SAAS-4118 and SAAS-4131
 When OMS shown Then floating button bulk pick up is hidden
 When user select only 1 card order Then floating button bulk pick up is hidden
 When user select more than 1 card order then floating button bulk pick up is shown
@@ -273,7 +273,7 @@ When failed bulk pickup Then check on related marketplace
 When failed bulk pickup Then check on related main dashboard
 When failed bulk pickup Then check on related customer demography
 When on mobile view Then check view of bulk orders
-When success bulk pickup Then check on related partial fail if there is success ?
+When success partial bulk pickup Then check notif success partial success bulk pickup
 
 Questions
 This story is for bulk pick up, where is the story for bulk drop off ?
@@ -337,6 +337,7 @@ If empty notes, why not use - (strip) instead of empty
 
 ---
 SAAS-4010
+When login as unverified user Then user can't access order saya page and order history page
 When click order detail on | Tab | Then show pop up order detail
     | Tab        |
     | Semua      |
@@ -387,6 +388,7 @@ If cancel from TikTok, how is the handling ?
 
 ---
 SAAS-4016
+When login as unverified user Then user can't access order saya page and pop up atur pengiriman page
 When open pop up Atur Pengiriman and related shipping is available for pick up Then show Drop Off enabled and Pickup option enabled
 When open pop up Atur Pengiriman and related shipping is not available for pick up Then show Drop Off enabled and Pickup option disabled
 When select Drop Off or Pickup Then update the data to seller center ?
@@ -409,68 +411,178 @@ When from marketplace order is done or cancelled is applied and user click shipp
 
 ---
 SAAS-4099
-When get sync webhook and order is active Then stock in stock mapping channel is reduced
-When get sync webhook and order is inactive Then stock in stock mapping channel is not reduced ?
+When get sync webhook and order is active and status order are | STATUS | Then stock in marketplace is reduced
+| STATUS                |
+| UNPAID                |
+| PAID                  |
+| WAITING_FOR_SHIPMENT  |
+When get sync webhook and order is active and status order are | STATUS | Then stock in melaka is reduced
+| STATUS                |
+| UNPAID                |
+| PAID                  |
+| WAITING_FOR_SHIPMENT  |
 
 ---
 SAAS-4106
 When get sync webhook and order is from active to inactive before Then stock in stock mapping channel is increased
+When get sync webhook and order is inactive and status order are | STATUS | Then stock in marketplace is increased
+| STATUS
+| CANCELLED by buyer    |
+| CANCELLED by seller   |
+| RETURN by seller      |
+When get sync webhook and order is inactive and status order are | STATUS | Then stock in melaka is increased
+| STATUS
+| CANCELLED by buyer    |
+| CANCELLED by seller   |
+| RETURN by seller      |
 
 ---
 SAAS-4109
-When open desktop view and get sync webhook and order from marketplace is not cancelled yet and user click cancel order Then show pop up cancel
-When open desktop view and get get sync webhook and order from marketplace is already cancelled and user click cancel order Then show failed notification
-When open mobile view and get sync webhook and order from marketplace is not cancelled yet and user click cancel order Then show pop up cancel
-When open mobile view and get get sync webhook and order from marketplace is already cancelled and user click cancel order Then show failed notification
+When login as unverified Then user can't access order saya page and do the cancellation from order saya page
+When login as verified and open desktop view and order from marketplace still can be cancelled and user click cancel order Then show pop up cancel
+When login as verified and open desktop view and order from marketplace is already dikirim / selesai / batal and user do sinkronisasi order until finish and user click cancel order Then show pop up cancel
+When login as verified and open desktop view and order from marketplace is already dikirim and user click cancel order Then show failed notification
+When login as verified and open desktop view and order from marketplace is already selesai and user click cancel order Then show failed notification
+When login as verified and open desktop view and order from marketplace is already batal and user click cancel order Then show failed notification
+When login as verified and open desktop view and 1 product of 2 products in order from marketplace is already dikirim / selesai / batal and user click cancel order Then show failed notification
+When login as verified and open desktop view and 1 variant of 2 variants in 1 product of order from marketplace is already dikirim / selesai / batal and user click cancel order Then show failed notification
+When real status order from marketplace is dikirim and user get failed notification of cancel Then automatically sync get latest status of melaka order to be dikirim and order status move to dikirim tab
+When real status order from marketplace is selesai and user get failed notification of cancel Then automatically sync get latest status of melaka order to be selesai and order status move to selesai tab
+When real status order from marketplace is batal and user get failed notification of cancel Then automatically sync get latest status of melaka order to be batal and order status move to batal tab
+When login as verified and open mobile view and order from marketplace still can be cancelled and user click cancel order Then show pop up cancel
+When login as verified and open mobile view and order from marketplace is already dikirim / selesai / batal and user do sinkronisasi order until finish and user click cancel order Then show pop up cancel
+When login as verified and open mobile view and order from marketplace is already dikirim and user click cancel order Then show failed notification
+When login as verified and open mobile view and order from marketplace is already selesai and user click cancel order Then show failed notification
+When login as verified and open mobile view and order from marketplace is already batal and user click cancel order Then show failed notification
+
+Question
+Konfirmasi unable to cancel itu di card order saya atau di pop up cancel order ?
+Konfirmasi setelah failed notif kemudian latest sync ordernya itu specific sync order produk itu saja atau sync ordder keseluruhan produk ?
+Kalau ada 1 produk dari 2 produk dalam 1 order sudah dikirim / selesai / batal, bagaimana failed cancellation ordernya ?
+Kalau ada 1 variant dari 2 variants dalam 1 product dari 1 order sudah dikirim / selesai / batal, bagaimana failed cancellation ordernya ?
 
 ---
 SAAS-4113
+When unverified user login to melaka and do cancellation order Then user can't do the cancellation order
 When open pop up alasan batalkan order and select | Alasan | Then order become cancelled and related stock is increased on Melaka and Marketplace ?
-    | Alasan                        |
-    | Area di luar jangkauan        |
-    | COD tidak tersedia            |
-    | Pembeli mengajukan pembatalan |
-When open pop up alasan batalkan order and select | Alasan | with | Product | and | Variant |Then order become cancelled and related stock is 0 on Melaka and Marketplace ?
-    | Alasan        | Product   | Variant   |
-    | Stok Habis    | Single    | Single    |
-    |               | Multi     | Multi     |
+When open pop up alasan batalkan order and select Area di luar jangkauan Then order become cancelled
+When open pop up alasan batalkan order and select COD tidak tersedia Then order become cancelled
+When open pop up alasan batalkan order and select Pembeli mengajukan pembatalan Then order become cancelled
+When success batalkan order with promotion Then main dashboard counting is decreased
+When success batalkan order without promotion Then main dashboard counting is not affected
+When success batalkan order with promotion Then customer demographic counting is decreased
+When success batalkan order without promotion Then customer demographic counting is decreased
+When success batalkan order Then related stock is increased in marketplace ?
+When success batalkan order Then related stock is increased in basic stock ?
+When select stock habis for 1 product and click Batalkan order Then cancel success with pop up disappear and notif full cancel success
+When select stock habis for 1 product 1 variant and click Batalkan order Then cancel success with pop up disappear and notif full cancel success
+When select stock habis for 1 product 2 variant and click Batalkan order all variants Then cancel success with pop up disappear and notif full cancel success
+When select stock habis for 1 product 2 variant A B and click Batalkan order variant A Then cancel success with pop up disappear and notif partial cancel success
+When select stock habis for 2 product A & B - 1 variant product A and click Batalkan product B Then cancel success with pop up disappear and notif partial cancel success
+When select stock habis for 2 product A & B - 1 variant product A - 1 variant product B and click Batalkan variant A Then cancel success with pop up disappear and notif partial cancel success
+When select stock habis for 2 product A & B - 2 variant product A - 1 variant product B and click Batalkan product A 1 variant & product B 1 variant Then cancel success with pop up disappear and notif partial cancel success
+When select stock habis for 2 product A & B - 2 variant product A - 2 variant product B and click Batalkan product A 2 variant & product B 1 variant Then cancel success with pop up disappear and notif partial cancel success
+When process cancel order using mobile view Then check the page in mobile view
+
+Question
+When batalkan order is success Then related stock is increased in basic stock ?
+When batalkan order is success Then related stock is increased in marketplace ?
+There is no AC and Figma for partial cancellation success
 
 ---
 SAAS-4116
-When user select several order and select floating button pick up and order is already expired, shipped or completed ? Then bulk pick up get notif warning error
-When user select several order and select floating button drop off and order is already expired, shipped or completed ? Then bulk drop off get notif warning error
-When user select several order and select floating button atur pengiriman and order is already expired, shipped or completed ? Then bulk atur pengiriman get notif warning error
-
----
-SAAS-4118
-When user open bulk pick up page and connect to tokopedia, shopee and tiktok Then show related marketplaces (tokopedia, shopee, tiktok)
-When user select several orders from several courier, ex. anteraja and j&t and open bulk pick up page Then show related shipping courier and shipping level (ex. anteraja economy and j&t express)
-When user select several orders with | Product | and | Variant | and open bulk pick up page Then should show bulk pick up page with | Product | and | Variant |
-    | Product   | Variant   |
-    | Single    | Single    |
-    | Multi     | Multi     |
-When user open bulk pick up page and select Tanggal Pickup Then should show today Tanggal Pickup
-When user open bulk pick up page and select Waktu Pickup Then should current date until current date + 3 ? Waktu Pickup
-When user open bulk pick up page and click Kembali Then back to oms page with bulk pick up page is disappeared
-When user open bulk pick up page and open in mobile view Then should get proper mobile view
-
----
-SAAS-4125
-When user select several orders and click bulk drop off Then bulk drop off page shown with these fields and their values should show (Order ID, Nama Produk, Varian (with sku), Aksi)
-When user open bulk drop off and click Kembali Then back to oms page and bulk drop off page disappeared
-When user open bulk drop off and doesn't input no resi for Tokopedia on Aksi field and click Konfirmasi button Then fail bulk drop off
-When user open bulk drop off and input no resi on Aksi field and click Konfirmasi button Then success bulk drop off
-When user open bulk drop off and click Konfirmasi and success Then show success notif of how many success
-When user open bulk drop off and click Konfirmasi and failed Then show failed notif ?
+When unverified user login and open oms page and try to bulk shipping plan Then user can't do that since get pop up notif to verify first to open oms page
+When user select several order and select floating button pick up and order is already shipped Then bulk pick up get notif warning error
+When user select several order and select floating button pick up and order is already completed Then bulk pick up get notif warning error
+When user select several order and select floating button pick up and order is already expired Then bulk pick up get notif warning error
+When user select several order and select floating button drop off and order is already shipped Then bulk pick up get notif warning error
+When user select several order and select floating button drop off and order is already completed Then bulk pick up get notif warning error
+When user select several order and select floating button drop off and order is already expired Then bulk pick up get notif warning error
+When user select several order and select floating button atur pengiriman and order is already shipped Then bulk pick up get notif warning error
+When user select several order and select floating button atur pengiriman and order is already completed Then bulk pick up get notif warning error
+When user select several order and select floating button atur pengiriman and order is already expired Then bulk pick up get notif warning error
 
 Questions
-For TikTok, need to input AWB ?
+If order is completed, then get notif warning error ?
+Figma floating button untuk bulk pick up / drop off dan atur pengiriman untuk story ini belum ada ?
 
 ---
-SAAS-4131
-When user open bulk pick up and click Konfirmasi and success Then show success notif of how many success ?
-When user open bulk drop off and click Konfirmasi and failed Then show failed notif of how many failed ?
 
-Overall
-PM needs to input what's the Figma screenshot for each story
-Do we need release 1, 2, 3 ? If yes, which stories do we need for release 1, 2, 3 ?
+SAAS-4125
+When login as unverified user and try to bulk drop off Then user unable to bulk drop off because there is pop up on oms page to verify first
+When user select several orders and click bulk drop off Then bulk drop off page shown with these fields and their values should show (Order ID, Nama Produk, Varian (with sku), Aksi)
+When user open bulk drop off and click Kembali Then back to oms page and bulk drop off page disappeared
+When user open bulk drop off and doesn't input no resi for Shopee on Aksi field and click Konfirmasi button Then success bulk drop off
+When user open bulk drop off and input no resi for Tokopedia on Aksi field and click Konfirmasi button Then success bulk drop off
+When user open bulk drop off and doesn't input no resi for Tokopedia on Aksi field and click Konfirmasi button Then fail bulk drop off
+When user open bulk drop off and pick 2 orders and click Konfirmasi and success bulk drop off 2 order Then show success notif of 2 orders bulk drop off success
+When user open bulk drop off and pick 2 orders and click Konfirmasi and success bulk drop off only 1 order Then show success notif of 1 order bulk drop off success (partial)
+When user open bulk drop and using mobile web view Then check format and run the scenario of mobile web view for bulk drop off
+
+Questions
+When user open bulk drop off and click Konfirmasi and failed Then show failed notif (where is the AC n Figma) ?
+When user open bulk drop off and doesn't input no resi on Aksi field and click Konfirmasi button Then success bulk drop off ?
+When user already set bulk drop off related orders Then user able to set bulk drop off that related orders again ?
+
+---
+SAAS-4133
+When login as unverified Then can't completely see numeric metric due to covered by pop up akun belum terverifikasi
+When today is 2 January 2023 (for example) and there are 20 orders with | STATUS | from 1 Jan - 2 Jan and 3 orders with | STATUS | on 31 December 2022 Then Numeric Metric show 20 order Butuh Diproses
+| STATUS                |
+| UNPAID                |
+| PAID                  |
+| WAITING_FOR_SHIPMENT  |
+| RETURN                | -> Return by Buyer ?
+When today is 2 January 2023 (for example) and there are 120 orders with | STATUS | from 1 Jan - 2 Jan and 3 orders with | STATUS | on 1 - 31 December 2022 Then Numeric Metric show 120 order Butuh Diproses
+| STATUS                |
+| SHIPPING_ARRIVED      |
+| COMPLETED             |
+When today is 2 January 2023 (for example) and there are 160 orders with | STATUS | from 1 Jan - 2 Jan and 3 orders with | STATUS | on 1 - 31 December 2022 Then Numeric Metric show 120 order Butuh Diproses
+| STATUS                |
+| UNPAID                |
+| PAID                  |
+| WAITING_FOR_SHIPMENT  |
+| SHIPPING_ARRIVED      |
+| COMPLETED             |
+| CANCELLED             |
+| CANCELLED_SELLER      | -> Reject by Seller ?
+When there is 1 order PAID or WAITING_FOR_SHIPMENT with promotion
+    Then Numeric Metric show increase 1 order Butuh Diproses
+    And Numeric Metric show increase 1 order Total Order
+    And increase 1 number in Main Dashboard and Customer Demographic
+    And decrease 1 number in Basic Stock
+When there is 1 order PAID or WAITING_FOR_SHIPMENT without promotion
+    Then Numeric Metric show increase 1 order Butuh Diproses
+    And increase 1 number in Customer Demographic
+    And decrease 1 number in Basic Stock
+When there is 1 order RETURN with promotion
+    Then Numeric Metric show increase 1 order Butuh Diproses
+    And decrease 1 number in Main Dashboard and Customer Demographic
+When there is 1 order RETURN without promotion
+    Then Numeric Metric show increase 1 order Butuh Diproses
+    And decrease 1 number in Customer Demographic
+When there is 1 order CANCELLED_SELLER with promotion
+    Then Numeric Metric show no increase order Butuh Diproses
+    And Numeric Metric show no increase order Order Selesai
+    And decrease 1 number in Main Dashboard and Customer Demographic
+    And increase 1 number in Basic Stock
+When there is 1 order CANCELLED_SELLER without promotion
+    Then Numeric Metric show no increase order Butuh Diproses
+    And Numeric Metric show no increase order Order Selesai
+    And decrease 1 number in Customer Demographic
+    And increase 1 number in Basic Stock
+When there is 1 order SHIPPING_ARRIVED or COMPLETED with promotion
+    Then Numeric Metric show increase 1 order Order Selesai
+    And increase 1 number in Main Dashboard and Customer Demographic
+    And decrease 1 number in Basic Stock
+When there is 1 order SHIPPING_ARRIVED or COMPLETED without promotion
+    Then Numeric Metric show increase 1 order Order Selesai
+    And increase 1 number in Customer Demographic
+    And decrease 1 number in Basic Stock
+
+Questions
+end_date is today is current hour minute second or 23:59:59 ?
+Perbedaan OMS status antara Story dengan Technical Research Doc
+Kalkulasi kecepatan pengemasan didapat dari mana, ga ada di acceptance criteria ?
+Untuk Tiktok, UNPAID itu masuk ke metric Butuh Diproses ?
+

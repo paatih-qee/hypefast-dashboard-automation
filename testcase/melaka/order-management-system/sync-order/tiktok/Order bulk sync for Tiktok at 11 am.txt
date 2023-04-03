@@ -1,0 +1,11 @@
+Scenario : Order bulk sync for Tiktok at 11 am
+
+// SAAS-2026
+Precondition :
+GIVEN User login using verified account that have Tiktok connection
+hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Tiktok conection.txt
+
+WHEN The cron of autosync is active
+AND Currently at 11am JKT (GMT+7)
+THEN Get all order in all store between yesterday at 11pm (GMT+7) and today 11am JKT (GMT+7)
+AND Sync the orders to Melaka automatically

@@ -1,0 +1,22 @@
+Only connect to Tiktok then open order list page after first time Tiktok connection and sync in progress
+
+Precondition :
+Given user don't have connection to other marketplaces then connect to tiktok
+../melaka/marketplace-connection/add-tiktok-connection/Verified User add new Tiktok Shop connection when user has no connection to any marketplace.txt
+
+// SAAS-2023
+Scenario :
+Given verified user login to Melaka
+And user do connection marketplace to Tiktok
+When user open Order Saya menu
+Then user see button Sinkronisasi Order is syncing
+When user click tab Semua
+Then user see sequential orders from Tiktok are coming
+When user click tab Order Baru
+Then user see sequential orders from Tiktok are coming, if there are sequential orders baru from Tiktok
+When user click tab Dikirim
+Then user see sequential orders from Tiktok are coming, if there are sequential orders dikirim from Tiktok
+When user click tab Selesai
+Then user see sequential orders from Tiktok are coming, if there are sequential orders selesai from Tiktok
+When user click tab Batal
+Then user see sequential orders from Tiktok are coming, if there are sequential orders batal from Tiktok

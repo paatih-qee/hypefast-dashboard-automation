@@ -1,0 +1,29 @@
+Tiktok incoming order with inactive status
+
+https://hypefast-it.atlassian.net/wiki/spaces/TECHPRODUC/pages/77037778/Technical+Research+-+Omnichannel+Order+Management+System
+https://partner.tiktokshop.com/doc/page/262814#Response%20Parameters
+
+Precondition :
+Given user don't have connection to other marketplaces then connect to tiktok
+../melaka/marketplace-connection/add-tiktok-connection/Verified User add new Tiktok Shop connection when user has no connection to any marketplace.txt
+
+// SAAS-2024
+Scenario :
+Given verified user login to Melaka
+And user have marketplace TikTok | Inactive Order Status |
+And user do connection marketplace to Tiktok
+When user open Order Saya menu
+Then user see button Sinkronisasi Order is finished
+When user click tab Semua
+And user see finished orders from Tiktok has come with following | Inactive Order Status | from last 90 days
+When user click tab Batal
+When user click child Dibatalkan
+Then user should orders RETURN | CANCELLED from Tiktok from Melaka : Batal and sort by newest order from last 90 days
+When user click child Bermasalah
+Then user should see orders SHIPPING_DISPUTE | REJECTED_RESI_INPUT | FRAUD_REVIEW from Tiktok from Melaka : Order Bermasalah / Order Diretur and sort by newest order from last 90 days
+| Inactive Order Status                     |
+| SHIPPING_DISPUTE                          |
+| REJECTED_RESI_INPUT                       |
+| FRAUD_REVIEW                              |
+| RETURN                                    |
+| Sort by newest order (include CANCELLED)  |

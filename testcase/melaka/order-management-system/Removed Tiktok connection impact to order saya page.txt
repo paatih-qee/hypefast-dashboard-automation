@@ -1,0 +1,38 @@
+Removed Tiktok connection impact to order saya page
+
+Precondition :
+Tiktok connection is removed
+../melaka/marketplace-connection/remove-tiktok-connection/Verified User can remove tiktok connection and confirm to cancel process.txt
+
+// SAAS-2027
+Scenario :
+Given verified user login to Melaka
+And user have removed connection marketplace to Tiktok
+When user open Order Saya menu
+Then user see button Sinkronisasi Order is finished
+When user click tab Semua
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click tab Order Baru
+And user click child Menunggu Pembayaran
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click child Belum Diproses
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click child Atur Pengiriman
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click tab Dikirim
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click tab Selesai
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click tab Batal
+And user click child Dibatalkan
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click child Bermasalah
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok

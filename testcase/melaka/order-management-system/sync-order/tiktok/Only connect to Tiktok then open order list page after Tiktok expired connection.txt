@@ -1,0 +1,33 @@
+Only connect to Tiktok then open order list page after Tiktok expired connection.txt
+
+https://hypefast-it.atlassian.net/wiki/spaces/TECHPRODUC/pages/77037778/Technical+Research+-+Omnichannel+Order+Management+System
+https://partner.tiktokshop.com/doc/page/262814#Response%20Parameters
+
+Precondition :
+Tiktok connection is expired
+../melaka/marketplace-connection/expired-tiktok-connection/Click expired tiktok info warning notification bar from any page in melaka.txt
+
+// SAAS-2023
+Scenario :
+Given verified user login to Melaka
+And user have expired connection marketplace to Tiktok
+When user open Order Saya menu
+Then user see button Sinkronisasi Order is finished
+When user click tab Semua
+Then user shouldn't see orders from Tiktok
+When user click tab Order Baru
+And user click child Menunggu Pembayaran
+Then user shouldn't see orders from Tiktok
+When user click child Belum Diproses
+Then user shouldn't see orders from Tiktok
+When user click child Atur Pengiriman
+Then user shouldn't see orders from Tiktok
+When user click tab Dikirim
+Then user shouldn't see orders from Tiktok
+When user click tab Selesai
+Then user shouldn't see orders from Tiktok
+When user click tab Batal
+And user click child Dibatalkan
+Then user shouldn't see orders from Tiktok
+When user click child Bermasalah
+Then user shouldn't see orders from Tiktok

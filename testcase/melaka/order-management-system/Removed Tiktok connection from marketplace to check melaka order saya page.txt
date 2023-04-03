@@ -1,0 +1,40 @@
+Removed Tiktok connection from marketplace to check melaka order saya page
+
+Precondition :
+Tiktok connection is removed from marketplace
+../melaka/marketplace-connection/expired-tiktok-connection/Verified logged in user receives email notification when TikTok connection status changes to expired.txt
+
+// SAAS-2027
+Scenario :
+Given user open Tiktok marketplace
+When user remove Tiktok connection from marketplace
+And user wait for certain time
+And verified user login to Melaka
+Then user check marketplace connection to Tiktok is expired
+When user open Order Saya menu
+And user click tab Semua
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click tab Order Baru
+And user click child Menunggu Pembayaran
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click child Belum Diproses
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click child Atur Pengiriman
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click tab Dikirim
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click tab Selesai
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click tab Batal
+And user click child Dibatalkan
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok
+When user click child Bermasalah
+Then user shouldn't see orders from Tiktok
+And system soft delete orders from Tiktok

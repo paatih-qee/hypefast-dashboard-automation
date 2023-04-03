@@ -1,0 +1,32 @@
+Count no of orders on all tabs
+
+https://hypefast-it.atlassian.net/wiki/spaces/TECHPRODUC/pages/77037778/Technical+Research+-+Omnichannel+Order+Management+System
+https://partner.tiktokshop.com/doc/page/262814#Response%20Parameters
+
+Precondition :
+Verified User add new Tiktok Shop connection when user already connected to shopee and tokopedia
+../melaka/marketplace-connection/add-tiktok-connection/Verified User add new Tiktok Shop connection when user already connected to shopee and tokopedia.txt
+
+// SAAS-2023
+Scenario :
+Given verified user login to Melaka
+And having data from last 90 days
+When user open Order Saya menu
+Then user see button Sinkronisasi Order is finished
+When user click tab Semua
+And user see how many total orders in tab Semua (ex. 10)
+Then user see tab Semua (10)
+When user click tab Order Baru
+And user see how many total orders in tab Order Baru (ex. 4)
+Then user see tab Order Baru (4)
+When user click tab Dikirim
+And user see how many total orders in tab Dikirim (ex. 3)
+Then user see tab Order Baru (3)
+When user click tab Selesai
+And user see how many total orders in tab Selesai (ex. 2)
+Then user see tab Order Baru (2)
+When user click tab Batal
+And user see how many total orders in tab Batal (ex. 1)
+Then user see tab Order Baru (1)
+When user count total orders of tab Semua
+Then user get the count of tab Semua (10) is from tab Order Baru (4) + tab Dikirim (3) + tab Selesai (2) + tab Batal (1)

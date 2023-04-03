@@ -1,0 +1,18 @@
+Scenario : Verify order status change "Partial Retur” to "Order Telah Diretur" after sync order from Tiktok
+
+// SAAS-2025
+Precondition :
+GIVEN User order from Tiktok marketplace
+hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 2 product 2 variant from Tiktok marketplace.txt
+
+AND User login using verified account that have Tiktok connection
+hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Tiktok conection.txt
+
+AND User successfully pay the order from Tiktok marketplace
+AND User successfully set dropoff shipping the order from Tiktok marketplace
+AND User succesfully sent to buyer
+WHEN User click "Order Baru" menu in the desktop
+AND User return partial the order from Tiktok marketplace
+AND User will see the order with status "Partial Retur" from Tiktok in the Melaka order list
+AND User validate that order successfully return
+THEN User will see the order change status from "Partial Retur" with status "Order Telah Diretur" from Tiktok in the Melaka order list

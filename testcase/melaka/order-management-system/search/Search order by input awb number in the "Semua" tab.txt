@@ -1,12 +1,15 @@
 Scenario : Search order by input awb number in the "Semua" tab
 
-    //SAAS-1487
+    //SAAS-1487 //SAAS-2032
     Precondition :
     GIVEN User login using verified account that have shopee connection
     hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
 
     AND User login using verified account that have tokopedia connection
     hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    AND User login using verified account that have tiktok connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tiktok conection.txt
 
     WHEN User click "Order Baru" tab
     AND User see selected default is "Semua" tab

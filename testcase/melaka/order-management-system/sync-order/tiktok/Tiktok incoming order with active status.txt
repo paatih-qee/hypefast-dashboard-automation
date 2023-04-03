@@ -1,0 +1,34 @@
+Tiktok incoming order with active status
+
+https://hypefast-it.atlassian.net/wiki/spaces/TECHPRODUC/pages/77037778/Technical+Research+-+Omnichannel+Order+Management+System
+https://partner.tiktokshop.com/doc/page/262814#Response%20Parameters
+
+Precondition :
+Given user don't have connection to other marketplaces then connect to tiktok
+../melaka/marketplace-connection/add-tiktok-connection/Verified User add new Tiktok Shop connection when user has no connection to any marketplace.txt
+
+// SAAS-2024
+Scenario :
+Given verified user login to Melaka
+And user have marketplace TikTok | Active Order Status |
+And user do connection marketplace to Tiktok
+When user open Order Saya menu
+Then user see button Sinkronisasi Order is finished
+When user click tab Semua
+And user see finished orders from Tiktok has come with following | Active Order Status | from last 90 days
+When user click tab Order Baru
+And user click child Menunggu Pembayaran
+Then user see orders UNPAID from Tiktok from Melaka : Menunggu Pembayaran and sort by newest order from last 90 days
+When user click child Belum Diproses
+Then user see orders PAID from Tiktok from Melaka : Sudah Dibayar and sort by newest order from last 90 days
+When user click child Atur Pengiriman
+Then user see orders WAITING_RESI_INPUT from Tiktok from Melaka : Menunggu Nomor Resi / Resi Gagal Dilack and sort by newest order from last 90 days
+When user click tab Dikirim
+Then user see orders SHIPPING from Tiktok from Melaka : Menunggu Pembayaran and sort by newest order from last 90 days
+When user click tab Selesai
+Then user see orders COMPLETED from Tiktok from Melaka : Order Selesai and sort by newest order from last 90 days
+| Active Order Status                       |
+| PAID                                      |
+| ACCEPTED                                  |
+| WAITING_RESI_INPUT                        |
+| Sort by newest order (include COMPLETED, UNPAID, SHIPPING)  |
