@@ -1,0 +1,13 @@
+SAAS-3990
+When open in mobile and user logout and open Melaka then user shouldn't get berapa jumlah notif -
+When open in desktop and user logout and open Melaka then user shouldn't get Block | Allow notifications
+When open in mobile and user login as unverified and open main dashboard page Then user shouldn't see berapa jumlah notif ?
+When open in mobile and user login as unverified and open main dashboard page Then user can't click notif icon ?
+When open in desktop and user login as unverified and open main dashboard page Then user shouldn't see berapa jumlah notif ?
+When open in desktop and user login as unverified and open main dashboard page Then user can't click notif icon ?
+When open in desktop and user login as unverified and open main dashboard page Then user can get Block | Allow Show notifications ?
+When user select Block notifications and open Melaka again Then user still get state of Blocked notifications
+When user select Block notifications and open Melaka again after 2 weeks Then user get Block | Allow Show notifications -
+When user on 2 weeks yesterday already select Block notifications and open Melaka again after 2 weeks Then user still get Block | Allow Show notifications -
+When verified login user click Allow notification and open Melaka Then user will get notification
+When verified login user click Allow notification and don't open Melaka Then user still get notification from browser

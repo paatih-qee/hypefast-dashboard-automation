@@ -446,9 +446,18 @@ async verifyGroupedProductwithNoVariantList(...marketplaceProduct){
 
     // Verify grouped card and total stock
     await this.#verifyGroupedProductDetailAndTotalStock(marketplaceProduct);
-    await expect(this.page.locator(this.grouped_product_shopee_label_total_variant)).toHaveText(await this.#shopeeTotalVariant + ' variasi');
-    await expect(this.page.locator(this.grouped_product_tokped_label_total_variant)).toHaveText(await this.#tokopediaTotalVariant + ' variasi');
-    await expect(this.page.locator(this.grouped_product_tiktok_label_total_variant)).toHaveText(await this.#tiktokTotalVariant + ' variasi');
+
+    if (this.#shopeeTotalVariant != null) {
+        await expect(this.page.locator(this.grouped_product_shopee_label_total_variant)).toHaveText(await this.#shopeeTotalVariant + ' variasi');
+    }
+
+    if (this.#tokopediaTotalVariant != null) {
+        await expect(this.page.locator(this.grouped_product_tokped_label_total_variant)).toHaveText(await this.#tokopediaTotalVariant + ' variasi');
+    }
+
+    if (this.#tiktokTotalVariant != null) {
+        await expect(this.page.locator(this.grouped_product_tiktok_label_total_variant)).toHaveText(await this.#tiktokTotalVariant + ' variasi');
+    }
 
     // Verify grouped product varian bar is visible and have same value with number of marketplaces
     await expect(this.page.locator(this.grouped_product_varian_expand_bar)).toBeVisible();

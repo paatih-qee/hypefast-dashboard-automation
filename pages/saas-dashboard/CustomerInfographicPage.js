@@ -153,8 +153,8 @@ async verifyDefaultTransactionPeriodFilter() {
     await expect(this.page.locator(this.waktu_mulai_datepicker + ' ~ label')).toHaveText("Tanggal mulai");
     await expect(this.page.locator(this.waktu_berakhir_datepicker)).toBeVisible();
     await expect(this.page.locator(this.waktu_berakhir_datepicker + ' ~ label')).toHaveText("Tanggal berakhir");
-    // Verify Terapkan button disable when start date end end date field is empty
-    await expect(this.page.locator(this.terapkan_filter_button)).toBeDisabled();
+    // Verify Terapkan button disable when start date and end date field is empty
+    await expect(this.page.locator(this.terapkan_filter_button)).toBeDisabled({timeout:3000});
 }
 
 async verifyConnectedMarketplaceFilter(...connectedMarketplaces) {
