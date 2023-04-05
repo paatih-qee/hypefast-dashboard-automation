@@ -97,7 +97,7 @@ test('Search and view detail on grouped product tiktok same name no sku, tokoped
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'One Auto Grouped Single Smartphone Case', sku:'ONE-AUTO-GROUP-SINGLE-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
     const tokped_product = {name:'One Auto Grouped Single Smartphone Case', sku:'ONE-AUTO-GROUP-SINGLE-CASE', marketplace:'tokopedia', category:'Handphone & Tablet/Power Bank/Power Case', desc:'Different Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'1', stock:'100', total_variant:'0', wholesale_price:[]};
-    const tiktok_product = {name:'One Auto Grouped Single Smartphone Case', sku:'', marketplace:'tiktok', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 1.000.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
+    const tiktok_product = {name:'One Auto Grouped Single Smartphone Case', sku:'ONE-AUTO-GROUP-SINGLE-CASE', marketplace:'tiktok', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'One Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 1.000.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
@@ -118,8 +118,8 @@ test('Search and view detail on grouped product tiktok same name no sku, tokoped
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'Seventh Auto Grouped Single Smartphone Case', sku:'SEVENTH-AUTO-GROUP-SINGLE-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'0', stock:'48', total_variant:'0', wholesale_price:[]};
-    const tokped_product = {name:'Different Seventh Auto Grouped Single Smartphone Case', sku:'SEVENTH-AUTO-GROUP-SINGLE-CASE', marketplace:'tokopedia', category:'Handphone & Tablet/Power Bank/Power Case', desc:'Different Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'1', stock:'48', total_variant:'0', wholesale_price:[]};
-    const tiktok_product = {name:'Seventh Auto Grouped Single Smartphone Case', sku:'', marketplace:'tiktok', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Seventh Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
+    const tokped_product = {name:'Different Seventh Auto Grouped Single Smartphone Case', sku:'SEVENTH-AUTO-GROUP-SINGLE-CASE', marketplace:'tokopedia', category:'Handphone & Tablet/Power Bank/Power Case', desc:'Different Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 1.000',min_order:'1', stock:'48', total_variant:'0', wholesale_price:[]};
+    const tiktok_product = {name:'Seventh Auto Grouped Single Smartphone Case', sku:'SEVENTH-AUTO-GROUP-SINGLE-CASE', marketplace:'tiktok', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Seventh Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 1.000.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
@@ -196,10 +196,11 @@ test('Search and view detail on product shopee only with no variant ( tags: @mel
 
 });
 
-test('Search and view detail on product tiktok only with no variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+// Defect SAAS-4400 that become Story
+test('Defect SAAS-4400 Search and view detail on product tiktok only with no variant and connected connection ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Case Iphone Good Condition In Black Color 010101', sku:'', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Case Iphone Good Condition In Black Color Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000', min_order:'0', stock:'10', total_variant:'0', wholesale_price:[]};
+    const product = {name:'Case Iphone Good Condition Black', sku:'CASE-IPHONE-GOOD-CONDITION-BLACK', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Case Iphone Good Condition Black Description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 1.000.000', min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
