@@ -837,8 +837,10 @@ async validateCreateShopeeThenDraft(product1,product2) {
 async validateCreateMultiThenDraft(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
     //product 1
     await this.page.fill(this.keyword_search_field,await product1_tokped.product_name); //error saas-1394
+    await this.page.waitForTimeout(2000);
     //product 1 shopee
     await this.page.click(this.expand_icon+">> nth=0");
+    console.log("nominal diskon = "+await product1_shopee.product_nominal_discount);
     await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(await product1_shopee.product_nominal_discount);
     await expect(this.page.locator(this.expanded_batas_transaksi_field)).toHaveValue(await product1_shopee.product_limit_transaction);
     await expect(this.page.locator(this.expanded_stok_promosi_field)).toHaveValue(await product1_shopee.product_promotion_stock);
@@ -855,6 +857,7 @@ async validateCreateMultiThenDraft(product1_tokped, product1_shopee, product2_to
     await this.page.click(this.expand_icon+">> nth=1");
     //product 2
     await this.page.fill(this.keyword_search_field,await product2_tokped.product_name); //error saas-1394
+    await this.page.waitForTimeout(2000);
     //product 2 shopee
     await this.page.click(this.expand_icon+">> nth=0");
     await expect(this.page.locator(this.expanded_nominal_diskon_field)).toHaveValue(await product2_shopee.product_nominal_discount);

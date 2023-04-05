@@ -232,7 +232,7 @@ test('Discount - Create shopee discount with discount nominal single setting ( t
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create tokped & shopee discount with discount nominal single setting ( tags:@flacky-night @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
+test('Discount - Create tokped & shopee discount with discount nominal single setting ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -1549,6 +1549,7 @@ test.skip('Discount - Create tokopedia discount with variant and then delete var
     //await detailPromoProduct.verifyProductDicountInList(product1);
     // Back to promotion list
     await homePage.goToMyPromotionMenu();
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });

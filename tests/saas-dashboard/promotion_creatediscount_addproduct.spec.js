@@ -50,7 +50,7 @@ test('Discount - Create tokopedia discount and save to draft from add product th
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create shopee discount and save to draft from add product then verify the data ( tags: @melaka-discount @melaka-create-discount-nontrx , @melaka-regression-discount-shopee-serial)', async ({page})=>
+test('Discount - Create shopee discount and save to draft from add product then verify the data ( tags:  @melaka-discount @melaka-create-discount-nontrx , @melaka-regression-discount-shopee-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -158,7 +158,7 @@ test('Discount - Create tokopedia discount and save to draft from preview page t
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create shopee discount and save to draft from preview page then verify the data ( tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-discount-shopee-serial)', async ({page})=>
+test('Discount - Create shopee discount and save to draft from preview page then verify the data ( tags:  @melaka-discount @melaka-create-discount-nontrx @melaka-regression-discount-shopee-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}

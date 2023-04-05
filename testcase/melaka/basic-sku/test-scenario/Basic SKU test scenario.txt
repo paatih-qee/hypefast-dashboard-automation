@@ -849,6 +849,13 @@ validate generate sku button, and then create another product using same sku
 [tc] User create product in tokopedia with empty SKU, validate the product in melaka after sync
 [tc] User create product in shopee with empty SKU, create order with selected product without sync
 [tc] User create product in tokopedia with empty SKU, create order with selected product without sync
+[tc] User create shopee product with empty SKU, have same name with melaka product(melaka product doesnt have relation with any shopee product yet)
+[tc] User create tokopedia product with empty SKU, have same name with melaka product(melaka product doesnt have relation with any tokopedia product yet)
+[tc] User create shopee product with empty SKU & tokopedia product with SKU. Validate product in melaka after sync
+[tc] User create tokopedia product with empty SKU & shopee product with SKU. Validate product in melaka after sync
+[tc] User create tokopedia & shopee product with empty SKU. Validate product in melaka after sync
+[tc] User create tokopedia & shopee product with different SKU. Validate product in melaka after sync
+
 
 --//--
 what is the format for generated SKU
