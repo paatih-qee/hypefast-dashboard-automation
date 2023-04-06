@@ -1,13 +1,195 @@
 SAAS-3990
-When open in mobile and user logout and open Melaka then user shouldn't get berapa jumlah notif -
+When verified login user click Allow notification and open Melaka Then user will get notification
+When unverified login user click Allow notification and open Melaka Then user will get notification
+When verified login user already Allow notification and open browser but don't open Melaka Then user still get notification
+When unverified login user already Allow notification and open browser but don't open Melaka Then user still get notification
+
+Not yet in AC
+When open in mobile and user logout and open Melaka then user shouldn't get notif
 When open in desktop and user logout and open Melaka then user shouldn't get Block | Allow notifications
+When user on 2 weeks yesterday already select Block notifications and open Melaka again after 2 weeks Then user still get Block | Allow Show notifications
+When remove certain marketplace connection Then shouldn't get any notifs
+When expired certain marketplace connection Then still get notif to remind expired connection and shouldn't get notif for other notifs (orders, chats, low stocks)
+
+Question
 When open in mobile and user login as unverified and open main dashboard page Then user shouldn't see berapa jumlah notif ?
 When open in mobile and user login as unverified and open main dashboard page Then user can't click notif icon ?
 When open in desktop and user login as unverified and open main dashboard page Then user shouldn't see berapa jumlah notif ?
 When open in desktop and user login as unverified and open main dashboard page Then user can't click notif icon ?
 When open in desktop and user login as unverified and open main dashboard page Then user can get Block | Allow Show notifications ?
-When user select Block notifications and open Melaka again Then user still get state of Blocked notifications
-When user select Block notifications and open Melaka again after 2 weeks Then user get Block | Allow Show notifications -
-When user on 2 weeks yesterday already select Block notifications and open Melaka again after 2 weeks Then user still get Block | Allow Show notifications -
-When verified login user click Allow notification and open Melaka Then user will get notification
-When verified login user click Allow notification and don't open Melaka Then user still get notification from browser
+When user open ngide jualan page Then user should get notif icon ?
+When user open daftar webinar page Then user should get notif icon ?
+When user open pusat bantuan page Then user should get notif icon ?
+
+---
+SAAS-3978
+When verified user open homepage on desktop and haven't read all 100 notif Then user see all 99+ notif number in Melaka
+When verified user open homepage on desktop/mobile and haven't read all 99 notif Then user see all 99 notif number in Melaka
+When verified user open homepage on desktop/mobile and have read 1 notif and haven't read 98 notifs Then user see 98 notif number in Melaka
+
+Not Yet in AC
+When verified user already read 1 of 99 notif from other browser Then user refresh another browser should get 98 notif number
+When removed connection certain marketplace and there is 99 orders on seller center marketplace Then user shouldn't see 99 notif number
+When expired connection certain marketplace and there is 99 orders on seller center marketplace Then user shouldn't see 99 notif number
+When verified user open homepage on mobile and haven't read all 100 notif Then user still see as 99 notif number in Melaka
+
+Question
+When unverified user open homepage and haven't read all 99 notif Then user shouldn't see all 99 notif number ?
+
+---
+SAAS-3979
+When verified user get 10 unread notif and click notif icon Then user see list 10 unread notif
+
+Not Yet in AC
+When unverified user get 10 unread notif Then user should can't click notif icon to see list 10 unread notif
+When verified user get 1 read notif card and 9 unread notif card and click notif icon Then user see all 1 read notif card and 9 unread notif card
+
+Question
+When user get 99 notif Then how many notif on first loading ? 10, 20, 30 notif ?
+When user get 99 notif Then method to show notif, use pagination or infinite scroll ?
+When verified user already read 1 notif and 9 notif is unread Then user see 1 unread notif card has different color than 9 other notif card that haven't read ?
+When verified user is opening list of notif and there is new notif coming Then user see new notif on list of notif ?
+When user is opening 10 unread notification list and product sync just finished with there is 1 incoming order perlu diproses Then user see that opening unread notification become 11 ?
+
+---
+SAAS-3980
+When user haven't click the notif card Then all notif card colors should be same
+When user already click the notif card Then the clicked notif card color is changed
+When user open beranda page and open notif page and close x button Then user see main dashboard page again
+When user open order saya page and open notif page and close x button Then user see main order saya page again
+When user open demografis pembeli page and open notif page and close x button Then user see demografis pembeli page again
+When user open promosi saya page and open notif page and close x button Then user see promosi saya page again
+When user open catatan keuangan page and open notif page and close x button Then user see catatan keuangan page again
+When user open koneksi toko online page and open notif page and close x button Then user see koneksi toko online page again
+When verified user and open in desktop and get 1 read notif card and 9 unread notif card and click notif icon and click Lihat yang belum dibaca aja Then user see only 9 unread notif card
+When verified user and open in mobile and get 1 read notif card and 9 unread notif card and click notif icon and tap on Lihat yang belum dibaca aja Then user see only 9 unread notif card
+When there was changed order or chat or expired notif from 1 menit yang lalu Then user should see time card : 1 menit yang lalu
+When there was changed order or chat or expired notif from 1 jam yang lalu Then user should see time card : 1 jam yang lalu
+When there was changed order or chat or expired notif from 1 hari yang lalu Then user should see time card : 1 hari yang lalu
+When there was changed order or chat or expired notif from 1 bulan yang lalu Then user should see time card : 1 bulan yang lalu
+When there was changed order or chat or expired notif from 1 tahun yang lalu Then user should see time card : 1 tahun yang lalu
+
+When verified user and open in desktop and and click notif icon Then user see these | Elements |
+| Elements |
+| Notifikasi title |
+| Lihat yang belum dibaca saja button |
+| Icon card |
+| Title card, example : Order Baru |
+| Content text card, example : Eh ada Order baru yang perlu diproses nih! |
+| Time card, example : 2 jam yang lalu |
+When verified user and open in mobile and and click notif icon Then user see these | Elements |
+| Elements |
+| Close (X) button |
+| Notifikasi title |
+| Lihat yang belum dibaca saja toggle button |
+| Icon card |
+| Title card, example : Order Baru |
+| Content text card, example : Eh ada Order baru yang perlu diproses nih! |
+| Time card, example : 2 jam yang lalu |
+
+Questions
+What is color for unread notif card ?
+What is color for read notif card ?
+
+---
+SAAS-3981
+When verified user get notif of new incoming order and haven't read before and click notif Then user is redirected to order saya page
+    and check main dashboard, customer demography and management inventory
+When verified user get notif of new incoming order and already read before and click notif Then user is redirected to order saya page
+When verified user get notif of existing order and haven't read before and click notif Then user is redirected to order saya page
+        and check main dashboard, customer demography and management inventory
+When verified user get notif of existing order and already read before and click notif Then user is redirected to order saya page
+When verified user get notif of chat and haven't read before and click notif Then user is redirected to chat page
+When verified user get notif of chat and already read before and click notif Then user is redirected to chat page
+When verified user get notif of expired connection and haven't read before and click notif Then user is redirected to koneksi toko online page
+When verified user get notif of expired connection and already read before and click notif Then user is redirected to koneksi toko online page
+
+Question
+When verified user get notif of any order and click notif Then user is redirected to order saya page, which tab ? Semua tab
+When verified user get notif of Order Baru and click notif Then user is redirected to order saya page and tab Order Baru ?
+When verified user get notif of Order Dikirim and click notif Then user is redirected to order saya page and tab Order Dikirim ?
+When verified user get notif of Order Selesai and click notif Then user is redirected to order saya page and tab Order Selesai ?
+When verified user get notif of Order Batal and click notif Then user is redirected to order saya page and tab Order Batal ?
+
+---
+SAAS-3983
+When connection is removed and there is new order Then user shouldn't get notif of new order
+When connection is expired and there is new order Then user shouldn't get notif of new order
+When connection is connected and there is new order sudah dibayar Then user should get order belum diproses notif
+When connection is connected and there is existing order rejected awb Then user should get order resi bermasalah notif
+When connection is connected and there is existing order completed Then user should get order selesai
+When connection is connected and there is existing order shippping dispute Then user should get shipping bermasalah
+When connection is connected and there is existing order cancelled Then user should get order batal dibatalkan
+
+Questions
+When connection is connected and there is existing order fraud review from marketplace Then user should get order batal bermasalah ?
+When connection is connected and there is existing order cancelled by fraud from marketplace Then user should get order batal bermasalah ?
+When connection is connected and there is existing order retur from buyer Then user should get order batal bermasalah ?
+
+---
+SAAS-3984
+When connection is connected and there is chat from marketplace and melaka system send notif chat Then user get notif chat
+
+Not yet in AC
+When user already reply chat in marketplace Then user shouldn't get notif of chat
+
+Question
+When user click chat notif Then user redirect to Melaka chat to customer? Or Marketplace chat to customer?
+
+---
+SAAS-3998
+When user open in desktop and block allow to get notif Then user will get allow to get notif again in 2 weeks
+
+Not Yet in AC
+When user open in desktop and accept allow to get notif and user open Melaka again in recent times Then user will not get allow to get notif
+When user open in desktop and accept allow to get notif and user open Melaka again in 2 weeks Then user will not get allow to get notif
+
+Question
+When user on 2 weeks yesterday already select Block notifications and open Melaka again after 2 weeks Then user still get Block | Allow Show notifications ?
+
+---
+SAAS-2536 SAAS-3985
+When verified user do stock out and reach minimum stock quantity Then user get notif of stok menipis
+When verified user do order from marketplace and reach minimum stock quantity Then user get notif of stok menipis
+When verified user do order from melaka and reach minimum stock quantity Then user get notif of stok menipis
+When verified user process stock bermasalah and do stock out and reach minimum stock quantity Then user get notif of stok menipis
+
+Not Yet in AC
+When verified user do stock out or order and and user already set minimum stock quantity is 2 Then reach minimum stock quantity is 2
+When verified user do stock out or order and and user haven't set minimum stock quantity Then reach minimum stock quantity default is 1
+
+Question
+When there are 2 stocks and verified user do stock out or order for 2 stocks, so the stock become 0 Then reach minimum stock quantity is 0 then send notif ?
+
+---
+SAAS-4033
+When verified user visit Melaka and still connect to marketplace and system send melaka webinar announcement Then user get notif of melaka webinar announcement
+When verified user visit Melaka and unconnected to marketplace and system send melaka webinar announcement Then user get notif of melaka webinar announcement
+When verified user visit Melaka and expired to marketplace and system send melaka webinar announcement Then user get notif of melaka webinar announcement
+When user get notif of melaka webinar and click the notif of melaka webinar Then user redirected to webinar page
+
+Not yet in AC
+When user click notif of melaka webinar announcement Then user redirected to melaka webinar page
+
+Question
+When user in webinar page and system send webinar notif Then user see webinar notif in webinar page ?
+
+---
+SAAS-3986
+When user get expired connection Then melaka send notif of “Segera koneksikan ulang Toko Online kamu!”
+When user click notif of “Segera koneksikan ulang Toko Online kamu!” Then user redirected to koneksi toko online page with connection is expired
+When user already connect again after expired and user click again notif of “Segera koneksikan ulang Toko Online kamu!” Then user redirected to koneksi toko online page with connection is already connected
+When user already removed connected after expired before and user click again notif of “Segera koneksikan ulang Toko Online kamu!” Then user redirected to koneksi toko online page with connection is already removed
+
+Question
+When user get banned deactivated Tiktok account Then user Melaka can get notif ?
+
+---
+SAAS-3982
+When user get notif and select off Lihat yang belum dibaca aja Then user get all notif (yang belum dibaca + yang sudah dibaca) sorted from newest to oldest
+When user get notif and select on Lihat yang belum dibaca aja Then user only get notif yang belum dibaca sorted from newest to oldest
+When user already clicked notif before and user select off lihat yang belum dibaca aja Then user still get previous clicked notif
+When user already clicked notif before and user select on lihat yang belum dibaca aja Then user shouldn't get previous clicked notif
+
+Question
+When all notif already read and user select Lihat yang belum dibaca aja Then user see 0 notif yang belum dibaca ? Or user still see already read notif (with specific color) ?
