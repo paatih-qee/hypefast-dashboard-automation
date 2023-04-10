@@ -676,7 +676,7 @@ test('User hover the order creation time then see the exact date time of order c
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const creation_order_time = 'Waktu order dibuat 23 Feb 2023 11.19 WIB'
-    const order_price_info = 'Termasuk biaya Ongkos Kirim. Lihat detail pesanan untuk informasi lebih lengkap.'
+    const order_price_info = 'Tidak termasuk biaya Ongkos Kirim. Lihat detail pesanan untuk informasi lebih lengkap.'
 
     // SAAS-1654
     // Login to Melaka dashboard
