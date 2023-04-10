@@ -40,7 +40,7 @@ test('Verified user fill stock in form for pengembalian( tags: @melaka-product-l
     await managementInventoryStockInPage.validateStockInAfterSelectPengembalian(order_data);
 });
 
-test('Verified User fill stock out form for Barang Rusak atau Hilang( tags: @stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Verified User fill stock out form for Barang Rusak atau Hilang( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {   
     // saas-221 // saas-3162 
     // Go to login page from landing page
@@ -59,7 +59,7 @@ test('Verified User fill stock out form for Barang Rusak atau Hilang( tags: @sto
     await managementInventoryStockOutPage.stockOutCategorySelectBarangRusak();
 });
 
-test('Verified user add stock out( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Verified user add stock out( tags:@stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -79,7 +79,7 @@ test('Verified user add stock out( tags:@stock-out-done-adjust @melaka-product-l
     await managementInventoryStockOutPage.stockOutRusakDanHilang(product1,product2);
 });
 
-test('Validate stock movement detail if there are stock movement //Defect SAAS-3866 (stock out)( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Validate stock movement detail if there are stock movement //Defect SAAS-3866 (stock out)( tags:@stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',total_stock_out:'2',cost_price:'111',total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     
@@ -102,7 +102,7 @@ test('Validate stock movement detail if there are stock movement //Defect SAAS-3
     // validate summary
 });
 
-test('Validate user add and remove product for stock out( tags: @stock-out-done-adjust @melaka-product-list @paralel)', async ({page})=>
+test('Validate user add and remove product for stock out( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -125,7 +125,7 @@ test('Validate user add and remove product for stock out( tags: @stock-out-done-
     await managementInventoryStockOutPage.stockOutAddAndRemoveProductFromPopup(new_product, product1, product2);
 });
 
-test('Validate stock out using product with variant( tags:@stock-out-done-adjust @melaka-product-list @serial )', async ({page})=>
+test('Validate stock out using product with variant( tags:@stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial )', async ({page})=>
 {
     const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -148,7 +148,7 @@ test('Validate stock out using product with variant( tags:@stock-out-done-adjust
     await managementInventoryStockOutPage.stockOutProductWithVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
 
-test('Validate Stock out using bulk update( tags: @stock-out-done-adjust @melaka-product-list @paralel)', async ({page})=>
+test('Validate Stock out using bulk update( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01',product_stock_out_stock:'2', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02',product_stock_out_stock:'2', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -171,7 +171,7 @@ test('Validate Stock out using bulk update( tags: @stock-out-done-adjust @melaka
     await managementInventoryStockOutPage.validateProductStockBulkUpdate(product1, product2);
 });
 
-test('Validate Stock out using single update( tags: @stock-out-done-adjust @melaka-product-list @paralel)', async ({page})=>
+test('Validate Stock out using single update( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}

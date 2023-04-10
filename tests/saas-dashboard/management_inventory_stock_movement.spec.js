@@ -22,7 +22,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockMovementDetailsPage = saasDashboard.getManagementInventoryStockMovementDetailsPage();
 });
 
-test('Verified user click stock movement all and filter( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Verified user click stock movement all and filter( tags:@stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     // saas-2126 // saas-434
     // Go to login page from landing page
@@ -43,7 +43,7 @@ test('Verified user click stock movement all and filter( tags:@stock-out-done-ad
     // validate popup import data and search
 });
 
-test('Verified user see stock movement specific product( tags:@stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Verified user see stock movement specific product( tags:@stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = {product_name:'', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
     const movement = {total_product:''}
@@ -63,7 +63,7 @@ test('Verified user see stock movement specific product( tags:@stock-out-done-ad
     await managementInventoryStockMovementPage.validateFiveProductStockOut(product1,movement);
 });
 
-test('Validate stock movement for stock out barang rusak atau hilang // Defect SAAS-4150( tags:@details-done @stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Validate stock movement for stock out barang rusak atau hilang // Defect SAAS-4150( tags:@details-done @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',total_stock_out:'2',cost_price:'111',total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const movement_info = {category_activity:'', activity_date:'', saving_notes:'only for testing'};
@@ -93,7 +93,7 @@ test('Validate stock movement for stock out barang rusak atau hilang // Defect S
     await managementInventoryProductListPage.validateProductListPageStaticText(); // SAAS-4150
 });
 
-test('Validate stock movement for stock in pembelian product with variant( tags: @details-done @stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Validate stock movement for stock in pembelian product with variant( tags: @details-done @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product = {product_name:'Auto basic stock variant 01', product_sku:'', product_available_stock:'',product_cost_price:'',product_total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_in:'2',variant_cost_price:'121', variant_total_cost_price:''}
@@ -121,7 +121,7 @@ test('Validate stock movement for stock in pembelian product with variant( tags:
     await managementInventoryStockMovementDetailsPage.validateDetailStockInVariantProduct(movement_info, product, product_variant1, product_variant2);
 });
 
-test('Validate stock movement for stock out barang rusak atau hilang product with variant( tags: @stock-out-done-adjust @melaka-product-list )', async ({page})=>
+test('Validate stock movement for stock out barang rusak atau hilang product with variant( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product = {product_name:'Auto basic stock variant 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_out:'2',variant_cost_price:'111', variant_total_cost_price:''}

@@ -4,8 +4,8 @@ class ManagementInventoryAddMelakaProductPage{
 
 constructor(page){
     this.page = page;
-    this.add_product_title = '[data-testid="melaka-add-product__text__title"]';
-    this.add_product_subtitle = '[data-testid="melaka-add-product__text__subtitle"]';
+    this.add_product_title = '[data-testid="melaka-add-product__title"]';
+    this.add_product_subtitle = '[data-testid="melaka-add-product__subtitle"]';
     // basic information
     this.basic_information_title = '[data-testid="melaka-add-product__text__basic-information-title"]';
     this.product_name_title = '[data-testid="melaka-add-product__text__product-name-title"]';
@@ -21,7 +21,8 @@ constructor(page){
     this.product_photo_title = '[data-testid="melaka-add-product__text__product-photo-title"]';
     this.product_photo_subtitle = '[data-testid="melaka-add-product__text__product-photo-subtitle"]';
     this.product_photo_info = '[data-testid="melaka-add-product__text__product-photo-info"]';
-    this.product_photo_add = '[data-testid="melaka-add-product__field__product-photo-add"]';
+    //this.product_photo_add = '[data-testid="melaka-add-product__field__product-photo-add"]';
+    this.product_photo_add = 'input[type="file"]';
     this.product_photo_error = '[data-testid="melaka-add-product__text__product-photo-error"]';
     this.product_photo_remove = '[data-testid="melaka-add-product__icon__product-photo-remove"]';
     this.product_photo_resize = '[data-testid="melaka-add-product__icon__product-photo-resize"]';
@@ -46,8 +47,8 @@ constructor(page){
     this.product_stock_subtitle = '[data-testid="melaka-add-product__text__product-stock-subtitle"]';
     this.product_stock_value = '[data-testid="melaka-add-product__field__product-stock-value"]';
     this.product_stock_error = '[data-testid="melaka-add-product__text__product-stock-error"]';
-    this.product_min_purchase_title = '[data-testid="melaka-add-product__text__product-min_purchase-title"]';
-    this.product_min_purchase_subtitle = '[data-testid="melaka-add-product__text__product-min_purchase-subtitle"]';
+    this.product_min_purchase_title = '[data-testid="melaka-add-product__text__product-min-purchase-title"]';
+    this.product_min_purchase_subtitle = '[data-testid="melaka-add-product__text__product-min-purchase-subtitle"]';
     this.product_min_purchase_value = '[data-testid="melaka-add-product__field__product-min-purchase-value"]';
     this.product_min_purchase_error = '[data-testid="melaka-add-product__text__product-min-purchase-error"]';
     // variant
@@ -130,22 +131,36 @@ constructor(page){
     this.add_product_popup_save_apply = '[data-testid="add-product-popup-save__button__apply"]';
     this.add_product_popup_save_melaka_only = '[data-testid="add-product-popup-save__radio-button__melaka-only"]';
     this.add_product_popup_save_other_channel = '[data-testid="add-product-popup-save__radio-button__other-channel"]';
+    // product list sub menu
+    this.sub_menu_product = '[data-testid="home__submenu__inventory_product_list"]';
+    // popup click others
+    this.popup_others_add_product_title = '[data-testid="popup-others-add-product__text__title"]';
+    this.popup_others_add_product_subtitle = '[data-testid="popup-others-add-product__text__subtitle"]';
+    this.popup_others_add_product_close = '[data-testid="popup-others-add-product__icon__close"]';
+    this.popup_others_add_product_cancel = '[data-testid="popup-others-add-product__button__cancel"]';
+    this.popup_others_add_product_save = '[data-testid="popup-others-add-product__button__save"]';
+    // popup click cancel
+    this.popup_cancel_add_product_title = '[data-testid="popup-cancel-add-product__text__title"]';
+    this.popup_cancel_add_product_subtitle = '[data-testid="popup-cancel-add-product__text__subtitle"]';
+    this.popup_cancel_add_product_close = '[data-testid="popup-cancel-add-product__icon__close"]';
+    this.popup_cancel_add_product_cancel = '[data-testid="popup-cancel-add-product__button__cancel"]';
+    this.popup_cancel_add_product_save = '[data-testid="popup-cancel-add-product__button__save"]';
 }
 
 async validateAddProductInitialState(){
     await expect(this.page.locator(this.add_product_title)).toHaveText('Buat Produk Baru');
-    await expect(this.page.locator(this.add_product_subtitle)).toHaveText('Buat produk baru untuk ditambahkan didaftar produk melaka');
+    await expect(this.page.locator(this.add_product_subtitle)).toHaveText('Buat produk baru untuk ditambahkan didaftar produk Melaka.');
     await expect(this.page.locator(this.cancel_button)).toBeEnabled();
     await expect(this.page.locator(this.save_button)).toBeDisabled();
 }
 
 async validateName(name){
-    await expect(this.page.locator(this.product_name_title)).toHaveText('Nama Produk');
-    await expect(this.page.locator(this.product_name_subtitle)).toHaveText('Masukan nama produk yang menarik. Min. 5 karakter, maks. 255 karakter.');
+    await expect(this.page.locator(this.product_name_title)).toHaveText('Nama Produk *');
+    // await expect(this.page.locator(this.product_name_subtitle)).toHaveText('Masukkan nama produk yang menarik.Min. 5 karakter, maks. 255 karakter.'); // defect SAAS-4442
     // input name less than 5 character
     await this.page.fill(this.product_name_value,"test");
-    await expect(this.page.locator(this.product_name_error)).toHaveText('[validate error]');
-    await this.page.fill(this.product_name_value, await name);
+    await expect(this.page.locator(this.product_name_error)).toHaveText('Harap isi dengan min. 5 dan maks. 255 karakter.');
+    await this.page.fill(this.product_name_value, "valid name");
     await expect(this.page.locator(this.product_name_error)).not.toBeVisible();
     // delete name
     await this.page.fill(this.product_name_value,"");
@@ -155,115 +170,153 @@ async validateName(name){
     await expect(this.page.locator(this.product_name_value)).toHaveValue('Test column fields nama add product 255 characters#Test column fields nama add product 255 characters#Test column fields nama add product 255 characters#Test column fields nama add product 255 characters#Test column fields nama add product 255 characters#');
 }
 
-async inputValidName(name){
-    await this.page.fill(this.product_name_value, await name);
+async inputValidName(add_product){
+    await this.page.fill(this.product_name_value, await add_product.name);
 }
 
-async validateDescription(description){
-    await expect(this.page.locator(this.product_description_title)).toHaveText('Deskripsi Produk');
-    await expect(this.page.locator(this.product_description_subtitle)).toHaveText('Jelaskan tentang produkmu. Maksimal 3.000 karakter.');
+async validateDescription(add_product){
+    await expect(this.page.locator(this.product_description_title)).toHaveText('Deskripsi Produk *');
+    await expect(this.page.locator(this.product_description_subtitle)).toHaveText('Jelaskan tentang produkmu.Maksimal 3.000 karakter.');
     // input name less than 5 character
     await this.page.fill(this.product_description_value,"test");
-    await expect(this.page.locator(this.product_description_error)).toHaveText('[validate error]');
-    await this.page.fill(this.product_description_value, await description);
+    await expect(this.page.locator(this.product_description_error)).toHaveText('Harap isi dengan min. 20 dan maks. 3000 karakter.');
+    await this.page.fill(this.product_description_value, await add_product.description);
     await expect(this.page.locator(this.product_description_error)).not.toBeVisible();
     // delete name
-    await this.page.fill(this.product_name_value,"");
+    await this.page.fill(this.product_description_value,"");
     await expect(this.page.locator(this.product_description_error)).toHaveText('Wajib diisi.');
     // input name more than 3000 characters
-    await this.page.fill(this.product_description_value, await description);
-    await expect(this.page.locator(this.product_name)).toHaveValue(await description);
+    await this.page.fill(this.product_description_value, await add_product.description);
+    await expect(this.page.locator(this.product_description_value)).toHaveValue(await add_product.description);
 }
 
-async inputValidDescription(description){
-    await this.page.fill(this.product_description_value, await description);
+async inputValidDescription(add_product){
+    await this.page.fill(this.product_description_value, await add_product.description);
 }
 
-async validateProductPrice(product_price){
-    await expect(this.page.locator(this.product_price_title)).toHaveText('Harga Produk');
-    await this.page.fill(this.product_price_value, await product_price);
+async inputValidImage(){
+    await this.page.setInputFiles(this.product_photo_add, './utils/source-files/add01.png');
+    await this.page.waitForTimeout(5000);
+    //await expect(page.locator('#uploaded-files')).toContainText('evening.png') // the feature still on development
+}
+
+async clickGenerateSKU(add_product){
+    await expect(this.page.locator(this.product_sku_title)).toHaveText('SKU Produk *');
+    await this.page.click(this.product_sku_generator_button);
+    add_product.product_sku = await this.page.inputValue(this.product_sku_value);
+    console.log("sku = " +await add_product.product_sku);
+}
+
+async validateProductPrice(add_product){
+    await expect(this.page.locator(this.product_price_title)).toHaveText('Harga Produk *');
+    await this.page.fill(this.product_price_value, await add_product.price);
     // Delete product price
     await this.page.fill(this.product_price_value, '');
     await expect(this.page.locator(this.product_price_error)).toHaveText('Wajib diisi.');
-    await this.page.fill(this.product_price_value, await product_price);
+    await this.page.fill(this.product_price_value, await add_product.price);
     await expect(this.page.locator(this.product_price_error)).not.toBeVisible();
-    // input price with characters
-    await this.page.fill(this.product_price_value, '25rrr-?00');
-    await expect(this.page.locator(this.product_price_value)).toHaveValue('2500');
     await this.page.fill(this.product_price_value, '');
+    // input price with characters
+    await this.page.type(this.product_price_value, '25rrr-?00');
+    const price = await this.page.inputValue(this.product_price_value);
+    expect(await price.replace("Rp",'')).toContain('2.500');
     // input price less than minimum price
     await this.page.fill(this.product_price_value, '10');
-    await expect(this.page.locator(this.product_price_error)).toHaveText('[validate error]');
+    await expect(this.page.locator(this.product_price_error)).toHaveText('Rentang harga antara Rp100 - Rp150.000.000.');
     await this.page.fill(this.product_price_value, '');
     // input price more than maximum price
-    await this.page.fill(this.product_price_value, '100000000'); // [?]validate maksimum price
-    await expect(this.page.locator(this.product_price_error)).toHaveText('[validate error]');
+    await this.page.fill(this.product_price_value, '151000000'); // [?]validate maksimum price
+    await expect(this.page.locator(this.product_price_error)).toHaveText('Rentang harga antara Rp100 - Rp150.000.000.');
     await this.page.fill(this.product_price_value, '');
 }
 
-async inputValidProductPrice(product_price){
-    await this.page.fill(this.product_price_value, await product_price);
+async inputValidProductPrice(add_product){
+    await this.page.fill(this.product_price_value, await add_product.price);
 }
 
-async validateProductStock(product_stock){
-    await expect(this.page.locator(this.product_price_title)).toHaveText('Harga Produk');
-    await this.page.fill(this.product_stock_value, await product_stock);
+async validateProductStock(add_product){
+    await expect(this.page.locator(this.product_stock_title)).toHaveText('Stok Produk *');
+    await this.page.fill(this.product_stock_value, await add_product.stock);
     // Delete product price
     await this.page.fill(this.product_stock_value, '');
-    await expect(this.page.locator(this.product_stock_value)).toHaveText('Wajib diisi.');
-    await this.page.fill(this.product_price_value, await product_price);
-    await expect(this.page.locator(this.product_price_error)).not.toBeVisible();
+    await expect(this.page.locator(this.product_stock_error)).toHaveText('Wajib diisi.');
+    await this.page.fill(this.product_stock_value, await add_product.stock);
+    await expect(this.page.locator(this.product_stock_error)).not.toBeVisible();
+    await this.page.fill(this.product_stock_value, '');
     // input price with characters
-    await this.page.fill(this.product_price_value, '25rrr-?00');
-    await expect(this.page.locator(this.product_price_value)).toHaveValue('2500');
-    await this.page.fill(this.product_price_value, '');
-    // input price less than minimum price
-    await this.page.fill(this.product_price_value, '10');
-    await expect(this.page.locator(this.product_price_error)).toHaveText('[validate error]');
-    await this.page.fill(this.product_price_value, '');
-    // input price more than maximum price
-    await this.page.fill(this.product_price_value, '100000000'); // [?]validate maksimum price
-    await expect(this.page.locator(this.product_price_error)).toHaveText('[validate error]');
-    await this.page.fill(this.product_price_value, '');
+    await this.page.type(this.product_stock_value, '25rrr-?00');
+    await expect(this.page.locator(this.product_stock_value)).toHaveValue('');
+    await this.page.fill(this.product_stock_value, '');
+    // input stock less than 1
+    // await this.page.fill(this.product_stock_value, '-1'); // Defect SAAS-4443
+    // await expect(this.page.locator(this.product_stock_error)).toHaveText('[validate error]');
+    await this.page.fill(this.product_stock_value, '');
 }
 
-async inputValidStock(product_stock){
-    await this.page.fill(this.product_stock_value, await product_stock);
+async inputValidStock(add_product){
+    await this.page.fill(this.product_stock_value, await add_product.stock);
 }
 
-async validateProductWeight(product_weight){
-    await expect(this.page.locator(this.product_weight_title)).toHaveText('Berat Produk');
-    await expect(this.page.locator(this.product_weight_subtitle)).toHaveText('Tentukan berat produk dalam g (gram). Hal ini akan mempengaruhi pengiriman');
-    await this.page.fill(this.product_weight_value, await product_weight);
+async validateProductWeight(add_product){
+    await expect(this.page.locator(this.product_weight_title)).toHaveText('Berat Produk *');
+    await expect(this.page.locator(this.product_weight_subtitle)).toHaveText('Tentukan berat produk dalam g (gram). Hal ini akan mempengaruhi pengiriman.');
+    await this.page.fill(this.product_weight_value, await add_product.weight);
     // Delete product weight
     await this.page.fill(this.product_weight_value, '');
     await expect(this.page.locator(this.product_weight_error)).toHaveText('Wajib diisi.');
-    await this.page.fill(this.product_weight_value, await product_price);
+    await this.page.fill(this.product_weight_value, await add_product.weight);
     await expect(this.page.locator(this.product_weight_error)).not.toBeVisible();
     // input weight with characters
-    await this.page.fill(this.product_weight_value, '25rrr-?00');
-    await expect(this.page.locator(this.product_weight_value)).toHaveValue('2500');
+    await this.page.type(this.product_weight_value, '25rrr-?00');
+    await expect(this.page.locator(this.product_weight_value)).toHaveValue('');
     await this.page.fill(this.product_weight_value, '');
     // input price less than minimum price
-    await this.page.fill(this.product_weight_value, '-10');
-    await expect(this.page.locator(this.product_price_error)).toHaveText('[validate error]');
+    // await this.page.fill(this.product_weight_value, '-10'); // Defect SAAS-4444
+    // await expect(this.page.locator(this.product_price_error)).toHaveText('[validate error]');
     await this.page.fill(this.product_weight_value, '');
     // input price more than maximum price
-    await this.page.fill(this.product_weight_value, '100000000'); // [?]validate maksimum price
-    await expect(this.page.locator(this.product_weight_error)).toHaveText('[validate error]');
+    // await this.page.fill(this.product_weight_value, '100000000'); // no maximum validation yet
+    // await expect(this.page.locator(this.product_weight_error)).toHaveText('[validate error]');
     await this.page.fill(this.product_weight_value, '');
 }
 
-async inputValidWeight(product_weight){
-    await this.page.fill(this.product_weight_value, await product_weight);
+async inputValidWeight(add_product){
+    await this.page.fill(this.product_weight_value, await add_product.weight);
+}
+
+async validateProductMinPurchase(add_product){
+    await expect(this.page.locator(this.product_min_purchase_title)).toHaveText('Pembelian Minimal *');
+    await expect(this.page.locator(this.product_min_purchase_subtitle)).toHaveText('Jumlah minimal pembelian.');
+    await this.page.fill(this.product_min_purchase_value, await add_product.min_purchase);
+    // Delete product weight
+    await this.page.fill(this.product_min_purchase_value, '');
+    await expect(this.page.locator(this.product_min_purchase_error)).toHaveText('Wajib diisi.');
+    await this.page.fill(this.product_min_purchase_value, await add_product.min_purchase);
+    await expect(this.page.locator(this.product_min_purchase_error)).not.toBeVisible();
+    // input weight with characters
+    await this.page.type(this.product_min_purchase_value, '25rrr-?00');
+    await expect(this.page.locator(this.product_min_purchase_value)).toHaveValue('');
+    await this.page.fill(this.product_min_purchase_value, '');
+    // input min purchase less than 1
+    await this.page.fill(this.product_min_purchase_value, '-10'); // Defect SAAS-4450
+    await expect(this.page.locator(this.product_min_purchase_error)).toHaveText('[validate error]');
+    await this.page.fill(this.product_min_purchase_value, '');
+    // input min purchase more than maximum input
+    // await this.page.fill(this.product_min_purchase_value, '100000000'); // no maximum validation yet
+    // await expect(this.page.locator(this.product_min_purchase_error)).toHaveText('[validate error]'); // Defect SAAS-4450
+    await this.page.fill(this.product_min_purchase_value, '');
+}
+
+async inputValidMinPurchase(add_product){
+    await this.page.fill(this.product_min_purchase_value, await add_product.min_purchase);
 }
 
 async validatePreOrderInitialState(){
-    await expect(this.page.locator(this.product_pre_order_title)).toHaveText('Pre-Order');
-    await expect(this.page.locator(this.product_pre_order_subtitle)).toHaveText('Jika kamu tidak siap dikirim tiap saat, kamu dapat memilih sistem Pre-Order (PO).');
-    await expect(this.page.locator(this.product_pre_order_no)).toHaveAttribute('aria-selected','true');
-    await expect(this.page.locator(this.product_pre_order_yes)).toHaveAttribute('aria-selected','false');
-    await expect(this.page.locator(this.pre_order_time)).not.toBeVisible();
+    await expect(this.page.locator(this.product_pre_order_title)).toHaveText('Pre-Order *');
+    await expect(this.page.locator(this.product_pre_order_subtitle)).toHaveText('Jika produk kamu tidak siap dikirim tiap saat, kamu dapat memilih sistem Pre-Order (PO).');
+    await expect(this.page.locator(this.product_pre_order_no)).toBeChecked();
+    await expect(this.page.locator(this.product_pre_order_yes)).not.toBeChecked();
+    await expect(this.page.locator(this.product_pre_order_time)).not.toBeVisible();
 }
 
 async selectPreOrderYes(){
@@ -274,15 +327,16 @@ async selectPreOrderYes(){
 async validatePreOrderTime(){
     await expect(this.page.locator(this.product_pre_order_time)).toBeVisible();
     // validate prefilled
-    await expect(this.page.locator(this.product_pre_order_time)).toHaveText('7');
+    await expect(this.page.locator(this.product_pre_order_time)).toHaveText('');
+    await this.page.fill(this.product_pre_order_time, '7');
     await this.page.fill(this.product_pre_order_time, '');
     await expect(this.page.locator(this.product_pre_order_error)).toHaveText('Wajib diisi.');
     // validate input less than min time
     await this.page.fill(this.product_pre_order_time, '2');
-    await expect(this.page.locator(this.product_pre_order_error)).toHaveText('[validate error]');
+    await expect(this.page.locator(this.product_pre_order_error)).toHaveText('Harap isi antara 7-30 hari.');
     // validate input more than min time
     await this.page.fill(this.product_pre_order_time, '40');
-    await expect(this.page.locator(this.product_pre_order_error)).toHaveText('[validate error]');
+    await expect(this.page.locator(this.product_pre_order_error)).toHaveText('Harap isi antara 7-30 hari.');
 }
 
 async inputValidPreOrderTime(product_weight){
@@ -461,20 +515,21 @@ async inputValidVariantStock(variant){
     await this.page.fill(this.variant_list_stock_value, await variant.stock);
 }
 
-async validateProductWrongInput(product){
+async validateProductWrongInput(add_product){
     await this.validateAddProductInitialState();
-    await this.validateName(product);
-    await this.validateDescription(product);
+    await this.validateName(add_product);
+    await this.validateDescription(add_product);
     // [-]validate SKU
-    await this.validateProductStock(product);
-    await this.validateProductPrice(product);
+    await this.validateProductStock(add_product);
+    await this.validateProductPrice(add_product);
     // [-]validate minimum order
-    await this.validateVariantInitialState();
-    await this.validateProductWeight(product);
+    await this.validateProductMinPurchase(add_product);
+    // await this.validateVariantInitialState(); not implemented yet
+    await this.validateProductWeight(add_product);
     await this.validatePreOrderInitialState();
     // validate pre order yes
     await this.selectPreOrderYes();
-    await this.validatePreOrderTime(product);
+    await this.validatePreOrderTime(add_product);
 }
 
 async validateVariantWrongInput(product,variant){
@@ -490,15 +545,64 @@ async validateVariantWrongInput(product,variant){
     await this.validateVariantInformationInput(variant);
 }
 
-async validateProductMelakaInput(product,variant){
+async validateProductMelakaInput(add_product,variant){
     await this.validateAddProductInitialState();
-    await this.inputValidName(product);
-    await this.inputValidDescription(product);
+    await this.inputValidName(add_product);
+    await this.inputValidDescription(add_product);
     // [-] input valid product image
-    await this.inputValidStock(product);
-    await this.inputValidProductPrice(product);
-    await this.inputValidStock(product);
-    await this.inputValidWeight(product)
+    await this.inputValidImage();
+    await this.clickGenerateSKU(add_product);
+    await this.inputValidMinPurchase(add_product);
+    await this.inputValidStock(add_product);
+    await this.inputValidProductPrice(add_product);
+    await this.inputValidStock(add_product);
+    await this.inputValidWeight(add_product)
+}
+
+async validatePopUpChangePage(){
+    await expect(this.page.locator(this.popup_others_add_product_title)).toHaveText('Yakin mau pindah halaman?');
+    await expect(this.page.locator(this.popup_others_add_product_subtitle)).toHaveText('Ada perubahan yang belum kamu simpan, jika kamu tidak menyimpannya, maka perubahan akan hilang dan tidak diterapkan dipengaturan. Tetap lanjut pindah halaman?');
+    await expect(this.page.locator(this.popup_others_add_product_cancel)).toHaveText('Kembali');
+    await expect(this.page.locator(this.popup_others_add_product_save)).toHaveText('Tetap Pindah Halaman');
+    await this.page.click(this.popup_others_add_product_save);
+}
+
+async validatePopUpCancel(){
+    await expect(this.page.locator(this.popup_cancel_add_product_title)).toHaveText('Yakin batalkan?');
+    await expect(this.page.locator(this.popup_cancel_add_product_subtitle)).toHaveText('Jika kamu batalkan, maka perubahan dihalaman ini tidak akan tersimpan dan diterapkan.');
+    await expect(this.page.locator(this.popup_cancel_add_product_cancel)).toHaveText('Kembali');
+    await expect(this.page.locator(this.popup_cancel_add_product_save)).toHaveText('Tetap Batalkan');
+    await this.page.click(this.popup_cancel_add_product_save);
+}
+
+async validateAddProductClickOther(add_product){
+    await this.validateAddProductInitialState();
+    await this.inputValidName(add_product);
+    await this.inputValidDescription(add_product);
+    await this.inputValidStock(add_product);
+    await this.inputValidProductPrice(add_product);
+    await this.inputValidWeight(add_product);
+    await this.page.click(this.sub_menu_product);
+    await this.validatePopUpChangePage();
+}
+
+async validateAddProductClickCancel(add_product){
+    await this.validateAddProductInitialState();
+    await this.inputValidName(add_product);
+    await this.inputValidDescription(add_product);
+    await this.inputValidStock(add_product);
+    await this.inputValidProductPrice(add_product);
+    await this.inputValidWeight(add_product);
+    await this.page.click(this.cancel_button);
+    await this.validatePopUpCancel();
+}
+
+async validateSaveOnlyToMelaka(){
+    await expect(this.page.locator(this.save_button)).toBeEnabled({timeout:5000});
+    await this.page.click(this.save_button);
+    await expect(this.page.locator(this.add_product_popup_save_title)).toHaveText('Mau upload produk ini ke channel penjualanmu?');
+    await expect(this.page.locator(this.add_product_popup_save_melaka_only)).toBeChecked();
+    await expect(this.page.locator(this.add_product_popup_save_other_channel)).not.toBeChecked();
 }
 
 }

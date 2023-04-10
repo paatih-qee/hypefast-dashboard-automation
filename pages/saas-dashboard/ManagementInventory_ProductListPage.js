@@ -105,6 +105,14 @@ constructor(page) {
     this.breadcrumb_pergerakan_stok_link = '//*[@data-testid="breadcrumbs" and text()="Pergerakan Stok "]';
     this.breadcrumb_stok_masuk_link = '//*[@data-testid="breadcrumbs" and text()="Pergerakan Stok: Stok Masuk Baru"]';
     this.breadcrumb_stok_keluar_link = '//*[@data-testid="breadcrumbs" and text()="Pergerakan Stok: Stok Keluar Baru "]';
+    this.create_new_entry = '[data-testid="promotion__button__buat_promosi_baru"]';
+    // new entry popup
+    this.new_entry_popup_title = '[data-testid="new-entry-popup__text__title"]';
+    this.new_entry_popup_new_product = '[data-testid="new-entry-popup__radio-button__new-product"]';
+    this.new_entry_popup_stock_movement = '[data-testid="new-entry-popup__radio-button__stock-movement"]';
+    this.new_entry_popup_close = '[data-testid="new-entry-popup__icon__close"]';
+    this.new_entry_popup_back = '[data-testid="new-entry-popup__button__back"]';
+    this.new_entry_popup_continue = '[data-testid="new-entry-popup__button__continue"]';
 }
 
 async validateProductListPageStaticText(){
@@ -306,6 +314,16 @@ async accessSpecificStockMovement(product1){
     await expect(this.page.locator(this.product_list_action_stock_movement)).toBeVisible();
     await expect(this.page.locator(this.product_list_action_stock_mapping)).toBeVisible();
     await this.page.click(this.product_list_action_stock_movement);
+}
+
+async accessAddProduct(){
+    await this.page.click(this.create_new_entry);
+    await this.page.locator(this.new_entry_popup_title).first().waitFor();
+    await expect(this.page.locator(this.new_entry_popup_title)).toHaveText('Mau buat entri baru apa?');
+    await expect(this.page.locator(this.new_entry_popup_continue)).not.toBeEnabled();
+    await this.page.click(this.new_entry_popup_new_product);
+    await expect(this.page.locator(this.new_entry_popup_continue)).toBeEnabled();
+    await this.page.click(this.new_entry_popup_continue);
 }
 
 }
