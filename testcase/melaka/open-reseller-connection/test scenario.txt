@@ -1,0 +1,114 @@
+#1 https://hypefast-it.atlassian.net/browse/SAAS-4313 -> connection
+- user can see request to connect Reseller Platform when not connected to Reseller Platform (4318)
+- user has their brand connected to Reseller Platform
+- user only can connected to one brand -> No AC
+- Unverified user can not request to connect to Reseller Platform -> No AC (4318)
+- User see when failed to connect -> No AC
+
+#2 https://hypefast-it.atlassian.net/browse/SAAS-4318 -> disconnection
+- user can see request connetion when not yet connected to Reseller Platform
+- user can not see request connetion when already connected to Reseller Platform -> No AC
+- user ask admin to connect to Reseller Platform -> No AC / 4313 (?)
+
+Q:
+// - user ask admin to connect to Reseller Platform -> No AC / 4318 (?)
+// - user can request to disconnect (hub admin) -> No AC
+// - user cancel request to disconnect (batalkan) -> No AC
+- Brand that already connected, is it can be connected to other account ?
+- After click "tanya2 dlu" where it redirected to?
+- How if has same brand name?
+- Can user disconnect from user side?
+- Can non brand see menu to request connected, is it open for public in MVP release?
+- Connection can expired? dari sisi shopify
+- When user change email and become unverified, what will happen, can request connetion?
+- Order Sync to accounting journal?
+- How user know that their request is active or in process, so no need to re-request?
+- How user know that their request is rejected?
+- How if request is rejected by admin?
+    - can still see the entry point to request connection?
+    - can directly re-request after rejected?
+- user change brand connection?
+- No story for disconnection?
+    - is there any rules for disconnection, like ongoing order, order sync in-progress, product sync in-progress dll
+    - after disconnected user can see request to connect Reseller Platform
+    - trigger auto sync to delete products (soft delete)
+    - trigger auto sync to delete order (soft delete)
+    - trigger auto sync to delete/undelete accounting journal from Reseller Platform order
+
+#3 https://hypefast-it.atlassian.net/browse/SAAS-4316
+- auto trigger sync product & order -> No AC
+- user can auto sync product is running / inprogress after successfully connected to Reseller Platform (pemetaan product live)
+- user can see only product from connected brand synced (pemetaan product live & daftar product)
+- add new product from Reseller Platform if no existing product in melaka (daftar product)
+- auto sync order is running / inprogress after successfully connected to Reseller Platform (order saya)
+- user can see only order from connected brand synced (order saya)
+
+// can be included here
+- user see updated less than melaka stock on pemetaan daftar product after sync (need to split AC) -> new marketplace stock
+- user see updated more than melaka stock on pemetaan daftar product after sync (need to split AC) -> new marketplace stock & problematic stock
+
+Q:
+- is there sync promotion on reseller platform?
+
+#4 https://hypefast-it.atlassian.net/browse/SAAS-4315
+- user see product not grouped if no product same name, or parent SKU with other marketplace -> single
+- user see product grouped if has same parent SKU with other marketplace -> grouped
+    - user see product grouped if has same parent SKU with shopee
+    - user see product grouped if has same parent SKU with tokopedia
+    - user see product grouped if has same parent SKU with tiktok
+    - user see product grouped if has same parent SKU with shopee, tokopedia
+    - user see product grouped if has same parent SKU with shopee, tiktok
+    - user see product grouped if has same parent SKU with tokopedia, tiktok
+    - user see product grouped if has same parent SKU with shopee, tokopedia, tiktok
+- user see product grouped if has same name with other marketplace -> grouped
+    - user see product grouped if has same name with shopee
+    - user see product grouped if has same name with tokopedia
+    - user see product grouped if has same name with tiktok
+    - user see product grouped if has same name with shopee, tokopedia
+    - user see product grouped if has same name with shopee, tiktok
+    - user see product grouped if has same name with tokopedia, tiktok
+    - user see product grouped if has same name with shopee, tokopedia, tiktok
+
+Q:
+- need design when grouped upto 4 products
+
+#5 https://hypefast-it.atlassian.net/browse/SAAS-4314 && https://hypefast-it.atlassian.net/browse/SAAS-4353
+- user do manual sync on pemetaan product live if connected with Reseller Platform
+- user see sync indicator inprogress
+- user see sync indicator done and will see aditional Reseller Platform icon on "Toko Online Terkoneksi"
+- user see new product on pemetaan product live after sync (need to split AC)
+- user see new product on pemetaan daftar product after sync (need to split AC)
+- user see no new product if exist in current master product on pemetaan daftar product after sync (need to split AC)
+- user see product info updated on pemetaan product live after sync (need to split AC)
+- user see product info not updated on daftar product after sync (need to split AC)
+- user not see removed product on pemetaan product live after sync (need to split AC)
+- user should not see product removed on daftar product after sync (need to split AC)
+- user see updated stock on pemetaan product live after sync (need to split AC)
+- user see updated less than melaka stock on pemetaan daftar product after sync (need to split AC)
+- user see updated more than melaka stock on pemetaan daftar product after sync (need to split AC)
+
+Q:
+- Need split story or just split AC
+- Specify the scope between 4314 & 4353
+
+#6 https://hypefast-it.atlassian.net/browse/SAAS-4317
+- change story title:
+from:  Verified user manage Reseller Platform products on Pemetaan Product (Live) Page
+to  :  Verified user filter & view details Reseller Platform products on Pemetaan Product(Live) Page
+
+- can see option Reseller Platform on dropdown filter
+- can filter Reseller Platform product based on min stock & max stock
+- can reset filter
+- can see details on particular Reseller Platform products
+    - with variant
+    - no variant
+    - MOQ --> ?
+    - Pricing --> ?
+
+Q:
+- Is there any different filed with other marketplace products?
+
+#7 https://hypefast-it.atlassian.net/browse/SAAS-4427 -> Its should be a story not a task
+- Can see reseller platform menu
+- When click it can redirect to Reseller Platform
+- Guest can access?
