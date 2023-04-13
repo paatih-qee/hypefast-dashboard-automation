@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('User open the order list page without marketplace connection and verify info there is no data in the order list ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('User open the order list page without marketplace connection and verify info there is no data in the order list //Bug SAAS-4583 ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:'akunf@mail.com', password:'Testingdev123!'};
 
@@ -31,7 +31,11 @@ test('User open the order list page without marketplace connection and verify in
     await homePage.clickKoneksiTokoOnlineMenu();
     // Validate no connected to the marketplace account
     await mpConnectionPage.verifyNoMarketplaceConnected();
-    // // Go to my order page
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate user can access other menu
+    await homePage.clickEditProfileMenu
+    // Go to my order page
     await homePage.goToMyOrderMenu();
     // Validate no marketplace connected popup in the order page
     await myOrderPage.verifyNoMPConnected();
