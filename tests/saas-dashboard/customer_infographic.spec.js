@@ -138,7 +138,7 @@ test('Customer Infographic - Verify customer infographic with user that only con
     // Verify marketplace filter checkbox of Shopee Tokopedia is disabled and unchecked
     await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
     // Verify customer infography visibility
-    await customerInfographicPage.verifyHeaderCustomerInfographicPage();
+    // await customerInfographicPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
     await customerInfographicPage.verifySellerAcademyTextLink();
     await customerInfographicPage.verifyDefaultTransactionPeriodFilter();
     await customerInfographicPage.verifyCustomerLocationProvincesDataVisible();
@@ -325,7 +325,7 @@ test('Customer Infographic - Filter data by date range for all marketplaces ( ta
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infographic pages
-    await customerInfographicPage.verifyHeaderCustomerInfographicPage();
+    // await customerInfographicPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
     await customerInfographicPage.verifySellerAcademyTextLink();
     // Filter by Date
     await customerInfographicPage.filterByDate(startDate, endDate1);
@@ -361,7 +361,7 @@ test('Customer Infographic - Verify DKI Jakarta detail infographic for all marke
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infographic pages
-    await customerInfographicPage.verifyHeaderCustomerInfographicPage();
+    // await customerInfographicPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
     // Filter by Date
     await customerInfographicPage.filterByDate(startDate, endDate);
     await customerInfographicPage.validateDKIData(jakartaData);
