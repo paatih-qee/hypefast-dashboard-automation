@@ -135,7 +135,7 @@ test('Add marketplace connection when user have both Tokopedia, Shopee and TikTo
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
-    const shopee = {name:'Shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
+    const shopee = {name:'Shopee', shop_name:'Adii Shop', url:'/shop/859209688'};
     const tiktok = {name:'TikTok Shop', shop_name:'Hypetest12', url:''};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

@@ -93,7 +93,7 @@ test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-s
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
-    const shopee = {name:'Shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
+    const shopee = {name:'Shopee', shop_name:'Adii Shop', url:'/shop/859209688'};
 
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -135,7 +135,7 @@ test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: @melaka-jobs)'
 test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const shopee = {name:'shopee', shop_name:'Adii Shoptest', url:'/shop/859209688'};
+    const shopee = {name:'shopee', shop_name:'Adii Shop', url:'/shop/859209688'};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
