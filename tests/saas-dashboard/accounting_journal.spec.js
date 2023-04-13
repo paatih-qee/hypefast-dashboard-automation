@@ -296,16 +296,17 @@ test('Validate details order notes entry tiktok marketplace ( tags: @melaka-jour
     await journalPage.clickConfirmGoToMarketplaceOrderEntryDetails();
 });
 
-test('Validate form submission accounting journal ( tags: @melaka-journal-x )', async ({page})=>
+test('Validate form submission accounting journal ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
-    const entry_data = {}; // to do
+    const entry_data = {category:'Penjualan', input:'5000000', notes:'Submission Validation', value:'Rp 5.000.000'};
     // SAAS-2617
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
     await journalPage.confirmDisclaimerIfExist();
+    await journalPage.validatePeriodValue();
     // click add new notes
     await journalPage.addNewEntries();
     // validate new entry default
@@ -321,17 +322,19 @@ test('Validate form submission accounting journal ( tags: @melaka-journal-x )', 
     await journalPage.validateSelectAllCategories();
     // fill all mandatory field
     const category = await journalPage.chooseRandomCategories();
+    // todo
     await journalPage.validateFillAllMandatoryFormManualEntry(entry_data);
+    //  NOT READY for KF Release
     // validate cancel with mandatory field add new entry
-    await journalPage.clickCancelEntryButton();
-    await journalPage.validateConfirmCancelEntryPopop();
-    // validate confirmation popup lanjutkan
-    await journalPage.clickConfirmContinueEntryButton();
-    // validate cancel with mandatory field add new entry
-    await journalPage.clickCancelEntryButton();
-    await journalPage.validateConfirmCancelEntryPopop();
-    // validate confirmation popup delete
-    await journalPage.clickConfirmDeleteEntryButton();
+    // await journalPage.clickCancelEntryButton();
+    // await journalPage.validateConfirmCancelEntryPopop();
+    // // validate confirmation popup lanjutkan
+    // await journalPage.clickConfirmContinueEntryButton();
+    // // validate cancel with mandatory field add new entry
+    // await journalPage.clickCancelEntryButton();
+    // await journalPage.validateConfirmCancelEntryPopop();
+    // // validate confirmation popup delete
+    // await journalPage.clickConfirmDeleteEntryButton();
 });
 
 test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal )', async ({page})=>
