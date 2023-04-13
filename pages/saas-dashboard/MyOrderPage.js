@@ -724,7 +724,7 @@ async validateDataOrderDetail(order_id, marketplace_data, variant1) {
     await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText(await marketplace_data.marketplace_name);
     await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(await marketplace_data.store_name);
     await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(order_id);
-    await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_name)).toHaveText('Pos Indonesia Pos Reguler');
+    await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_name+">> nth=1")).toHaveText('Pos Indonesia Pos Reguler');
     await expect(this.page.locator(this.my_order_detail_popup_product_price_label)).toHaveText('Harga Produk');
     await expect(this.page.locator(this.my_order_detail_popup_product_name)).toHaveText(await variant1.name);
     await expect(this.page.locator(this.my_order_detail_popup_product_price)).toHaveText(await variant1.price);
