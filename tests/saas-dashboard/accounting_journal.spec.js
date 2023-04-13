@@ -101,7 +101,7 @@ test('Validate empty data popup ( tags: @melaka-journal @melaka-regression-accju
     await journalPage.clickAgreeAndContinueDisclaimer();
     await journalPage.validateEmptyDataPopup();
     await journalPage.clickAddNotesButton();
-    // await journalPage.validateDefaultFormManualEntry(); not ready
+    await journalPage.validateDefaultFormManualEntry();
 });
 
 test('Validate accounting journal filter profit summary ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>

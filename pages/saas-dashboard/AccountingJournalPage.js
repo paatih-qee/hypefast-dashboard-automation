@@ -288,7 +288,8 @@ async clickAddMarketplaceConnectionButton(){
 
 async clickAddNotesButton(){
     await this.page.click(this.journal_popup_connection_add_note_button);
-    await expect(this.page).toHaveURL(/.\/accounting\/new-entry/)
+    await this.page.waitForSelector(this.journal_form_title);
+    await expect(this.page).toHaveURL(/.\/accounting\/new-entry/);
 }
 
 async validateEmptyDataPopup() {
