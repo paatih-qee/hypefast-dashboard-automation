@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel )', async ({page})=>
+test('Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_AJ_NEW_USERNAME'];
     const password = process.env[env+'_AJ_NEW_PASSWORD'];
@@ -29,7 +29,7 @@ test('Validate new feature accounting journal indicator ( tags: @melaka-journal 
     await homePage.verifyNewMenuIndicator();
 });
 
-test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel )', async ({page})=>
+test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD'];
@@ -44,7 +44,7 @@ test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regre
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel )', async ({page})=>
+test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     // Test data
     new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -71,7 +71,7 @@ test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-regressio
     await journalPage.validateConnectionPopup();
 });
 
-test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel)', async ({page})=>
+test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
@@ -89,7 +89,7 @@ test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regr
     // await journalPage.validateDefaultFormManualEntry(); not ready
 });
 
-test('Validate empty data popup ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel)', async ({page})=>
+test('Validate empty data popup ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
 {
     const email = process.env[env+'_AJ_EMPTY_DATA_USERNAME'];
     const password = process.env[env+'_AJ_EMPTY_DATA_PASSWORD'];
@@ -104,7 +104,7 @@ test('Validate empty data popup ( tags: @melaka-journal @melaka-regression-accju
     // await journalPage.validateDefaultFormManualEntry(); not ready
 });
 
-test('Validate accounting journal filter profit summary ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel)', async ({page})=>
+test('Validate accounting journal filter profit summary ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
@@ -128,7 +128,7 @@ test('Validate accounting journal filter profit summary ( tags: @melaka-journal 
     await journalPage.validateDetailsSummaryIsProfit(data,period);
 });
 
-test('Validate accounting journal filter draw summary ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel )', async ({page})=>
+test('Validate accounting journal filter draw summary ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
@@ -151,7 +151,7 @@ test('Validate accounting journal filter draw summary ( tags: @melaka-journal @m
     await journalPage.validateDetailsSummaryIsDraw(data, period);
 });
 
-test('Validate accounting journal filter loss summary ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel )', async ({page})=>
+test('Validate accounting journal filter loss summary ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
@@ -177,7 +177,7 @@ test('Validate accounting journal filter loss summary ( tags: @melaka-journal @m
 
 });
 
-test('Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal @melaka-regression-accjur-parallel @melaka-smoke-test-accjur-parallel )', async ({page})=>
+test('Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
@@ -205,16 +205,17 @@ test('Validate accounting journal summaries details when no ops expense ( tags: 
     await journalPage.validateDetailsSummaryIsNoOpsValue(data,period);
 });
 
-test('Validate details manual notes entry ( tags: @melaka-journal )', async ({page})=>
+test('Validate details manual notes entry ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
-    const period = ''; // to do
-    const entry_data = {}; // to do
+    const period = '2023-03';
+    const entry_data = {category:'Upah Pegawai',category_type:'Pengeluaran', date:'28 Mar 2023', notes:'Dummy Maret Profit upah', value:'Rp 5.000.000'};
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
     await journalPage.validateAccountingJournalPage();
     await journalPage.validatePeriodValue();
     await journalPage.filterPeriodByMonth(period)

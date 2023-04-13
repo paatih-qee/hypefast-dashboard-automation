@@ -421,7 +421,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-accjur-parallel --workers=1 --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-accjur-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -665,7 +665,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-accjur-parallel --workers=1 --retries=1 --project=phone --reporter=line,html
+        - npx playwright test -g @melaka-smoke-test-accjur-serial --workers=1 --retries=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -936,6 +936,7 @@ pipelines:
         - step: *saas-nightly-desktop-mission-onboarding-multi-worker
         - step: *saas-nightly-desktop-basic-stock-single-worker
         - step: *saas-nightly-desktop-basic-stock-multi-worker
+        - step: *saas-nightly-desktop-accounting-journal-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -958,7 +959,6 @@ pipelines:
         - step: *saas-nightly-mobile-phone-main-dashboard-multi-worker
         - step: *saas-nightly-mobile-phone-customer-demographics-multi-worker
         - step: *saas-nightly-mobile-phone-inventory-multi-worker
-        - step: *saas-nightly-desktop-accounting-journal-multi-worker
     melaka-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
