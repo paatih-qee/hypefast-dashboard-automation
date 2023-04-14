@@ -1,0 +1,19 @@
+Validate user successfully disconnected from Melaka Market
+
+    Precondition:
+    GIVEN User already connected to Melaka Market
+    AND disconnection request already approved by admin
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND Admin verify all product stock is 0
+        AND Admin verify all order status is inactive
+        AND Admin disconnect user's Brand from Melaka Market with Melaka
+        WHEN Verified user open "Koneksi Toko Online"
+        THEN User should see Melaka Market connection banner on top of marketplace connection list
+        AND User should see Melaka Market connection banner image
+        AND User should see Melaka Market connection banner title as "Melaka Market"
+        AND User should see Melaka Market connection banner text description as
+            "Tingkatkan penjualan brand-mu dengan meraih lebih banyak reseller di Melaka Market."
+        AND User should see "Lihat Situs Melaka Market" link
+        AND User should see "Berminat? Tanya-tanya dulu, yuk!" button

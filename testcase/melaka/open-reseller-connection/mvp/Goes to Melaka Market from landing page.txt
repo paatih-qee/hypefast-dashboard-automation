@@ -1,0 +1,9 @@
+Goes to Melaka Market from landing page
+
+    Scenario:
+        GIVEN user go to Melaka landing page
+        WHEN user scroll to footer landing page
+        THEN User should see solution section
+        AND User see "Melaka Market" menu
+        WHEN User click "Melaka Market" menu
+        THEN redirected to Melaka Market website

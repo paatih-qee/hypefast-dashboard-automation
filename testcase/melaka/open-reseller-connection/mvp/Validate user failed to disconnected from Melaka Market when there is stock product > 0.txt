@@ -1,0 +1,19 @@
+Validate user failed to disconnected from Melaka Market when there is stock product > 0
+
+    Precondition:
+    GIVEN User already connected to Melaka Market
+    AND disconnection request already approved by admin
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND Admin verify all order status is inactive
+        AND There is a product with stock > 0
+        WHEN Admin disconnect user's Brand from Melaka Market with Melaka
+        THEN Melaka Market disconnection should be failed
+        WHEN Verified user open "Koneksi Toko Online"
+        THEN User should see connection to Melaka Market on top of marketplace connection list
+        AND User should see Melaka Market icon
+        AND User should see Brand name
+        AND User should see connection status should be "Terkoneksi"
+        AND User should see delete action icon
+        AND User should see "lihat toko" link
