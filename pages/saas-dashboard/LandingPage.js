@@ -50,6 +50,8 @@ constructor(page) {
     this.syarat_dan_ketentuan_txt_title = '.prose';
     this.melaka_help_center_title_page = '//div[@spellcheck= "true" and (text()= "Melaka Help Center")]';
     this.kembali_ke_dashboard_button = 'text="Kembali Ke Dashboard"';
+    this.melaka_market_txt_link = '[data-testid="landing-footer__text-link__melaka-market]';
+    this.solusi_section_txt = '[data-testid="landing-footer__text__solution"]';
 }
 
 async goToLandingpage() {

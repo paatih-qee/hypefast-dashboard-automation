@@ -85,6 +85,25 @@ constructor(page) {
     this.popup_delete_connection_confirmation_message_tiktok_connected = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__confirmation__message"]';
     this.popup_delete_connection_arahkan_button_tiktok_connected = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__button__arahkan"]';
     this.popup_delete_connection_batalkan_button_tiktok_connected = '[data-testid="marketplace-connection-delete-tiktok-connected-popup__button__batalkan"]';
+    // Melaka market connection banner
+    this.melaka_market_banner_image = '[data-testid="melaka-market-banner__image__banner-img"]';
+    this.melaka_market_banner_title = '[data-testid="melaka-market-banner__text__title"]';
+    this.melaka_market_banner_description = '[data-testid="melaka-market-banner__text__description"]';
+    this.melaka_market_banner_web_link = '[data-testid="melaka-market-banner__text-link__melaka-market"]';
+    this.melaka_market_banner_request_link = '[data-testid="melaka-market-banner__text-link__request-connection]';
+    // Melaka market connection list
+    this.melaka_market_connection_icon = '[data-testid="melaka-market-connection__icon__melaka-market"]';
+    this.melaka_market_connection_title = '[data-testid="melaka-market-connection__text__melaka-market"]';
+    this.melaka_market_banner_connection_status = '[data-testid="melaka-market-connection__text__status]';
+    this.melaka_market_banner_connection_remove_connection = '[data-testid="melaka-market-connection__icon__remove-connection]';
+    this.melaka_market_banner_connection_brand_name_title = '[data-testid="melaka-market-connection__text__brand-name-title"]';
+    this.melaka_market_banner_connection_brand_name_value = '[data-testid="melaka-market-connection__text__brand-name-value"]';
+    this.melaka_market_banner_connection_see_marketplace = '[data-testid="melaka-market-connection__text__see-marketplace]';
+    // popup confirmation remove connection melaka market
+    this.melaka_market_remove_connection_popup_title = '[data-testid="melaka-market-remove-connection-popup__text__title"]';
+    this.melaka_market_remove_connection_popup_desc = '[data-testid="melaka-market-remove-connection-popup__text__description"]';
+    this.melaka_market_remove_connection_popup_ask_admin = '[data-testid="melaka-market-remove-connection-popup__button__ask-admin"]';
+    this.melaka_market_remove_connection_popup_cancel= '[data-testid="melaka-market-remove-connection-popup__button__cancel"]';
 }
 
 async verifyMarketplaceConnectionPage(){
