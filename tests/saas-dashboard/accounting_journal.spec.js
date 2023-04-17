@@ -337,28 +337,30 @@ test('Validate form submission accounting journal ( tags: @melaka-journal @melak
     // await journalPage.clickConfirmDeleteEntryButton();
 });
 
-test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal )', async ({page})=>
+test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
-    const entry_data = {}; // to do
-    const edited_entry_data = {}; // to do
+    const categories = await journalPage.chooseRandomCategories();
+    const entry_data = {category:categories[0], category_type:categories[1], input:'5000555', notes:'CRUD manual entry', value:'Rp 5.000.555', date:''};
+    const edited_categories = await journalPage.chooseRandomCategories();
+    const edited_entry_data = {category:edited_categories[0], category_type:edited_categories[1], input:'6000666', notes:'CRUD manual entry edited'+ await randomizer.RandomName(), value:'Rp 6.000.666', date:''};
 
     // SAAS-2617
-
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.verifyNoNewMenuIndicator();
     await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.validatePeriodValue();
     // click add new notes
-    await journalPage.validateAccountingJournalPage();
-    await journalPage.clickAddNewNotesButton();
+    await journalPage.addNewEntries();
     // fill all mandatory field
-    const category = await journalPage.chooseRandomCategories();
     await journalPage.validateFillAllMandatoryFormManualEntry(entry_data);
     // submit new entry
     await journalPage.clickSaveEntryButton();
     await journalPage.validateAddEntrySuccess();
+    await journalPage.validatePreviousCategoryStillExist(entry_data.category);
+    await journalPage.backToCatatanKeuanganViaBreadcrum();
     // validate details entry
     await journalPage.validateManualEntryDetails(entry_data);
     // edit manual entry
@@ -366,12 +368,12 @@ test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal
     await journalPage.validateExisitingFormManualEntry(entry_data);
     await journalPage.EditFormManualEntry(edited_entry_data);
     // validate details entry
-    await journalPage.validateManualEntryDetails(entry_data);
+    await journalPage.validateManualEntryDetails(edited_entry_data);
     // validate delete
     await journalPage.clickDeleteManualEntryDetails();
     await journalPage.clickConfirmDeleteManualEntryDetails();
     // validate details entry
-    await journalPage.validateDeletedManualEntryDetails(entry_data);
+    await journalPage.validateDeletedManualEntryDetails(edited_entry_data);
 });
 
 test('Change note source when all mandatory field is filled( tags: @melaka-journal )', async ({page})=>
