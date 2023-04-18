@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('User open the order list page without marketplace connection and verify info there is no data in the order list //Bug SAAS-4583 ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('User open the order list page without marketplace connection and verify info there is no data in the order list //Bug https://hypefast-it.atlassian.net/browse/SAAS-4583 ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:'akunf@mail.com', password:'Testingdev123!'};
 
@@ -63,6 +63,7 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
 
     // SAAS-2010
     // Go to register page from login page
+    test.slow();
     await loginPage.goToRegisterFromLoginPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);

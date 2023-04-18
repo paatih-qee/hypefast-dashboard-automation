@@ -204,6 +204,7 @@ async goToLearningPageFromRegisterPage() {
 
 async goToLoginPageFromRegisterPage(){
     await this.page.click(this.masuk_link);
+    await this.page.waitForTimeout(3000);
     await expect(this.page).toHaveURL(/.*\/login/);
 }
 

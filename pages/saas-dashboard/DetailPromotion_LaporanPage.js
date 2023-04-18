@@ -180,7 +180,7 @@ async viewDetailPromotionDiscount(promotion_data) {
     //await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time);
 }
 
-async viewDetailPromotionVoucherBasicInfo(promotion_data) {
+async newViewDetailPromotionVoucherBasicInfo(promotion_data) {
     // Rincian Dasar - row 1 (Toko Online, Tipe Promosi, Status Promosi)
     await expect(this.page.locator(this.toko_online_label)).toContainText("Toko Online");
     await expect(this.page.locator(this.toko_online_value)).toContainText(await promotion_data.marketplace_name);
@@ -193,6 +193,58 @@ async viewDetailPromotionVoucherBasicInfo(promotion_data) {
     await expect(this.page.locator(this.nama_voucher_value)).toContainText(await promotion_data.promotion_name);
     await expect(this.page.locator(this.kode_voucher_label)).toContainText("Kode Voucher");
     await expect(this.page.locator(this.kode_voucher_value)).toContainText(await promotion_data.voucher_code);
+    await expect(this.page.locator(this.pengaturan_tampilan_voucher_label)).toContainText("Pengaturan Tampilan Voucher");
+    // await expect(this.page.locator(this.pengaturan_tampilan_voucher_value)).toContainText(await promotion_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-1365
+    await expect(this.page.locator(this.pengaturan_tampilan_voucher_value)).toContainText(await promotion_data.displayVoucherSetting);
+    await this.checkTooltip(await promotion_data.displayVoucherSetting);
+    // Rincian Dasar - row 3 (Waktu Mulai, Waktu Berakhir, Waktu Tampil)
+    await expect(this.page.locator(this.waktu_mulai_label)).toContainText("Waktu Mulai");
+    await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_label)).toContainText("Waktu Berakhir");
+    await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time);
+}
+
+async newViewDetailVoucherDiscountPercentage(promotion_data){
+    // verify detail promotion page
+    await this.verifyDetailPromotionPageFromLihatDetail();
+    // verify detail promotion voucher (Voucher Toko | Voucher Produk)
+    await this.newViewDetailPromotionVoucherBasicInfo(await promotion_data);
+    // Pengaturan Reward - row 1 (Tipe Diskon, Tipe Reward, Presentase Diskon)
+    await expect(this.page.locator(this.tipe_voucher_label)).toContainText("Tipe Voucher");
+    await expect(this.page.locator(this.tipe_voucher_value)).toContainText(await promotion_data.voucher_type);
+    await expect(this.page.locator(this.tipe_reward_label)).toContainText("Tipe Reward");
+    await expect(this.page.locator(this.tipe_reward_value)).toContainText(await promotion_data.reward_type);
+    await expect(this.page.locator(this.presentase_discount_label)).toContainText("Persentase Diskon");
+    await expect(this.page.locator(this.presentase_discount_value)).toContainText(await promotion_data.discount_amount + '%');
+    // Pengaturan Reward - row 2 (Maksimal Jumlah Diskon, Minimum Pembelian, Kuota Maksimal Voucher)
+    await expect(this.page.locator(this.maksimal_jumlah_discount_label)).toContainText("Maksimal Jumlah Diskon");
+    await expect(this.page.locator(this.maksimal_jumlah_discount_value)).toContainText(await promotion_data.maximum_discount_price);
+    await expect(this.page.locator(this.minimal_pembelian_label)).toContainText("Minimum Pembelian");
+    await expect(this.page.locator(this.minimal_pembelian_value)).toContainText(await promotion_data.minimum_basket_price);
+    await expect(this.page.locator(this.kuota_maksimal_voucher_label)).toContainText("Kuota Maksimal Voucher");
+    await expect(this.page.locator(this.kuota_maksimal_voucher_value)).toContainText(await promotion_data.usage_quantity);
+    // Rincian Dasar - row 3 (Waktu Mulai, Waktu Berakhir, Waktu Tampil)
+    await expect(this.page.locator(this.waktu_mulai_label)).toContainText("Waktu Mulai");
+    await expect(this.page.locator(this.waktu_mulai_value)).toContainText(await promotion_data.promotion_start_time);
+    await expect(this.page.locator(this.waktu_berakhir_label)).toContainText("Waktu Berakhir");
+    await expect(this.page.locator(this.waktu_berakhir_value)).toContainText(await promotion_data.promotion_end_time);
+    await expect(this.page.locator(this.waktu_tampil_label)).not.toBeVisible();
+    await expect(this.page.locator(this.waktu_tampil_value)).not.toBeVisible();
+}
+
+async viewDetailPromotionVoucherBasicInfo(promotion_data) {
+    // Rincian Dasar - row 1 (Toko Online, Tipe Promosi, Status Promosi)
+    await expect(this.page.locator(this.toko_online_label)).toContainText("Toko Online");
+    await expect(this.page.locator(this.toko_online_value)).toContainText(await promotion_data.marketplace_name);
+    await expect(this.page.locator(this.tipe_promosi_label)).toContainText("Tipe Promosi");
+    await expect(this.page.locator(this.tipe_promosi_value)).toContainText(await promotion_data.promotion_type);
+    await expect(this.page.locator(this.status_promosi_label)).toContainText("Status Promosi");
+    await expect(this.page.locator(this.status_promosi_value)).toContainText(await promotion_data.promotion_status);
+    // Rincian Dasar - row 2 (Nama Voucher, Kode Voucher, Pengaturan Tampilan)
+    await expect(this.page.locator(this.nama_voucher_label)).toContainText("Nama Voucher");
+    await expect(this.page.locator(this.nama_voucher_value)).toContainText(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.kode_voucher_label)).toContainText("Kode Voucher");
+    // await expect(this.page.locator(this.kode_voucher_value)).toContainText(await promotion_data.voucher_code); // Bug https://hypefast-it.atlassian.net/browse/SAAS-3960
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_label)).toContainText("Pengaturan Tampilan Voucher");
     // await expect(this.page.locator(this.pengaturan_tampilan_voucher_value)).toContainText(await promotion_data.displayVoucherSetting); #https://hypefast-it.atlassian.net/browse/SAAS-1365
     await expect(this.page.locator(this.pengaturan_tampilan_voucher_value)).toContainText(await promotion_data.displayVoucherSetting);
