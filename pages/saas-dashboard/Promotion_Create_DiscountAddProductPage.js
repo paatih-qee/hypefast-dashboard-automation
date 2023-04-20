@@ -442,18 +442,25 @@ async bulkSetDiscountPercentage(product1,product2) {
     product2.product_promotion_stock = await this.page.inputValue(this.update_sekaligus_popup_stok_promosi_field);
     product2.product_limit_transaction = await this.page.inputValue(this.update_sekaligus_popup_batas_transaksi_field);
     await this.page.click(this.update_sekaligus_popup_terapkan_button);
+    await this.page.waitForTimeout(1000);
     //search di list untuk get data produk ke1
+    await this.page.fill(this.keyword_search_field, '');
+    await this.page.keyboard.press('Enter');
     await this.page.fill(this.keyword_search_field, await product1.product_name);
-    await this.page.waitForTimeout(3000);
+    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     product1.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.expand_icon);
     //search di list untuk get data produk ke2
     await this.page.fill(this.keyword_search_field, await product2.product_name);
-    await this.page.waitForTimeout(3000);
+    await this.page.keyboard.press('Enter');
     await this.page.click(this.expand_icon);
     product2.product_nominal_discount = await this.page.inputValue(this.expanded_nominal_diskon_field);
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.expand_icon);
+    console.log("price 1 = "+product1.product_nominal_discount);
+    console.log("price 2 = "+product2.product_nominal_discount);
 }
 
 async bulkSetDiscountPercentageMulti(product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
