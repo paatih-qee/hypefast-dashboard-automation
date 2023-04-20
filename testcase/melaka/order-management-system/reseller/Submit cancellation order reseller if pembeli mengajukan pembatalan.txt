@@ -1,0 +1,32 @@
+Submit cancellation order reseller if pembeli mengajukan pembatalan
+
+Precondition :
+Reseller existing order from waiting payment to paid
+
+// SAAS-4337
+Scenario :
+Given verified brand login to Melaka
+And brand's Melaka have connection to Shopify (Melaka Market)
+And there is webhook from Shopify to Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see existing order paid from Shopify
+When brand click tab Order Baru
+When brand click tab Belum Diproses
+Then brand see existing order paid from Shopify
+When brand click batalkan
+Then show pop up alasan batalkan order
+And brand see Batalkan Order button is disabled
+When brand select pembeli mengajukan pembatalan
+And brand input reason on Berikan alasan singkat
+And brand click Batalkan Order
+Then pop up alasan batalkan order disappear
+And order status change to be cancel
+And brand open Manajemen Inventori menu
+And brand open Daftar Produk menu
+And brand open Channel dan Alokasi Stok
+And brand open Lihat Pemetaan Stok
+Then brand see stock of Melaka Stok Tersedia is not change
+And brand see stock of Melaka Market is reversed
+And brand see stock of Melaka Market in Shopify is reversed
+

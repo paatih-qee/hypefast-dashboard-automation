@@ -1,0 +1,19 @@
+Open google form after valid cancel order from reseller platform
+
+Precondition :
+Reseller existing order from waiting payment to paid
+
+// SAAS-4732
+Scenario :
+Given verified brand login to Melaka
+And brand's Melaka have connection to Shopify (Melaka Market)
+And there is webhook from Shopify to Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see existing order paid from Shopify
+When brand click tab Order Baru
+When brand click tab Belum Diproses
+Then brand see existing order paid from Shopify
+When brand click batalkan
+Then brand redirect to google form of submit cancellation order
+

@@ -1,0 +1,19 @@
+Unverified brand open melaka dashboard and cannot access the order menu
+
+Precondition :
+Brand already registered before but still unverified account due to unverified email
+
+// SAAS-4322
+Scenario
+GIVEN unverifeid brand go to Melaka landing page
+WHEN brand go to the login page
+AND brand click Login button from landing page and will be redirected to login form
+AND brand login using unverified account to Melaka dashboard
+AND brand successfully logged in and will be redirected to main dashboard page
+AND brand click My Order menu
+AND brand will see the account verification prompt popup
+AND brand click Kirim Ulang Link Verifikasi button
+AND brand will see the account verification prompt popup without Kirim Ulang Link Verifikasi button
+AND brand click Kembali ke Beranda button on the account verification prompt popup
+THEN brand will be redicect to the main dashboard
+    

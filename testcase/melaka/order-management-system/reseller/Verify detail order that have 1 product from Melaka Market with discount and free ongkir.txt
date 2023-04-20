@@ -1,0 +1,30 @@
+Verify detail order that have 1 product from Melaka Market with discount and free ongkir
+
+Precondition :
+Melaka Market order 1 product that is waiting payment
+
+// SAAS-4495
+Given reseller paid the order and the delivery service available for 1 type only drop off that available in Melaka Market
+When brand go to Melaka landing page
+And user go to the login page
+And brand click Login button from landing page and will be redirected to login form
+And brand login to Melaka dashboard
+And brand successfully logged in using verified account and will be redirected to main dashboard page
+And brand click My Order menu from Melaka dashboard
+And brand click "Semua" tab in the order list
+And brand choose order from Melaka Market that have status "Menunggu Pembayaran"
+And brand click "Detil Pesanan" text link
+And brand see title "Detil Pesanan" popup
+And brand see Melaka Market icon in the detail order popup
+And brand see Melaka Market name beside Melaka Market
+And brand see order id
+And brand see awb number
+And brand see link tracking, if anyAnd brand see status order
+And brand data buyer / recipient
+And brand order note if any
+And brand see detail price section on the right of order detail popup
+And user see 1 product in the order detail popup
+And brand see product discount price in the detail price section in the order detail popup
+And brand see and validate to Melaka Market "Ongkos Kirim" is free of order in the order detail popup
+And brand see and validate to Melaka Market "Harga Dibayarkan" of order in the order detail popup
+THEN brand see and validate to Melaka Market "Harga Pesanan" of order in the order detail popup

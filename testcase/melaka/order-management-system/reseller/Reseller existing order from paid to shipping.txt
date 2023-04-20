@@ -1,0 +1,28 @@
+Reseller existing order from paid to shipping
+
+Precondition :
+Reseller existing order from waiting payment to paid
+
+// SAAS-4323
+Scenario :
+Given verified brand login to Melaka
+And brand's Melaka have connection to Shopify (Melaka Market)
+And there is webhook from Shopify to Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see existing order paid from Shopify
+When brand click tab Order Baru
+When brand click tab Belum Diproses
+Then brand see existing order paid from Shopify
+When admin Shopify change status of order from paid to shipping (paid, fullfilled, unarchive)
+And there is webhook from Shopify to Melaka
+And brand open Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see existing order change to shipping from Shopify
+When brand click tab Order Baru
+And brand click tab Belum Diproses
+Then brand see no existing order change is still paid from Shopify
+When brand click tab Dikirim
+Then brand see existing order change to shipping from Shopify
+

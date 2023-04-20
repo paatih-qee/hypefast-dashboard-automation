@@ -1,0 +1,28 @@
+Reseller existing order from waiting payment to paid
+
+Precondition :
+Reseller incoming order waiting payment with product have variant
+
+// SAAS-4323
+Scenario :
+Given verified brand login to Melaka
+And brand's Melaka have connection to Shopify (Melaka Market)
+And there is webhook from Shopify to Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see incoming order waiting payment from Shopify
+When brand click tab Order Baru
+And brand click tab Menunggu Pembayaran
+Then brand see incoming order waiting payment from Shopify
+When reseller pay the order from Shopify
+And the order status change from waiting payment to paid
+And there is webhook from Shopify to Melaka
+And brand open Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see existing order change to paid from Shopify
+When brand click tab Order Baru
+And brand click tab Menunggu Pembayaran
+Then brand see no existing order is still waiting payment from Shopify
+When brand click tab Belum Diproses
+Then brand see existing order change to paid from Shopify

@@ -1,0 +1,23 @@
+Brand do shipping reseller order with input awb only
+
+Precondition :
+Reseller incoming order already in paid status
+
+// SAAS-4331
+Scenario :
+Given verified brand login to Melaka
+And brand's Melaka have connection to Shopify (Melaka Market)
+And there is webhook from Shopify to Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see existing order paid from Shopify
+When brand click tab Order Baru
+When brand click tab Belum Diproses
+Then brand see existing order paid from Shopify
+When brand click atur pengiriman related order
+And brand see Simpan button is disabled
+And input the mandatory awb field
+And brand see Simpan button is enabled
+And click simpan
+Then order change to be dikirim
+And on related order dikirim, there is awb only

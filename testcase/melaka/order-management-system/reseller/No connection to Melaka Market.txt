@@ -1,0 +1,22 @@
+No connection to Melaka Market
+
+Precondition :
+Brand already as verified Melaka
+
+// SAAS-4322
+Scenario :
+Given verified brand login to Melaka
+And brand don't have connection to Melaka Market
+When brand open Order Saya menu
+Then brand see button Sinkronisasi Order is finished
+When brand click tab Semua
+Then brand shouldn't see orders from Melaka Market
+When brand click tab Order Baru
+Then brand shouldn't see orders from Melaka Market
+When brand click tab Dikirim
+Then brand shouldn't see orders from Melaka Market
+When brand click tab Selesai
+Then brand shouldn't see orders from Melaka Market
+When brand click tab Batal
+Then brand shouldn't see orders from Melaka Market
+

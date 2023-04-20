@@ -1,0 +1,10 @@
+Order bulk sync for Reseller at 11 pm
+
+Precondition :
+Validate user successfully connected to Melaka Market
+
+// SAAS-4324
+Given the cron of autosync is active
+When currently at 11pm JKT (GMT+7)
+Then get all order to Melaka Market (Shopify) between today at 11am (GMT+7) and today 11pm JKT (GMT+7)
+And sync the orders to Melaka automatically

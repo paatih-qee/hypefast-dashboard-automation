@@ -1,0 +1,21 @@
+Only connect to Melaka Market then open order list page after first time Melaka Market connection and sync in progress
+
+Precondition :
+Given brand don't have connection to other marketplaces then connect to Melaka Market
+
+// SAAS-4326
+Scenario :
+Given verified brand login to Melaka
+And brand do connection marketplace to Melaka Market
+When brand open Order Saya menu
+Then brand see button Sinkronisasi Order is syncing
+When brand click tab Semua
+Then brand see sequential orders from Melaka Market are coming
+When brand click tab Order Baru
+Then brand see sequential orders from Melaka Market are coming, if there are sequential orders baru from Melaka Market
+When brand click tab Dikirim
+Then brand see sequential orders from Melaka Market are coming, if there are sequential orders dikirim from Melaka Market
+When brand click tab Selesai
+Then brand see sequential orders from Melaka Market are coming, if there are sequential orders selesai from Melaka Market
+When brand click tab Batal
+Then brand see sequential orders from Melaka Market are coming, if there are sequential orders batal from Melaka Market

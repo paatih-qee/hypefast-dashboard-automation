@@ -1,0 +1,46 @@
+Pagination of orders on all tabs for Reseller
+
+Precondition :
+Verified brand add new Melaka Market connection when brand already connected to shopee and tokopedia
+
+// SAAS-4326
+Scenario :
+Given verified brand login to Melaka
+And having data from last 90 days
+And brand open Order Saya menu
+And brand see button Sinkronisasi Order is finished
+When brand click tab Semua
+And brand see how many total orders in tab Semua (ex. 50)
+And brand click Pilih Semua
+Then brand see all order cards are checked
+And brand see Order Dipilih: 10
+And brand see Menampilkan 10 per halaman
+And brand see clickable paging of 1 2 3 4 5 >
+When brand click tab Order Baru
+And brand see how many total orders in tab Order Baru (ex. 40)
+And brand click 4 order card
+Then brand see 4 order cards are checked
+And brand see Order Dipilih: 4
+And brand see Menampilkan 10 per halaman
+And brand see clickable paging of 1 2 3 4 >
+When brand click tab Dikirim
+And brand see how many total orders in tab Dikirim (ex. 30)
+And brand click 3 order card
+Then brand see 3 order cards are checked
+And brand see Order Dipilih: 3
+And brand see Menampilkan 10 per halaman
+And brand see clickable paging of 1 2 3 >
+When brand click tab Selesai
+And brand see how many total orders in tab Selesai (ex. 10)
+And brand click 2 order card
+Then brand see 2 order cards are checked
+And brand see Order Dipilih: 2
+And brand see Menampilkan 10 per halaman
+And brand see clickable paging of 1
+When brand click tab Batal
+And brand see how many total orders in tab Batal (ex. 5)
+And brand click 1 order card
+Then brand see 1 order cards are checked
+And brand see Order Dipilih: 1
+And brand see Menampilkan 5 per halaman
+And brand see clickable paging of 1

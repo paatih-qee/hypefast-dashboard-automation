@@ -1,0 +1,35 @@
+Melaka Market General Fields of Order Card on all Order Tabs
+
+Precondition :
+Brand has connection to Melaka Market only
+
+// SAAS-4322
+Scenario :
+Given verified brand login to Melaka
+And having data from last 90 days
+When brand open Order Saya menu
+Then brand see button Sinkronisasi Order is finished
+When brand click tab Semua
+And brand see order card having these general | Fields | with | Example Values | for orders from Melaka Market
+| Fields                        | Example Values or (Existence)                                         |
+| Text Waktu Order Dibuat       | 1 Jam yang lalu / 1 Hari yang lalu / 1 Bulan yang lalu                |
+| Tooltip Waktu Order Dibuat    | Waktu order dibuat 24 Feb 2023 15.57 WIB                              |
+| No. Order                     | INV/20230224/MPL/3069058560                                           |
+| Marketplace Icon              | (Mandatory on all Order Tabs)                                         |
+| Marketplace Name              | Icon of Melaka Market                                                 |
+| Store Name                    | Melaka Market                                                         |
+| Shipping AWB                  | TESTRESI12345                                                         |
+| Shipping Tracking Link        | https://jne.co.id/12345                                               |
+| Shipping AWB Copy Feature     | (Mandatory on all Order Tabs if have AWB and non-instant courier)     |
+| Product Image (variant if any)| (Mandatory on all Order Tabs)                                         |
+| Product Name                  | [RAMADAN SALE] SOLERAM - HANK Trucker Hat                             |
+| Product SKU                   | SLR-HANKHAT-GOODTIMES-AS                                              |
+| Product Variant (if any)      | Yellow                                                                |
+| Detail Pesanan Button         | (Mandatory)                                                           |
+| Latest Sync Order Date        | 29 Mar 2023 13.26 WIB                                                 |
+| Button Sync Order             | (Mandatory)                                                           |
+| Tooltip Harga Pesanan         | Lihat detail pesanan untuk informasi lebih lengkap.                   |
+| Price Harga Pesanan           | Rp 25.000 x3 (product price times quantity)                           |
+| Batalkan Button               | (Mandatory on Semua and Order Baru Tabs, if orders can be cancelled)  |
+| Atur Pengiriman Button        | (Mandatory on Semua and Order Baru Tabs, if don't have AWB)           |
+| Lacak Button                  | (Mandatory on Semua and Dikirim Tabs, if have AWB)                    |

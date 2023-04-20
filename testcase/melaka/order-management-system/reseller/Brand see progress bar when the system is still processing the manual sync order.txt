@@ -1,0 +1,14 @@
+Brand see progress bar when the system is still processing the manual sync order
+
+Precondition :
+Brand already connect to Melaka Market
+
+// SAAS-4662
+Scenario :
+Given brand login using verified account to Melaka
+And brand click "Order Saya" menu
+When brand click "Sinkronisasi Order" button on top of the list
+And sync all channel's store's orders that available in Melaka Market automatically
+And progress is not 100% complete
+Then brand see the progress bar on the button
+And brand validate "Sinkronisasi Order" button should be disable

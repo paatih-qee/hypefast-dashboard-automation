@@ -1,0 +1,29 @@
+Only connect to Melaka Market then open order list page after Melaka Market removed connection
+
+Precondition :
+Melaka Market connection is removed
+
+// SAAS-4326
+Scenario :
+Given verified brand login to Melaka
+And brand have expired connection marketplace to Melaka Market
+When brand open Order Saya menu
+Then brand see button Sinkronisasi Order is finished
+When brand click tab Semua
+Then brand shouldn't see orders from Melaka Market
+When brand click tab Order Baru
+And brand click child Menunggu Pembayaran
+Then brand shouldn't see orders from Melaka Market
+When brand click child Belum Diproses
+Then brand shouldn't see orders from Melaka Market
+When brand click child Atur Pengiriman
+Then brand shouldn't see orders from Melaka Market
+When brand click tab Dikirim
+Then brand shouldn't see orders from Melaka Market
+When brand click tab Selesai
+Then brand shouldn't see orders from Melaka Market
+When brand click tab Batal
+And brand click child Dibatalkan
+Then brand shouldn't see orders from Melaka Market
+When brand click child Bermasalah
+Then brand shouldn't see orders from Melaka Market

@@ -1,0 +1,21 @@
+There is checkbox on each order from Marketplace
+
+Precondition :
+Given user connect to Marketplace
+
+// SAAS-4766
+Scenario :
+And there is incoming order from Marketplace
+And the order consist of product with have variant
+And the order still on waiting payment
+When verified brand login to Melaka
+And brand's Melaka have connection to Marketplace
+And there is webhook from Marketplace to Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see incoming order waiting payment from Marketplace
+And brand see there is checkbox on each order from Marketplace
+When brand click tab Order Baru
+And brand click tab Menunggu Pembayaran
+Then brand see incoming order waiting payment from Marketplace
+And brand see there is checkbox on each order from Marketplace

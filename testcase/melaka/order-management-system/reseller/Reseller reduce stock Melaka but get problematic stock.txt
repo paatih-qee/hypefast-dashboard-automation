@@ -1,0 +1,24 @@
+Reseller reduce stock Melaka but get problematic stock
+
+Precondition :
+Stock of Melaka Stok Tersedia is 0
+Stock of Melaka Market is 0
+Reseller existing order with paid status and with product have variant
+
+// SAAS-4330
+Scenario :
+Given admin shopify add stock of Melaka Market to be 2
+When reseller open Shopify
+And reseller open Products menu
+When reseller inquiry related product that is ordered
+Then reseller see stock of related product is reduced to be 1
+When verified brand login to Melaka
+And brand have connection to Shopify (Melaka Market)
+And there is webhook from Shopify to Melaka
+And brand open Manajemen Inventori menu
+And brand open Daftar Produk menu
+And brand open Channel dan Alokasi Stok
+And brand open Lihat Pemetaan Stok
+Then brand see stock of Melaka Stok Tersedia is 0
+And brand see stock of Melaka Market is 1
+And brand see problematic stock because stock of Melaka Market is bigger than Melaka Stok Tersedia

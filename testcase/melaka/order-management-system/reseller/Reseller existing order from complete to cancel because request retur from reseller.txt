@@ -1,0 +1,30 @@
+Reseller existing order from complete to cancel because request refund from reseller
+
+Precondition :
+Reseller existing order from paid to completed
+
+// SAAS-4323
+Scenario :
+Given verified brand login to Melaka
+And brand's Melaka have connection to Shopify (Melaka Market)
+And there is webhook from Shopify to Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see existing order completed
+When brand click tab Selesai
+Then brand see existing order completed
+When reseller request cancel by retur the order to brand
+And reseller input retur the order through Google form
+And admin Shopify receive the Google form cancellation
+And admin Shopify forward the Google form to brand
+And brand approve the retur order from reseller
+Then admin Shopify change status of order from completed to retur
+When brand open Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see existing order change to cancel
+When brand click tab Selesai
+Then brand should not see existing order still in completed
+When brand click tab Dibatalkan
+Then brand see existing order change to cancel
+

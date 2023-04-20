@@ -1,0 +1,20 @@
+Reseller reduce stock Melaka for completed status
+
+Precondition :
+Reseller existing order with completed status and with product have variant
+
+// SAAS-4330
+Scenario :
+Given reseller open Shopify
+And reseller open Products menu
+When reseller inquiry related product that is ordered
+Then reseller see stock of related product is reduced
+When verified brand login to Melaka
+And brand have connection to Shopify (Melaka Market)
+And there is webhook from Shopify to Melaka
+And brand open Manajemen Inventori menu
+And brand open Daftar Produk menu
+And brand open Channel dan Alokasi Stok
+And brand open Lihat Pemetaan Stok
+Then brand see stock of Melaka Stok Tersedia is reduced
+And brand see stock of Melaka Market is reduced

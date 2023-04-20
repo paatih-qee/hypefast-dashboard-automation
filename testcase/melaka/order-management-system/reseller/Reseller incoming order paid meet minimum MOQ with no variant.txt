@@ -1,0 +1,22 @@
+Reseller incoming order paid meet minimum MOQ with no variant.txt
+
+Precondition :
+Given user only connect to Melaka Market
+
+// SAAS-4322
+Scenario :
+Given admin shopify already set minimum order quantity (MOQ)
+When reseller create order from Shopify
+And the order consist of product with no variant
+And the order meet minimum MOQ
+AND reseller can do checkout on Shopify
+And reseller pay the order
+When verified brand login to Melaka
+And brand's Melaka have connection to Shopify (Melaka Market)
+And there is webhook from Shopify to Melaka
+And brand open Order Saya menu
+And brand click tab Semua
+Then brand see incoming order paid with meet minimum MOQ from Shopify
+When brand click tab Order Baru
+And brand click tab Belum Diproses
+Then brand see incoming order paid with meet minimum MOQ from Shopify
