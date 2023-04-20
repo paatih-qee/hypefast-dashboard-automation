@@ -113,6 +113,9 @@ constructor(page) {
     this.new_entry_popup_close = '[data-testid="new-entry-popup__icon__close"]';
     this.new_entry_popup_back = '[data-testid="new-entry-popup__button__back"]';
     this.new_entry_popup_continue = '[data-testid="new-entry-popup__button__continue"]';
+    // access sku mapping page
+    this.total_product_action_button = '[data-testid="action-total-product__button__action"]';
+    this.total_product_sku_mapping = '[data-testid="action-total-product__button__sku-mapping"]';
 }
 
 async validateProductListPageStaticText(){
@@ -307,9 +310,9 @@ async seeProblemStockMappingButton() {
 }
 
 async accessSpecificStockMovement(product1){
-    product1.product_name = await this.page.textContent(this.product_list_product_name+">>nth=0");
-    product1.product_sku = await this.page.textContent(this.product_list_product_sku+">>nth=0");
-    await this.page.click(this.product_list_product_action_button);
+    product1.product_name = await this.page.textContent(this.product_list_product_name+">>nth=2");
+    product1.product_sku = await this.page.textContent(this.product_list_product_sku+">>nth=2");
+    await this.page.click(this.product_list_product_action_button+">>nth=2");
     await this.page.locator(this.product_list_action_stock_movement).first().waitFor();
     await expect(this.page.locator(this.product_list_action_stock_movement)).toBeVisible();
     await expect(this.page.locator(this.product_list_action_stock_mapping)).toBeVisible();
@@ -324,6 +327,14 @@ async accessAddProduct(){
     await this.page.click(this.new_entry_popup_new_product);
     await expect(this.page.locator(this.new_entry_popup_continue)).toBeEnabled();
     await this.page.click(this.new_entry_popup_continue);
+}
+
+async accessSkuMappingPage(){
+    await this.page.locator(this.total_product_action_button).first().waitFor();
+    await this.page.click(this.total_product_action_button);
+    await this.page.locator(this.total_product_sku_mapping).first().waitFor();
+    await expect(this.page.locator(this.total_product_sku_mapping)).toHaveText('Pemetaan SKU');
+    await this.page.click(this.total_product_sku_mapping);
 }
 
 }

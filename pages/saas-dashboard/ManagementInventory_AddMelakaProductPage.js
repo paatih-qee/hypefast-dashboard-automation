@@ -11,11 +11,11 @@ constructor(page){
     this.product_name_title = '[data-testid="melaka-add-product__text__product-name-title"]';
     this.product_name_subtitle = '[data-testid="melaka-add-product__text__product-name-subtitle"]';
     this.product_name_value = '[data-testid="melaka-add-product__field__product-name-value"]';
-    this.product_name_error = '[data-testid="melaka-add-product__text__product-name-error"]';
+    this.product_name_error = '[data-testid="melaka-add-product__field__product-name-value__error"]';
     this.product_description_title = '[data-testid="melaka-add-product__text__product-description-title"]';
     this.product_description_subtitle = '[data-testid="melaka-add-product__text__product-description-subtitle"]';
     this.product_description_value = '[data-testid="melaka-add-product__field__product-description-value"]';
-    this.product_description_error = '[data-testid="melaka-add-product__text__product-description-error"]';
+    this.product_description_error = '[data-testid="melaka-add-product__field__product-description-value__error"]';
     // Media
     this.media_information_title = '[data-testid="melaka-add-product__text__media-information-title"]';
     this.product_photo_title = '[data-testid="melaka-add-product__text__product-photo-title"]';
@@ -42,15 +42,15 @@ constructor(page){
     this.product_price_title = '[data-testid="melaka-add-product__text__product-price-title"]';
     this.product_price_subtitle = '[data-testid="melaka-add-product__text__product-price-subtitle"]';
     this.product_price_value = '[data-testid="melaka-add-product__field__product-price-value"]';
-    this.product_price_error = '[data-testid="melaka-add-product__text__product-price-error"]';
+    this.product_price_error = '[data-testid="melaka-add-product__field__product-price-value__error"]';
     this.product_stock_title = '[data-testid="melaka-add-product__text__product-stock-title"]';
     this.product_stock_subtitle = '[data-testid="melaka-add-product__text__product-stock-subtitle"]';
     this.product_stock_value = '[data-testid="melaka-add-product__field__product-stock-value"]';
-    this.product_stock_error = '[data-testid="melaka-add-product__text__product-stock-error"]';
+    this.product_stock_error = '[data-testid="melaka-add-product__field__product-stock-value__error"]';
     this.product_min_purchase_title = '[data-testid="melaka-add-product__text__product-min-purchase-title"]';
     this.product_min_purchase_subtitle = '[data-testid="melaka-add-product__text__product-min-purchase-subtitle"]';
     this.product_min_purchase_value = '[data-testid="melaka-add-product__field__product-min-purchase-value"]';
-    this.product_min_purchase_error = '[data-testid="melaka-add-product__text__product-min-purchase-error"]';
+    this.product_min_purchase_error = '[data-testid="melaka-add-product__field__product-min-purchase-value__error"]';
     // variant
     this.product_variant_title = '[data-testid="melaka-add-product__text__product-variant-title"]';
     this.product_variant_subtitle = '[data-testid="melaka-add-product__text__product-variant-subtitle"]';
@@ -107,7 +107,7 @@ constructor(page){
     this.product_weight_title = '[data-testid="melaka-add-product__text__product-weight-title"]';
     this.product_weight_subtitle = '[data-testid="melaka-add-product__text__product-weight-subtitle"]';
     this.product_weight_value = '[data-testid="melaka-add-product__field__product-weight-value"]';
-    this.product_weight_error = '[data-testid="melaka-add-product__text__product-weight-error"]';
+    this.product_weight_error = '[data-testid="melaka-add-product__field__product-weight-value__error"]';
     // others info
     this.other_information_title = '[data-testid="melaka-add-product__text__other-information-title"]';
     this.product_pre_order_title = '[data-testid="melaka-add-product__text__product-pre-order-title"]';
@@ -115,7 +115,7 @@ constructor(page){
     this.product_pre_order_yes = '[data-testid="melaka-add-product__radio-button__product-pre-order-yes"]';
     this.product_pre_order_no = '[data-testid="melaka-add-product__radio-button__product-pre-order-no"]';
     this.product_pre_order_time = '[data-testid="melaka-add-product__field__product-pre-order-time"]';
-    this.product_pre_order_error = '[data-testid="melaka-add-product__text__product-pre-order-error"]';
+    this.product_pre_order_error = '[data-testid="melaka-add-product__field__product-pre-order-time__error"]';
     this.product_condition_title = '[data-testid="melaka-add-product__text__product-condition-title"]';
     this.product_condition_subtitle = '[data-testid="melaka-add-product__text__product-condition-subtitle"]';
     this.product_condition_dropdown = '[data-testid="melaka-add-product__dropdown__product-condition"]';
@@ -140,11 +140,11 @@ constructor(page){
     this.popup_others_add_product_cancel = '[data-testid="popup-others-add-product__button__cancel"]';
     this.popup_others_add_product_save = '[data-testid="popup-others-add-product__button__save"]';
     // popup click cancel
-    this.popup_cancel_add_product_title = '[data-testid="popup-cancel-add-product__text__title"]';
-    this.popup_cancel_add_product_subtitle = '[data-testid="popup-cancel-add-product__text__subtitle"]';
-    this.popup_cancel_add_product_close = '[data-testid="popup-cancel-add-product__icon__close"]';
-    this.popup_cancel_add_product_cancel = '[data-testid="popup-cancel-add-product__button__cancel"]';
-    this.popup_cancel_add_product_save = '[data-testid="popup-cancel-add-product__button__save"]';
+    this.popup_cancel_add_product_title = '[data-testid="melaka-add-product__text__title"]';
+    this.popup_cancel_add_product_subtitle = '[data-testid="melaka-add-product__text__subtitle"]';
+    this.popup_cancel_add_product_close = '[data-testid="melaka-add-product__icon__close"]';
+    this.popup_cancel_add_product_cancel = '//*[contains(text(),"Kembali")]';
+    this.popup_cancel_add_product_save = '//*[contains(text(),"Tetap Batalkan")]';
 }
 
 async validateAddProductInitialState(){
@@ -299,7 +299,7 @@ async validateProductMinPurchase(add_product){
     await this.page.fill(this.product_min_purchase_value, '');
     // input min purchase less than 1
     await this.page.fill(this.product_min_purchase_value, '-10'); // Defect SAAS-4450
-    await expect(this.page.locator(this.product_min_purchase_error)).toHaveText('[validate error]');
+    await expect(this.page.locator(this.product_min_purchase_value)).toHaveValue('');
     await this.page.fill(this.product_min_purchase_value, '');
     // input min purchase more than maximum input
     // await this.page.fill(this.product_min_purchase_value, '100000000'); // no maximum validation yet

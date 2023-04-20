@@ -37,7 +37,7 @@ constructor(page) {
     // promotion list
     this.promotion_list_marketplace_name_text = '[data-testid="promotion__text__promotion-list-mp-name"]';
     this.promotion_list_tipe_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-type"]>span';
-    this.promotion_list_tipe_multi_promosi_text = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[4]/div/div[3]/div[1]/div/button/div[1]/div/div/span[2]';
+    this.promotion_list_tipe_multi_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-type"]';
     // this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]';
     this.promotion_list_status_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-status"]>div>span';
     //this.promotion_list_nama_promosi_text = '[data-testid="promotion__text__promotion-list-promotion-name"]';

@@ -18,12 +18,12 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryProductListPage = saasDashboard.getManagementInventoryProductListPage();
     managementInventoryStockMapping = saasDashboard.getManagementInventoryStockMapping();
     managementInventoryChannelAndStockAllocationPage = saasDashboard.getManagementInventoryChannelAndStockAllocation();
-
+    managementInventorySkuMappingPage = saasDashboard.getManagementInventorySkuMappingPage();
 });
 
-test('Verified user validate sku mapping page using product exist in all channel(tags: @melaka-product-list)', async ({page})=>
+test('Verified user access to SKU mapping page // Defect SAAS-4554(tags:@done-sku2 @melaka-product-list)', async ({page})=>
 {
-    const product1 = {product_name:'', product_sku:'', }
+    const product = {name:'251001 shopee product', product_sku:'SPT2501', }
 
     // saas-2290
     // Go to login page from landing page
@@ -35,15 +35,35 @@ test('Verified user validate sku mapping page using product exist in all channel
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to SKU mapping page
+    await managementInventoryProductListPage.accessSkuMappingPage();
     // validate the product on sku mapping
-    // await managementInventorySkuMappingPage.validateAllChannelProduct(product);
+    await managementInventorySkuMappingPage.validateShowProductPerPage();
+});
+
+test('Verified user validate sku mapping page using product exist in all channel(tags:@done-sku2 @melaka-product-list)', async ({page})=>
+{
+    const product = {name:'Auto basic stock 05', product_sku:'0103abs05', }
+
+    // saas-2290
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to SKU mapping page
+    await managementInventoryProductListPage.accessSkuMappingPage()
+    // validate the product on sku mapping
+    await managementInventorySkuMappingPage.validateAllChannelProduct(product);
     // Edit melaka product
     // await managementInventorySkuMappingPage.accessEditMelakaProduct(product);
 });
 
-test('Verified user validate sku mapping page using product only in melaka and offline channel(tags: @melaka-product-list)', async ({page})=>
+test('Verified user validate sku mapping page using product only in melaka and offline channel(tags:@done-sku2 @melaka-product-list)', async ({page})=>
 {
-    const product1 = {product_name:'', product_sku:'', }
+    const product = {name:'testa nama valid', product_sku:'TES-Z-01940', }
 
     // saas-2290
     // Go to login page from landing page
@@ -55,16 +75,17 @@ test('Verified user validate sku mapping page using product only in melaka and o
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to SKU mapping page
+    await managementInventoryProductListPage.accessSkuMappingPage()
     // validate the product on sku mapping
     await managementInventorySkuMappingPage.validateOnlyMelakaProduct(product);
     // Edit melaka product
-    await managementInventorySkuMappingPage.validateAddTokopedia(product);
-    await managementInventorySkuMappingPage.validateAddShopee(product);
+    // await managementInventorySkuMappingPage.validateAddTokopedia(product); // not implemented yet waiting story upload to channel
+    // await managementInventorySkuMappingPage.validateAddShopee(product);  // not implemented yet waiting story upload to channel
 });
 
-test('Verified user validate sku mapping page using product only in tokopedia(tags: @melaka-product-list)', async ({page})=>
+test('Verified user validate sku mapping page using product only in tokopedia(tags:@done-sku2 @melaka-product-list)', async ({page})=>
 {
-    const product1 = {product_name:'', product_sku:'', }
+    const product = {name:'Auto tokped ended 01', product_sku:'ATE01', }
 
     // saas-2290
     // Go to login page from landing page
@@ -76,6 +97,7 @@ test('Verified user validate sku mapping page using product only in tokopedia(ta
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to SKU mapping page
+    await managementInventoryProductListPage.accessSkuMappingPage()
     // validate the product on sku mapping
     await managementInventorySkuMappingPage.validateMelakaTokopediaProduct(product);
     // Edit melaka product
@@ -83,9 +105,9 @@ test('Verified user validate sku mapping page using product only in tokopedia(ta
     await managementInventorySkuMappingPage.validateDeleteTokopedia(product);
 });
 
-test('Verified user validate sku mapping page using product only in shopee(tags: @melaka-product-list)', async ({page})=>
+test('Verified user validate sku mapping page using product only in shopee - validate action edit(tags:@done-sku2 @melaka-product-list)', async ({page})=>
 {
-    const product1 = {product_name:'', product_sku:'', }
+    const product = {name:'251001 shopee product', product_sku:'SPT2501', }
 
     // saas-2290
     // Go to login page from landing page
@@ -97,9 +119,30 @@ test('Verified user validate sku mapping page using product only in shopee(tags:
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
     // access to SKU mapping page
+    await managementInventoryProductListPage.accessSkuMappingPage()
     // validate the product on sku mapping
     await managementInventorySkuMappingPage.validateMelakaShopeeProduct(product);
     // Edit melaka product
     await managementInventorySkuMappingPage.validateEditShopee(product);
+});
+
+test('Verified user validate sku mapping page using product only in shopee - validate action delete(tags:@done-sku2 @melaka-product-list)', async ({page})=>
+{
+    const product = {name:'251001 shopee product', product_sku:'SPT2501', }
+
+    // saas-2290
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to SKU mapping page
+    await managementInventoryProductListPage.accessSkuMappingPage()
+    // validate the product on sku mapping
+    await managementInventorySkuMappingPage.validateMelakaShopeeProduct(product);
+    // Edit melaka product
     await managementInventorySkuMappingPage.validateDeleteShopee(product);
 });

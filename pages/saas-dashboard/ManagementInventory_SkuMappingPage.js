@@ -4,9 +4,9 @@ class ManagementInventorySkuMappingPage{
 
 constructor(page){
     this.page = page;
-    this.sku_mapping_title = '[data-testid="inventory-sku-mapping__text__title"]';
+    this.sku_mapping_title = '[data-testid="inventory-sku-mapping__text_title"]';
     this.sku_mapping_subtitle = '[data-testid="inventory-sku-mapping__text__subtitle"]';
-    this.stock_in_button = '[data-testid="inventory-sku-mapping__button__stock-in"]';
+    this.stock_in_button = '[data-testid="inventory-sku-mapping__button_stock-in"]';
     this.keyword_search_field = '[data-testid="inventory-sku-mapping__field__keyword-search"]';
     this.data_per_page_filter = '[data-testid="inventory-sku-mapping__dropdown__data-per-page-filter"]';
     this.data_per_page_10 = '[data-testid="inventory-sku-mapping__dropdown__data-per-page-10"]';
@@ -53,6 +53,7 @@ constructor(page){
 }
 
 async validateBasicSKUStaticPage(){
+    await this.page.locator(this.sku_mapping_title).first().waitFor();
     await expect(this.page.locator(this.sku_mapping_title)).toHaveText('Pemetaan SKU');
     await expect(this.page.locator(this.stock_in_button)).toBeEnabled();
     await expect(this.page.locator(this.stock_in_button)).toHaveText('Stok Masuk');
@@ -60,13 +61,15 @@ async validateBasicSKUStaticPage(){
 
 async validateMelakaAndOfflineProduct(product){
     await expect(this.page.locator(this.product_list_melaka_name)).toHaveText(await product.name);
-    await expect(this.page.locator(this.product_list_melaka_sku)).toHaveText(await product.product_sku);
+    await expect(this.page.locator(this.product_list_melaka_sku)).toHaveText("SKU: " +await product.product_sku);
     await expect(this.page.locator(this.product_list_offline_name)).toHaveText(await product.name);
-    await expect(this.page.locator(this.product_list_offline_sku)).toHaveText(await product.product_sku);
+    await expect(this.page.locator(this.product_list_offline_sku)).toHaveText("SKU: " +await product.product_sku);
 }
 
 async validateProductExistAllChannel(product){
     await this.page.fill(this.keyword_search_field, await product.name);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
     await this.validateMelakaAndOfflineProduct(product);
     await expect(this.page.locator(this.product_list_tokopedia_add_product_button)).not.toBeVisible();
     await expect(this.page.locator(this.product_list_shopee_add_product_button)).not.toBeVisible();
@@ -74,6 +77,8 @@ async validateProductExistAllChannel(product){
 
 async validateProductOnlyExistMelaka(product){
     await this.page.fill(this.keyword_search_field, await product.name);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
     await this.validateMelakaAndOfflineProduct(product);
     await expect(this.page.locator(this.product_list_tokopedia_add_product_button)).toBeVisible();
     await expect(this.page.locator(this.product_list_shopee_add_product_button)).toBeVisible();
@@ -81,20 +86,24 @@ async validateProductOnlyExistMelaka(product){
 
 async validateProductExistShopee(product){
     await this.page.fill(this.keyword_search_field, await product.name);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
     await this.validateMelakaAndOfflineProduct(product);
-    await expect(this.page.locator(this.product_list_tokopedia_add_product_button)).not.toBeVisible();
-    await expect(this.page.locator(this.product_list_shopee_add_product_button)).toBeVisible();
+    await expect(this.page.locator(this.product_list_tokopedia_add_product_button)).toBeVisible();
+    await expect(this.page.locator(this.product_list_shopee_add_product_button)).not.toBeVisible();
     await expect(this.page.locator(this.product_list_shopee_name)).toHaveText(await product.name);
-    await expect(this.page.locator(this.product_list_shopee_sku)).toHaveText(await product.product_sku);
+    await expect(this.page.locator(this.product_list_shopee_sku)).toHaveText("SKU: " +await product.product_sku);
 }
 
 async validateProductExistTokopedia(product){
     await this.page.fill(this.keyword_search_field, await product.name);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
     await this.validateMelakaAndOfflineProduct(product);
-    await expect(this.page.locator(this.product_list_tokopedia_add_product_button)).toBeVisible();
-    await expect(this.page.locator(this.product_list_shopee_add_product_button)).not.toBeVisible();
+    await expect(this.page.locator(this.product_list_tokopedia_add_product_button)).not.toBeVisible();
+    await expect(this.page.locator(this.product_list_shopee_add_product_button)).toBeVisible();
     await expect(this.page.locator(this.product_list_tokopedia_name)).toHaveText(await product.name);
-    await expect(this.page.locator(this.product_list_tokopedia_sku)).toHaveText(await product.product_sku);
+    await expect(this.page.locator(this.product_list_tokopedia_sku)).toHaveText("SKU: " +await product.product_sku);
 }
 
 async validateClickActionButtonTokopedia(){
@@ -102,6 +111,7 @@ async validateClickActionButtonTokopedia(){
     await expect(this.page.locator(this.product_list_tokopedia_see_product_button)).toBeVisible();
     await expect(this.page.locator(this.product_list_tokopedia_edit_product_button)).toBeVisible();
     await expect(this.page.locator(this.product_list_tokopedia_delete_product_button)).toBeVisible();
+    await this.page.click(this.product_list_tokopedia_action_button);
 }
 
 async validateSeeDetailTokopedia(){
@@ -110,20 +120,39 @@ async validateSeeDetailTokopedia(){
 }
 
 async validateEditTokopedia(){
+    await this.page.click(this.product_list_tokopedia_action_button);
     await this.page.click(this.product_list_tokopedia_edit_product_button);
     // validate new tab redirect to tokopedia seller page, product page
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+    ]);
+    await newPage.waitForLoadState();
+    // await expect(newPage).toHaveURL(/.*\/manage-product/);
+    await expect(newPage).toHaveURL('https://seller.tokopedia.com/manage-product');
+    await newPage.close();
+    await this.page.click(this.product_list_tokopedia_action_button);
 }
 
 async validateDeleteTokopedia(){
+    await this.page.click(this.product_list_tokopedia_action_button);
     await this.page.click(this.product_list_tokopedia_delete_product_button);
     // validate redirect to tokopedia seller page, product page
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+    ]);
+    await newPage.waitForLoadState();
+    // await expect(newPage).toHaveURL(/.*\/manage-product/);
+    await expect(newPage).toHaveURL('https://seller.tokopedia.com/manage-product');
+    await newPage.close();
+    await this.page.click(this.product_list_tokopedia_action_button);
 }
 
 async validateClickActionButtonShopee(){
     await this.page.click(this.product_list_shopee_action_button);
     await expect(this.page.locator(this.product_list_shopee_see_product_button)).toBeVisible();
-    await expect(this.page.locator(this.product_list_shopee_add_product_button)).toBeVisible();
+    await expect(this.page.locator(this.product_list_shopee_edit_product_button)).toBeVisible();
     await expect(this.page.locator(this.product_list_shopee_delete_product_button)).toBeVisible();
+    await this.page.click(this.product_list_shopee_action_button);
 }
 
 async validateSeeDetailShopee(){
@@ -132,13 +161,115 @@ async validateSeeDetailShopee(){
 }
 
 async validateEditShopee(){
+    await this.page.click(this.product_list_shopee_action_button);
     await this.page.click(this.product_list_shopee_edit_product_button);
     // validate new tab redirect to shopee seller page, product page
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+    ]);
+    await newPage.waitForLoadState();
+    await this.page.waitForTimeout(2000);
+    await expect(newPage.locator('[placeholder="No. Handphone/Username/Email"]')).toBeVisible();
+    await expect(newPage.locator('[placeholder="Password"]')).toBeVisible();
+    //await newPage.close();
+    await this.page.click(this.product_list_shopee_action_button);
 }
 
 async validateDeleteShopee(){
+    await this.page.click(this.product_list_shopee_action_button);
     await this.page.click(this.product_list_shopee_delete_product_button);
     // validate redirect to shopee seller page, product page
+    const [newPage1] = await Promise.all([
+        this.page.waitForEvent('popup'),
+    ]);
+    await newPage1.waitForLoadState();
+    await this.page.waitForTimeout(2000);
+    await expect(newPage1.locator('[placeholder="No. Handphone/Username/Email"]')).toBeVisible();
+    await expect(newPage1.locator('[placeholder="Password"]')).toBeVisible();
+    //await newPage1.close();
+    await this.page.click(this.product_list_shopee_action_button);
+}
+
+async goToShopeeEdit(){
+    await this.page.click(this.product_list_shopee_action_button);
+    await this.page.click(this.product_list_shopee_edit_product_button);
+    await this.page.click(this.product_list_shopee_action_button);
+    return await this.page.context().waitForEvent('page');
+}
+
+async validateShopeeEdit(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator('[placeholder="No. Handphone/Username/Email"]')).toBeVisible();
+    await expect(this.page.locator('[placeholder="Password"]')).toBeVisible();
+    //await this.page.close();
+    //await this.page.waitForTimeout(2000);
+}
+
+async goToShopeeDelete(){
+    await this.page.click(this.product_list_shopee_action_button);
+    await this.page.click(this.product_list_shopee_delete_product_button);
+    await this.page.click(this.product_list_shopee_action_button);
+    return await this.page.context().waitForEvent('page');
+}
+
+async validateShopeeDelete(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator('[placeholder="No. Handphone/Username/Email"]')).toBeVisible();
+    await expect(this.page.locator('[placeholder="Password"]')).toBeVisible();
+}
+
+async validateShopeeProduct(product){
+    await expect(this.page.locator(this.product_list_shopee_name)).toHaveText(await product.name);
+    await expect(this.page.locator(this.product_list_shopee_sku)).toHaveText("SKU: " +await product.product_sku);
+    await this.validateClickActionButtonShopee();
+}
+
+async validateTokopediaProduct(product){
+    await expect(this.page.locator(this.product_list_tokopedia_name)).toHaveText(await product.name);
+    await expect(this.page.locator(this.product_list_tokopedia_sku)).toHaveText("SKU: " +await product.product_sku);
+    await this.validateClickActionButtonTokopedia();
+}
+
+async validateAllChannelProduct(product){
+    await this.validateBasicSKUStaticPage();
+    await this.validateProductExistAllChannel(product);
+    await this.validateMelakaAndOfflineProduct(product);
+    await this.validateShopeeProduct(product);
+    await this.validateTokopediaProduct(product);
+}
+
+async validateMelakaTokopediaProduct(product){
+    await this.validateBasicSKUStaticPage();
+    await this.validateProductExistTokopedia(product);
+}
+
+async validateMelakaShopeeProduct(product){
+    await this.validateBasicSKUStaticPage();
+    await this.validateProductExistShopee(product);
+}
+
+async validateOnlyMelakaProduct(product){
+    await this.validateBasicSKUStaticPage();
+    await this.page.fill(this.keyword_search_field, await product.name);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
+    await this.validateMelakaAndOfflineProduct(product);
+    await expect(this.page.locator(this.product_list_tokopedia_add_product_button)).toBeVisible();
+    await expect(this.page.locator(this.product_list_shopee_add_product_button)).toBeVisible();
+}
+
+async validateShowProductPerPage(){
+    // default showing 10
+    await expect(this.page.locator(this.product_list_melaka_name+">> nth=9")).toBeVisible();
+    await expect(this.page.locator(this.product_list_melaka_name+">> nth=10")).not.toBeVisible();
+    // change to showing 20
+    await this.page.click(this.data_per_page_filter);
+    await this.page.click(this.data_per_page_20);
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.product_list_melaka_name+">> nth=19")).toBeVisible();
+    await expect(this.page.locator(this.product_list_melaka_name+">> nth=20")).not.toBeVisible();
 }
 
 }
