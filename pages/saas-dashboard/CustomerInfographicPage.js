@@ -147,6 +147,10 @@ async verifyHeaderCustomerInfographicPage() {
     // await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Demografis Pembeli"); Defect SAAS-4610
 }
 
+async verifyHeaderCustomerDemographicPage() {
+    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Demografis Pembeli"); // Defect SAAS-4610
+}
+
 async verifyDefaultTransactionPeriodFilter() {
     // Verify start date and end date datepicker default
     await expect(this.page.locator(this.waktu_mulai_datepicker)).toBeVisible();
@@ -194,7 +198,7 @@ async verifyUnconnectedMarketplaceFilter(...connectedMarketplaces) {
 }
 
 async verifyCustomerInfographicPageWhenNoMarketplaceConnection() {
-    await this.verifyHeaderCustomerInfographicPage();
+    // await this.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
     await this.verifySellerAcademyTextLink();
     await this.verifyDefaultTransactionPeriodFilter();
     await this.verifyUnconnectedMarketplaceFilter('shopee', 'tokopedia');

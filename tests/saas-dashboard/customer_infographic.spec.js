@@ -95,6 +95,24 @@ test('Customer Infographic - Login with User access seller academy from customer
     await customerInfographicPage.AccessSellerAcademyTextLink();
 });
 
+test('Defect SAAS-4610 - Customer Infographic - Check title of Customer Demographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
+{
+    // Test data
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer infographic menu
+    await homePage.clickCustomerInfographicMenu();
+    // Verify marketplace filter checkbox of Tiktok is enabled and checked
+    await customerInfographicPage.verifyConnectedMarketplaceFilter('Tokopedia', 'Shopee', 'Tiktok');
+    // Verify customer infography visibility
+    await customerInfographicPage.verifyHeaderCustomerDemographicPage(); // Defect SAAS-4610
+
+});
+
 test('Customer Infographic - User have no marketplace connection can access to marketplace connection from customer infographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     // Test data
