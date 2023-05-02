@@ -30,6 +30,8 @@ constructor(page) {
     this.waiting_for_payment_child_tab = '[data-testid="my-order__text__new-order-child-tab"]:nth-child(1)';
     this.unprocessed_child_tab = '[data-testid="my-order__text__new-order-child-tab"]:nth-child(2)';
     this.set_delivery_child_tab = '[data-testid="my-order__text__new-order-child-tab"]:nth-child(3)';
+    this.cancelled_child_tab = '[data-testid="my-order__text__cancelled-child-tab"]:nth-child(1)';
+    this.problem_child_tab = '[data-testid="my-order__text__cancelled-child-tab"]:nth-child(2)';
     this.no_order_information_section = '[data-testid="my-order__text__no-order-information"]';
     this.no_order_information_text = 'text="Belum ada order masuk."';
     this.my_order_page_header_title = 'text="Order"';
@@ -53,6 +55,8 @@ constructor(page) {
     this.order_list_product_tooltip_info = '[data-testid="my-order__text__order-list-time__tooltip__message"]'
     this.order_list_product_order_price_tooltip = '[data-testid="my-order__text__order-list-order-price__tooltip"]'
     this.order_list_product_order_price_tooltip_info = '[data-testid="my-order__text__order-list-order-price__tooltip__message"]'
+    this.order_list_atur_pengiriman_button = '[data-testid="my-order__secondary-action-button"]';
+    this.order_list_checkbox = '[data-testid="my-order__text__order-list__checkbox"]';
     this.cancel_button = '[data-testid="my-order__negative-action-button"]';
     this.set_delivery_button = '[data-testid="my-order__button__set-delivery"]';
     this.open_seller_centre_button = '[data-testid="my-order__tertiary-action-button"]';
@@ -68,6 +72,8 @@ constructor(page) {
     this.popup_pickup_radio_button = '[data-testid="my-order-popup__radio-pickup"]';
     this.popup_tokopedia_dropoff_title = '[data-testid="my-order-popup__text__tokopedia-dropoff-title"]';
     this.popup_awb_field = '[data-testid="my-order-popup__field__awb"]';
+    this.popup_dropoff_awb_field = '[data-testid="my-order-popup__field__dropoff-awb"]';
+    this.popup_dropoff_url_field = '[data-testid="my-order-popup__field__dropoff-url"]';
     this.order_list_edit_awb = '[data-testid="my-order__icon__edit-awb"]';
     this.order_list_save_awb = '[data-testid="my-order__icon__save-awb"]';
     this.order_list_awb_field = '[data-testid="my-order__field__awb"]';
@@ -139,6 +145,7 @@ constructor(page) {
     this.my_order_detail_popup_marketplace_name = '[data-testid="my-order-detail-popup__text__channel"]';
     this.my_order_detail_popup_store_name = '[data-testid="my-order-detail-popup__text__store"]';
     this.my_order_detail_popup_delivery_provider_name = '[data-testid="my-order-detail-popup__text__delivery-provider-name"]';
+    this.my_order_detail_popup_delivery_provider_label = '[data-testid="my-order-detail-popup__text__delivery-provider__label"]';
     this.my_order_detail_popup_product_price_label = '[data-testid="my-order-detail-popup__text__product-price__label"]';
     this.my_order_detail_popup_product_name = '[data-testid="my-order-detail-popup__text__product-variant-name"]';
     this.my_order_detail_popup_product_price = '[data-testid="my-order-detail-popup__text__product-variant-discounted-price"]';
@@ -149,6 +156,20 @@ constructor(page) {
     this.my_order_detail_popup_total_price_label = '[data-testid="my-order-detail-popup__text__price-total__label"]';
     this.my_order_detail_popup_total_price_value = '[data-testid="my-ordermyorder-detail-popup__text__price-total__value"]';
     this.my_order_detail_popup_oder_number = '[data-testid="my-order-detail-popup__text__order-number"]';
+    this.my_order_detail_popup_voucher_label = '[data-testid="my-order-detail-popup__text__voucher__label"]';
+    this.my_order_detail_popup_voucher_value = '[data-testid="my-order-detail-popup__text__voucher-code"]';
+    this.my_order_detail_popup_voucher_amount = '[data-testid="my-order-detail-popup__text__voucher-amount"]';
+    this.my_order_detail_popup_buyer_notes_value = '[data-testid="my-order-detail-popup__text__buyer-notes__value"]';
+    this.my_order_detail_popup_close_button = '[data-testid="my-order-detail-popup__close-button"]';
+    this.my_order_detail_history_waiting_payment = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Pembayaran"]';
+    this.my_order_detail_history_paid = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Sudah Dibayar"]';
+    this.my_order_detail_history_waiting_awb = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Nomor Resi"]';
+    this.my_order_detail_history_waiting_shipping = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Dikirim"]';
+    this.my_order_detail_history_shipping = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Dikirim"]';
+    this.my_order_detail_history_arrived = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Sampai"]';
+    this.my_order_detail_history_completed = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Selesai"]';
+    this.my_order_detail_history_cancelled = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Batal"]';
+    this.my_order_detail_history_return = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Diretur"]';
 }
 
 async verifyNoMPConnected() {
@@ -243,6 +264,15 @@ async verifyOrderListOnlyParticularStatus(...status) {
     }
 }
 
+async verifyOrderListCheckbox(checkbox_availability) {
+    if (checkbox_availability) {
+        await expect(this.page.locator(this.order_list_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.order_list_checkbox)).toBeEnabled();
+    } else {
+        await expect(this.page.locator(this.order_list_checkbox)).not.toBeVisible();
+    }
+}
+
 async getStatusInOrderList(){
     let get_status = [];
     await this.page.locator(this.order_list_status).first().waitFor();
@@ -279,6 +309,38 @@ async selectSpesificTab(tab){
     }
 }
 
+async validateSpecificOrderHistory(order_history){
+    switch (order_history) {
+        case 'Menunggu Pembayaran':
+            await expect(this.page.locator(this.my_order_detail_history_waiting_payment)).toBeVisible();
+            break;
+        case 'Sudah Dibayar':
+            await expect(this.page.locator(this.my_order_detail_history_paid)).toBeVisible();
+            break;
+        case 'Menunggu Nomor Resi':
+            await expect(this.page.locator(this.my_order_detail_history_waiting_awb)).toBeVisible();
+            break;
+        case 'Menunggu Dikirim':
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping)).toBeVisible();
+            break;
+        case 'Dikirim':
+            await expect(this.page.locator(this.my_order_detail_history_shipping)).toBeVisible();
+            break;
+        case 'Order Sampai':
+            await expect(this.page.locator(this.my_order_detail_history_arrived)).toBeVisible();
+            break;
+        case 'Order Selesai':
+            await expect(this.page.locator(this.my_order_detail_history_completed)).toBeVisible();
+            break;
+        case 'Batal':
+            await expect(this.page.locator(this.my_order_detail_history_cancelled)).toBeVisible();
+            break;
+        case 'Order Diretur':
+            await expect(this.page.locator(this.my_order_detail_history_return)).toBeVisible();
+            break;
+    }
+}
+
 async selectSpesificChildTab(child_tab){
     switch (child_tab) {
         case 'Menunggu Pembayaran':
@@ -289,6 +351,12 @@ async selectSpesificChildTab(child_tab){
             break;
         case 'Atur Pengiriman':
             await this.page.click(this.set_delivery_child_tab);
+            break;
+        case 'Dibatalkan':
+            await this.page.click(this.cancelled_child_tab);
+            break;
+        case 'Bermasalah':
+            await this.page.click(this.problem_child_tab);
             break;
     }
 }
@@ -334,6 +402,34 @@ async getProductVariantNameInList(){
         product_variant_names.push(await this.page.locator(this.order_list_product_variant_name).nth(i).textContent());
     }
     return product_variant_names
+}
+
+async getVariantNameInDetail() {
+    let variantName = [];
+
+    // get variant name in detail
+    let variantTotal = await this.page.locator(this.my_order_detail_popup_product_name).count();
+    for (let i = 0; i < variantTotal; i++) {
+        variantName.push(await this.page.locator(this.my_order_detail_popup_product_name).nth(i).textContent());
+    }
+    return variantName;
+}
+
+async validatePopupDetailVariant(...variant) {
+    let totalVariant = variant.length;
+    let getVariant = await this.getVariantNameInDetail();
+    for (let i = 0; i < totalVariant; i++)  {
+        await expect(this.page.locator(this.my_order_detail_popup_product_name).nth(i)).toContainText(await variant[i].name);
+
+        // Validate total price of variant
+        if (variant[i].total > 1) {
+            variant[i].price = parseInt(variant[i].price.replace(/\D/g, "")) * parseInt(variant[i].total);
+            variant[i].price = variant[i].price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            await expect(this.page.locator(this.my_order_detail_popup_product_price).nth(i)).toHaveText('Rp ' + await variant[i].price);
+        } else {
+            await expect(this.page.locator(this.my_order_detail_popup_product_price).nth(i)).toHaveText(await variant[i].price);
+        }
+    }
 }
 
 async verifySyncOrderButtonDisable() {
@@ -477,6 +573,33 @@ async validateCancelOptionPopupAndCancelOrderIsDisable(order_id) {
     await expect(this.page.locator(this.popup_cancel_title)).not.toBeVisible();
 }
 
+async validateResellerCancelOptionPopup() {
+    await this.page.click(this.cancel_button);
+
+    // Verify pembeli mengajukan pembatalan
+    await this.page.click(this.popup_cancel_request_from_buyer_radio_button);
+    // Verify cancel and save button are enabled
+    await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_cancel_order_button)).toBeEnabled();
+
+    // Verify stok habis
+    await this.page.click(this.popup_cancel_empty_stock_radio_button);
+    // Verify cancel button is enabled and save button is disabled
+    await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_cancel_order_button)).toBeDisabled();
+
+    // Select all product
+    await this.page.click(this.popup_cancel_all_checkbox);
+    // Verify cancel and save button are enabled
+    await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_cancel_order_button)).toBeEnabled();
+
+    // Validate pop up cancel page is disappeared and back to order list
+    await this.page.locator(this.popup_cancel_back_button);
+    await expect(this.page.locator(this.popup_cancel_request_from_buyer_radio_button)).not.toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_empty_stock_radio_button)).not.toBeVisible();
+}
+
 async verifyMaximumLengthCancelReason() {
     // Click set cancel button
     await this.page.click(this.cancel_button);
@@ -588,9 +711,9 @@ switch (product.marketplace.toLowerCase()) {
     case 'Pembeli Mengajukan Pembatalan':
         await this.page.click(this.popup_cancel_request_from_buyer_radio_button);
         break;
-    case 'Stok habis (Semua stok akan dianggap habis di dalam order)':
-            await this.page.click(this.popup_cancel_empty_stock_radio_button);
-            break;
+    case 'Stok Habis (Semua stok akan dianggap habis di dalam order)':
+        await this.page.click(this.popup_cancel_empty_stock_radio_button);
+        break;
     default:
         throw Error('Product marketplace unrecognized, use : Area di Luar jangkauan, COD Tidak Tersedia, Pembeli Mengajukan Pembatalan or Stok habis (Semua stok akan dianggap habis di dalam order)');
     }
@@ -720,20 +843,73 @@ async clickOrderDetail() {
     await this.page.click(this.my_order_detail_order_button);
 }
 
-async validateDataOrderDetail(order_id, marketplace_data, variant1) {
+async validateDeliveryProvider(delivery) {
+    if (delivery.provider.toLowerCase() === 'belum ada jasa kirim') {
+        await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_label + " ~ div span")).toHaveText(delivery.provider);
+    } else {
+        await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_name + ">> nth=1")).toHaveText(delivery.provider);
+    }
+}
+
+async validateDataOrderDetail(order_id, marketplace_data, delivery, price, ...variant) {
     await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText(await marketplace_data.marketplace_name);
     await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(await marketplace_data.store_name);
     await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(order_id);
-    await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_name+">> nth=1")).toHaveText('Pos Indonesia Pos Reguler');
+    await this.validateDeliveryProvider(delivery);
     await expect(this.page.locator(this.my_order_detail_popup_product_price_label)).toHaveText('Harga Produk');
-    await expect(this.page.locator(this.my_order_detail_popup_product_name)).toHaveText(await variant1.name);
-    await expect(this.page.locator(this.my_order_detail_popup_product_price)).toHaveText(await variant1.price);
+    await this.validatePopupDetailVariant(...variant);
     await expect(this.page.locator(this.my_order_detail_popup_delivery_fee_label)).toHaveText('Biaya Ongkos Kirim');
-    await expect(this.page.locator(this.my_order_detail_popup_delivery_fee_value)).toHaveText('Rp 8.500');
+    await expect(this.page.locator(this.my_order_detail_popup_delivery_fee_value)).toHaveText(delivery.fee);
     await expect(this.page.locator(this.my_order_detail_popup_price_paid_label)).toHaveText('Harga Dibayarkan');
-    await expect(this.page.locator(this.my_order_detail_popup_price_paid_value)).toHaveText('Rp 9.500');
+    await expect(this.page.locator(this.my_order_detail_popup_price_paid_value)).toHaveText(price.paid);
     await expect(this.page.locator(this.my_order_detail_popup_total_price_label)).toHaveText('Harga Pesanan');
-    await expect(this.page.locator(this.my_order_detail_popup_total_price_value)).toHaveText(await variant1.price);
+    await expect(this.page.locator(this.my_order_detail_popup_total_price_value)).toHaveText(price.order);
+    // Close pop up detail
+    await this.page.click(this.my_order_detail_popup_close_button);
+}
+
+async validateDataOrderVoucher(voucher) {
+    await expect(this.page.locator(this.my_order_detail_popup_voucher_value)).toHaveText(await voucher.name);
+    await expect(this.page.locator(this.my_order_detail_popup_voucher_amount)).toHaveText(await voucher.amount);
+    // Close pop up detail
+    await this.page.click(this.my_order_detail_popup_close_button);
+}
+
+async validateDataOrderBuyerNotes(buyer_notes) {
+    await expect(this.page.locator(this.my_order_detail_popup_buyer_notes_value)).toHaveText(await buyer_notes);
+    // Close pop up detail
+    await this.page.click(this.my_order_detail_popup_close_button);
+}
+
+async validateSetDeliveryPopupReseller(awb_number, tracking_link) {
+    // click set delivery button
+    await this.page.click(this.order_list_atur_pengiriman_button);
+    // Verify drop off radio button is enabled and pickup radio button is visible
+    await expect(this.page.locator(this.popup_dropoff_radio_button)).toBeEnabled();
+    // Verify pickup radio button is disabled
+    await expect(this.page.locator(this.popup_pickup_radio_button)).toBeDisabled();
+    // Verify save button is disabled
+    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
+    // Verify cancel button is enabled
+    await expect(this.page.locator(this.popup_cancel_button)).toBeEnabled();
+
+    // Select drop off radio button
+    await this.page.click(this.popup_pickup_radio_button);
+    // Verify save button still disabled
+    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
+    // Input awb value
+    await this.page.fill(this.this.popup_dropoff_awb_field, awb_number);
+    // Verify save button become enabled
+    await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
+    // Input url tracking value
+    await this.page.fill(this.this.popup_dropoff_url_field, tracking_link);
+    // Verify save button still enabled
+    await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
+
+    // Click cancel button
+    await this.page.click(this.popup_cancel_button);
+    // Verify drop off radio button should not visible again
+    await expect(this.page.locator(this.popup_dropoff_radio_button)).not.toBeVisible();
 }
 
 }

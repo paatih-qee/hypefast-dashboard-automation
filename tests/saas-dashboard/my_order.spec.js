@@ -880,6 +880,8 @@ test('Validate total order data in order detail ( tags: @melaka-my-order @melaka
     const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Dummy Order'};
     const product1 = {name:'new parfum tokped'};
     const variant1 = {name:'new parfum tokped', sku:'-', price:'Rp 1.000', total:'1'};
+    const delivery = {provider:'Pos Indonesia Pos Reguler', fee: 'Rp 8.500'}
+    const price = {paid:'Rp 9.500', order:'Rp 1.000'}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -894,6 +896,229 @@ test('Validate total order data in order detail ( tags: @melaka-my-order @melaka
     await myOrderPage.verifyProductVariantData(variant1);
     // Click order detail from order list
     await myOrderPage.clickOrderDetail();
+    // Validate data order in the order detail
+    await myOrderPage.validateDataOrderDetail(tokopedia_order_id, marketplace_data, delivery, price, variant1);
+});
+
+// Skeleton automation of Reseller OMS
+test.skip('Validate reseller on waiting payment without voucher and buyer note ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const reseller_order_id = '4984138596536'
+    const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
+    const product1 = {name:'[36] BOW - SAWO'};
+    const variant1 = {name:'SAWO', sku:'2237004', price:'Rp 400', total:'3'};
+    const variant2 = {name:'JAMBU', sku:'2237002', price:'Rp 400', total:'2'};
+    const variant3 = {name:'DUKU', sku:'2237001', price:'Rp 400', total:'1'};
+    const delivery = {provider:'Belum ada Jasa Kirim', fee: 'Rp 10.000'};
+    const price = {paid:'Rp 12.400', order:'Rp 2.400'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate order card that have 1 product and 3 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1, variant2, variant3);
+    // Validate Order Baru - Menunggu Pembayaran tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate order card that have 1 product and 3 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1, variant2, variant3);
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
     // Validayte data order in the order detail
-    await myOrderPage.validateDataOrderDetail(tokopedia_order_id, marketplace_data, variant1);
+    await myOrderPage.validateDataOrderDetail(reseller_order_id, marketplace_data, delivery, price, variant1, variant2, variant3);
+});
+
+// Skeleton automation of Reseller OMS
+test.skip('Validate reseller on paid with voucher and buyer note then try cancel order ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const reseller_order_id = '4986364723384';
+    const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
+    const product1 = {name:'[36] KNOT HAT - KERSEN'};
+    const variant1 = {name:'KERSEN', sku:'2240411', price:'Rp 440', total:'1'};
+    const delivery = {provider:'Belum ada jasa kirim', fee: 'Rp 10.000'};
+    const price = {paid:'Rp 10.440', order:'Rp 440'};
+    const voucher = {name:'DISKON100', amount:'Rp 100'};
+    const buyer_notes = 'please send it immediately';
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate Order Baru - Menunggu Pembayaran tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    await myOrderPage.validateDataOrderVoucher(voucher);
+    await myOrderPage.validateDataOrderBuyerNotes(buyer_notes);
+    await myOrderPage.validateDataOrderDetail(reseller_order_id, marketplace_data, delivery, price, variant1);
+    // Validate reseller cancel options and back to order list
+    await myOrderPage.validateResellerCancelOptionPopup();
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+});
+
+// Skeleton automation of Reseller OMS
+test.skip('Validate reseller set up shipping ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const reseller_order_id = '4986359185592';
+    const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
+    const product1 = {name:'[36] BABY BOOTIES - SAWO / ONE SIZE'};
+    const variant1 = {name:'SAWO / ONE SIZE', sku:'2130004', price:'Rp 440', total:'2'};
+    const variant2 = {name:'JAMBU / ONE SIZE', sku:'2130009', price:'Rp 440', total:'1'};
+    const delivery = {provider:'Belum ada jasa kirim', fee: 'Rp 10.000'};
+    const price = {paid:'Rp 11.320', order:'Rp 1.320'};
+    const awb_number = ''; // will be inputted later
+    const tracking_link = '' // will be inputted later
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate set delivery for reseller
+    await myOrderPage.validateSetDeliveryPopupReseller(awb_number, tracking_link);
+    // Validate back to order list again
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+});
+
+// Skeleton automation of Reseller OMS
+test.skip('Validate order history from waiting payment until retur ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const reseller_order_id = ''; // will be inputted later
+    const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
+    const product1 = {name:''}; // will be inputted later
+    const variant1 = {name:'', sku:'', price:'', total:''}; // will be inputted later
+    const delivery = {provider:'', fee: ''}; // will be inputted later
+    const price = {paid:'', order:''}; // will be inputted later
+    const awb_number = ''; // will be inputted later
+    const tracking_link = '' // will be inputted later
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate Order Batal - Bermasalah tab
+    await myOrderPage.selectSpesificTab('Batal');
+    await myOrderPage.selectSpesificChildTab('Bermasalah');
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate order history card
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateDataOrderDetail(reseller_order_id, marketplace_data, delivery, price, variant1);
+    await myOrderPage.validateSpecificOrderHistory('Menunggu Pembayaran');
+    await myOrderPage.validateSpecificOrderHistory('Sudah Dibayar');
+    await myOrderPage.validateSpecificOrderHistory('Order Selesai');
+    await myOrderPage.validateSpecificOrderHistory('Order Diretur');
+});
+
+// Skeleton automation of Reseller OMS
+test.skip('Validate reseller order list check box ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const reseller_order_id = ''; // will be inputted later
+    const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
+    const product1 = {name:''}; // will be inputted later
+    const variant1 = {name:'', sku:'', price:'', total:''}; // will be inputted later
+    const checkbox_availablity = false;
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate checkbox availability that should be not visible
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyOrderListCheckbox(checkbox_availablity);
+    // Validate Order Baru - Menunggu Pembayaran tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate checkbox availability that should be not visible
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyOrderListCheckbox(checkbox_availablity);
+});
+
+// Skeleton automation of Reseller OMS
+test.skip('Brand search reseller order ( tags: @melaka-my-order)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const order_waiting_payment = {order_id:'', order_status:'Menunggu Pembayaran', marketplace:'Melaka Market', store_name:'Bohopanna', product_name:'', variant_name:'', sku:'', product_price:'', total_order:'', total_order_price:''}; // empty data will be updated later
+    const order_paid = {order_id:'', order_status:'Sudah Dibayar', marketplace:'Melaka Market', store_name:'Bohopanna', product_name:'', variant_name:'', sku:'', product_price:'', total_order:'', total_order_price:''}; // empty data will be updated later
+    const order_completed = {order_id:'', order_status:'Order Selesai', marketplace:'Melaka Market', store_name:'Bohopanna', product_name:'', variant_name:'', sku:'', product_price:'', total_order:'', total_order_price:''}; // empty data will be updated later
+    const order_cancelled = {order_id:'', order_status:'Batal', marketplace:'Melaka Market', store_name:'Bohopanna', product_name:'', variant_name:'', sku:'', product_price:'', total_order:'', total_order_price:''}; // empty data will be updated later
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order based on order id with less than 3 char
+    await myOrderPage.searchOrder('No. Order', '12');
+    await myOrderPage.validateHintText();
+    // Search order based on valid order id in tab Order Baru - Menunggu Pembayaran
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    await myOrderPage.searchOrder('No. Order', order_waiting_payment.order_id);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_waiting_payment);
+    // Search order based on valid order id in tab Order Baru - Belum Diproses
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    await myOrderPage.searchOrder('No. Order', order_paid.order_id);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_paid);
+    // Search order based on valid order id in tab Order Selesai
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.searchOrder('No. Order', order_completed.order_id);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_completed);
+    // Search order based on valid order id in tab Order Batal - Dibatalkan
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.selectSpesificChildTab('Dibatalkan');
+    await myOrderPage.searchOrder('No. Order', order_cancelled.order_id);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_cancelled);
+    // Search order based on valid order id in tab Semua
+    await myOrderPage.searchOrder('No. Order', order_completed.order_id);
+    await myOrderPage.validateOrderIdExistInTheOrderList(order_completed.order_id);
+    // Search order using no order type and using AWB value
+    await myOrderPage.selectSpesificTab('Semua');
+    await myOrderPage.searchOrder('AWB', order_completed.order_id);
+    await myOrderPage.validateNoSearchResultFound();
 });
