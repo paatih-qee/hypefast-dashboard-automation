@@ -193,3 +193,8 @@ test('Landingpage - Open landingpage from dashboard using unverified account  ( 
     // Validate redirect to Dashboard page
     await homePage.HomePageCheck();
 });
+
+test('Landingpage - Open Melaka Market from Melaka Landing Page( tags: @melaka-market)', async ({page})=>
+{
+    await landingPage.goToMelakaMarket();
+});

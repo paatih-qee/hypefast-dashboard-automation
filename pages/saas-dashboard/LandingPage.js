@@ -262,5 +262,15 @@ async goToSellingIdeasPageFromBanner() {
     await this.page.click(this.search_selling_idea_banner_btn + ">> nth=1");
     await expect(this.page).toHaveURL(/.*\/selling-ideas/);
 }
+
+async goToMelakaMarket() {
+    await this.checkMobileView();
+    await this.waitForSelector(this.solusi_section_txt);
+    await expect(this.page.locator(this.solusi_section_txt)).toHaveText('Solusi');
+    await expect(this.page.locator(this.melaka_market_txt_link)).toHaveText('Melaka Reseller Platform');
+    await this.page.click(this.melaka_market_txt_link);
+    await expect(this.page).toHaveURL(/.*\/market.melaka.app/);
+}
+
 }
 module.exports = {LandingPage};
