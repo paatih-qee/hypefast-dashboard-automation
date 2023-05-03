@@ -94,11 +94,11 @@ constructor(page) {
     // Melaka market connection list
     this.melaka_market_connection_icon = '[data-testid="melaka-market-connection__icon__melaka-market"]';
     this.melaka_market_connection_title = '[data-testid="melaka-market-connection__text__melaka-market"]';
-    this.melaka_market_banner_connection_status = '[data-testid="melaka-market-connection__text__status]';
-    this.melaka_market_banner_connection_remove_connection = '[data-testid="melaka-market-connection__icon__remove-connection]';
-    this.melaka_market_banner_connection_brand_name_title = '[data-testid="melaka-market-connection__text__brand-name-title"]';
-    this.melaka_market_banner_connection_brand_name_value = '[data-testid="melaka-market-connection__text__brand-name-value"]';
-    this.melaka_market_banner_connection_see_marketplace = '[data-testid="melaka-market-connection__text__see-marketplace]';
+    this.melaka_market_connection_status = '[data-testid="melaka-market-connection__text__status]';
+    this.melaka_market_connection_remove_connection = '[data-testid="melaka-market-connection__icon__remove-connection]';
+    this.melaka_market_connection_brand_name_title = '[data-testid="melaka-market-connection__text__brand-name-title"]';
+    this.melaka_market_connection_brand_name_value = '[data-testid="melaka-market-connection__text__brand-name-value"]';
+    this.melaka_market_connection_see_marketplace = '[data-testid="melaka-market-connection__text__see-marketplace]';
     // popup confirmation remove connection melaka market
     this.melaka_market_remove_connection_popup_title = '[data-testid="melaka-market-remove-connection-popup__text__title"]';
     this.melaka_market_remove_connection_popup_desc = '[data-testid="melaka-market-remove-connection-popup__text__description"]';
@@ -742,6 +742,73 @@ async reconnectExpiredConnectionUntilMarketplaceLandingpage(...marketplace) {
     }
 }
 
+async verifyBannerMelakaMarketIsNotExist(){
+    await expect(this.page.locator(this.melaka_market_banner_image)).not.toBeVisible();
+    await expect(this.page.locator(this.melaka_market_banner_title)).not.toBeVisible();
+    await expect(this.page.locator(this.melaka_market_banner_description)).not.toBeVisible();
+    await expect(this.page.locator(this.melaka_market_banner_web_link)).not.toBeVisible();
+    await expect(this.page.locator(this.melaka_market_banner_request_link)).not.toBeVisible();
+}
+
+async verifyBannerMelakaMarketIsExist(){
+    await this.page.waitForSelector(this.melaka_market_banner_title);
+    await expect(this.page.locator(this.melaka_market_banner_image)).toBeVisible();
+    await expect(this.page.locator(this.melaka_market_banner_title)).toHaveText('MELAKA MARKET');
+    await expect(this.page.locator(this.melaka_market_banner_description)).toHaveText('Tingkatkan penjualan brand-mu dengan meraih lebih banyak reseller di Melaka Market.');
+    await expect(this.page.locator(this.melaka_market_banner_web_link)).toHaveText('Lihat Situs Melaka Market');
+    await expect(this.page.locator(this.melaka_market_banner_request_link)).toHaveText('Berminat? Tanya-tanya dulu, yuk!');
+}
+
+async askAboutMelakaMarketConnection(){
+    await this.page.click(this.melaka_market_banner_request_link);
+    // wait for redirection
+}
+
+async seeMelakaMarketFromBanner(){
+    await this.page.click(this.melaka_market_banner_web_link);
+    await expect(this.page).toHaveURL(/.*\/market.melaka.app/);
+}
+
+async validateMelakaMarketIsConnected(brand_name){
+    await this.page.waitForSelector(this.melaka_market_connection_title);
+    await expect(this.page.locator(this.melaka_market_connection_icon)).toBeVisible();
+    await expect(this.page.locator(this.melaka_market_connection_title)).toHaveText('Melaka Market');
+    await expect(this.page.locator(this.melaka_market_connection_status)).toHaveText('Terkoneksi');
+    //validate css
+    await expect(this.page.locator(this.melaka_market_connection_remove_connection)).toBeVisible();
+    await expect(this.page.locator(this.melaka_market_connection_brand_name_title)).toHaveText('Toko/Brand');
+    await expect(this.page.locator(this.melaka_market_connection_brand_name_value)).toHaveText(brand_name);
+    await expect(this.page.locator(this.melaka_market_connection_see_marketplace)).toHaveText('Lihat Toko');
+}
+
+async seeMelakaMarketWhenConnected(){
+    await this.page.click(this.melaka_market_connection_see_marketplace);
+    await expect(this.page).toHaveURL(/.*\/market.melaka.app/);
+}
+
+async clickDeleteMelakaMarketConnection(){
+    await this.page.waitForSelector(this.melaka_market_connection_remove_connection);
+    await this.page.click(this.melaka_market_connection_remove_connection);
+}
+
+async validateDeleteMelakaMarketConnectionPopup(){
+    await this.page.waitForSelector(this.melaka_market_remove_connection_popup_title);
+    await expect(this.page.locator(this.melaka_market_remove_connection_popup_title)).toHaveText('Batalkan koneksi dengan Melaka Market?');
+    await expect(this.page.locator(this.melaka_market_remove_connection_popup_desc)).toHaveText('Kamu dapat menghubungi Admin Melaka untuk melakukan penghapusan koneksi.');
+    await expect(this.page.locator(this.melaka_market_remove_connection_popup_ask_admin)).toBeEnabled()
+    await expect(this.page.locator(this.melaka_market_remove_connection_popup_cancel)).toBeEnabled()
+    await expect(this.page.locator(this.melaka_market_remove_connection_popup_ask_admin)).toHaveText('Hubungi Admin')
+    await expect(this.page.locator(this.melaka_market_remove_connection_popup_cancel)).toHaveText('Kembali')
+}
+
+async cancelDeleteMelakaMarketConnection(){
+    await this.page.click(this.melaka_market_remove_connection_popup_cancel);
+}
+
+async askAdminToDeleteMelakaMarketConnection(){
+    await this.page.click(this.melaka_market_remove_connection_popup_ask_admin);
+    //wait for redirection
+}
 }
 
 module.exports = {MarketplaceConnectionPage};
