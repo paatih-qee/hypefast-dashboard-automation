@@ -44,7 +44,7 @@ constructor(page) {
     this.journal_empty_date_image= '[data-testid="journal__img__empty-data"]';
     this.journal_empty_data_text= '[data-testid="journal__text__empty-data"]';
     // -- button tambah catatan
-    this.journal_add_notes_button= 'button:has-text("Tambah Catatan")';
+    this.journal_add_notes_button= '[data-testid="journal__button__add-notes"]';
     // filter popup
     this.journal_filter_title= '[data-testid="journal-filter-popup__text__title"]';
     this.journal_filter_desc= '[data-testid="journal-filter-popup__text__desc"]';
@@ -673,7 +673,7 @@ async validateDeletedManualEntryDetails(entry_data){
 async validateManualEntryDetails(entry_data){
     // Create a new Date object representing the current date
     let currentDate = new Date();
-    let monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    let monthNames = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     let day = currentDate.getDate();
     let month = monthNames[currentDate.getMonth()];
     let year = currentDate.getFullYear();
@@ -690,9 +690,6 @@ async validateManualEntryDetails(entry_data){
     await expect(this.page.locator(this.journal_entries_details_category_icon)).toBeVisible();
     // https://hypefast-it.atlassian.net/browse/SAAS-4658 handle defect existing
     let temp_cat = entry_data.category;
-    if ( entry_data.category == 'Pendapatan Lainnya' || entry_data.category == 'Biaya Lainnya') {
-        temp_cat = entry_data.category.replace("nya", "");
-    }
     await expect(this.page.locator(this.journal_entries_details_category_value)).toHaveText(temp_cat);
     await expect(this.page.locator(this.journal_entries_details_category_label)).toHaveText(entry_data.category_type);
     await expect(this.page.locator(this.journal_entries_details_date_title)).toHaveText('Tanggal');

@@ -29,21 +29,6 @@ test('Validate new feature accounting journal indicator ( tags: @melaka-journal 
     await homePage.verifyNewMenuIndicator();
 });
 
-test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
-{
-    const email = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD'];
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
-    await homePage.goToAccountingJournalMenu();
-    await homePage.seeUnverifiedPopupNotification();
-    await homePage.backToBerandaFromUnverifiedPopupNotification();
-    await homePage.goToAccountingJournalMenu();
-    await homePage.seeUnverifiedPopupNotification();
-    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
-});
-
 test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     // Test data
@@ -69,6 +54,21 @@ test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-regressio
     await homePage.goToAccountingJournalMenu();
     // not see disclaimer popup
     await journalPage.validateConnectionPopup();
+});
+
+test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    await homePage.goToAccountingJournalMenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.backToBerandaFromUnverifiedPopupNotification();
+    await homePage.goToAccountingJournalMenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
 test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
