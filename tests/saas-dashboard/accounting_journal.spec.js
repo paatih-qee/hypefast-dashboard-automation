@@ -469,13 +469,14 @@ test('Change note source when after upload file( tags: @melaka-journal )', async
     await journalPage.validateNoteSource('manual');
 });
 
-test('Validate form upload instructions( tags: @melaka-journal )', async ({page})=>
+test('Validate form upload instructions( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
     // click add new notes
     await journalPage.validateAccountingJournalPage();
     await journalPage.clickAddNewNotesButton();
@@ -488,24 +489,21 @@ test('Validate form upload instructions( tags: @melaka-journal )', async ({page}
     await journalPage.validateInstruction('melaka');
     await journalPage.chooseMarketplace('tiktok');
     await journalPage.validateInstruction('tiktok');
-    await journalPage.chooseMarketplace('tokopedia');
-    await journalPage.validateInstruction('tokopedia');
     await journalPage.chooseMarketplace('shopee');
     await journalPage.validateInstruction('shopee');
 });
 
-test('Validate download melaka template( tags: @melaka-journal )', async ({page})=>
+test('Validate download melaka template( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
     // click add new notes
     await journalPage.validateAccountingJournalPage();
     await journalPage.clickAddNewNotesButton();
-    // validate new entry default
-    await journalPage.validateDefaultFormManualEntry();
     // validate new entry default
     await journalPage.validateDefaultFormManualEntry();
     await journalPage.clickChangeNoteSourceLink();

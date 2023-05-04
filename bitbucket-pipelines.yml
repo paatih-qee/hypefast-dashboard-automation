@@ -415,7 +415,7 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &saas-nightly-desktop-accounting-journal-multi-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Mission Onboarding Single Worker'
+      name: 'E2E Test Melaka Dashboard - Nightly Accounting Journal Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright

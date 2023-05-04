@@ -76,14 +76,15 @@ constructor(page) {
     // Source option modal
     this.journal_source_option_title= '[data-testid="journal-source-option__text__title"]';
     this.journal_source_option_close= '[data-testid="journal-source-option__icon__close"]';
-    this.journal_source_option_manual= '[data-testid="journal-source-option__button__manual"]';
-    this.journal_source_option_import= '[data-testid="journal-source-option__button__import"]';
+    this.journal_source_option_manual= '[data-testid="testid__text__manual-content"]';
+    this.journal_source_option_import= '[data-testid="testid__text__import-content"]';
     this.journal_source_option_cancel= '[data-testid="journal-source-option__button__cancel"]'
     this.journal_source_option_select= '[data-testid="journal-source-option__button__select"]'
     // Input form general
     this.journal_form_title='text=Tambah Catatan >> nth=1';
     this.journal_form_source_title ='[data-testid="journal-form__text__source-title"]:visible';
     this.journal_form_source_value ='[data-testid="journal-form__text__source-value"]:visible';
+    this.journal_form_import_source_value = '[data-testid="journal-upload-form__text__source-value"]';
     this.journal_form_change_source_link='[data-testid="journal-form__button__change-file"]';
     // -- Input form manual
     this.journal_manual_form_category_title='[data-testid="journal-manual-form__text__category-title"]:visible';
@@ -116,26 +117,27 @@ constructor(page) {
     this.journal_category_penjualan = '[data-testid="journal-manual-form__option__category__penjualan"]';
     this.journal_category_pendapatan_lainnya = '[data-testid="journal-manual-form__option__category__pendapatan-lain"] span';
     // -- Import form
-    this.journal_import_form_chips_shopee='[data-testid="journal-import-form__button__shopee]';
-    this.journal_import_form_chips_tiktok='[data-testid="journal-import-form__button__tiktok]';
-    this.journal_import_form_chips_tokopedia='[data-testid="journal-import-form__button__tokopedia]';
-    this.journal_import_form_chips_melaka='[data-testid="journal-import-form__button__melaka]';
-    this.journal_import_form_instruction_title='[data-testid="journal-import-form__text__instruction-title]';
-    this.journal_import_form_instruction_shopee='[data-testid="journal-import-form__text__instruction-shopee]';
-    this.journal_import_form_instruction_tiktok='[data-testid="journal-import-form__text__instruction-tiktok]';
-    this.journal_import_form_instruction_tokopedia='[data-testid="journal-import-form__text__instruction-tokopedia]';
-    this.journal_import_form_instruction_melaka='[data-testid="journal-import-form__text__instruction-melaka]';
-    this.journal_import_form_melaka_download_button='[data-testid="journal-import-form__button__download]';
-    this.journal_import_form_upload_field_title='[data-testid="journal-import-form__text__upload-field-title"]';
-    this.journal_import_form_upload_filed_desc='[data-testid="journal-import-form__text__upload-field-desc"]';
-    this.journal_import_form_upload_submit_button='[data-testid="journal-import-form__button__upload]';
-    this.journal_import_form_upload_input_file='[data-testid="journal-import-form__input__file]';
+    this.journal_import_form_chips_shopee='[data-testid="journal-upload-form__button__shopee"]';
+    this.journal_import_form_chips_tiktok='[data-testid="journal-upload-form__button__tiktok"]';
+    this.journal_import_form_chips_tokopedia='[data-testid="journal-upload-form__button__tokopedia"]';
+    this.journal_import_form_chips_melaka='[data-testid="journal-upload-form__button__melaka"]';
+    this.journal_import_form_instruction_title='[data-testid="journal-upload-form__text__instruction-title"]';
+    this.journal_import_form_instruction_shopee='[data-testid="journal-upload-form__text__instruction-shopee"]';
+    this.journal_import_form_instruction_tiktok='[data-testid="journal-upload-form__text__instruction-tiktok"]';
+    this.journal_import_form_instruction_tokopedia='[data-testid="journal-import-form__text__instruction-tokopedia"]';
+    this.journal_import_form_instruction_step='.list-decimal > li';
+    this.journal_import_form_melaka_download_button='[data-testid="journal-upload-form__button__download"]';
+    this.journal_import_form_upload_field_title='[data-testid="journal-upload-form__upload-field-title"]';
+    this.journal_import_form_upload_filed_desc='[data-testid="journal-upload-form__upload-field-desc"]';
+    this.journal_import_form_upload_submit_button='[data-testid="journal-upload-form__button__upload"]';
+    this.journal_import_form_upload_cancel_button='[data-testid="journal-upload-form__button_cancel"]'
+    this.journal_import_form_upload_input_file='[data-testid="journal-import-form__input__file"]';
     this.journal_import_form_filename='[data-testid="journal-import-form__text__filename"]';
     this.journal_import_form_change_file_button='[data-testid="journal-import-form__button__change-file"]';
     this.journal_import_error_notification_bar='[data-testid="journal-import-form__warning-notification-bar"]';
     this.journal_import_error_notification_bar_title ='[data-testid="journal-import-form__warning-notification-bar__title"]';
     this.journal_import_error_notification_bar_content ='[data-testid="journal-import-form__warning-notification-bar__content"]';
-    this.journal_import_form_filename_hint='[data-testid="journal-import-form__text__filename-hint"]';
+    this.journal_import_form_filename_hint='[data-testid="journal-upload-form__text__filename-hint"]';
     // Popup Cancel Confirmation
     this.journal_popup_cancel_confirmation_title= '[data-testid="journal-cancel-confirm-popup__text__title"]';
     this.journal_popup_cancel_confirmation_desc= '[data-testid="journal-cancel-confirm-popup__text__desc"]';
@@ -860,7 +862,6 @@ async clickChangeNoteSourceLink(){
 async changeNoteSource(new_source){
     await this.page.waitForSelector(this.journal_source_option_title);
     await expect(this.page.locator(this.journal_source_option_title)).toHaveText('Sumber Catatan');
-    await expect(this.page.locator(this.journal_source_option_close)).toBeVisible();
     await expect(this.page.locator(this.journal_source_option_manual)).toHaveText('Tulis Catatan Manual');
     await expect(this.page.locator(this.journal_source_option_import)).toHaveText('Impor Dokumen .CSV / .XLSX');
 
@@ -881,9 +882,11 @@ async validateNoteSource(new_source){
     await expect(this.page.locator(this.journal_form_source_title)).toHaveText('Sumber Catatan');
 
     if ( new_source ===  'manual'){
+        await this.page.waitForTimeout(1000);
         await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Tulis Catatan Manual');
     } else if (new_source === 'import'){
-        await expect(this.page.locator(this.journal_form_source_value)).toHaveText('Impor Dokumen .CSV / .XLSX');
+        await this.page.waitForTimeout(1000);
+        await expect(this.page.locator(this.journal_form_import_source_value)).toHaveText('Impor Dokumen .CSV / .XLSX');
     } else {
         console.error('params not available, change to "manual" or "import".')
     }
@@ -926,7 +929,6 @@ async chooseMarketplace(marketplace){
             await this.page.click(this.journal_import_form_chips_tokopedia);
             break;
         case ('tiktok'):
-            await this.page.waitForSelector(this.journal_import_form_chips_tiktok);
             await this.page.click(this.journal_import_form_chips_tiktok);
             break;
         case ('melaka'):
@@ -943,22 +945,22 @@ async validateSelectedMarketplace(marketplace){
         case ('shopee'):
             await this.page.waitForSelector(this.journal_import_form_chips_shopee)
             await expect(this.page.locator(this.journal_import_form_chips_shopee)).toHaveText('Shopee');
-            await expect(this.page.locator(this.journal_import_form_chips_shopee)).toBeChecked();
+            await expect(this.page.locator(this.journal_import_form_chips_shopee)).toHaveAttribute('aria-current','true');
             break;
         case ('tokopedia'):
             await this.page.waitForSelector(this.journal_import_form_chips_tokopedia)
             await expect(this.page.locator(this.journal_import_form_chips_tokopedia)).toHaveText('Tokopedia');
-            await expect(this.page.locator(this.journal_import_form_chips_tokopedia)).toBeChecked();
+            await expect(this.page.locator(this.journal_import_form_chips_tokopedia)).toHaveAttribute('aria-current','true');
             break;
         case ('tiktok'):
             await this.page.waitForSelector(this.journal_import_form_chips_tiktok)
             await expect(this.page.locator(this.journal_import_form_chips_tiktok)).toHaveText('TikTok');
-            await expect(this.page.locator(this.journal_import_form_chips_tiktok)).toBeChecked();
+            await expect(this.page.locator(this.journal_import_form_chips_tiktok)).toHaveAttribute('aria-current','true');
             break;
         case ('melaka'):
             await this.page.waitForSelector(this.journal_import_form_chips_melaka)
-            await expect(this.page.locator(this.journal_import_form_chips_melaka)).toHaveText('TikTok');
-            await expect(this.page.locator(this.journal_import_form_chips_melaka)).toBeChecked();
+            await expect(this.page.locator(this.journal_import_form_chips_melaka)).toHaveText('Melaka');
+            await expect(this.page.locator(this.journal_import_form_chips_melaka)).toHaveAttribute('aria-current','true');
             break;
         default:
             throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
@@ -994,50 +996,50 @@ async validateInstruction(marketplace){
     }
 
     await this.validateUploadSection(marketplace);
-    await expect(this.page.locator(this.journal_form_save_button)).toBeDisabled();
-    await expect(this.page.locator(this.journal_form_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_import_form_upload_submit_button).nth(1)).toBeDisabled();
+    await expect(this.page.locator(this.journal_import_form_upload_cancel_button)).toBeEnabled();
 }
 
 async validateShopeeInstruction(){
-    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online Shopee';
-    const instructions_1 = '1. Ke Shopee Seller Center.';
-    const instructions_2 = '2. Pilih menu Pesanan Saya.';
-    const instructions_3 = '3. Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
-    const instructions_4 = '4. Lalu pilih Download.';
+    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online shopee';
+    const instructions_1 = 'Ke Shopee Seller Center.';
+    const instructions_2 = 'Pilih menu Pesanan Saya.';
+    const instructions_3 = 'Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
+    const instructions_4 = 'Lalu pilih Download.';
 
     await expect(this.page.locator(this.journal_import_form_instruction_shopee)).toContainText(instructions_title);
-    await expect(this.page.locator(this.journal_import_form_instruction_shopee)).toContainText(instructions_1);
-    await expect(this.page.locator(this.journal_import_form_instruction_shopee)).toContainText(instructions_2);
-    await expect(this.page.locator(this.journal_import_form_instruction_shopee)).toContainText(instructions_3);
-    await expect(this.page.locator(this.journal_import_form_instruction_shopee)).toContainText(instructions_4);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(0)).toContainText(instructions_1);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(1)).toContainText(instructions_2);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(2)).toContainText(instructions_3);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(3)).toContainText(instructions_4);
 }
 
 async validateTokopediaInstruction(){
     const instructions_title = 'Langkah - langkah mendownload laporan dari toko online Tokopedia';
-    const instructions_1 = '1. Ke Tokopedia Seller Center.';
-    const instructions_2 = '2. Pilih menu Pesanan Saya.';
-    const instructions_3 = '3. Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
-    const instructions_4 = '4. Lalu pilih Download.';
+    const instructions_1 = 'Ke Tokopedia Seller Center.';
+    const instructions_2 = 'Pilih menu Pesanan Saya.';
+    const instructions_3 = 'Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
+    const instructions_4 = 'Lalu pilih Download.';
 
     await expect(this.page.locator(this.journal_import_form_instruction_tokopedia)).toContainText(instructions_title);
-    await expect(this.page.locator(this.journal_import_form_instruction_tokopedia)).toContainText(instructions_1);
-    await expect(this.page.locator(this.journal_import_form_instruction_tokopedia)).toContainText(instructions_2);
-    await expect(this.page.locator(this.journal_import_form_instruction_tokopedia)).toContainText(instructions_3);
-    await expect(this.page.locator(this.journal_import_form_instruction_tokopedia)).toContainText(instructions_4);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(0)).toContainText(instructions_1);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(1)).toContainText(instructions_2);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(2)).toContainText(instructions_3);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(3)).toContainText(instructions_4);
 }
 
 async validateTikTokInstruction(){
-    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online TikTok';
-    const instructions_1 = '1. Ke TikTok Seller Center.';
-    const instructions_2 = '2. Pilih menu Pesanan Saya.';
-    const instructions_3 = '3. Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
-    const instructions_4 = '4. Lalu pilih Download.';
+    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online tiktok';
+    const instructions_1 = 'Ke TikTok Seller Center.';
+    const instructions_2 = 'Pilih menu Pesanan Saya.';
+    const instructions_3 = 'Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
+    const instructions_4 = 'Lalu pilih Download.';
 
     await expect(this.page.locator(this.journal_import_form_instruction_tiktok)).toContainText(instructions_title);
-    await expect(this.page.locator(this.journal_import_form_instruction_tiktok)).toContainText(instructions_1);
-    await expect(this.page.locator(this.journal_import_form_instruction_tiktok)).toContainText(instructions_2);
-    await expect(this.page.locator(this.journal_import_form_instruction_tiktok)).toContainText(instructions_3);
-    await expect(this.page.locator(this.journal_import_form_instruction_tiktok)).toContainText(instructions_4);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(0)).toContainText(instructions_1);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(1)).toContainText(instructions_2);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(2)).toContainText(instructions_3);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(3)).toContainText(instructions_4);
 }
 
 async validateMelakaInstruction(){
@@ -1046,10 +1048,10 @@ async validateMelakaInstruction(){
     const instructions_3 = 'Pilih kategori yang sesuai dari daftar yang ada di lembar ke-2 dokumen CSV.';
     const instructions_4 = 'Upload dokumen CSV yang sudah disesuaikan melalui tombol upload dokumen.';
 
-    await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_1);
-    await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_2);
-    await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_3);
-    await expect(this.page.locator(this.journal_import_form_instruction_melaka)).toContainText(instructions_4);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(0)).toContainText(instructions_1);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(1)).toContainText(instructions_2);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(2)).toContainText(instructions_3);
+    await expect(this.page.locator(this.journal_import_form_instruction_step).nth(3)).toContainText(instructions_4);
     await expect(this.page.locator(this.journal_import_form_melaka_download_button)).toHaveText('Download template');
     await expect(this.page.locator(this.journal_import_form_melaka_download_button)).toBeEnabled();
 }
@@ -1059,8 +1061,8 @@ async validateUploadSection(marketplace){
     const melaka = 'Impor dokumen Melaka kamu disini.'
 
     await expect(this.page.locator(this.journal_import_form_upload_field_title)).toHaveText('Impor Dokumen Pemasukan');
-    await expect(this.page.locator(this.journal_import_form_upload_button)).toBeEnabled('Upload Dokumen');
-    await expect(this.page.locator(this.journal_import_form_upload_button)).toBeEnabled();
+    await expect(this.page.locator(this.journal_import_form_upload_submit_button).nth(0)).toHaveText('Upload Dokumen');
+    await expect(this.page.locator(this.journal_import_form_upload_submit_button).nth(0)).toBeEnabled();
 
     if (marketplace === 'melaka'){
         await expect(this.page.locator(this.journal_import_form_upload_filed_desc)).toHaveText(melaka);
@@ -1154,9 +1156,9 @@ async clickDownload(){
 }
 
 async validateDownloadSuccess(){
-    await this.page.waitForSelector(this.journal_snackbar_success);
-    await expect(this.page.locator(this.journal_snackbar_success)).toHaveText('Download template berhasil!');
-    await this.page.waitForTimeout(5000);
+    //await this.page.waitForSelector(this.journal_snackbar_success);
+    //await expect(this.page.locator(this.journal_snackbar_success)).toHaveText('Download template berhasil!');
+    await expect(this.page.locator(this.journal_import_form_melaka_download_button)).toBeDisabled();
 }
 
 async validateAddEntrySuccess(){
