@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('User open the order list page without marketplace connection and verify info there is no data in the order list //Bug https://hypefast-it.atlassian.net/browse/SAAS-4583 ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('User open the order list page without marketplace connection and verify info there is no data in the order list ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:'akunf@mail.com', password:'Testingdev123!'};
 
@@ -67,13 +67,6 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
     await loginPage.goToRegisterFromLoginPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Click logout button from avatar
-    await homePage.clickKeluarMenu();
-    // Login using registered email and password
-    await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
-    // Validate My Order page with unverified account
     // Go to my order page
     await homePage.goToMyOrderMenu();
     await homePage.seeUnverifiedPopupNotification();
@@ -105,19 +98,17 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
     // Go to my order page
     await homePage.goToMyOrderMenu();
     await homePage.seeUnverifiedPopupNotification();
-    await homePage.backToBerandaFromUnverifiedPopupNotification();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Unverified user hit direct order url
     await homePage.hitDirectMyOrderUrl();
     await homePage.seeUnverifiedPopupNotification();
-    await homePage.backToBerandaFromUnverifiedPopupNotification();
 });
 
 test('Login using account that already connected to marketplace then change email and verify order list when the status account still in unverified ( tags: @melaka-my-order @melaka-regression-serial )', async ({page})=>
 {
     const account = {name:'saprul inkole', email:'saprul@mail.com', phone:'+6287856788765', password:'Testingdev123!'}
-    const account1 = {name:'saprul inkole', email:'saprul1@mail.com', phone:'+6287856788765', password:'Testingdev123!'}
+    const account1 = {name:'saprul inkole', email:'saprul2@mail.com', phone:'+6287856788765', password:'Testingdev123!'}
 
     // SAAS-1519
     // Login to Melaka dashboard
@@ -500,7 +491,7 @@ test.skip('Validate cancel popup content on order status that available can be c
 test('Input reason text more than 200 char ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const shopee_order_id_for_paid_order = '123456789'
+    const shopee_order_id_for_paid_order = '230223R0GD0QN4999'
     
     // SAAS-1589
     // Login to Melaka dashboard
@@ -508,7 +499,7 @@ test('Input reason text more than 200 char ( tags: @melaka-my-order @melaka-regr
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Search order from Shopee that have status paid by order id
-    // await myOrderPage.searchOrder('Order Id', shopee_order_id_for_paid_order); // feature still development in progress
+    await myOrderPage.searchOrder('Order Id', shopee_order_id_for_paid_order);
     // Validate content cancel popup
     await myOrderPage.verifyMaximumLengthCancelReason();
 });

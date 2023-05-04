@@ -176,6 +176,7 @@ async verifyNoMPConnected() {
     const title = 'Belum ada toko online terkoneksi';
     const content = 'Koneksikan toko online untuk menampilkan data toko online Kamu.';
     // Verify popup resend link
+    await this.page.waitForSelector(this.no_marketplace_popup_title);
     await expect(this.page.locator(this.no_marketplace_popup_title)).toBeVisible();
     await expect(this.page.locator(this.no_marketplace_popup_content)).toBeVisible();
     await expect(this.page.locator(this.no_marketplace_popup_title)).toHaveText(title);
@@ -603,9 +604,10 @@ async validateResellerCancelOptionPopup() {
 async verifyMaximumLengthCancelReason() {
     // Click set cancel button
     await this.page.click(this.cancel_button);
-    // // Input value maximum length 201 char cancel reason
+    await this.page.click(this.popup_cancel_checkbox);
+    // Input value maximum length 201 char cancel reason
     await this.page.fill(this.popup_cancel_request_reason_cancel_field, 'adsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbc1')
-    // // Assert value maximum length cancel reason
+    // Assert value maximum length cancel reason
     await expect(this.page.locator(this.popup_cancel_request_reason_cancel_field)).toHaveValue("adsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbc");
     await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_cancel_order_button)).toBeEnabled();

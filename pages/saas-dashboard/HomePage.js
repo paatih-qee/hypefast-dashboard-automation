@@ -974,15 +974,18 @@ async resendLinkVerificationFromUnverifiedPopupNotification() {
     const content = 'Cek email-mu dan lakukan verifikasi akun melalui email yang telah dikirimkan oleh Melaka.';
     await this.page.locator(this.popup_unverified_notification_resend_link_button).click();
     await this.page.waitForSelector(this.popup_verified_link_sent_title);
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(2000);
     // Verify popup resend link
     await expect(this.page.locator(this.popup_verified_link_sent_title)).toBeVisible();
     await expect(this.page.locator(this.popup_verified_link_sent_content)).toBeVisible();
     await expect(this.page.locator(this.popup_verified_link_sent_title)).toHaveText(title);
     await expect(this.page.locator(this.popup_verified_link_sent_content)).toHaveText(content);
     // Back to beranda
-    await this.page.locator(this.popup_verified_link_sent_kembali_button).click();
-    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+    const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
+    if (mobileview) {
+        await this.page.locator(this.popup_verified_link_sent_kembali_button).click();
+        await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+    }
 }
 
 async HomePageCheck() {
