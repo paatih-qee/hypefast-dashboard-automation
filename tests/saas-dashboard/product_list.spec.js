@@ -347,7 +347,7 @@ test('Search and Filter by marketplace when already connected to shopee only ( t
     await productListPage.viewDetailSingleProductwithNoVariant(shopee_single_product);
 });
 
-test('Search and Filter by marketplace when already connected to shopee and tokopedia ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Defect SAAS-5034 - Search and Filter by marketplace when already connected to shopee and tokopedia ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'Auto Grouped Shopee No Varian', sku:'OTOTEST03', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Product Auto Grouped', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 100.000',min_order:'0', stock:'0', total_variant:'0', wholesale_price:[]};

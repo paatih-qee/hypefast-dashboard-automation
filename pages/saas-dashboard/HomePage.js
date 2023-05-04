@@ -965,7 +965,7 @@ async seeUnverifiedPopupNotification() {
 }
 
 async backToBerandaFromUnverifiedPopupNotification() {
-    await this.page.locator(this.popup_unverified_notification_kembali_button).click();
+    await this.page.locator(this.home_menu).click();
     await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
 }
 
