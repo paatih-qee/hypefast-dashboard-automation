@@ -1,0 +1,20 @@
+Feature : User see updated stock more than melaka stock on daftar produk page after sync
+
+    // SAAS-4314
+    GIVEN : User change stock from reseller platform more than melaka stock
+    hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/User change stock from reseller platform.txt
+    AND : User see sync indicator done on sync process
+    hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/User see sync indicator done and will see aditional Reseller Platform icon on "Toko Online Terkoneksi".txt
+
+    Scenario : 
+    WHEN User click "Manajemen Inventori" side menu
+    AND It will expand and showing sub menu "Daftar Produk" and "Pemetaan Produck(live)
+    AND User click "Daftar produk"
+    AND User search for the product
+    THEN It will show the product with melaka stock
+    AND It will show problematic stock banner on daftar produk page
+    WHEN User click action button on product
+    AND User click "Pemetaan stock"
+    THEN It will redirect to pemetaan stock page
+    AND It will show problematic stock banner on pemetaan stock page
+    AND It will show reseller platform stock will be updated to be more than melaka stock

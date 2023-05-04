@@ -1,0 +1,13 @@
+Feature : User add new product from reseller platform
+
+    // SAAS-4314
+    GIVEN User access to reseller platform page
+    AND User access to add new product page
+
+    Scenarion
+    WHEN User input product name with valid name
+    AND User input product price with valid price
+    AND User input product stock with valid stock
+    AND user filled all mandatory field with valid input
+    AND User complete add product proccess
+    THEN New product will be created in reseller platform

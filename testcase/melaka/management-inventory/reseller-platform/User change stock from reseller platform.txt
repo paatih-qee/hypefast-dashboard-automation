@@ -1,0 +1,12 @@
+Feature : User change stock from reseller platform
+
+    // SAAS-4314
+    GIVEN User access to reseller platform page
+    AND User access to product list page
+    AND User search for selected product
+    AND User access to edit product detail
+
+    Scenarion
+    WHEN User input product stock with new valid stock
+    AND User save the changes
+    THEN Product stock should be updated with new stock

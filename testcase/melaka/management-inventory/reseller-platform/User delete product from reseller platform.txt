@@ -1,0 +1,11 @@
+Feature : User delete product from reseller platform
+
+    // SAAS-4314
+    GIVEN User access to reseller platform page
+    AND User access to product page
+
+    Scenarion
+    WHEN User search for selected product
+    AND User select the product
+    AND User click delete product
+    THEN The product should be removed from reseller platform

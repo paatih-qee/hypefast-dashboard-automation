@@ -1,0 +1,11 @@
+Feature : User see sync indicator inprogress
+
+    // SAAS-4314
+    GIVEN User click manual sync on pemetaan product live if connected with reseller platform
+    hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/User click manual sync on pemetaan product live if connected with reseller platform.txt
+
+    Scenario : 
+    WHEN User click "Sinkronisasi Sekarang" on the popup
+    THEN The popup Sinkronisasi data toko online will be closed
+    AND There will be a snackbar notification "Proses sinkronisasi data sedang berlangsung"
+    AND Button "Perbarui Sinkronisasi Data" will be disabled until the sync process is done
