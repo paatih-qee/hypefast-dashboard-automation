@@ -828,8 +828,8 @@ test('Validate default selecting after click my Order menu is in all tab ( tags:
 test('Validate problematic order card ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const shopee_order_id = '230223QT9DBUAU'
-    const tokopedia_order_id = 'INV/20230301/MPL/3081260516'
+    const shopee_order_id = '2211140WTUCASJ999'
+    const tokopedia_order_id = 'INV/20230215/MPL/3049973284'
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

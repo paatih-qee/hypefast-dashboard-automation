@@ -829,7 +829,7 @@ async openSellerCentreFromOrderCard(marketplace) {
             expect(url1).toContain("https://seller.shopee.co.id/portal/sale/shipment?type=toship&source=to_process");
             break;
         case ('Tokopedia'):
-            expect(url1).toContain("https://seller.tokopedia.com/myshop_order?status=all_order&search=INV/20230301/MPL/3081260516");
+            expect(url1).toContain("https://seller.tokopedia.com/myshop_order?status=all_order&search=INV/20230215/MPL/3049973284");
             break;
         default:
             throw Error('Please input : Shopee or Tokopedia');
