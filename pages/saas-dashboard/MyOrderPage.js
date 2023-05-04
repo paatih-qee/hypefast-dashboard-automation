@@ -159,7 +159,7 @@ constructor(page) {
     this.my_order_detail_popup_voucher_label = '[data-testid="my-order-detail-popup__text__voucher__label"]';
     this.my_order_detail_popup_voucher_value = '[data-testid="my-order-detail-popup__text__voucher-code"]';
     this.my_order_detail_popup_voucher_amount = '[data-testid="my-order-detail-popup__text__voucher-amount"]';
-    this.my_order_detail_popup_buyer_notes_value = '[data-testid="my-order-detail-popup__text__buyer-notes__value"]';
+    this.my_order_detail_popup_buyer_notes_value = '[data-testid*="order-detail-popup__text__buyer-notes__value"]';
     this.my_order_detail_popup_close_button = '[data-testid="my-order-detail-popup__close-button"]';
     this.my_order_detail_history_waiting_payment = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Pembayaran"]';
     this.my_order_detail_history_paid = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Sudah Dibayar"]';
@@ -864,21 +864,15 @@ async validateDataOrderDetail(order_id, marketplace_data, delivery, price, ...va
     await expect(this.page.locator(this.my_order_detail_popup_price_paid_value)).toHaveText(price.paid);
     await expect(this.page.locator(this.my_order_detail_popup_total_price_label)).toHaveText('Harga Pesanan');
     await expect(this.page.locator(this.my_order_detail_popup_total_price_value)).toHaveText(price.order);
-    // Close pop up detail
-    await this.page.click(this.my_order_detail_popup_close_button);
 }
 
 async validateDataOrderVoucher(voucher) {
     await expect(this.page.locator(this.my_order_detail_popup_voucher_value)).toHaveText(await voucher.name);
     await expect(this.page.locator(this.my_order_detail_popup_voucher_amount)).toHaveText(await voucher.amount);
-    // Close pop up detail
-    await this.page.click(this.my_order_detail_popup_close_button);
 }
 
 async validateDataOrderBuyerNotes(buyer_notes) {
     await expect(this.page.locator(this.my_order_detail_popup_buyer_notes_value)).toHaveText(await buyer_notes);
-    // Close pop up detail
-    await this.page.click(this.my_order_detail_popup_close_button);
 }
 
 async validateSetDeliveryPopupReseller(awb_number, tracking_link) {
