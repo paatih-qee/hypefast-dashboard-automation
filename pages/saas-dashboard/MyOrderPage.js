@@ -82,7 +82,7 @@ constructor(page) {
     this.popup_tokopedia_dropoff_title = '[data-testid="my-order-popup__text__tokopedia-dropoff-title"]';
     this.popup_awb_field = '[data-testid="my-order-popup__field__awb"]';
     this.popup_dropoff_awb_field = '[data-testid="my-order-popup__field__dropoff-awb"]';
-    this.popup_dropoff_url_field = '[data-testid="my-order-popup__field__dropoff-url"]';
+    this.popup_dropoff_url_field = '[data-testid="my-order-popup__field__url-tracking"]';
     this.order_list_edit_awb = '[data-testid="my-order__icon__edit-awb"]';
     this.order_list_save_awb = '[data-testid="my-order__icon__save-awb"]';
     this.order_list_awb_field = '[data-testid="my-order__field__awb"]';
@@ -929,15 +929,15 @@ async validateSetDeliveryPopupReseller(awb_number, tracking_link) {
     await expect(this.page.locator(this.popup_cancel_button)).toBeEnabled();
 
     // Select drop off radio button
-    await this.page.click(this.popup_pickup_radio_button);
+    await this.page.click(this.popup_dropoff_radio_button);
     // Verify save button still disabled
     await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
     // Input awb value
-    await this.page.fill(this.this.popup_dropoff_awb_field, awb_number);
+    await this.page.fill(this.popup_dropoff_awb_field, awb_number);
     // Verify save button become enabled
     await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
     // Input url tracking value
-    await this.page.fill(this.this.popup_dropoff_url_field, tracking_link);
+    await this.page.fill(this.popup_dropoff_url_field, tracking_link);
     // Verify save button still enabled
     await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
 

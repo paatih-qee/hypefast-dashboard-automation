@@ -971,19 +971,19 @@ test('Validate reseller on paid with voucher and buyer note then try cancel orde
     // await myOrderPage.verifyProductVariantData(variant1); still on development
 });
 
-// Skeleton automation of Reseller OMS
-test.skip('Validate reseller set up shipping ( tags: @melaka-my-order )', async ({page})=>
+test('Validate reseller set up shipping ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
-    const reseller_order_id = '4986359185592';
+    const reseller_order_id = '4995132555448';
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
-    const product1 = {name:'[36] BABY BOOTIES - SAWO / ONE SIZE'};
-    const variant1 = {name:'SAWO / ONE SIZE', sku:'2130004', price:'Rp 440', total:'2'};
-    const variant2 = {name:'JAMBU / ONE SIZE', sku:'2130009', price:'Rp 440', total:'1'};
+    const product1 = {name:'[36] BOW'};
+    const variant1 = {name:'DUKU', sku:'2237001', price:'Rp 400', total:'1'};
+    const variant2 = {name:'JAMBU', sku:'2237002', price:'Rp 400', total:'2'};
+    const variant3 = {name:'SAWO', sku:'2237004', price:'Rp 400', total:'3'};
     const delivery = {provider:'Belum ada jasa kirim', fee: 'Rp 10.000'};
-    const price = {paid:'Rp 11.320', order:'Rp 1.320'};
-    const awb_number = ''; // will be inputted later
-    const tracking_link = '' // will be inputted later
+    const price = {paid:'Rp 12.400', order:'Rp 2.400'};
+    const awb_number = '1234567890';
+    const tracking_link = 'https://cekresi.jne.co.id/1234567890'
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -993,14 +993,14 @@ test.skip('Validate reseller set up shipping ( tags: @melaka-my-order )', async 
     await myOrderPage.validateDefaultTab();
     // Search Tokopedia order based on order id
     await myOrderPage.searchOrder('Order Id', reseller_order_id);
-    // Validate order card that have 1 product and 1 variant
+    // Validate order card that have 1 product and 3 variant
     await myOrderPage.verifyProductName(marketplace_data, product1);
-    await myOrderPage.verifyProductVariantData(variant1);
+    await myOrderPage.verifyProductVariantData(variant1, variant2, variant3);
     // Validate set delivery for reseller
     await myOrderPage.validateSetDeliveryPopupReseller(awb_number, tracking_link);
     // Validate back to order list again
     await myOrderPage.verifyProductName(marketplace_data, product1);
-    await myOrderPage.verifyProductVariantData(variant1);
+    await myOrderPage.verifyProductVariantData(variant1, variant2, variant3);
 });
 
 // Skeleton automation of Reseller OMS
