@@ -1,0 +1,22 @@
+Scenario : Validate export order data in “Dikirim” tab
+
+    //SAAS-1486
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Dikirim" tab
+    THEN User see there are no order from all marketplace
+    AND User see "Export Data" button is enable
+    WHEN User click "Export Data" button
+    AND User will see "Export Data" popup
+    THEN User will see text "Export Data" title popup
+    AND User will see text "Kamu akan mengeksport data dengan rincian sebagai berikut:" above "Spesifikasi Order" info data section
+    AND User will see text "Status" and the value is based on filter status implemented ex : "Menunggu Dikirim, Dikirim, Order Sampai"
+    AND User will see text "Total Order" and the value is more than 0 ex : "10 data"
+    AND User will see text "Tanggal Export terakhir 19 April 2023" as last export date
+    AND User see "Export Sekarang" button is enable if total order equal 0
+    AND User see "Batalkan" button is enable

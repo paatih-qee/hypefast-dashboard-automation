@@ -1,0 +1,17 @@
+Scenario : Validate total order in the spesifikasi order section
+
+    //SAAS-1486
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User click "Menunggu Pembayaran" tab
+    THEN User see there are no order from all marketplace
+    AND User see "Export Data" button is enable
+    WHEN User click "Export Data" button
+    AND User will see "Export Data" popup
+    THEN User will see text "Total Order" and the value is more than 0 ex : "10 data"

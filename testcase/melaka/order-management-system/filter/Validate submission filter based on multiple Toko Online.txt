@@ -1,0 +1,21 @@
+Scenario : Validate submission filter based on multiple Toko Online
+
+    //SAAS-1484
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" menu
+    AND User see selected default is "Semua" tab
+    AND User click "Semua" tab
+    WHEN User click "Filter" icon
+    AND User will see "Filter" popup
+    THEN User click "Toko Online" field and status dropdown list will be showing
+    WHEN User select "Tokopedia" delivery provider
+    AND User select "Shopee" delivery provider
+    AND User click "Terapkan" button and filter popup will be dismiss then redirected to order list page
+    THEN User validate order from "Tokopedia & Shopee" should showing in the order list
+    THEN User validate order that orders that have already printed shipping labels (counter print more than 0) should showing in the order list

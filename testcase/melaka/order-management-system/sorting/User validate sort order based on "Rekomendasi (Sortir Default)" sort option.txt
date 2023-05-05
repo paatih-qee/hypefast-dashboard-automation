@@ -1,6 +1,6 @@
 Scenario : User validate sort order based on "Rekomendasi (Sortir Default)" sort option
 
-    //SAAS-1504
+    //SAAS-1485
     Precondition :
     GIVEN User login using verified account that have shopee connection
     hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt

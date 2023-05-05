@@ -26,7 +26,16 @@ constructor(page) {
     this.finished_tab = '[data-testid="my-order__text__tab"]:nth-child(4)';
     this.cancelled_tab = '[data-testid="my-order__text__tab"]:nth-child(5)';
     this.filter_icon = '[data-testid="my-order__icon__filter"]';
-    this.sort_icon = '[data-testid="my-order__icon__sort"]';
+    this.my_order_sort_icon = '[data-testid="my-order__icon__sort"]';
+    this.my_order_sort_active_label = '[data-testid="my-order__text__sort-active-label"]';
+    this.my_order_sort_popup_title = '[data-testid="my-order__text__sort-popup-title"]';
+    this.my_order_sort_popup_recomendation_radio_button = '[data-testid="my-order__radio-button__recomendation"]';
+    this.my_order_sort_popup_oldest_order_radio_button = '[data-testid="my-order__radio-button__oldest-order"]';
+    this.my_order_sort_popup_newest_order_radio_button = '[data-testid="my-order__radio-button__newest-order"]';
+    this.my_order_sort_popup_smallest_total_price_order_radio_button = '[data-testid="my-order__radio-button__smallest-total-price-order"]';
+    this.my_order_sort_popup_biggest_total_price_order_radio_button = '[data-testid="my-order__radio-button__biggest-total-price-order"]';
+    this.my_order_sort_popup_cancel_button = '[data-testid="my-order__button__sort-popup-cancel"]';
+    this.my_order_sort_popup_apply_button = '[data-testid="my-order__button__sort-popup-apply"]';
     this.waiting_for_payment_child_tab = '[data-testid="my-order__text__new-order-child-tab"]:nth-child(1)';
     this.unprocessed_child_tab = '[data-testid="my-order__text__new-order-child-tab"]:nth-child(2)';
     this.set_delivery_child_tab = '[data-testid="my-order__text__new-order-child-tab"]:nth-child(3)';
@@ -170,6 +179,36 @@ constructor(page) {
     this.my_order_detail_history_completed = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Selesai"]';
     this.my_order_detail_history_cancelled = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Batal"]';
     this.my_order_detail_history_return = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Diretur"]';
+    this.my_order_packaging_speed_logo = '[data-testid="my-order__logo__packaging-speed"]';
+    this.my_order_packaging_speed_title_text = '[data-testid="my-order__text__packaging-speed-title"]';
+    this.my_order_packaging_speed_time_text = '[data-testid="my-order__text__packaging-speed-time"]';
+    this.my_order_packaging_speed_info_text = '[data-testid="my-order__text__packaging-speed-info"]';
+    this.my_order_export_data_button = '[data-testid="my-order__button__export-data"]';
+    this.my_order_export_popup_title = '[data-testid="my-order__text__export-popup-title"]';
+    this.my_order_export_popup_description = '[data-testid="my-order__text__export-popup-description"]';
+    this.my_order_export_popup_status_label = '[data-testid="my-order__text__export-popup-status-label"]';
+    this.my_order_export_popup_status_value = '[data-testid="my-order__text__export-popup-status-value"]';
+    this.my_order_export_popup_delivery_provider_label = '[data-testid="my-order__text__export-popup-delivery-provider-label"]';
+    this.my_order_export_popup_delivery_provider_value = '[data-testid="my-order__text__export-popup-delivery-provider-value"]';
+    this.my_order_export_popup_notes_label = '[data-testid="my-order__text__export-popup-notes-label"]';
+    this.my_order_export_popup_notes_value = '[data-testid="my-order__text__export-popup-notes-value"]';
+    this.my_order_export_popup_print_status_label = '[data-testid="my-order__text__export-popup-print-status-label"]';
+    this.my_order_export_popup_print_status_value = '[data-testid="my-order__text__export-popup-print-status-value"]';
+    this.my_order_export_popup_online_shop_label = '[data-testid="my-order__text__export-popup-online-shop-label"]';
+    this.my_order_export_popup_online_shop_value = '[data-testid="my-order__text__export-popup-online-shop-value"]';
+    this.my_order_export_popup_total_order_label = '[data-testid="my-order__text__export-popup-total-order-label"]';
+    this.my_order_export_popup_total_order_value = '[data-testid="my-order__text__export-popup-total-order-value"]';
+    this.my_order_export_popup_create_order_date_label = '[data-testid="my-order__text__export-popup-create-order-date-label"]';
+    this.my_order_export_popup_create_order_date_value = '[data-testid="my-order__text__export-popup-create-order-date-value"]';
+    this.my_order_export_popup_order_arrived_date_label = '[data-testid="my-order__text__export-popup-order-arrived-date-label"]';
+    this.my_order_export_popup_order_arrived_date_value = '[data-testid="my-order__text__export-popup-order-arrived-date-value"]';
+    this.my_order_export_popup_order_sent_date_label = '[data-testid="my-order__text__export-popup-order-sent-date-label"]';
+    this.my_order_export_popup_order_sent_date_value = '[data-testid="my-order__text__export-popup-order-sent-date-value"]';
+    this.my_order_export_popup_problem_order_date_label = '[data-testid="my-order__text__export-popup-problem-order-date-label"]';
+    this.my_order_export_popup_problem_order_date_value = '[data-testid="my-order__text__export-popup-problem-order-date-value"]';
+    this.my_order_export_popup_last_export_date = '[data-testid="my-order__text__export-popup-last-export-date"]';
+    this.my_order_export_popup_cancel_button = '[data-testid="my-order__button__export-popup-cancel"]';
+    this.my_order_export_popup_export_now_button = '[data-testid="my-order__button__export-now"]';
 }
 
 async verifyNoMPConnected() {
@@ -829,7 +868,7 @@ async openSellerCentreFromOrderCard(marketplace) {
             expect(url1).toContain("https://seller.shopee.co.id/portal/sale/shipment?type=toship&source=to_process");
             break;
         case ('Tokopedia'):
-            expect(url1).toContain("https://seller.tokopedia.com/myshop_order?status=all_order&search=INV/20230215/MPL/3049973284");
+            expect(url1).toContain("https://www.tokopedia.com/login?ld=https%3A%2F%2Fseller.tokopedia.com%2Fmyshop_order%3Fstatus%3Dall_order%26search%3DINV%2F20230215%2FMPL%2F3049973284");
             break;
         default:
             throw Error('Please input : Shopee or Tokopedia');

@@ -1,0 +1,21 @@
+Scenario : Validate submission filter based on Jasa Pengiriman & Status cetak
+
+    //SAAS-1484
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" menu
+    AND User see selected default is "Semua" tab
+    AND User click "Semua" tab
+    WHEN User click "Filter" icon
+    AND User will see "Filter" popup
+    AND User click "Jasa Pengiriman" field and status dropdown list will be showing
+    AND User choose "Sicepat" status
+    AND User click "Status Cetak" field and status dropdown list will be showing
+    AND User choose "Tercetak" status
+    AND User click "Terapkan" button and filter popup will be dismiss then redirected to order list page
+    THEN User validate order that have delivery provider "Sicepat" and order that have notes should showing in the order list

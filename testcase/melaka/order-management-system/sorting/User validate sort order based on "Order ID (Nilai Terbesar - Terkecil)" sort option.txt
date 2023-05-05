@@ -1,6 +1,6 @@
 Scenario : User validate sort order based on "Order ID (Nilai Terbesar - Terkecil)" sort option
 
-    //SAAS-1504
+    //SAAS-1485
     Precondition :
     GIVEN User open sort and validate default option sort
     hypefast-dashboard-automation/testcase/melaka/order-management-system/sorting/User open sort pop up and validate default option is recomendation.txt

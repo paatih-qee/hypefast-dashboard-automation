@@ -1,0 +1,17 @@
+Scenario : Validate grouping status valid in the dropdown list status
+
+    //SAAS-1484
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    WHEN User click "Order Baru" menu
+    AND User see selected default is "Semua" tab
+    AND User click "Semua" tab
+    WHEN User click "Filter" icon
+    AND User will see "Filter" popup
+    AND User click "Semua" field and status dropdown list will be showing
+    THEN User validate for "Menunggu Pembayaran, Sudah Dibayar, Menunggu Nomor Resi & Resi Gagal Dilacak" will be on "Order Baru" group
+    AND User validate for "Menunggu Dikirim, Dikirim, Siap Diambil Pelanggan & Order Sampai" will be on "Dikirim" group
+    AND User validate for "Order Bermasalah, Order Diretur, Batal & Order Telah Diretur" will be on "Batal" group
+    AND User validate for "Selesai" will be on "Selesai" group

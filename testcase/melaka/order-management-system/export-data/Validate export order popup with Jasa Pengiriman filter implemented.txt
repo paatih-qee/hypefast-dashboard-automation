@@ -1,4 +1,4 @@
-Scenario : User can't export the report of order if there are no order data order
+Scenario : Validate export order popup with Status filter implemented
 
     //SAAS-1486
     Precondition :
@@ -13,14 +13,11 @@ Scenario : User can't export the report of order if there are no order data orde
     AND User see "Export Data" button is enable
     WHEN User click "Export Data" button
     AND User will see "Export Data" popup
-    THEN User will see "Export Data" tab selected by default
+    THEN User will see text "Export Data" title popup
     AND User will see text "Kamu akan mengeksport data dengan rincian sebagai berikut:" above "Spesifikasi Order" info data section
-    AND User will see text "Status" based on the tab user is currently selecting
-    AND User will see text "Jasa Pengiriman" based on the order user is currently selecting
-    AND User will see text "Status Cetak" based on the order user is currently selecting
-    AND User will see text "Catatan Pembeli" based on the order user is currently selecting
-    AND User will see text "Toko Online" based on the order user is currently selecting
-    AND User will see text "Tanggal Order" based on the order user is currently selecting
-    AND User will see text "Total Order" based on the order user is currently selecting
-    AND User see "Mulai Proses Export" button is disable if total order equal 0
+    AND User will see text "Status" and the value is based on filter status implemented ex : "Semua"
+    AND User will see text "Jasa Pengiriman" and the value is based on filter Jasa Pengiriman implemented ex : "SiCepat"
+    AND User will see text "Total Order" and the value is more than 0 ex : "1440 data"
+    AND User will see text "Tanggal Export terakhir 19 April 2023" as last export date
+    AND User see "Export Sekarang" button is enable if total order equal 0
     AND User see "Batalkan" button is enable

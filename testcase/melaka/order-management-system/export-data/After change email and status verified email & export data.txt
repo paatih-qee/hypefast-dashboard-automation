@@ -14,6 +14,8 @@ Scenario : After change email and status verified email & export data
     WHEN User click "Export Data" button
     AND User will see "Export Data" popup
     THEN User will see "Export Data" tab selected by default
-    WHEN User open new tab and remove all marketplace from "Koneksi Toko Online" page
+    WHEN User open new tab and change email from "Edit Profile" page
+    AND User validate the status account after success change email is unverified
     WHEN User click "Mulai Proses Export" button
-    THEN User validate the process of exporting order data
+    THEN User open file csv and validate content file csv
+
