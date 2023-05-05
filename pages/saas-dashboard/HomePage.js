@@ -965,8 +965,16 @@ async seeUnverifiedPopupNotification() {
 }
 
 async backToBerandaFromUnverifiedPopupNotification() {
-    await this.page.locator(this.home_menu).click();
-    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+    // Back to beranda
+    const mobileview = await this.page.locator(this.popup_unverified_notification_kembali_button).isVisible();
+    if (mobileview) {
+        await this.page.locator(this.popup_unverified_notification_kembali_button).click();
+        await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+    } else {
+        await this.page.locator(this.home_menu).click();
+        await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+    }
+
 }
 
 async resendLinkVerificationFromUnverifiedPopupNotification() {
@@ -981,7 +989,7 @@ async resendLinkVerificationFromUnverifiedPopupNotification() {
     await expect(this.page.locator(this.popup_verified_link_sent_title)).toHaveText(title);
     await expect(this.page.locator(this.popup_verified_link_sent_content)).toHaveText(content);
     // Back to beranda
-    const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
+    const mobileview = await this.page.locator(this.popup_verified_link_sent_kembali_button).isVisible();
     if (mobileview) {
         await this.page.locator(this.popup_verified_link_sent_kembali_button).click();
         await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
