@@ -89,6 +89,34 @@ test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regr
     // await journalPage.validateDefaultFormManualEntry(); not ready
 });
 
+test('Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
+    const period1 = '2023-03';
+    const period = '2023-04';
+    const total_income = 'Rp 15.500.000';
+    const total_expense = 'Rp 10.500.000';
+    const profit= 'Rp 5.000.000';
+    const data = {period:'Bulanan',total_income:total_income, nett_income:'Rp 15.500.000', gross_income:'Rp 15.500.000', income_deduction:'Rp 0', other_income:'Rp 0',
+    total_expense:total_expense,hpp_expense:'Rp 10.500.000',ops_expense:'Rp 0',result_gross:'Rp 5.000.000',result_nett:'-',result_margin:'-'}
+
+    // SAAS-2624
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period1);
+    await journalPage.validatePeriodValue(period1);
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    await journalPage.validateSummaryTableIsProfit(total_income,total_expense,profit);
+    // Check details summaries Release #2
+    await journalPage.clickDetailsSummary();
+    await journalPage.validateDetailsSummaryIsNoOpsValue(data,period);
+});
+
 test('Validate empty data popup ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
 {
     const email = process.env[env+'_AJ_EMPTY_DATA_USERNAME'];
@@ -175,34 +203,6 @@ test('Validate accounting journal filter loss summary ( tags: @melaka-journal @m
     await journalPage.clickDetailsSummary();
     await journalPage.validateDetailsSummaryIsLoss(data,period);
 
-});
-
-test('Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
-{
-    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
-    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
-    const period1 = '2023-03';
-    const period = '2023-04';
-    const total_income = 'Rp 15.500.000';
-    const total_expense = 'Rp 10.500.000';
-    const profit= 'Rp 5.000.000';
-    const data = {period:'Bulanan',total_income:total_income, nett_income:'Rp 15.500.000', gross_income:'Rp 15.500.000', income_deduction:'Rp 0', other_income:'Rp 0',
-    total_expense:total_expense,hpp_expense:'Rp 10.500.000',ops_expense:'Rp 0',result_gross:'Rp 5.000.000',result_nett:'-',result_margin:'-'}
-
-    // SAAS-2624
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToAccountingJournalMenu();
-    await journalPage.confirmDisclaimerIfExist();
-    await journalPage.validatePeriodValue();
-    await journalPage.filterPeriodByMonth(period1);
-    await journalPage.validatePeriodValue(period1);
-    await journalPage.filterPeriodByMonth(period)
-    await journalPage.validatePeriodValue(period);
-    await journalPage.validateSummaryTableIsProfit(total_income,total_expense,profit);
-    // Check details summaries Release #2
-    await journalPage.clickDetailsSummary();
-    await journalPage.validateDetailsSummaryIsNoOpsValue(data,period);
 });
 
 test('Validate details manual notes entry ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
@@ -469,7 +469,7 @@ test('Change note source when after upload file( tags: @melaka-journal )', async
     await journalPage.validateNoteSource('manual');
 });
 
-test('Validate form upload instructions( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+test('Validate form upload instructions( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
@@ -493,7 +493,7 @@ test('Validate form upload instructions( tags: @melaka-journal @melaka-regressio
     await journalPage.validateInstruction('shopee');
 });
 
-test('Validate download melaka template( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+test('Validate download melaka template( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
