@@ -63,7 +63,7 @@ test('Verified user see stock movement specific product( tags: @stock-out-done-a
     await managementInventoryStockMovementPage.validateFiveProductStockOut(product1,movement);
 });
 
-test('Validate stock movement for stock out barang rusak atau hilang // Defect SAAS-4150( tags:@details-done @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial)', async ({page})=>
+test('Validate stock movement for stock out barang rusak atau hilang ( tags: @details-done @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',total_stock_out:'2',cost_price:'111',total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const movement_info = {category_activity:'', activity_date:'', saving_notes:'only for testing'};

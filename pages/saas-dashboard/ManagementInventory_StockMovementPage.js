@@ -39,7 +39,7 @@ constructor(page){
     this.expand_another_product_movement_list = '[data-testid="inventory-stock-movement__text__more-product"]';
     // variant level
     // this.available_variant_movement_list = '[data-testid="inventory-stock-movement__text__available-variant"]';
-    this.available_variant_movement_list = '//html/body/div/div/div[3]/main/div[2]/div[2]/div[2]/div/div[2]/div/div[2]/div[1]/div[4]/div/div[2]/button';
+    this.available_variant_movement_list = '[data-testid="inventory-stock-movement__text__expand-another-product"]';
     this.variant_name_movement_list = '[data-testid="inventory-stock-movement__text__variant-name"]';
     this.variant_sku_movement_list = '[data-testid="inventory-stock-movement__text__variant-sku"]';
     this.variant_total_stock_in_movement_list = '[data-testid="inventory-stock-movement__text__variant-total-stock-in"]';
@@ -140,15 +140,15 @@ async validatePembelianProductWithVariantStockMovement(product, ...product_varia
 async validateDamageAndLostProductStockMovement(movement_info,product){
     await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Keluar");
     await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Barang Rusak atau Hilang");
-    await expect(this.page.locator(this.product_name_movement_list+">> nth=0")).toHaveText(product.product_name);
+    await expect(this.page.locator(this.product_name_movement_list+">> nth=0")).toHaveText(await product.product_name);
     const product_sku = await this.page.textContent(this.product_sku_movement_list+">> nth=0");
     product.product_sku = product_sku.replace("SKU: ",'');
     var activity = await this.page.textContent(this.activity_date_movement_list+">> nth=0");
     movement_info.activity_date = activity.replace(' WIB','');
     //await expect(this.page.locator(this.product_sku_movement_list+">> nth=0")).toHaveText(product.product_sku);
-    await expect(this.page.locator(this.total_stock_out_movement_list+">> nth=0")).toHaveText(product.total_stock_out);
+    await expect(this.page.locator(this.total_stock_out_movement_list+">> nth=0")).toHaveText(await product.total_stock_out);
     //await expect(this.page.locator(this.selling_price_movement_list+">> nth=0")).toHaveText(product.cost_price); //missing test-ID
-    await expect(this.page.locator(this.total_purchasing_price_movement_list+">> nth=0")).toHaveText(product.total_cost_price); // defect SAAS-3866
+    await expect(this.page.locator(this.total_purchasing_price_movement_list+">> nth=0")).toHaveText(await product.total_cost_price); // defect SAAS-3866
     // await this.page.click(this.available_variant_movement_list+">> nth=0"); // missing test-ID
     // await expect(this.page.locator(this.variant_name_movement_list+">> nth=0")).not.toHaveText(await product.product_name); // defect SAAS-3867
 }

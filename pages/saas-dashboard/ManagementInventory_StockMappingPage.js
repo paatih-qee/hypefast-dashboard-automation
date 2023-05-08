@@ -98,7 +98,7 @@ constructor(page) {
 async validateStockMappingInitialStaticText(){
     await expect(this.page.locator(this.stock_mapping_title)).toHaveText('Pemetaan Stok');
     await expect(this.page.locator(this.stock_Mapping_subtitle)).toHaveText('Persebaran stok produk di tiap channel penjualanmu.');
-    await expect(this.page.locator(this.cancel_button)).toHaveText('Batalkan'); 
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali'); 
     //await expect(this.page.locator(this.save_button)).toBeDisabled();
 }
 
@@ -201,7 +201,7 @@ async stockMappingBulkUpdate(stock, product1){
     await this.page.fill(this.keyword_search_field, await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(1000);
-    await this.page.click(this.product_list_select_product);
+    // await this.page.click(this.product_list_select_product); // this element is hidden for single product
     //await this.page.locator(this.popup_bulk_update_title).first().waitFor(); // defect saas-3601
     await this.page.fill(this.keyword_search_field,''); // defect from saas-194 , button bul not visible after search
     await this.page.keyboard.press('Enter');
@@ -219,7 +219,7 @@ async stockMappingBulkUpdate(stock, product1){
     await this.page.click(this.popup_bulk_update_select_shopee);
     await expect(this.page.locator(this.popup_bulk_update_select_shopee)).toBeChecked();
     await this.page.fill(this.popup_bulk_update_shopee_field, await stock.shopee);
-    await this.page.click(this.popup_bulk_update_apply);
+    await this.page.click(this.popup_bulk_update_apply); // Defect SAAS-5110
     // await expect(this.page.locator(this.bulk_update_snackbar)).toHaveText('Update sekaligus telah dilakukan! Namun jangan lupa untuk menyimpan perubahanmu.'); // Defect SAAS-3584
 }
 
@@ -498,7 +498,7 @@ async validateProductMappingProductWithStockProblem(product1, product2){
     await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.product_list_available_stock_error)).toBeVisible();
     await expect(this.page.locator(this.product_list_available_stock_error)).toHaveText('Stok bermasalah');
-    await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveText('12');
+     await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveText('12');
     await this.page.click(this.product_list_select_product);
     await expect(this.page.locator(this.product_list_select_product)).toHaveAttribute('aria-checked', 'true'); // Defect SAAS-3572
     await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue('12');

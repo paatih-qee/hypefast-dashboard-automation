@@ -59,7 +59,7 @@ test('Verified User fill stock out form for Barang Rusak atau Hilang( tags: @sto
     await managementInventoryStockOutPage.stockOutCategorySelectBarangRusak();
 });
 
-test('Verified user add stock out( tags:@stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial)', async ({page})=>
+test('Verified user add stock out( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -79,9 +79,10 @@ test('Verified user add stock out( tags:@stock-out-done-adjust @melaka-product-l
     await managementInventoryStockOutPage.stockOutRusakDanHilang(product1,product2);
 });
 
-test('Validate stock movement detail if there are stock movement //Defect SAAS-3866 (stock out)( tags:@stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Validate stock movement detail if there are stock movement //Defect SAAS-3866 (stock out)( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',total_stock_out:'2',cost_price:'111',total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const movement_info = {category_activity:'', activity_date:'', saving_notes:'only for testing'};
     
     // saas-227
     // Go to login page from landing page
@@ -98,7 +99,7 @@ test('Validate stock movement detail if there are stock movement //Defect SAAS-3
     // validate add stock out using category barang hilang atau rusak
     await managementInventoryStockOutPage.stockOutWithCostPriceRusakDanHilang(product1);
     // access stock movement 
-    await managementInventoryStockMovementPage.validateStockOutProductDamageAndLost(product1);
+    await managementInventoryStockMovementPage.validateStockOutProductDamageAndLost(movement_info,product1);
     // validate summary
 });
 
