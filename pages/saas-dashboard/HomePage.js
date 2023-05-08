@@ -186,17 +186,10 @@ async clickEditProfileMenu() {
 }
 
 async clickKoneksiTokoOnlineMenu() {
-    var flag = process.env['MARKETPLACE_CONNECTION_FLAG'];
-
-    if (flag === 'TRUE'){
-        // Click koneksi toko online menu
-        await this.page.waitForSelector(this.koneksi_toko_online_menu);
-        await this.page.click(this.koneksi_toko_online_menu);
-    } else {
-        // Click akunku menu
-        await this.page.click(this.akunku_menu);
-        await this.page.click(this.koneksi_toko_online_from_akunku_menu);
-    }
+    // Click koneksi toko online menu
+    await this.checkMobileView();
+    await this.page.waitForSelector(this.koneksi_toko_online_menu);
+    await this.page.click(this.koneksi_toko_online_menu);
 }
 
 async clickGoToLandingPage() {

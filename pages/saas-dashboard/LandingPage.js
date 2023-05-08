@@ -50,8 +50,8 @@ constructor(page) {
     this.syarat_dan_ketentuan_txt_title = '.prose';
     this.melaka_help_center_title_page = '//div[@spellcheck= "true" and (text()= "Melaka Help Center")]';
     this.kembali_ke_dashboard_button = 'text="Kembali Ke Dashboard"';
-    this.melaka_market_txt_link = '[data-testid="landing-footer__text-link__melaka-market]';
-    this.solusi_section_txt = '[data-testid="landing-footer__text__solution"]';
+    this.melaka_market_txt_link = '[data-testid="landing-footer__text-link__reseller-platform"]';
+    this.solusi_section_txt = 'text="Solusi"';
 }
 
 async goToLandingpage() {
@@ -264,12 +264,15 @@ async goToSellingIdeasPageFromBanner() {
 }
 
 async goToMelakaMarket() {
-    await this.checkMobileView();
-    await this.waitForSelector(this.solusi_section_txt);
+    await this.page.waitForSelector(this.solusi_section_txt);
     await expect(this.page.locator(this.solusi_section_txt)).toHaveText('Solusi');
-    await expect(this.page.locator(this.melaka_market_txt_link)).toHaveText('Melaka Reseller Platform');
-    await this.page.click(this.melaka_market_txt_link);
-    await expect(this.page).toHaveURL(/.*\/market.melaka.app/);
+    await expect(this.page.locator(this.melaka_market_txt_link)).toHaveText('Melaka Market'); // Defect SAAS-5056
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.click(this.melaka_market_txt_link)
+    ]);
+    await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(/.*\/market.melaka.app/);
 }
 
 }

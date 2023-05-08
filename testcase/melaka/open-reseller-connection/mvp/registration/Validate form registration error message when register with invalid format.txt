@@ -1,0 +1,1 @@
+Validate form registration error message when register with invalid format

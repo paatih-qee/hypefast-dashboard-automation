@@ -382,7 +382,7 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &saas-nightly-desktop-mission-onboarding-multi-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Mission Onboarding Multi Worker'
+      name: 'E2E Test Melaka Dashboard - Nightly Mission Onboarding & Melaka Market Connection Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright

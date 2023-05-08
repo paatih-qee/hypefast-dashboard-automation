@@ -1,6 +1,8 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -9,64 +11,64 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
+    env = process.env.ENV;
     await loginPage.goToLoginPage();
 });
 
-test('No Melaka Market banner when user unverified ( tags: @melaka-market )', async ({page})=>
+test('No Melaka Market banner when user unverified ( tags: @melaka-market @melaka-mobile-smoke-test-parallel @melaka-regression-mission-parallel)', async ({page})=>
 {
-    const unverified_account = {email:'unverified@mail.com', password:'Testingdev123!'};
-
-    await loginPage.loginWithCertainAccountToSaaSDashboard(unverified_account.email, unverified_account.password);
+    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectedforUnverifiedUser();
     await mpConnectionPage.verifyBannerMelakaMarketIsNotExist();
 });
 
-test('Ask admin about Melaka Market (  tags: @melaka-market )', async ({page})=>
+test('Ask admin about Melaka Market ( tags: @melaka-market @melaka-mobile-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
 {
-    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+    const email = process.env[env+'_EMAIL_NO_CONNECTION'];
+    const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToMyPromotionMenu();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyBannerMelakaMarketIsExist();
     await mpConnectionPage.askAboutMelakaMarketConnection();
 });
 
-test('Go to Melaka Market from marketplace connection page (  tags: @melaka-market )', async ({page})=>
+test('Go to Melaka Market from marketplace connection page (  tags: @melaka-market @melaka-mobile-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
 {
-    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+    const email = process.env[env+'_EMAIL_NO_CONNECTION'];
+    const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToMyPromotionMenu();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyBannerMelakaMarketIsExist();
     await mpConnectionPage.seeMelakaMarketFromBanner();
 });
 
-test('Verify User already connected and go to Melaka Market (  tags: @melaka-market )', async ({page})=>
+test('Verify User already connected and go to Melaka Market (  tags: @melaka-market @melaka-mobile-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
 {
-    const account = {email:'melaka_market@mail.com', password:'Testingdev123!'};
-    const brand_name = '';
+    const email = process.env[env+'_SAAS_RESELLER_A_EMAIL'];
+    const password = process.env[env+'_SAAS_RESELLER_A_PASSWORD'];
+    const brand_name = 'Bohopanna';
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToMyPromotionMenu();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.validateMelakaMarketIsConnected(brand_name);
     await mpConnectionPage.seeMelakaMarketWhenConnected();
 });
 
-test('Validate request to delete Melaka Market connection (  tags: @melaka-market )', async ({page})=>
+test('Validate request to delete Melaka Market connection (  tags: @melaka-market @melaka-mobile-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
 {
-    const account = {email:'melaka_market@mail.com', password:'Testingdev123!'};
+    const email = process.env[env+'_SAAS_RESELLER_A_EMAIL'];
+    const password = process.env[env+'_SAAS_RESELLER_A_PASSWORD'];
+    const brand_name = 'Bohopanna';
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToMyPromotionMenu();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMelakaMarketIsConnected();
+    await mpConnectionPage.validateMelakaMarketIsConnected(brand_name);
     await mpConnectionPage.clickDeleteMelakaMarketConnection();
     await mpConnectionPage.cancelDeleteMelakaMarketConnection();
-    await mpConnectionPage.verifyMelakaMarketIsConnected();
+    await mpConnectionPage.validateMelakaMarketIsConnected(brand_name);
     await mpConnectionPage.clickDeleteMelakaMarketConnection();
     await mpConnectionPage.askAdminToDeleteMelakaMarketConnection();
 });
