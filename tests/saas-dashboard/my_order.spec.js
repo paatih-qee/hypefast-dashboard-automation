@@ -938,7 +938,7 @@ test('Validate reseller on paid with voucher and buyer note then try cancel orde
     const product1 = {name:'[36] KNOT HAT'};
     const variant1 = {name:'KERSEN', sku:'2240411', price:'Rp 440', total:'1'};
     const delivery = {provider:'Belum ada Jasa Kirim', fee: 'Rp 10.000'};
-    const price = {paid:'Rp 10.340', order:'Rp 440'};
+    const price = {paid:'Rp 10.340', order:'Rp 340'};
     const voucher = {name:'[DISKON100]', amount:'-Rp 100'};
     const buyer_notes = 'please send it immediately';
 
