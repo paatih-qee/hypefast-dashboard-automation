@@ -1,1 +1,31 @@
 User register with NIB that has been registered on Melaka Market
+
+    Scenario:
+        GIVEN candidate user goes to melaka market account
+        AND redirected to Melaka Omnichannel login page
+        WHEN click "Daftar sekarang ke Melaka Market" text link
+        THEN melaka market registration page
+        WHEN candidate user fill "Nama" field
+        AND candidate user fill "Email" field
+        AND candidate user fill "Tanggal Lahir" field
+        AND candidate user fill "Kata Sandi" field
+        AND candidate user fill "Konfirmasi Kata Sandi" field
+        AND candidate user choose "Badan Usaha" radio button
+        AND candidate user choose <Bentuk Entitas> dropdown
+        Example :
+            |Bentuk Entitas|
+            | PT           |
+            | CV           |
+            | Koperasi     |
+            | Lainnya      |
+        AND candidate user fill "Nama Badan Usaha sesuai NIB" field
+        AND candidate user fill "Nomor NIB" field with EXISTING/ALREADY USED NIK number
+        AND candidate user fill "Alamat Sesuai NIB" field
+        AND candidate user upload "Dokumen NIB" file
+        AND candidate user fill "Perwakilan Yang Berwenang" field
+        AND candidate user fill "Jabatan Perwakilan" field
+        AND candidate user fill "Nomor KTP Perwakilan" field
+        AND candidate user check disclaimer statement
+        AND candidate user check tnc statement
+        AND click "Daftar Sekarang" button
+        THEN candidate user should see error message below "Nomor NIB" field as "Nomor NIB sudah terdaftar di Melaka Market."

@@ -1,1 +1,27 @@
 Validate failed to upload NIB photo
+
+    Scenario:
+        GIVEN candidate user checkout on Melaka Market Web
+        AND click "Login/Register" button
+        AND redirected to Melaka Omnichannel login page
+        WHEN click "Daftar sekarang ke Melaka Market" text link
+        THEN melaka market registration page
+        WHEN candidate user fill "Nama" field
+        AND candidate user fill "Email" field
+        AND candidate user fill "Tanggal Lahir" field
+        AND candidate user fill "Kata Sandi" field
+        AND candidate user fill "Konfirmasi Kata Sandi" field
+        AND candidate user choose "Badan Usaha" radio button
+        AND candidate user choose <Bentuk Entitas> dropdown
+        Example :
+            |Bentuk Entitas|
+            | PT           |
+            | CV           |
+            | Koperasi     |
+            | Lainnya      |
+        AND candidate user fill "Nama Badan Usaha sesuai NIB" field
+        AND candidate user fill "Nomor NIB" field
+        AND candidate user fill "Alamat Sesuai NIB" field
+        AND candidate user upload INVALID "Dokumen NIB" file
+        THEN should show error message "Upload Gagal!"
+        AND see "Upload Ulang" text link
