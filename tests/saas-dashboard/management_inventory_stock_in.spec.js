@@ -594,3 +594,50 @@ test('Verified User bulk edit product stock for Pembelian( tags:  @melaka-produc
     // change product stock using bulk update and validate
     await managementInventoryStockInPage.validateProductStockBulkUpdate(product1, product2);
 });
+
+test('Verified user fill stock in form for pembelian only for Melaka market and complete the stock in( tags: @reseller-platform-r1 )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const product1 = {product_name:'auto melaka market 080501', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'auto melaka market 090501', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // saas-193 saas-2292
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input as tokopedia 
+    await managementInventoryStockInPage.stockInChannelMelakaMarket(product1, product2);
+    // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
+});
+
+test('Verified user fill stock in form for pembelian using product with variant only for Melaka market & validate the result to the MP( tags: @reseller-platform-r1)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant3 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'20000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant4 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'15000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    
+    // saas-193 saas-2292
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to pemetaan stock page
+    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    // input for tokopedia product with variant 
+    await managementInventoryStockInPage.stockInProductWithVariantMelakaMarket(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
+});

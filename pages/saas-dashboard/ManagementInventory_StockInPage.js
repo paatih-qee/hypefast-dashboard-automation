@@ -20,6 +20,7 @@ constructor(page) {
     this.target_channel_toggle = '[data-testid="inventory-stock-in__toggle__target-channel"]';
     this.target_channel_list_offline = '[data-testid="inventory-stock-in__checklist__target-channel-offline"]';
     this.target_channel_list_tokopedia = '[data-testid="inventory-stock-in__checklist__target-channel-tokopedia"]';
+    this.target_channel_list_Melaka_Market = '[data-testid="inventory-stock-in__checklist__target-channel-melaka-market"]';
     this.target_channel_list_shopee = '[data-testid="inventory-stock-in__checklist__target-channel-shopee"]';
     this.saving_notes_title = '[data-testid="inventory-stock-in__text__saving-notes-title"]';
     this.saving_notes_subtitle = '[data-testid="inventory-stock-in__text__saving-notes-subtitle"]';
@@ -882,6 +883,24 @@ async clickRemoveAddedProduct(...product){
         await this.page.click(this.product_list_remove_icon);
         await this.page.fill(this.keyword_search_field,'');
     }
+}
+
+async stockInChannelMelakaMarket(...product){
+    await this.stockInSelectPembelian();
+    // assert shopee and tokopedia is hidden
+    await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
+    await expect(this.page.locator(this.target_channel_list_MelakaMarket).isChecked()).toBeTruthy();
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateStockIn(...product);
+    await this.saveStockIn(); 
+}
+
+async stockInProductWithVariantMelakaMarket(product, product_variant1, product_variant2, product_variant3, product_variant4){
+    await this.stockInSelectPembelian();
+    // select channel Melaka market
+    await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    await this.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    await this.saveStockIn();
 }
 
 }

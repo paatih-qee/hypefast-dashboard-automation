@@ -26,10 +26,12 @@ constructor(page) {
     this.tiktok_channel_type = '[data-testid="inventory-channel-and-stock__text__tiktok-channel-type"]';
     this.offline_channel_allocation = '[data-testid="inventory-channel-and-stock__text__offline-channel-allocation"]';
     this.tokopedia_channel_allocation = '[data-testid="inventory-channel-and-stock__text__tokopedia-channel-allocation"]';
+    this.melaka_market_channel_allocation = '[data-testid="inventory-channel-and-stock__text__melaka-market-channel-allocation"]';
     this.shopee_channel_allocation = '[data-testid="inventory-channel-and-stock__text__shopee-channel-allocation"]';
     this.tiktok_channel_allocation = '[data-testid="inventory-channel-and-stock__text__tiktok-channel-allocation"]';
     this.offline_channel_priority = '[data-testid="inventory-channel-and-stock__button__offline-channel-priority"]';
     this.tokopedia_channel_priority = '[data-testid="inventory-channel-and-stock__button__tokopedia-channel-priority"]';
+    this.melaka_market_channel_priority = '[data-testid="inventory-channel-and-stock__button__melaka-market-channel-priority"]';
     this.shopee_channel_priority = '[data-testid="inventory-channel-and-stock__button__shopee-channel-priority"]';
     this.tiktok_channel_priority = '[data-testid="inventory-channel-and-stock__button__tiktok-channel-priority"]';
     // cancel and save button
@@ -336,6 +338,51 @@ async validatePriorityChangeShopee(){
     await this.page.click(this.tokopedia_channel_priority);
     await expect(this.page.locator(this.tokopedia_channel_priority)).toHaveAttribute('aria-checked', 'false');
     await this.channelAndAllocationClickSave();
+}
+
+async changePriorityFromNoneToMelakaMarket(){
+    await this.page.locator(this.melaka_market_channel_priority).first().waitFor();
+    await expect(this.page.locator(this.melaka_market_channel_priority)).toHaveAttribute('aria-checked', 'false');
+    await this.page.click(this.melaka_market_channel_priority);
+    await expect(this.page.locator(this.melaka_market_channel_priority)).toHaveAttribute('aria-checked', 'true');
+    await this.channelAndAllocationClickSave();
+}
+
+async validatePriorityChangeMelakaMarket(){
+    await this.page.locator(this.melaka_market_channel_priority).first().waitFor();
+    await expect(this.page.locator(this.melaka_market_channel_priority)).toHaveAttribute('aria-checked', 'true');
+    await this.page.click(this.melaka_market_channel_priority);
+    await expect(this.page.locator(this.melaka_market_channel_priority)).toHaveAttribute('aria-checked', 'false');
+    await this.channelAndAllocationClickSave();
+}
+
+async validateChangeMelakaMarketStockAllocation(stock_allocation){
+    await this.validateInitialStateStock(stock_allocation);
+    await this.changeTokopediaAllocation(stock_allocation);
+    await this.channelAndAllocationClickSave();
+}
+
+async changeMelakaMarketAllocation(stock_allocation){
+    await this.page.locator(this.melaka_market_channel_allocation).first().waitFor();
+    await this.page.fill(this.melaka_market_channel_allocation, await stock_allocation.melaka_market_stock);
+    await this.page.fill(this.offline_channel_allocation, await stock_allocation.initial_stock);
+}
+
+async validateMelakaMarketAllocationAndChangesItBack(stock_allocation){
+    await this.validateMelakaMarketAllocationChanges(stock_allocation);
+    await this.changeMelakaChannelAllocationToInitialState(stock_allocation);
+    await this.channelAndAllocationClickSave();
+}
+
+async validateMelakaMarketAllocationChanges(stock_allocation){
+    await this.page.locator(this.melaka_market_channel_allocation).first().waitFor();
+    await expect(this.page.locator(this.melaka_market_channel_allocation)).toHaveValue(await stock_allocation.melaka_market_stock);
+}
+
+async changeMelakaChannelAllocationToInitialState(stock_allocation){
+    await this.page.locator(this.offline_channel_allocation).first().waitFor();
+    await this.page.fill(this.melaka_market_channel_allocation, await stock_allocation.initial_stock);
+    await this.page.keyboard.press('Tab');
 }
 
 }

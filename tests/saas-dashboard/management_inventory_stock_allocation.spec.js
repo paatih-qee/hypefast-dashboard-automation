@@ -240,7 +240,7 @@ test('Verified User save Shopee as channel priority and change it back( tags: @m
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
@@ -251,4 +251,53 @@ test('Verified User save Shopee as channel priority and change it back( tags: @m
     // validate channel priority is tokped
     await managementInventoryProductListPage.productListClickChannelAndStock();
     await managementInventoryChannelAndStockAllocationPage.validatePriorityChangeShopee();
+});
+
+test('Verified User save Melaka market as channel priority and change it back( tags: @reseller-platform-r1)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
+    
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to setting page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // User change priority channel to tokopedia
+    await managementInventoryChannelAndStockAllocationPage.changePriorityFromNoneToMelakaMarket();
+    // validate channel priority is tokped
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    await managementInventoryChannelAndStockAllocationPage.validatePriorityChangeMelakaMarket();
+});
+
+test('Verified User change and save Melaka market channel allocation( tags: @reseller-platform-r1)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const stock_allocation = {offline_stock:'90%', melaka_market_stock:'90%',initial_stock:'100%'}
+
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to setting page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // User validate change channel allocation stock
+    await managementInventoryChannelAndStockAllocationPage.validateChangeMelakaMarketStockAllocation(stock_allocation);
+    // validate snack bar success in product list page
+    await managementInventoryProductListPage.stockAllocationChanngeSuccess();
+    // access to setting page
+    await managementInventoryProductListPage.productListClickChannelAndStock();
+    // validate stock changes and change it back to initial state 
+    await managementInventoryChannelAndStockAllocationPage.validateMelakaMarketAllocationAndChangesItBack(stock_allocation);
+    // validate snack bar success in product list page
+    await managementInventoryProductListPage.stockAllocationChanngeSuccess();
 });
