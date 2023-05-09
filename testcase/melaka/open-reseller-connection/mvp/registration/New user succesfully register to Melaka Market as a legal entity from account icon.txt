@@ -4,7 +4,8 @@ New user succesfully register to Melaka Market as a legal entity from account
         GIVEN candidate user goes to melaka market account
         AND redirected to Melaka Omnichannel login page
         WHEN click "Daftar sekarang ke Melaka Market" text link
-        THEN melaka market registration page
+        THEN redirected to melaka market registration page
+        AND "Daftar Sekarang" button is disabled
         WHEN candidate user fill "Nama" field
         AND candidate user fill "Email" field
         AND candidate user fill "Tanggal Lahir" field
@@ -28,6 +29,7 @@ New user succesfully register to Melaka Market as a legal entity from account
         AND candidate user check disclaimer statement
         AND candidate user check tnc statement
         AND click "Daftar Sekarang" button
+        AND "Daftar Sekarang" button is enabled
         THEN candidate user should succesfully registered
         AND see success icon/image
         AND see "Registrasi Melaka Market berhasil" text title

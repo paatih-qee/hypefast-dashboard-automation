@@ -1,1 +1,26 @@
 Validate form registration error message when register with invalid format
+
+    Scenario:
+        GIVEN candidate user goes to melaka market account
+        AND redirected to Melaka Omnichannel login page
+        WHEN click "Daftar sekarang ke Melaka Market" text link
+        THEN melaka market registration page
+        AND "Daftar Sekarang" button is disabled
+        WHEN candidate user fill "Nama" field less than 3 character
+        THEN candidate user will see message error below "Nama" field as "Wajib diisi, min. 3 karakter."
+        WHEN candidate user fill "Email" field with invalid email format
+        THEN candidate user will see message error below "Email" field as "Wajib diisi dengan format yang benar."
+        WHEN candidate user not fill "Tanggal Lahir" field
+        THEN candidate user will see message error below "Tanggal Lahir" field as "Wajib diisi."
+        WHEN candidate user fill "Kata Sandi" field with invalid format
+        THEN candidate user will see message error below "Kata Sandi" field as "Min. 6 karakter, harus kombinasi dari huruf dan angka."
+        AND candidate user fill "Kata Sandi" field with valid format
+        WHEN candidate user fill "Konfirmasi Kata Sandi" field with different value with "Kata Sandi" field
+        THEN candidate user will see message error below "Konfirmasi Kata Sandi" field as ""
+        AND candidate user choose "Peseorangan" radio button
+        WHEN candidate user fill "Nama Sesuai KTP" field less than 3 character
+        THEN candidate user will see message error below "Nama Sesuai KTP" field as "Wajib diisi, min. 3 karakter."
+        WHEN candidate user fill "Nomor KTP" field with invalid format
+        THEN candidate user will see message error below "Nomor KTP" field as "Wajib diisi dengan 16 nomor KTP yang berlaku."
+        WHEN candidate user not fill "Alamat Sesuai KTP" field
+        THEN candidate user will see message error below "Alamat Sesuai KTP" field as "Wajib diisi."

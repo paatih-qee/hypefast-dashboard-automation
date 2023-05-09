@@ -1,1 +1,11 @@
 Unregistered User checkout on Melaka Market when not logged-in in Melaka Omnichannel(SAAS)
+
+    Scenario:
+        GIVEN User still Unregistered Melaka Market account
+        AND User is already logged-in to Melaka Omnichannel account
+        WHEN User checkout on Melaka Market
+        AND click "Login/Register" button
+        AND redirected to Melaka Omnichannel login page
+        THEN required to logged-in
+        WHEN click "Daftar sekarang ke Melaka Market" text link
+        THEN melaka market registration page
