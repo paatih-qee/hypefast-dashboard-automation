@@ -529,7 +529,7 @@ async validateBulkUpdateError(stock,product1){
     await this.page.fill(this.keyword_search_field, await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(1000);
-    await this.page.click(this.product_list_select_product);
+    //await this.page.click(this.product_list_select_product);
     //await this.page.locator(this.popup_bulk_update_title).first().waitFor(); // defect saas-3601
     await this.page.fill(this.keyword_search_field,''); // defect from saas-194 , button bul not visible after search
     await this.page.keyboard.press('Enter');

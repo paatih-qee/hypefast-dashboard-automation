@@ -25,7 +25,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 });
 
-test('Verified user validate add product form - wrong input // Defect SAAS-4450 , SAAS-4443 , SAAS-4444 (tags:@sku-done @melaka-basic-sku @basic-sku-non-create @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified user validate add product form - wrong input // Defect SAAS-4450 , SAAS-4443 , SAAS-4444 (tags: @sku-done @melaka-basic-sku @basic-sku-non-create @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const add_product = {name:'', description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
 
@@ -64,7 +64,7 @@ test('Verified user validate add product with variant form - wrong input(tags: @
     await managementInventoryAddMelakaProductPage.validateVariantWrongInput(product,variant);
 });
 
-test('Verified user validate add product and move to another page // Defect SAAS-4447 (tags:@sku-done @melaka-basic-sku @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified user validate add product and move to another page // Defect SAAS-4447 (tags: @sku-done @melaka-basic-sku @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const add_product = {name:'valid product test', description:'valid description for product testing', price:'500', stock:'10', weight:'200', product_sku:''}
 

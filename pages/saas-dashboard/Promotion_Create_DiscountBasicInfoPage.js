@@ -47,6 +47,7 @@ async validateOnlineShopSelection(){
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.shopee_checklist);
     await this.page.click(this.tokopedia_checklist);
+    await this.page.click(this.shopee_checklist);
     await this.page.click(this.toko_online_dropdown);
     await expect(this.page.locator(this.toko_online_dropdown)).toContainText('2 toko online terpilih');
     await this.page.click(this.toko_online_dropdown);

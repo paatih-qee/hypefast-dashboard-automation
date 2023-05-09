@@ -65,7 +65,7 @@ constructor(page) {
     this.product_list_modal_price = '[data-testid="inventory-stock-in-product-list__field__cost-price"]';
     this.product_list_total_stock_in = '[data-testid="inventory-stock-in-product-list__field__total-stock-in"]';
     this.product_list_total_modal_price = '[data-testid="inventory-stock-in-product-list__field__total-cost-price"]';
-    this.product_list_remove_icon = '[data-testid="inventory-stock-in-product-list__icon__remove"]';
+    this.product_list_remove_icon = '[data-testid="inventory-stock-in-product-list__icon__remove"]:visible';
     this.product_list_available_variant = '[data-testid="inventory-stock-in-product-list__text__available-variant"]';
     // product list variant level
     this.product_list_variant_name = '[data-testid="inventory-stock-in-product-list__text__variant-name"]';
