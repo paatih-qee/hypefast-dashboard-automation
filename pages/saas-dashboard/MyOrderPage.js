@@ -213,6 +213,7 @@ constructor(page) {
     this.my_order_detail_popup_voucher_amount = '[data-testid="my-order-detail-popup__text__voucher-amount"]';
     this.my_order_detail_popup_buyer_notes_value = '[data-testid*="order-detail-popup__text__buyer-notes__value"]';
     this.my_order_detail_popup_close_button = '[data-testid="my-order-detail-popup__close-button"]';
+    this.my_order_detail_popup_seller_center_button = '[data-testid="my-order-detail-popup__seller-center-button"]';
     this.my_order_detail_history_waiting_payment = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Pembayaran"]';
     this.my_order_detail_history_paid = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Sudah Dibayar"]';
     this.my_order_detail_history_waiting_awb = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Nomor Resi"]';
@@ -347,12 +348,21 @@ async verifyOrderListOnlyParticularStatus(...status) {
     }
 }
 
-async verifyOrderListCheckbox(checkbox_availability) {
-    if (checkbox_availability) {
+async verifyOrderListCheckbox(checkbox_available) {
+    if (checkbox_available) {
         await expect(this.page.locator(this.order_list_checkbox)).toBeVisible();
         await expect(this.page.locator(this.order_list_checkbox)).toBeEnabled();
     } else {
         await expect(this.page.locator(this.order_list_checkbox)).not.toBeVisible();
+    }
+}
+
+async verifyLihatSellerCenter(button_available){
+    if (button_available) {
+        await expect(this.page.locator(this.my_order_detail_popup_seller_center_button)).toBeVisible();
+        await expect(this.page.locator(this.my_order_detail_popup_seller_center_button)).toBeEnabled();
+    } else {
+        await expect(this.page.locator(this.my_order_detail_popup_seller_center_button)).not.toBeVisible();
     }
 }
 
@@ -659,6 +669,10 @@ async validateCancelOptionPopupAndCancelOrderIsDisable(order_id) {
 async validateResellerCancelOptionPopup() {
     await this.page.click(this.cancel_button);
 
+    // Verify default state Kembali and Batalkan Order button
+    await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_cancel_order_button)).toBeDisabled();
+
     // Verify pembeli mengajukan pembatalan
     await this.page.click(this.popup_cancel_request_from_buyer_radio_button);
     // Verify cancel and save button are enabled
@@ -667,7 +681,7 @@ async validateResellerCancelOptionPopup() {
 
     // Verify stok habis
     await this.page.click(this.popup_cancel_empty_stock_radio_button);
-    // Verify cancel button is enabled and save button is disabled
+    // Verify cancel and save button are still disabled
     await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_cancel_order_button)).toBeDisabled();
 
@@ -678,7 +692,7 @@ async validateResellerCancelOptionPopup() {
     await expect(this.page.locator(this.popup_cancel_order_button)).toBeEnabled();
 
     // Validate pop up cancel page is disappeared and back to order list
-    await this.page.locator(this.popup_cancel_back_button);
+    await this.page.click(this.popup_cancel_back_button);
     await expect(this.page.locator(this.popup_cancel_request_from_buyer_radio_button)).not.toBeVisible();
     await expect(this.page.locator(this.popup_cancel_empty_stock_radio_button)).not.toBeVisible();
 }

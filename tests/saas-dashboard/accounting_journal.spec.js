@@ -107,10 +107,16 @@ test('Validate accounting journal summaries details when no ops expense ( tags: 
     await homePage.goToAccountingJournalMenu();
     await journalPage.confirmDisclaimerIfExist();
     await journalPage.validatePeriodValue();
-    await journalPage.filterPeriodByMonth(period1);
-    await journalPage.validatePeriodValue(period1);
-    await journalPage.filterPeriodByMonth(period)
+
+    // await journalPage.filterPeriodByMonth(period1);
+    // await journalPage.validatePeriodValue(period1);
+    // await journalPage.filterPeriodByMonth(period)
+    // await journalPage.validatePeriodValue(period);
+
+    // SAAS-2623
+    await journalPage.filterPeriodByWeek(period1);
     await journalPage.validatePeriodValue(period);
+
     await journalPage.validateSummaryTableIsProfit(total_income,total_expense,profit);
     // Check details summaries Release #2
     await journalPage.clickDetailsSummary();
