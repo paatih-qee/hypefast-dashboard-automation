@@ -8,9 +8,9 @@ constructor(page){
     this.sku_mapping_subtitle = '[data-testid="inventory-sku-mapping__text__subtitle"]';
     this.stock_in_button = '[data-testid="inventory-sku-mapping__button_stock-in"]';
     this.keyword_search_field = '[data-testid="inventory-sku-mapping__field__keyword-search"]';
-    this.data_per_page_filter = '[data-testid="inventory-sku-mapping__dropdown__data-per-page-filter"]';
-    this.data_per_page_10 = '[data-testid="inventory-sku-mapping__dropdown__data-per-page-10"]';
-    this.data_per_page_20 = '[data-testid="inventory-sku-mapping__dropdown__data-per-page-20"]';
+    this.data_per_page_filter = '[data-testid="inventory-sku-mapping____dropdown__data-per-page-filter"]';
+    this.data_per_page_10 = '[data-testid="inventory-sku-mapping____dropdown__data-per-page-filter"]>option[value="10"]';
+    this.data_per_page_20 = '[data-testid="inventory-sku-mapping____dropdown__data-per-page-filter"]>option[value="20"]';
     // pagination
     this.product_list_previous_page = '[data-testid="inventory-sku-mapping__icon__previous-page]';
     this.product_list_next_page = '[data-testid="inventory-sku-mapping__icon__next-page]';
@@ -264,12 +264,14 @@ async validateShowProductPerPage(){
     // default showing 10
     await expect(this.page.locator(this.product_list_melaka_name+">> nth=9")).toBeVisible();
     await expect(this.page.locator(this.product_list_melaka_name+">> nth=10")).not.toBeVisible();
-    // change to showing 20
-    await this.page.click(this.data_per_page_filter);
-    await this.page.click(this.data_per_page_20);
+    await this.page.locator(this.data_per_page_filter).selectOption('20');
     await this.page.waitForTimeout(1000);
     await expect(this.page.locator(this.product_list_melaka_name+">> nth=19")).toBeVisible();
     await expect(this.page.locator(this.product_list_melaka_name+">> nth=20")).not.toBeVisible();
+    await this.page.locator(this.data_per_page_filter).selectOption('50');
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.product_list_melaka_name+">> nth=49")).toBeVisible();
+    await expect(this.page.locator(this.product_list_melaka_name+">> nth=50")).not.toBeVisible();
 }
 
 }

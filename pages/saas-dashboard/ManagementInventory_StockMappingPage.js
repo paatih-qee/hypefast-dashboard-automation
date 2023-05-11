@@ -386,13 +386,13 @@ async searchAndValidateProductBeforeChecklist(stock,product1){
     await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
     product1.product_sku = await this.page.textContent(this.product_list_product_sku);
     stock.melaka = await this.page.textContent(this.product_list_available_stock);
-    stock.offline = await this.page.textContent(this.product_list_offline_channel_stock);
-    stock.tokopedia = await this.page.textContent(this.product_list_tokopedia_channel_stock);
-    stock.shopee = await this.page.textContent(this.product_list_shopee_channel_stock);
+    stock.offline = await this.page.inputValue(this.product_list_offline_channel_stock);
+    stock.tokopedia = await this.page.inputValue(this.product_list_tokopedia_channel_stock);
+    stock.shopee = await this.page.inputValue(this.product_list_shopee_channel_stock);
     await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product1.product_sku);
-    await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveText(await stock.offline);
-    await expect(this.page.locator(this.product_list_tokopedia_channel_stock)).toHaveText(await stock.tokopedia);
-    await expect(this.page.locator(this.product_list_shopee_channel_stock)).toHaveText(await stock.shopee);
+    await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await stock.offline);
+    await expect(this.page.locator(this.product_list_tokopedia_channel_stock)).toHaveValue(await stock.tokopedia);
+    await expect(this.page.locator(this.product_list_shopee_channel_stock)).toHaveValue(await stock.shopee);
     await this.page.fill(this.keyword_search_field,'');
     await this.page.keyboard.press('Enter');
 }
@@ -401,13 +401,13 @@ async searchAndValidateProductAfterChecklist(stock,product1){
     await this.page.fill(this.keyword_search_field,await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.locator(this.product_list_product_name).first().waitFor();
-    await this.page.click(this.product_list_select_product);
+    // await this.page.click(this.product_list_select_product); remove code search single product will be automatically selected
     await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
     await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product1.product_sku);
     await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await stock.offline);
     await expect(this.page.locator(this.product_list_tokopedia_channel_stock)).toHaveValue(await stock.tokopedia);
     await expect(this.page.locator(this.product_list_shopee_channel_stock)).toHaveValue(await stock.shopee);
-    await this.page.click(this.product_list_select_product);
+    // await this.page.click(this.product_list_select_product);
     await this.page.fill(this.keyword_search_field,'');
     await this.page.keyboard.press('Enter');
 }
@@ -498,11 +498,7 @@ async validateProductMappingProductWithStockProblem(product1, product2){
     await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.product_list_available_stock_error)).toBeVisible();
     await expect(this.page.locator(this.product_list_available_stock_error)).toHaveText('Stok bermasalah');
-     await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveText('12');
-    await this.page.click(this.product_list_select_product);
-    await expect(this.page.locator(this.product_list_select_product)).toHaveAttribute('aria-checked', 'true'); // Defect SAAS-3572
     await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue('12');
-    await this.page.click(this.product_list_select_product);
     await this.page.fill(this.keyword_search_field,'');
     await this.page.keyboard.press('Enter');
     // search product with variant 

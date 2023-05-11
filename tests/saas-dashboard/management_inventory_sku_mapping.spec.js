@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventorySkuMappingPage = saasDashboard.getManagementInventorySkuMappingPage();
 });
 
-test('Verified user access to SKU mapping page // Defect SAAS-4554(tags:@done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified user access to SKU mapping page (tags: @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product = {name:'251001 shopee product', product_sku:'SPT2501', }
 
@@ -83,7 +83,7 @@ test('Verified user validate sku mapping page using product only in melaka and o
     // await managementInventorySkuMappingPage.validateAddShopee(product);  // not implemented yet waiting story upload to channel
 });
 
-test('Verified user validate sku mapping page using product only in tokopedia(tags:@sku-flacky @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified user validate sku mapping page using product only in tokopedia(tags: @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product = {name:'Auto tokped ended 01', product_sku:'ATE01', }
 

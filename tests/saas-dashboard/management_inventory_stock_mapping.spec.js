@@ -297,7 +297,7 @@ test('Verified User upload stock mapping using stock more than melaka value usin
     await managementInventoryStockMapping.validateBulkUpdateError(stock, product1);
 });
 
-test('Verified User gets the problematic stock // defect saas-5112 ( tags: @done-adjust @melaka-product-list @basic-stock-smoke-serial @melaka-regression-basic-stock-serial)', async ({page})=>
+test('Verified User gets the problematic stock( tags: @done-adjust @melaka-product-list @basic-stock-smoke-serial @melaka-regression-basic-stock-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto problematic product 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = { product_name:'Auto shopee  stock variant 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -339,7 +339,7 @@ test('Verified User access stock in from problematic stock banner ( tags: @done-
     await managementInventoryStockInPage.validateStockInProblematicStock(product1,product2);
 });
 
-test('Verified User validate only selected product that can be edited in stock mapping // defect SAAS-5112 ( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User validate only selected product that can be edited in stock mapping( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const stock ={ offline:'2', tokopedia:'2', shopee:'2', melaka:'' }
