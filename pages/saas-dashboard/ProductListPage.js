@@ -17,6 +17,7 @@ class ProductListPage {
     this.toko_online_shopee_dropdown_list = '[data-testid="product-list__dropdownlist__shopee-online-shop"]';
     this.toko_online_tokopedia_dropdown_list = '[data-testid="product-list__dropdownlist__tokopedia-online-shop"]';
     this.toko_online_tiktok_dropdown_list = '[data-testid="product-list__dropdownlist__tiktok-online-shop"]';
+    this.toko_online_melaka_market_dropdown_list = '[data-testid="product-list__dropdownlist__melaka_market-online-shop"]';
     this.jumlah_stok_minimal_field = '[data-testid="create-discount-basic-info__field__minimum-stock"]';
     this.jumlah_stok_minimal_field_error_text = '[data-testid="create-discount-basic-info__field__minimum-stock__error"]';
     this.jumlah_stok_maksimal_field = '[data-testid="create-discount-basic-info__field__maximal-stock"]';
@@ -280,10 +281,14 @@ async filterByMarketplace(marketplace){
     await this.page.click(this.terapkan_button);
 }
 
+// TO-DO : Need to refactor this method to be more scalable
 async filterByMultipleMarketplace(marketplace) {
     // Select marketplaces filter
     await this.page.click(this.toko_online_dropdown);
     await this.page.click(this.toko_online_semua_dropdown_list);
+
+    // Need to click (which means to unselect) Melaka Market first
+    await this.page.click(this.toko_online_melaka_market_dropdown_list);
 
     switch (marketplace.toLowerCase()) {
         case 'shopee & tokopedia':
@@ -293,7 +298,6 @@ async filterByMultipleMarketplace(marketplace) {
             await this.page.click(this.toko_online_tokopedia_dropdown_list);
             break;
         case 'tokopedia & tiktok':
-            await this.page.click(this.toko_online_tokopedia_dropdown_list);
             await this.page.click(this.toko_online_shopee_dropdown_list);
             break;
         default:
