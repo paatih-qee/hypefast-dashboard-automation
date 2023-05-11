@@ -816,6 +816,20 @@ test('Validate default selecting after click my Order menu is in all tab ( tags:
     await myOrderPage.validateDefaultTab();
 });
 
+test('Defect SAAS-5223 - Validate total order on all tab after click other tab ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Get total order on all tab
+    await myOrderPage.getTotalOrderInTheParticularTab();
+});
+
 test('Validate problematic order card ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
@@ -1375,7 +1389,7 @@ test.skip('Validate default sort pop up ( tags: @melaka-my-order @melaka-regress
     await myOrderPage.validateDefaultSortPopup();
 });
 
-test.skip('Validate sort order based on spesific sort option ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate sort order based on spesific sort option ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1386,27 +1400,37 @@ test.skip('Validate sort order based on spesific sort option ( tags: @melaka-my-
     await homePage.goToMyOrderMenu();
     // Choose sort order based on oldest order option
     await myOrderPage.chooseSortOrderBasedOnSpesificOption('Order Terlama');
+    // Click apply sort button
+    await myOrderPage.clickApplySortButton();
     // Validate active sort should older order in the order list page
     await myOrderPage.validateActiveSortInTheOrderList('Order Terlama');
     // Choose sort order based on newest order option
     await myOrderPage.chooseSortOrderBasedOnSpesificOption('Order Terbaru');
+    // Click apply sort button
+    await myOrderPage.clickApplySortButton();
     // Validate active sort should newest order in the order list page
     await myOrderPage.validateActiveSortInTheOrderList('Order Terbaru');
     // Choose sort order based on smallest total order option
     await myOrderPage.chooseSortOrderBasedOnSpesificOption('Total Bayar Terkecil');
+    // Click apply sort button
+    await myOrderPage.clickApplySortButton();
     // Validate active sort should smallest total order in the order list page
     await myOrderPage.validateActiveSortInTheOrderList('Total Bayar Terkecil');
     // Choose sort order based on biggest total order option
     await myOrderPage.chooseSortOrderBasedOnSpesificOption('Total Bayar Terbesar');
+    // Click apply sort button
+    await myOrderPage.clickApplySortButton();
     // Validate active sort should biggest total order in the order list page
     await myOrderPage.validateActiveSortInTheOrderList('Total Bayar Terbesar');
     // Choose sort order based on recomendation order option
     await myOrderPage.chooseSortOrderBasedOnSpesificOption('Rekomendasi');
+    // Click apply sort button
+    await myOrderPage.clickApplySortButton();
     // Validate active sort should recomendation order in the order list page
     await myOrderPage.validateActiveSortInTheOrderList('Rekomendasi');
 });
 
-test.skip('Validate cancel sort ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Defect SAAS-5212 - Validate cancel sort ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1419,6 +1443,48 @@ test.skip('Validate cancel sort ( tags: @melaka-my-order @melaka-regression-seri
     await myOrderPage.chooseSortOrderBasedOnSpesificOption('Order Terlama');
     // Validate active sort should recomendation after cancel sort
     await myOrderPage.validateActiveSortAfterCancel();
+});
+
+test('Defect SAAS-5218 - Validate sort order will be reset when move to other tab ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+
+    // SAAS-1485
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Choose sort order based on oldest order option
+    await myOrderPage.chooseSortOrderBasedOnSpesificOption('Order Terlama');
+    // Click apply sort button
+    await myOrderPage.clickApplySortButton();
+    // Validate active sort should older order in the order list page
+    await myOrderPage.validateActiveSortInTheOrderList('Order Terlama');
+    // Move to sent tab
+    await myOrderPage.selectSpesificTab('Dikirim');
+    // Validate selected sort default
+    await myOrderPage.validateActiveSortInTheOrderList('Rekomendasi')
+    // Validate active sort should reset to default recomendation sort option
+    await myOrderPage.validateSortOptionSelected('Rekomendasi');
+});
+
+test('Validate reset sort order to default ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+
+    // SAAS-1485
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Choose sort order based on oldest order option
+    await myOrderPage.chooseSortOrderBasedOnSpesificOption('Order Terlama');
+    // Click apply sort button
+    await myOrderPage.clickApplySortButton();
+    // Validate active sort should older order in the order list page
+    await myOrderPage.validateActiveSortInTheOrderList('Order Terlama');
+    // Reset sort order to default
+    await myOrderPage.resetSortOrderToDefault();
 });
 
 test.skip('Validate export data with total order data more than 5000 ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>

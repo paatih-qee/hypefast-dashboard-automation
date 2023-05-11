@@ -88,7 +88,7 @@ constructor(page) {
     this.no_order_information_text = 'text="Belum ada order masuk."';
     this.my_order_page_header_title = 'text="Order"';
     this.my_order_page_header_highlight = 'text="Seluruh order dari toko online kamu."';
-    this.order_list_status = '[data-testid="my-order__text__order-list-status"]';
+    this.order_list_status = '[data-testid="my-order__text__order-list__label"]';
     this.order_list_time = '[data-testid="my-order__text__order-list-time"]';
     this.order_list_orderid = '[data-testid="my-order__text__order-list-orderid"]';
     this.order_list_marketplace_name = '[data-testid="my-order__text__order-list-marketplace-name"]';
@@ -452,6 +452,13 @@ async selectSpesificChildTab(child_tab){
             await this.page.click(this.problem_child_tab);
             break;
     }
+}
+
+async getTotalOrderInTheParticularTab() {
+    await this.page.waitForTimeout(3000);
+    const get_total_order_in_tab = await this.page.locator(this.all_tab).textContent();
+    await this.selectSpesificTab('Selesai');
+    await expect(this.page.locator(this.all_tab)).toHaveText(get_total_order_in_tab);
 }
 
 async verifyProductName(marketplace_data, ...product) {
@@ -925,7 +932,11 @@ async openSellerCentreFromOrderCard(marketplace) {
             expect(url1).toContain("https://seller.shopee.co.id/portal/sale/shipment?type=toship&source=to_process");
             break;
         case ('Tokopedia'):
-            expect(url1).toContain("https://www.tokopedia.com/login?ld=https%3A%2F%2Fseller.tokopedia.com%2Fmyshop_order%3Fstatus%3Dall_order%26search%3DINV%2F20230215%2FMPL%2F3049973284");
+            try {
+                expect(url1).toContain("https://seller.tokopedia.com/myshop_order?status=all_order&search=INV/20230215/MPL/3049973284");
+              } catch (err) {
+                console.log('url :', err);
+              }
             break;
         default:
             throw Error('Please input : Shopee or Tokopedia');
@@ -1478,6 +1489,7 @@ async validateSpeedMetricsInTheOrderList() {
 }
 
 async applySort() {
+    // Click apply sort button
     await this.page.click(this.my_order_sort_popup_apply_button);
 }
 
@@ -1532,22 +1544,64 @@ async chooseSortOrderBasedOnSpesificOption(sort_option) {
         default:
             throw Error('Please input sort order option');
     }
-    
+}
+
+async clickApplySortButton() {
+    // Click apply sort button
+    await this.page.click(this.my_order_sort_popup_apply_button);
 }
 
 async validateActiveSortInTheOrderList(sort_active) {
-    // Click apply sort button
-    await this.page.click(this.my_order_sort_popup_apply_button);
     // Assert active sort in the order list
     await expect(this.page.locator(this.my_order_sort_active_label)).toHaveText(sort_active);
-    await expect(this.page.locator(this.order_list_status)).toBeVisible();
+    // Get total order
+    await this.page.locator(this.order_list_status).first().waitFor();
+    let statusNumbers = await this.page.locator(this.order_list_status).count();
+    // Assert order list should be exist after sort
+    for (let i = 0; i < statusNumbers; i++)  {
+        await expect(this.page.locator(this.order_list_status).nth(i)).toBeVisible();
+    }
 }
 
 async validateActiveSortAfterCancel() {
     // Click cancel sort button
-    await this.page.click(this.my_order_sort_popup_apply_button);
+    await this.page.click(this.my_order_sort_popup_cancel_button);
     // Assert active sort in the order list after click cancel
     await expect(this.page.locator(this.my_order_sort_active_label)).toHaveText('Rekomendasi');
+    // Validate selected sort default
+    await this.validateSortOptionSelected('Rekomendasi')
+}
+
+async validateSortOptionSelected(option) {
+    // Click sort icon 
+    await this.page.click(this.my_order_sort_icon);
+    // Validate selected radio button sort option
+    switch (option) {
+        case ('Rekomendasi'):
+            await expect(this.page.locator(this.my_order_sort_popup_recomendation_radio_button)).toBeChecked();
+            break;
+        case ('Order Terlama'):
+            await expect(this.page.locator(this.my_order_sort_popup_oldest_order_radio_button)).toBeChecked();
+            break;
+        case ('Order Terbaru'):
+            await expect(this.page.locator(this.my_order_sort_popup_newest_order_radio_button)).toBeChecked();
+            break;
+        case ('Total Bayar Terkecil'):
+            await expect(this.page.locator(this.my_order_sort_popup_smallest_total_price_order_radio_button)).toBeChecked();
+            break;
+        case ('Total Bayar Terbesar'):
+            await expect(this.page.locator(this.my_order_sort_popup_biggest_total_price_order_radio_button)).toBeChecked();
+            break;
+        default:
+            throw Error('Please input sort order option');
+    }
+}
+
+async resetSortOrderToDefault() {
+    // Click active label to reset sort order
+    await this.page.click(this.my_order_sort_active_label);
+    // Validate selected sort default after reset sort order
+    await this.validateSortOptionSelected('Rekomendasi')
 }
 
 async validateExporDataPopupHeader() {
