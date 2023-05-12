@@ -7,7 +7,15 @@ Reseller reduce stock Melaka for completed status
 Scenario :
 Given reseller open Shopify
 And reseller see related order is in completed status
-And reseller request retur and success
+
+When reseller request retur to admin Shopify
+And admin Shopify confirm to brand
+And brand approve the retur request
+Then admin Shopify start doing retur workflow from Shopify
+And admin Shopify retur related order from Shopify
+And related order status is on progress
+And admin Shopify continue do retur until closed
+And admin Shopify do refund step with restock option
 Then reseller see related stock of product in Shopify is reversed
 When verified brand login to Melaka
 And brand have connection to Shopify (Melaka Market)

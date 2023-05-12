@@ -1,9 +1,9 @@
-See the order history on the order detail for Melaka Market
+Validate order history and lihat seller center on the order detail for Melaka Market
 
 Precondition :
 Reseller order status until completed
 
-// SAAS-4495
+// SAAS-4495 // SAAS-5076
 Given reseller paid the order And the delivery service available for 1 type only dropoff shipping that available in Melaka Market
 When brand go to Melaka lAnding page
 And brand go to the login page
@@ -35,3 +35,4 @@ And brand see for history order "Order Selesai"
 And brand see for history order "Order Sampai"
 And brand see for history order "Sudah Dibayar"
 And brand see for history order "Menunggu Pembayaran" (if creating order from menunggu pembayaran)
+And brand shouldn't see lihat seller center button for all order status

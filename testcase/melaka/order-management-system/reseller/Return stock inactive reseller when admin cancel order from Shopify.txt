@@ -1,0 +1,28 @@
+Return stock inactive reseller when brand cancel order from Shopify
+
+Precondition :
+Reseller reduce stock Melaka for paid payment status
+
+// SAAS-4334
+Scenario :
+Given reseller open Shopify
+And reseller see related order is still in paid payment status
+Then reseller see related stock of product in Shopify is reduced
+When brand request to admin Shopify to cancel related order
+And admin Shopify approve brand request
+And admin Shopify cancel related order from Shopify
+And admin Shopify select restock option when cancelling
+Then related stock product of order is reversed on Shopify site
+When verified brand login to Melaka
+And brand have connection to Shopify (Melaka Market)
+And there is webhook from Shopify to Melaka
+And brand open Order Saya Menu
+Then brand see related order status changed to be Batal - Dibatalkan
+And brand open Manajemen Inventori menu
+And brand open Daftar Produk menu
+And brand open Channel dan Alokasi Stok
+And brand open Lihat Pemetaan Stok
+Then brand see stock of Melaka Stok Tersedia is not change
+And brand see stock of Melaka Market is reversed
+When reseller open Shopify
+Then reseller see related stock of product in Shopify is reversed
