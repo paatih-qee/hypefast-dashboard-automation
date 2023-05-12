@@ -5,7 +5,6 @@ class RegisterMelakaMarketPage {
 constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
-    this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     // register form
     this.register_image = '[data-testid="register-mm__image"]';
     this.register_title_text = '[data-testid="register-mm__text__title"]';
@@ -81,6 +80,78 @@ constructor(page) {
     this.register_success_popup__title = '[data-testid="register-mm-success__text__title"]';
     this.register_success_popup__description = '[data-testid="register-mm-success__text__description"]';
     this.register_success_popup__back_to_mm_button = '[data-testid="register-mm-success__button__back-to-mm"]';
+}
+
+async fillFormRegistrationWithValidDataAsIndividual(){
+
+}
+
+async fillFormRegistrationWithValidDataAsLegalEntity(){
+
+}
+
+async validateSuccessfullyRegistered(){
+
+}
+
+async validateEmailConfirmationPage(){
+
+}
+
+async clickRegisterWithSameEmail(){
+
+}
+
+async validateRegistereFormUsingSameEmail(){
+
+}
+
+async clickRegisterWithDifferentEmail(){
+
+}
+
+async validateRegistereFormUsingDifferentEmail(){
+
+}
+
+async validateRedirectedToLoginPage(){
+
+}
+
+async validateRedirectedToRegisterPage(){
+
+}
+
+async validateFormRegistrationWithExistingNIK(){
+
+}
+
+async validateFormRegistrationWithExistingNIB(){
+
+}
+
+async uploadKTPPhotoWithInvalidFormat(){
+
+}
+
+async uploadNIBPhotoWithInvalidFormat(){
+
+}
+
+async validateRegisterMelakaMarketFormWithInvalidInput(){
+
+}
+
+async openKetentuanPenggunaLink(){
+    await this.page.click(this.register_terms_text_link);
+    await this.page.waitForTimeout(3000);
+    await expect(this.page).toHaveURL(/.*\/url/);
+}
+
+async openKebijakanPrivasiLink(){
+    await this.page.click(this.register_policy_text_link);
+    await this.page.waitForTimeout(3000);
+    await expect(this.page).toHaveURL(/.*\/url/);
 }
 
 }

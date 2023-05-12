@@ -36,6 +36,8 @@ const {AccountingJournalPage} = require('./AccountingJournalPage');
 const {ManagementInventoryAddMelakaProductPage} = require('./ManagementInventory_AddMelakaProductPage');
 const {ManagementInventorySkuMappingPage} = require('./ManagementInventory_SkuMappingPage');
 const { ManagementInventoryStockMovementDetailsPage } = require('./ManagementInventory_StockMovementDetailsPage');
+const {RegisterMelakaMarketPage} = require('./RegisterMelakaMarketPage');
+const {MelakaMarketPage} = require('./MelakaMarketPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -78,6 +80,8 @@ constructor(page) {
     this.ManagementInventoryAddMelakaProductPage = new ManagementInventoryAddMelakaProductPage(this.page);
     this.ManagementInventorySkuMappingPage = new ManagementInventorySkuMappingPage(this.page);
     this.managementInventoryStockMovementDetailsPage = new ManagementInventoryStockMovementDetailsPage(this.page);
+    this.registerMelakaMarketPage = new RegisterMelakaMarketPage(this.page);
+    this.melakaMarketPage = new MelakaMarketPage(this.page);
 }
 
 getLandingPage(){
@@ -229,6 +233,14 @@ getManagementInventorySkuMappingPage(){
 
 getManagementInventoryStockMovementDetailsPage(){
     return this.managementInventoryStockMovementDetailsPage;
+}
+
+getRegisterMelakaMarketPage(){
+    return this.registerMelakaMarketPage;
+}
+
+getMelakaMarketPage(){
+    return this.melakaMarketPage;
 }
 
 }
