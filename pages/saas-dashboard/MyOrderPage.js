@@ -109,6 +109,10 @@ constructor(page) {
     this.order_list_product_order_price_tooltip_info = '[data-testid="my-order__text__order-list-order-price__tooltip__message"]'
     this.order_list_atur_pengiriman_button = '[data-testid="my-order__secondary-action-button"]';
     this.order_list_checkbox = '[data-testid="my-order__text__order-list__checkbox"]';
+    this.order_list_awb_tracking_label = '[data-testid="my-order__text__delivery-provider__label"]';
+    this.order_list_awb_value = '[data-testid="my-order__text__delivery-provider-awb"]';
+    this.order_list_tracking_value = '[data-testid="my-order__text__delivery-provider-tracking-url"]';
+    this.order_list_awb_copy_button = '[data-testid="my-order-myorder__copy-awb-button"]';
     this.cancel_button = '[data-testid="my-order__negative-action-button"]';
     this.set_delivery_button = '[data-testid="my-order__button__set-delivery"]';
     this.open_seller_centre_button = '[data-testid="my-order__tertiary-action-button"]';
@@ -215,14 +219,29 @@ constructor(page) {
     this.my_order_detail_popup_close_button = '[data-testid="my-order-detail-popup__close-button"]';
     this.my_order_detail_popup_seller_center_button = '[data-testid="my-order-detail-popup__seller-center-button"]';
     this.my_order_detail_history_waiting_payment = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Pembayaran"]';
+    this.my_order_detail_history_waiting_payment_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Order dibuat dan sedang menunggu pembayaran."]';
     this.my_order_detail_history_paid = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Sudah Dibayar"]';
+    this.my_order_detail_history_paid_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Order lunas dan siap diproses."]';
     this.my_order_detail_history_waiting_awb = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Nomor Resi"]';
+    this.my_order_detail_history_waiting_awb_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Order telah diproses dan menunggu nomor resi."]';
     this.my_order_detail_history_waiting_shipping = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Dikirim"]';
+    this.my_order_detail_history_waiting_shipping_note = '' // will be added later
     this.my_order_detail_history_shipping = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Dikirim"]';
+    this.my_order_detail_history_shipping_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Order telah diterima oleh pelanggan dan menunggu konfirmasi."]';
     this.my_order_detail_history_arrived = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Sampai"]';
+    this.my_order_detail_history_arrived_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Order telah diterima oleh pelanggan dan menunggu konfirmasi."]';
     this.my_order_detail_history_completed = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Selesai"]';
+    this.my_order_detail_history_completed_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Pelanggan telah mengkonfirmasi order, selamat!"]';
     this.my_order_detail_history_cancelled = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Batal"]';
-    this.my_order_detail_history_return = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Diretur"]';
+    this.my_order_detail_history_cancelled_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Ada pembatalan order nih. Silakan cek ya!"]';
+    this.my_order_detail_history_problem = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Bermasalah"]';
+    this.my_order_detail_history_problem_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Aduh, ada masalah dari orderan kamu. Harap hubungi admin."]';
+    this.my_order_detail_history_return = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Telah Diretur"]';
+    this.my_order_detail_history_return_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Ada order yang diretur. Silakan cek ya!"]';
+    this.order_detail_awb_tracking_label = '[data-testid="my-order-detail-popup__text__delivery-provider__label"]';
+    this.order_detail_awb_value = '[data-testid="my-order-detail-popup__text__delivery-provider-awb"]';
+    this.order_detail_tracking_value = '[data-testid="my-order-detail-popup__text__delivery-provider-tracking-url"]';
+    this.order_detail_awb_copy_button = '[data-testid="my-order-detail-popup-myorder__copy-awb-button"]';
     this.my_order_packaging_speed_logo = '[data-testid="my-order__logo__packaging-speed"]';
     this.my_order_packaging_speed_title_text = '[data-testid="my-order__text__packaging-speed-title"]';
     this.my_order_packaging_speed_time_text = '[data-testid="my-order__text__packaging-speed-time"]';
@@ -406,30 +425,43 @@ async validateSpecificOrderHistory(order_history){
     switch (order_history) {
         case 'Menunggu Pembayaran':
             await expect(this.page.locator(this.my_order_detail_history_waiting_payment)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_payment_note)).toBeVisible();
             break;
         case 'Sudah Dibayar':
             await expect(this.page.locator(this.my_order_detail_history_paid)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_paid_note)).toBeVisible();
             break;
         case 'Menunggu Nomor Resi':
             await expect(this.page.locator(this.my_order_detail_history_waiting_awb)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_awb_note)).toBeVisible();
             break;
         case 'Menunggu Dikirim':
             await expect(this.page.locator(this.my_order_detail_history_waiting_shipping)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping_note)).toBeVisible();
             break;
         case 'Dikirim':
             await expect(this.page.locator(this.my_order_detail_history_shipping)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_shipping_note)).toBeVisible();
             break;
         case 'Order Sampai':
             await expect(this.page.locator(this.my_order_detail_history_arrived)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_arrived_note)).toBeVisible();
             break;
         case 'Order Selesai':
             await expect(this.page.locator(this.my_order_detail_history_completed)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_completed_note)).toBeVisible();
             break;
         case 'Batal':
             await expect(this.page.locator(this.my_order_detail_history_cancelled)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_cancelled_note)).toBeVisible();
             break;
-        case 'Order Diretur':
+        case 'Order Bermasalah':
+            await expect(this.page.locator(this.my_order_detail_history_problem)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_problem_note)).toBeVisible();
+            break;
+        case 'Order Telah Diretur':
             await expect(this.page.locator(this.my_order_detail_history_return)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_return_note)).toBeVisible();
             break;
     }
 }
@@ -470,6 +502,20 @@ async verifyProductName(marketplace_data, ...product) {
         let index = product_names.indexOf(await product[i].name);
         await expect(this.page.locator(this.order_list_product_name).nth(index)).toHaveText(await product[i].name);
     }
+}
+
+async verifyListResellerAwbAndTracking(delivery) {
+    await expect(this.page.locator(this.order_list_awb_tracking_label)).toHaveText('No. Resi dan Link Pengiriman:');
+    await expect(this.page.locator(this.order_list_awb_copy_button)).toBeEnabled();
+    await expect(this.page.locator(this.order_list_awb_value)).toHaveText(delivery.awb);
+    await expect(this.page.locator(this.order_list_tracking_value)).toHaveText(delivery.tracking);
+}
+
+async verifyDetailResellerAwbAndTracking(delivery) {
+    await expect(this.page.locator(this.order_detail_awb_tracking_label).nth(0)).toHaveText('No. Resi dan Link Pengiriman:');
+    await expect(this.page.locator(this.order_detail_awb_copy_button).nth(0)).toBeEnabled();
+    await expect(this.page.locator(this.order_detail_awb_value).nth(0)).toHaveText(delivery.awb);
+    await expect(this.page.locator(this.order_detail_tracking_value).nth(0)).toHaveText(delivery.tracking);
 }
 
 async getProductNameInList(){
@@ -953,7 +999,7 @@ async clickOrderDetail() {
 }
 
 async validateDeliveryProvider(delivery) {
-    if (delivery.provider.toLowerCase() === 'belum ada jasa kirim') {
+    if (delivery.provider.toLowerCase() === '-') {
         await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_label + " ~ div span")).toHaveText(delivery.provider);
     } else {
         await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_name + ">> nth=1")).toHaveText(delivery.provider);

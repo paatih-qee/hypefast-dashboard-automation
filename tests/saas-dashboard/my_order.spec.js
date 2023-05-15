@@ -899,14 +899,14 @@ test('Validate total order data in order detail ( tags: @melaka-my-order @melaka
 test('Validate reseller on cancel with voucher and buyer note ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
-    const reseller_order_id = '5002115973304'
+    const reseller_order_id = '5006661615800'
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
     const product1 = {name:'[36] LEA BOW'};
     const variant1 = {name:'JAMBU', sku:'2238402', price:'Rp 360', total:'2'};
     const variant2 = {name:'DUKU', sku:'2238401', price:'Rp 360', total:'1'};
     const variantDetail1 = {name:'[36] LEA BOW JAMBU', sku:'2238402', price:'Rp 360', total:'2'};
     const variantDetail2 = {name:'[36] LEA BOW DUKU', sku:'2238401', price:'Rp 360', total:'1'};
-    const delivery = {provider:'Other', fee: 'Rp 10.000'};
+    const delivery = {provider:'-', awb:'123456789', tracking:'https://cekresi.jne.co.id/123456789', fee: 'Rp 10.000'};
     const price = {paid:'Rp 10.980', order:'Rp 980'};
     const voucher = {name:'[DISKON100]', amount:'-Rp 100'};
     const buyer_notes = 'please send it immediately';
@@ -919,22 +919,25 @@ test('Validate reseller on cancel with voucher and buyer note ( tags: @melaka-my
     await myOrderPage.validateDefaultTab();
     // Search Melaka Market order based on order id
     await myOrderPage.searchOrder('Order Id', reseller_order_id);
-    // Validate order card that have 1 product and 3 variant
+    // Validate order card that have 1 product and 2 variant
     await myOrderPage.verifyProductName(marketplace_data, product1);
     await myOrderPage.verifyProductVariantData(variant1, variant2);
-    // Validate Order Baru - Menunggu Pembayaran tab
+    await myOrderPage.verifyListResellerAwbAndTracking(delivery);
+    // Validate Order Cancel - Dibatalkan tab
     await myOrderPage.selectSpesificTab('Batal');
     await myOrderPage.selectSpesificChildTab('Dibatalkan');
     await myOrderPage.searchOrder('Order Id', reseller_order_id);
-    // Validate order card that have 1 product and 3 variant
+    // Validate order card that have 1 product and 2 variant
     await myOrderPage.verifyProductName(marketplace_data, product1);
     await myOrderPage.verifyProductVariantData(variant1, variant2);
+    // await myOrderPage.verifyListResellerAwbAndTracking(delivery); Defect SAAS-5336
     // Click order detail from order list
     await myOrderPage.clickOrderDetail();
     // Validate data order in the order detail
     await myOrderPage.validateDataOrderDetail(reseller_order_id, marketplace_data, delivery, price, variantDetail1, variantDetail2);
     await myOrderPage.validateDataOrderVoucher(voucher);
     await myOrderPage.validateDataOrderBuyerNotes(buyer_notes);
+    // await myOrderPage.verifyDetailResellerAwbAndTracking(delivery); Defect SAAS-5336
 });
 
 test('Validate reseller on paid without voucher and without buyer note then try cancel order ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
@@ -944,7 +947,7 @@ test('Validate reseller on paid without voucher and without buyer note then try 
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
     const product1 = {name:'[36] KNOT HAT'};
     const variant1 = {name:'Default Title', sku:'21031008', price:'Rp 360', total:'5'};
-    const delivery = {provider:'Belum ada Jasa Kirim', fee: 'Rp 10.000'};
+    const delivery = {provider:'-', fee: 'Rp 10.000'};
     const price = {paid:'Rp 11.800', order:'Rp 1.800'};
 
     // Login to Melaka dashboard
@@ -981,7 +984,7 @@ test('Validate reseller set up shipping ( tags: @melaka-my-order @melaka-smoke-t
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
     const product1 = {name:'[36] KNOT HAT'};
     const variant1 = {name:'Default Title', sku:'21031008', price:'Rp 360', total:'5'};
-    const delivery = {provider:'Belum ada Jasa Kirim', fee: 'Rp 10.000'};
+    const delivery = {provider:'-', fee: 'Rp 10.000'};
     const price = {paid:'Rp 11.800', order:'Rp 1.800'};
     const awb_number = '1234567890';
     const tracking_link = 'https://cekresi.jne.co.id/1234567890'
@@ -1005,18 +1008,17 @@ test('Validate reseller set up shipping ( tags: @melaka-my-order @melaka-smoke-t
     await myOrderPage.verifyProductVariantData(variant1);
 });
 
-// Skeleton automation of Reseller OMS
-test.skip('Validate order history from waiting payment until retur ( tags: @melaka-my-order )', async ({page})=>
+test('Validate order history from paid until retur ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
-    const reseller_order_id = ''; // will be inputted later
+    const reseller_order_id = '5004382339256';
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
-    const product1 = {name:''}; // will be inputted later
-    const variant1 = {name:'', sku:'', price:'', total:''}; // will be inputted later
-    const delivery = {provider:'', fee: ''}; // will be inputted later
-    const price = {paid:'', order:''}; // will be inputted later
-    const awb_number = ''; // will be inputted later
-    const tracking_link = '' // will be inputted later
+    const product1 = {name:'[36] BABY BOOTIES'};
+    const variant1 = {name:'JAMBU-ONE SIZE', sku:'2130009', price:'Rp 440', total:'1'};
+    const delivery = {provider:'-', fee: 'Gratis'};
+    const price = {paid:'Rp 440', order:'Rp 440'};
+    const awb_number = '-';
+    const tracking_link = ''
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -1031,7 +1033,7 @@ test.skip('Validate order history from waiting payment until retur ( tags: @mela
     await myOrderPage.verifyProductVariantData(variant1);
     // Validate Order Batal - Bermasalah tab
     await myOrderPage.selectSpesificTab('Batal');
-    await myOrderPage.selectSpesificChildTab('Bermasalah');
+    await myOrderPage.selectSpesificChildTab('Dibatalkan');
     await myOrderPage.searchOrder('Order Id', reseller_order_id);
     // Validate order card that have 1 product and 1 variant
     await myOrderPage.verifyProductName(marketplace_data, product1);
@@ -1039,10 +1041,10 @@ test.skip('Validate order history from waiting payment until retur ( tags: @mela
     // Validate order history card
     await myOrderPage.clickOrderDetail();
     await myOrderPage.validateDataOrderDetail(reseller_order_id, marketplace_data, delivery, price, variant1);
-    await myOrderPage.validateSpecificOrderHistory('Menunggu Pembayaran');
     await myOrderPage.validateSpecificOrderHistory('Sudah Dibayar');
     await myOrderPage.validateSpecificOrderHistory('Order Selesai');
-    await myOrderPage.validateSpecificOrderHistory('Order Diretur');
+    await myOrderPage.validateSpecificOrderHistory('Order Bermasalah');
+    await myOrderPage.validateSpecificOrderHistory('Order Telah Diretur');
 });
 
 test('Validate reseller order list check box and lihat di seller center ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
@@ -1052,7 +1054,7 @@ test('Validate reseller order list check box and lihat di seller center ( tags: 
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
     const product1 = {name:'[36] KNOT HAT'};
     const variant1 = {name:'Default Title', sku:'21031008', price:'Rp 360', total:'5'};
-    const delivery = {provider:'Belum ada Jasa Kirim', fee: 'Rp 10.000'};
+    const delivery = {provider:'-', fee: 'Rp 10.000'};
     const price = {paid:'Rp 11.800', order:'Rp 1.800'};
     const checkbox_available = false;
     const lihat_seller_center_available = false;
