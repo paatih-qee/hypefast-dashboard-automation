@@ -122,7 +122,27 @@ async validateDetailStockInVariantProduct(movement_info, product, product_varian
     await this.validateMovementDetailInfo(movement_info);
     await this.validateStockInProductWithVariant(product, product_variant1, product_variant2)
 }
-    
+
+async validateMMDetailStockInProduct(product1, product2){
+    await this.validateMovementDetailInitialPage();
+    await this.validateMMStockInPembelian(product1, product2);
+}
+
+async validateMMStockInPembelian(product1, product2){
+    const sku1 = await product1.product_sku.replace("SKU:",'');
+    const sku2 = await product2.product_sku.replace("SKU:",'');
+    await expect(this.page.locator(this.product_list_product_name+">> nth=0")).toHaveText(await product1.product_name);
+    await expect(this.page.locator(this.product_list_product_sku+">> nth=0")).toHaveText(await sku1);
+    //await expect(this.page.locator(this.product_list_modal_price+">> nth=0")).toHaveText("Rp "+await product1.cost_price);
+    await expect(this.page.locator(this.product_list_total_cost_price+">> nth=0")).toHaveText(await product1.total_cost_price);
+    await expect(this.page.locator(this.product_list_total_stock_in+">> nth=0")).toHaveText(await product1.total_stock_in);
+    await expect(this.page.locator(this.product_list_product_name+">> nth=1")).toHaveText(await product2.product_name);
+    await expect(this.page.locator(this.product_list_product_sku+">> nth=1")).toHaveText(sku2);
+    //await expect(this.page.locator(this.product_list_modal_price+">> nth=1")).toHaveText("Rp "+await product2.cost_price);
+    await expect(this.page.locator(this.product_list_total_cost_price+">> nth=1")).toHaveText(await product2.total_cost_price);
+    await expect(this.page.locator(this.product_list_total_stock_in+">> nth=1")).toHaveText(await product2.total_stock_in);
+}  
+
 }
 
 module.exports = {ManagementInventoryStockMovementDetailsPage}

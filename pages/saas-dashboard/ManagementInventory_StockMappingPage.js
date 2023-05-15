@@ -28,6 +28,7 @@ constructor(page) {
     this.product_list_available_stock_error = '[data-testid="inventory-stock-mapping__label__available-stock-error"]';
     this.product_list_offline_channel_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-stock"]';
     this.product_list_tokopedia_channel_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-stock"]';
+    this.product_list_melaka_market_channel_stock = '[data-testid="inventory-stock-mapping__field__melaka_market-channel-stock"]';
     this.product_list_shopee_channel_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-stock"]';
     this.product_list_tiktok_channel_stock = '[data-testid="inventory-stock-mapping__field__tiktok-channel-stock"]';
     this.product_list_available_variant = '[data-testid="inventory-stock-mapping__text__available-variant"]';
@@ -43,8 +44,9 @@ constructor(page) {
     this.product_list_variant_sku = '[data-testid="inventory-stock-mapping__text__variant-sku"]';
     this.product_list_offline_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock"]';
     this.product_list_tokopedia_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__tokopedia-channel-variant-stock"]';
+    this.product_list_melaka_market_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__melaka_market-channel-variant-stock"]';
     this.product_list_shopee_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__shopee-channel-variant-stock"]';
-    this.product_list_tiktok_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__offline-channel-variant-stock"]';
+    this.product_list_tiktok_channel_variant_stock = '[data-testid="inventory-stock-mapping__field__tiktok-channel-variant-stock"]';
     this.product_list_variant_available_stock_error = '[data-testid="inventory-stock-mapping__label__variant-available-stock-error"]';
     // popup bulk update
     this.popup_bulk_update_title = '[data-testid="inventory-stock-mapping-bulk-popup__text__title"]';
@@ -564,6 +566,97 @@ async validateSingleUpdateError(stock,product1){
     await this.page.fill(this.product_list_tokopedia_channel_stock, await stock.tokopedia);
     await expect(this.page.locator(this.product_list_error_stock_tokopedia)).toHaveText('Tidak dapat melebihi jumlah stok tersedia.');
     await expect(this.page.locator(this.save_button)).toBeDisabled();
+}
+
+async validateMMProductMappingProductWithStockProblem(product1, product2){
+    // search product without variant
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.product_list_available_stock_error)).toBeVisible();
+    await expect(this.page.locator(this.product_list_available_stock_error)).toHaveText('Stok bermasalah');
+    await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await product1.melaka_stock);
+    await this.page.fill(this.keyword_search_field,'');
+    await this.page.keyboard.press('Enter');
+    // search product with variant 
+    await this.page.fill(this.keyword_search_field, await product2.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.click(this.product_list_available_variant);
+    await expect(this.page.locator(this.product_list_available_stock_error)).toBeVisible();
+    await expect(this.page.locator(this.product_list_available_stock_error)).toHaveText('Stok bermasalah'); // Defect SAAS-3646
+    await this.page.fill(this.keyword_search_field,'');
+    await this.page.keyboard.press('Enter');
+}
+
+async stockMapMMSingleUpdateAllChannel(product1,stock){
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product1.product_sku);
+    await expect(this.page.locator(this.product_list_available_stock)).toHaveText(await product1.product_available_stock);
+    stock.melaka = await this.page.textContent(this.product_list_available_stock);
+    await this.page.fill(this.product_list_offline_channel_stock, await stock.offline);
+    await this.page.fill(this.product_list_melaka_market_channel_stock, await stock.melaka_market);
+    await this.stockMappingClickSave();
+}
+
+async stockMappingMMChangeback(stock,product1) {
+    await this.revalidateStockMappingMMValueSingleProduct(stock,product1);
+    await this.changeBackMMStockProduct(stock,product1)
+}
+
+async revalidateStockMappingMMValueSingleProduct(stock,product1){
+    await this.validateStockMappingInitialStaticText();    
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product1.product_sku);
+    await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await stock.offline);
+    await expect(this.page.locator(this.product_list_melaka_market_channel_stock)).toHaveValue(await stock.melaka_market);
+}
+
+async changeBackMMStockProduct(stock,...product){
+    await this.validateStockMappingInitialStaticText();
+    await this.page.fill(this.product_list_offline_channel_stock , await stock.melaka);
+    await this.page.fill(this.product_list_melaka_market_channel_stock , await stock.melaka);
+    await this.stockMappingClickSave();    
+}
+
+async stockMapMMSingleUpdateAllVariant(product1,stock,product1_variant1,product1_variant2){
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product1.product_sku);
+    await expect(this.page.locator(this.product_list_available_stock+">> nth=0")).toHaveText(await product1.product_available_stock);
+    stock.melaka = await this.page.textContent(this.product_list_available_stock+">> nth=0");
+    product1_variant1.melaka_stock = await this.page.textContent(this.product_list_available_stock+">> nth=1");
+    product1_variant1.melaka_market = await this.page.inputValue(this.product_list_melaka_market_channel_variant_stock+">> nth=0");
+    product1_variant1.offline_stock = await this.page.inputValue(this.product_list_offline_channel_variant_stock+">> nth=0");
+    product1_variant2.melaka_stock = await this.page.textContent(this.product_list_available_stock+">> nth=2");
+    product1_variant2.melaka_market = await this.page.inputValue(this.product_list_melaka_market_channel_variant_stock+">> nth=1");
+    product1_variant2.offline_stock = await this.page.inputValue(this.product_list_offline_channel_variant_stock+">> nth=1");
+    await this.page.fill(this.product_list_offline_channel_variant_stock+">> nth=0", await stock.offline);
+    await this.page.fill(this.product_list_melaka_market_channel_variant_stock+">> nth=0", await stock.melaka_market);
+    await this.stockMappingClickSave();
+}
+
+async stockMappingMMVariantChangeback(product1, stock, product1_variant1, product1_variant2) {
+    await this.revalidateStockMappingMMValueVariantProduct(product1, stock, product1_variant1, product1_variant2);
+    await this.changeBackMMStockVariant(product1, stock, product1_variant1, product1_variant2);
+}
+
+async revalidateStockMappingMMValueVariantProduct(product1, stock, product1_variant1, product1_variant2){
+    await this.validateStockMappingInitialStaticText();    
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
+    // validate first variant is updated with new value
+    await expect(this.page.locator(this.product_list_offline_channel_variant_stock+">> nth=0")).toHaveValue(await stock.offline);
+    await expect(this.page.locator(this.product_list_melaka_market_channel_variant_stock+">> nth=0")).toHaveValue(await stock.melaka_market);
+    // validate second variant is have same value
+    await expect(this.page.locator(this.product_list_offline_channel_variant_stock+">> nth=1")).toHaveValue(await product1_variant2.offline_stock);
+    await expect(this.page.locator(this.product_list_melaka_market_channel_variant_stock+">> nth=1")).toHaveValue(await product1_variant2.melaka_market); 
+}
+
+async changeBackMMStockVariant(product1, stock, product1_variant1, product1_variant2){
+    await this.validateStockMappingInitialStaticText();
+    await this.page.fill(this.product_list_offline_channel_variant_stock+">> nth=0", await product1_variant1.offline_stock);
+    await this.page.fill(this.product_list_melaka_market_channel_variant_stock+">> nth=0", await product1_variant1.melaka_market);
+    await this.page.fill(this.product_list_offline_channel_variant_stock+">> nth=1", await product1_variant2.offline_stock);
+    await this.page.fill(this.product_list_melaka_market_channel_variant_stock+">> nth=1", await product1_variant2.melaka_market);
+    await this.stockMappingClickSave();    
 }
 
 }

@@ -19,6 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockInPage = saasDashboard.getManagementInventoryStockInPage();
     managementInventoryStockMapping = saasDashboard.getManagementInventoryStockMapping();
     managementInventoryChannelAndStockAllocationPage = saasDashboard.getManagementInventoryChannelAndStockAllocation();
+    env = process.env.ENV;
 });
 
 test('Verified User click stock mapping on product and validate back button( tags: @melaka-product-list )', async ({page})=>
@@ -359,4 +360,102 @@ test('Verified User validate only selected product that can be edited in stock m
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // search product and validate
     await managementInventoryStockMapping.validateProductChecklist(stock, product1);
+});
+
+test('Verified User Melaka market gets the problematic stock( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const product1 = { product_name:'poster mobil 050523001', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'' , melaka_stock:'34'}
+    const product2 = { product_name:'auto problematic variant 1505', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // saas-219
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using Akun melka market
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate problem stock notif
+    await managementInventoryProductListPage.productListClickProblemStockButton();
+    await managementInventoryStockMapping.validateProblemStockNotif();
+    await managementInventoryStockMapping.validateMMProductMappingProductWithStockProblem(product1, product2);
+});
+
+test('Verified User Melaka market access stock in from problematic stock banner //Defect SAAS-5202 ( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const product1 = { product_name:'poster mobil 050523001', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'' , melaka_stock:'34'}
+    const product2 = { product_name:'auto problematic variant 1505', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // saas-219
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using Akun B
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate problem stock notif
+    await managementInventoryProductListPage.productListClickProblemStockButton();
+    await managementInventoryStockMapping.validateProblemStockNotif();
+    await managementInventoryStockMapping.problematicStockAccessStockIn(product1);
+    // validate stok in form problematic stock
+    await managementInventoryStockInPage.validateMMStockInProblematicStock(product1,product2);
+});
+
+test('Verified User Melaka market update specific stock for specific product( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_VENDOR_TIGA_EMAIL'], password:process.env[env+'_SAAS_VENDOR_TIGA_PASSWORD']}
+    const product1 = { product_name:'auto kaos 1505003', product_sku:'ak-150503-s', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const stock ={ offline:'2', melaka_market:'2', melaka:''}
+    
+
+    // saas-194
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using melaka market user
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate and click access to specific product stock mapping page
+    await managementInventoryProductListPage.firstMMProductClickStockMapping(product1);
+    // change stock for selected product
+    await managementInventoryStockMapping.stockMapMMSingleUpdateAllChannel(product1, stock);
+    // validate and click access to specific product stock mapping page
+    await managementInventoryProductListPage.firstMMProductClickStockMapping(product1);
+    // user validate the stock change and change back the stock
+    await managementInventoryStockMapping.stockMappingMMChangeback(stock, product1);
+});
+
+test('Verified User Melaka market update specific stock for specific product with variant( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_VENDOR_TIGA_EMAIL'], password:process.env[env+'_SAAS_VENDOR_TIGA_PASSWORD']}
+    const product1 = { product_name:'auto poster variant 1505006', product_sku:'ak-150503-s', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1_variant1 ={ variant_name:'', variant_sku:'', melaka_stock:'', melaka_market:'', offline_stock:''}
+    const product1_variant2 ={ variant_name:'', variant_sku:'', melaka_stock:'', melaka_market:'', offline_stock:''}
+    const stock ={ offline:'2', melaka_market:'2', melaka:''}
+    
+
+    // saas-194
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using melaka market user
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate and click access to specific product stock mapping page
+    await managementInventoryProductListPage.productMMVariantClickStockMapping(product1);
+    // change stock for selected product
+    await managementInventoryStockMapping.stockMapMMSingleUpdateAllVariant(product1, stock, product1_variant1, product1_variant2);
+    // validate and click access to specific product stock mapping page
+    await managementInventoryProductListPage.productMMVariantClickStockMapping(product1);
+    // user validate the stock change and change back the stock
+    await managementInventoryStockMapping.stockMappingMMVariantChangeback(product1, stock, product1_variant1, product1_variant2);
 });

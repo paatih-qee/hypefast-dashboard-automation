@@ -16,6 +16,9 @@ test.beforeEach(async({page}, testInfo)=>
     productListPage = saasDashboard.getProductListPage();
     managementInventoryProductListPage = saasDashboard.getManagementInventoryProductListPage();
     managementInventoryStockInPage = saasDashboard.getManagementInventoryStockInPage();
+    managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
+    managementInventoryStockMovementDetailsPage = saasDashboard.getManagementInventoryStockMovementDetailsPage();
+    env = process.env.ENV;
 });
 
 test('Verified user add stock in validate stock in form page // Defect SAAS-5127 ( tags:@melaka-product-list @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
@@ -595,13 +598,13 @@ test('Verified User bulk edit product stock for Pembelian( tags:  @melaka-produc
     await managementInventoryStockInPage.validateProductStockBulkUpdate(product1, product2);
 });
 
-test('Verified user fill stock in form for pembelian only for Melaka market and complete the stock in( tags: @reseller-platform-r1 )', async ({page})=>
+test('Verified user fill stock in form for pembelian only for Melaka market and complete the stock in( tags: @reseller-platform-r1 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const product1 = {product_name:'auto melaka market 080501', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'auto melaka market 090501', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
-    // saas-193 saas-2292
+    // melaka market
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -612,15 +615,18 @@ test('Verified user fill stock in form for pembelian only for Melaka market and 
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input as tokopedia 
+    // input as melaka market 
     await managementInventoryStockInPage.stockInChannelMelakaMarket(product1, product2);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
+    await managementInventoryStockMovementPage.stockMovementMMAccessStockInPembelian(product1, product2);
+    await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
+    await managementInventoryStockMovementDetailsPage.validateMMDetailStockInProduct(product1, product2);
 });
 
-test('Verified user fill stock in form for pembelian using product with variant only for Melaka market & validate the result to the MP( tags: @reseller-platform-r1)', async ({page})=>
+test('Verified user fill stock in form for pembelian using product with variant only for Melaka market & validate the result to the MP( tags: @reseller-platform-r1 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
-    const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const product = {product_name:'auto variant mm v080502', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant3 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'20000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -637,7 +643,9 @@ test('Verified user fill stock in form for pembelian using product with variant 
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input for tokopedia product with variant 
+    // input for melaka market product with variant 
     await managementInventoryStockInPage.stockInProductWithVariantMelakaMarket(product, product_variant1, product_variant2, product_variant3, product_variant4);
-    // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
+    await managementInventoryStockMovementPage.stockMovementMMAccessStockInPembelianVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
+    //await managementInventoryStockMovementDetailsPage.validateDetailMMStockInVariantProduct(movement_info, product, product_variant1, product_variant2);
 });

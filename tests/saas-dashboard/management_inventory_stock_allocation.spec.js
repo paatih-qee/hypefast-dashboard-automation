@@ -19,6 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockInPage = saasDashboard.getManagementInventoryStockInPage();
     managementInventoryStockMapping = saasDashboard.getManagementInventoryStockMapping();
     managementInventoryChannelAndStockAllocationPage = saasDashboard.getManagementInventoryChannelAndStockAllocation();
+    env = process.env.ENV;
 });
 
 test('Verified User click Channel setting icon( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
@@ -240,7 +241,7 @@ test('Verified User save Shopee as channel priority and change it back( tags: @m
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
@@ -253,7 +254,7 @@ test('Verified User save Shopee as channel priority and change it back( tags: @m
     await managementInventoryChannelAndStockAllocationPage.validatePriorityChangeShopee();
 });
 
-test('Verified User save Melaka market as channel priority and change it back( tags: @reseller-platform-r1)', async ({page})=>
+test('Verified User save Melaka market as channel priority and change it back( tags: @reseller-platform-r1 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
     const stock_allocation = {offline_stock:'', tokopedia_stock:'', shopee_stock:'',tiktok_stock:'',initial_stock:'100'}
@@ -275,7 +276,7 @@ test('Verified User save Melaka market as channel priority and change it back( t
     await managementInventoryChannelAndStockAllocationPage.validatePriorityChangeMelakaMarket();
 });
 
-test('Verified User change and save Melaka market channel allocation( tags: @reseller-platform-r1)', async ({page})=>
+test('Verified User change and save Melaka market channel allocation( tags: @reseller-platform-r1 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
     const stock_allocation = {offline_stock:'90%', melaka_market_stock:'90%',initial_stock:'100%'}

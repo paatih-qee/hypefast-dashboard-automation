@@ -35,6 +35,7 @@ constructor(page){
     this.selling_price_movement_list = '[data-testid="inventory-stock-movement__text__selling-price"]';
     this.total_selling_price_movement_list = '[data-testid="inventory-stock-movement__text__total-selling-price"]';
     this.purchasing_price_movement_list = '[data-testid="inventory-stock-movement__text__purchasing-price"]';
+    this.purchasing_price_movement_s_list = '[data-testid="inventory-stock-movement__field__purchasing-price"]';
     this.total_purchasing_price_movement_list = '[data-testid="inventory-stock-movement__text__total-purchasing-price"]';
     this.expand_another_product_movement_list = '[data-testid="inventory-stock-movement__text__more-product"]';
     // variant level
@@ -298,6 +299,61 @@ async validateFiveProductStockOut(product,movement){
     await this.validateClickStockOutFilter();
     await this.page.click(this.damage_and_lost_stock_out_stock_movement_filter);
     await this.validateStockOutMoreProduct(product,movement);
+}
+
+async stockMovementMMAccessStockInPembelian(product1, product2){
+    await this.stockMovementPageStaticText();
+    await this.validateClickStockInFilter();
+    await this.page.click(this.purchasing_stock_in_stock_movement_filter);
+    await this.validateMMProductStockInPembelian(product1, product2);
+}
+
+async validateMMProductStockInPembelian(product1, product2){
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Masuk");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Pembelian");
+    product1.product_name = await this.page.textContent(this.product_name_movement_list+">> nth=0");
+    product1.product_sku = await this.page.textContent(this.product_sku_movement_list+">> nth=0");
+    product1.total_stock_in = await this.page.textContent(this.total_stock_in_movement_list+">> nth=0");
+    product1.initial_cost_price = await this.page.inputValue(this.purchasing_price_movement_s_list+">> nth=0");
+    product1.total_cost_price = await this.page.textContent(this.total_purchasing_price_movement_list+">> nth=0");
+    product2.product_name = await this.page.textContent(this.product_name_movement_list+">> nth=1");
+    product2.product_sku = await this.page.textContent(this.product_sku_movement_list+">> nth=1");
+    product2.total_stock_in = await this.page.textContent(this.total_stock_in_movement_list+">> nth=1");
+    product2.initial_cost_price = await this.page.inputValue(this.purchasing_price_movement_s_list+">> nth=1");
+    product2.total_cost_price = await this.page.textContent(this.total_purchasing_price_movement_list+">> nth=1");
+}
+
+async stockMovementMMAccessStockInPembelianVariant(product, product_variant1, product_variant2, product_variant3, product_variant4){
+    await this.stockMovementPageStaticText();
+    await this.validateClickStockInFilter();
+    await this.page.click(this.purchasing_stock_in_stock_movement_filter);
+    await this.validateMMProductStockInPembelianVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
+}
+
+async validateMMProductStockInPembelianVariant(product, ...product_variant){
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Masuk");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Pembelian");
+    product.product_name = await this.page.textContent(this.product_name_movement_list+">> nth=0");
+    product.product_sku = await this.page.textContent(this.product_sku_movement_list+">> nth=0");
+    product.total_stock_in = await this.page.textContent(this.total_stock_in_movement_list+">> nth=0");
+    product.initial_cost_price = await this.page.textContent(this.purchasing_price_movement_list+">> nth=0");
+    product.total_cost_price = await this.page.textContent(this.total_purchasing_price_movement_list+">> nth=0");
+    
+    await this.page.click(this.available_variant_movement_list);
+    await this.page.locator(this.variant_name_movement_list).first().waitFor();
+    let product_varian_names = await this.getProductVarianNameInList();
+    for (let y = 0; y < product_variant.length; y++) {
+        let index = product_varian_names.indexOf(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.variant_name_movement_list).nth(index)).toHaveText(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.variant_sku_movement_list).nth(index)).toHaveText("SKU: " +await product_variant[y].variant_sku);
+        await expect(this.page.locator(this.variant_total_stock_in_movement_list).nth(index)).toHaveText(await product_variant[y].variant_total_stock_in);
+        product_variant[y].initial_cost_price = await this.page.inputValue(this.purchasing_price_movement_s_list+">> nth="+index);
+        product_variant[y].total_cost_price = await this.page.textContent(this.total_purchasing_price_movement_list+">> nth="+index);
+        console.log(product_variant[y].variant_name+" "+product_variant[y].variant_sku+" "+product_variant[y].initial_cost_price);
+    }
+    
+    
+    
 }
 
 }
