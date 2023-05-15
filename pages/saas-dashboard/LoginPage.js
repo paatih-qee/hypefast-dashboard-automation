@@ -185,5 +185,13 @@ async verifySucessLogout() {
     await expect(this.page.locator(this.login_title_text)).toContainText("Login");
 }
 
+async validateLoginForm(){
+    await expect(this.page).toHaveURL(/.*\/login/);
+    await expect(this.page.locator(this.login_title_text)).toContainText("Login");
+    await expect(this.page.locator(this.email_text_field)).toBeVisible();
+    await expect(this.page.locator(this.kata_sandi_text_field)).toBeVisible();
+    await expect(this.page.locator(this.login_button)).toBeVisible();
+}
+
 }
 module.exports = {LoginPage};

@@ -1,10 +1,12 @@
 const { expect } = require("@playwright/test");
+const { LoginPage } = require("./LoginPage");
 
 class RegisterMelakaMarketPage {
 
 constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
+    this.loginPage = new LoginPage(this.page);
     // register form
     this.register_image = '[data-testid="register-mm__image"]';
     this.register_title_text = '[data-testid="register-mm__text__title"]';
@@ -82,64 +84,307 @@ constructor(page) {
     this.register_success_popup__back_to_mm_button = '[data-testid="register-mm-success__button__back-to-mm"]';
 }
 
-async fillFormRegistrationWithValidDataAsIndividual(){
-
+async validateRegisterFormTitle(){
+    await this.page.waitForElement(this.register_image);
+    await expect(this.page.locator(this.register_image)).toBeVisible('Registrasi Melaka Market');
+    await expect(this.page.locator(this.register_title_text )).toHaveText('Upload Gagal');
 }
 
-async fillFormRegistrationWithValidDataAsLegalEntity(){
+async uploadKTPPhoto(filePath){
+    await this.page.locator(this.register_upload_ktp_link).setInputFiles(filePath);
+    await this.page.click(this.register_upload_ktp_link);
+}
 
+async uploadNIBPhoto(filePath){
+    await this.page.locator(this.register_upload_nib_link).setInputFiles(filePath);
+    await this.page.click(this.register_upload_nib_link);;
+}
+
+async checkDisclaimerAndClickRegister(){
+    const disclaimer = 'Dengan ini saya menyatakan bahwa setiap dan seluruh data yang saya isi adalah benar, akurat, dan termutakhir.';
+    const tnc_n_policy = 'Dengan ini saya telah membaca, memahami, dan menyetujui untuk tunduk dan terikat kepada setiap dan seluruh Ketentuan Penggunaan dan Kebijakan Privasi dari Melaka Market tanpa terkecuali.'
+    await this.page.click(this.register_checkbox_disclaimer);
+    await this.page.click(this.register_checkbox_tnc);
+    await expect(this.page.locator(this.register_checkbox_disclaimer_text)).toHaveText(disclaimer);
+    await expect(this.page.locator(this.register_checkbox_tnc_text)).toHaveText(tnc_n_policy);
+    // click register
+    await expect(this.page.locator(this.register_button)).toBeEnabled();
+    await this.page.click(this.register_button);
+    await this.page.waitForTimeout(5000);
+}
+
+async fillFormRegistrationWithValidDataAsIndividual(user){
+    const upload_rules = 'Wajib dalam format .jpg, .png, .pdf Ukuran file maksimal 5MB'
+    const filePath = '';
+    // validate register form title
+    await this.validateRegisterFormTitle();
+    // fill registration form
+    await this.page.click(this.register_name_field);
+    await this.page.fill(this.register_name_field, await user.name);
+    await this.page.click(this.register_email_field);
+    await this.page.fill(this.register_email_field, await user.email);
+    // birth date not in MVP release
+    await this.page.click(this.register_password_field);
+    await this.page.fill(this.register_password_field, await user.password);
+    await this.page.click(this.register_confirm_password_field);
+    await this.page.fill(this.register_confirm_password_field, await user.password);
+    await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
+    await this.page.click(this.register_individual_radio_button);
+    // fill detail individual
+    await this.page.click(this.register_name_ktp_field);
+    await this.page.fill(this.register_name_ktp_field, await user.name);
+    await this.page.click(this.register_number_ktp_field);
+    await this.page.fill(this.register_number_ktp_field, await user.nik);
+    await this.page.click(this.register_address_ktp_field);
+    await this.page.fill(this.register_address_ktp_field, await user.address_ktp);
+    await expect(this.page.locator(this.register_upload_ktp_link)).toBeVisible();
+    await expect(this.page.locator(this.register_upload_ktp_format_requirement)).toHaveText(upload_rules);
+    await this.uploadKTPPhoto(filePath);
+    await expect(this.page.locator(this.register_button)).toBeDisabled();
+}
+
+async fillFormRegistrationWithValidDataAsLegalEntity(user){
+    const upload_rules = 'Wajib dalam format .jpg, .png, .pdf Ukuran file maksimal 5MB'
+    const filePath = '';
+    // validate register form title
+    await this.validateRegisterFormTitle();
+    // fill registration form
+    await this.page.click(this.register_name_field);
+    await this.page.fill(this.register_name_field, await user.name);
+    await this.page.click(this.register_email_field);
+    await this.page.fill(this.register_email_field, await user.email);
+    // birth date not in MVP release
+    await this.page.click(this.register_password_field);
+    await this.page.fill(this.register_password_field, await user.password);
+    await this.page.click(this.register_confirm_password_field);
+    await this.page.fill(this.register_confirm_password_field, await user.password);
+    await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
+    await this.page.click(this.register_legal_entity_radio_button);
+    await this.page.click(this.register_legal_entity_type_dropdown);
+    await this.page.click(this.register_legal_entity_type_pt_option);
+    await this.page.click(this.register_nib_number_field);
+    await this.page.fill(this.register_nib_number_field, await user.nib_number);
+    await this.page.click(this.register_nib_name_field);
+    await this.page.fill(this.register_nib_name_field, await user.nib_name);
+    await this.page.click(this.register_nib_address_field);
+    await this.page.fill(this.register_nib_address_field, await user.address_nib);
+    await this.page.click(this.register_nib_address_field);
+    await this.page.fill(this.register_nib_address_field, await user.address_nib);
+    // representative
+    await this.page.click(this.register_nib_representative_name_field);
+    await this.page.fill(this.register_nib_representative_name_field, await user.name);
+    await this.page.click(this.register_nib_representative_role_field);
+    await this.page.fill(this.register_nib_representative_role_field, await user.role);
+    await this.page.click(this.register_nib_representative_ktp_number_field);
+    await this.page.fill(this.register_nib_representative_ktp_number_field, await user.nik);
+    await expect(this.page.locator(this.register_upload_nib_link)).toBeVisible();
+    await expect(this.page.locator(this.register_upload_nib_format_requirement)).toHaveText(upload_rules);
+    await this.uploadNIBPhoto(filePath);
+    await expect(this.page.locator(this.register_button)).toBeDisabled();
 }
 
 async validateSuccessfullyRegistered(){
-
+    // success register popup
+    await this.page.waitForElement(this.register_success_popup__icon);
+    await expect(this.page.locator(this.register_success_popup__icon)).toBeVisible();
+    await expect(this.page.locator(this.register_success_popup__title)).toHaveText('Registrasi Melaka Market berhasil!');
+    await expect(this.page.locator(this.register_success_popup__description)).toHaveText('Kamu dapat langsung menggunakan data-data yang telah kamu daftarkan untuk masuk ke akun Melaka Market.');
+    await expect(this.page.locator(this.register_success_popup__back_to_mm_button)).toBeVisible();
+    await expect(this.page.locator(this.register_success_popup__back_to_mm_button)).toHaveText('Ke Melaka Market Sekarang');
 }
 
-async validateEmailConfirmationPage(){
-
+async validateEmailConfirmationPage(email){
+    // email confirmation popup
+    await this.page.waitForElement(this.email_confirmation_popup_title);
+    await expect(this.page.locator(this.email_confirmation_popup_title)).toHaveText('Email-mu sudah terdaftar!');
+    await expect(this.page.locator(this.email_confirmation_popup_description)).toContainText('Kami mendeteksi email yang kamu masukkan telah terdaftar di Melaka Omnichannel. Daftar Melaka Market dengan email');
+    await expect(this.page.locator(this.email_confirmation_popup_description)).toContainText(email+'?');
+    await expect(this.page.locator(this.email_confirmation_popup_yes_button)).toHaveText('Ya, daftar dengan email yang sama');
+    await expect(this.page.locator(this.email_confirmation_popup_no_button)).toHaveText('Tidak, daftar dengan email baru');
 }
 
 async clickRegisterWithSameEmail(){
-
+    await this.page.click(this.email_confirmation_popup_yes_button);
 }
 
 async validateRegistereFormUsingSameEmail(){
-
+    // validate register form title
+    await this.validateRegisterFormTitle();
+    // fill registration form
+    await expect(this.page.locator(this.register_name_field)).not.toBeVisible();
+    await expect(this.page.locator(this.register_password_field)).not.toBeVisible();
+    await expect(this.page.locator(this.register_confirm_password_field)).not.toBeVisible();
+    await expect(this.page.locator(this.register_email_field)).toBeVisible();
+    await expect(this.page.locator(this.register_email_check_icon)).toBeVisible();
+    await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
+    await expect(this.page.locator(this.register_button)).toBeDisabled();
 }
 
 async clickRegisterWithDifferentEmail(){
-
+    await this.page.click(this.email_confirmation_popup_no_button);
 }
 
 async validateRegistereFormUsingDifferentEmail(){
-
+    // validate register form title
+    await this.validateRegisterFormTitle();
+    // fill registration form
+    await expect(this.page.locator(this.register_name_field)).toBeVisible();
+    await expect(this.page.locator(this.register_email_field)).toBeVisible();
+    await expect(this.page.locator(this.register_password_field)).toBeVisible();
+    await expect(this.page.locator(this.register_confirm_password_field)).toBeVisible();
+    await expect(this.page.locator(this.register_email_check_icon)).not.toBeVisible();
+    await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
+    await expect(this.page.locator(this.register_button)).toBeDisabled();
 }
 
 async validateRedirectedToLoginPage(){
-
+    this.loginPage.validateLoginForm();
 }
 
 async validateRedirectedToRegisterPage(){
+    this.validateRegisterFormTitle();
+}
+
+async validateNameAndEmail(){
+    // fill registration form -
+    await this.page.click(this.register_name_field);
+    await this.page.fill(this.register_name_field, '');
+    await expect(this.page.locator(this.register_name_field_error_text)).toHaveText('Wajib diisi, min. 3 karakter.');
+    await this.page.click(this.register_email_field);
+    await this.page.fill(this.register_email_field, '');
+    await expect(this.page.locator(this.register_email_field_error_text)).toHaveText('Wajib diisi dengan format yang benar.');
+    await this.page.click(this.register_name_field);
+    await this.page.fill(this.register_name_field, 'ab');
+    await expect(this.page.locator(this.register_name_field_error_text)).toHaveText('Wajib diisi, min. 3 karakter.');
+    await this.page.click(this.register_email_field);
+    await this.page.fill(this.register_email_field, 'abmail.com');
+    await expect(this.page.locator(this.register_email_field_error_text)).toHaveText('Wajib diisi dengan format yang benar.');
+}
+
+async validatePassword(){
+    await this.page.click(this.register_password_field);
+    await this.page.fill(this.register_password_field, '');
+    await expect(this.page.locator(this.register_password_field_error_text)).toHaveText('Min. 6 karakter, harus kombinasi dari huruf dan angka.');
+    await this.page.click(this.register_confirm_password_field);
+    await this.page.fill(this.register_confirm_password_field, '');
+    await expect(this.page.locator(this.register_confirm_password_field_error_text)).toHaveText('');
+    await this.page.click(this.register_password_field);
+    await this.page.fill(this.register_password_field, '12345');
+    await expect(this.page.locator(this.register_password_field_error_text)).toHaveText('Min. 6 karakter, harus kombinasi dari huruf dan angka.');
+    await this.page.click(this.register_password_field);
+    await this.page.fill(this.register_password_field, 'ASK12');
+    await expect(this.page.locator(this.register_password_field_error_text)).toHaveText('Min. 6 karakter, harus kombinasi dari huruf dan angka.');
+    await this.page.click(this.register_password_field);
+    await this.page.fill(this.register_password_field, 'ASK123');
+    await expect(this.page.locator(this.register_password_field_error_text)).not.toBeVisible();
+    await this.page.click(this.register_confirm_password_field);
+    await this.page.fill(this.register_confirm_password_field, '12345');
+    await expect(this.page.locator(this.register_confirm_password_field_error_text)).toHaveText('');
+}
+
+async validateKTP(){
+    await this.page.click(this.register_name_ktp_field);
+    await this.page.fill(this.register_name_ktp_field, '');
+    await expect(this.page.locator(this.register_name_ktp_field_error_text)).toHaveText('Wajib diisi, min. 3 karakter.');
+    await this.page.click(this.register_number_ktp_field);
+    await this.page.fill(this.register_number_ktp_field, '4321');
+    await expect(this.page.locator(this.register_number_ktp_field_error_text)).toHaveText('Wajib diisi dengan 16 nomor KTP yang berlaku.');
+    await this.page.click(this.register_name_ktp_field);
+    await this.page.fill(this.register_name_ktp_field, 'AX');
+    await expect(this.page.locator(this.register_name_ktp_field_error_text)).toHaveText('Wajib diisi, min. 3 karakter.');
+    await this.page.click(this.register_address_ktp_field);
+    await this.page.fill(this.register_address_ktp_field, '');
+    await expect(this.page.locator(this.register_address_ktp_field_error_text)).toHaveText('Wajib diisi.')
+}
+
+async validateNIB(){
+    await this.page.click(this.register_nib_name_field);
+    await this.page.fill(this.register_nib_name_field, '');
+    await expect(this.page.locator(this.register_nib_name_field_error_text)).toHaveText('Wajib diisi.')
+    await this.page.click(this.register_nib_number_field);
+    await this.page.fill(this.register_nib_number_field, '');
+    await expect(this.page.locator(this.register_nib_number_field_error_text)).toHaveText('Wajib diisi dengan 13 nomor NIB yang berlaku.')
+    await this.page.click(this.register_nib_address_field);
+    await this.page.fill(this.register_nib_address_field, '');
+    await expect(this.page.locator(this.register_nib_address_field_error_text)).toHaveText('Wajib diisi.');
+    await this.page.click(this.register_nib_number_field);
+    await this.page.fill(this.register_nib_number_field, '1234');
+    await expect(this.page.locator(this.register_nib_number_field_error_text)).toHaveText('Wajib diisi dengan 13 nomor NIB yang berlaku.');
 
 }
 
-async validateFormRegistrationWithExistingNIK(){
-
-}
-
-async validateFormRegistrationWithExistingNIB(){
-
-}
-
-async uploadKTPPhotoWithInvalidFormat(){
-
-}
-
-async uploadNIBPhotoWithInvalidFormat(){
-
+async validateRepresentative(){
+    await this.page.click(this.register_nib_representative_name_field);
+    await this.page.fill(this.register_nib_representative_name_field, '');
+    await expect(this.page.locator(this.register_nib_representative_name_field_error_text)).toHaveText('Wajib diisi.');
+    await this.page.click(this.register_nib_representative_ktp_number_field);
+    await this.page.fill(this.register_nib_representative_ktp_number_field, '');
+    await expect(this.page.locator(this.register_nib_representative_ktp_number_field_error_text)).toHaveText('Wajib diisi dengan 16 nomor KTP yang berlaku.');
+    await this.page.click(this.register_nib_representative_role_field);
+    await this.page.fill(this.register_nib_representative_role_field, '');
+    await expect(this.page.locator(this.register_nib_representative_role_field_error_text)).toHaveText('Wajib diisi.');
+    await this.page.click(this.register_nib_representative_ktp_number_field);
+    await this.page.fill(this.register_nib_representative_ktp_number_field, '1234');
+    await expect(this.page.locator(this.register_nib_representative_ktp_number_field_error_text)).toHaveText('Wajib diisi dengan 16 nomor KTP yang berlaku.');
 }
 
 async validateRegisterMelakaMarketFormWithInvalidInput(){
+    // validate register form title
+    await this.validateRegisterFormTitle();
+    await this.validateNameAndEmail();
+    await this.validatePassword();
+    await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
+    await this.page.click(this.register_individual_radio_button);
+    // fill detail individual
+    await this.validateKTP();
+    // fill detail legal entity
+    await this.page.click(this.register_legal_entity_radio_button);
+    await this.page.click(this.register_legal_entity_type_dropdown);
+    await this.page.click(this.register_legal_entity_type_cv_option);
+    await this.validateNIB();
+    // representative
+    await this.validateRepresentative();
+    await expect(this.page.locator(this.register_button)).toBeDisabled();
+}
 
+async validateFormRegistrationWithExistingNIK(user){
+    user.nik = ''; // uniqe nik
+    await this.fillFormRegistrationWithValidDataAsIndividual(user)
+    await this.checkDisclaimerAndClickRegister();
+    await expect(this.page.locator(this.register_number_ktp_field_error_text)).toHaveText('Nomor KTP sudah terdaftar di Melaka Market.');
+}
+
+async validateFormRegistrationWithExistingNIB(user){
+    user.nib_number = ''; // uniqe nik
+    await this.fillFormRegistrationWithValidDataAsLegalEntity(user);
+    await this.checkDisclaimerAndClickRegister();
+    await expect(this.page.locator(this.register_nib_number_field_error_text)).toHaveText('Nomor NIB sudah terdaftar di Melaka Market.');
+}
+
+async validateUploadPhotoIsFailed(file_type){
+    if (file_type == 'ktp'){
+        await expect(this.page.locator(this.register_upload_ktp_error_text)).toHaveText('Upload Gagal');
+        await expect(this.page.locator(this.register_upload_ktp_error_text)).toHaveAttribute('class', 'text-red');
+        await expect(this.page.locator(this.register_reupload_ktp_link)).toBeVisible();
+    } else if (file_type == 'nib'){
+        await expect(this.page.locator(this.register_upload_nib_error_text)).toHaveText('Upload Gagal');
+        await expect(this.page.locator(this.register_upload_nib_error_text)).toHaveAttribute('class', 'text-red');
+        await expect(this.page.locator(this.register_reupload_nib_link)).toBeVisible();
+    } else {
+        console.error('File Type Undefined')
+    }
+}
+
+async uploadKTPPhotoWithInvalidFormat(){
+    const filePath = '';
+    await this.uploadKTPPhoto(filePath);
+    await this.validateUploadPhotoIsFailed();
+}
+
+async uploadNIBPhotoWithInvalidFormat(){
+    const filePath = '';
+    await this.uploadNIBPhoto(filePath);
+    await this.validateUploadPhotoIsFailed();
 }
 
 async openKetentuanPenggunaLink(){

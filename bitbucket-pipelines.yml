@@ -366,7 +366,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-events --workers=1 --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-serial-events --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -543,7 +543,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-events --workers=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-serial-events --workers=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -555,7 +555,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-onb --retries=1 --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-serial-onb --retries=1 --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -566,7 +566,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-parallel --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -577,7 +577,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-voucher --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-serial-voucher --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -588,7 +588,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-discount --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-serial-discount --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -599,7 +599,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-events --retries=1 --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-serial-events --retries=1 --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -610,7 +610,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @basic-stock-smoke-parallel --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @basic-stock-smoke-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -621,7 +621,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @basic-stock-smoke-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @basic-stock-smoke-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -632,7 +632,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-selling-ideas-parallel --retries=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-selling-ideas-parallel --retries=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -643,7 +643,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-mobile-smoke-test-serial --retries=1 --workers=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-mobile-smoke-test-serial --retries=1 --workers=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -654,7 +654,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-mobile-smoke-test-parallel --retries=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-mobile-smoke-test-parallel --retries=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -665,7 +665,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-accjur-serial --workers=1 --retries=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-accjur-serial --workers=1 --retries=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -677,7 +677,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-onb --workers=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-serial-onb --workers=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -688,7 +688,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-parallel --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-parallel --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -699,7 +699,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-voucher --workers=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-serial-voucher --workers=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -710,7 +710,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-discount --workers=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-serial-discount --workers=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -721,7 +721,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-smoke-test-serial-events --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-serial-events --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -733,7 +733,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-register --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-register --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -744,7 +744,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-login --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-login --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -755,7 +755,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-reset-password --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-reset-password --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -766,7 +766,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-edit-profile --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-edit-profile --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -777,7 +777,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-demographics --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-demographics --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -788,7 +788,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-main-dashboard --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-main-dashboard --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -799,7 +799,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-mp-connection --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-mp-connection --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -810,7 +810,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-inventory --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-inventory --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -821,7 +821,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-discount --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-discount --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -832,7 +832,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-voucher --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-voucher --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -843,7 +843,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @melaka-events --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-events --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -854,7 +854,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @flacky-test-only --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @flacky-test-only --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -866,9 +866,9 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test -g @api-delete-all-discount --project=api --reporter=line,html
-        - npx playwright test -g @api-delete-all-voucher --project=api --reporter=line,html
-        - npx playwright test -g @api-delete-all-draft --project=api --reporter=line,html
+        - npx playwright test --grep @api-delete-all-discount --project=api --reporter=line,html
+        - npx playwright test --grep @api-delete-all-voucher --project=api --reporter=line,html
+        - npx playwright test --grep @api-delete-all-draft --project=api --reporter=line,html
       artifacts:
         - playwright-report/**
 

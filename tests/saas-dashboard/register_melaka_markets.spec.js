@@ -23,6 +23,7 @@ test('User successfully register to Melaka Market with new email as individual (
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
     await loginPage.goToRegisterFromLoginPage();
     await registerMMPage.fillFormRegistrationWithValidDataAsIndividual();
+    await registerMMPage.checkDisclaimerAndClickRegister();
     await registerMMPage.validateSuccessfullyRegistered();
 });
 
@@ -32,6 +33,7 @@ test('User successfully register to Melaka Market with new email as legal entity
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
     await loginPage.goToRegisterFromLoginPage();
     await registerMMPage.fillFormRegistrationWithValidDataAsLegalEntity();
+    await registerMMPage.checkDisclaimerAndClickRegister();
     await registerMMPage.validateSuccessfullyRegistered();
 });
 
