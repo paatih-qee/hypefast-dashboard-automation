@@ -1,0 +1,10 @@
+Feature : User validate the product stock is distributed to selected warehouse
+
+    GIVEN Verified user add melaka product and upload product to melaka market
+    hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/upload-product/Verified user add melaka product and upload product to melaka market.txt
+
+    WHEN User access to melaka market page
+    AND User search selected product
+    AND User click to open detail product
+    THEN User validate product detail on melaka market
+    AND User should validate product only distributed to selected warehouse

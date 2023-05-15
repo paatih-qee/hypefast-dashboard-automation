@@ -1,0 +1,13 @@
+Feature : Verified user do stock out and then valdiate stock movement detail
+
+    // SAAS-4347
+    GIVEN Verified user validate stock movement after stock out
+    hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/stock-out/Verified user validate stock movement after stock out.txt
+
+    Scenario :
+    WHEN User click lihat detail on selected stock out card
+    THEN It should redirect to stock movement detail card
+    AND User should validate product on stock movement detail
+    AND User should validate total stock out on stock movement detail
+    AND User should validate cost of goods on stock movement detail
+    AND User should validate total cost of goods on stock movement detail

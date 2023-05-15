@@ -1,0 +1,17 @@
+User login to melaka using account that connect to melaka market
+    
+    Test Data :
+    email : 
+    password : 
+
+    GIVEN user go to Melaka landing page
+    WHEN User click Login button from landing page and will be redirected to login form
+    AND User input valid email in the "Email" field
+    AND User input valid password in the "Kata Sandi" field
+    AND User click "Login" button
+    THEN User successfully logged in using verified account and will be redirected to main dashboard page
+    WHEN User access to marketplace connection
+    THEN It will show account have connection to melaka market
+    AND User should validate melaka market vendor
+
+    

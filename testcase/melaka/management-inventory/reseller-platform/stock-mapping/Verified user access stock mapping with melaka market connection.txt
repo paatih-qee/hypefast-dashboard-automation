@@ -1,0 +1,15 @@
+Feature : Verified user access stock mapping with melaka market connection
+
+    Precondition :
+    GIVEN User login to melaka using account that connect to melaka market
+    /hypefast/Documents/Automation/hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/User login to melaka using account that connect to melaka market.txt
+    AND User see channnel and stock allocation page
+    /hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Verified user see channnel and stock allocation page.txt
+
+    Scenario:
+    WHEN User click "Lihat pemetaan stock"
+    THEN It should redirect to stock mapping page
+    AND It should have all melaka product 
+    AND It should have information about melaka stock
+    AND It should have information about offline channel stock
+    AND It should have information about melaka market stock

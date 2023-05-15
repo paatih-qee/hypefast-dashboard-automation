@@ -1,0 +1,10 @@
+Feature : User validate action button on melaka market product
+
+    GIVEN Verified user add melaka product and upload product to melaka market
+    hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/upload-product/Verified user add melaka product and upload product to melaka market.txt
+
+    Scenario:
+    WHEN User on SKU mapping page
+    AND User search for selected product
+    AND User click action button
+    THEN It will show popup menu "lihat halaman produk"

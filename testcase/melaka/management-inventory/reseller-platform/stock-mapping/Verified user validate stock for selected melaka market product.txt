@@ -1,0 +1,10 @@
+Feature : Verified user validate stock for selected melaka market product
+
+    GIVEN Verified user access stock mapping with melaka market connection
+    /hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/stock-mapping/Verified user access stock mapping with melaka market connection.txt
+
+    Scenario:
+    WHEN User search for selected product
+    THEN User should validate melaka stock
+    AND User should validate offline channel stock
+    AND User should validate melaka market stock

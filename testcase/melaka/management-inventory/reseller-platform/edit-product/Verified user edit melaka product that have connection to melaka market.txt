@@ -1,0 +1,11 @@
+Feature : Verified user edit melaka product that have connection to melaka market
+
+    // SAAS-4356
+    GIVEN Verified user with melaka market connection access to sku mapping page
+    /hypefast/Documents/Automation/hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/Verified user with melaka market connection access to sku mapping page.txt
+
+    Scenario:
+    WHEN User search for selected product
+    AND It should show selected product on SKU mapping product list
+    AND User click edit melaka product icon
+    THEN It will redirect edit product page

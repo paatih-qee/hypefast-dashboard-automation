@@ -1,0 +1,23 @@
+Feature : Verified User fill stock out form for Barang Rusak atau Hilang with cost price
+
+    // SAAS-4347
+    GIVEN Verified user add stock out
+    hypefast-dashboard-automation/testcase/melaka/management-inventory/Verified user add stock out.txt
+
+    Scenario:
+    WHEN User on stock out form page
+    AND User select stock out category
+    AND User click "+Pilih Master SKU"
+    THEN It will show popup with master sku product list
+    WHEN User search for selected product from melaka market
+    AND User click checklist to select the product
+    AND User click Pilih SKU
+    THEN The popup master SKU product list will be closed
+    AND Selected product should be added to stock out product list
+    WHEN User fill total stock out for selected product
+    AND User fill cost of price with same value
+    AND User click "Simpan"
+    AND It will show popup confirmation to save
+    AND User click "Simpan pergerakan stok"
+    THEN It will redirect to stock movement page
+    AND It will show snackbar notification "Berhasil tambah pergerakan stok"

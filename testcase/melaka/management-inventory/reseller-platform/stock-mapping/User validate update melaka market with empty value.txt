@@ -1,0 +1,11 @@
+Feature : User validate update melaka market with empty value
+
+    GIVEN Verified user access stock mapping with melaka market connection
+    /hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/stock-mapping/Verified user access stock mapping with melaka market connection.txt
+
+    Scenario:
+    WHEN User click to checklist selected product
+    THEN Selected product stock will be available to be edited
+    WHEN User delete melaka market stock
+    THEN It will show error sign on the field
+    AND It will show error message "Wajib diisi."
