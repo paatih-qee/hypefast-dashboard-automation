@@ -241,7 +241,7 @@ test('Verified User save Shopee as channel priority and change it back( tags: @m
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();

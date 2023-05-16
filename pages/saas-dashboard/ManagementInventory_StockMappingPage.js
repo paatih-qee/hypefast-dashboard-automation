@@ -572,6 +572,7 @@ async validateMMProductMappingProductWithStockProblem(product1, product2){
     // search product without variant
     await this.page.fill(this.keyword_search_field, await product1.product_name);
     await this.page.keyboard.press('Enter');
+    product1.melaka_stock = await this.page.textContent(this.product_list_available_stock);
     await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.product_list_available_stock_error)).toBeVisible();
     await expect(this.page.locator(this.product_list_available_stock_error)).toHaveText('Stok bermasalah');
