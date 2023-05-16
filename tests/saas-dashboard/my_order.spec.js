@@ -1352,7 +1352,7 @@ test.skip('Validate submission filter based on multiple Status ( tags: @melaka-m
     await myOrderPage.validateStatusFilterInTheOrderList('Menunggu Pembayaran', 'Sudah Dibayar');
 });
 
-test.skip('Validate speed metrics if no order data ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Defect SAAS-5378 - Validate speed metrics if no order data ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'saprul@mail.com', password:'Testingdev123!'};
 
@@ -1365,7 +1365,7 @@ test.skip('Validate speed metrics if no order data ( tags: @melaka-my-order @mel
     await myOrderPage.validateSpeedMetricsInTheOrderList();
 });
 
-test.skip('Validate speed metrics if there is order data ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate speed metrics if there is order data ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1378,7 +1378,7 @@ test.skip('Validate speed metrics if there is order data ( tags: @melaka-my-orde
     await myOrderPage.validateSpeedMetricsInTheOrderList();
 });
 
-test.skip('Validate default sort pop up ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate default sort pop up ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1413,17 +1413,17 @@ test('Validate sort order based on spesific sort option ( tags: @melaka-my-order
     // Validate active sort should newest order in the order list page
     await myOrderPage.validateActiveSortInTheOrderList('Order Terbaru');
     // Choose sort order based on smallest total order option
-    await myOrderPage.chooseSortOrderBasedOnSpesificOption('Total Bayar Terkecil');
+    await myOrderPage.chooseSortOrderBasedOnSpesificOption('Total Pendapatan Terkecil');
     // Click apply sort button
     await myOrderPage.clickApplySortButton();
     // Validate active sort should smallest total order in the order list page
-    await myOrderPage.validateActiveSortInTheOrderList('Total Bayar Terkecil');
+    await myOrderPage.validateActiveSortInTheOrderList('Total Pendapatan Terkecil');
     // Choose sort order based on biggest total order option
-    await myOrderPage.chooseSortOrderBasedOnSpesificOption('Total Bayar Terbesar');
+    await myOrderPage.chooseSortOrderBasedOnSpesificOption('Total Pendapatan Terbesar');
     // Click apply sort button
     await myOrderPage.clickApplySortButton();
     // Validate active sort should biggest total order in the order list page
-    await myOrderPage.validateActiveSortInTheOrderList('Total Bayar Terbesar');
+    await myOrderPage.validateActiveSortInTheOrderList('Total Pendapatan Terbesar');
     // Choose sort order based on recomendation order option
     await myOrderPage.chooseSortOrderBasedOnSpesificOption('Rekomendasi');
     // Click apply sort button

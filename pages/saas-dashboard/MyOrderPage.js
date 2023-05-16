@@ -72,6 +72,11 @@ constructor(page) {
     this.my_order_sort_icon = '[data-testid="my-order__icon__sort"]';
     this.my_order_sort_active_label = '[data-testid="my-order__text__sort-active-label"]';
     this.my_order_sort_popup_title = '[data-testid="my-order__text__sort-popup-title"]';
+    this.my_order_sort_popup_recomendation_label = '[data-testid="my-order__radio-button__recomendation"] ~ label > span';
+    this.my_order_sort_popup_oldest_order_label = '[data-testid="my-order__radio-button__oldest-order"] ~ label > span';
+    this.my_order_sort_popup_newest_order_label = '[data-testid="my-order__radio-button__newest-order"] ~ label > span';
+    this.my_order_sort_popup_smallest_total_price_order_label = '[data-testid="my-order__radio-button__smallest-total-price-order"] ~ label > span';
+    this.my_order_sort_popup_biggest_total_price_order_label = '[data-testid="my-order__radio-button__biggest-total-price-order"] ~ label > span';
     this.my_order_sort_popup_recomendation_radio_button = '[data-testid="my-order__radio-button__recomendation"]';
     this.my_order_sort_popup_oldest_order_radio_button = '[data-testid="my-order__radio-button__oldest-order"]';
     this.my_order_sort_popup_newest_order_radio_button = '[data-testid="my-order__radio-button__newest-order"]';
@@ -1514,7 +1519,7 @@ async validateSpeedMetricsInTheOrderList() {
 
     const speed_metrics_time = await this.page.locator(this.my_order_packaging_speed_time_text).textContent()
     switch (speed_metrics_time) {
-        case ('7 Jam'):
+        case ('1 Jam'): case ('2 Jam'): case ('3 Jam'): case ('4 Jam'): case ('5 Jam'): case ('6 Jam'): case ('7 Jam'): case ('8 Jam'): case ('9 Jam'): case ('10 Jam'): case ('11 Jam'): case ('12 Jam'):
             await expect(this.page.locator(this.my_order_packaging_speed_info_text)).toHaveText('Sat set sat set! Hebat! 🔥');
             break;
         case ('14 Jam'):
@@ -1526,8 +1531,8 @@ async validateSpeedMetricsInTheOrderList() {
         case ('> 1,5 Hari'):
             await expect(this.page.locator(this.my_order_packaging_speed_info_text)).toHaveText('Ayo kamu bisa lebih cepat 😉');
             break;
-        case ('Tidak ada data'):
-            await expect(this.page.locator(this.my_order_packaging_speed_info_text)).toHaveText('Semangat, kamu bisa lebih baik lagi! 👍');
+        case ('0 Jam'):
+            await expect(this.page.locator(this.my_order_packaging_speed_info_text)).toHaveText('Yuk, segera proses orderan Kamu! 🛒');
             break;
         default:
             throw Error('There is no speed metric time');
@@ -1548,20 +1553,20 @@ async validateDefaultSortPopup() {
     await expect(this.page.locator(this.my_order_sort_popup_title)).toBeVisible();
     await expect(this.page.locator(this.my_order_sort_popup_title)).toHaveText('Urutkan berdasarkan');
     await expect(this.page.locator(this.my_order_sort_popup_recomendation_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.my_order_sort_popup_recomendation_radio_button)).toHaveAttribute('aria-selected','true');
-    await expect(this.page.locator(this.my_order_sort_popup_recomendation_radio_button)).toHaveText('Rekomendasi (Sortir Default)');
+    await expect(this.page.locator(this.my_order_sort_popup_recomendation_radio_button)).toBeChecked();
+    await expect(this.page.locator(this.my_order_sort_popup_recomendation_label)).toHaveText('Rekomendasi (Sortir Default)');
     // Assert oldest older sort option
     await expect(this.page.locator(this.my_order_sort_popup_oldest_order_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.my_order_sort_popup_oldest_order_radio_button)).toHaveText('Order Terlama');
+    await expect(this.page.locator(this.my_order_sort_popup_oldest_order_label)).toHaveText('Order Terlama');
     // Assert newest older sort option
     await expect(this.page.locator(this.my_order_sort_popup_newest_order_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.my_order_sort_popup_newest_order_radio_button)).toHaveText('Order Terbaru');
+    await expect(this.page.locator(this.my_order_sort_popup_newest_order_label)).toHaveText('Order Terbaru');
     // Assert smallest total price older sort option
     await expect(this.page.locator(this.my_order_sort_popup_smallest_total_price_order_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.my_order_sort_popup_smallest_total_price_order_radio_button)).toHaveText('Total Bayar Terkecil');
+    await expect(this.page.locator(this.my_order_sort_popup_smallest_total_price_order_label)).toHaveText('Total Pendapatan Terkecil');
     // Assert biggest total price older sort option
     await expect(this.page.locator(this.my_order_sort_popup_biggest_total_price_order_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.my_order_sort_popup_biggest_total_price_order_radio_button)).toHaveText('Total Bayar Terbesar');
+    await expect(this.page.locator(this.my_order_sort_popup_biggest_total_price_order_label)).toHaveText('Total Pendapatan Terbesar');
     // Assert cancel and apply button is enable
     await expect(this.page.locator(this.my_order_sort_popup_cancel_button)).toBeEnabled();
     await expect(this.page.locator(this.my_order_sort_popup_apply_button)).toBeEnabled();
@@ -1581,10 +1586,10 @@ async chooseSortOrderBasedOnSpesificOption(sort_option) {
         case ('Order Terbaru'):
             await this.page.click(this.my_order_sort_popup_newest_order_radio_button);
             break;
-        case ('Total Bayar Terkecil'):
+        case ('Total Pendapatan Terkecil'):
             await this.page.click(this.my_order_sort_popup_smallest_total_price_order_radio_button);
             break;
-        case ('Total Bayar Terbesar'):
+        case ('Total Pendapatan Terbesar'):
             await this.page.click(this.my_order_sort_popup_biggest_total_price_order_radio_button);
             break;
         default:
