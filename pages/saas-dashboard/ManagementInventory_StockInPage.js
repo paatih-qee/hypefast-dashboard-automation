@@ -180,7 +180,8 @@ async validatePrefilledDateAndChannel(){
     const initialDatePeriod = await this.page.inputValue(this.activity_date_value); // error SAAS-2748
     expect(await initialDatePeriod).toContain(await this.setDateNew(0));
     // validate date period is more than todays date
-    await this.page.fill(this.activity_date_value, await this.setDateAndTimeNew(0, 1));
+    await this.page.fill(this.activity_date_value, await this.setDateAndTimeNew(0, 5));
+    await this.page.click(this.saving_notes_title);
     await expect(this.page.locator(this.activity_date_error)).toHaveText('Tidak boleh lebih dari waktu sekarang.');
 }
 
