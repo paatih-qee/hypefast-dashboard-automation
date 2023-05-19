@@ -8,10 +8,11 @@ constructor(page) {
     this.url = process.env[this.env+'_MELAKA_MARKET_URL'];
     // register form
     this.login_button = '#my_button'
+    this.add_to_cart_button = '.product-form__buttons > button'
+    this.checkout_button = '#cart-notification-form > button'
 }
 
 async goToMelakaMarketPage() {
-
     const pageUrl = this.url + '/account/login';
     await this.page.goto(pageUrl);
 }
@@ -19,15 +20,28 @@ async goToMelakaMarketPage() {
 async openLoginPageFromMelakaMarketAccount(){
     await this.page.click(this.login_button);
     await this.page.waitForTimeout(3000);
-    await expect(this.page).toHaveURL(/.*\/url/);
+    await expect(this.page).toHaveURL(/.*\/login\?login_challenge=[a-zA-Z0-9]+$/);
+}
+
+async goToProductUrl(){
+    const products = 'auto-celana-150504'
+    const products_url = this.url + '/products/'+products
+    await this.page.goto(products_url);
+    await this.page.waitForSelector(this.add_to_cart_button);
 }
 
 async checkoutProductOnMelakaMarket(){
-
+    this.goToProductUrl();
+    await this.page.click(this.add_to_cart_button);
+    await this.page.waitForSelector(this.checkout_button);
+    await this.page.click(this.checkout_button);
 }
 
 async openLoginPageFromMelakaMarketCheckout(){
-
+    await this.page.waitForSelector(this.login_button);
+    await this.page.click(this.login_button);
+    await this.page.waitForTimeout(3000);
+    await expect(this.page).toHaveURL(/.*\/login\?login_challenge=[a-zA-Z0-9]+$/);
 }
 
 }

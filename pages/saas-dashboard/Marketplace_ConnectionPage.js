@@ -761,7 +761,7 @@ async verifyBannerMelakaMarketIsExist(){
 
 async askAboutMelakaMarketConnection(){
     await this.page.click(this.melaka_market_banner_request_link);
-    // wait for redirection
+    await expect(this.page).toHaveURL(/.*\/api\.whatsapp\.com\/send\/\?phone=6287777760336/);
 }
 
 async seeMelakaMarketFromBanner(){
@@ -811,7 +811,7 @@ async cancelDeleteMelakaMarketConnection(){
 
 async askAdminToDeleteMelakaMarketConnection(){
     await this.page.click(this.melaka_market_remove_connection_popup_ask_admin);
-    //wait for redirection
+    await expect(this.page).toHaveURL(/.*\/api\.whatsapp\.com\/send\/\?phone=6287777760336/);
 }
 }
 

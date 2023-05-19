@@ -122,6 +122,11 @@ async goToRegisterFromLoginPage() {
     await expect(this.page).toHaveURL(/.*\/register/);
 }
 
+async goToRegisterFromLoginPageFromMelakaMarket() {
+    await this.page.click(this.register_text_link);
+    await this.page.waitForTimeout(3000);
+    await expect(this.page).toHaveURL(/.*\/register-market\?login_challenge=[a-zA-Z0-9]+$/);
+}
 async goToHomeFromLoginPage() {
     await this.header.checkMobileView();
     await this.page.click(this.home_menu);

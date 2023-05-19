@@ -1,5 +1,5 @@
 const RandomName = async ()  => {
-    var randomName = "Random ";
+    var randomName = "SDET Random ";
     var possible = "abcdefghijklmnopqrstuvwxyz";
 
     for (var i = 0; i < 5; i++)
@@ -17,7 +17,7 @@ const RandomChar = async ()  => {
     randomName1 += possible.charAt(Math.floor(Math.random() * possible.length));
     randomName2 += possible.charAt(Math.floor(Math.random() * possible.length));
     }
-    
+
     randomName = randomName1 + " " + randomName2
     return randomName;
 }
@@ -72,4 +72,26 @@ const RandomDiscountName = async ()  => {
     return voucher_name;
 }
 
-module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar};
+const RandomNIK = async ()  => {
+    var nik = ''
+    for (var i = 0; i < 6; i++) {
+        nik += Math.floor(Math.random() * 10);
+    }
+    nik += Math.floor(Math.random() * 100).toString().padStart(2, '0');
+    nik += Math.floor(Math.random() * 31).toString().padStart(2, '0');
+    nik += Math.floor(Math.random() * 12).toString().padStart(2, '0');
+    nik += Math.floor(Math.random() * (2003 - 1950) + 1950);
+
+    return nik;
+}
+
+const RandomNIB = async ()  => {
+    var nib = ''
+    for (var i = 0; i < 13; i++) {
+        nib += Math.floor(Math.random() * 10);
+      }
+
+    return nib;
+}
+
+module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB};

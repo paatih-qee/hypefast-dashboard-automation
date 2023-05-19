@@ -3,9 +3,6 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
 test.describe.configure({ mode: 'parallel' });
-// test data
-const new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), password:randomizer.RandomPassword()}
-const new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), password:randomizer.RandomPassword()}
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -19,55 +16,60 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('User successfully register to Melaka Market with new email as individual ( tags: @register-melaka-market )', async ({page})=>
 {
+    const user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), password:randomizer.RandomPassword(), nik:randomizer.RandomNIK(), address_ktp:'Jalan Testing'}
+
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
-    await registerMMPage.fillFormRegistrationWithValidDataAsIndividual();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
+    await registerMMPage.fillFormRegistrationWithValidDataAsIndividual(user);
     await registerMMPage.checkDisclaimerAndClickRegister();
     await registerMMPage.validateSuccessfullyRegistered();
+    // goto melaka market
 });
 
 test('User successfully register to Melaka Market with new email as legal entity ( tags: @register-melaka-market )', async ({page})=>
 {
+    const user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), password:randomizer.RandomPassword(), nik:randomizer.RandomNIK(), nib_number:randomizer.RandomNIB(), address_nib:'Jalan Testing', role:'Manager'}
+
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
-    await registerMMPage.fillFormRegistrationWithValidDataAsLegalEntity();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
+    await registerMMPage.fillFormRegistrationWithValidDataAsLegalEntity(user);
     await registerMMPage.checkDisclaimerAndClickRegister();
     await registerMMPage.validateSuccessfullyRegistered();
+    // goto melaka market
 });
 
-test('User register with NIK that has been registered ( tags: @register-melaka-market )', async ({page})=>
+test('[Defect-5459] User register with NIK that has been registered ( tags: @register-melaka-market )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.validateFormRegistrationWithExistingNIK();
 
 });
 
-test('User register with NIB that has been registered ( tags: @register-melaka-market )', async ({page})=>
+test('[Defect-5461] User register with NIB that has been registered ( tags: @register-melaka-market )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.validateFormRegistrationWithExistingNIB();
-
 });
 
-test('User upload KTP photo with invalid format ( tags: @register-melaka-market )', async ({page})=>
+test('[Defect SAAS-5469] User upload KTP photo with invalid format ( tags: @register-melaka-market )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.uploadKTPPhotoWithInvalidFormat();
 });
 
-test('User upload NIB photo with invalid format ( tags: @register-melaka-market )', async ({page})=>
+test('[Defect SAAS-5469] User upload NIB photo with invalid format ( tags: @register-melaka-market )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.uploadNIBPhotoWithInvalidFormat();
 });
 
@@ -75,7 +77,7 @@ test('Validate form registration when input invalid format ( tags: @register-mel
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.validateRegisterMelakaMarketFormWithInvalidInput();
 });
 
@@ -84,7 +86,7 @@ test('User open "Kebijakan Privasi" from checklist link ( tags: @register-melaka
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.openKebijakanPrivasiLink();
 });
 
@@ -92,50 +94,50 @@ test('User open "Ketentuan Pengguna" from checklist link ( tags: @register-melak
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.openKetentuanPenggunaLink();
 });
 
-test('User already login to Melaka Omni and wants register to Melaka Market with same email ( tags: @register-melaka-market )', async ({page})=>
+test('[Waiting Story SAAS-4948] User already login to Melaka Omni and wants register to Melaka Market with same email ( tags: @register-melaka-market )', async ({page})=>
 {
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.validateEmailConfirmationPage();
     await registerMMPage.clickRegisterWithSameEmail();
     await registerMMPage.validateRegistereFormUsingSameEmail();
 });
 
-test('User already login to Melaka Omni and wants register to Melaka Market with different email ( tags: @register-melaka-market )', async ({page})=>
+test('[Waiting Story SAAS-4948] User already login to Melaka Omni and wants register to Melaka Market with different email ( tags: @register-melaka-market )', async ({page})=>
 {
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.validateEmailConfirmationPage();
     await registerMMPage.clickRegisterWithDifferentEmail();
     await registerMMPage.validateRegistereFormUsingDifferentEmail();
 });
 
-test('User not yet login to Melaka Omni and wants register to Melaka Market with registered email in Melaka Omni and continoue to Login( tags: @register-melaka-market )', async ({page})=>
+test('[Waiting Story SAAS-4948] User not yet login to Melaka Omni and wants register to Melaka Market with registered email in Melaka Omni and continue to Login( tags: @register-melaka-market )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.fillFormRegistrationWithMelakaOmniEmailAccount();
     await registerMMPage.validateEmailConfirmationPage();
     await registerMMPage.clickRegisterWithDSameEmail();
     await registerMMPage.validateRedirectedToLoginPage();
 });
 
-test('User not yet login to Melaka Omni and wants register to Melaka Market with registered email in Melaka Omni but change with different email ( tags: @register-melaka-market )', async ({page})=>
+test('[Waiting Story SAAS-4948] User not yet login to Melaka Omni and wants register to Melaka Market with registered email in Melaka Omni but change with different email ( tags: @register-melaka-market )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.fillFormRegistrationWithMelakaOmniEmailAccount();
     await registerMMPage.validateEmailConfirmationPage();
     await registerMMPage.clickRegisterWithDifferentEmail();
@@ -147,7 +149,7 @@ test('User not yet login chekcout in Melaka Market ( tags: @register-melaka-mark
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.checkoutProductOnMelakaMarket();
     await melakaMarketPage.openLoginPageFromMelakaMarketCheckout();
-    await loginPage.goToRegisterFromLoginPage();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.validateRedirectedToRegisterPage();
 });
 
