@@ -1,0 +1,15 @@
+Scenario : Validate blue line in the card order will be displayed after select particular order
+
+    //SAAS-5094
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab on desktop
+    AND User see selected default is "Semua" tab on desktop
+    AND User will see order card on desktop
+    AND User click checkbox on desktop
+    THEN User validate blue line in the card order will be displayed after select particular order

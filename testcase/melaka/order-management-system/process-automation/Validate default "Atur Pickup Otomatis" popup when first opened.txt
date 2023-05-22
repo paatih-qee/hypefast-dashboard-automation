@@ -1,0 +1,20 @@
+Scenario : Validate default "Atur Pickup Otomatis" popup when first opened
+
+    //SAAS-1510
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" page on desktop
+    AND User see selected default is "Semua" tab on desktop
+    AND User click "Order Baru" tab
+    AND User click "Belum Diproses" tab
+    THEN User validate "Otomasi Proses" button only showing on the "Belum Diproses" child tab
+    AND User validate default button is enable and the status is "Tidak Aktif"
+    AND User click "Atur Pickup Otomatis" icon
+    THEN User will see default "Atur Pickup Otomatis*" toggle will be off
+    AND User will see "Batalkan" button is enable
+    AND User will see "Simpan" button is disable

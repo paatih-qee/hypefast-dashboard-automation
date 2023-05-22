@@ -1,0 +1,19 @@
+Scenario : Validate selected shipping plan still displayed when the order card have status is cancelled on mobile and desktop
+
+    //SAAS-5193
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab on desktop
+    AND User see selected default is "Semua" tab on desktop
+    AND User select order that has status "CANCELLED" on desktop
+    THEN User validate selected shipping plan still displayed when the order card have status is cancelled on desktop
+
+    WHEN User click "Order Baru" tab on mobile
+    AND User see selected default is "Semua" tab on mobile
+    AND User select order that has status "CANCELLED" on mobile
+    THEN User validate selected shipping plan still displayed when the order card have status is cancelled on mobile

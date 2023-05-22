@@ -1,0 +1,14 @@
+Scenario : Validate collapsible button "Lihat 4 Produk Lainya" will change to "Lihat Selengkapnya" on mobile
+
+    //SAAS-5193
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab on mobile
+    AND User see selected default is "Semua" tab on mobile
+    AND User will see order card on mobile
+    THEN User validate collapsible button "Lihat 4 Produk Lainya" will change to "Lihat Selengkapnya" on mobile

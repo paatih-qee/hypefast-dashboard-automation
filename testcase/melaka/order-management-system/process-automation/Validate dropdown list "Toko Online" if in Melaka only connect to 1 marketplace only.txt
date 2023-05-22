@@ -1,0 +1,17 @@
+Scenario : Validate dropdown list "Toko Online" if in Melaka only connect to 1 marketplace only
+
+    //SAAS-1510
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    WHEN User click "Order Baru" page on desktop
+    AND User see selected default is "Semua" tab on desktop
+    AND User click "Order Baru" tab
+    AND User click "Belum Diproses" tab
+    THEN User validate "Otomasi Proses" button only showing on the "Belum Diproses" child tab
+    AND User validate default button is enable and the status is "Tidak Aktif"
+    WHEN User click "Atur Pickup Otomatis" icon
+    AND User click / turn on "Atur Pickup Otomatis*" toggle
+    AND User click "Toko Online" dropdown field
+    THEN User validate dropdown list "Toko Online" option showing is only Shopee

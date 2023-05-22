@@ -1,0 +1,15 @@
+Scenario : Validate product and variant list on the top with quantity & without price on mobile
+
+    //SAAS-5249
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab on mobile
+    AND User see selected default is "Semua" tab on mobile
+    AND User will see order card on mobile
+    AND User click order card on mobile and will be redirect to the order detail on mobile
+    THEN User validate product and variant list on the top with quantity & without price on mobile

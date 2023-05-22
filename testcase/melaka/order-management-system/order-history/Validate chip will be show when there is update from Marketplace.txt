@@ -1,0 +1,15 @@
+Scenario : Validate chip will be show when there is update from Marketplace
+
+    //SAAS-5096
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab
+    AND User see selected default is "Semua" tab
+    AND User click "Detail Pesanan" button from the order card
+    AND User will see Order History section in the "Detail Pesanan" popup
+    THEN User validate chip will be show when there is update from Marketplace

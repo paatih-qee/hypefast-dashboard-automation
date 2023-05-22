@@ -1,0 +1,14 @@
+Scenario : Validate title in the email content
+
+    //SAAS-1681
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab on desktop
+    AND Auto sync is running and successfully sync order
+    AND User open email and search subject "Performa Toko Kamu saat ini!"
+    THEN User validate title in the email content title should have text "Performa Seluruh Toko Kamu Saat ini"

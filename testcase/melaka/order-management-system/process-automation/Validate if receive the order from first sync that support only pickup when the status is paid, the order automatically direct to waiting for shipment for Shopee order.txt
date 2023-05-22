@@ -1,0 +1,15 @@
+Scenario : Validate if receive the order from first sync that support only pickup when the status is paid, the order automatically direct to waiting for shipment for Shopee order
+
+    //SAAS-1512
+    Precondition :
+    GIVEN User already activated "Pickup Otomatis"
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/process-automation/Validate label "Atur Pickup Otomatis" will be active after user already set the "Atur Pickup Otomatis".txt
+
+    AND User go to the "Koneksi Toko Online" page
+    AND User remove all marketplace connection and success
+    AND User do order from Shopee and the order support only pickup shipping plan and the order has "ACCEPTED" status
+    AND User reconnect all marketplace connection and success
+    WHEN User select order that has status "Paid" and support only pickup shipping plan
+    THEN User validate if receive the order that support only pickup when the status is paid, the order automatically direct to waiting for shipment for Tokopedia order
+    AND User will see delivery courier name
+    AND User will see awb number

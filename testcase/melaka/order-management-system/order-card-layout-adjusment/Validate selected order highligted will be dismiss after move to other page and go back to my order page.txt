@@ -1,0 +1,17 @@
+Scenario : Validate selected order highligted will be dismiss after move to other page and go back to my order page
+
+    //SAAS-5094
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab on desktop
+    AND User see selected default is "Semua" tab on desktop
+    AND User will see order card on desktop
+    AND User click all checkbox on desktop
+    THEN User validate after click "Pilih Semua" checkbox all of shopee order will display selected order highligted and tokopedia order no displayed selected order highligted
+    WHEN User go to other page
+    AND User validate selected order highligted will be dismiss after move to other page and go back to my order page

@@ -1,0 +1,18 @@
+Scenario : Validate background colour for the selected shipping plan in the order list
+
+    //SAAS-5193
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Order Baru" tab on desktop
+    AND User see selected default is "Semua" tab on desktop
+    AND User select order that has status "ACCEPTED" on desktop
+    AND User click "Atur Pengiriman" button on desktop
+    AND User select "Dropoff" shipping plan on desktop
+    AND User click "Simpan" button from "Atur Pengiriman" popup on desktop
+    THEN User validate selected shipping plan "Dropoff" will be displayed in the order card after success set shipping dropoff plan on desktop
+    AND User validate background colour for the selected shipping plan in the order list is purple
