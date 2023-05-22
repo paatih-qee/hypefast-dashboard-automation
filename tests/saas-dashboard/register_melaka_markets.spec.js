@@ -40,24 +40,28 @@ test('User successfully register to Melaka Market with new email as legal entity
     // goto melaka market
 });
 
-test('[Defect-5459] User register with NIK that has been registered ( tags: @register-melaka-market )', async ({page})=>
+test('User register with NIK that has been registered ( tags: @register-melaka-market )', async ({page})=>
 {
+    var user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), password:randomizer.RandomPassword(), nik:'', address_ktp:'Jalan Testing'}
+
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
     await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
-    await registerMMPage.validateFormRegistrationWithExistingNIK();
+    await registerMMPage.validateFormRegistrationWithExistingNIK(user);
 
 });
 
-test('[Defect-5461] User register with NIB that has been registered ( tags: @register-melaka-market )', async ({page})=>
+test('User register with NIB that has been registered ( tags: @register-melaka-market )', async ({page})=>
 {
+    var user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), password:randomizer.RandomPassword(), nik:randomizer.RandomNIK(), nib_number:'', address_nib:'Jalan Testing', role:'Manager'}
+
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
     await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
-    await registerMMPage.validateFormRegistrationWithExistingNIB();
+    await registerMMPage.validateFormRegistrationWithExistingNIB(user);
 });
 
-test('[Defect SAAS-5469] User upload KTP photo with invalid format ( tags: @register-melaka-market )', async ({page})=>
+test('User upload KTP photo with invalid format ( tags: @register-melaka-market )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
@@ -65,7 +69,7 @@ test('[Defect SAAS-5469] User upload KTP photo with invalid format ( tags: @regi
     await registerMMPage.uploadKTPPhotoWithInvalidFormat();
 });
 
-test('[Defect SAAS-5469] User upload NIB photo with invalid format ( tags: @register-melaka-market )', async ({page})=>
+test('User upload NIB photo with invalid format ( tags: @register-melaka-market )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();

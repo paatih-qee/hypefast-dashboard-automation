@@ -377,14 +377,14 @@ async validateRegisterMelakaMarketFormWithInvalidInput(){
 }
 
 async validateFormRegistrationWithExistingNIK(user){
-    user.nik = ''; // uniqe nik
+    user.nik = '3212240909903333'; // uniqe nik
     await this.fillFormRegistrationWithValidDataAsIndividual(user)
     await this.checkDisclaimerAndClickRegister();
     await expect(this.page.locator(this.register_number_ktp_field_error_text)).toHaveText('Nomor KTP sudah terdaftar di Melaka Market.');
 }
 
 async validateFormRegistrationWithExistingNIB(user){
-    user.nib_number = ''; // uniqe nik
+    user.nib_number = '0857909093333'; // uniqe nik
     await this.fillFormRegistrationWithValidDataAsLegalEntity(user);
     await this.checkDisclaimerAndClickRegister();
     await expect(this.page.locator(this.register_nib_number_field_error_text)).toHaveText('Nomor NIB sudah terdaftar di Melaka Market.');
@@ -392,28 +392,36 @@ async validateFormRegistrationWithExistingNIB(user){
 
 async validateUploadPhotoIsFailed(file_type){
     if (file_type == 'ktp'){
-        await expect(this.page.locator(this.register_upload_ktp_error_text)).toHaveText('Upload Gagal');
-        await expect(this.page.locator(this.register_upload_ktp_error_text)).toHaveAttribute('class', 'text-red');
+        await expect(this.page.locator(this.register_upload_ktp_error_text)).toHaveText('Wajib diisi dengan ukuran file maksimal 5MB.');
+        await expect(this.page.locator(this.register_upload_ktp_error_text)).toHaveAttribute('class', /text-red-R700/);
         await expect(this.page.locator(this.register_reupload_ktp_link)).toBeVisible();
-    } else if (file_type == 'nib'){
-        await expect(this.page.locator(this.register_upload_nib_error_text)).toHaveText('Upload Gagal');
-        await expect(this.page.locator(this.register_upload_nib_error_text)).toHaveAttribute('class', 'text-red');
+    } else if (file_type == 'nib') {
+        await expect(this.page.locator(this.register_upload_nib_error_text)).toHaveText('Wajib diisi dengan ukuran file maksimal 5MB.');
+        await expect(this.page.locator(this.register_upload_nib_error_text)).toHaveAttribute('class', /text-red-R700/);
         await expect(this.page.locator(this.register_reupload_nib_link)).toBeVisible();
-    } else {
+    } else{
         console.error('File Type Undefined')
     }
 }
 
 async uploadKTPPhotoWithInvalidFormat(){
-    const filePath = '';
+    const filePath = './utils/source-files/Photo more than 5MB.jpeg';
+    await this.validateRegisterFormTitle();
+    await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
+    await this.page.click(this.register_individual_radio_button);
     await this.uploadKTPPhoto(filePath);
-    await this.validateUploadPhotoIsFailed();
+    await this.validateUploadPhotoIsFailed('ktp');
 }
 
 async uploadNIBPhotoWithInvalidFormat(){
-    const filePath = '';
+    const filePath = './utils/source-files/Photo more than 5MB.jpeg';
+    await this.validateRegisterFormTitle();
+    await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
+    await this.page.click(this.register_legal_entity_radio_button);
+    await this.page.click(this.register_legal_entity_type_dropdown);
+    await this.page.click(this.register_legal_entity_type_pt_option);
     await this.uploadNIBPhoto(filePath);
-    await this.validateUploadPhotoIsFailed();
+    await this.validateUploadPhotoIsFailed('nib');
 }
 
 async openKetentuanPenggunaLink(){
