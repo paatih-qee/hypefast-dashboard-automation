@@ -56,7 +56,7 @@ test('User open the order list page after marketplace connected and there is no 
     await myOrderPage.verifyNoOrderInTheList();
 });
 
-test('Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Defect SAAS-5543 - Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     update_email_data = {email:randomizer.RandomEmail()}
@@ -480,7 +480,7 @@ test.skip('Validate cancel popup content on order status that available can be c
     await myOrderPage.validateCancelOptionPopupAndCancelOrderIsDisable(tokopedia_order_id_for_waiting_for_shipment_order);
 });
 
-test('Input reason text more than 200 char ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Defect SAAS-5433 - Input reason text more than 200 char ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id_for_paid_order = '230223R0GD0QN4999'
