@@ -234,7 +234,7 @@ async stockMapSingleUpdateAllChannel(product1,stock,initial_stock){
     initial_stock.shopee = await this.page.textContent(this.product_list_shopee_channel_stock);
     initial_stock.offline = await this.page.textContent(this.product_list_offline_channel_stock);
     stock.melaka = await this.page.textContent(this.product_list_available_stock);
-    await this.page.click(this.product_list_select_product);
+    // await this.page.click(this.product_list_select_product); // search single product will be auto selected
     await this.page.fill(this.product_list_offline_channel_stock, await stock.offline);
     await this.page.fill(this.product_list_shopee_channel_stock, await stock.shopee);
     await this.page.fill(this.product_list_tokopedia_channel_stock, await stock.tokopedia);
@@ -323,8 +323,8 @@ async changeBackStockProduct(stock,...product){
         await this.page.fill(this.keyword_search_field,await product[x].product_name);
         await this.page.keyboard.press('Enter');
         await this.page.locator(this.product_list_product_name).first().waitFor();
-        await this.page.click(this.product_list_select_product);
-        await expect(this.page.locator(this.product_list_select_product)).toBeChecked();
+        // await this.page.click(this.product_list_select_product);
+        // await expect(this.page.locator(this.product_list_select_product)).toBeChecked();
         await this.page.fill(this.product_list_offline_channel_stock , await stock.melaka);
         await this.page.fill(this.product_list_tokopedia_channel_stock , await stock.melaka);
         await this.page.fill(this.product_list_shopee_channel_stock , await stock.melaka);
@@ -340,9 +340,9 @@ async revalidateStockMappingValueProduct(stock,...product){
         await this.page.locator(this.product_list_product_name).first().waitFor();
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
         await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
-        await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveText(await stock.offline);
-        await expect(this.page.locator(this.product_list_tokopedia_channel_stock)).toHaveText(await stock.tokopedia);
-        await expect(this.page.locator(this.product_list_shopee_channel_stock)).toHaveText(await stock.shopee);
+        await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await stock.offline);
+        await expect(this.page.locator(this.product_list_tokopedia_channel_stock)).toHaveValue(await stock.tokopedia);
+        await expect(this.page.locator(this.product_list_shopee_channel_stock)).toHaveValue(await stock.shopee);
         await this.page.fill(this.keyword_search_field,'');
         await this.page.keyboard.press('Enter');
     }

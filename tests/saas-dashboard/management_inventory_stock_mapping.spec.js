@@ -196,7 +196,7 @@ test('Verified User upload product stock to tiktok use update sekaligus( tags: @
     await managementInventoryStockMapping.stockMappingProductBulkUpdateTiktok(product1, stock);
 });
 
-test('Verified User upload product stock to all channel use update one by one // defect saas-5112 ( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User upload product stock to all channel use update one by one( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const stock ={ offline:'2', tokopedia:'2', shopee:'2', melaka:''}
