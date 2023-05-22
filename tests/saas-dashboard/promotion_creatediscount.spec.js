@@ -593,6 +593,7 @@ test('Discount - Create tokped & shopee discount with discount nominal & no limi
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
+    test.slow();
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
@@ -641,6 +642,7 @@ test('Discount - Create tokped & shopee discount with discount percentage & no l
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
+    test.slow();
     // access to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();

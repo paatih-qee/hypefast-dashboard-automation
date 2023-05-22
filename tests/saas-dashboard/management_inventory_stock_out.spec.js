@@ -19,6 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockOutPage = saasDashboard.getManagementInventoryStockOutPage();
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
+    env = process.env.ENV;
 });
 
 test('Verified user fill stock in form for pengembalian( tags: @melaka-product-list )', async ({page})=>
@@ -251,4 +252,49 @@ test('Verified User bulk remove product for stock out( tags: @stock-out-done-adj
     await managementInventoryStockOutPage.validateRemoveBulkUpdate(product1, product2);
     // re-add product after delete the product , adjust touatomate SAAS-3910
     await managementInventoryStockOutPage.selectAndAddProductFromPopup(product1, product2);
+});
+
+test('Verified user Melaka market add stock out( tags: @reseller-platform-r2)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const product1 = {product_name:'auto melaka market 080501', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'auto melaka market 090501', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    
+    // saas-221 // saas-3164
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (connect to melaka market)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to stock out page
+    await managementInventoryProductListPage.accessNewStockMovementStockOut();
+    // validate add stock out using category barang hilang atau rusak
+    await managementInventoryStockOutPage.stockOutRusakDanHilang(product1,product2);
+});
+
+test('Validate user melaka market stock out using product with variant( tags: @reseller-platform-r2 )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const product = {product_name:'auto variant mm v080502', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant3 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'20000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+    const product_variant4 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'15000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+
+    // saas-221
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (connect to melaka market)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to stock out page
+    await managementInventoryProductListPage.accessNewStockMovementStockOut();
+    // access to stock out product with variant
+    await managementInventoryStockOutPage.stockOutProductWithVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });

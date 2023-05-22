@@ -193,3 +193,26 @@ test('Verified user add product with variant(tags: @melaka-product-list)', async
     await managementInventoryAddMelakaProductPage.validateSaveOnlyToMelaka();
     // validate the product on SKU mapping
 });
+
+test('Verified user melaka market add product only to melaka channel (tags: @reseller-platform-r2)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const add_product = {name:'valid testing product', description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (connect to melaka market)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await managementInventoryProductListPage.accessAddProduct();
+    // validate product in sku mapping
+    await managementInventoryAddMelakaProductPage.validateProductMelakaInput(add_product);
+    // select only update to melaka
+    await managementInventoryAddMelakaProductPage.validateSaveOnlyToMelaka();
+    // validate the product on SKU mapping
+});

@@ -196,7 +196,7 @@ test('Verified User upload product stock to tiktok use update sekaligus( tags: @
     await managementInventoryStockMapping.stockMappingProductBulkUpdateTiktok(product1, stock);
 });
 
-test('Verified User upload product stock to all channel use update one by one( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User upload product stock to all channel use update one by one ( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const stock ={ offline:'2', tokopedia:'2', shopee:'2', melaka:''}
@@ -383,11 +383,11 @@ test('Verified User Melaka market gets the problematic stock( tags: @reseller-pl
     await managementInventoryStockMapping.validateMMProductMappingProductWithStockProblem(product1, product2);
 });
 
-test('Verified User Melaka market access stock in from problematic stock banner //Defect SAAS-5202 ( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User Melaka market access stock in from problematic stock banner ( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
-    const product1 = { product_name:'poster mobil 050523001', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'' , melaka_stock:'34'}
-    const product2 = { product_name:'auto problematic variant 1505', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = { product_name:'auto problematic variant 1505', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'' , melaka_stock:'34'}
+    const product2 = { product_name:'poster mobil 050523001', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-219
     // Go to login page from landing page

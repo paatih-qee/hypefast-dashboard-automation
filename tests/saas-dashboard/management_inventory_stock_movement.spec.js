@@ -20,6 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockOutPage = saasDashboard.getManagementInventoryStockOutPage();
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
     managementInventoryStockMovementDetailsPage = saasDashboard.getManagementInventoryStockMovementDetailsPage();
+    env = process.env.ENV;
 });
 
 test('Verified user click stock movement all and filter( tags:@stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
@@ -164,4 +165,62 @@ test('Validate bread crumb on stock in and stock out ( tags:@melaka-product-list
     await homePage.goToProductListSubmenu();
     // access to stock out page
     await managementInventoryProductListPage.accessNewStockMovementStockOut();
+});
+
+test('Verified user melaka market validate stock movement for stock out barang rusak atau hilang using product without variant ( tags: @reseller-platform-r2)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const product1 = {product_name:'auto melaka market 080501', product_sku:'', product_available_stock:'',total_stock_out:'2',cost_price:'111',total_cost_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const movement_info = {category_activity:'', activity_date:'', saving_notes:'only for testing'};
+
+    // saas-2126 // saas-2083
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (connect to melaka market)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to stock out page
+    await managementInventoryProductListPage.accessNewStockMovementStockOut();
+    // validate add stock out using category barang hilang atau rusak
+    await managementInventoryStockOutPage.stockOutWithCostPriceRusakDanHilangAndDetails(movement_info,product1);
+    // access stock movement 
+    await managementInventoryStockMovementPage.validateStockOutProductDamageAndLost(movement_info,product1);
+    // access to stock movement detail
+    await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
+    // validate stock out movement detail
+    await managementInventoryStockMovementDetailsPage.validateDetailStockOutProduct(movement_info, product1);
+    // click to access product list sub menu
+    await homePage.goToProductListSubmenu();
+    // validate it moves to product list page
+    await managementInventoryProductListPage.validateProductListPageStaticText(); 
+});
+
+test('Verified user melaka market Validate stock movement for stock out barang rusak atau hilang using product with variant( tags: @reseller-platform-r2)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const product = {product_name:'chino pants 050523004', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_out:'2',variant_cost_price:'111', variant_total_cost_price:''}
+    const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_out:'2',variant_cost_price:'111', variant_total_cost_price:''}
+
+    // saas-2126 // saas-2083
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (connect to melaka market)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to stock out page
+    await managementInventoryProductListPage.accessNewStockMovementStockOut();
+    // access to stock movement page
+    await managementInventoryStockOutPage.stockOutWithCostProductWithVariant(product, product_variant1, product_variant2);
+    // validate stock in pembelian variant out stock movement page
+    await managementInventoryStockMovementPage.validateStockOutDamageLostWithVariant(product, product_variant1, product_variant2);
+    // validate click lihat detail
+    await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
+    // validate lihat detail
 });
