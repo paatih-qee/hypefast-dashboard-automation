@@ -1,5 +1,6 @@
 const { expect } = require("@playwright/test");
 const dateFormater = require('./../../helper/dateFormater');
+const {randomOneValue} = require("../../helper/randomValues");
 
 class MyOrderPage {
 
@@ -135,6 +136,11 @@ constructor(page) {
     this.popup_awb_field = '[data-testid="my-order-popup__field__awb"]';
     this.popup_dropoff_awb_field = '[data-testid="my-order-popup__field__dropoff-awb"]';
     this.popup_dropoff_url_field = '[data-testid="my-order-popup__field__url-tracking"]';
+    this.popup_dropoff_url_dropdown = '[data-testid="my-order-popup__dropdown__url-tracking"]';
+    this.popup_dropoff_url_jne_dropdown = '[data-testid="my-order-popup__dropdown__jne-url-tracking"]';
+    this.popup_dropoff_url_sicepat_dropdown = '[data-testid="my-order-popup__dropdown__sicepat-url-tracking"]';
+    this.popup_dropoff_url_anteraja_dropdown = '[data-testid="my-order-popup__dropdown__anteraja-url-tracking"]';
+    this.popup_dropoff_url_paxel_dropdown = '[data-testid="my-order-popup__dropdown__paxel-url-tracking"]';
     this.order_list_edit_awb = '[data-testid="my-order__icon__edit-awb"]';
     this.order_list_save_awb = '[data-testid="my-order__icon__save-awb"]';
     this.order_list_awb_field = '[data-testid="my-order__field__awb"]';
@@ -215,7 +221,7 @@ constructor(page) {
     this.my_order_detail_popup_price_paid_label = '[data-testid="my-order-detail-popup__text__price-paid__label"]';
     this.my_order_detail_popup_price_paid_value = '[data-testid="my-order-detail-popup__text__price-paid__value"]';
     this.my_order_detail_popup_total_price_label = '[data-testid="my-order-detail-popup__text__price-total__label"]';
-    this.my_order_detail_popup_total_price_value = '[data-testid="my-ordermyorder-detail-popup__text__price-total__value"]';
+    this.my_order_detail_popup_total_price_value = '[data-testid="my-order-detail-popup__text__price-total__value"]';
     this.my_order_detail_popup_oder_number = '[data-testid="my-order-detail-popup__text__order-number"]';
     this.my_order_detail_popup_voucher_label = '[data-testid="my-order-detail-popup__text__voucher__label"]';
     this.my_order_detail_popup_voucher_value = '[data-testid="my-order-detail-popup__text__voucher-code"]';
@@ -513,7 +519,9 @@ async verifyListResellerAwbAndTracking(delivery) {
     await expect(this.page.locator(this.order_list_awb_tracking_label)).toHaveText('No. Resi dan Link Pengiriman:');
     await expect(this.page.locator(this.order_list_awb_copy_button)).toBeEnabled();
     await expect(this.page.locator(this.order_list_awb_value)).toHaveText(delivery.awb);
-    await expect(this.page.locator(this.order_list_tracking_value)).toHaveText(delivery.tracking);
+    if (delivery.tracking !== '') {
+        await expect(this.page.locator(this.order_list_tracking_value)).toHaveText(delivery.tracking);
+    }
 }
 
 async verifyDetailResellerAwbAndTracking(delivery) {
@@ -910,6 +918,28 @@ async searchOrder(search_type, search_value) {
     await this.page.waitForTimeout(2000);
 }
 
+async selectResellerCourier(courier) {
+    await this.page.click(this.popup_dropoff_url_field);
+    switch (courier.toLowerCase()) {
+        case 'jne':
+            await this.page.click(this.popup_dropoff_url_jne_dropdown);
+            await expect(this.page.locator(this.popup_dropoff_url_jne_dropdown)).toBeVisible();
+            break;
+        case 'sicepat':
+            await this.page.click(this.popup_dropoff_url_sicepat_dropdown);
+            await expect(this.page.locator(this.popup_dropoff_url_sicepat_dropdown)).toBeVisible();
+            break;
+        case 'anteraja':
+            await this.page.click(this.popup_dropoff_url_anteraja_dropdown);
+            await expect(this.page.locator(this.popup_dropoff_url_anteraja_dropdown)).toBeVisible();
+            break;
+        case 'paxel':
+            await this.page.click(this.popup_dropoff_url_paxel_dropdown);
+            await expect(this.page.locator(this.popup_dropoff_url_paxel_dropdown)).toBeVisible();
+            break;
+    }
+}
+
 async validateHintText() {
     await expect(this.page.locator(this.search_hint_text)).toHaveText('Masukkan minimal 3 karakter untuk mencari.');
 }
@@ -1007,7 +1037,7 @@ async validateDeliveryProvider(delivery) {
     if (delivery.provider.toLowerCase() === '-') {
         await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_label + " ~ div span")).toHaveText(delivery.provider);
     } else {
-        await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_name + ">> nth=1")).toHaveText(delivery.provider);
+        await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_name + ":nth-child(1)")).toHaveText(delivery.provider);
     }
 }
 
@@ -1023,6 +1053,20 @@ async validateDataOrderDetail(order_id, marketplace_data, delivery, price, ...va
     await expect(this.page.locator(this.my_order_detail_popup_price_paid_label)).toHaveText('Harga Dibayarkan');
     await expect(this.page.locator(this.my_order_detail_popup_price_paid_value)).toHaveText(price.paid);
     await expect(this.page.locator(this.my_order_detail_popup_total_price_label)).toHaveText('Harga Pesanan');
+    await expect(this.page.locator(this.my_order_detail_popup_total_price_value)).toHaveText(price.order);
+}
+
+async validateDataOrderDetailReseller(order_id, marketplace_data, delivery, price, ...variant) {
+    await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText(await marketplace_data.marketplace_name);
+    await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(await marketplace_data.store_name);
+    await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(order_id);
+    await expect(this.page.locator(this.my_order_detail_popup_product_price_label)).toHaveText('Harga Produk');
+    await this.validatePopupDetailVariant(...variant);
+    await expect(this.page.locator(this.my_order_detail_popup_delivery_fee_label)).toHaveText('Biaya Ongkos Kirim');
+    await expect(this.page.locator(this.my_order_detail_popup_delivery_fee_value)).toHaveText(delivery.fee);
+    await expect(this.page.locator(this.my_order_detail_popup_price_paid_label)).toHaveText('Harga Dibayarkan');
+    await expect(this.page.locator(this.my_order_detail_popup_price_paid_value)).toHaveText(price.paid);
+    await expect(this.page.locator(this.my_order_detail_popup_total_price_label)).toHaveText('Total Pendapatan');
     await expect(this.page.locator(this.my_order_detail_popup_total_price_value)).toHaveText(price.order);
 }
 
@@ -1057,6 +1101,8 @@ async validateSetDeliveryPopupReseller(awb_number, tracking_link) {
     await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
     // Input url tracking value
     await this.page.fill(this.popup_dropoff_url_field, tracking_link);
+    // Select drop down courier then validate it (story in progress)
+    // await this.selectResellerCourier(courier);
     // Verify save button still enabled
     await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
 

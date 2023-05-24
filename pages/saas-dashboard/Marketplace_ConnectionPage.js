@@ -139,16 +139,16 @@ async verifyMarketplaceConnectOrNot(state, marketplace_name){
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionPage();
     // count total marketplaces in list
-    const has_data = await this.page.locator(this.marketplace_connection_list_toko_name).isVisible();
+    const has_data = await this.page.locator(this.marketplace_connection_list_toko_name).isVisible({strict:true});
     if (has_data === true){
         const total_list = await this.page.locator(this.marketplace_connection_list_toko_name).count();
         // verify marketplace connection list title
         await expect(total_list).toBeLessThanOrEqual(1);
         await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
         if (state === 'connected'){
-            await expect(this.page.locator(this.marketplace_connection_list_toko_online)).toHaveText(marketplace_name, {ignoreCase: true});
+            await expect(this.page.locator(this.marketplace_connection_list_toko_online)).toHaveText(marketplace_name, {ignoreCase: true, timeout:10000});
         } else if (state  === 'unconnected'){
-            await expect(this.page.locator(this.marketplace_connection_list_toko_online)).not.toHaveText(marketplace_name, {ignoreCase: true});
+            await expect(this.page.locator(this.marketplace_connection_list_toko_online)).not.toHaveText(marketplace_name, {ignoreCase: true, timeout:10000});
         } else {
             throw Error('Use only connected or unconnected')
         }

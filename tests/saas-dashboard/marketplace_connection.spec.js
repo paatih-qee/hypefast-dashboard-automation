@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+let env = process.env.ENV;
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -58,7 +59,7 @@ test('Access marketplace connection from campaign when user have 1 marketplace c
 
 test('Add marketplace connection when user only have Tokopedia connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
-    const account = {email:'saprul@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_STAGING_REGISTERED_EMAIL'], password:process.env[env+'_STAGING_REGISTERED_PASSWORD']}
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();

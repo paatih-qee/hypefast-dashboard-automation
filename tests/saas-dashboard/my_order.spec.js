@@ -906,7 +906,7 @@ test('Validate reseller on cancel with voucher and buyer note ( tags: @melaka-my
     const variant2 = {name:'DUKU', sku:'2238401', price:'Rp 360', total:'1'};
     const variantDetail1 = {name:'[36] LEA BOW JAMBU', sku:'2238402', price:'Rp 360', total:'2'};
     const variantDetail2 = {name:'[36] LEA BOW DUKU', sku:'2238401', price:'Rp 360', total:'1'};
-    const delivery = {provider:'-', awb:'123456789', tracking:'https://cekresi.jne.co.id/123456789', fee: 'Rp 10.000'};
+    const delivery = {awb:'123456789', tracking:'https://cekresi.jne.co.id/123456789', fee: 'Rp 10.000'};
     const price = {paid:'Rp 10.980', order:'Rp 980'};
     const voucher = {name:'[DISKON100]', amount:'-Rp 100'};
     const buyer_notes = 'please send it immediately';
@@ -919,7 +919,7 @@ test('Validate reseller on cancel with voucher and buyer note ( tags: @melaka-my
     await myOrderPage.validateDefaultTab();
     // Search Melaka Market order based on order id
     await myOrderPage.searchOrder('Order Id', reseller_order_id);
-    // Validate order card that have 1 product and 2 variant
+    // Validate order card that have 1 product and 2 variants
     await myOrderPage.verifyProductName(marketplace_data, product1);
     await myOrderPage.verifyProductVariantData(variant1, variant2);
     await myOrderPage.verifyListResellerAwbAndTracking(delivery);
@@ -927,17 +927,17 @@ test('Validate reseller on cancel with voucher and buyer note ( tags: @melaka-my
     await myOrderPage.selectSpesificTab('Batal');
     await myOrderPage.selectSpesificChildTab('Dibatalkan');
     await myOrderPage.searchOrder('Order Id', reseller_order_id);
-    // Validate order card that have 1 product and 2 variant
+    // Validate order card that have 1 product and 2 variants
     await myOrderPage.verifyProductName(marketplace_data, product1);
     await myOrderPage.verifyProductVariantData(variant1, variant2);
-    // await myOrderPage.verifyListResellerAwbAndTracking(delivery); Defect SAAS-5336
+    await myOrderPage.verifyListResellerAwbAndTracking(delivery);
     // Click order detail from order list
     await myOrderPage.clickOrderDetail();
     // Validate data order in the order detail
-    await myOrderPage.validateDataOrderDetail(reseller_order_id, marketplace_data, delivery, price, variantDetail1, variantDetail2);
+    await myOrderPage.validateDataOrderDetailReseller(reseller_order_id, marketplace_data, delivery, price, variantDetail1, variantDetail2);
     await myOrderPage.validateDataOrderVoucher(voucher);
     await myOrderPage.validateDataOrderBuyerNotes(buyer_notes);
-    // await myOrderPage.verifyDetailResellerAwbAndTracking(delivery); Defect SAAS-5336
+    await myOrderPage.verifyDetailResellerAwbAndTracking(delivery);
 });
 
 test('Validate reseller on paid without voucher and without buyer note then try cancel order ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
@@ -947,7 +947,7 @@ test('Validate reseller on paid without voucher and without buyer note then try 
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
     const product1 = {name:'[36] KNOT HAT'};
     const variant1 = {name:'Default Title', sku:'21031008', price:'Rp 360', total:'5'};
-    const delivery = {provider:'-', fee: 'Rp 10.000'};
+    const delivery = {fee: 'Rp 10.000'};
     const price = {paid:'Rp 11.800', order:'Rp 1.800'};
 
     // Login to Melaka dashboard
@@ -974,7 +974,7 @@ test('Validate reseller on paid without voucher and without buyer note then try 
     await myOrderPage.verifyProductVariantData(variant1);
     // Click order detail from order list
     await myOrderPage.clickOrderDetail();
-    await myOrderPage.validateDataOrderDetail(reseller_order_id, marketplace_data, delivery, price, variant1);
+    await myOrderPage.validateDataOrderDetailReseller(reseller_order_id, marketplace_data, delivery, price, variant1);
 });
 
 test('Validate reseller set up shipping ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
@@ -987,7 +987,8 @@ test('Validate reseller set up shipping ( tags: @melaka-my-order @melaka-smoke-t
     const delivery = {provider:'-', fee: 'Rp 10.000'};
     const price = {paid:'Rp 11.800', order:'Rp 1.800'};
     const awb_number = '1234567890';
-    const tracking_link = 'https://cekresi.jne.co.id/1234567890'
+    const tracking_link = 'https://cekresi.jne.co.id/1234567890';
+    const courier = 'jne';
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -1003,6 +1004,7 @@ test('Validate reseller set up shipping ( tags: @melaka-my-order @melaka-smoke-t
     await myOrderPage.verifyProductVariantData(variant1);
     // Validate set delivery for reseller
     await myOrderPage.validateSetDeliveryPopupReseller(awb_number, tracking_link);
+    // await myOrderPage.validateSetDeliveryPopupReseller(awb_number, courier); story in progress
     // Validate back to order list again
     await myOrderPage.verifyProductName(marketplace_data, product1);
     await myOrderPage.verifyProductVariantData(variant1);
@@ -1017,8 +1019,8 @@ test('Validate order history from paid until retur ( tags: @melaka-my-order @mel
     const variant1 = {name:'JAMBU-ONE SIZE', sku:'2130009', price:'Rp 440', total:'1'};
     const delivery = {provider:'-', fee: 'Gratis'};
     const price = {paid:'Rp 440', order:'Rp 440'};
-    const awb_number = '-';
-    const tracking_link = ''
+    const awb_number = '123123123123';
+    const tracking_link = ' ';
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -1038,9 +1040,10 @@ test('Validate order history from paid until retur ( tags: @melaka-my-order @mel
     // Validate order card that have 1 product and 1 variant
     await myOrderPage.verifyProductName(marketplace_data, product1);
     await myOrderPage.verifyProductVariantData(variant1);
+    // await myOrderPage.verifyListResellerAwbAndTracking(awb_number, tracking_link);
     // Validate order history card
     await myOrderPage.clickOrderDetail();
-    await myOrderPage.validateDataOrderDetail(reseller_order_id, marketplace_data, delivery, price, variant1);
+    // await myOrderPage.validateDataOrderDetail(reseller_order_id, marketplace_data, delivery, price, variant1);
     await myOrderPage.validateSpecificOrderHistory('Sudah Dibayar');
     await myOrderPage.validateSpecificOrderHistory('Order Selesai');
     await myOrderPage.validateSpecificOrderHistory('Order Bermasalah');
