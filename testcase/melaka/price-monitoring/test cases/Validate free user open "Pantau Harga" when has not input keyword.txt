@@ -1,0 +1,17 @@
+Validate free user open "Pantau Harga" when has not input keyword
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND User subscribtion plan is Free
+        WHEN User open "Pantau Harga" menu
+        THEN User should see "Pantau Harga" page
+        AND User should see "Daftar Pantau Harga" section
+        AND User should see image with text "Belum ada daftar pantau harga."
+        AND User should see free notification banner subscribtion info with following content :
+            """
+            Jenis langganan saat ini: GRATIS
+            Maksimal keyword dipantau: 3
+
+            Hubungi Admin Melaka untuk memantau lebih banyak keyword.
+            """
+        AND User should see text-link "Hubungi Admin Melaka"

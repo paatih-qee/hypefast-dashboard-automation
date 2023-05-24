@@ -1,0 +1,18 @@
+Validate user success to upload keyword rules file
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Panta Harga"
+        AND User should see page description with "Pantau harga produkmu dan lihat perbedaannya"
+        AND User should see button "Tambah Keyword"
+        WHEN User click "Tambah Keyword" button
+        THEN User redirected to Tambah Keyword page
+        AND Simpan button should be disabled
+        AND User should see upload button enabled
+        AND User should see requirement file info text as "Ketentuan format file hanya .CSV & file berukuran maksimal 5MB."
+        WHEN User click upload button
+        AND User put file with valid format
+        AND Upload button should be disabled during upload process
+        AND Upload process should be success
+        THEN Simpan button should be enabled

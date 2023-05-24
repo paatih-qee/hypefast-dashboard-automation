@@ -1,0 +1,16 @@
+Validate has reached maximum limit keyword to be imported
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Panta Harga"
+        AND User should see page description with "Pantau harga produkmu dan lihat perbedaannya"
+        AND User should see button "Tambah Keyword"
+        WHEN User click "Tambah Keyword" button
+        THEN User redirected to Tambah Keyword page
+        AND User already successfully upload keyword rules file
+        AND User should warning see notification bar that user has reach daily limit with following content :
+            """
+            Batas Maksimum Kata Kunci Tercapai
+            Maaf, kamu telah mencapai batas maksimum jumlah keyword yang dapat dipantau. Silakan hapus beberapa kata kunci dan coba lagi.
+            """

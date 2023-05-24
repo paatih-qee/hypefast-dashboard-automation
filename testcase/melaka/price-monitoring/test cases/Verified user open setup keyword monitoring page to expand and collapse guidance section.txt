@@ -1,0 +1,25 @@
+Verified user open setup keyword monitoring page to expand and collapse guidance section
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Panta Harga"
+        AND User should see page description with "Pantau harga produkmu dan lihat perbedaannya"
+        AND User should see button "Tambah Keyword"
+        WHEN User click "Tambah Keyword" button
+        THEN User redirected to Tambah Keyword page
+        AND "Petunjuk Pengisian Template" section is collapse
+        WHEN User expand "Petunjuk Pengisian Template" section
+        THEN User should see "Petunjuk Pengisian Template" content with following rules:
+            """
+            1.Product Title Keyword: Isi kolom dengan kata kunci pencarian yang akan dipantau secara terus-menerus.
+            2.Price Rules: Pilih operasi aturan harga yang ingin diterapkan pada kata kunci pencarian, seperti lebih besar dari (">"), lebih kecil dari ("<").
+            3.Price Amount: Masukkan harga rupiah yang akan menjadi batas peringatan saat harga produk melewati aturan harga yang ditentukan.
+            4.Discount Rules (opsional): Pilih operasi aturan diskon yang ingin diterapkan pada kata kunci pencarian, seperti lebih besar dari (">"), lebih kecil dari ("<").
+            5.Discount Percentage (opsional): Tentukan persentase diskon yang akan menjadi batas peringatan saat diskon produk melewati aturan diskon yang ditentukan.
+            6.Frequency: Tentukan interval waktu isi dengan “d” (daily/harian) atau “w” (weekly/mingguan) untuk memperbarui data dan melihat perubahan harga produk.
+            7.Shopee: Isi dengan "Y" atau "N" untuk menentukan apakah kata kunci akan dimonitor di platform Shopee.
+            8.Tokopedia: Isi dengan "Y" atau "N" untuk menentukan apakah kata kunci akan dimonitor di platform Tokopedia.
+            """
+        WHEN User collapse "Petunjuk Pengisian Template" section
+        THEN User should see "Petunjuk Pengisian Template" content is collapse

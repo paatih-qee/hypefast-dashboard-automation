@@ -4,6 +4,7 @@ https://hypefast-it.atlassian.net/browse/SAAS-4817
     -  Q : is there posibility user subscribed then first time input keyword after subscribed ?
 - Free user open "Pantau Harga" and click contact admin
 - Juragan user open "Pantau Harga" and click contact admin (?)
+---------------------
 - Validate when subscribtion expired (?)
 - Free user open "Pantau Harga" when has input keyword but has no result // SAAS-4970
 - Free user open "Pantau Harga" when has input keyword and already has no result // SAAS-4970

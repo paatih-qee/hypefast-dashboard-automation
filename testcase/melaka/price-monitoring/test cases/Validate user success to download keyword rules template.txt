@@ -1,0 +1,17 @@
+Validate user success to download keyword rules template
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Panta Harga"
+        AND User should see page description with "Pantau harga produkmu dan lihat perbedaannya"
+        AND User should see button "Tambah Keyword"
+        WHEN User click "Tambah Keyword" button
+        THEN User redirected to Tambah Keyword page
+        AND User should see download button
+        WHEN User click download button
+        AND Download is onprogress
+        THEN User should see download button disabled
+        AND User should see text hint "Mohon tunggu beberapa saat lagi sebelum mendownload kembali"
+        WHEN Download process is success
+        AND User should see success snackbar with text "Download template berhasil"
