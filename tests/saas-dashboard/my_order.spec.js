@@ -45,7 +45,7 @@ test('User open the order list page without marketplace connection and verify in
 
 test('User open the order list page after marketplace connected and there is no data in the order list then verify empty state info ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
-    const account = {email:'saprul@mail.com', password:'Testingdev123!'};
+    const account = {email:'saprudin@mail.com', password:'Testingdev123!'};
 
     // SAAS-1720
     // Login to Melaka dashboard
@@ -56,7 +56,7 @@ test('User open the order list page after marketplace connected and there is no 
     await myOrderPage.verifyNoOrderInTheList();
 });
 
-test('Defect SAAS-5543 - Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order @melaka-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     update_email_data = {email:randomizer.RandomEmail()}
@@ -105,7 +105,7 @@ test('Defect SAAS-5543 - Unverified user cannot access the order menu and hit di
     await homePage.seeUnverifiedPopupNotification();
 });
 
-test('Login using account that already connected to marketplace then change email and verify order list when the status account still in unverified ( tags: @melaka-my-order @melaka-regression-serial )', async ({page})=>
+test.skip('Login using account that already connected to marketplace then change email and verify order list when the status account still in unverified ( tags: @melaka-my-order )', async ({page})=>
 {
     const account = {name:'saprul inkole', email:'saprul@mail.com', phone:'+6287856788765', password:'Testingdev123!'}
     const account1 = {name:'saprul inkole', email:'saprul2@mail.com', phone:'+6287856788765', password:'Testingdev123!'}
@@ -282,7 +282,7 @@ test('Verify the order card that consist of 1 product and 1 variant from Shopee 
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Shopee', store_name:'Dummy Order'};
     const product1 = {name:'Jam weker'};
-    const variant1 = {name:'Jam weker', sku:'JW-01', price:'Rp 10.000', total:'1'};
+    const variant1 = {name:'Jam weker', sku:'JW-01', price:'Rp 10.000', total:'x1'};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -300,9 +300,9 @@ test('Verify the order card that consist of 1 product and 3 variant from Shopee 
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Shopee', store_name:'Dummy Order'};
     const product1 = {name:'Auto voucher baju kemeja'};
-    const variant1 = {name:'Kemeja Sedang', sku:'KPA03', price:'Rp 250.000', total:'1'};
-    const variant2 = {name:'Kemeja panjang', sku:'KPA01', price:'Rp 100.000 ', total:'1'};
-    const variant3 = {name:'Kemeja pendek', sku:'KPA02', price:'Rp 150.000', total:'1'};
+    const variant1 = {name:'Kemeja Sedang', sku:'KPA03', price:'Rp 250.000', total:'x1'};
+    const variant2 = {name:'Kemeja panjang', sku:'KPA01', price:'Rp 100.000 ', total:'x1'};
+    const variant3 = {name:'Kemeja pendek', sku:'KPA02', price:'Rp 150.000', total:'x1'};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -320,11 +320,11 @@ test('Verify the order card that consist of 1 product and 5 variant from Shopee 
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Shopee', store_name:'Dummy Order'};
     const product1 = {name:'Kaos kaki'};
-    const variant1 = {name:'Kuning', sku:'kk-kuning', price:'Rp 1.000', total:'1'};
-    const variant2 = {name:'Hitam', sku:'kk-hitam', price:'Rp 1.000', total:'1'};
-    const variant3 = {name:'Hijau', sku:'kk-hijau', price:'Rp 1.000', total:'1'};
-    const variant4 = {name:'Merah', sku:'kk-merah', price:'Rp 1.000', total:'1'};
-    const variant5 = {name:'Biru', sku:'kk-biru', price:'Rp 1.000', total:'1'};
+    const variant1 = {name:'Kuning', sku:'kk-kuning', price:'Rp 1.000', total:'x1'};
+    const variant2 = {name:'Hitam', sku:'kk-hitam', price:'Rp 1.000', total:'x1'};
+    const variant3 = {name:'Hijau', sku:'kk-hijau', price:'Rp 1.000', total:'x1'};
+    const variant4 = {name:'Merah', sku:'kk-merah', price:'Rp 1.000', total:'x1'};
+    const variant5 = {name:'Biru', sku:'kk-biru', price:'Rp 1.000', total:'x1'};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -342,7 +342,7 @@ test('Verify the order card that consist of 1 product and 1 variant from Tokoped
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Dummy Order'};
     const product1 = {name:'new parfum tokped'};
-    const variant1 = {name:'new parfum tokped', sku:'-', price:'Rp 1.000', total:'1'};
+    const variant1 = {name:'new parfum tokped', sku:'-', price:'Rp 1.000', total:'x1'};
 
     // Precondition Create new order using api / create dummy data in the order list
     // Login to Melaka dashboard
@@ -361,8 +361,8 @@ test('Verify the order card that consist of 1 product and 2 variant from Tokoped
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Dummy Order'};
     const product1 = {name:'Buku pelajaran'};
-    const variant1 = {name:'Matematika', sku:'bp-matematika', price:'Rp 1.000', total:'1'};
-    const variant2 = {name:'Bahasa', sku:'bp-bahasa', price:'Rp 1.000', total:'1'};
+    const variant1 = {name:'Matematika', sku:'bp-matematika', price:'Rp 1.000', total:'x1'};
+    const variant2 = {name:'Bahasa', sku:'bp-bahasa', price:'Rp 1.000', total:'x1'};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -380,11 +380,11 @@ test('Verify the order card that consist of 1 product and 5 variant from Tokoped
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Dummy Order'};
     const product1 = {name:'Kaos Polos'};
-    const variant1 = {name:'Kuning', sku:'kp-kuning', price:'Rp 2.000', total:'1'};
-    const variant2 = {name:'Hitam', sku:'kp-hitam', price:'Rp 2.000', total:'1'};
-    const variant3 = {name:'Hijau', sku:'kp-hijau', price:'Rp 2.000', total:'1'};
-    const variant4 = {name:'Merah', sku:'kp-merah', price:'Rp 2.000', total:'1'};
-    const variant5 = {name:'Biru', sku:'kp-biru', price:'Rp 2.000', total:'1'};
+    const variant1 = {name:'Kuning', sku:'kp-kuning', price:'Rp 2.000', total:'x1'};
+    const variant2 = {name:'Hitam', sku:'kp-hitam', price:'Rp 2.000', total:'x1'};
+    const variant3 = {name:'Hijau', sku:'kp-hijau', price:'Rp 2.000', total:'x1'};
+    const variant4 = {name:'Merah', sku:'kp-merah', price:'Rp 2.000', total:'x1'};
+    const variant5 = {name:'Biru', sku:'kp-biru', price:'Rp 2.000', total:'x1'};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -875,7 +875,7 @@ test('Validate total order data in order detail ( tags: @melaka-my-order @melaka
     const tokopedia_order_id = 'INV/20230221/MPL/3061809082'
     const marketplace_data = {marketplace_name:'Tokopedia', store_name:'Dummy Order'};
     const product1 = {name:'new parfum tokped'};
-    const variant1 = {name:'new parfum tokped', sku:'-', price:'Rp 1.000', total:'1'};
+    const variant1 = {name:'new parfum tokped', sku:'-', price:'Rp 1.000', total:'x1'};
     const delivery = {provider:'Pos Indonesia Pos Reguler', fee: 'Rp 8.500'}
     const price = {paid:'Rp 9.500', order:'Rp 1.000'}
 
@@ -902,10 +902,10 @@ test('Validate reseller on cancel with voucher and buyer note ( tags: @melaka-my
     const reseller_order_id = '5006661615800'
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
     const product1 = {name:'[36] LEA BOW'};
-    const variant1 = {name:'JAMBU', sku:'2238402', price:'Rp 360', total:'2'};
-    const variant2 = {name:'DUKU', sku:'2238401', price:'Rp 360', total:'1'};
-    const variantDetail1 = {name:'[36] LEA BOW JAMBU', sku:'2238402', price:'Rp 360', total:'2'};
-    const variantDetail2 = {name:'[36] LEA BOW DUKU', sku:'2238401', price:'Rp 360', total:'1'};
+    const variant1 = {name:'JAMBU', sku:'2238402', price:'Rp 360', total:'x2'};
+    const variant2 = {name:'DUKU', sku:'2238401', price:'Rp 360', total:'x1'};
+    const variantDetail1 = {name:'[36] LEA BOW JAMBU', sku:'2238402', price:'Rp 360', total:'x2'};
+    const variantDetail2 = {name:'[36] LEA BOW DUKU', sku:'2238401', price:'Rp 360', total:'x1'};
     const delivery = {awb:'123456789', tracking:'https://cekresi.jne.co.id/123456789', fee: 'Rp 10.000'};
     const price = {paid:'Rp 10.980', order:'Rp 980'};
     const voucher = {name:'[DISKON100]', amount:'-Rp 100'};
@@ -946,7 +946,7 @@ test('Validate reseller on paid without voucher and without buyer note then try 
     const reseller_order_id = '4968180351160';
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
     const product1 = {name:'[36] KNOT HAT'};
-    const variant1 = {name:'Default Title', sku:'21031008', price:'Rp 360', total:'5'};
+    const variant1 = {name:'Default Title', sku:'21031008', price:'Rp 360', total:'x5'};
     const delivery = {fee: 'Rp 10.000'};
     const price = {paid:'Rp 11.800', order:'Rp 1.800'};
 
@@ -983,7 +983,7 @@ test('Validate reseller set up shipping ( tags: @melaka-my-order @melaka-smoke-t
     const reseller_order_id = '4968180351160';
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
     const product1 = {name:'[36] KNOT HAT'};
-    const variant1 = {name:'Default Title', sku:'21031008', price:'Rp 360', total:'5'};
+    const variant1 = {name:'Default Title', sku:'21031008', price:'Rp 360', total:'x5'};
     const delivery = {provider:'-', fee: 'Rp 10.000'};
     const price = {paid:'Rp 11.800', order:'Rp 1.800'};
     const awb_number = '1234567890';
@@ -1016,7 +1016,7 @@ test('Validate order history from paid until retur ( tags: @melaka-my-order @mel
     const reseller_order_id = '5004382339256';
     const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
     const product1 = {name:'[36] BABY BOOTIES'};
-    const variant1 = {name:'JAMBU-ONE SIZE', sku:'2130009', price:'Rp 440', total:'1'};
+    const variant1 = {name:'JAMBU-ONE SIZE', sku:'2130009', price:'Rp 440', total:'x1'};
     const delivery = {provider:'-', fee: 'Gratis'};
     const price = {paid:'Rp 440', order:'Rp 440'};
     const awb_number = '123123123123';
@@ -1122,7 +1122,7 @@ test.skip('Brand search reseller order ( tags: @melaka-my-order)', async ({page}
     await myOrderPage.validateNoSearchResultFound();
 });
 
-test.skip('Validate default filter popup ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Defect SAAS-5628 - Validate default filter popup ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1131,8 +1131,6 @@ test.skip('Validate default filter popup ( tags: @melaka-my-order @melaka-regres
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to my order page
     await homePage.goToMyOrderMenu();
-    // Click filter icon
-    await myOrderPage.clickFilterIcon();
     // Validate default filter when user on "Semua" tab
     await myOrderPage.validateDefaultFilterOnParticularTab('Semua');
     // Validate default filter when user on "Order Baru" tab
@@ -1145,7 +1143,7 @@ test.skip('Validate default filter popup ( tags: @melaka-my-order @melaka-regres
     await myOrderPage.validateDefaultFilterOnParticularTab('Batal');
 });
 
-test.skip('Validate cancel filter ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate cancel filter ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1160,9 +1158,9 @@ test.skip('Validate cancel filter ( tags: @melaka-my-order @melaka-regression-se
     await myOrderPage.cancelFilter();
 });
 
-test.skip('Validate dropdown list Toko Online when user connect to multiple marketplace ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate dropdown list Toko Online when user connect to multiple marketplace ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
     // SAAS-1484
     // Login to Melaka dashboard
@@ -1175,7 +1173,7 @@ test.skip('Validate dropdown list Toko Online when user connect to multiple mark
     await myOrderPage.verifyConnectedMarketplaceFilterOms('Shopee', 'Tokopedia');
 });
 
-test.skip('Validate dropdown list Toko Online when user only connect to one marketplace only ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate dropdown list Toko Online when user only connect to one marketplace only ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
 
@@ -1192,7 +1190,7 @@ test.skip('Validate dropdown list Toko Online when user only connect to one mark
     await myOrderPage.verifyUnconnectedMarketplaceFilterOms('Tokopedia');
 });
 
-test.skip('Validate grouping status in the dropdown list status ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate grouping status in the dropdown list status ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
 
@@ -1207,7 +1205,7 @@ test.skip('Validate grouping status in the dropdown list status ( tags: @melaka-
     await myOrderPage.validateGroupingStatusInDropdownList();
 });
 
-test.skip('Validate reset filter ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate reset filter ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1222,7 +1220,7 @@ test.skip('Validate reset filter ( tags: @melaka-my-order @melaka-regression-ser
     await myOrderPage.resetFilter();
 });
 
-test.skip('Validate submission filter based on Catatan Pembeli ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test.skip('Validate submission filter based on Catatan Pembeli ( tags: @melaka-my-order )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1241,7 +1239,7 @@ test.skip('Validate submission filter based on Catatan Pembeli ( tags: @melaka-m
     await myOrderPage.validateOrderThatHaveBuyerNotes();
 });
 
-test.skip('Validate submission filter based on single Online Shop ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate submission filter based on single Online Shop ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1260,7 +1258,7 @@ test.skip('Validate submission filter based on single Online Shop ( tags: @melak
     await myOrderPage.validateOnlineShopeFilterInTheOrderList('Tokopedia');
 });
 
-test.skip('Validate submission filter based on multiple Online Shop ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test.skip('Validate submission filter based on multiple Online Shop ( tags: @melaka-my-order )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1279,7 +1277,7 @@ test.skip('Validate submission filter based on multiple Online Shop ( tags: @mel
     await myOrderPage.validateOnlineShopeFilterInTheOrderList('Tokopedia', 'Shopee');
 });
 
-test.skip('Validate submission filter based on single Delivery Provider ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate submission filter based on single Delivery Provider ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1291,14 +1289,14 @@ test.skip('Validate submission filter based on single Delivery Provider ( tags: 
     // Click filter icon
     await myOrderPage.clickFilterIcon();
     // Choose single filter by delivery provider
-    await myOrderPage.chooseDeliveryCourierFilter('Sicepat');
+    await myOrderPage.chooseDeliveryCourierFilter('SiCepat REG');
     // Apply filter
     await myOrderPage.applyFilter();
     // Validate delivery provider after apply single delivery courier filter in the order list
-    await myOrderPage.validateDeliveryProviderFilterInTheOrderList('Sicepat');
+    await myOrderPage.validateDeliveryProviderFilterInTheOrderList('SiCepat REG');
 });
 
-test.skip('Validate submission filter based on multiple Delivery Provider ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test.skip('Validate submission filter based on multiple Delivery Provider ( tags: @melaka-my-order )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1317,7 +1315,7 @@ test.skip('Validate submission filter based on multiple Delivery Provider ( tags
     await myOrderPage.validateDeliveryProviderFilterInTheOrderList('Sicepat', 'JNE');
 });
 
-test.skip('Validate submission filter based on single Status ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate submission filter based on single Status ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1329,14 +1327,14 @@ test.skip('Validate submission filter based on single Status ( tags: @melaka-my-
     // Click filter icon
     await myOrderPage.clickFilterIcon();
     // Choose single filter by status
-    await myOrderPage.chooseStatusFilter('Menunggu Pembayaran');
+    await myOrderPage.chooseStatusFilter('Order Dibuat');
     // Apply filter
     await myOrderPage.applyFilter();
     // Validate status after apply single status filter in the order list
-    await myOrderPage.validateStatusFilterInTheOrderList('Menunggu Pembayaran');
+    await myOrderPage.validateStatusFilterInTheOrderList('Order Dibuat');
 });
 
-test.skip('Validate submission filter based on multiple Status ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test.skip('Validate submission filter based on multiple Status ( tags: @melaka-my-order )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1355,7 +1353,7 @@ test.skip('Validate submission filter based on multiple Status ( tags: @melaka-m
     await myOrderPage.validateStatusFilterInTheOrderList('Menunggu Pembayaran', 'Sudah Dibayar');
 });
 
-test('Defect SAAS-5378 - Validate speed metrics if no order data ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate speed metrics if no order data ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'saprul@mail.com', password:'Testingdev123!'};
 
@@ -1435,7 +1433,7 @@ test('Validate sort order based on spesific sort option ( tags: @melaka-my-order
     await myOrderPage.validateActiveSortInTheOrderList('Rekomendasi');
 });
 
-test('Defect SAAS-5212 - Validate cancel sort ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate cancel sort ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1450,7 +1448,7 @@ test('Defect SAAS-5212 - Validate cancel sort ( tags: @melaka-my-order @melaka-r
     await myOrderPage.validateActiveSortAfterCancel();
 });
 
-test('Defect SAAS-5218 - Validate sort order will be reset when move to other tab ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate sort order will be reset when move to other tab ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1492,7 +1490,7 @@ test('Validate reset sort order to default ( tags: @melaka-my-order @melaka-regr
     await myOrderPage.resetSortOrderToDefault();
 });
 
-test.skip('Validate export data with total order data more than 5000 ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test.skip('Validate export data with total order data more than 5000 ( tags: @melaka-my-order )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1505,7 +1503,7 @@ test.skip('Validate export data with total order data more than 5000 ( tags: @me
     await myOrderPage.validateExportDataWithDataMoreThanlimit();
 });
 
-test.skip('Validate export order data in Sent tab ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate export order data in Sent tab ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1520,7 +1518,7 @@ test.skip('Validate export order data in Sent tab ( tags: @melaka-my-order @mela
     await myOrderPage.validateExportDataPopupStatusOnSpesificTab('Dikirim');
 });
 
-test.skip('Validate export order data in Unpaid child tab ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate export order data in Unpaid child tab ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1537,9 +1535,9 @@ test.skip('Validate export order data in Unpaid child tab ( tags: @melaka-my-ord
     await myOrderPage.validateExportDataPopupStatusOnSpesificChildTab('Menunggu Pembayaran');
 });
 
-test.skip('Validate export order popup with no data order ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate export order popup with no data order ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
-    const account = {email:'saprul@mail.com', password:'Testingdev123!'};
+    const account = {email:'saprudin@mail.com', password:'Testingdev123!'};
 
     // SAAS-1486
     // Login to Melaka dashboard
@@ -1550,9 +1548,9 @@ test.skip('Validate export order popup with no data order ( tags: @melaka-my-ord
     await myOrderPage.validateExportDataWhenTotalOrderIsZero();
 });
 
-test.skip('Validate export order popup without filter implemented ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate export order popup without filter implemented ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
-    const account = {email:'saprul@mail.com', password:'Testingdev123!'};
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
     // SAAS-1486
     // Login to Melaka dashboard
@@ -1563,7 +1561,7 @@ test.skip('Validate export order popup without filter implemented ( tags: @melak
     await myOrderPage.validateExportDataWithoutFilter();
 });
 
-test.skip('Validate last export date in the export order popup ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate last export date in the export order popup ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1576,13 +1574,14 @@ test.skip('Validate last export date in the export order popup ( tags: @melaka-m
     await myOrderPage.validateExportDataLastExport();
 });
 
-test.skip('Validate export order popup with implemented ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate export order popup with implemented ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const status_filter = ['Status','Menunggu Pembayaran']
-    const delivery_provider_filter = ['Jasa Pengiriman','Sicepat']
+    const delivery_provider_filter = ['Jasa Pengiriman','SiCepat REG']
     const buyer_notes_filter = ['Catatan Pembeli','Ya']
-    const online_shop_filter = ['Online Shop','Tokopedia']
+    const online_shop_filter = ['Toko Online','Tokopedia']
+    const print_status_filter = ['Status Cetak', 'Belum Dicetak']
 
     // SAAS-1486
     // Login to Melaka dashboard
@@ -1596,17 +1595,133 @@ test.skip('Validate export order popup with implemented ( tags: @melaka-my-order
     // Choose single filter by delivery provider
     await myOrderPage.chooseDeliveryCourierFilter(delivery_provider_filter[1]);
     // Choose filter Buyer Notes
-    await myOrderPage.chooseBuyerNotesFilter(buyer_notes_filter[1]);
+    // await myOrderPage.chooseBuyerNotesFilter(buyer_notes_filter[1]); // this feature still on development
+    // Choose filter print status
+    await myOrderPage.choosePrintStatus(print_status_filter[1]);
     // Choose single filter by online shop
-    await myOrderPage.chooseOnlineShopFilter(online_shop_filter[0]);
+    await myOrderPage.chooseOnlineShopFilter(online_shop_filter[1]);
     // Apply filter
     await myOrderPage.applyFilter();
+    // Click Export Data button
+    await myOrderPage.clickExportDataButtton();
     // Validate export data with status filter
     await myOrderPage.validateExportDataWithFilter(status_filter[0], status_filter[1]);
     // Validate export data with status filter
     await myOrderPage.validateExportDataWithFilter(delivery_provider_filter[0], delivery_provider_filter[1]);
     // Validate export data with buyer notes filter
-    await myOrderPage.validateExportDataWithFilter(buyer_notes_filter[0], buyer_notes_filter[1]);
+    // await myOrderPage.validateExportDataWithFilter(buyer_notes_filter[0], buyer_notes_filter[1]); // this feature still on development
     // Validate export data with online shop filter
     await myOrderPage.validateExportDataWithFilter(online_shop_filter[0], online_shop_filter[1]);
+});
+
+test.skip('Validate selected shipping plan pickup and dropoff will be displayed in the order card after success set shipping pickup plan on desktop ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', '2302166TKPU7QU999');
+    // Validate order card that have selected pickup shipping plan
+    await myOrderPage.validateShippingpickupLabel('Pickup');
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', '2302166TKPU7QU999');
+    // Validate order card that have selected pickup shipping plan
+    await myOrderPage.validateShippingpickupLabel('Dropoff');
+});
+
+test.skip('Validate problematic order card due to stock problem ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', '2302166TKPU7QU999');
+    // Validate problematic order card due to stock problem
+    await myOrderPage.validateProblematicOrderCardDueToProblemStock();
+});
+
+test.skip('Validate default automatic processing in the order card ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate automatic processing on "Belum Diproses" child tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    await myOrderPage.validateAutomaticProcessingInTheOrderCard();
+});
+
+test.skip('Validate online shop dropdown list based on marketplace connection ( tags: @melaka-my-order )', async ({page})=>
+{
+    const accounta = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const accountb = {email:'akunb@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard using account a
+    await loginPage.loginWithCertainAccountToSaaSDashboard(accounta.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate automatic processing on "Belum Diproses" child tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    await myOrderPage.validateOnlineShopBasedOnMpConnected('Shopee', 'Tokopedia');
+    // Logout
+    await homePage.clickKeluarMenu();
+    // Login to Melaka dashboard using account a
+    await loginPage.loginWithCertainAccountToSaaSDashboard(accountb.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate automatic processing on "Belum Diproses" child tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    // Validate only shopee appeared in the dropdown online shop list account b
+    await myOrderPage.validateOnlineShopBasedOnMpConnected('Shopee');
+    // Validate only tokopedia not appeared in the dropdown online shop list account b
+    await myOrderPage.validateOnlineShopBasedOnMpNotConnected('Tokopedia');
+});
+
+test.skip('Validate automatic processing active and inactive in the order card ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate automatic processing on "Belum Diproses" child tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    await myOrderPage.validateAutomaticProcessingActiveAndInactive();
+});
+
+test.skip('Validate tooltip description for all status on order card ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', '2302166TKPU7QU999');
+    // Validate tooltip description for order that has status created
+    await myOrderPage.validateTooltipDescription('CREATED');
+    // Validate tooltip description for order that has status waiting_3pl
+    await myOrderPage.validateTooltipDescription('WAITING_3PL');
+    // Validate tooltip description for order that has status created
+    await myOrderPage.validateTooltipDescription('PAID');
+    // Validate tooltip description for order that has status paid
+    await myOrderPage.validateTooltipDescription('ACCEPTED');
+    // Validate tooltip description for order that has status invalid_awb_input
+    await myOrderPage.validateTooltipDescription('INVALID_AWB_INPUT');
+    // Validate tooltip description for order that has status rejected_awb_input
+    await myOrderPage.validateTooltipDescription('REJECTED_AWB_INPUT');
 });

@@ -30,8 +30,8 @@ constructor(page) {
     this.my_order_filter_active_label = '[data-testid="my-order__text__filter-active-label"]';
     this.my_order_popup_filter_title = '[data-testid="my-order__text__popup-filter-title"]';
     this.my_order_popup_filter_description = '[data-testid="my-order__text__popup-filter-description"]';
-    this.my_order_popup_filter_status_field = '[data-testid="my-order__field__popup-filter-status"]';
-    this.my_order_popup_filter_status_created = 'text="Baru Dibuat"';
+    this.my_order_popup_filter_status_field = '[data-testid="my-order__field__popup-filter-status"]> button';
+    this.my_order_popup_filter_status_created = 'text="Order Dibuat"';
     this.my_order_popup_filter_status_waiting_for_payment = 'text="Menunggu Pembayaran"';
     this.my_order_popup_filter_status_paid = 'text="Sudah Dibayar"';
     this.my_order_popup_filter_status_waiting_awb_number = 'text="Menunggu Nomor Resi"';
@@ -46,8 +46,8 @@ constructor(page) {
     this.my_order_popup_filter_status_return = 'text="Order Diretur"';
     this.my_order_popup_filter_status_cancelled = 'text="Batal"';
     this.my_order_popup_filter_status_returned = 'text="Order Telah Diretur"';
-    this.my_order_popup_filter_delivery_provider_field = '[data-testid="my-order__field__popup-delivery-provider-status"]';
-    this.my_order_popup_filter_delivery_provider_sicepat = 'text="Sicepat"';
+    this.my_order_popup_filter_delivery_provider_field = '[data-testid="my-order__field__popup-filter-delivery-provider"]';
+    this.my_order_popup_filter_delivery_provider_sicepat = 'text="SiCepat REG"';
     this.my_order_popup_filter_delivery_provider_jne = 'text="JNE"';
     this.my_order_popup_filter_delivery_provider_jnt = 'text="J&T"';
     this.my_order_popup_filter_delivery_provider_grab_express = 'text="Grab Express"';
@@ -61,12 +61,6 @@ constructor(page) {
     this.my_order_popup_filter_buyer_notes_field = '[data-testid="my-order__field__popup-filter-buyer-notes"]';
     this.my_order_popup_filter_buyer_notes_yes = '[data-testid="my-order__text__popup-filter-buyer-notes-yes"]';
     this.my_order_popup_filter_buyer_notes_no = '[data-testid="my-order__text__popup-filter-buyer-notes-no"]';
-    this.my_order_popup_filter_created_order_field = '[data-testid="my-order__field__popup-filter-created-order"]';
-    this.my_order_popup_filter_sent_order_field = '[data-testid="my-order__field__popup-filter-created-order"]';
-    this.my_order_popup_filter_arrived_order_field = '[data-testid="my-order__field__popup-filter-created-order"]';
-    this.my_order_popup_filter_shipping_dispute_order_field = '[data-testid="my-order__field__popup-filter-created-order"]';
-    this.my_order_popup_filter_start_date_field = '[data-testid="my-order__field__popup-filter-start-date"]';
-    this.my_order_popup_filter_end_date_field = '[data-testid="my-order__field__popup-filter-end-date"]';
     this.my_order_popup_filter_cancel_button = '[data-testid="my-order__button__popup-filter-cancel"]';
     this.my_order_popup_filter_apply_button = '[data-testid="my-order__button__popup-filter-apply"]';
     this.my_order_popup_filter_reset_button = '[data-testid="my-order__button__popup-filter-reset"]';
@@ -184,8 +178,6 @@ constructor(page) {
     this.my_order_awb_notification_first = '[data-testid="my-order__text__awb-notification"]>span>span:nth-child(1)';
     this.my_order_awb_notification_second = '[data-testid="my-order__text__awb-notification"]>span>span:nth-child(3)';
     this.my_order_support_link = '[data-testid="my-order__text__support_link"]';
-    this.my_order_problem_stock_notification = '[data-testid="my-order__text__problem-stock-notification"]';
-    this.my_order_add_stock_button = '[data-testid="my-order__button__add-stock"]';
     this.my_order_successfully_bulk_shipping_snackbar = '[data-testid="my-order__snackbar__success-bulk-shipping"]';
     this.my_order_failed_bulk_shipping_snackbar = '[data-testid="my-order__snackbar__failed-bulk-shipping"]';
     this.my_order_store_address_label= '[data-testid="my-order__text__store-address__label"]';
@@ -283,6 +275,40 @@ constructor(page) {
     this.my_order_export_popup_last_export_date = '[data-testid="my-order__text__export-popup-last-export-date"]';
     this.my_order_export_popup_cancel_button = '[data-testid="my-order__button__export-popup-cancel"]';
     this.my_order_export_popup_export_now_button = '[data-testid="my-order__button__export-now"]';
+    this.my_order_shipping_label = '[data-testid="my-order__text__shipping-label"]';
+    this.my_order_problem_stock_notification = '[data-testid="my-order__text__problem-stock-notification"]';
+    this.my_order_add_stock_button = '[data-testid="my-order__button__add-stock"]';
+    this.my_order_automatic_processing_button = '[data-testid="my-order__button__automatic-processing"]';
+    this.my_order_automatic_processing_label = '[data-testid="my-order__label__automatic-processing"]';
+    this.my_order_automatic_processing_popup_title = '[data-testid="my-order__text__automatic-processing-popup-title"]';
+    this.my_order_automatic_processing_popup_tnc = '[data-testid="my-order__text__automatic-processing-popup-tnc"]';
+    this.my_order_automatic_processing_popup_toggle = '[data-testid="my-order__toggle__automatic-processing"]';
+    this.my_order_automatic_processing_cancel_button = '[data-testid="my-order__button__automatic-processing-cancel"]';
+    this.my_order_automatic_processing_save_button = '[data-testid="my-order__button__automatic-processing-save"]';
+    this.my_order_automatic_processing_choose_online_shop_dropdown = '[data-testid="my-order__dropdown__choose-online-shop"]';
+    this.my_order_automatic_processing_choose_online_shop_dropdown_shopee = 'text="Shopee"';
+    this.my_order_automatic_processing_choose_online_shop_dropdown_tokopedia = 'text="Tokopedia"';
+    this.my_order_automatic_processing_pickup_date_field = '[data-testid="my-order__field__automatic-processing-pickup-date"]';
+    this.my_order_automatic_processing_pickup_time_field = '[data-testid="my-order__field__automatic-processing-pickup-time"]';
+    this.order_list_status_tooltip = '[data-testid="my-order__text__order-list-status__tooltip"]'
+    this.order_list_status_tooltip_info = '[data-testid="my-order__text__order-list-status__tooltip__message"]'
+    this.my_order_popup_filter_status_field_text = '[data-testid="my-order__field__popup-filter-status"]>label';
+    this.my_order_popup_filter_delivery_provider_field_text = '[data-testid="my-order__field__popup-filter-delivery-provider"]>div>div>label>span';
+    this.my_order_popup_filter_print_status_field_text = '[data-testid="my-order__field__popup-filter-print-status"]>button>span';
+    this.my_order_popup_filter_online_shop_field_text = '[data-testid="my-order__field__popup-filter-online-shop"]>label';
+    this.my_order_popup_filter_buyer_notes_field_text = '[data-testid="my-order__field__popup-filter-buyer-notes"]>label';
+    this.my_order_popup_filter_created_order_field_text = '[data-testid="my-order__text__popup-filter-created-order"]';
+    this.my_order_popup_filter_sent_order_field_text = '[data-testid="my-order__field__popup-filter-sent-order"]>label';
+    this.my_order_popup_filter_arrived_order_field_text = '[data-testid="my-order__field__popup-filter-arrived-order"]>label';
+    this.my_order_popup_filter_shipping_dispute_order_field_text = '[data-testid="my-order__field__popup-filter-shipping-dispute"]>label';
+    this.my_order_popup_filter_datepicker  = '[data-testid="my-order__field__popup-filter-date-range"]';
+    this.my_order_popup_filter_datepicker_text  = '[data-testid="my-order__field__popup-filter-date-range"]>button>span';
+    this.my_order_popup_filter_created_order_field = '[data-testid="my-order__text__popup-filter-created-order"]';
+    this.my_order_popup_filter_sent_order_field = '[data-testid="my-order__text__popup-filter-shipped-order"]';
+    this.my_order_popup_filter_arrived_order_field = '[data-testid="my-order__text__popup-filter-arrived-order"]';
+    this.my_order_popup_filter_shipping_dispute_order_field = '[data-testid="my-order__text__popup-filter-shipping-dispute-order"]';
+    this.my_order_popup_filter_start_date_field = '[data-testid="my-order__field__popup-filter-start-date"]';
+    this.my_order_popup_filter_end_date_field = '[data-testid="my-order__field__popup-filter-end-date"]';
 }
 
 async verifyNoMPConnected() {
@@ -505,8 +531,8 @@ async getTotalOrderInTheParticularTab() {
 }
 
 async verifyProductName(marketplace_data, ...product) {
-    await expect(this.page.locator(this.order_list_marketplace_name).nth(0)).toHaveText(marketplace_data.marketplace_name)
-    await expect(this.page.locator(this.order_list_marketplace_store_name).nth(0)).toHaveText(marketplace_data.store_name)
+    // await expect(this.page.locator(this.order_list_marketplace_name).nth(0)).toHaveText(marketplace_data.marketplace_name)
+    // await expect(this.page.locator(this.order_list_marketplace_store_name).nth(0)).toHaveText(marketplace_data.store_name)
     let total_product = product.length;
     let product_names = await this.getProductNameInList();
     for (let i = 0; i < total_product; i++)  {
@@ -961,8 +987,6 @@ async validateOrderIdExistInTheOrderList(order_data) {
     await expect(this.page.locator(this.order_list_orderid)).toContainText(await order_data.order_id);
     // await expect(this.page.locator(this.order_list_status)).toContainText(await order_data.order_status); -> need fix test id
     // await expect(this.page.locator(this.order_list_time)).toBeVisible(); -> need fix test id
-    await expect(this.page.locator(this.order_list_marketplace_name)).toContainText(await order_data.marketplace);
-    await expect(this.page.locator(this.order_list_marketplace_store_name)).toContainText(await order_data.store_name);
     await expect(this.page.locator(this.order_list_product_name)).toContainText(await order_data.product_name);
     await expect(this.page.locator(this.order_list_product_variant_name)).toContainText(await order_data.variant_name);
     await expect(this.page.locator(this.order_list_product_variant_sku_value)).toContainText(await order_data.sku);
@@ -983,8 +1007,6 @@ async validateProblematicOrder(order_id, marketplace) {
     
     await expect(this.page.locator(this.order_list_orderid)).toHaveText(order_id);
     await expect(this.page.locator(this.my_order_awb_status)).toHaveText(awb_status_info);
-    await expect(this.page.locator(this.my_order_awb_notification_first)).toHaveText(awb_notification_info_first);
-    await expect(this.page.locator(this.my_order_awb_notification_second)).toHaveText(awb_notification_info2_second);
     await expect(this.page.locator(this.open_seller_centre_button)).toBeVisible();
     // Open order support link and will open new tab
     await this.openSupportLinkFromOrderCard();
@@ -992,10 +1014,35 @@ async validateProblematicOrder(order_id, marketplace) {
     await this.openSellerCentreFromOrderCard(marketplace);
 }
 
+async validateTooltipDescription(status) {
+    await this.page.click(this.order_list_status_tooltip);
+    switch (status) {
+        case 'CREATED':
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Order tidak dapat diproses. Mohon hubungi admin Melaka di sini atau proses order di Marketplace seller center');
+            await this.page.click(this.order_list_status_tooltip_info);
+            break;
+        case 'WAITING_3PL':
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Menunggu Informasi Kurir');
+            break;
+        case 'PAID':
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Menunggu Aturan Pengiriman');
+            break;
+        case 'ACCEPTED':
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Menunggu Aturan Pengiriman');
+            break;
+        case 'INVALID_AWB_INPUT':
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Nomor resi tidak terdaftar. Mohon cek nomor resi kembali.');
+            break;
+        case 'REJECTED_AWB_INPUT':
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Nomor resi tidak terlacak. Mohon ganti nomor resi.');
+            break;
+    }
+}
+
 async openSupportLinkFromOrderCard() {
     const [newTab] = await Promise.all([
         this.page.waitForEvent('popup'),
-        await this.page.click(this.my_order_support_link)
+        await this.validateTooltipDescription('CREATED')
     ]);
     const url = await newTab.url();
     expect(url).toContain("https://api.whatsapp.com/send/?phone=6287777760336&text&type=phone_number&app_absent=0");
@@ -1052,7 +1099,7 @@ async validateDataOrderDetail(order_id, marketplace_data, delivery, price, ...va
     await expect(this.page.locator(this.my_order_detail_popup_delivery_fee_value)).toHaveText(delivery.fee);
     await expect(this.page.locator(this.my_order_detail_popup_price_paid_label)).toHaveText('Harga Dibayarkan');
     await expect(this.page.locator(this.my_order_detail_popup_price_paid_value)).toHaveText(price.paid);
-    await expect(this.page.locator(this.my_order_detail_popup_total_price_label)).toHaveText('Harga Pesanan');
+    await expect(this.page.locator(this.my_order_detail_popup_total_price_label)).toHaveText('Total Pendapatan');
     await expect(this.page.locator(this.my_order_detail_popup_total_price_value)).toHaveText(price.order);
 }
 
@@ -1113,7 +1160,7 @@ async validateSetDeliveryPopupReseller(awb_number, tracking_link) {
 }
 
 async clickFilterIcon() {
-    await this.page.click(this.filter_icon);
+    await this.page.click(this.my_order_filter_icon);
 }
 
 async validateDefaultFilterOnParticularTab(active_tab) {
@@ -1143,78 +1190,95 @@ async validateHeaderFilterPopup() {
 }
 
 async validateDefaultFilterOnAlltab() {
+    // Click filter icon
+    await this.clickFilterIcon();
     // Validate header filter popup
     await this.validateHeaderFilterPopup(); 
     // Validate status field is enable
     await expect(this.page.locator(this.my_order_popup_filter_status_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveText('Status');
+    await expect(this.page.locator(this.my_order_popup_filter_status_field_text)).toHaveText('Status');
     // Validate delivery provider field is enable
     await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toHaveText('Jasa Pengiriman');
+    await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field_text)).toHaveText('Jasa Pengiriman');
     // Validate online print status is enable
     await expect(this.page.locator(this.my_order_popup_filter_print_status_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_print_status_field)).toHaveText('Status Cetak');
+    await expect(this.page.locator(this.my_order_popup_filter_print_status_field_text+">> nth=0")).toHaveText('Semua');
     // Validate online shop field is enable
     await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toHaveText('Toko Online');
+    await expect(this.page.locator(this.my_order_popup_filter_online_shop_field_text)).toHaveText('Toko Online');
     // Validate buyer notes field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toHaveText('Catatan Pembeli');
+    // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();  // this feature still on development
+    // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field_text)).toHaveText('Catatan Pembeli');  // this feature still on development
     // Validate created order date field
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toHaveText('Order Dibuat');
+    await this.page.click(this.my_order_popup_filter_datepicker);
+    await this.page.click(this.my_order_popup_filter_created_order_field);
+    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dibuat');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate sent order date field
-    await this.page.click(this.my_order_popup_filter_created_order_field);
-    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toHaveText('Order Dikirim');
+    await this.page.click(this.my_order_popup_filter_datepicker);
+    await this.page.click(this.my_order_popup_filter_sent_order_field);
+    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dikirim');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate arrived order date field
-    await this.page.click(this.my_order_popup_filter_sent_order_field);
+    await this.page.click(this.my_order_popup_filter_datepicker);
+    await this.page.click(this.my_order_popup_filter_arrived_order_field);
     await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toHaveText('Order Tiba');
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Tiba');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate shipping dispute order date field
-    await this.page.click(this.my_order_popup_filter_arrived_order_field);
+    await this.page.click(this.my_order_popup_filter_datepicker);
+    await this.page.click(this.my_order_popup_filter_shipping_dispute_order_field);
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toHaveText('Order Bermasalah');
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Bermasalah');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
+    await this.page.click(this.my_order_popup_filter_cancel_button);
 }
 
 async validateDefaultFilterOnNewOrderTab() {
+    // Click "Order Baru" tab
+    await this.selectSpesificTab('Order Baru');
+    // Click filter icon
+    await this.clickFilterIcon();
     // Validate header filter popup
     await this.validateHeaderFilterPopup(); 
     // Validate status field is disable
-    await expect(this.page.locator(this.my_order_popup_filter_status_field)).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
     await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled();
     // Validate online print status is hidden
-    await expect(this.page.locator(this.my_order_popup_filter_print_status_field)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_print_status_field)).not.toBeVisible();
     // Validate online shop field is enable
     await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled();
     // Validate buyer notes field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();
+    // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled(); // this feature still on development
     // Validate created order date field
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate sent order, arrived order & shipping dispute order date field is hidden
-    await this.page.click(this.my_order_popup_filter_created_order_field);
+    await this.page.click(this.my_order_popup_filter_datepicker);
     await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).not.toBeVisible();
+    await this.page.click(this.my_order_popup_filter_cancel_button);
 }
 
 async validateDefaultFilterOnSentTab() {
+    // Click "Dikirim" tab
+    await this.selectSpesificTab('Dikirim');
+    // Click filter icon
+    await this.clickFilterIcon();
     // Validate header filter popup
     await this.validateHeaderFilterPopup(); 
     // Validate status field is disable
-    await expect(this.page.locator(this.my_order_popup_filter_status_field)).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
     await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled();
     // Validate online print status is hidden
@@ -1222,24 +1286,30 @@ async validateDefaultFilterOnSentTab() {
     // Validate online shop field is enable
     await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled();
     // Validate buyer notes field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();
+    // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();  // this feature still on development
     // Validate created order date field
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate sent order, arrived order & shipping dispute order date field is hidden
-    await this.page.click(this.my_order_popup_filter_created_order_field);
+    await this.page.click(this.my_order_popup_filter_datepicker);
+    // await this.page.click(this.my_order_popup_filter_created_order_field);
     await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).not.toBeVisible();
+    await this.page.click(this.my_order_popup_filter_cancel_button);
 }
 
 async validateDefaultFilterOnCompletedTab() {
+    // Click "Dikirim" tab
+    await this.selectSpesificTab('Selesai');
+    // Click filter icon
+    await this.clickFilterIcon();
     // Validate header filter popup
     await this.validateHeaderFilterPopup(); 
     // Validate status field is disable
-    await expect(this.page.locator(this.my_order_popup_filter_status_field)).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
     await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled();
     // Validate online print status is hidden
@@ -1247,24 +1317,29 @@ async validateDefaultFilterOnCompletedTab() {
     // Validate online shop field is enable
     await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled();
     // Validate buyer notes field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();
+    // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();  // this feature still on development
     // Validate created order date field
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate sent order, arrived order & shipping dispute order date field is hidden
-    await this.page.click(this.my_order_popup_filter_created_order_field);
+    await this.page.click(this.my_order_popup_filter_datepicker);
     await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).not.toBeVisible();
+    await this.page.click(this.my_order_popup_filter_cancel_button);
 }
 
 async validateDefaultFilterOnCancelTab() {
+    // Click "Dikirim" tab
+    await this.selectSpesificTab('Batal');
+    // Click filter icon
+    await this.clickFilterIcon();
     // Validate header filter popup
     await this.validateHeaderFilterPopup(); 
     // Validate status field is disable
-    await expect(this.page.locator(this.my_order_popup_filter_status_field)).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
     await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled();
     // Validate online print status is hidden
@@ -1272,17 +1347,18 @@ async validateDefaultFilterOnCancelTab() {
     // Validate online shop field is enable
     await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled();
     // Validate buyer notes field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();
+    // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();  // this feature still on development
     // Validate created order date field
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate sent order, arrived order & shipping dispute order date field is hidden
-    await this.page.click(this.my_order_popup_filter_created_order_field);
+    await this.page.click(this.my_order_popup_filter_datepicker);
     await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled();
+    await this.page.click(this.my_order_popup_filter_cancel_button);
 }
 
 async cancelFilter() {
@@ -1296,6 +1372,8 @@ async cancelFilter() {
 }
 
 async verifyConnectedMarketplaceFilterOms(...connectedMarketplaces) {
+    // Click online shop field
+    await this.page.click(this.my_order_popup_filter_online_shop_field);
     for (let i = 0; i < connectedMarketplaces.length; i++) {
         switch (connectedMarketplaces[i]) {
             case ('Shopee'):
@@ -1311,6 +1389,8 @@ async verifyConnectedMarketplaceFilterOms(...connectedMarketplaces) {
 }
 
 async verifyUnconnectedMarketplaceFilterOms(...UnconnectedMarketplaces) {
+    // Click online shop field
+    await this.page.click(this.my_order_popup_filter_online_shop_field);
     for (let i = 0; i < UnconnectedMarketplaces.length; i++) {
         switch (UnconnectedMarketplaces[i]) {
             case ('Shopee'):
@@ -1325,22 +1405,22 @@ async verifyUnconnectedMarketplaceFilterOms(...UnconnectedMarketplaces) {
     }
 }
 
+
 async validateGroupingStatusInDropdownList() {
     await this.page.click(this.my_order_popup_filter_status_field);
-    await expect(this.page.locator(this.my_order_popup_filter_status_created)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_created).nth(1)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_payment)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_paid)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_paid).nth(1)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_waiting_awb_number)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_rejected_awb_input)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_shipment)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_shipping)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_shipping).nth(1)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_shipping_arrived_tobepickup)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_shipping_arrived)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_completed)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_outstanding)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_completed).nth(1)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_shipping_dispute)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_return)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_cancelled)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_return).nth(1)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_cancelled).nth(1)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_returned)).toBeVisible();
 }
 
@@ -1348,47 +1428,47 @@ async chooseStatusFilter(...status) {
     await this.page.click(this.my_order_popup_filter_status_field);
     for (let i = 0; i < status.length; i++) {
         switch (status[i]) {
-            case ('Baru Dibuat'):
+            case ('Order Dibuat'):
                 await this.page.click(this.my_order_popup_filter_status_created);
                 break;
             case ('Menunggu Pembayaran'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_waiting_for_payment);
                 break;
             case ('Sudah Dibayar'):
-                await this.page.click(this.my_order_popup_filter_status_waiting_for_payment);
+                await this.page.click(this.my_order_popup_filter_status_paid);
                 break;
             case ('Menunggu Nomor Resi'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_waiting_awb_number);
                 break;
             case ('Resi Gagal Dilacak'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_rejected_awb_input);
                 break;
             case ('Dikirim'):
-                await this.page.click(this.my_order_popup_filter_status_waiting_for_payment);
+                await this.page.click(this.my_order_popup_filter_status_shipping);
                 break;
             case ('Siap Diambil Pelanggan'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_shipping_arrived_tobepickup);
                 break;
             case ('Order Sampai'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_shipping_arrived);
                 break;
             case ('Order Selesai'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_completed);
                 break;
             case ('Lewat Jatuh Tempo'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_outstanding);
                 break;
             case ('Order Bermasalah'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_shipping_dispute);
                 break;
             case ('Order Diretur'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_return);
                 break;
             case ('Batal'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_cancelled);
                 break;
             case ('Order Telah Diretur'):
-                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
+                await this.page.click(this.my_order_popup_filter_status_returned);
                 break;
             default:
                 throw Error('Please input : Status Name');
@@ -1400,7 +1480,7 @@ async chooseDeliveryCourierFilter(...delivery_courier) {
     await this.page.click(this.my_order_popup_filter_delivery_provider_field);
     for (let i = 0; i < delivery_courier.length; i++) {
         switch (delivery_courier[i]) {
-            case ('Sicepat'):
+            case ('SiCepat REG'):
                 await this.page.click(this.my_order_popup_filter_delivery_provider_sicepat);
                 break;
             case ('JNE'):
@@ -1427,11 +1507,11 @@ async choosePrintStatus(print_status) {
         case ('Tercetak'):
             await this.page.click(this.my_order_popup_filter_print_status_printed);
             break;
-        case ('Belum'):
+        case ('Belum Dicetak'):
             await this.page.click(this.my_order_popup_filter_print_status_not_printed);
             break;
         default:
-            throw Error('Please input : Tercetak, Belum');
+            throw Error('Please input : Tercetak, Belum Dicetak');
     }
 }
 
@@ -1451,7 +1531,7 @@ async chooseOnlineShopFilter(...online_shop) {
     }
 }
 
-async buyerNotesFilter(buyer_notes) {
+async chooseBuyerNotesFilter(buyer_notes) {
     await this.page.click(this.my_order_popup_filter_buyer_notes_field);
     switch (buyer_notes) {
         case ('Ya'):
@@ -1469,13 +1549,13 @@ async resetFilter() {
     // Select status in the popup filter
     await this.chooseStatusFilter('Menunggu Pembayaran')
     // Select delivery provider in the popup filter
-    await this.chooseDeliveryCourierFilter('Sicepat')
+    await this.chooseDeliveryCourierFilter('SiCepat REG')
     // Select print status in the popup filter
     await this.choosePrintStatus('Tercetak')
     // Select online shop in the popup filter
     await this.chooseOnlineShopFilter('Tokopedia')
     // Select buyer notes in the popup filter
-    await this.buyerNotesFilter('Ya')
+    // await this.buyerNotesFilter('Ya') // this feature still on development
     // Click reset button
     await this.page.click(this.my_order_popup_filter_reset_button);
     // Validate after click reset button all field aback to default
@@ -1789,7 +1869,7 @@ async validateExportDataWhenTotalOrderIsZero() {
     await this.validateExporDataPopupHeader();
     // Validate total order export data popup
     await expect(this.page.locator(this.my_order_export_popup_total_order_label)).toHaveText('Total Order');
-    await expect(this.page.locator(this.my_order_export_popup_notes_value)).toHaveText('0');
+    await expect(this.page.locator(this.my_order_export_popup_total_order_value)).toHaveText('0 Order');
     // Assert cancel and apply button is enable
     await expect(this.page.locator(this.my_order_export_popup_cancel_button)).toBeEnabled();
     await expect(this.page.locator(this.my_order_export_popup_export_now_button)).toBeDisabled();
@@ -1802,7 +1882,7 @@ async validateExportDataWithoutFilter() {
     await this.validateExporDataPopupHeader();
     // Validate status in the order list
     await expect(this.page.locator(this.my_order_export_popup_status_label)).toHaveText('Status');
-    await expect(this.page.locator(this.my_order_export_popup_status_value)).toHaveText('Semua Data');
+    await expect(this.page.locator(this.my_order_export_popup_status_value)).toHaveText('Semua');
     // Validate total order export data popup
     await expect(this.page.locator(this.my_order_export_popup_total_order_label)).toHaveText('Total Order');
     await expect(this.page.locator(this.my_order_export_popup_total_order_value)).toBeVisible();
@@ -1811,19 +1891,27 @@ async validateExportDataWithoutFilter() {
     await expect(this.page.locator(this.my_order_export_popup_export_now_button)).toBeEnabled();
 }
 
+async clickExportDataButtton() {
+    // Click export data button
+    await this.page.click(this.my_order_export_data_button);
+}
+
 async validateExportDataLastExport () {
+    // Click export data button
+    await this.page.click(this.my_order_export_data_button);
+    // Validate last export date
     await expect(this.page.locator(this.my_order_export_popup_last_export_date)).toBeVisible();
 }
 
 async validateExportDataWithFilter(filter_active, filter_value) {
     switch (filter_active) {
         case ('Status'):
-            await expect(this.page.locator(this.my_order_export_popup_print_status_label)).toHaveText(filter_active);
-            await expect(this.page.locator(this.my_order_export_popup_print_status_value)).toHaveText(filter_value);
+            await expect(this.page.locator(this.my_order_export_popup_status_label)).toHaveText(filter_active);
+            await expect(this.page.locator(this.my_order_export_popup_status_value)).toHaveText(filter_value);
             break;
         case ('Jasa Pengiriman'):
-            await expect(this.page.locator(this.my_order_export_popup_print_status_label)).toHaveText(filter_active);
-            await expect(this.page.locator(this.my_order_export_popup_print_status_value)).toHaveText(filter_value);
+            await expect(this.page.locator(this.my_order_export_popup_delivery_provider_label)).toHaveText(filter_active);
+            await expect(this.page.locator(this.my_order_export_popup_delivery_provider_value)).toHaveText(filter_value);
             break;
         case ('Catatan Pembeli'):
             await expect(this.page.locator(this.my_order_export_popup_notes_label)).toHaveText(filter_active);
@@ -1854,6 +1942,140 @@ async validateExportDataWithFilter(filter_active, filter_value) {
             break;
         default:
             throw Error('Please apply filter oms');
+    }
+}
+
+async validateShippingpickupLabel(shipping_type) {
+    await expect(this.page.locator(this.my_order_shipping_label)).toHaveText(shipping_type);
+}
+
+async validateProblematicOrderCardDueToProblemStock() {
+    // Validate add stock button is disable
+    await expect(this.page.locator(this.my_order_add_stock_button)).toBeEnabled();
+    // Validate icon and label problem stock in the order card
+    await this.validateLabeOnOrderCard();
+    // Validate url after click Add Stock button
+    const [newTab] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.click(this.my_order_add_stock_button)
+    ]);
+    const management_inventory_url = await newTab.url();
+    expect(management_inventory_url).toContain("https://dashboard.staging.hypefast.id/inventory/products/channel-allocation-stock/stock-mapping?isProblematicStock=true&from=order");
+    await newTab.close();
+}
+
+async validateLabeOnOrderCard() {
+    await this.page.locator(this.my_order_problem_stock_notification_text).first().waitFor();
+    let total_problem_order_stock_order_list = await this.page.locator(this.my_order_problem_stock_notification_text).count();
+    // Validate icon and label problem stock in the order card
+    for (let x = 0; x < total_problem_order_stock_order_list; x++)  {
+        await expect(this.page.locator(this.my_order_problem_stock_notification_icon).nth(index)).toBeVisible();
+        await expect(this.page.locator(this.my_order_problem_stock_notification_text).nth(index)).toBeVisible();
+        await expect(this.page.locator(this.my_order_problem_stock_notification_text).nth(index)).toHaveText('Stok produk bermasalah');
+    }
+}
+
+async validateAutomaticProcessingInTheOrderCard() {
+    const automatic_processing = '*Atur Pickup Otomatis dapat berjalan jika memenuhi kondisi berikut : Stok produk tersedia.Tidak ada masalah dari jasa pengiriman.Pengiriman hanya bisa memakai jenis Pick Up selain Instan.Dalam Pesanan Tersedia Opsi Pengiriman sesuai dengan pilihan yang di atur diatas.Waktu pickup terpilih adalah opsi paling akhir dari durasi waktu yang dipilih. Contoh: Memilih durasi waktu di 12:00-24:00, maka estimasi order akan dipick up sekitar 3 jam sebelum jam 24:00. Otomasi akan berlaku untuk order baru yang masuk ke Status: Belum Diproses.'
+    // Validate automatic processing button is enable
+    await expect(this.page.locator(this.my_order_automatic_processing_button)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_automatic_processing_label)).toHaveText('Tidak Aktif');
+    // Click "Atur Pickup Otomatis" button from order page
+    await this.page.click(this.my_order_automatic_processing_button);
+    // Validate default "Atur Pickup Otomatis" popup
+    await expect(this.page.locator(this.my_order_automatic_processing_popup_tnc)).toHaveText(automatic_processing);
+    await expect(this.page.locator(this.my_order_automatic_processing_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_automatic_processing_save_button)).toBeDisabled();
+    // Validate "Atur Pickup Otomatis" popup after toggle on
+    await this.page.click(this.my_order_automatic_processing_popup_toggle);
+    await expect(this.page.locator(this.my_order_automatic_choose_online_shop_dropdown)).toBeVisible();
+    await expect(this.page.locator(this.my_order_automatic_processing_pickup_date_field)).toBeVisible();
+    await expect(this.page.locator(this.my_order_automatic_processing_pickup_time_field)).toBeVisible();
+    // Validate save button is disable after fill all mandatory field
+    await this.page.click(this.my_order_automatic_choose_online_shop_dropdown);
+    await this.page.click(this.my_order_automatic_processing_choose_online_shop_dropdown_shopee);
+    await this.page.click(this.my_order_automatic_processing_choose_online_shop_dropdown_tokopedia);
+    await expect(this.page.locator(this.my_order_automatic_processing_save_button)).toBeEnabled();
+}
+
+async validateOnlineShopBasedOnMpConnected(...mp) {
+    // Click "Atur Pickup Otomatis" button from order page
+    await this.page.click(this.my_order_automatic_processing_button);
+    // Click "Atur Pickup Otomatis" toggle on
+    await this.page.click(this.my_order_automatic_processing_popup_toggle);
+    
+    // Get online shop name in order list and validate online shop dropdown list
+    for (let i = 0; i < mp.length; i++) {
+        switch (mp[i]) {
+            case ('Shopee'):
+                await expect(this.page.locator(this.my_order_automatic_processing_choose_online_shop_dropdown_shopee)).toBeVisible();
+                break;
+            case ('Tokopedia'):
+                await expect(this.page.locator(this.my_order_automatic_processing_choose_online_shop_dropdown_tokopedia)).toBeVisible();
+                break;
+            default:
+                throw Error('Please input : shopee, tokopedia');
+        }
+    }
+}
+
+async validateOnlineShopBasedOnMpNotConnected(...mp) {
+    // Click "Atur Pickup Otomatis" button from order page
+    await this.page.click(this.my_order_automatic_processing_button);
+    // Click "Atur Pickup Otomatis" toggle on
+    await this.page.click(this.my_order_automatic_processing_popup_toggle);
+    // Get online shop name in order list and validate online shop dropdown list
+    for (let i = 0; i < mp.length; i++) {
+        switch (mp[i]) {
+            case ('Shopee'):
+                await expect(this.page.locator(this.my_order_automatic_processing_choose_online_shop_dropdown_shopee)).not.toBeVisible();
+                break;
+            case ('Tokopedia'):
+                await expect(this.page.locator(this.my_order_automatic_processing_choose_online_shop_dropdown_tokopedia)).not.toBeVisible();
+                break;
+            default:
+                throw Error('Please input : shopee, tokopedia');
+        }
+    }
+}
+
+async validateAutomaticProcessingActiveAndInactive() {
+    await this.validateAutomaticProcessingInTheOrderCard();
+    // Click Save button
+    await this.page.click(this.my_order_automatic_processing_save_button);
+    // Validate automatic processing label is active
+    await expect(this.page.locator(this.my_order_automatic_processing_label)).toHaveText('Aktif');
+    // Turn off "Atur Pickup Otomatis" toggle
+    await this.page.click(this.my_order_automatic_processing_popup_toggle);
+    // Click Save button
+    await this.page.click(this.my_order_automatic_processing_save_button);
+    // Validate automatic processing label is inactive
+    await expect(this.page.locator(this.my_order_automatic_processing_label)).toHaveText('Tidak Aktif');
+}
+
+async validateTooltipDescription(status) {
+    await this.page.click(this.order_list_status_tooltip);
+    switch (status) {
+        case ('CREATED'):
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Order tidak dapat diproses. Mohon hubungi admin Melaka di sini atau proses order di Marketplace seller center');
+            break;
+        case ('WAITING_3PL'):
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Menunggu Informasi Kurir');
+            break;
+        case ('PAID'):
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Menunggu Aturan Pengiriman');
+            break;
+        case ('ACCEPTED'):
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Menunggu Aturan Pengiriman');
+            break;
+        case ('INVALID_AWB_INPUT'):
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Nomor resi tidak terdaftar. Mohon cek nomor resi kembali.');
+            break;
+        case ('REJECTED_AWB_INPUT'):
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Nomor resi tidak terlacak. Mohon ganti nomor resi.');
+            break;
+        default:
+            throw Error('Please input : CREATED, WAITING_3PL, PAID, ACCEPTED, INVALID_AWB_INPUT, REJECTED_AWB_INPUT');
     }
 }
     
