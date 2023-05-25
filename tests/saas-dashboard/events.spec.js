@@ -321,7 +321,7 @@ test('Failed to participate to an Events as a Unregistered User ( tags: @melaka-
     await loginPopupPage.failedregisterToParticipatingEvents(user);
 });
 
-test('Participate to an Events as an Unregistered User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('[Defect SAAS-5687] Participate to an Events as an Unregistered User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
 {
     var apiContext3 = await request.newContext();
     var loginc = new SaasAPIBase(apiContext3);

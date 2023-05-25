@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+test('[Defect SAAS-5690] Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_AJ_NEW_USERNAME'];
     const password = process.env[env+'_AJ_NEW_PASSWORD'];
