@@ -1,0 +1,22 @@
+Validate detected alerted product only price rules from tokopedia
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND Scrapping process is done
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Daftar Pantau Harga"
+        AND User should see search field
+        AND User should see keyword section
+        AND User should see keyword text is active
+        AND User should see lihat details is active
+        WHEN User click "lihat details" link
+        THEN User should be redirected to "Detail Keyword" page
+        AND User should see "Daftar Produk Yang Melanggar" section
+        AND User should see Tokopedia icon
+        AND User should see Product Name is active
+        AND User should see arrow is active
+        AND User should see rules "Harga jual" with product price value and text color red below
+        AND User should see rules "Diskon" with product discount value and text color black below
+        AND User should see "Terpantau pada" <last scrapped date>
+        AND User should see "Abaikan" link
+        AND User should see "Kunjungi Toko" link

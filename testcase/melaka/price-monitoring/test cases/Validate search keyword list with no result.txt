@@ -1,0 +1,16 @@
+Validate search keyword list with no result
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND Scrapping process is done
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Daftar Pantau Harga"
+        AND User should see search field
+        WHEN User input keyword with a substring of keyword that exist in the keyword list
+        THEN User should see search result not found
+        AND User should see image result not found
+        AND User should see info text as
+            """
+            Maaf, tidak ada hasil sesuai pencarian
+            Ubah pencarian untuk menampilkan data.
+            """

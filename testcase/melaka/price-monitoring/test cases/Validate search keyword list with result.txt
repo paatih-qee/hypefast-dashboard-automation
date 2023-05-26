@@ -1,0 +1,16 @@
+Validate search keyword list with result
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND Scrapping process is done
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Daftar Pantau Harga"
+        AND User should see search field
+        WHEN User input keyword with a substring of keyword that exist in the keyword list
+        THEN User should see search result is exist
+        AND User should see keyword section
+        AND User should see keyword text as search result
+        WHEN User input keyword with a full string of keyword that exist in the keyword list
+        THEN User should see search result is exist
+        AND User should see keyword section
+        AND User should see keyword text as search result

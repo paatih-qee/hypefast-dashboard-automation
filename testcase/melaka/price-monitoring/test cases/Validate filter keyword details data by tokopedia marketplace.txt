@@ -1,0 +1,23 @@
+Validate filter keyword details data by marketplace
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND Scrapping process is done
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Daftar Pantau Harga"
+        AND User should see search field
+        AND User should see keyword section
+        AND User should see keyword text is active
+        AND User should see lihat details is active
+        WHEN User click "lihat details" link
+        THEN User should be redirected to "Detail Keyword" page
+        AND User should see default period date
+        AND User should see marketplace checkbox filter section
+        AND User should see all marketplace checkbox is checked
+        WHEN User only check tokopedia checkbox filter
+        THEN User should see rules "Estimasi Volume Penjualan" with the calculation value only from tokopedia data below
+        AND User should see rules "Estimasi Barang Terjual" with the calculation value only from tokopedia data below
+        AND User should see rules "Rata-rata Harga Jual" with the calculation value only from tokopedia data below
+        AND User should see rules "Rata-rata Diskon" with the calculation value only from tokopedia data below
+        AND User should see "Daftar Produk Yang Melanggar" section
+        AND User should see only alerted product from tokopedia

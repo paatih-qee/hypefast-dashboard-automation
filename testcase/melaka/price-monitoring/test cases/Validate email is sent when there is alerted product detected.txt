@@ -1,0 +1,13 @@
+Validate email is sent when there is alerted product detected
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN Scrapping process is done
+        AND System found alerted products
+        THEN User should get an email notification
+        AND Email subject is "Produk Melanggar Terdeteksi!"
+        AND Email title is "Daftar produk yang melanggar sampai <date>"
+        AND Email contains "Total Keyword" with total keyword value
+        AND Email contains "Total Produk Terdeteksi" with total alerted product value
+        AND Email contains "Terdeteksi Sejak" with date detected value
+        AND Email contains "Kamu langsung dapat melihat data diatas di website Melaka dengan mengklik alamat ini: https://melaka.app/pantauharga"

@@ -1,0 +1,36 @@
+Validate keyword details from keyword list that has available data
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND Scrapping process is done
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Daftar Pantau Harga"
+        AND User should see search field
+        AND User should see keyword section
+        AND User should see keyword text is active
+        AND User should see lihat details is active
+        WHEN User click "lihat details" link
+        THEN User should be redirected to "Detail Keyword" page
+        AND User should see default period date
+        AND User should see export button
+        AND User should see keyword text information
+        AND User should see last updated date
+        AND User should see rules "Aturan Harga" with rules price value below
+        AND User should see rules "Aturan Diskon" with rules discount value below
+        AND User should see marketplace checkbox filter section
+        AND User should see graph data section
+        AND User should see rules "Estimasi Volume Penjualan" with the calculation value below
+        AND User should see rules "Estimasi Barang Terjual" with the calculation value below
+        AND User should see rules "Rata-rata Harga Jual" with the calculation value below
+        AND User should see rules "Rata-rata Diskon" with the calculation value below
+        AND User should see "Daftar Produk Yang Melanggar" section
+        AND User should see Marketplace icon
+        AND User should see Product Name is active
+        AND User should see arrow is active
+        AND User should see rules "Harga jual" with product price value below
+        AND the make the text color red when its not comply
+        AND User should see rules "Diskon" with product discount value below
+        AND the make the text color red when its not comply
+        AND User should see "Terpantau pada" <last scrapped date>
+        AND User should see "Abaikan" link
+        AND User should see "Kunjungi Toko" link

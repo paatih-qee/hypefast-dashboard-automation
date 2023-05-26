@@ -1,0 +1,19 @@
+Validate filter keyword details data with invalid period date
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND Scrapping process is done
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Daftar Pantau Harga"
+        AND User should see search field
+        AND User should see keyword section
+        AND User should see keyword text is active
+        AND User should see lihat details is active
+        WHEN User click "lihat details" link
+        THEN User should be redirected to "Detail Keyword" page
+        AND User should see default period date
+        WHEN User click filter period
+        AND User cannot set start date less than first time keyword is scrapped
+        AND the date should be disabled
+        AND User cannot set end date less than start date
+        AND the date should be disabled

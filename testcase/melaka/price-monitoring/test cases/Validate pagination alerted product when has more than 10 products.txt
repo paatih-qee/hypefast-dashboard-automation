@@ -1,0 +1,20 @@
+Validate pagination alerted product when has more than 10 products
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND there is a keyword that contains alerted product more than 10 products
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Daftar Pantau Harga"
+        AND User should see search field
+        AND User should see keyword section
+        AND User should see keyword text is active
+        AND User should see lihat details is active
+        WHEN User click "lihat details" link
+        THEN User should be redirected to "Detail Keyword" page
+        AND User should see "Daftar Produk Yang Melanggar" section
+        AND User should see maximum 10 products
+        AND User will see pagination based on total product
+        WHEN User click next arrow
+        THEN User should be moved to next page
+        WHEN User click prev arrow
+        THEN User should be moved to prev page

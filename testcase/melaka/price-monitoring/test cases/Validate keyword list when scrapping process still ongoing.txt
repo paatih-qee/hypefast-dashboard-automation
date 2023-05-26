@@ -1,0 +1,17 @@
+Validate keyword list when scrapping process still ongoing
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        AND Scrapping process is ongoing
+        WHEN User open "Pantau Harga" menu
+        THEN User should see page title with "Daftar Pantau Harga"
+        AND User should see search field
+        AND User should see keyword section
+        AND User should see keyword text is greyout
+        AND User should see lihat details is greyout
+        AND User should see rules "Aturan Harga" with rules price value below
+        AND User should see rules "Aturan Diskon" with rules discount value below
+        AND User should see rules "Frekuensi" with rules frequency value below
+        AND User should see rules "Toko Online" with rules marketplace value below
+        AND User should see state as "Sedang Diupdate"
+        AND User should see "Hapus Keyword" link is active
