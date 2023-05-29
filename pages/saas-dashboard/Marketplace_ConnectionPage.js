@@ -200,6 +200,7 @@ async clickAddNewConnectionFromBody(){
 
 async getMarketplaceList(){
     let marketplace_list = [];
+    await this.page.waitForTimeout(1000)
     await this.page.locator(this.marketplace_connection_list_toko_online).first().waitFor();
     let total_list = await this.page.locator(this.marketplace_connection_list_toko_online).count();
     // get product name in list

@@ -59,7 +59,7 @@ test('Access marketplace connection from campaign when user have 1 marketplace c
 
 test('Add marketplace connection when user only have Tokopedia connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
-    const account = {email:process.env[env+'_STAGING_REGISTERED_EMAIL'], password:process.env[env+'_STAGING_REGISTERED_PASSWORD']}
+    const account = {email:process.env[env+'_REGISTERED_EMAIL'], password:process.env[env+'_REGISTERED_PASSWORD']}
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();

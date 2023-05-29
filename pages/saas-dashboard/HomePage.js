@@ -1053,7 +1053,7 @@ async #selectExpiredMarketplaceConnectionFromMenus(menus, marketplace) {
             break;
         case 'Ngide Jualan':
             const [ideaPage] = await Promise.all([
-                this.page.waitForEvent('popup'),
+                this.page.waitForEvent('popup', {timeout:10000}),
                 await this.page.locator(this.selling_idea_menu).click()
             ]);
             await ideaPage.waitForLoadState();
