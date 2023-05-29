@@ -290,8 +290,9 @@ constructor(page) {
     this.my_order_automatic_processing_choose_online_shop_dropdown_tokopedia = 'text="Tokopedia"';
     this.my_order_automatic_processing_pickup_date_field = '[data-testid="my-order__field__automatic-processing-pickup-date"]';
     this.my_order_automatic_processing_pickup_time_field = '[data-testid="my-order__field__automatic-processing-pickup-time"]';
-    this.order_list_status_tooltip = '[data-testid="my-order__text__order-list-status__tooltip"]'
-    this.order_list_status_tooltip_info = '[data-testid="my-order__text__order-list-status__tooltip__message"]'
+    this.order_list_status_tooltip = '[data-testid="my-order__content__tooltip"]'
+    this.order_list_status_tooltip_info = '[data-testid="my-order__content__tooltip__message"]'
+    this.order_list_status_tooltip_info_link = '[data-testid="my-order__content__tooltip__message"]>span>a'
     this.my_order_popup_filter_status_field_text = '[data-testid="my-order__field__popup-filter-status"]>label';
     this.my_order_popup_filter_delivery_provider_field_text = '[data-testid="my-order__field__popup-filter-delivery-provider"]>div>div>label>span';
     this.my_order_popup_filter_print_status_field_text = '[data-testid="my-order__field__popup-filter-print-status"]>button>span';
@@ -1019,7 +1020,6 @@ async validateTooltipDescription(status) {
     switch (status) {
         case 'CREATED':
             await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Order tidak dapat diproses. Mohon hubungi admin Melaka di sini atau proses order di Marketplace seller center');
-            await this.page.click(this.order_list_status_tooltip_info);
             break;
         case 'WAITING_3PL':
             await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Menunggu Informasi Kurir');
@@ -1040,9 +1040,10 @@ async validateTooltipDescription(status) {
 }
 
 async openSupportLinkFromOrderCard() {
+    await this.validateTooltipDescription('CREATED')
     const [newTab] = await Promise.all([
         this.page.waitForEvent('popup'),
-        await this.validateTooltipDescription('CREATED')
+        await this.page.click(this.order_list_status_tooltip_info_link)
     ]);
     const url = await newTab.url();
     expect(url).toContain("https://api.whatsapp.com/send/?phone=6287777760336&text&type=phone_number&app_absent=0");

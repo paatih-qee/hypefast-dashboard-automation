@@ -1122,7 +1122,7 @@ test.skip('Brand search reseller order ( tags: @melaka-my-order)', async ({page}
     await myOrderPage.validateNoSearchResultFound();
 });
 
-test('Defect SAAS-5628 - Validate default filter popup ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Validate default filter popup ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
