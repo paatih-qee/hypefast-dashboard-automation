@@ -1243,7 +1243,7 @@ async validateDetailsSummaryIsDraw(data,period){
     const tooltip_content_nett = 'Laba/Rugi Bersih = Total Pemasukan - Total Pengeluaran';
     const tooltip_content_margin = 'Margin = Laba/Rugi Bersih ÷ Total Pemasukan';
 
-    await this.validateDetailsSummary(data,period,hint);
+    await this.validateDetailsSummary(data,period);
     await expect(this.page.locator(this.journal_summary_details_result_title)).toHaveText('Laba/Rugi');
     await expect(this.page.locator(this.journal_summary_details_result_tooltip_icon)).toBeVisible();
     await expect(this.page.locator(this.journal_summary_details_result_gross_title)).toHaveText('Laba Kotor');
