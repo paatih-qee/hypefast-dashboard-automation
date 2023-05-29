@@ -89,16 +89,17 @@ test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regr
     // await journalPage.validateDefaultFormManualEntry(); not ready
 });
 
-test('Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+test('[Defect SAAS-5736] Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
-    const period1 = '2023-03';
     const period = '2023-04';
+    const period_week = '2023-W14';
+    const hint = 'Mulai Senin, 03 April - Minggu, 09 April 2023';
     const total_income = 'Rp 15.500.000';
     const total_expense = 'Rp 10.500.000';
     const profit= 'Rp 5.000.000';
-    const data = {period:'Bulanan',total_income:total_income, nett_income:'Rp 15.500.000', gross_income:'Rp 15.500.000', income_deduction:'Rp 0', other_income:'Rp 0',
+    const data = {period:'Mingguan',total_income:total_income, nett_income:'Rp 15.500.000', gross_income:'Rp 15.500.000', income_deduction:'Rp 0', other_income:'Rp 0',
     total_expense:total_expense,hpp_expense:'Rp 10.500.000',ops_expense:'Rp 0',result_gross:'Rp 5.000.000',result_nett:'-',result_margin:'-'}
 
     // SAAS-2624
@@ -107,20 +108,17 @@ test('Validate accounting journal summaries details when no ops expense ( tags: 
     await homePage.goToAccountingJournalMenu();
     await journalPage.confirmDisclaimerIfExist();
     await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
 
-    // await journalPage.filterPeriodByMonth(period1);
-    // await journalPage.validatePeriodValue(period1);
-    // await journalPage.filterPeriodByMonth(period)
-    // await journalPage.validatePeriodValue(period);
 
     // SAAS-2623
-    await journalPage.filterPeriodByWeek(period1);
-    await journalPage.validatePeriodValue(period);
+    await journalPage.filterPeriodByWeek(period_week,hint);
+    // await journalPage.validatePeriodValue(period_week);
 
     await journalPage.validateSummaryTableIsProfit(total_income,total_expense,profit);
     // Check details summaries Release #2
     await journalPage.clickDetailsSummary();
-    await journalPage.validateDetailsSummaryIsNoOpsValue(data,period);
+    await journalPage.validateDetailsSummaryIsNoOpsValue(data,period,hint);
 });
 
 test('Validate empty data popup ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
