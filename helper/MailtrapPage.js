@@ -103,7 +103,7 @@ async verifyEmail(email) {
         await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click()
     ]);
     await newPage.waitForLoadState();
-    await expect(newPage).toHaveURL(/.*\/account\/profile/);
+    await expect(newPage).toHaveURL(/.*\/dashboard*/);
     await newPage.close();
 }
 
