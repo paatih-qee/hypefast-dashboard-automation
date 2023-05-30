@@ -1,0 +1,11 @@
+Feature : User validate max notification list showing is 20
+
+    // SAAS-3979
+    GIVEN : Verified user click notification list
+    testcase/melaka/in-app-notification/notification-content/Verified user click notification list.txt
+    AND User have more than 20 unread notification
+
+    Scenario : 
+    When user see notification list on notification popup
+    THEN it should show maximum 20 notification list
+    

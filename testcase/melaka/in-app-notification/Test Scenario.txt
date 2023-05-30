@@ -1,3 +1,16 @@
+IN-APP R1
+story
+SAAS-3990 Logged in user see notification content in device screen
+SAAS-3981 Verified user see notification after click notification content
+SAAS-3980 Logged in user see notification content in notification list
+SAAS-3978 Logged In user see notification icon in Melaka app
+SAAS-3979 Logged in user see notification list when click icon
+task
+SAAS-3985 Send notification for low stock inventory
+SAAS-3998 Re-send allow notification setup after 2 weeks blocked by user
+
+
+
 SAAS-3990
 When verified login user click Allow notification and open Melaka Then user will get notification
 When unverified login user click Allow notification and open Melaka Then user will get notification
@@ -21,6 +34,9 @@ When user open ngide jualan page Then user should get notif icon ?
 When user open daftar webinar page Then user should get notif icon ?
 When user open pusat bantuan page Then user should get notif icon ?
 
+[?] if user prefer to block the notification on desktop mode, is it still send notification after 2 weeks? relate to task SAAS-3998
+
+
 ---
 SAAS-3978
 When verified user open homepage on desktop and haven't read all 100 notif Then user see all 99+ notif number in Melaka
@@ -35,6 +51,44 @@ When verified user open homepage on mobile and haven't read all 100 notif Then u
 
 Question
 When unverified user open homepage and haven't read all 99 notif Then user shouldn't see all 99 notif number ?
+
+[?]verified user change email and verified (change email), previous notification list should not be deleted
+    [?]apakah akan munculin yang unread aja atau semua?
+[?]how many notification will be shown on the list?
+    [?]is it will show read notif?
+    [?]is there any function to clear read notification
+    [add to ac]is there any function to show only unread? 
+    [?] what will happen if notification unread is more than 99, is it will only show 99 or it will show all?
+[?]is there any batas waktu notification yang ditampilkan?
+    [?]untuk yang uda dibaca
+    [?]untuk yang belum dibaca
+[add to ac] showing placeholder for empty notification
+[?] bagaimana cara showing notification date 
+    [usul] it showing time stamp when the notification release (ddmmyyyy hh:mm)
+        [di hari yang sama] it will showi hh:mm
+        [jika sudah di hari yang berbeda] it will show ddmmyyyy hh:mm
+
+[?]detail content notification
+    [?]title(max character?)
+    [?]body(max character?)
+
+Content detail notification -> follow up ke septian and desty to deactivated
+    - suggest each content have maximum characters to show, if it more than maximum it will show (cont...)
+    - refer to shopee seller notification
+order 
+    [?] is each order status have different notification(based on order status)
+    head username-orderid-status
+    body
+[?] is icon for each notification fitur have different icon? please provide the design -> septian
+[?] is there any notification that not have redirection? (e.g information notification)
+
+[?]push notif will showing newest unread notification
+
+[?]behaviour push notification di desktop
+    [?]user close melaka, tapi masih punya session login , apakah akan muncul notification?
+    [?]bagaimana cara close push app notification?
+    [?]pushup notification kalau tidak di close, apakah ada expirednya?
+
 
 ---
 SAAS-3979
@@ -110,6 +164,12 @@ When verified user get notif of Order Baru and click notif Then user is redirect
 When verified user get notif of Order Dikirim and click notif Then user is redirected to order saya page and tab Order Dikirim ?
 When verified user get notif of Order Selesai and click notif Then user is redirected to order saya page and tab Order Selesai ?
 When verified user get notif of Order Batal and click notif Then user is redirected to order saya page and tab Order Batal ?
+
+what kind of notification and where it will redirect to?(already ask in jira)
+    -verified user click notification ... and validate it should be redirect to ...
+
+[AC] validate url direction is same with url in notification card
+[?] story for push up notification?
 
 ---
 SAAS-3983

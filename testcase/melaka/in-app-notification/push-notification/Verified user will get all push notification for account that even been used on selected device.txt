@@ -1,0 +1,12 @@
+Feature : Verified user will get all push notification for account that even been used on selected device
+
+    // SAAS-3990
+    GIVEN User Login to Melaka dashboard using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+    AND User do over login with different verified account on same device
+    AND Each account have low stock condition
+
+    Scenario : 
+    WHEN User on active screen
+    AND User get push notification from melaka
+    THEN User should validate that user receives push notification from different account

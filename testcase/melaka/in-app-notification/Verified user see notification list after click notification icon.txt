@@ -1,0 +1,9 @@
+Feature : Verified user see notification list after click notification icon
+
+    GIVEN : Verified user see notification in melaka app
+    hypefast-dashboard-automation/testcase/melaka/in-app-notification/Verified user see notification in melaka app.txt
+
+    Scenario :
+    WHEN User click notification icon
+    THEN it should show popup notification
+    AND Total unread notification should be same with total numbers on notification icon

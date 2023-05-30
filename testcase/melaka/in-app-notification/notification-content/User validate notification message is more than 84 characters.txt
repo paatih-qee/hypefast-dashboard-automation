@@ -1,0 +1,11 @@
+Feature : User validate notification message is more than 84 characters
+
+    // SAAS-3979
+    GIVEN : Verified user click notification list
+    testcase/melaka/in-app-notification/notification-content/Verified user click notification list.txt
+
+    Scenario : 
+    WHEN user see notification list on notification popup
+    AND Notification message is more than 84 characters
+    THEN It will show notification message with first 84 characters
+    AND Notification message will be ended with elipsis (...)

@@ -1,0 +1,10 @@
+Feature : User validate notification message
+
+    // SAAS-3979
+    GIVEN : Verified user click notification list
+    testcase/melaka/in-app-notification/notification-content/Verified user click notification list.txt
+
+    Scenario : 
+    When user see notification list on notification popup
+    THEN User should be able to validate notification message
+    AND Notification message should based on notification type

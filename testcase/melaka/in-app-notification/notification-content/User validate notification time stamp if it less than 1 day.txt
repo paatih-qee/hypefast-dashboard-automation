@@ -1,0 +1,11 @@
+Feature : User validate notification time stamp if it less than 1 day
+
+    // SAAS-3979
+    GIVEN : Verified user click notification list
+    testcase/melaka/in-app-notification/notification-content/Verified user click notification list.txt
+
+    Scenario : 
+    When user see notification list on notification popup
+    THEN User should be able to validate notification time stamp
+    WHEN Notification was created on the current day
+    THEN It should show [validate time stamp]

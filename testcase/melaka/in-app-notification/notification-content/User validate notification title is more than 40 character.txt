@@ -1,0 +1,12 @@
+Feature : User validate notification title is more than 40 character
+
+    // SAAS-3979
+    GIVEN : Verified user click notification list
+    testcase/melaka/in-app-notification/notification-content/Verified user click notification list.txt
+
+    Scenario : 
+    WHEN user see notification list on notification popup
+    AND Notification title is more than 40 characters
+    THEN It will show notification title with first 40 characters
+    AND Notification title will be ended with elipsis (...)
+    

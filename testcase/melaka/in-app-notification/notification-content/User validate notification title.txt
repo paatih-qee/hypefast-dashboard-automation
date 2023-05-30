@@ -1,0 +1,11 @@
+Feature : User validate notification title
+
+    // SAAS-3979
+    GIVEN : Verified user click notification list
+    testcase/melaka/in-app-notification/notification-content/Verified user click notification list.txt
+
+    Scenario : 
+    WHEN user see notification list on notification popup
+    THEN User should be able to validate notification title
+    AND Notification title should based on notification type
+    

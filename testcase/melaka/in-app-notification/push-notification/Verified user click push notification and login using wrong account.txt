@@ -1,0 +1,11 @@
+Feature : Verified user click push notification and login using wrong account
+
+    GIVEN Verified user will get all push notification for account that even been used on selected device
+    testcase/melaka/in-app-notification/push-notification/Verified user will get all push notification for account that even been used on selected device.txt
+
+    Scenario : 
+    WHEN User click push notification
+    THEN It will open new browser 
+    AND It will redirect to melaka login page
+    WHEN User login using wrong user
+    THEN It should redirect to page and have information [data not found]

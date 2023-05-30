@@ -1,0 +1,11 @@
+Feature : Verified user click notification list
+
+    GIVEN : Verified user see notification list after click notification icon
+    testcase/melaka/in-app-notification/Verified user see notification list after click notification icon.txt
+
+    Scenario : 
+    WHEN User see all notification list
+    AND User click one of the notification list
+    THEN It will redirect to the page depend on content from each notification
+    AND Notification tab should be closed
+    

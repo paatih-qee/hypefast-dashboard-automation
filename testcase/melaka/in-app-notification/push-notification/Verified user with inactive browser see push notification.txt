@@ -1,0 +1,12 @@
+Feature : Verified user with inactive browser see push notification
+
+    // SAAS-3990
+    GIVEN : Login to Melaka dashboard using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+    AND Verified user do stock out for selected product until low stock
+    hypefast-dashboard-automation/testcase/melaka/in-app-notification/push-notification/Verified user see push notification.txt
+
+    Scenario : 
+    WHEN User have
+    AND Curently login on melaka
+    THEN User should be able to see melaka push notification

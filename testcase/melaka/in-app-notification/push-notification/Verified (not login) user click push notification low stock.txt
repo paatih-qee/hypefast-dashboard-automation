@@ -1,0 +1,16 @@
+Feature : Verified (not login) user click push notification low stock
+
+    // SAAS-3990
+    GIVEN Verified user with inactive browser see push notification
+    testcase/melaka/in-app-notification/push-notification/Verified user with inactive browser see push notification.txt
+
+    Scenario : 
+    WHEN User click push notification
+    THEN It should open default browser
+    AND It should redirect to melaka login page
+    WHEN User input valid username
+    AND User input valid password
+    AND User click Login
+    THEN Login process should be success
+    AND It should be redirect to stock mapping page for selected user
+    AND User should validate product have low stock

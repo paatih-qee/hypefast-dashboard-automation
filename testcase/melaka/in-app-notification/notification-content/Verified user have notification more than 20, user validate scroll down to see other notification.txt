@@ -1,0 +1,12 @@
+Feature : Verified user have notification more than 20, user validate scroll down to see other notification
+
+    // SAAS-3979
+    GIVEN : Verified user click notification list
+    testcase/melaka/in-app-notification/notification-content/Verified user click notification list.txt
+
+    Scenario : 
+    When user have more than 20 notification
+    AND It should only show 20 notification on notification list
+    AND User scroll down until it showing loading icon
+    AND Load is completed
+    THEN It should show another 20 older notification

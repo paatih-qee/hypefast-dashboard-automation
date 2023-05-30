@@ -1,0 +1,11 @@
+Feature : User validate scroll up  and scroll down notification when there is no previous notification
+
+    // SAAS-3979
+    GIVEN : Login to Melaka dashboard using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+    AND User have notification less than 20
+    
+    Scenario : 
+    WHEN user do scroll up
+    THEN It will not showing load icon
+    AND it will not change any notification list

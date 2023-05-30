@@ -1,0 +1,9 @@
+Feature : Verified user validate notification icon when there are no unread notification
+
+    GIVEN : Login to Melaka dashboard using verified account
+    hypefast-dashboard-automation/testcase/melaka/user-onboarding/login/Login to Melaka dashboard using verified account.txt
+    AND User doesnt have unread notification
+
+    Scenario :
+    WHEN User already login to melaka
+    THEN User can see notification icon with no red allert
