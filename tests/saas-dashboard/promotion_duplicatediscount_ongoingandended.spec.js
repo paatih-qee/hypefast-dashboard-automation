@@ -116,8 +116,8 @@ test('Discount - Duplicate scheduled shopee promotion using different period ( t
     await loginPage.loginWithPromotionAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
-    // access to my promotion menu
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -186,8 +186,8 @@ test('Discount - Duplicate scheduled shopee promotion using same period ( tags: 
     await loginPage.loginWithPromotionAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
-    // access to my promotion menu
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan

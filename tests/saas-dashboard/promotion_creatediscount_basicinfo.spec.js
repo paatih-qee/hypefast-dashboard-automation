@@ -187,6 +187,8 @@ test('Discount - verify basic info page( tags: @melaka-discount @melaka-create-d
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // verify negative cases for discount promotion name
@@ -229,6 +231,8 @@ test('Discount - verify basic info validate save as draft with empty period //BU
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount
     await promotionPage.createNewDiscount();
     // complete basic info with empty period and click save as draft

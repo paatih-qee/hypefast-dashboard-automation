@@ -35,6 +35,8 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik save as draft
@@ -106,6 +108,8 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik save as draft
@@ -178,6 +182,8 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik save as draft

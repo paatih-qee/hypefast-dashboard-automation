@@ -31,6 +31,8 @@ test('Voucher - Delete draft voucher toko from promotion list ( tags: @melaka-vo
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Create shop voucher and save to draft from basic info page
@@ -57,6 +59,8 @@ test('Voucher - Continue voucher toko with discount percentage draft from basic 
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click draft button on basic info page
@@ -155,6 +159,8 @@ test('Voucher - Continue voucher toko with coins cashback draft from basic info 
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -203,6 +209,8 @@ test('Voucher - Continue voucher toko with blank mandatory field from basic info
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click draft button on basic info page
@@ -295,6 +303,8 @@ test('Bug SAAS-3999 - Voucher - Verify error duplicate voucher code from draft e
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click draft button on basic info page
@@ -411,6 +421,8 @@ test('Voucher - Continue voucher produk with nominal discount draft from basic i
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click draft button on basic info page
@@ -801,6 +813,8 @@ test('Voucher - Fill half mandatory field then save as draft and continue create
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input half mandatory field and click draft button on basic info page
@@ -905,6 +919,8 @@ test('Bug SAAS-2287 - Voucher - Create draft with empty period time then save as
    await loginPage.loginWithPromotionVoucherAccount();
    // Select my promotion menu
    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
    // Click new promotion
    await promotionPage.createNewProductVoucher();
    // Input basic info and click lanjutkan button on basic info page

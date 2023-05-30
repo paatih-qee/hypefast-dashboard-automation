@@ -14,6 +14,7 @@ constructor(page) {
     // -- sidebar menu -- //
     this.home_menu = '[data-testid="home__menu__home"]:visible';
     this.promosi_saya_menu = '[data-testid="home__menu__promotion"]:visible';
+    this.promosi_toko_online_menu = '[data-testid="home__menu__promotion-marketplace"]:visible';
     this.manajemen_inventory_menu = '[data-testid="home__menu__inventory"]:visible';
     this.manajemen_inventory_product_list_submenu = '[data-testid="home__submenu__inventory_product_list"]:visible';
     this.manajemen_inventory_product_mapping_submenu = '[data-testid="home__submenu__inventory_product_mapping"]:visible';
@@ -244,6 +245,11 @@ async goToMyPromotionMenu() {
     await this.checkMobileView();
     // Go to promosi saya
     await this.page.click(this.promosi_saya_menu);
+}
+
+async goToPromotionOnlineStoreMenu() {
+    // Go to promosi toko online menu
+    await this.page.click(this.promosi_toko_online_menu);
 }
 
 async verifySnackbarEmailVerificationIsDisplayed() {
