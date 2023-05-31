@@ -35,7 +35,9 @@ test('Validate no keyword monitoring as Free User ( tags: @price-monitoring )', 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.validatePriceMonitoringPage();
+    await priceMonitor.validateNoKeyword();
+    await priceMonitor.validateUserType('free');
 });
 
 test('Validate no keyword monitoring as Paid User ( tags: @price-monitoring )', async ({page})=>
@@ -46,40 +48,82 @@ test('Validate no keyword monitoring as Paid User ( tags: @price-monitoring )', 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.validateNoKeyword();
+    await priceMonitor.validateUserType('paid');
 });
 
 test('Validate a keyword monitoring details as Free User ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_FREE_PLAN_EMAIL'];
     const password = process.env[env+'_FREE_PLAN_PASSWORD'];
+    const query = '';
+    const data = '';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.validateUserType('free');
+    await priceMonitor.searchKeyword(query);
+    await priceMonitor.validateActiveKeyword(data);
+    await priceMonitor.clickLihatDetail();
+    await keywordDetails.validateKeywordDetailsPageDefault();
+    await keywordDetails.validateKeywordDetailsInformation(data);
+    await keywordDetails.validateKeywordDetailsGraph();
+    await keywordDetails.validateKeywordDetailsSummaryCalculation(data);
 });
 
 test('Validate a keyword monitoring details as Paid User ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
     const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const query = '';
+    const data = '';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.validateUserType('paid');
+    await priceMonitor.searchKeyword(query);
+    await priceMonitor.validateActiveKeyword(data);
+    await priceMonitor.clickLihatDetail();
+    await keywordDetails.validateKeywordDetailsPageDefault();
+    await keywordDetails.validateKeywordDetailsInformation(data);
+    await keywordDetails.validateKeywordDetailsGraph();
+    await keywordDetails.validateKeywordDetailsSummaryCalculation(data);
 });
 
-test('Validate alerted product from keyword monitoring result ( tags: @price-monitoring )', async ({page})=>
+test('Validate alerted product from keyword monitoring result and see product details( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_FREE_PLAN_EMAIL'];
     const password = process.env[env+'_FREE_PLAN_PASSWORD'];
+    const query = '';
+    const data = '';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.searchKeyword(query);
+    await priceMonitor.clickLihatDetail();
+    await keywordDetails.validateKeywordDetailsPageDefault();
+    await keywordDetails.validateAlertedProduct(data);
+    await keywordDetails.clickAlertedProductName();
+});
+
+test('Validate alerted product from keyword monitoring result and visit store ( tags: @price-monitoring )', async ({page})=>
+{
+    const email = process.env[env+'_FREE_PLAN_EMAIL'];
+    const password = process.env[env+'_FREE_PLAN_PASSWORD'];
+    const query = '';
+    const data = '';
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToPriceMonitoringMenu();
+    await priceMonitor.searchKeyword(query);
+    await priceMonitor.clickLihatDetail();
+    await keywordDetails.validateKeywordDetailsPageDefault();
+    await keywordDetails.validateAlertedProduct(data);
+    await keywordDetails.clickKunjungiToko();
 });
 
 test('Validate form import file price monitoring ( tags: @price-monitoring )', async ({page})=>
@@ -90,7 +134,8 @@ test('Validate form import file price monitoring ( tags: @price-monitoring )', a
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateFileTemplateInstructions();
 });
 
 test('Validate download template file price monitoring ( tags: @price-monitoring )', async ({page})=>
@@ -101,7 +146,8 @@ test('Validate download template file price monitoring ( tags: @price-monitoring
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateDownloadTemplateSuccess();
 });
 
 test('Validate import using invalid extention file ( tags: @price-monitoring )', async ({page})=>
@@ -112,7 +158,8 @@ test('Validate import using invalid extention file ( tags: @price-monitoring )',
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithInvalidFileExtention();
 });
 
 test('Validate import using invalid file size ( tags: @price-monitoring )', async ({page})=>
@@ -123,62 +170,81 @@ test('Validate import using invalid file size ( tags: @price-monitoring )', asyn
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithInvalidFileSize();
 });
 
 test('Validate import using new keyword ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
     const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const path = '';
+    const filename = '';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithValidFile(path, filename);
 });
 
 test('Validate import using similar keyword ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
     const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const path = '';
+    const filename = '';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithValidFile(path, filename);
 });
 
 test('Validate import all failed keyword ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
     const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const path = '';
+    const filename = '';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithValidFile(path, filename);
 });
 
 test('Validate import partial success keyword ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
     const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const path = '';
+    const filename = '';
+    const total_failed = '';
+    const total_keyword = '';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithValidFile(path, filename);
+    await priceMonitor.validateSnackbarImportPartialSuccess(total_failed,total_keyword)
 });
 
 test('Validate import keyword when reach maximum daily quota limit( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
     const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const path = '';
+    const filename = '';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateImportReachDailyLimit();
 });
 
 test('Validate import keyword when reach maximum keyword limit ( tags: @price-monitoring )', async ({page})=>
@@ -189,27 +255,57 @@ test('Validate import keyword when reach maximum keyword limit ( tags: @price-mo
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateImportMaxQuotaLimit()
 });
 
 test('Validate filter period price monitoring ( tags: @price-monitoring )', async ({page})=>
 {
-    const email = process.env[env+'_PAID_PLAN_EMAIL'];
-    const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const email = process.env[env+'_FREE_PLAN_EMAIL'];
+    const password = process.env[env+'_FREE_PLAN_PASSWORD'];
+    const query = '';
+    const data = '';
+    const start_date ='';
+    const end_date = '';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.validateUserType('free');
+    await priceMonitor.searchKeyword(query);
+    await priceMonitor.validateActiveKeyword(data);
+    await priceMonitor.clickLihatDetail();
+    await keywordDetails.validateKeywordDetailsPageDefault();
+    await keywordDetails.filterPeriod(start_date, end_date);
+    await keywordDetails.validateKeywordDetailsInformation(data);
+    await keywordDetails.validateKeywordDetailsGraph();
+    await keywordDetails.validateKeywordDetailsSummaryCalculation(data);
 });
 
 test('Validate filter marketplace price monitoring ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
     const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const query = '';
+    const data = '';
+    const start_date ='';
+    const end_date = '';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    // TO DO
+    await priceMonitor.validateUserType('free');
+    await priceMonitor.searchKeyword(query);
+    await priceMonitor.validateActiveKeyword(data);
+    await priceMonitor.clickLihatDetail();
+    await keywordDetails.validateKeywordDetailsPageDefault();
+    await keywordDetails.filterByMarketplace('shopee');
+    await keywordDetails.validateKeywordDetailsInformation(data);
+    await keywordDetails.validateKeywordDetailsGraph();
+    await keywordDetails.validateKeywordDetailsSummaryCalculation(data);
+    await keywordDetails.filterByMarketplace('tokopedia');
+    await keywordDetails.validateKeywordDetailsInformation(data);
+    await keywordDetails.validateKeywordDetailsGraph();
+    await keywordDetails.validateKeywordDetailsSummaryCalculation(data);
+
 });

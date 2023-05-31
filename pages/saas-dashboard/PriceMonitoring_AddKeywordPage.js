@@ -103,9 +103,7 @@ async uploadFile(path){
     await this.page.locator(this.uplaod_button).setInputFiles(path);
 }
 
-async validateUploadWithValidFile(){
-    let path = '';
-    let filename = '';
+async validateUploadWithValidFile(path, filename){
     await this.uploadFile(path);
     await expect(this.page.locator(this.uplaod_file_input)).toHaveText(filename);
 }

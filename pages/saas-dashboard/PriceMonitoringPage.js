@@ -73,9 +73,14 @@ async validatePriceMonitoringPage(){
     await expect(this.page.locator(this.add_keyword_button)).toHaveText('Tambah Keyword');
     await expect(this.page.locator(this.add_keyword_button)).toBeEnabled();
 }
+async clickAddKeywordButton(){
+    await this.page.click(this.add_keyword_button);
+    await this.page.waitForTimeout(1000);
+}
 
 async validateNoKeyword(){
     // -- keyword list section
+    await this.page.waitForSelector(this.keyword_list_title);
     await expect(this.page.locator(this.keyword_list_icon)).toBeVisible();
     await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pantau Harga');
     // -- keyword list no keyword
@@ -111,6 +116,11 @@ async searchKeyword(query){
     await this.page.waitForSelector(this.search_field);
     await expect(this.page.locator(this.search_field)).toHaveAttribute('placeholder','Cari Keyword');
     await this.page.fill(this.search_field, query)
+}
+
+async clickLihatDetail(){
+    await this.page.click(this.keywords_text_link);
+    await this.page.waitForTimeout(1000);
 }
 
 async validateActiveKeyword(data){
