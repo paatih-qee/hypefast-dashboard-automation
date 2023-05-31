@@ -30,14 +30,17 @@ const {ManagementInventoryStockMappingPage} = require('./ManagementInventory_Sto
 const {ManagementInventoryChannelAndStockAllocationPage} = require('./ManagementInventory_ChannelAndAllocationPage');
 const {SellingIdeaPage} = require('./SellingIdeaPage');
 const {LoginPopupPage} = require('./LoginPopupPage');
-const { ManagementInventoryStockOutPage } = require('./ManagementInventory_StockOutPage');
-const { ManagementInventoryStockMovementPage } = require('./ManagementInventory_StockMovementPage');
+const {ManagementInventoryStockOutPage} = require('./ManagementInventory_StockOutPage');
+const {ManagementInventoryStockMovementPage} = require('./ManagementInventory_StockMovementPage');
 const {AccountingJournalPage} = require('./AccountingJournalPage');
 const {ManagementInventoryAddMelakaProductPage} = require('./ManagementInventory_AddMelakaProductPage');
 const {ManagementInventorySkuMappingPage} = require('./ManagementInventory_SkuMappingPage');
-const { ManagementInventoryStockMovementDetailsPage } = require('./ManagementInventory_StockMovementDetailsPage');
+const {ManagementInventoryStockMovementDetailsPage} = require('./ManagementInventory_StockMovementDetailsPage');
 const {RegisterMelakaMarketPage} = require('./RegisterMelakaMarketPage');
 const {MelakaMarketPage} = require('./MelakaMarketPage');
+const {PriceMonitoringPage} = require('./PriceMonitoringPage');
+const {PriceMonitoring_AddKeywordPage} = require('./PriceMonitoring_AddKeywordPage');
+const {PriceMonitoring_KeywordDetailsPage} = require('./PriceMonitoring_KeywordDetailsPage')
 
 class SaaSDashboard {
 constructor(page) {
@@ -82,6 +85,9 @@ constructor(page) {
     this.managementInventoryStockMovementDetailsPage = new ManagementInventoryStockMovementDetailsPage(this.page);
     this.registerMelakaMarketPage = new RegisterMelakaMarketPage(this.page);
     this.melakaMarketPage = new MelakaMarketPage(this.page);
+    this.priceMonitoringPage = new PriceMonitoringPage(this.page);
+    this.priceMonitoring_AddKeywordPage = new PriceMonitoring_AddKeywordPage(this.page);
+    this.priceMonitoring_KeywordDetailsPage = new PriceMonitoring_KeywordDetailsPage(this.page);
 }
 
 getLandingPage(){
@@ -241,6 +247,18 @@ getRegisterMelakaMarketPage(){
 
 getMelakaMarketPage(){
     return this.melakaMarketPage;
+}
+
+getPriceMonitoringPage(){
+    return this.priceMonitoringPage;
+}
+
+getPriceMonitoringAddKeywordPage(){
+    return this.priceMonitoring_AddKeywordPage;
+}
+
+getPriceMonitoringKeywordDetailsPage(){
+    return this.priceMonitoring_KeywordDetailsPage;
 }
 
 }

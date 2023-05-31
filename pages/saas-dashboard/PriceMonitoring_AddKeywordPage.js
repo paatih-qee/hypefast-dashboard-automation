@@ -9,7 +9,7 @@ constructor(page) {
     // Locators
     // Pantau Harga Page
     // --- Add keyword pages --- //
-    this.breadcrum_price_monitoring = '[data-testid="price-monitoring__text__breadcrumb"]';
+    this.breadcrum_price_monitoring = '[data-testid="breadcrumbs"]';
     // Import Forms
     this.price_monitoring_add_keyword_page_title = '[data-testid="price-monitoring-add-keyword__text__title"]';
     // --- download section
@@ -36,14 +36,132 @@ constructor(page) {
     // Snackbars
     this.success_snackbar = '[data-testid="price-monitoring-add-keyword__snackbar__success"]';
     this.failed_snackbar = '[data-testid="price-monitoring-add-keyword__snackbar__failed"]';
-
-
-
-
-price-monitoring-add-keyword__template-filename
-price-monitoring-add-keyword__file-input
-price-monitoring-add-keyword__button__upload
 }
+
+async validateAddKeywordPriceMonitoringPage(){
+    // top of page
+    // --- Add keyword pages --- //
+    // top of page
+    await this.page.waitForSelector(this.price_monitoring_add_keyword_page_title);
+    await expect(this.page.locator(this.breadcrum_price_monitoring).nth(0)).toHaveText('Pantau Harga');
+    await expect(this.page.locator(this.breadcrum_price_monitoring).nth(1)).toHaveText('Tambah Keyword');
+    await expect(this.page.locator(this.price_monitoring_add_keyword_page_title)).toHaveText('Tambah Keyword');
+    // --- download section
+    await expect(this.page.locator(this.download_template_section_title)).toHaveText('Tambahkan Keywordmu pada file template ini:');
+    await expect(this.page.locator(this.download_template_button)).toBeEnabled();
+    // --- template instructions section
+    await expect(this.page.locator(this.template_instruction_section_title)).toHaveText('Petunjuk Pengisian Template');
+    await expect(this.page.locator(this.template_instructions_collapse_expand_icon)).toBeVisible();
+    // --- upload section
+    await expect(this.page.locator(this.upload_section_title)).toHaveText('Impor daftar keyword kamu disini.');
+    await expect(this.page.locator(this.upload_button)).toBeEnabled();
+    await expect(this.page.locator(this.upload_term_hint)).toHaveText('Ketentuan format file hanya .CSV & file berukuran maksimal 5MB.');
+    // Buttons
+    await expect(this.page.locator(this.submit_button)).toBeEnabled();
+    await expect(this.page.locator(this.cancel_button)).toBeEnabled();
+}
+
+async validateFileTemplateInstructions(){
+    const instructions1 = 'Product Title Keyword: Isi kolom dengan kata kunci pencarian yang akan dipantau secara terus-menerus.';
+    const instructions2 = 'Price Rules: Pilih operasi aturan harga yang ingin diterapkan pada kata kunci pencarian, seperti lebih besar dari (">"), lebih kecil dari ("<").';
+    const instructions3 = 'Price Amount: Masukkan harga rupiah yang akan menjadi batas peringatan saat harga produk melewati aturan harga yang ditentukan.';
+    const instructions4 = 'Discount Rules (opsional): Pilih operasi aturan diskon yang ingin diterapkan pada kata kunci pencarian, seperti lebih besar dari (">"), lebih kecil dari ("<").';
+    const instructions5 = 'Discount Percentage (opsional): Tentukan persentase diskon yang akan menjadi batas peringatan saat diskon produk melewati aturan diskon yang ditentukan.';
+    const instructions6 = 'Frequency: Tentukan interval waktu isi dengan “d” (daily/harian) atau “w” (weekly/mingguan) untuk memperbarui data dan melihat perubahan harga produk.';
+    const instructions7 = 'Shopee: Isi dengan "Y" atau "N" untuk menentukan apakah kata kunci akan dimonitor di platform Shopee.';
+    const instructions8 = 'Tokopedia: Isi dengan "Y" atau "N" untuk menentukan apakah kata kunci akan dimonitor di platform Tokopedia.';
+
+    await this.validateAddKeywordPriceMonitoringPage();
+    await expect(this.page.locator(this.template_instructions).nth(0)).not.toBeVisible();
+    await this.page.click(this.template_instructions_collapse_expand_icon);
+    await expect(this.page.locator(this.template_instructions).nth(0)).toHaveText(instructions1);
+    await expect(this.page.locator(this.template_instructions).nth(1)).toHaveText(instructions2);
+    await expect(this.page.locator(this.template_instructions).nth(2)).toHaveText(instructions3);
+    await expect(this.page.locator(this.template_instructions).nth(3)).toHaveText(instructions4);
+    await expect(this.page.locator(this.template_instructions).nth(4)).toHaveText(instructions5);
+    await expect(this.page.locator(this.template_instructions).nth(5)).toHaveText(instructions6);
+    await expect(this.page.locator(this.template_instructions).nth(6)).toHaveText(instructions7);
+    await expect(this.page.locator(this.template_instructions).nth(7)).toHaveText(instructions8);
+    await this.page.click(this.template_instructions_collapse_expand_icon);
+    await expect(this.page.locator(this.template_instructions).nth(0)).not.toBeVisible();
+}
+
+async validateDownloadTemplateSuccess(){
+    // -- click download
+    await this.page.waitForSelector(this.download_template_button);
+    await this.page.click(this.download_template_button);
+    // -- download inprogress
+    // await expect(this.download_template_button).toBeDisabled();
+    // await expect(this.page.locator(this.download_template_inprogress_info)).toBeVisible();
+    // -- validate snackbar
+    await this.page.waitForSelector(this.success_snackbar);
+    await expect(this.page.locator(this.success_snackbar)).toHaveText('Download template berhasil.');
+}
+
+async uploadFile(path){
+    // upload file
+    await this.page.locator(this.uplaod_button).setInputFiles(path);
+}
+
+async validateUploadWithValidFile(){
+    let path = '';
+    let filename = '';
+    await this.uploadFile(path);
+    await expect(this.page.locator(this.uplaod_file_input)).toHaveText(filename);
+}
+
+async validateUploadWithInvalidFileExtention(){
+    let path = '';
+    let filename = '';
+    let title = '';
+    let content = '';
+    await this.uploadFile(path);
+    await expect(this.page.locator(this.uplaod_file_input)).toHaveText(filename);
+    // --- warning notification bar
+    await this.page.waitForSelector(this.import_keywords_warning__notification_bar);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_title)).toHaveText(title);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_content)).toHaveText(content);
+}
+
+async validateUploadWithInvalidFileSize(){
+    let path = '';
+    let filename = '';
+    let title = '';
+    let content = '';
+    await this.uploadFile(path);
+    await expect(this.page.locator(this.uplaod_file_input)).toHaveText(filename);
+    // --- warning notification bar
+    await this.page.waitForSelector(this.import_keywords_warning__notification_bar);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_title)).toHaveText(title);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_content)).toHaveText(content);
+}
+
+async validateImportReachDailyLimit(){
+    let path = '';
+    let filename = '';
+    let title = '';
+    let content = '';
+    await this.uploadFile(path);
+    await expect(this.page.locator(this.uplaod_file_input)).toHaveText(filename);
+    // --- warning notification bar
+    await this.page.waitForSelector(this.import_keywords_warning__notification_bar);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_title)).toHaveText(title);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_content)).toHaveText(content);
+}
+
+async validateImportMaxQuotaLimit(){
+    let path = '';
+    let filename = '';
+    let title = '';
+    let content = '';
+    await this.uploadFile(path);
+    await expect(this.page.locator(this.uplaod_file_input)).toHaveText(filename);
+    // --- warning notification bar
+    await this.page.waitForSelector(this.import_keywords_warning__notification_bar);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_title)).toHaveText(title);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_content)).toHaveText(content);
+}
+
 }
 
 module.exports = { PriceMonitoring_AddKeywordPage };

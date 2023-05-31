@@ -9,7 +9,6 @@ constructor(page) {
     // Locators
     // Pantau Harga Page
     // -- page title
-    this.breadcrum_price_monitoring = '[data-testid="price-monitoring__text__breadcrumb"]';
     this.price_monitoring_page_title = '[data-testid="price-monitoring__text__title"]';
     this.price_monitoring_description = '[data-testid="price-monitoring__text__subtitle"]';
     // -- add keyword button
@@ -23,7 +22,8 @@ constructor(page) {
     // -- keyword list subscribtion plan notification bar
     this.subscribtion_notif_bar_user_type = '[data-testid="price-monitoring-subscription__tier"]';
     this.subscribtion_notif_bar_keyword_quota = '[data-testid="price-monitoring-subscription__keyword-limit"]';
-    this.subscribtion_notif_bar_contact_admin = '[data-testid="price-monitoring-subscription__cta"]';
+    this.subscribtion_notif_bar_contact_admin_info = '[data-testid="price-monitoring-subscription__description"]';
+    this.subscribtion_notif_bar_contact_admin_link = '[data-testid="price-monitoring-subscription__cta"]';
     this.subscribtion_notif_bar_expiry_date = '[data-testid="price-monitoring-subscription__expiry-date"]';
     // -- keyword list search bar
     this.search_field = '[data-testid="price-monitoring__field__search"]';
@@ -41,11 +41,263 @@ constructor(page) {
     this.keywords_rules_channel_icon_tokopedia_value = '[data-testid="price-monitoring-keyword__channel-tokopedia"]';
     this.keywords_status = '[data-testid="price-monitoring__text__monitoring-status"]';
     this.keywords_latest_updates = '[data-testid="price-monitoring-keyword__last-update"]';
-    this.keywords_expired = '[data-testid="price-monitoring-keyword__keyword-expired"]';
+    this.keywords_expired_info = '[data-testid="price-monitoring-keyword__keyword-expired"]';
     this.delete_keywords_button = '[data-testid="price-monitoring-keyword__button__delete"]';
     // -- keywords list result section (using index) when no result
     this.keywords_no_result_info = '[data-testid="price-monitoring-keyword__keyword-no-data"]';
+    // --- warning notification bar
+    this.partial_success__notification_bar='[data-testid="price-monitoring__notification-bar__partial"]';
+    this.partial_success__notification_bar_title ='[data-testid="price-monitoring__notification-bar__partial__title"]';
+    this.partial_success__notification_bar_content ='[data-testid="price-monitoring__notification-bar__partial__content"]';
+    this.partial_success__notification_bar_mistake ='[data-testid="price-monitoring__notification-bar__partial__mistake"]';
+    // --- success notification bar
+    this.success__notification_bar='[data-testid="price-monitoring__notification-bar__success"]';
+    this.success__notification_bar_title ='[data-testid="price-monitoring__notification-bar__success__title"]';
+    this.success__notification_bar_content ='[data-testid="price-monitoring__notification-bar_success__content"]';
+    // Snackbars
+    this.success_snackbar = '[data-testid="price-monitoring__snackbar__success"]';
+    this.failed_snackbar = '[data-testid="price-monitoring__snackbar__failed"]';
+    // Delete confirmation popup
+    this.confirm_delete_keyword_title = '[data-testid="price-monitoring-popup-delete__text__title"]';
+    this.confirm_delete_keyword_content = '[data-testid="price-monitoring-popup-delete__text__content"]';
+    this.confirm_delete_keyword_cancel_button = '[data-testid="price-monitoring-popup-delete__button__cancel"]';
+    this.confirm_delete_keyword_delete_button = '[data-testid="price-monitoring-popup-delete__button__delete"]';
+
 }
+
+async validatePriceMonitoringPage(){
+    // top of page
+    await this.page.waitForSelector(this.price_monitoring_page_title);
+    await expect(this.page.locator(this.price_monitoring_page_title)).toHaveText('Pantau Harga');
+    await expect(this.page.locator(this.price_monitoring_description)).toHaveText('Pantau harga produkmu dan lihat perbedaannya');
+    await expect(this.page.locator(this.add_keyword_button)).toHaveText('Tambah Keyword');
+    await expect(this.page.locator(this.add_keyword_button)).toBeEnabled();
+}
+
+async validateNoKeyword(){
+    // -- keyword list section
+    await expect(this.page.locator(this.keyword_list_icon)).toBeVisible();
+    await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pantau Harga');
+    // -- keyword list no keyword
+    await expect(this.page.locator(this.no_keyword_list_image)).toBeVisible();
+    await expect(this.page.locator(this.no_keyword_list_info)).toHaveText('Belum ada daftar pantau harga.');
+}
+
+async validateUserType(subscribtion_plan, ex_date =''){
+    // -- keyword list subscribtion plan notification bar
+    switch (subscribtion_plan){
+        case ('free'):
+            await this.page.waitForSelector(this.subscribtion_notif_bar_user_type);
+            await expect(this.page.locator(this.subscribtion_notif_bar_user_type )).toHaveText('Jenis langganan saat ini: GRATIS');
+            await expect(this.page.locator(this.subscribtion_notif_bar_keyword_quota)).toHaveText('Maksimal keyword dipantau: 3');
+            await expect(this.page.locator(this.subscribtion_notif_bar_contact_admin_info)).toHaveText('Hubungi Admin Melaka untuk memantau lebih banyak keyword.');
+            await expect(this.page.locator(this.subscribtion_notif_bar_contact_admin_link)).toHaveText('Hubungi Admin Melaka');
+            await expect(this.page.locator(this.subscribtion_notif_bar_expiry_date)).not.toBeVisible();
+            break;
+        case ('paid'):
+            await this.page.waitForSelector(this.subscribtion_notif_bar_user_type);
+            await expect(this.page.locator(this.subscribtion_notif_bar_user_type )).toHaveText('Jenis langganan saat ini: JURAGAN');
+            await expect(this.page.locator(this.subscribtion_notif_bar_keyword_quota)).toHaveText('Maksimal keyword dipantau: 50');
+            await expect(this.page.locator(this.subscribtion_notif_bar_expiry_date)).toHaveText('Langganan Kedaluwarsa: ' + ex_date);
+            await expect(this.page.locator(this.subscribtion_notif_bar_contact_admin_link)).not.toBeVisible();
+            break;
+        default:
+            throw Error('Please input : free or paid');
+    }
+}
+
+async searchKeyword(query){
+    // top of page
+    await this.page.waitForSelector(this.search_field);
+    await expect(this.page.locator(this.search_field)).toHaveAttribute('placeholder','Cari Keyword');
+    await this.page.fill(this.search_field, query)
+}
+
+async validateActiveKeyword(data){
+    // -- keywords list result section (using first index)
+    await this.page.waitForSelector(this.keywords_text_link);
+    await expect(this.page.locator(this.keywords_text_link).nth(0)).toHaveText(data.keyword);
+    await expect(this.page.locator(this.keywords_text_link).nth(0)).toBeClickable();
+    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).toHaveText('Lihat Detail');
+    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).toBeClickable();
+    await expect(this.page.locator(this.keywords_rules_price_title).nth(0)).toHaveText('Aturan Harga');
+    await expect(this.page.locator(this.keywords_rules_price_value).nth(0)).toHaveText(data.price_rules);
+    await expect(this.page.locator(this.keywords_rules_discount_title).nth(0)).toHaveText('Aturan Diskon');
+    await expect(this.page.locator(this.keywords_rules_discount_value).nth(0)).toHaveText(data.discount_rules);
+    await expect(this.page.locator(this.keywords_rules_frequency_title).nth(0)).toHaveText('Frekuensi');
+    await expect(this.page.locator(this.keywords_rules_frequency_value).nth(0)).toHaveText(data.freq_rules);
+    await expect(this.page.locator(this.keywords_rules_channel_title).nth(0)).toHaveText('Toko Online');
+    await this.validateChannelRules(data.channel_rules)
+    // get latest update
+    let last_updated = await this.page.locator(this.keywords_rules_channel_title).nth(0).textContent();
+    last_updated = last_updated.replace('Update terakhir ', '');
+    await expect(this.page.locator(this.keywords_latest_updates).nth(0)).toHaveText('Update terakhir '+last_updated);
+    // validate hapus keyword
+    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toHaveText('Hapus Keyword');
+    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toBeClickable();
+}
+
+async validateOngoingKeyword(data){
+    // -- keywords list result section (using first index)
+    await this.page.waitForSelector(this.keywords_text_link);
+    await expect(this.page.locator(this.keywords_text_link).nth(0)).toHaveText(data.keyword);
+    await expect(this.page.locator(this.keywords_text_link).nth(0)).not.toBeClickable();
+    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).toHaveText('Lihat Detail');
+    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).not.toBeClickable();
+    await expect(this.page.locator(this.keywords_rules_price_title).nth(0)).toHaveText('Aturan Harga');
+    await expect(this.page.locator(this.keywords_rules_price_value).nth(0)).toHaveText(data.price_rules);
+    await expect(this.page.locator(this.keywords_rules_discount_title).nth(0)).toHaveText('Aturan Diskon');
+    await expect(this.page.locator(this.keywords_rules_discount_value).nth(0)).toHaveText(data.discount_rules);
+    await expect(this.page.locator(this.keywords_rules_frequency_title).nth(0)).toHaveText('Frekuensi');
+    await expect(this.page.locator(this.keywords_rules_frequency_value).nth(0)).toHaveText(data.freq_rules);
+    await expect(this.page.locator(this.keywords_rules_channel_title).nth(0)).toHaveText('Toko Online');
+    await this.validateChannelRules(data.channel_rules)
+    // validate status
+    await expect(this.page.locator( this.keywords_status).nth(0)).toHaveText('Sedang diupdate');
+    // validate hapus keyword
+    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toHaveText('Hapus Keyword');
+    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toBeClickable();
+}
+
+async validateNoResultKeyword(data){
+    let info = 'Keyword ini tidak memiliki data, silakan hapus keyword untuk ganti keyword lainnya'
+    // -- keywords list result section (using first index)
+    await this.page.waitForSelector(this.keywords_text_link);
+    await expect(this.page.locator(this.keywords_text_link).nth(0)).toHaveText(data.keyword);
+    await expect(this.page.locator(this.keywords_text_link).nth(0)).not.toBeClickable();
+    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).toHaveText('Lihat Detail');
+    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).not.toBeClickable();
+    await expect(this.page.locator(this.keywords_rules_price_title).nth(0)).toHaveText('Aturan Harga');
+    await expect(this.page.locator(this.keywords_rules_price_value).nth(0)).toHaveText(data.price_rules);
+    await expect(this.page.locator(this.keywords_rules_discount_title).nth(0)).toHaveText('Aturan Diskon');
+    await expect(this.page.locator(this.keywords_rules_discount_value).nth(0)).toHaveText(data.discount_rules);
+    await expect(this.page.locator(this.keywords_rules_frequency_title).nth(0)).toHaveText('Frekuensi');
+    await expect(this.page.locator(this.keywords_rules_frequency_value).nth(0)).toHaveText(data.freq_rules);
+    await expect(this.page.locator(this.keywords_rules_channel_title).nth(0)).toHaveText('Toko Online');
+    await this.validateChannelRules(data.channel_rules)
+    // get latest update
+    let last_updated = await this.page.locator(this.keywords_rules_channel_title).nth(0).textContent();
+    last_updated = last_updated.replace('Update terakhir ', '');
+    await expect(this.page.locator(this.keywords_latest_updates).nth(0)).toHaveText('Update terakhir '+last_updated);
+    // validate hapus keyword
+    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toHaveText('Hapus Keyword');
+    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toBeClickable();
+    // -- keywords list result section when no result
+    await expect(this.page.locator(this.keywords_no_result_info).nth(0)).toHaveText(info);
+}
+
+async validateExpiredKeyword(data){
+    let info = 'Langganan Kamu habis, periksa atau tingkatkan langganan untuk mengaktifkan keyword.'
+    // -- keywords list result section (using first index)
+    await this.page.waitForSelector(this.keywords_text_link);
+    await expect(this.page.locator(this.keywords_text_link).nth(0)).toHaveText(data.keyword);
+    await expect(this.page.locator(this.keywords_text_link).nth(0)).not.toBeClickable();
+    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).toHaveText('Lihat Detail');
+    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).not.toBeClickable();
+    await expect(this.page.locator(this.keywords_rules_price_title).nth(0)).toHaveText('Aturan Harga');
+    await expect(this.page.locator(this.keywords_rules_price_value).nth(0)).toHaveText(data.price_rules);
+    await expect(this.page.locator(this.keywords_rules_discount_title).nth(0)).toHaveText('Aturan Diskon');
+    await expect(this.page.locator(this.keywords_rules_discount_value).nth(0)).toHaveText(data.discount_rules);
+    await expect(this.page.locator(this.keywords_rules_frequency_title).nth(0)).toHaveText('Frekuensi');
+    await expect(this.page.locator(this.keywords_rules_frequency_value).nth(0)).toHaveText(data.freq_rules);
+    await expect(this.page.locator(this.keywords_rules_channel_title).nth(0)).toHaveText('Toko Online');
+    await this.validateChannelRules(data.channel_rules)
+    // get latest update
+    let last_updated = await this.page.locator(this.keywords_rules_channel_title).nth(0).textContent();
+    last_updated = last_updated.replace('Update terakhir ', '');
+    await expect(this.page.locator(this.keywords_latest_updates).nth(0)).toHaveText('Update terakhir '+last_updated);
+    // validate hapus keyword
+    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toHaveText('Hapus Keyword');
+    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toBeClickable();
+    // -- keywords list result section when no result
+    await expect(this.page.locator(this.keywords_expired_info).nth(0)).toHaveText(info);
+}
+
+async validateChannelRules(channel){
+    switch (channel.toLowerCase()) {
+        case 'shopee & tokopedia':
+            await expect(this.page.locator(this.keywords_rules_channel_icon_shopee_value)).toBeVisible();
+            await expect(this.page.locator(this.keywords_rules_channel_icon_tokopedia_value)).toBeVisible();
+            break;
+        case 'shopee':
+            await expect(this.page.locator(this.keywords_rules_channel_icon_shopee_value)).toBeVisible();
+            await expect(this.page.locator(this.keywords_rules_channel_icon_tokopedia_value)).not.toBeVisible();
+            break;
+        case 'tokopedia':
+            await expect(this.page.locator(this.keywords_rules_channel_icon_shopee_value)).not.toBeVisible();
+            await expect(this.page.locator(this.keywords_rules_channel_icon_tokopedia_value)).toBeVisible();
+            break;
+        default:
+            throw Error('invalid data : shopee & tokopedia, shopee, or tokopedia')
+    }
+}
+
+async validateNotificationImportPartialSuccess(error){
+    let mistake = 'Ada kesalahan pada baris ke'+error+'Silakan periksa kembali dokumen Kamu.'
+    // --- warning notification bar
+    await this.page.waitForSelector(this.partial_success__notification_bar)
+    await expect(this.page.locator(this.partial_success__notification_bar_title)).toHaveText('Proses Impor Sebagian Berhasil');
+    await expect(this.page.locator(this.partial_success__notification_bar_content)).toHaveText('Kami sedang mengumpulkan informasi Anda. Mohon tunggu 5-10 menit.');
+    await expect(this.page.locator(this.partial_success__notification_bar_mistake)).toHaveText(mistake);
+}
+
+async validateNotificationImportSuccess(){
+    // --- success notification bar
+    await this.page.waitForSelector(this.success__notification_bar)
+    await expect(this.page.locator(this.success__notification_bar_title)).toHaveText('Proses Impor Berhasil');
+    await expect(this.page.locator(this.success__notification_bar_content)).toHaveText('Kami sedang mengumpulkan informasi Anda. Mohon tunggu 5-10 menit.');
+}
+
+async validateSnackbarImportSuccess(total_keyword){
+    let message = 'Tambah '+total_keyword+' dari '+total_keyword+' Keyword berhasil';
+    await this.page.waitForSelector(this.success_snackbar)
+    await expect(this.page.locator(this.success_snackbar)).toHaveText(message);
+}
+
+async validateSnackbarImportPartialSuccess(total_failed,total_keyword){
+    let message = 'Tambah '+total_failed+' dari '+total_keyword+' Keyword berhasil'
+    // Snackbars partial success
+    await this.page.waitForSelector(this.success_snackbar)
+    await expect(this.page.locator(this.success_snackbar)).toHaveText(message);
+}
+
+async validateSnackbarImportFailed(){
+    let message = 'Semua Keyword gagal ditambahkan. Periksa kembali dokumen Kamu'
+    // Snackbars failed
+    await this.page.waitForSelector(this.failed_snackbar)
+    await expect(this.page.locator(this.failed_snackbar)).toHaveText(message);
+}
+
+async clickDeleteKeyword(){
+    await this.page.click(this.delete_keywords_button);
+}
+
+async confirmToDeleteKeyword(){
+    const title = '';
+    const content = '';
+
+    await this.page.waitForSelector(this.confirm_delete_keyword_title);
+    await expect(this.page.locator(this.confirm_delete_keyword_title)).toHaveText(title);
+    await expect(this.page.locator(this.confirm_delete_keyword_content)).toHaveText(content);
+    await expect(this.page.locator(this.confirm_delete_keyword_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.confirm_delete_keyword_delete_button)).toBeEnabled();
+    // click confirm to delete keyword
+    await this.page.click(this.confirm_delete_keyword_delete_button);
+}
+
+async cancelToDeleteKeyword(){
+    const title = '';
+    const content = '';
+
+    await this.page.waitForSelector(this.confirm_delete_keyword_title);
+    await expect(this.page.locator(this.confirm_delete_keyword_title)).toHaveText(message);
+    await expect(this.page.locator(this.confirm_delete_keyword_content)).toHaveText(message);
+    await expect(this.page.locator(this.confirm_delete_keyword_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.confirm_delete_keyword_delete_button)).toBeEnabled();
+    // click cancel to delete keyword
+    await this.page.click(this.confirm_delete_keyword_cancel_button);
+}
+
 }
 
 module.exports = { PriceMonitoringPage };
