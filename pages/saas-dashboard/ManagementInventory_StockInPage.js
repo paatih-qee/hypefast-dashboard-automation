@@ -933,6 +933,24 @@ async validateMMStockInProblematicStock(product1,product2){
     await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product2.product_name);
 }
 
+async stockInToLow(product){
+    await this.stockInMMSelectPembelian();
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.add_sku_master);
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.popup_add_product_keyword_search,await product.product_name);
+    await this.page.waitForTimeout(2000);
+    await this.page.click(this.popup_add_product_select_all);
+    await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product.product_name);
+    await this.page.fill(this.popup_add_product_keyword_search,'');
+    // click pilih SKU
+    await this.page.click(this.popup_add_product_add_sku);
+    await this.page.waitForTimeout(1000);
+    await this.singleUpdateStockIn(...product);    
+    await this.page.fill(this.product_list_total_stock_in, await product.using_stock);
+    await this.saveStockIn(); 
+}
+
 }
 
 module.exports = {ManagementInventoryStockInPage}

@@ -359,6 +359,14 @@ async productMMVariantClickStockMapping(product1){
     await this.page.click(this.product_list_action_stock_mapping);
 }
 
+async getProductStock(product){
+    product.product_name = await this.page.textContent(this.product_list_product_name+">> nth=1");
+    product.product_sku = await this.page.textContent(this.product_list_product_sku+">> nth=1");
+    product.initial_stock = await this.page.textContent(this.product_list_available_stock+">> nth=1");
+    const to_low_stock = parseInt(await product.initial_stock) -1;
+    product.using_stock = to_low_stock.toString();
+}
+
 }
 
 module.exports = {ManagementInventoryProductListPage};

@@ -561,6 +561,27 @@ async saveStockOut(){
     await this.page.click(this.popup_save_stock_out_save);
 }
 
+async stockOutToLow(product){
+    await this.stockOutCategorySelectBarangRusak();
+    await this.singleUpdateToLowStockOut(product);
+    await this.saveStockOut(); 
+}
+
+async singleUpdateToLowStockOut(product){    
+    await this.page.click(this.add_sku_master);
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.popup_add_product_keyword_search,await product.product_name);
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.popup_add_product_select_all);
+    await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product[x].product_name);    
+    await this.page.fill(this.popup_add_product_keyword_search,'');
+    // click pilih SKU
+    await this.page.click(this.popup_add_product_add_sku);
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product.product_name);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product.product_sku);
+    await this.page.fill(this.product_list_total_stock_out, await product.using_stock);
+}
+
 }
 
 module.exports = {ManagementInventoryStockOutPage}

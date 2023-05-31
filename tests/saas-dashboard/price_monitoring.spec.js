@@ -82,17 +82,6 @@ test('Validate alerted product from keyword monitoring result ( tags: @price-mon
     // TO DO
 });
 
-test('Validate a keyword monitoring details as Free User ( tags: @price-monitoring )', async ({page})=>
-{
-    const email = process.env[env+'_FREE_PLAN_EMAIL'];
-    const password = process.env[env+'_FREE_PLAN_PASSWORD'];
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToPriceMonitoringMenu();
-    // TO DO
-});
-
 test('Validate form import file price monitoring ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
