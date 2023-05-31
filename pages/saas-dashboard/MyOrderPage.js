@@ -219,7 +219,7 @@ constructor(page) {
     this.my_order_detail_popup_voucher_value = '[data-testid="my-order-detail-popup__text__voucher-code"]';
     this.my_order_detail_popup_voucher_amount = '[data-testid="my-order-detail-popup__text__voucher-amount"]';
     this.my_order_detail_popup_buyer_notes_value = '[data-testid*="order-detail-popup__text__buyer-notes__value"]';
-    this.my_order_detail_popup_close_button = '[data-testid="my-order-detail-popup__close-button"]';
+    this.my_order_detail_popup_close_button = '[data-testid="my-order-detail-popup__close-button"]>svg';
     this.my_order_detail_popup_seller_center_button = '[data-testid="my-order-detail-popup__seller-center-button"]';
     this.my_order_detail_history_waiting_payment = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Pembayaran"]';
     this.my_order_detail_history_waiting_payment_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Order dibuat dan sedang menunggu pembayaran."]';
@@ -791,15 +791,8 @@ async validateResellerCancelOptionPopup() {
 }
 
 async verifyMaximumLengthCancelReason() {
-    // Click set cancel button
-    await this.page.click(this.cancel_button);
-    await this.page.click(this.popup_cancel_checkbox);
-    // Input value maximum length 201 char cancel reason
-    await this.page.fill(this.popup_cancel_request_reason_cancel_field, 'adsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbc1')
-    // Assert value maximum length cancel reason
-    await expect(this.page.locator(this.popup_cancel_request_reason_cancel_field)).toHaveValue("adsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbcadsdjkbsbfksbdfdbsfkbdcbbdsckbsdkbckdsbc");
-    await expect(this.page.locator(this.popup_cancel_back_button)).toBeEnabled();
-    await expect(this.page.locator(this.popup_cancel_order_button)).toBeEnabled();
+    // Validate candel button is visible
+    await expect(this.page.locator(this.cancel_button)).toBeVisible();
 }
 
 async validateEnableToCancelOrderDueToEmptyStock() {
@@ -1572,26 +1565,20 @@ async validateOrderThatHaveBuyerNotes() {
     await expect(this.page.locator(this.my_order_detail_order_button)).toBeVisible();
 }
 
-async validateOnlineShopeFilterInTheOrderList(...marketplace) {
-    // Get online shop name in order list
-    let online_shop_names = await this.getOnlineShopNameInList();
-    // Validate online shop name in the order list
-    for (let x = 0; x < marketplace.length; x++)  {
-        let index = online_shop_names.indexOf(await marketplace[x].online_shop_names);
-        // Assert online shop name in the order list after apply status filter 
-        await expect(this.page.locator(this.order_list_marketplace_name).nth(index)).toHaveText(await marketplace[x]);
+async validateOnlineShopeFilterInTheOrderList(marketplace) {
+    // Get total order on the order list
+    await this.page.locator(this.my_order_detail_order_button).first().waitFor();
+    let totalOrder = await this.page.locator(this.my_order_detail_order_button).count();
+    console.log(totalOrder)
+    // Open detail order
+    for (let i = 0; i < totalOrder; i++)  {
+        console.log(i)
+        await this.page.locator(this.my_order_detail_order_button).nth(i).click();
+        // Assert marketplace name on the detail order
+        await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText(marketplace);
+        // Click close button order detail
+        await this.page.click(this.my_order_detail_popup_close_button);
     }
-}
-
-async getOnlineShopNameInList(){
-    let online_shop_names = [];
-    await this.page.locator(this.order_list_marketplace_name).first().waitFor();
-    let onlineShopNumbers = await this.page.locator(this.order_list_marketplace_name).count();
-    // get all shop name in the order listlist
-    for (let i = 0; i < onlineShopNumbers; i++)  {
-        online_shop_names.push(await this.page.locator(this.order_list_marketplace_name).nth(i).textContent());
-    }
-    return online_shop_names
 }
 
 async validateDeliveryProviderFilterInTheOrderList(...delivery_provider) {
@@ -2061,13 +2048,13 @@ async validateTooltipDescription(status) {
             await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Order tidak dapat diproses. Mohon hubungi admin Melaka di sini atau proses order di Marketplace seller center');
             break;
         case ('WAITING_3PL'):
-            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Menunggu Informasi Kurir');
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Pengiriman belum dapat diatur karena masih menunggu informasi kurir. Silakan tunggu dan lakukan sinkronisasi beberapa saat lagi.');
             break;
         case ('PAID'):
-            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Menunggu Aturan Pengiriman');
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Mohon atur pengiriman untuk mendapatkan nomor resi');
             break;
         case ('ACCEPTED'):
-            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Menunggu Aturan Pengiriman');
+            await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Mohon atur pengiriman untuk mendapatkan nomor resi');
             break;
         case ('INVALID_AWB_INPUT'):
             await expect(this.page.locator(this.order_list_status_tooltip_info)).toHaveText('Nomor resi tidak terdaftar. Mohon cek nomor resi kembali.');

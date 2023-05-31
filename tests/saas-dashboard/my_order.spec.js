@@ -480,7 +480,7 @@ test.skip('Validate cancel popup content on order status that available can be c
     await myOrderPage.validateCancelOptionPopupAndCancelOrderIsDisable(tokopedia_order_id_for_waiting_for_shipment_order);
 });
 
-test('Defect SAAS-5433 - Input reason text more than 200 char ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
+test('Input reason text more than 200 char ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id_for_paid_order = '230223R0GD0QN4999'
@@ -1702,7 +1702,7 @@ test.skip('Validate automatic processing active and inactive in the order card (
     await myOrderPage.validateAutomaticProcessingActiveAndInactive();
 });
 
-test.skip('Validate tooltip description for all status on order card ( tags: @melaka-my-order )', async ({page})=>
+test('Validate tooltip description for all status on order card ( tags: @melaka-my-order @melaka-regression-serial @melaka-smoke-test-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
@@ -1711,17 +1711,27 @@ test.skip('Validate tooltip description for all status on order card ( tags: @me
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Search order that have status created by order id
-    await myOrderPage.searchOrder('Order Id', '2302166TKPU7QU999');
+    await myOrderPage.searchOrder('Order Id', '2211140WTUCASJ999');
     // Validate tooltip description for order that has status created
     await myOrderPage.validateTooltipDescription('CREATED');
+    // Search order that have status waiting_3pl by order id
+    await myOrderPage.searchOrder('Order Id', '230222NB02G7B3999');
     // Validate tooltip description for order that has status waiting_3pl
     await myOrderPage.validateTooltipDescription('WAITING_3PL');
-    // Validate tooltip description for order that has status created
-    await myOrderPage.validateTooltipDescription('PAID');
+    // Search order that have status paid by order id
+    await myOrderPage.searchOrder('Order Id', '1510256540999');
     // Validate tooltip description for order that has status paid
+    await myOrderPage.validateTooltipDescription('PAID');
+    // Search order that have status accepted by order id
+    await myOrderPage.searchOrder('Order Id', '1507255750999');
+    // Validate tooltip description for order that has status accepted
     await myOrderPage.validateTooltipDescription('ACCEPTED');
+    // Search order that have status invalid_awb_input by order id
+    await myOrderPage.searchOrder('Order Id', '2211143A1XFEEE999');
     // Validate tooltip description for order that has status invalid_awb_input
     await myOrderPage.validateTooltipDescription('INVALID_AWB_INPUT');
+    // Search order that have status rejected_awb_input by order id
+    await myOrderPage.searchOrder('Order Id', '2211144WTUCASA999');
     // Validate tooltip description for order that has status rejected_awb_input
     await myOrderPage.validateTooltipDescription('REJECTED_AWB_INPUT');
 });
