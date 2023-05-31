@@ -1,0 +1,25 @@
+Download recipient import template
+
+Precondition:
+    User already verified account and have connection to marketplace
+
+// SAAS-4217
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    Then user get pop up Disclaimer
+    And user agree Disclaimer TnC
+    And user see Tab Penerima page
+    And user see Tambah Penerima button
+    When user click Tambah Penerima button
+    Then user open Tambah Penerima page
+    And user see Impor Daftar Penerima region with these elements
+        - Impor Daftar Penerima title
+        - Download Template button (default enabled)
+        - Download template yang kami sediakan dalam bentuk dokumen CSV untuk mengimpor daftar penerima sekaligus
+    When user click Download Template button
+    Then user get success notif
+    And user see Download Template button is disabled
+    And user see warning info of Mohon tunggu beberapa saat lagi sebelum mendownload kembali
+    When user open downloaded file of template
+    Then user see format of the template : Nama;Nomor;Label

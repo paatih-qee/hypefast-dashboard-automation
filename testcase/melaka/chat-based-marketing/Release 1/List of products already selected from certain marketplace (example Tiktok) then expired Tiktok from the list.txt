@@ -1,0 +1,23 @@
+List of products already selected from certain marketplace (example Tiktok) then expired Tiktok from the list
+
+Precondition:
+    User already approve TnC, have recipient before and whatsapp quota > total recipient
+
+// SAAS-4264
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see list of recipient broadcast
+    When user select all recipient on current page by click Pilih Semua
+    Then user see Pilih Penerima Untuk Dibroadcast button is enabled
+    When user click Pilih Penerima Untuk Dibroadcast button
+    Then inventory list page should be displayed
+    And user see default state of dropdown selection store is unselected
+    When user select store of (example: Tiktok)
+    Then user see list of product card from Tiktok only
+    And user see there is product card with product only
+    And user see there is product card with product with variant
+    When user do expired connection of that store (example: Tiktok)
+    And user back to Promosi Whatsapp' Tambahkan Product Broadcast page
+    Then user shouldn't see list of store from that store (example: Tiktok)

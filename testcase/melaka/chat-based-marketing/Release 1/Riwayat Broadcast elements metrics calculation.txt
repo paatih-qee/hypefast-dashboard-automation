@@ -1,0 +1,17 @@
+Riwayat Broadcast elements metrics calculation
+
+Precondition:
+    User already success send broadcast whatsapp promotion
+
+// SAAS-4267
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page and Tab Promosi page
+    When user click Tab Promosi page
+    Then user see Riwayat Broadcast region
+    And user validate per card metrics calculation based on these
+    - Jumlah Penerima calculation is total selected recipient & number of messages sent
+    - Jumlah Pesan Terkirim calculation is (number of messages sent) &  (number of messages sent / total selected recipient) * 100%
+    - Jumlah Pesan Diterima calculation is number of messages delivered & (number of messages delivered/number of messages sent) * 100%
+    - Jumlah Pesan Dibaca calculation is number of opened messages & (number of opened message/number of messages sent) * 100%

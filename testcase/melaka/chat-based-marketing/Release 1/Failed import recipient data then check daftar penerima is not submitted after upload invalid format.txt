@@ -1,0 +1,35 @@
+Failed import recipient data then check daftar penerima is not submitted after upload invalid format
+
+Precondition:
+    User already approve TnC and download recipient import template
+
+// SAAS-4218
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see Tambah Penerima button
+    When user input invalid format of the template file by filling empty phone no
+    And user upload file through Upload Dokumen button
+    Then user get fail notif of Upload daftar penerima gagal. Silakan coba lagi.
+    When user click Batal button
+    Then user back to tab of Penerima page
+    And user shouldn't see newly added Daftar Penerima
+    When user input invalid format of the template file by filling same phone no on different row
+    And user upload file through Upload Dokumen button
+    Then user get fail notif of Upload daftar penerima gagal. Silakan coba lagi.
+    When user click Batal button
+    Then user back to tab of Penerima page
+    And user shouldn't see newly added Daftar Penerima
+    When user input invalid format of the template file by filling name more than 50 characters
+    And user change the template file through Ganti button
+    Then user get fail notif of Upload daftar penerima gagal. Silakan coba lagi.
+    When user click Batal button
+    Then user back to tab of Penerima page
+    And user shouldn't see newly added Daftar Penerima
+    When user input invalid format of the template file by filling label more than 50 characters
+    And user change the template file through Ganti button
+    Then user get fail notif of Upload daftar penerima gagal. Silakan coba lagi.
+    When user click Batal button
+    Then user back to tab of Penerima page
+    And user shouldn't see newly added Daftar Penerima

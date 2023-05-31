@@ -1,0 +1,13 @@
+If quota is not 0, user see Kuota {number} nomor
+
+Precondition:
+    User already have daftar penerima and kuota is not 0
+
+// SAAS-4275
+Scenario:
+    Given verified user login to Melaka
+    When user click menu of Promosi Whatsapp
+    Then user get page of Penerima with list of Daftar Penerima
+    And user see Kuota amount nomor is more than 0
+    And user see checkbox of Per Label Daftar Penerima is enabled
+    And user see checkbox of Pilih Semua is enabled

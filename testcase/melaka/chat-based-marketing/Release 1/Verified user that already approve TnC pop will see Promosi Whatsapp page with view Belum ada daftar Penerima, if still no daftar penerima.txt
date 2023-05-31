@@ -1,0 +1,12 @@
+Verified user that already approve TnC pop will see Promosi Whatsapp page with view Belum ada daftar Penerima, if still no daftar penerima
+
+Precondition:
+    User already verified account and already approve TnC before
+
+// SAAS-4215
+Scenario:
+    Given verified user login to Melaka
+    When user click menu of Promosi Whatsapp
+    Then user won't get pop up of Disclaimer again
+    When user click Setuju dan Lanjutkan button
+    Then user get page of Penerima with empty state condition\

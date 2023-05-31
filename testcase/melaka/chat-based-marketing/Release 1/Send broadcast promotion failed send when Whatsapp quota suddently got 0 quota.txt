@@ -1,0 +1,30 @@
+Send broadcast promotion failed send when Whatsapp quota suddently got 0 quota
+
+Precondition:
+   User already have list of recipient, list of product from connected marketplace and quota whatsapp < total recipient
+
+// SAAS-4266
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see list of recipient broadcast
+    And user see remaining quota whatsapp is only 1
+    When user select 1 recipient only on current page by click per card recipient
+    Then user see Pilih Penerima Untuk Dibroadcast button is enabled
+    When user click Pilih Penerima Untuk Dibroadcast button
+    Then inventory list page should be displayed
+    And user see default state of dropdown selection store is unselected
+    When user select store (example: Shopee)
+    Then user see list of product card from Shopee only
+    When user select less minimum 3 product cards or more
+    When user click Broadcast sekarang button
+    And another user as admin on same store already click Broadcast sekarang button
+    And real quota already become 0
+    And user get failed notif
+    When user open Promosi Whatsapp's Penerima tab
+    Then user validate that quota is not reduced
+    When user open Promosi Whatsapp's Promosi tab
+    Then user validate that riwayat broadcast card is not created
+    When recipient check his/her whatsapp
+    Then recipient shouldn't get broadcast

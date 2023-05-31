@@ -1,0 +1,41 @@
+Broadcast page elements to show on Tambahkan Produk Broadcast page
+
+Precondition:
+    User already approve TnC, have recipient before and whatsapp quota > total recipient
+
+// SAAS-4264
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see list of recipient broadcast
+    When user select all recipient on current page by click Pilih Semua
+    Then user see Pilih Penerima Untuk Dibroadcast button is enabled
+    When user click Pilih Penerima Untuk Dibroadcast button
+    Then inventory list page should be displayed
+    And user see these elements on Tambahkan Produk Broadcase page
+        - Broadcast title
+        - Pilih produk dan promosikan di broadcastmu. text
+        - Tambahkan Produk Broadcast title
+        - Pilih Toko Online title
+        - Pilih toko online dropdown
+        - Search icon
+        - Search field
+        - Card of product
+            - Checkbox of product
+            - Image of product
+            - Icon of marketplace
+            - Name of marketplace
+            - Product title
+            - SKU text
+            - SKU value (if any)
+            - Harga Awal text
+            - Harga Awal value
+            - {number} varian tersedia
+        - Pagination left arrow
+        - Pagination {number} current page
+        - Pagination right arrow
+        - Produk dipilih : {number}
+        - Pilih maksimum 3 produk untuk dibroadcast.
+        - Broadcast sekarang button (default state disabled)
+        - Kembali button (default state enabled)

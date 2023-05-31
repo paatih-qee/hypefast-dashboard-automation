@@ -1,0 +1,17 @@
+Validate previous title of Promosi Saya menu changes to title of Promosi Toko Online menu
+
+Precondition:
+    User already verified account and have Promotion data
+
+// SAAS-4364
+Scenario:
+    Given verified user login to Melaka
+    When user click menu of Promosi Toko Online
+    Then user see breadcrumb of Promosi Toko Online > Daftar Promosi
+    And user see title of Daftar Promosi
+    And user see filter of Toko Online, Tipe Promosi, Waktu Mulai and Waktu Berakhir
+    And user see button of Buat Promosi Baru, Hapus Filter, Terapkan and Draft
+    And user see tab of Semua, Selesai, Sedang Berlangsung, Dijadwalkan and Dalam Proses
+    And user see search of Cari Promosi
+    And user see Promotion card that consist of : source of Marketplaces, Promotion Type,
+        Promotion Title, Promotion Period, Penjualan dari Promosi, Pengeluaran Promosi and Lanjutkan Draft

@@ -1,0 +1,12 @@
+Disabled checkbox per label if Kuota 0 nomor
+
+Precondition:
+    User already have daftar penerima and kuota is 0
+
+// SAAS-4215
+Scenario:
+    Given verified user login to Melaka
+    When user click menu of Promosi Whatsapp
+    Then user get page of Penerima with list of Daftar Penerima
+    And user see Kuota 0 nomor
+    And user see checkbox of Pilih Semua is disabled

@@ -1,0 +1,16 @@
+Validate new Promosi Saya menu consist of Ngide Jualan, Promosi Whatsapp and Promosi Toko Online
+
+Precondition:
+    User already verified account
+
+// SAAS-4364
+Scenario:
+    Given verified user login to Melaka
+    When user click menu of Promosi Saya
+    Then user see menu of Ngide Jualan, Promosi Whatsapp and Promosi Toko Online
+    When user click menu of Ngide Jualan
+    Then user redirected to new tab of Ngide Jualan page
+    When user click menu of Promosi Whatsapp
+    Then user see page of Promosi Whatsapp
+    When user click menu of Promosi Toko Online
+    Then user see page of Daftar

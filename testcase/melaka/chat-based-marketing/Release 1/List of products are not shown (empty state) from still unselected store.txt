@@ -1,0 +1,22 @@
+List of products are not shown (empty state) from still unselected store
+
+Precondition:
+    User already approve TnC, have recipient before and whatsapp quota > total recipient
+
+// SAAS-4264
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see list of recipient broadcast
+    When user select all recipient on current page by click Pilih Semua
+    Then user see Pilih Penerima Untuk Dibroadcast button is enabled
+    When user click Pilih Penerima Untuk Dibroadcast button
+    Then inventory list page should be displayed
+    And user see default state of dropdown selection store is unselected
+    And user see icon empty state
+    And user see text of empty state (Pilih Toko Online untuk melanjutkan memilih produk)
+    And user see button Broadcast Sekarang is disabled
+    And user see button Kembali is still enabled
+    When user try to select store
+    Then user only able to select 1 store only in dropdown format

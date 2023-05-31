@@ -1,0 +1,15 @@
+Pilih semua checkbox and specific checkbox should be disabled if Kuota habis
+
+Precondition:
+    User already approve TnC, have recipient before and don't have whatsapp quota
+
+// SAAS-4263
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see list of recipient broadcast
+    And user see default state of broadcast button is disabled
+    And user see checkbox of pilih semua is disabled
+    And user see checkbox of per card recipient list is disabled
+    And user see Total amount of recipient

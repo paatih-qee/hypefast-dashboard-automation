@@ -1,0 +1,19 @@
+Verified user with removed all marketplace connection will see pop up Koneksikan Toko Onlinemu Sekarang and non empty state Promosi Whatsapp page
+
+Precondition:
+    User already verified and have more than 1 marketplace connection and have list Penerima before
+
+// SAAS-4215
+Scenario:
+    Given verified user login to Melaka
+    And user have more than 1 connection to Marketplace
+    When user click menu of Promosi Whatsapp
+    And user see non empty state of Penerima
+    Then user see Promosi Whatsapp page
+    When user select minimum 3 Daftar Penerima broadcast
+    And user select Pilih Penerima Untuk Dibroadcast
+    Then user see list of Product Broadcast from related marketplace
+    When user click menu of Koneksi Toko Online
+    And user do removal connection of 1 marketplace only
+    And user click Promosi Whatsapp page again
+    Then user won't see pop up of Koneksikan Toko Onlinemu Sekarang

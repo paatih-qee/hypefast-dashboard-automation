@@ -1,0 +1,19 @@
+If quota is 0, user see Kuota Habis and warning notif
+
+Precondition:
+    User already have daftar penerima and kuota is 0
+
+// SAAS-4275
+Scenario:
+    Given verified user login to Melaka
+    When user click menu of Promosi Whatsapp
+    Then user get page of Penerima with list of Daftar Penerima
+    And user see Kuota amount nomor is 0
+    And user see checkbox of Per Label Daftar Penerima is disabled
+    And user see checkbox of Pilih Semua is disabled
+    And user see warning info of Kuota Kamu habis...
+    And user see link of Hubungi Admin Melaka
+    When user click link of Hubungi Admin Melaka in mobile
+    Then user open whatsapp app that automatically redirect to whatsapp admin melaka number
+    When user click link of Hubungi Admin Melaka in web desktop
+    Then user open new tab of url whatsapp admin melaka number (http://wa.me/6287777760336)

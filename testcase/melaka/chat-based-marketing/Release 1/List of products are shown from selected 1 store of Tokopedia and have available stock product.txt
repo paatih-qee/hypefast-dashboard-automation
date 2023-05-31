@@ -1,0 +1,28 @@
+List of products are shown from selected 1 store of Tokopedia and have available stock product
+
+Precondition:
+    User already approve TnC, have recipient before and whatsapp quota > total recipient
+
+// SAAS-4264
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see list of recipient broadcast
+    When user select all recipient on current page by click Pilih Semua
+    Then user see Pilih Penerima Untuk Dibroadcast button is enabled
+    When user click Pilih Penerima Untuk Dibroadcast button
+    Then inventory list page should be displayed
+    And user see default state of dropdown selection store is unselected
+    When user select store of Tokopedia
+    Then user see list of product card from Tokopedia only
+    And user see there is product card with product only
+    And user see there is product card with product with variant
+    And user see maximum product cards per page is 10
+    When user select less then 3 product cards
+    Then user see Broadcast sekarang button is still disabled
+    When user select less minimum 3 product cards or more
+    Then user see Broadcast sekarang button is enabled
+    And user see Produk dipilih amount
+    When user click Kembali button
+    Then user redirected to tab Penerima page

@@ -1,0 +1,22 @@
+Already selected checkbox product should stay selected after user move to other pages
+
+Precondition:
+    User already approve TnC, have recipient before and whatsapp quota > total recipient
+
+// SAAS-4264
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see list of recipient broadcast
+    When user select all recipient on current page by click Pilih Semua
+    Then user see Pilih Penerima Untuk Dibroadcast button is enabled
+    When user click Pilih Penerima Untuk Dibroadcast button
+    Then inventory list page should be displayed
+    And user see default state of dropdown selection store is unselected
+    When user select certain marketplace
+    Then user see list of product card from that marketplace
+    When user select several products from the list
+    And user move to next page of list several products
+    And user back to previous page of list several products
+    Then user should see those several products from the list are still checked (selected)

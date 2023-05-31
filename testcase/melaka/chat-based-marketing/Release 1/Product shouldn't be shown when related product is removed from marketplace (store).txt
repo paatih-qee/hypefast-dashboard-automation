@@ -1,0 +1,26 @@
+Product shouldn't be shown when related product is removed from marketplace (store)
+
+Precondition:
+    User already approve TnC, have recipient before and whatsapp quota > total recipient
+
+// SAAS-4264
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see list of recipient broadcast
+    When user select all recipient on current page by click Pilih Semua
+    Then user see Pilih Penerima Untuk Dibroadcast button is enabled
+    When user click Pilih Penerima Untuk Dibroadcast button
+    Then inventory list page should be displayed
+    And user see default state of dropdown selection store is unselected
+    When user select store of Shopee
+    Then user see list of product card from Shopee only
+    And user see there is product card with product only
+    And user see there is product card with product with variant
+    When user open Marketplace store (example : Shopee)
+    And user remove some product with variant
+    And user remove some product without variant
+    And user back to Melaka Promotion Whatsapp's Tambahkan Produk Broadcast
+    Then user see related removed product with variant should not exist (there is webhook mechanism)
+    And user see related removed product without variant should not exist (there is webhook mechanism)

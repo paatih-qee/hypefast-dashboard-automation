@@ -1,0 +1,13 @@
+Verified user click Promosi Whatsapp then get TnC pop up
+
+Precondition:
+    User already verified account and haven't agreed TnC Promosi Whatsapp
+
+// SAAS-4215
+Scenario:
+    Given verified user login to Melaka
+    When user click menu of Promosi Whatsapp
+    Then user get pop up of Disclaimer
+    And user see its Title and Description
+    And user see its button of Setuju dan Lanjutkan
+    And user see pop up of Disclaimer is on full screen

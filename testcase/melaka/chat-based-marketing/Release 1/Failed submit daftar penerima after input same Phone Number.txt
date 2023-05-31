@@ -1,0 +1,22 @@
+Failed submit daftar penerima after input same Phone Number
+
+Precondition:
+    User already verified account, have connection to marketplace and approve TnC before
+
+// SAAS-4216
+Scenario:
+    Given verified user login to Melaka
+    And user get page of Penerima with list of Daftar Penerima
+    And user see default state of Tambah Penerima button is enabled
+    When user click Tambah Penerima button
+    Then user see Isi Data Penerima region card
+    When user submit Label Penerima and Nomor Telepon field
+    And user click Simpan dan Tambah Baru button
+    Then user success adding new Daftar Penerima
+    When user click Tambah Penerima button again
+    And user submit Label Penerima, Nomor Telepon with same value like previous and Nama Penerima field
+    Then user failed adding Daftar Penerima
+    And user get notif of failed
+    When user click Batal button
+    Then user back to Penerima tab
+    And user see latest added Penerima with same phone number should not be added

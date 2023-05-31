@@ -1,0 +1,18 @@
+Pagination elements to show
+
+Precondition:
+    User already have list of recipient broadcast
+
+// SAAS-4277
+Scenario:
+    Given verified user login to Melaka
+    And user get page of Penerima with list of Daftar Penerima
+    And user see default state of Tambah Penerima button is enabled
+    When user click Tambah Penerima button
+    Then user see Isi Data Penerima region card
+    And user validate elements of Isi Data Penerima region card's pagination
+        - {first page} - {last page} (example: 1-10)
+        - previous arrow page icon (<)
+        - {number} current page (on mobile view)
+        - {number} current page and next pages (on desktop view)
+        - next arrow page icon (>)

@@ -1,0 +1,26 @@
+Success import recipient data then check daftar penerima is submitted after upload valid format CSV then get notif success
+
+Precondition:
+    User already approve TnC and download recipient import template
+
+// SAAS-4218
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see Tambah Penerima button
+    And user see region of Upload Dokumen with these elements
+        - Impor daftar penerima kamu disini title
+        - Upload dokumen button (default enabled)
+    When user input valid format CSV of the template file: Nama;Nomor;Label
+    And user upload file through Upload Dokumen button
+    Then user get success notif
+    When user click Batal button
+    Then user back to tab of Penerima page
+    And user see newly added Daftar Penerima
+    When user input invalid format of the template file by filling same phone number with previous uploaded process
+    And user change the template file through Ganti button
+    Then user get fail notif of Upload daftar penerima gagal. Silakan coba lagi.
+    When user click Batal button
+    Then user back to tab of Penerima page
+    And user shouldn't see newly added Daftar

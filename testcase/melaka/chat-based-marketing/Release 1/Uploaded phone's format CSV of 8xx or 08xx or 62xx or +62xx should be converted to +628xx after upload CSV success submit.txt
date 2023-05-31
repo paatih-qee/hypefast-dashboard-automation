@@ -1,0 +1,35 @@
+Uploaded phone's format CSV of 8xx or 08xx or 62xx or +62xx should be converted to +628xx after upload CSV success submit
+
+Precondition:
+    User already approve TnC and download recipient import template
+
+// SAAS-4218
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see Tambah Penerima button
+    When user input valid format CSV of the template file: Nama;+628xx;Label
+    And user upload file through Upload Dokumen button
+    Then user get success notif
+    When user click Batal button
+    Then user back to tab of Penerima page
+    And user see newly added Daftar Penerima
+    When user input valid format CSV of the template file: Nama;628xx;Label
+    And user upload file through Upload Dokumen button
+    Then user get success notif
+    When user click Batal button
+    Then user back to tab of Penerima page
+    And user see newly added Daftar Penerima
+    When user input valid format CSV of the template file: Nama;08xx;Label
+    And user upload file through Upload Dokumen button
+    Then user get success notif
+    When user click Batal button
+    Then user back to tab of Penerima page
+    And user see newly added Daftar Penerima
+    When user input valid format CSV of the template file: Nama;8xx;Label
+    And user upload file through Upload Dokumen button
+    Then user get success notif
+    When user click Batal button
+    Then user back to tab of Penerima page
+    And user see newly added Daftar Penerima
