@@ -979,10 +979,10 @@ async backToBerandaFromUnverifiedPopupNotification() {
     const mobileview = await this.page.locator(this.popup_unverified_notification_kembali_button).isVisible();
     if (mobileview) {
         await this.page.locator(this.popup_unverified_notification_kembali_button).click();
-        await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+        await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_DASHBOARD_URL']+'/');
     } else {
         await this.page.locator(this.home_menu).click();
-        await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+        await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_DASHBOARD_URL']+'/');
     }
 
 }

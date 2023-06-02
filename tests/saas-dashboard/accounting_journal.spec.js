@@ -56,7 +56,7 @@ test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-regressio
     await journalPage.validateConnectionPopup();
 });
 
-test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial @melaka-parallel-production )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD'];
@@ -71,7 +71,7 @@ test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regre
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
+test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial @melaka-parallel-production )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];

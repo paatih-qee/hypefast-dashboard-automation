@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('View onboarding mission when user is unverified and has no marketplace connection and complete account verification( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
+test('View onboarding mission when user is unverified and has no marketplace connection and complete account verification( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel @melaka-parallel-production )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_MISSION_INCOMPLETE'];
     const password = process.env[env+'_PASSWORD_MISSION_INCOMPLETE'];
@@ -32,7 +32,7 @@ test('View onboarding mission when user is unverified and has no marketplace con
     await homePage.verifyNotificationBarEmailVerificationNotDisplayed();
 });
 
-test('No onboarding misson for existing verified user that has at least 1 marketplace connection ( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
+test('No onboarding misson for existing verified user that has at least 1 marketplace connection ( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel @melaka-parallel-production )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_MISSION'];
     const password = process.env[env+'_PASSWORD_NO_MISSION'];
@@ -86,7 +86,7 @@ test('Complete account verification mission after change email from existing use
     await homePage.validateNoMissionSection();
 });
 
-test('Go to marketplace connection from onboarding mission ( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel )', async ({page})=>
+test('Go to marketplace connection from onboarding mission ( tags: @melaka-mission @melaka-smoke-test-parallel @melaka-regression-mission-parallel @melaka-parallel-production)', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
