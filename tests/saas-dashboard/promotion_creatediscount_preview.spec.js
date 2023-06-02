@@ -36,6 +36,7 @@ test('Discount - Create tokopedia discount and validate basic info in preview pa
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -68,6 +69,7 @@ test('Discount - Create shopee discount and validate basic info in preview page(
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -103,6 +105,7 @@ test('Discount - Create tokped & shopee discount and validate basic info in prev
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -135,6 +138,7 @@ test('Discount - Create tokopedia discount and validate progress bar for each pa
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -175,6 +179,7 @@ test('Discount - Create shopee discount and validate progress bar for each page 
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -255,6 +260,7 @@ test('Discount - Create tokopedia discount and validate product list in preview 
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -287,6 +293,7 @@ test('Discount - Create shopee discount and validate product list in preview pag
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -321,6 +328,7 @@ test('Discount - Create tokped & shopee discount and validate product list in pr
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -355,6 +363,7 @@ test('Discount - Create discount & validate empty search in preview page ( tags:
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan

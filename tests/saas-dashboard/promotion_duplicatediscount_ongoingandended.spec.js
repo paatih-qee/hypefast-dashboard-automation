@@ -154,7 +154,7 @@ test('Discount - Duplicate scheduled shopee promotion using different period ( t
     // validate product1 & 2 is not carried to preview page
     await discountPreviewPage.previewValidateRemovingNotAvailable(product1,product2);
     // access to my promotion menu
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // verify promotion detail
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.searchPromotion(new_promotion_data);

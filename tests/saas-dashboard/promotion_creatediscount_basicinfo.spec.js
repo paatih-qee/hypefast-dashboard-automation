@@ -29,6 +29,7 @@ test('Discount - Create tokopedia discount and save to draft from basic info the
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia discount and save to draft from basic info page
@@ -53,6 +54,7 @@ test('Discount - Create shopee discount and save to draft from basic info then v
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create shopee discount and save to draft from basic info page
@@ -77,6 +79,7 @@ test('Discount - Create tokped & shopee discount and save to draft from basic in
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia & shopee discount and save to draft from basic info page
@@ -87,7 +90,7 @@ test('Discount - Create tokped & shopee discount and save to draft from basic in
     // Verify the data
     await discountBasicInfoPage.validateBasicInfoMulti(promotion_data); //error saas-1390
     // search the promotion on the list
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
     await promotionPage.verifySinglePromotionData(promotion_data);
@@ -108,6 +111,7 @@ test('Discount - Create tokopedia discount and click lanjutkan and save as draft
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokopedia discount and klik lanjutkan
@@ -134,6 +138,7 @@ test('Discount - Create shopee discount and click lanjutkan and save as draft fr
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create shopee discount and klik lanjutkan
@@ -160,6 +165,7 @@ test('Discount - Create tokped & shopee discount and click lanjutkan and save as
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Create tokped & shopee discount and klik lanjutkan
@@ -187,6 +193,7 @@ test('Discount - verify basic info page( tags: @melaka-discount @melaka-create-d
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // access to promotion online store menu
     await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
@@ -211,6 +218,7 @@ test('Discount - verify basic info progress bar after complete input basic info(
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount
     await promotionPage.createNewDiscount();
     // Create tokopedia discount and klik lanjutkan

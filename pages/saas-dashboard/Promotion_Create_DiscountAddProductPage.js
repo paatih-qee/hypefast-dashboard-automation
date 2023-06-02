@@ -101,25 +101,25 @@ constructor(page) {
 }
 
 async addProductsTokped(product1, product2) {
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(1000);
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product1.product_name);
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product1.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
     product1.product_sku = await this.page.textContent(this.pilih_produk_popup_expanded_sku);
     product1.product_sku = await product1.product_sku.replace("SKU:",'');
     product1.product_variant = await this.page.textContent(this.pilih_produk_popup_expanded_varian);
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     await this.page.fill(this.keyword_search_field, product1.product_name); //issue product cant be expanded after being search
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.expand_icon);
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(1000);
     product1.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
     product1.product_stock = await this.page.textContent(this.expanded_stok_txt);
     await expect(this.page.locator(this.expanded_nama_produk_txt)).toHaveText(product1.product_name);
@@ -131,7 +131,7 @@ async addProductsTokped(product1, product2) {
     await this.page.click(this.tambah_produk_button);
     await expect(this.page.locator(this.pilih_produk_popup_header)).toHaveText('Pilih Produk');
     await this.page.fill(this.pilih_produk_popup_keyword_search, await product2.product_name);
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.pilih_produk_popup_expand_nama_produk);
     product2.product_name = await this.page.textContent(this.pilih_produk_popup_expanded_nama_produk);
     product2.product_sku = await this.page.textContent(this.pilih_produk_popup_expanded_sku);
@@ -140,7 +140,7 @@ async addProductsTokped(product1, product2) {
     await this.page.click(this.pilih_produk_popup_pilih_produk_checklist);
     await this.page.click(this.pilih_produk_popup_pilih_produk_button);
     await this.page.fill(this.keyword_search_field, product2.product_name);
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.expand_icon);
     product2.product_price = await this.page.textContent(this.expanded_harga_awal_txt);
     product2.product_stock = await this.page.textContent(this.expanded_stok_txt);

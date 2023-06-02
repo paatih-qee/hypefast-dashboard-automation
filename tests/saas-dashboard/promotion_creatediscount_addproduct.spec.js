@@ -36,6 +36,7 @@ test('Discount - Create tokopedia discount and save to draft from add product th
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
@@ -64,6 +65,7 @@ test('Discount - Create shopee discount and save to draft from add product then 
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -172,6 +174,7 @@ test('Discount - Create shopee discount and save to draft from preview page then
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -189,7 +192,7 @@ test('Discount - Create shopee discount and save to draft from preview page then
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify the data in page add info product
     await discountAddProductPage.validateCreateShopeeThenDraft(product1, product2);
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
@@ -214,6 +217,7 @@ test('Discount - Create tokped & shopee discount and save to draft from preview 
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
@@ -232,7 +236,7 @@ test('Discount - Create tokped & shopee discount and save to draft from preview 
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // Verify the data in page add info product
     await discountAddProductPage.validateCreateMultiThenDraft(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
@@ -255,6 +259,7 @@ test('Discount - Complete create tokopedia discount until add product and then v
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -278,7 +283,7 @@ test('Discount - Complete create tokopedia discount until add product and then v
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Complete create shopee discount until add product and then verify progres bar ( tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-discount-shopee-serial)', async ({page})=>
+test('Discount - Complete create shopee discount until add product and then verify progres bar ( tags: @melaka-discount @melaka-create-discount-nontrx @melaka-smoke-test-shopee-serial-discount @melaka-regression-discount-shopee-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -292,6 +297,7 @@ test('Discount - Complete create shopee discount until add product and then veri
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -331,6 +337,7 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
@@ -368,6 +375,7 @@ test('Discount - Complete create tokopedia discount until add product and then c
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -385,7 +393,7 @@ test('Discount - Complete create tokopedia discount until add product and then c
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
     await discountAddProductPage.validateEmptyProductList(); //error saas-1399 & saas-1401
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
@@ -408,6 +416,7 @@ test('Discount - Complete create shopee discount until add product and then chan
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -425,7 +434,7 @@ test('Discount - Complete create shopee discount until add product and then chan
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
     await discountAddProductPage.validateEmptyProductList(); //error saas-1399 & saas-1401
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
@@ -490,6 +499,7 @@ test('Discount - Complete create tokopedia discount until add product and then c
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -507,7 +517,7 @@ test('Discount - Complete create tokopedia discount until add product and then c
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
     await discountAddProductPage.validateEmptyProductList(); //error saas-1405
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
@@ -530,6 +540,7 @@ test('Discount - Complete create shopee discount until add product and then chan
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -547,7 +558,7 @@ test('Discount - Complete create shopee discount until add product and then chan
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
     await discountAddProductPage.validateEmptyProductList(); //error saas-1405
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
@@ -572,6 +583,7 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
@@ -589,7 +601,7 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     await discountBasicInfoPage.basicInfoClickLanjutkan();
     // verify product that've been selected before should be removed from the list
     await discountAddProductPage.validateEmptyProductList();
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
@@ -654,6 +666,7 @@ test('Discount - Create shopee discount and verify add and remove product ( tags
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -672,7 +685,7 @@ test('Discount - Create shopee discount and verify add and remove product ( tags
     // Verify add and remove data in page add info product
     await discountAddProductPage.validateAddAndRemoveProduct(product1,product2,product3); //error saas-1394
     // search the promotion on the list
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
     await promotionPage.verifySinglePromotionData(promotion_data);
@@ -698,6 +711,7 @@ test('Discount - Create tokped & shopee discount and verify add and remove produ
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
@@ -716,7 +730,7 @@ test('Discount - Create tokped & shopee discount and verify add and remove produ
     // Verify add and remove data in page add info product
     //await discountAddProductPage.validateAddAndRemoveMultiProduct(product1_tokped,product1_shopee,product2_tokped,product2_shopee);
     // search the promotion on the list
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
     await promotionPage.verifySinglePromotionData(promotion_data);
@@ -738,6 +752,7 @@ test('Discount - Create tokopedia discount and verify add product popup page ( t
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -760,6 +775,7 @@ test('Discount - Create shopee discount and verify negative cases for add produc
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -804,6 +820,7 @@ test('Discount - Create tokopedia discount and verify bulk setting ( tags: @mela
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokpedia discount basic info page and klik lanjutkan
@@ -836,6 +853,7 @@ test('Discount - Create shopee discount and verify bulk setting ( tags: @melaka-
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -870,6 +888,7 @@ test('Discount - Create tokped & shopee discount and verify bulk setting ( tags:
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
@@ -902,6 +921,7 @@ test('Discount - Create tokopedia discount and verify bulk setting negative ( ta
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
@@ -934,6 +954,7 @@ test('Discount - Create shopee discount and verify bulk setting negative ( tags:
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -968,6 +989,7 @@ test('Discount - Create tokped & shopee discount and verify bulk setting negativ
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
@@ -986,7 +1008,7 @@ test('Discount - Create tokped & shopee discount and verify bulk setting negativ
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create tokopedia discount and verify single setting ( tags: @melaka-discount @melaka-create-discount-nontrx  @melaka-regression-discount-serial  @melaka-regression-discount-serial )', async ({page})=>
+test('Discount - Create tokopedia discount and verify single setting ( tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-discount-serial )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -1000,6 +1022,7 @@ test('Discount - Create tokopedia discount and verify single setting ( tags: @me
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
@@ -1032,6 +1055,7 @@ test('Discount - Create shopee discount and verify single setting ( tags: @melak
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan
@@ -1098,6 +1122,7 @@ test('Discount - Create tokopedia discount and verify single setting negative va
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokopedia discount basic info page and klik lanjutkan
@@ -1130,6 +1155,7 @@ test('Discount - Create shopee discount and verify single setting negative value
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create shopee discount basic info page and klik lanjutkan

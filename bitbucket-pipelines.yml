@@ -592,6 +592,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
+      name: 'E2E Test Melaka Dashboard - Smoke Test Discount Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-smoke-test-shopee-serial-discount --workers=1 --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**      
   - step: &e2e-test-saas-dashboard-smoke-test-events-single-worker
       name: 'E2E Test Melaka Dashboard - Smoke Test Events Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -967,6 +978,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
