@@ -12,7 +12,8 @@ constructor(page) {
     this.register_title_text = 'form > div.mb-1';
     this.register_name_field = '[data-testid="register-mm__field__name"]';
     this.register_email_field = '[data-testid="register-mm__field__email"]';
-    this.register_email_check_icon = '[data-testid="register-mm__icon__email-checked"]';
+    this.register_email_value = '[data-testid="register-mm__field__email"] > div:nth-child(2)';
+    this.register_email_check_icon = 'input ~ button > svg';
     this.register_birth_date_picker = '[data-testid="register-mm__datepicker__birthdate"]';
     this.register_password_field = '[data-testid="register-mm__field__password"]';
     this.register_confirm_password_field = '[data-testid="register-mm__field__confirm-password"]';
@@ -44,6 +45,8 @@ constructor(page) {
     this.register_checkbox_disclaimer_text = '[data-testid="register-mm__text__disclaimer"]';
     this.register_checkbox_tnc = '[data-testid="register-mm__checkbox__tnc"]';
     this.register_checkbox_tnc_text = '[data-testid="register-mm__text__tnc"]';
+    this.register_checkbox_age = '[data-testid="register-mm__checkbox__age"]';
+    this.register_checkbox_age_text = '[data-testid="register-mm__text__age"]';
     this.register_terms_text_link = '[data-testid="register-mm__text-link__terms"]';
     this.register_policy_text_link = '[data-testid="register-mm__text-link__policy"]';
     this.register_button = '[data-testid="register-mm__button__register"]';
@@ -101,8 +104,12 @@ async uploadNIBPhoto(filePath){
 async checkDisclaimerAndClickRegister(){
     const disclaimer = 'Dengan ini saya menyatakan bahwa setiap dan seluruh data yang saya isi adalah benar, akurat, dan termutakhir.';
     const tnc_n_policy = 'Dengan ini saya telah membaca, memahami, dan menyetujui untuk tunduk dan terikat kepada setiap dan seluruh Ketentuan Penggunaan dan Kebijakan Privasi dari Melaka Market tanpa terkecuali.'
+    //const age = 'Saya menyatakan bahwa saya sudah berumur 17 tahun.';
+
+    //await this.page.click(this.register_checkbox_age);
     await this.page.click(this.register_checkbox_disclaimer);
     await this.page.click(this.register_checkbox_tnc);
+    //await expect(this.page.locator(this.register_checkbox_age_text)).toHaveText(age);
     await expect(this.page.locator(this.register_checkbox_disclaimer_text)).toHaveText(disclaimer);
     await expect(this.page.locator(this.register_checkbox_tnc_text)).toHaveText(tnc_n_policy);
     // click register
@@ -126,6 +133,25 @@ async fillFormRegistrationWithValidDataAsIndividual(user){
     await this.page.fill(this.register_password_field, await user.password);
     await this.page.click(this.register_confirm_password_field);
     await this.page.fill(this.register_confirm_password_field, await user.password);
+    await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
+    await this.page.click(this.register_individual_radio_button);
+    // fill detail individual
+    await this.page.click(this.register_name_ktp_field);
+    await this.page.fill(this.register_name_ktp_field, await user.name);
+    await this.page.click(this.register_number_ktp_field);
+    await this.page.fill(this.register_number_ktp_field, await user.nik);
+    await this.page.click(this.register_address_ktp_field);
+    await this.page.fill(this.register_address_ktp_field, await user.address_ktp);
+    await expect(this.page.locator(this.register_upload_ktp_link)).toBeVisible();
+    await expect(this.page.locator(this.register_upload_ktp_format_requirement)).toHaveText(upload_rules);
+    await this.uploadKTPPhoto(filePath);
+    await expect(this.page.locator(this.register_button)).toBeDisabled();
+}
+
+async fillFormRegistrationWithValidDataWithExistingEmail(user){
+    const upload_rules = 'Wajib dalam format .jpg, .png, .pdfUkuran file maksimal 5MB'
+    const filePath = './utils/source-files/add01.png';
+
     await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
     await this.page.click(this.register_individual_radio_button);
     // fill detail individual
@@ -188,7 +214,7 @@ async validateSuccessfullyRegistered(){
     await expect(this.page.locator(this.register_success_popup__title)).toHaveText('Registrasi Melaka Market berhasil!');
     await expect(this.page.locator(this.register_success_popup__description)).toHaveText('Kamu dapat langsung menggunakan data-data yang telah kamu daftarkan untuk masuk ke akun Melaka Market.');
     await expect(this.page.locator(this.register_success_popup__back_to_mm_button)).toBeVisible();
-    await expect(this.page.locator(this.register_success_popup__back_to_mm_button)).toHaveText('Ke Melaka Market Sekarang');
+    await expect(this.page.locator(this.register_success_popup__back_to_mm_button)).toHaveText('Login ke Melaka Market');
 }
 
 async validateEmailConfirmationPage(email){
@@ -205,7 +231,7 @@ async clickRegisterWithSameEmail(){
     await this.page.click(this.email_confirmation_popup_yes_button);
 }
 
-async validateRegistereFormUsingSameEmail(){
+async validateRegistereFormUsingSameEmail(email){
     // validate register form title
     await this.validateRegisterFormTitle();
     // fill registration form
@@ -213,6 +239,7 @@ async validateRegistereFormUsingSameEmail(){
     await expect(this.page.locator(this.register_password_field)).not.toBeVisible();
     await expect(this.page.locator(this.register_confirm_password_field)).not.toBeVisible();
     await expect(this.page.locator(this.register_email_field)).toBeVisible();
+    //await expect(this.page.locator(this.register_email_value)).toHaveText(email);
     await expect(this.page.locator(this.register_email_check_icon)).toBeVisible();
     await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
     await expect(this.page.locator(this.register_button)).toBeDisabled();

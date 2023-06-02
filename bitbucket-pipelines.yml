@@ -425,6 +425,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-melaka-market-register-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Melaka Market Register Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-market-account-nightly-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -677,6 +688,17 @@ steps:
         - node
       script:
         - npx playwright test --grep @melaka-smoke-test-accjur-serial --workers=1 --retries=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
+      name: 'E2E Test Melaka Dashboard - Smoke Test Melaka Market Register Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-market-account-smoke-test-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -948,6 +970,7 @@ pipelines:
         - step: *saas-nightly-desktop-basic-stock-single-worker
         - step: *saas-nightly-desktop-basic-stock-multi-worker
         - step: *saas-nightly-desktop-accounting-journal-multi-worker
+        - step: *saas-nightly-desktop-melaka-market-register-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -985,6 +1008,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
