@@ -72,7 +72,7 @@ test('Selling Idea placeholder validation as a Guest User ( tags: @melaka-sellin
     await sellingIdeaPage.validateAllPlaceholder();
 });
 
-test('Defect SAAS-5815 - Selling Idea from validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production)', async ({page})=>
+test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production)', async ({page})=>
 {
     // https://hypefast-it.atlassian.net/browse/QB-1395 https://hypefast-it.atlassian.net/browse/QB-1398
     const inquiry_240 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan biru. Jika pembelian diatas 12 pcs mendapat harga grosir';
