@@ -15,10 +15,18 @@ constructor(page) {
 async goToMelakaMarketPage() {
     const pageUrl = this.url + '/account/login';
     await this.page.goto(pageUrl);
+    await this.page.waitForTimeout(3000);
 }
 
 async openLoginPageFromMelakaMarketAccount(){
-    await this.page.click(this.login_button);
+    try{
+        await this.page.waitForSelector(this.login_button,{timeout:30000});
+        await this.page.click(this.login_button);
+    } catch (error) {
+        await this.goToMelakaMarketPage();
+        await this.page.waitForSelector(this.login_button,{timeout:30000});
+        await this.page.click(this.login_button);
+    }
     await this.page.waitForTimeout(3000);
     await expect(this.page).toHaveURL(/.*\/login\?login_challenge=[a-zA-Z0-9]+$/);
 }
@@ -35,11 +43,19 @@ async checkoutProductOnMelakaMarket(){
     await this.page.click(this.add_to_cart_button);
     await this.page.waitForSelector(this.checkout_button);
     await this.page.click(this.checkout_button);
+    await this.page.waitForTimeout(3000);
 }
 
 async openLoginPageFromMelakaMarketCheckout(){
-    await this.page.waitForSelector(this.login_button);
-    await this.page.click(this.login_button);
+    try{
+        await this.page.waitForSelector(this.login_button,{timeout:30000});
+        await this.page.click(this.login_button);
+    } catch (error) {
+        await this.goToMelakaMarketPage();
+        await this.checkoutProductOnMelakaMarket();
+        await this.page.waitForSelector(this.login_button,{timeout:30000});
+        await this.page.click(this.login_button);
+    }
     await this.page.waitForTimeout(3000);
     await expect(this.page).toHaveURL(/.*\/login\?login_challenge=[a-zA-Z0-9]+$/);
 }

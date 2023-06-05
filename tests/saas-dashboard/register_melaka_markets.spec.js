@@ -103,7 +103,7 @@ test('User open "Ketentuan Pengguna" from checklist link ( tags: @register-melak
     await registerMMPage.openKetentuanPenggunaLink();
 });
 
-test('User already login to Melaka Omni and wants register to Melaka Market with same email ( tags: @register-melaka-market )', async ({page})=>
+test('User already login to Melaka Omni and wants register to Melaka Market with same email ( tags: @ex-register-melaka-market )', async ({page})=>
 {
     const email = process.env[env+'_RESELLER_EMAIL'];
     const password = process.env[env+'_RESELLER_PASSWORD'];
@@ -123,7 +123,7 @@ test('User already login to Melaka Omni and wants register to Melaka Market with
 
 });
 
-test('User already login to Melaka Omni and wants register to Melaka Market with different email ( tags: @register-melaka-market )', async ({page})=>
+test('User already login to Melaka Omni and wants register to Melaka Market with different email ( tags: @ex-register-melaka-market )', async ({page})=>
 {
     const email = process.env[env+'_RESELLER_EMAIL'];
     const password = process.env[env+'_RESELLER_PASSWORD'];
@@ -143,7 +143,7 @@ test('User already login to Melaka Omni and wants register to Melaka Market with
     await registerMMPage.validateRegistereFormUsingDifferentEmail();
 });
 
-test('User not yet login to Melaka Omni and wants register to Melaka Market with registered email in Melaka Omni and continue to Login( tags: @register-melaka-market )', async ({page})=>
+test('User not yet login to Melaka Omni and wants register to Melaka Market with registered email in Melaka Omni and continue to Login( tags: @ex-register-melaka-market )', async ({page})=>
 {
     const email = process.env[env+'_RESELLER_EMAIL'];
     const password = process.env[env+'_RESELLER_PASSWORD'];
@@ -158,7 +158,7 @@ test('User not yet login to Melaka Omni and wants register to Melaka Market with
     await registerMMPage.validateRedirectedToLoginPage();
 });
 
-test('User not yet login to Melaka Omni and wants register to Melaka Market with registered email in Melaka Omni but change with different email ( tags: @register-melaka-market )', async ({page})=>
+test('User not yet login to Melaka Omni and wants register to Melaka Market with registered email in Melaka Omni but change with different email ( tags: @ex-register-melaka-market )', async ({page})=>
 {
     const email = process.env[env+'_RESELLER_EMAIL'];
     const password = process.env[env+'_RESELLER_PASSWORD'];

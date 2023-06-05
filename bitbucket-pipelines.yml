@@ -613,7 +613,7 @@ steps:
         - npx playwright test --grep @melaka-smoke-test-shopee-serial-discount --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
-        - test-results/**      
+        - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-events-single-worker
       name: 'E2E Test Melaka Dashboard - Smoke Test Events Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -880,6 +880,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-register-melaka-market
+      name: 'E2E Test Melaka Dashboard - Register Melaka Market'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @register-melaka-market --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &e2e-test-saas-dashboard-check-flaky
       name: 'E2E Test Melaka Dashboard - Flaky'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -1054,6 +1065,9 @@ pipelines:
     melaka-feature-events-management:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-events-management
+    melaka-feature-register-melaka-market:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-register-melaka-market
     melaka-flaky-test-management:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-check-flaky

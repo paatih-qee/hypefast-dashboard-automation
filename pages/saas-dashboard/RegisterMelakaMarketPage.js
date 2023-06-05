@@ -407,6 +407,7 @@ async validateFormRegistrationWithExistingNIK(user){
     user.nik = '3212240909903333'; // uniqe nik
     await this.fillFormRegistrationWithValidDataAsIndividual(user)
     await this.checkDisclaimerAndClickRegister();
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.register_number_ktp_field_error_text)).toHaveText('Nomor KTP sudah terdaftar di Melaka Market.');
 }
 
@@ -414,6 +415,7 @@ async validateFormRegistrationWithExistingNIB(user){
     user.nib_number = '0857909093333'; // uniqe nik
     await this.fillFormRegistrationWithValidDataAsLegalEntity(user);
     await this.checkDisclaimerAndClickRegister();
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.register_nib_number_field_error_text)).toHaveText('Nomor NIB sudah terdaftar di Melaka Market.');
 }
 
