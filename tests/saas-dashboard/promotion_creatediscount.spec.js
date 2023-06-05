@@ -232,7 +232,8 @@ test('Discount - Create shopee discount with discount nominal single setting ( t
     // View details promotion product list
     //await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -822,6 +823,7 @@ test('Discount - Create shopee discount setting with bulk then change the value 
     //await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
     await homePage.goToPromotionOnlineStoreMenu();
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -863,6 +865,7 @@ test('Discount - Create shopee discount with single setting, then change with bu
     //await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
     await homePage.goToPromotionOnlineStoreMenu();
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
