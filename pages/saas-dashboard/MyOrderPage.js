@@ -608,6 +608,8 @@ async validatePopupDetailVariant(...variant) {
         await expect(this.page.locator(this.my_order_detail_popup_product_name).nth(i)).toContainText(await variant[i].name);
 
         // Validate total price of variant
+        // Remove non integer character
+        variant[i].total = variant[i].total.toString().replace(/\w/, "")
         if (variant[i].total > 1) {
             variant[i].price = parseInt(variant[i].price.replace(/\D/g, "")) * parseInt(variant[i].total);
             variant[i].price = variant[i].price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
