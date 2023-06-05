@@ -54,8 +54,8 @@ test('Bug SAAS-3960 - Voucher - Create new shop voucher with discount by percent
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -76,6 +76,8 @@ test('Voucher - Create new shop voucher with discount by percentage and no limit
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -97,8 +99,8 @@ test('Voucher - Create new shop voucher with discount by percentage and no limit
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -141,6 +143,8 @@ test('Voucher - Create new shop voucher with discount & by fix amount and check 
     await loginPage.goToLoginPage();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -156,8 +160,8 @@ test('Voucher - Create new shop voucher with discount & by fix amount and check 
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -178,6 +182,8 @@ test('Voucher - Create new shop voucher with coins cashback by percentage and se
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -199,8 +205,8 @@ test('Voucher - Create new shop voucher with coins cashback by percentage and se
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -244,8 +250,8 @@ test('Voucher - Create new shop voucher with coins cashback by percentage and no
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -289,8 +295,8 @@ test('Voucher - Create new shop voucher with display voucher early ( tags: @mela
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -311,6 +317,8 @@ test('Voucher - Create new shop voucher with general display voucher page ( tags
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -332,8 +340,8 @@ test('Voucher - Create new shop voucher with general display voucher page ( tags
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -354,6 +362,8 @@ test('Voucher - Create new shop voucher with private display voucher page ( tags
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -375,8 +385,8 @@ test('Voucher - Create new shop voucher with private display voucher page ( tags
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -461,8 +471,8 @@ test('Bug SAAS-3999 - Voucher - Create new shop voucher with same voucher code (
     await voucherPreviewPage.duplicateVoucherCodeError();
     // Check email create voucher failed notification
     // await mailtrapPage.verifyPromotionCreation(subject_email, shop_voucher_data, 'Gagal');
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -485,6 +495,8 @@ test('Voucher - Create new product voucher with discount by percentage and set a
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -508,8 +520,8 @@ test('Voucher - Create new product voucher with discount by percentage and set a
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -557,8 +569,8 @@ test('Voucher - Create new product voucher with discount by percentage and no li
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -605,6 +617,8 @@ test('Voucher - Create new product voucher with discount & by fix amount and che
     await loginPage.goToLoginPage();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -620,8 +634,8 @@ test('Voucher - Create new product voucher with discount & by fix amount and che
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -669,8 +683,8 @@ test('Voucher - Create new product voucher with coins cashback by percentage and
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -693,6 +707,8 @@ test('Voucher - Create new product voucher with coins cashback by percentage and
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -716,8 +732,8 @@ test('Voucher - Create new product voucher with coins cashback by percentage and
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -740,6 +756,8 @@ test('Voucher - Create new product voucher with display voucher early ( tags: @m
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -763,8 +781,8 @@ test('Voucher - Create new product voucher with display voucher early ( tags: @m
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -787,6 +805,8 @@ test('Voucher - Create new product voucher with general display voucher page ( t
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -810,8 +830,8 @@ test('Voucher - Create new product voucher with general display voucher page ( t
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -859,8 +879,8 @@ test('Voucher - Create new product voucher with private display voucher page ( t
     // await detailPromoLaporan.validateNoGraphicData(); #deprioritized after mvp released
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
-    // Back to promotion list
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
@@ -927,6 +947,8 @@ test('Bug SAAS-3999 - Voucher - Create new product voucher with same voucher cod
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -957,8 +979,8 @@ test('Bug SAAS-3999 - Voucher - Create new product voucher with same voucher cod
     await voucherAddProductPage.addProductInPromotionAndclickContinueButton(first_product_data, second_product_data);
     // Verify error duplicate voucher code
     await voucherPreviewPage.duplicateVoucherCodeError();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Check email create voucher success notification
     // await mailtrapPage.verifyPromotionCreation(subject_email, shop_voucher_data, 'Gagal');
     // Filter dijadwalkan promotion

@@ -103,6 +103,8 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Verify data on promotion list page
@@ -132,6 +134,8 @@ test('Voucher Toko - Promotion shop voucher dicount fix amount with sedang berla
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Assert first card data and status after filter
@@ -163,6 +167,8 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on created status and assert promotion list only scheduled status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Assert first card data and status after filter
@@ -235,6 +241,8 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Assert first card data and status after filter
@@ -266,6 +274,8 @@ test('Voucher Toko - Promotion shop voucher with discount by percentage with sed
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Assert first card data and status after filter
@@ -297,6 +307,8 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ended status and assert promotion list only ended status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
     // Assert first card data and status after filter
@@ -369,6 +381,8 @@ test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by per
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Assert first card data and status after filter
@@ -400,6 +414,8 @@ test('Voucher Toko - Promotion shop voucher with coins cashback by percentage wi
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Assert first card data and status after filter
@@ -431,6 +447,8 @@ test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by per
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ended status and assert promotion list only ended status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
     // Assert first card data and status after filter
@@ -462,6 +480,8 @@ test('Voucher Produk - Create new product voucher with discount by percentage fo
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -505,6 +525,8 @@ test('Voucher Produk - Duplicate promotion product voucher with discount by perc
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Assert first card data and status after filter
@@ -538,6 +560,8 @@ test('Voucher Produk - Promotion product voucher with discount by percentage wit
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Assert first card data and status after filter
@@ -569,6 +593,8 @@ test('Voucher Produk - Duplicate promotion product voucher with discount by perc
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ended status and assert promotion list only ended status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
     // Assert first card data and status after filter
@@ -602,6 +628,8 @@ test('Voucher Produk - Create new product voucher with discount fix amount for d
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -645,6 +673,8 @@ test('Voucher Produk - Duplicate promotion product voucher with discount fix amo
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Verify data on promotion list page
@@ -678,6 +708,8 @@ test('Voucher Produk - Promotion product voucher with discount fix amount with s
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Verify data on promotion list page
@@ -709,6 +741,8 @@ test('Voucher Produk - Duplicate Promotion product voucher with discount fix amo
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ended status and assert promotion list only ended status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
     // Verify data on promotion list page
@@ -742,6 +776,8 @@ test('Voucher Produk - Create new product voucher with coins cashback by percent
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Input basic info and click lanjutkan button on basic info page
@@ -785,6 +821,8 @@ test('Voucher Produk - Duplicate promotion product voucher with coins cashback b
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Verify data on promotion list page
@@ -818,6 +856,8 @@ test('Voucher Produk - Promotion product voucher with coins cashback by percenta
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ongoing status and assert promotion list only ongoing status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Sedang Berlangsung');
     // Verify data on promotion list page
@@ -849,6 +889,8 @@ test('Voucher Produk - Duplicate Promotion product voucher with coins cashback b
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Filter promotion based on ended status and assert promotion list only ended status
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Selesai');
     // Verify data on promotion list page

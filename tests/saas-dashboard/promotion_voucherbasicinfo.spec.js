@@ -28,6 +28,8 @@ test('Voucher - Verify dropdown list toko online value ( tags: @melaka-voucher @
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Verify only shopee dropdown list toko online value is enable
@@ -43,6 +45,8 @@ test('Voucher - Validate blank field error on create voucher form page ( tags: @
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Validate datepicker error on voucher basic info page
@@ -64,6 +68,8 @@ test('Voucher - Verify minimum and maximum length voucher name value ( tags: @me
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Verify minimum and maximum length voucher name value
@@ -79,6 +85,8 @@ test('Voucher - Verify maximum length voucher code value ( tags: @melaka-voucher
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Verify minimum and maximum length voucher code value
@@ -150,6 +158,8 @@ test('Voucher - Input discount percentage value with alfabet and special charact
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input discount percentage value with alfabet and special characters
@@ -165,6 +175,8 @@ test('Voucher - Set discount by percentage and input maximum and minimum length 
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Set discount by percentage and input maximum and minimum length number
@@ -180,6 +192,8 @@ test('Voucher - Set discount by percentage and input maximum discount price amou
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Set discount by percentage and input maximum discount price amount with alphabet and special characters
@@ -195,6 +209,8 @@ test('Voucher - Input minimum Pembelian Jumlah Pasti <= Jumlah Pasti ( tags: @me
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Input minimum Pembelian (Jumlah Pasti) <= Jumlah Pasti
@@ -210,6 +226,8 @@ test('Voucher - Set tampilkan Voucher Lebih Awal date in product voucher and mak
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Set tampilkan Voucher Lebih Awal date in product voucher and make sure default display setting radio button active is Display on all pages
@@ -225,6 +243,8 @@ test('Voucher - Set discount by persentase and input Maksimum Jumlah Diskon amou
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Set discount by persentase and input minimum Jumlah Diskon amount < 1
@@ -240,6 +260,8 @@ test('Voucher - Set discount by persentase and input Minimum Pembelian > Maksimu
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Set discount by persentase and input Maksimum Jumlah Diskon amount < 1
@@ -255,6 +277,8 @@ test('Voucher - Verify processing save as draft error when online shop and vouch
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Verify save as draft button disable when online shop and voucher name is empty
@@ -270,6 +294,8 @@ test('Voucher - Verify tooltip on setting display voucher ( tags: @melaka-vouche
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Verify processing save as draft error when online shop and voucher name is empty
@@ -285,6 +311,8 @@ test('Voucher - Verify prefix code ( tags: @melaka-voucher @melaka-create-vouche
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Verify prefix code should be visible
@@ -300,6 +328,8 @@ test('Voucher - Verify date picker validation ( tags: @melaka-voucher @melaka-cr
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewShopVoucher();
     // Validate datepicker error on voucher basic info page
