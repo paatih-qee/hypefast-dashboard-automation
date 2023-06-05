@@ -198,3 +198,26 @@ test('Landingpage - Open Melaka Market from Melaka Landing Page ( tags: @melaka-
 {
     await landingPage.goToMelakaMarket();
 });
+
+
+test('Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+{
+    // Validate schedule demo and contact us via whatsapp button on landing page non login
+    await landingPage.validateScheduleDemoButton();
+    await landingPage.validateContactUsViaWhatsappButton();
+    // Go to login page from landing page
+    await landingPage.goToLoginPage();
+    // Validate schedule demo on login form
+    await landingPage.validateScheduleDemoButton();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Validate schedule demo on Melaka dashboard home page
+    await landingPage.validateScheduleDemoButton();
+    // Click edit go to landingpage from akunku menu (avatar)
+    await homePage.clickGoToLandingPage();
+    // Validate redirect to landingpage
+    await landingPage.validateRedirectToLandingpageWIthLoginSession();
+    // Validate schedule demo and contact us via whatsapp button on landing page login
+    await landingPage.validateScheduleDemoButton();
+    await landingPage.validateContactUsViaWhatsappButton();
+});

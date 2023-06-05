@@ -52,6 +52,8 @@ constructor(page) {
     this.kembali_ke_dashboard_button = 'text="Kembali Ke Dashboard"';
     this.melaka_market_txt_link = '[data-testid="landing-footer__text-link__reseller-platform"]';
     this.solusi_section_txt = 'text="Solusi"';
+    this.schedule_demo_button = '[data-testid="landing__button__schedule-demo"]';
+    this.contact_us_via_whatsapp_button = '[data-testid="landing__button__contact-us-via-whatsapp"]';
 }
 
 async goToLandingpage() {
@@ -273,6 +275,24 @@ async goToMelakaMarket() {
     ]);
     await newPage.waitForLoadState();
     await expect(newPage).toHaveURL(/.*\/market.melaka.app/);
+}
+
+async validateScheduleDemoButton() {
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.schedule_demo_button)
+      ]);
+    await expect(page2).toHaveURL('https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin%2C+saya+mau+dijadwalkan+untuk+demo&type=phone_number&app_absent=0');
+    await page2.close();
+}
+
+async validateContactUsViaWhatsappButton() {
+    const [page3] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.contact_us_via_whatsapp_button)
+      ]);
+    await expect(page3).toHaveURL('https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin%2C+saya+butuh+bantuan+terkait+Melaka&type=phone_number&app_absent=0');
+    await page3.close();
 }
 
 }
