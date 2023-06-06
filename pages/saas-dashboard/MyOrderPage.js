@@ -837,7 +837,7 @@ async clickPaginationNextArrow() {
 
 async clickPaginationPrevousArrow() {
     await this.page.click(this.previous_arrow);
-} 
+}
 
 async validateBulkActionPopupDisappeared() {
     await expect(this.page.locator(this.bulk_action_bar_total_order)).not.toBeVisible();
@@ -1000,7 +1000,7 @@ async validateProblematicOrder(order_id, marketplace) {
     const awb_status_info = 'Order Tidak Dapat Diproses'
     const awb_notification_info_first = 'Order tidak dapat diproses. Mohon hubungi admin Melaka '
     const awb_notification_info2_second = ' atau proses order di Marketplace seller center'
-    
+
     await expect(this.page.locator(this.order_list_orderid)).toHaveText(order_id);
     await expect(this.page.locator(this.my_order_awb_status)).toHaveText(awb_status_info);
     await expect(this.page.locator(this.open_seller_centre_button)).toBeVisible();
@@ -1162,7 +1162,7 @@ async clickFilterIcon() {
 async validateDefaultFilterOnParticularTab(active_tab) {
     switch (active_tab) {
         case 'Semua':
-            await this.validateDefaultFilterOnAlltab(); 
+            await this.validateDefaultFilterOnAlltab();
             break;
         case 'Order Baru':
             await this.validateDefaultFilterOnNewOrderTab();
@@ -1189,7 +1189,7 @@ async validateDefaultFilterOnAlltab() {
     // Click filter icon
     await this.clickFilterIcon();
     // Validate header filter popup
-    await this.validateHeaderFilterPopup(); 
+    await this.validateHeaderFilterPopup();
     // Validate status field is enable
     await expect(this.page.locator(this.my_order_popup_filter_status_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_status_field_text)).toHaveText('Status');
@@ -1242,7 +1242,7 @@ async validateDefaultFilterOnNewOrderTab() {
     // Click filter icon
     await this.clickFilterIcon();
     // Validate header filter popup
-    await this.validateHeaderFilterPopup(); 
+    await this.validateHeaderFilterPopup();
     // Validate status field is disable
     await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
@@ -1272,7 +1272,7 @@ async validateDefaultFilterOnSentTab() {
     // Click filter icon
     await this.clickFilterIcon();
     // Validate header filter popup
-    await this.validateHeaderFilterPopup(); 
+    await this.validateHeaderFilterPopup();
     // Validate status field is disable
     await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
@@ -1303,7 +1303,7 @@ async validateDefaultFilterOnCompletedTab() {
     // Click filter icon
     await this.clickFilterIcon();
     // Validate header filter popup
-    await this.validateHeaderFilterPopup(); 
+    await this.validateHeaderFilterPopup();
     // Validate status field is disable
     await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
@@ -1333,7 +1333,7 @@ async validateDefaultFilterOnCancelTab() {
     // Click filter icon
     await this.clickFilterIcon();
     // Validate header filter popup
-    await this.validateHeaderFilterPopup(); 
+    await this.validateHeaderFilterPopup();
     // Validate status field is disable
     await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
@@ -1555,7 +1555,7 @@ async resetFilter() {
     // Click reset button
     await this.page.click(this.my_order_popup_filter_reset_button);
     // Validate after click reset button all field aback to default
-    await this.validateDefaultFilterOnAlltab(); 
+    await this.validateDefaultFilterOnAlltab();
 }
 
 async applyFilter() {
@@ -1589,7 +1589,7 @@ async validateDeliveryProviderFilterInTheOrderList(...delivery_provider) {
     // Validate delivery provider name in the order list
     for (let x = 0; x < delivery_provider.length; x++)  {
         let index = delivery_provider_names.indexOf(await delivery_provider[x].delivery_provider_names);
-        // Assert delivery provider name in the order list after apply delivery provider filter 
+        // Assert delivery provider name in the order list after apply delivery provider filter
         await expect(this.page.locator(this.order_list_courier_name).nth(index)).toHaveText(await delivery_provider[x]);
     }
 }
@@ -1611,7 +1611,7 @@ async validateStatusFilterInTheOrderList(...status_order) {
     // Validate status in the order list
     for (let x = 0; x < status_order.length; x++)  {
         let index = status.indexOf(await status_order[x].status);
-        // Assert status in the order list after apply status filter 
+        // Assert status in the order list after apply status filter
         await expect(this.page.locator(this.order_list_status).nth(index)).toHaveText(await status_order[x]);
     }
 }
@@ -1663,7 +1663,7 @@ async applySort() {
 async validateDefaultSortPopup() {
     // Assert sort active label default
     await expect(this.page.locator(this.my_order_sort_active_label)).toHaveText('Rekomendasi');
-    // Click sort icon 
+    // Click sort icon
     await this.page.click(this.my_order_sort_icon);
     // Assert default sort popup content
     await expect(this.page.locator(this.my_order_sort_popup_title)).toBeVisible();
@@ -1689,7 +1689,7 @@ async validateDefaultSortPopup() {
 }
 
 async chooseSortOrderBasedOnSpesificOption(sort_option) {
-    // Click sort icon 
+    // Click sort icon
     await this.page.click(this.my_order_sort_icon);
     // Choose spesific sort order option
     switch (sort_option) {
@@ -1740,7 +1740,7 @@ async validateActiveSortAfterCancel() {
 }
 
 async validateSortOptionSelected(option) {
-    // Click sort icon 
+    // Click sort icon
     await this.page.click(this.my_order_sort_icon);
     // Validate selected radio button sort option
     switch (option) {
@@ -1950,7 +1950,7 @@ async validateProblematicOrderCardDueToProblemStock() {
         await this.page.click(this.my_order_add_stock_button)
     ]);
     const management_inventory_url = await newTab.url();
-    expect(management_inventory_url).toContain("https://dashboard.staging.hypefast.id/inventory/products/channel-allocation-stock/stock-mapping?isProblematicStock=true&from=order");
+    expect(management_inventory_url).toContain("/inventory/products/channel-allocation-stock/stock-mapping?isProblematicStock=true&from=order");
     await newTab.close();
 }
 
@@ -1993,7 +1993,7 @@ async validateOnlineShopBasedOnMpConnected(...mp) {
     await this.page.click(this.my_order_automatic_processing_button);
     // Click "Atur Pickup Otomatis" toggle on
     await this.page.click(this.my_order_automatic_processing_popup_toggle);
-    
+
     // Get online shop name in order list and validate online shop dropdown list
     for (let i = 0; i < mp.length; i++) {
         switch (mp[i]) {
@@ -2068,7 +2068,7 @@ async validateTooltipDescription(status) {
             throw Error('Please input : CREATED, WAITING_3PL, PAID, ACCEPTED, INVALID_AWB_INPUT, REJECTED_AWB_INPUT');
     }
 }
-    
+
 }
 
 module.exports = {MyOrderPage};

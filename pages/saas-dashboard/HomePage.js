@@ -942,7 +942,7 @@ async goToMappingProductLiveSubmenu() {
     await this.checkMobileView();
     // Go to pemetaan produk (live)
     await this.page.locator(this.manajemen_inventory_product_mapping_submenu).click();
-    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/inventory/master-product-data',{timeout:10000});
+    await expect(this.page).toHaveURL(/.*\/inventory\/master-product-data/,{timeout:10000});
 }
 
 async goToProductListSubmenu() {
@@ -950,7 +950,7 @@ async goToProductListSubmenu() {
     await this.checkMobileView();
     // Go to pemetaan produk (live)
     await this.page.locator(this.manajemen_inventory_product_list_submenu).click();
-    await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/inventory/products',{timeout:10000});
+    await expect(this.page).toHaveURL(/.*\/inventory\/products/,{timeout:10000});
     // Validate breadcrumbs of Manajemen Inventori and Daftar Produk
     await expect(this.page.locator(this.breadcrumb_manajemen_inventori_link)).toBeVisible({timeout:5000});
     await expect(this.page.locator(this.breadcrumb_daftar_produk_link)).toBeVisible();
@@ -1002,7 +1002,7 @@ async resendLinkVerificationFromUnverifiedPopupNotification() {
     const mobileview = await this.page.locator(this.popup_verified_link_sent_kembali_button).isVisible();
     if (mobileview) {
         await this.page.locator(this.popup_verified_link_sent_kembali_button).click();
-        await expect(this.page).toHaveURL('https://dashboard.staging.hypefast.id/');
+        await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_DASHBOARD_URL']+'/');
     }
 }
 
@@ -1060,7 +1060,7 @@ async #selectExpiredMarketplaceConnectionFromMenus(menus, marketplace) {
                 await this.page.locator(this.daftar_webinar_menu).click()
             ]);
             await webinarPage.waitForLoadState();
-            await expect(webinarPage).toHaveURL(/.hypefast.id\/events/, {timeout: 5000});
+            await expect(webinarPage).toHaveURL(/.*\/events/, {timeout: 5000});
             await expect(webinarPage.locator(this.notification_expired_marketplace_icon)).not.toBeVisible();
             await expect(webinarPage.locator(this.notification_expired_marketplace_title)).not.toBeVisible();
             await expect(webinarPage.locator(this.notification_expired_marketplace_content)).not.toBeVisible();
@@ -1073,7 +1073,7 @@ async #selectExpiredMarketplaceConnectionFromMenus(menus, marketplace) {
                 await this.page.locator(this.selling_idea_menu).click()
             ]);
             await ideaPage.waitForLoadState();
-            await expect(ideaPage).toHaveURL(/.hypefast.id\/selling-ideas/, {timeout: 5000});
+            await expect(ideaPage).toHaveURL(/.*\/selling-ideas/, {timeout: 5000});
             await expect(ideaPage.locator(this.notification_expired_marketplace_icon)).not.toBeVisible();
             await expect(ideaPage.locator(this.notification_expired_marketplace_title)).not.toBeVisible()
             await expect(ideaPage.locator(this.notification_expired_marketplace_content)).not.toBeVisible();

@@ -81,7 +81,7 @@ async assertValidRedirection(apiResponse,auth_type){
     expect(apiResponse.status_code).toEqual(200);
     expect(apiResponse.message).toEqual('success generate authorization link');
     expect(apiResponse.data.url.includes('&sign=')).toBeTruthy();
-    expect(apiResponse.data.url.includes('redirect=https://dashboard.staging.hypefast.id/account/marketplace-connections')).toBeTruthy();
+    expect(apiResponse.data.url.includes('redirect='+process.env[this.env+'_SAAS_DASHBOARD_URL']+'/account/marketplace-connections')).toBeTruthy();
 }
 
 async assertInvalidPTypeShopeeRedirectURL(apiResponse){

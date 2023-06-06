@@ -352,7 +352,7 @@ async validateTooltipAdditionalInfo(newTab = 'No New Tab'){
 async validateTNCPopup(newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     const title = 'Syarat dan Ketentuan';
-    const url = this.env == 'STAGING' ? 'https://staging.hypefast.id' : 'https://melaka.app';
+    const url = process.env[this.env+'_SAAS_LANDINGPAGE_URL']
 
     await expect(this.page.locator(this.selling_idea_tnc_popup_title )).toHaveText(title);
     await expect(this.page.locator(this.selling_idea_tnc_popup_content).nth(0)).toHaveText('Saya telah membaca dan sepakat untuk terikat dengan');

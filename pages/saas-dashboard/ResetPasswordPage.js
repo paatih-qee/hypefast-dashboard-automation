@@ -22,7 +22,7 @@ constructor(page) {
     // mailtrap
     this.body_email_iframe = '[data-test-id="message_view_iframe"]';
     // Button verification
-    this.reset_password_button = '//a[contains(@href,"https://dashboard.staging.hypefast.id/api/accounts/self-service/recovery?")]/span'
+    this.reset_password_button = '//a[contains(@href,"https://dashboard.staging.melaka.io/api/accounts/self-service/recovery?")]/span'
     // avatar homepage
     this.avatar = '[data-testid="home__menu__my-account"] > span > span:visible';
 }
