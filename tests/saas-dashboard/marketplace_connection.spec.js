@@ -29,6 +29,7 @@ test('Access marketplace connection from campaign when user have no marketplace 
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.clickCreateNewPromotionButton();
     await promotionPage.verifyPopupAddMarketplaceConnectionAndStayOnPromotionPage();
     await promotionPage.clickCreateNewPromotionButton();

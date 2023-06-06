@@ -457,6 +457,7 @@ test('Validate last sync notification on Promotion List less than 1 hour ago ( t
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.validateLastSyncLessThanOneHourAgo();
 });
 
