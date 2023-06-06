@@ -29,8 +29,8 @@ test('Discount - Create tokopedia discount with discount percentage ( tags:@test
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1 = {product_name:'auto tokped 020601', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'auto tokped 020602', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'auto ban 016623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'auto ban 026623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -159,7 +159,7 @@ test('Discount - Create tokopedia discount with discount nominal single setting 
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1 = {product_name:'auto tokped 020601', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'auto new tokped 01020623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'auto tokped 020602', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
@@ -328,7 +328,7 @@ test('Discount - Create tokopedia discount - add and remove product ( tags:@test
     // Back to promotion list
     await homePage.goToPromotionOnlineStoreMenu();
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion(promotion_data);
+    //await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
 test('Discount - Create shopee discount - add and remove product ( tags: @melaka-discount @melaka-create-discount-trx @melaka-serial @melaka-regression-discount-shopee-serial)', async ({page})=>
@@ -434,8 +434,8 @@ test('Discount - Create tokopedia discount with discount nominal & no limit stoc
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1 = {product_name:'Auto tokped 221001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Auto tokped 221002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'auto ban 036623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'auto ban 046623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -455,6 +455,7 @@ test('Discount - Create tokopedia discount with discount nominal & no limit stoc
     // verify popup and click lanjutkan & back to page view
     await discountPreviewPage.previewCompleteTokopediaDiscount(promotion_data, product1, product2);
     // verify promotion detail
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionData(promotion_data);
     // See details promotion
     await promotionPage.clickLihatDetail();
@@ -466,17 +467,17 @@ test('Discount - Create tokopedia discount with discount nominal & no limit stoc
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);*/
     // Back to promotion list
-    await homePage.goToPromotionOnlineStoreMenu();
+    // await homePage.goToPromotionOnlineStoreMenu();
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion(promotion_data);
+    // await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
 test('Discount - Create tokopedia discount with discount percentage & no limit stock ( tags:@test-tokped @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1 = {product_name:'Auto tokped 221001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Auto tokped 221002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'auto rantang 016623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'auto rantang 026623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -506,9 +507,9 @@ test('Discount - Create tokopedia discount with discount percentage & no limit s
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);*/
     // Back to promotion list
-    await homePage.goToPromotionOnlineStoreMenu();
+    // await homePage.goToPromotionOnlineStoreMenu();
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion(promotion_data);
+    // await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
 test('Discount - Create shopee discount with discount nominal & no limit stock ( tags: @melaka-discount @melaka-create-discount-trx @melaka-promotion-production @melaka-regression-discount-shopee-serial @melaka-smoke-test-shopee-serial-discount)', async ({page})=>
@@ -708,8 +709,8 @@ test('Discount - Create tokopedia discount setting with bulk then change the val
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1 = {product_name:'Auto tokped 221001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Auto tokped 221002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'auto rantang 036623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'auto rantang 046623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -740,17 +741,17 @@ test('Discount - Create tokopedia discount setting with bulk then change the val
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);*/
     // Back to promotion list
-    await homePage.goToPromotionOnlineStoreMenu();
+    // await homePage.goToPromotionOnlineStoreMenu();
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion(promotion_data);
+    // await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
 test('Discount - Create tokopedia discount with single setting, then change with bulk setting ( tags:@test-tokped @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1 = {product_name:'Auto tokped 221001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Auto tokped 221002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'auto poster 016623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'auto poster 026623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // access to login page from landing page
     await landingPage.goToLandingpage();
@@ -781,9 +782,9 @@ test('Discount - Create tokopedia discount with single setting, then change with
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);*/
     // Back to promotion list
-    await homePage.goToPromotionOnlineStoreMenu();
+    // await homePage.goToPromotionOnlineStoreMenu();
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion(promotion_data);
+    // await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
 test('Discount - Create shopee discount setting with bulk then change the value with single setting ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-shopee-serial @melaka-smoke-test-shopee-serial-discount)', async ({page})=>
@@ -1695,8 +1696,8 @@ test('Discount - Create tokopedia discount with discount nominal and validate em
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Dijadwalkan', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1 = {product_name:'Auto tokped 221001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const product2 = {product_name:'Auto tokped 221002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product1 = {product_name:'auto poster 036623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const product2 = {product_name:'auto poster 046623', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const subject_email = "[Melaka] " + await promotion_data.marketplace_name + " - Promosi " + '"' +await promotion_data.promotion_name + '"' +" selesai diproses!";
 
     // access to login page from landing page
@@ -1718,7 +1719,8 @@ test('Discount - Create tokopedia discount with discount nominal and validate em
     // validate email success for tokopedia
     await mailtrapPage.verifyPromotionCreation(subject_email, promotion_data, 'Berhasil');
     // Go to login page
-    await loginPage.goToLoginPage();
+    /*await loginPage.goToLoginPage(); // this only until checking email, detail checking already on other story
+    //await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionOnlineStoreMenu();
@@ -1729,16 +1731,16 @@ test('Discount - Create tokopedia discount with discount nominal and validate em
     // See details promotion
     await promotionPage.clickLihatDetail();
     // View details promotion basic info
-    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);
+    await detailPromoLaporan.viewDetailPromotionDiscount(promotion_data);*/
     // View details ikhtisar & grafik
     /*await detailPromoLaporan.validateNoIkhtisarData();
     await detailPromoLaporan.validateNoGraphicData();
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);*/
     // Back to promotion list
-    await homePage.goToPromotionOnlineStoreMenu();
+    // await homePage.goToPromotionOnlineStoreMenu();
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion(promotion_data)
+    // await promotionPage.deleteSinglePromotion(promotion_data)
 });
 
 test('Discount - Create shopee discount with discount nominal and validate email ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
