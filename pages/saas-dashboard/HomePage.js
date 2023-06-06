@@ -32,6 +32,7 @@ constructor(page) {
     this.journal_indicator_menu= '[data-testid="journal__icon__indicator-menu"]:visible';
     this.journal_indicator_hamburger= '[data-testid="journal__icon__indicator-hamburger"]:visible';
     this.price_monitoring_menu = '[data-testid="home__menu__price__monitoring"]:visible'
+    this.promotion_whatsapp_menu = '[data-testid="home__menu__promotion-whatsapp"]:visible'
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -260,6 +261,11 @@ async goToMyPromotionMenu() {
 async goToPromotionOnlineStoreMenu() {
     // Go to promosi toko online menu
     await this.page.click(this.promosi_toko_online_menu);
+}
+
+async goToPromotionWhatsappMenu() {
+    // Go to promosi whatsapp menu
+    await this.page.click(this.promotion_whatsapp_menu);
 }
 
 async verifySnackbarEmailVerificationIsDisplayed() {

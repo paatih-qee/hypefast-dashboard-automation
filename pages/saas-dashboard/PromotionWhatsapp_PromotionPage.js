@@ -9,7 +9,7 @@ constructor(page) {
     this.breadcrumb_promosi_whatsapp = 'button:has-text("Promosi Whatsapp")';
     // Promosi Tab (SAAS-4267)
     this.whatsapp_promosi_tab = '[data-testid="whatsapp-promotion__text__tab"]';
-    // Laporan (SAAS-4267)
+    // Insight (SAAS-4267)
     this.whatsapp_laporan_icon = '[data-testid="whatsapp-report__icon__icon"]';
     this.whatsapp_laporan_title = '[data-testid="whatsapp-report__text__title"]';
     this.whatsapp_laporan_pengaturan = '[data-testid="whatsapp-report__button__setting"]';
@@ -28,7 +28,7 @@ constructor(page) {
     this.whatsapp_riwayat_broadcast_card_jumlah_penerima_value = '[data-testid="whatsapp-history-card__text__recipient-amount-value"]';
     this.whatsapp_riwayat_broadcast_card_jumlah_pesan_terkirim_title = '[data-testid="whatsapp-history-card__text__sent-message-title"]';
     this.whatsapp_riwayat_broadcast_card_jumlah_pesan_terkirim_value = '[data-testid="whatsapp-history-card__text__sent-message-value"]';
-    this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterim_title = '[data-testid="whatsapp-history-card__text__accepted-message-title"]';
+    this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_title = '[data-testid="whatsapp-history-card__text__accepted-message-title"]';
     this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_value = '[data-testid="whatsapp-history-card__text__accepted-message-value"]';
     this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_title = '[data-testid="whatsapp-history-card__text__opened-link-title"]';
     this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_value = '[data-testid="whatsapp-history-card__text__opened-link-value"]';
@@ -41,6 +41,45 @@ constructor(page) {
     this.whatsapp_riwayat_broadcast_laporan_empty_title = '[data-testid="whatsapp-history__text__empty-report"]';
     this.whatsapp_riwayat_broadcast_riwayat_empty_image = '[data-testid="whatsapp-history__image__empty-history"]';
     this.whatsapp_riwayat_broadcast_riwayat_empty_title = '[data-testid="whatsapp-history__text__empty-history"]';
+}
+
+async validatePromotionInsight() {
+    await expect(this.page.locator(this.whatsapp_laporan_icon)).toBeVisible({timeout:3000});
+    await expect(this.page.locator(this.whatsapp_laporan_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_laporan_pengaturan)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_laporan_desc_icon)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_laporan_desc_text)).toBeVisible();
+}
+
+async validatePromotionHistoryEmptyState() {
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_laporan_empty_image)).toBeVisible({timeout:3000});
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_laporan_empty_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_riwayat_empty_image)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_riwayat_empty_title)).toBeVisible();
+}
+
+async validatePromotionHistoryCollapsed() {
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_icon)).toBeVisible({timeout:3000});
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_datetime)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_status)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_detail_button)).toBeVisible();
+}
+
+async clickDetailBroadcastHistory() {
+    await this.page.click(this.whatsapp_riwayat_broadcast_card_detail_button, {timeout:3000});
+}
+
+async validatePromotionHistoryExpanded() {
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_template_title)).toBeVisible({timeout:3000});
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_template_desc)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_penerima_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_penerima_value)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_terkirim_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_terkirim_value)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_value)).toBeVisible();
 }
 
 }

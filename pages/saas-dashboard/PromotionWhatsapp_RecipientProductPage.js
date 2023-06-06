@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const {promotionWhatsapp} = require("../../pages/saas-dashboard/PromotionWhatsappPage");
 class PromotionWhatsapp_RecipientProductPage {
 
 constructor(page) {
@@ -14,6 +15,8 @@ constructor(page) {
     this.whatsapp_impor_penerima_title = '[data-testid="whatsapp-import-recipient__text__title"]';
     this.whatsapp_impor_penerima_download_template_button = '[data-testid="whatsapp-import-recipient__button__download-template"]';
     this.whatsapp_impor_penerima_download_template_desc = '[data-testid="whatsapp-import-recipient__text__download-template"]';
+    this.whatsapp_impor_penerima_download_template_warning_icon = '[data-testid="whatsapp-import-recipient__icon__download-template-warning"]';
+    this.whatsapp_impor_penerima_download_template_warning_desc = '[data-testid="whatsapp-import-recipient__text__download-template-warning"]';
     this.whatsapp_impor_penerima_upload_template_desc = '[data-testid="whatsapp-import-recipient__text__upload-template"]';
     this.whatsapp_impor_penerima_upload_template_button = '[data-testid="whatsapp-import-recipient__button__upload-template"]';
     this.whatsapp_impor_penerima_upload_file_desc = '[data-testid="whatsapp-import-recipient__text__upload-file"]';
@@ -35,6 +38,9 @@ constructor(page) {
     // Pilih Toko Online (SAAS-4264)
     this.whatsapp_pilih_toko_title = '[data-testid="whatsapp-add-product-store__text__title"]';
     this.whatsapp_pilih_toko_value = '[data-testid="whatsapp-add-product-store__dropdown__value"]';
+    this.whatsapp_pilih_toko_tokopedia_value = '[data-testid="whatsapp-add-product-store__dropdown__tokopedia-value"]';
+    this.whatsapp_pilih_toko_shopee_value = '[data-testid="whatsapp-add-product-store__dropdown__shopee-value"]';
+    this.whatsapp_pilih_toko_tiktok_value = '[data-testid="whatsapp-add-product-store__dropdown__tiktok-value"]';
     // Menampilkan 1-10 dari 100 (SAAS-4264)
     this.whatsapp_pilih_product_product_checkbox = '[data-testid="whatsapp-select-product__checkbox__product"]';
     this.whatsapp_pilih_product_product_image = '[data-testid="whatsapp-select-product_image__product"]';
@@ -72,6 +78,182 @@ constructor(page) {
     this.whatsapp_kirim_broadcast_kuota_template_pesan_desc = '[data-testid="whatsapp-send-broadcast__text__message-template-desc"]';
     this.whatsapp_kirim_broadcast_yakin_kirim_button = '[data-testid="whatsapp-send-broadcast__button__send"]';
     this.whatsapp_kirim_broadcast_batal_button = '[data-testid="whatsapp-send-broadcast__button__cancel"]';
+}
+
+async validateAddRecipientPage() {
+    await expect(this.page.locator(this.breadcrumb_tambah_penerima)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.whatsapp_tambah_penerima_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_impor_penerima_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_impor_penerima_download_template_button)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_impor_penerima_download_template_desc)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_impor_penerima_upload_template_desc)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_impor_penerima_upload_template_button)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_impor_penerima_upload_file_desc)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_isi_data_penerima_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_label_penerima_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_tulis_label_field)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_nama_penerima_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_tulis_nama_field)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_nomor_telepon_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_nomor_telepon_field)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_simpan_tambah_button)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_batal_button)).toBeVisible();
+}
+
+async validateAddProductBroadcastPage() {
+    await expect(this.page.locator(this.whatsapp_tambahkan_produk_title)).toBeVisible({timeout:3000});
+    await expect(this.page.locator(this.whatsapp_pilih_toko_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_pilih_toko_value)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_pilih_product_broadcast_sekarang_button)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_pilih_product_kembali_button)).toBeVisible();
+}
+
+async addRecipientViaForm(label, name, phone) {
+    await this.page.inputValue(this.whatsapp_tulis_label_field, label, {timeout:5000});
+    await this.page.inputValue(this.whatsapp_tulis_nama_field, name);
+    await this.page.inputValue(this.whatsapp_nomor_telepon_field, phone);
+}
+
+async validateSaveAndAddNewButton(state) {
+    if (state) {
+        await expect(this.page.locator(this.whatsapp_simpan_tambah_button)).toBeEnabled({timeout:3000});
+    } else {
+        await expect(this.page.locator(this.whatsapp_simpan_tambah_button)).toBeDisabled({timeout:3000});
+    }
+}
+
+async clickSaveAndAddNewButton(state) {
+    if (state) {
+        await this.page.click(this.whatsapp_simpan_tambah_button, {timeout:5000});
+    } else {
+        await this.page.click(this.whatsapp_batal_button, {timeout:5000});
+    }
+}
+
+async validateAddRecipientNotif(state) {
+    if (state) {
+        await expect(this.page.locator(promotionWhatsapp.whatsapp_success_notif)).toContainText('berhasil ditambahkan sebagai penerima.', {timeout:3000});
+    } else {
+        await expect(this.page.locator(promotionWhatsapp.whatsapp_failed_notif)).toHaveText('Nomor telepon telah terdaftar, silakan ganti dengan nomor telepon lainnya.', {timeout:3000});
+    }
+}
+
+async selectMarketplaceToBroadcastProduct(marketplace) {
+    await this.page.click(this.whatsapp_pilih_toko_value)
+
+    switch(marketplace.toLowerCase()) {
+        case 'tokopedia':
+            await this.page.click(this.whatsapp_pilih_toko_tokopedia_value);
+            break;
+        case 'shopee':
+            await this.page.click(this.whatsapp_pilih_toko_shopee_value);
+            break;
+        case 'tiktok':
+            await this.page.click(this.whatsapp_pilih_toko_tiktok_value);
+            break;
+    }
+}
+
+async selectTotalProductToBroadcast(amount) {
+    await this.page.waitForTimeout(1000);
+
+    while (amount > 0) {
+        await this.page.click(this.whatsapp_pilih_product_product_checkbox + `:nth-child("${amount - 1}"`)
+        amount--;
+    }
+}
+
+async validateMarketplaceProduct(amount, marketplace) {
+    await this.page.waitForTimeout(1000);
+
+    while (amount > 0) {
+        await expect(this.page.locator(this.whatsapp_pilih_product_store_text + `:nth-child("${amount - 1}"`).toHaveText(marketplace));
+        amount--;
+    }
+}
+
+async validateBroadcastNowState(state) {
+    if (state) {
+        await expect(this.page.locator(this.whatsapp_pilih_product_broadcast_sekarang_button).toBeEnabled({timeout:3000}));
+    } else {
+        await expect(this.page.locator(this.whatsapp_pilih_product_broadcast_sekarang_button).toBeDisabled({timeout:3000}));
+    }
+}
+
+async clickBroadcastNowButton(state) {
+    if (state) {
+        await this.page.click(this.whatsapp_pilih_product_broadcast_sekarang_button, {timeout:3000})
+    } else {
+        await this.page.click(this.whatsapp_pilih_product_kembali_button, {timeout:3000})
+    }
+}
+
+async validateSureSendNowButtonState(state) {
+    if (state) {
+        await expect(this.page.locator(this.whatsapp_kirim_broadcast_yakin_kirim_button).toBeEnabled({timeout:3000}));
+    } else {
+        await expect(this.page.locator(this.whatsapp_kirim_broadcast_yakin_kirim_button).toBeDisabled({timeout:3000}));
+    }
+}
+
+async clickSureSendNowButton(state) {
+    if (state) {
+        await this.page.click(this.whatsapp_kirim_broadcast_yakin_kirim_button, {timeout:3000})
+    } else {
+        await this.page.click(this.whatsapp_kirim_broadcast_batal_button, {timeout:3000})
+    }
+}
+
+async validateSendBroadcastNowPage() {
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_icon)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_apakah_kamu_yakin)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_warning_icon)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_warning_desc)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_kuota_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_kuota_value)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_kuota_total_produk_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_kuota_total_produk_value)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_kuota_total_penerima_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_kuota_total_penerima_value)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_kuota_waktu_broacast_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_kuota_template_pesan_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_kuota_template_pesan_desc)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_yakin_kirim_button)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_kirim_broadcast_batal_button)).toBeVisible();
+}
+
+async downloadTemplateButton() {
+    await this.page.click(this.whatsapp_impor_penerima_download_template_button, {timeout:5000});
+}
+
+async validateInfoAlreadyDownloadTemplate() {
+    await expect(this.page.locator(this.whatsapp_impor_penerima_download_template_warning_icon)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.whatsapp_impor_penerima_download_template_warning_desc)).toBeVisible();
+}
+
+async validateSuccessNotifDownloadTemplate() {
+    await expect(this.page.locator(promotionWhatsapp.whatsapp_success_notif)).toHaveText('Download Template berhasil!', {timeout:5000});
+}
+
+async uploadRecipientCSV(file) {
+    await this.page.locator(this.whatsapp_impor_penerima_upload_template_button).setInputFiles(file);
+}
+
+async validateUploadRecipientNotif(state) {
+    if (state) {
+        await expect(this.page.locator(promotionPage.whatsapp_success_notif)).toHaveText('Upload daftar penerima berhasil!');
+    } else {
+        await expect(this.page.locator(promotionPage.whatsapp_success_notif)).toHaveText('Upload daftar penerima gagal. Silakan coba lagi.');
+    }
+}
+
+async validateUploadRecipientWarning(wrong_upload) {
+    if (wrong_upload.toLowerCase() === 'wrong extension') {
+        await expect(this.page.locator(this.whatsapp_impor_penerima_upload_warning_desc)).toHaveText('Mohon impor dokumen menggunakan ekstensi .csv');
+    } else {
+        await expect(this.page.locator(this.whatsapp_impor_penerima_upload_warning_desc)).toContainText('Kesalahan pada baris');
+    }
 }
 
 }
