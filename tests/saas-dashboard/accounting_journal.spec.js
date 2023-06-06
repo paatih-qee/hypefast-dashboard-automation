@@ -19,43 +19,6 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('[Defect SAAS-5690] Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
-{
-    const email = process.env[env+'_AJ_NEW_USERNAME'];
-    const password = process.env[env+'_AJ_NEW_PASSWORD'];
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.verifyNewMenuIndicator();
-});
-
-test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
-{
-    // Test data
-    new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-
-    // Go to register page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToRegisterPage();
-    // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(await new_user);
-    // Verified user
-    await homePage.clickEditProfileMenu();
-    await editProfilePage.verifyUnverifiedAccount(new_user);
-    await mailtrapPage.verifyEmail(await new_user.email);
-    // Go to accounting journal
-    await loginPage.goToLoginPage();
-    await homePage.goToAccountingJournalMenu();
-    // see disclaimer popup
-    await journalPage.validateDisclaimerPopup();
-    await journalPage.clickAgreeAndContinueDisclaimer();
-    await journalPage.validateConnectionPopup();
-    await journalPage.clickAddMarketplaceConnectionButton();
-    await homePage.goToAccountingJournalMenu();
-    // not see disclaimer popup
-    await journalPage.validateConnectionPopup();
-});
-
 test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial @melaka-parallel-production )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL'];
@@ -87,38 +50,6 @@ test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regr
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddNotesButton();
     // await journalPage.validateDefaultFormManualEntry(); not ready
-});
-
-test('[Defect SAAS-5736] Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
-{
-    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
-    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
-    const period = '2023-04';
-    const period_week = '2023-W14';
-    const hint = 'Mulai Senin, 03 April - Minggu, 09 April 2023';
-    const total_income = 'Rp 15.500.000';
-    const total_expense = 'Rp 10.500.000';
-    const profit= 'Rp 5.000.000';
-    const data = {period:'Mingguan',total_income:total_income, nett_income:'Rp 15.500.000', gross_income:'Rp 15.500.000', income_deduction:'Rp 0', other_income:'Rp 0',
-    total_expense:total_expense,hpp_expense:'Rp 10.500.000',ops_expense:'Rp 0',result_gross:'Rp 5.000.000',result_nett:'-',result_margin:'-'}
-
-    // SAAS-2624
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToAccountingJournalMenu();
-    await journalPage.confirmDisclaimerIfExist();
-    await journalPage.validatePeriodValue();
-    await journalPage.filterPeriodByMonth(period)
-
-
-    // SAAS-2623
-    await journalPage.filterPeriodByWeek(period_week,hint);
-    // await journalPage.validatePeriodValue(period_week);
-
-    await journalPage.validateSummaryTableIsProfit(total_income,total_expense,profit);
-    // Check details summaries Release #2
-    await journalPage.clickDetailsSummary();
-    await journalPage.validateDetailsSummaryIsNoOpsValue(data,period,hint);
 });
 
 test('Validate empty data popup ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
@@ -207,25 +138,6 @@ test('Validate accounting journal filter loss summary ( tags: @melaka-journal @m
     await journalPage.clickDetailsSummary();
     await journalPage.validateDetailsSummaryIsLoss(data,period);
 
-});
-
-test('Validate details manual notes entry ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
-{
-    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
-    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
-    const period = '2023-03';
-    const entry_data = {category:'Upah Pegawai',category_type:'Pengeluaran', date:'28 Mar 2023', notes:'Dummy Maret Profit upah', value:'Rp 5.000.000'};
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToAccountingJournalMenu();
-    await journalPage.confirmDisclaimerIfExist();
-    await journalPage.validateAccountingJournalPage();
-    await journalPage.validatePeriodValue();
-    await journalPage.filterPeriodByMonth(period)
-    await journalPage.validatePeriodValue(period);
-    // validate detail entry
-    await journalPage.validateManualEntryDetails(entry_data);
 });
 
 test('Validate details order notes entry shopee marketplace ( tags: @melaka-journal )', async ({page})=>
@@ -877,4 +789,92 @@ test('View details hpp stock-in entries ( tags: @melaka-journal )', async ({page
     await journalPage.validatePeriodValue(period);
     // validate detail entry
     await journalPage.validateStockInEntryDetails(entry_data);
+});
+
+test('Validate details manual notes entry ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
+    const period = '2023-03';
+    const entry_data = {category:'Upah Pegawai',category_type:'Pengeluaran', date:'28 Mar 2023', notes:'Dummy Maret Profit upah', value:'Rp 5.000.000'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.validateAccountingJournalPage();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // validate detail entry
+    await journalPage.validateManualEntryDetails(entry_data);
+});
+
+test('[Defect SAAS-5690] Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+{
+    const email = process.env[env+'_AJ_NEW_USERNAME'];
+    const password = process.env[env+'_AJ_NEW_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.verifyNewMenuIndicator();
+});
+
+test('[Defect SAAS-5962] Validate disclaimer for new user ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+{
+    // Test data
+    new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+
+    // Go to register page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToRegisterPage();
+    // Register using new data
+    await registerPage.registerNewUserToSAASDashboard(await new_user);
+    // Verified user
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.verifyUnverifiedAccount(new_user);
+    await mailtrapPage.verifyEmail(await new_user.email);
+    // Go to accounting journal
+    await loginPage.goToLoginPage();
+    await homePage.goToAccountingJournalMenu();
+    // see disclaimer popup
+    await journalPage.validateDisclaimerPopup();
+    await journalPage.clickAgreeAndContinueDisclaimer();
+    await journalPage.validateConnectionPopup();
+    await journalPage.clickAddMarketplaceConnectionButton();
+    await homePage.goToAccountingJournalMenu();
+    // not see disclaimer popup
+    await journalPage.validateConnectionPopup();
+});
+
+test('[Defect SAAS-5736] Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
+    const period = '2023-04';
+    const period_week = '2023-W14';
+    const hint = 'Mulai Senin, 03 April - Minggu, 09 April 2023';
+    const total_income = 'Rp 15.500.000';
+    const total_expense = 'Rp 10.500.000';
+    const profit= 'Rp 5.000.000';
+    const data = {period:'Mingguan',total_income:total_income, nett_income:'Rp 15.500.000', gross_income:'Rp 15.500.000', income_deduction:'Rp 0', other_income:'Rp 0',
+    total_expense:total_expense,hpp_expense:'Rp 10.500.000',ops_expense:'Rp 0',result_gross:'Rp 5.000.000',result_nett:'-',result_margin:'-'}
+
+    // SAAS-2624
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.validatePeriodValue();
+    //await journalPage.filterPeriodByMonth(period)
+
+
+    // SAAS-2623
+    await journalPage.filterPeriodByWeek(period_week,hint);
+    // await journalPage.validatePeriodValue(period_week);
+
+    await journalPage.validateSummaryTableIsProfit(total_income,total_expense,profit);
+    // Check details summaries Release #2
+    await journalPage.clickDetailsSummary();
+    await journalPage.validateDetailsSummaryIsNoOpsValue(data,period,hint);
 });

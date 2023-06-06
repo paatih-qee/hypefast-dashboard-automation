@@ -555,6 +555,7 @@ async filterPeriodByMonth(period){
     // Convert the last two digits into an integer
     let month = parseInt(lastTwoDigits, 10);
     let hint = await dateFormater.hintFilterAccjur();
+    await this.page.waitForSelector(this.journal_filter_period);
     await this.page.click(this.journal_filter_period);
     // validate filter popup
     await this.page.waitForSelector(this.journal_filter_title);
@@ -571,6 +572,7 @@ async filterPeriodByMonth(period){
 }
 
 async filterPeriodByWeek(period,hint){
+    await this.page.waitForSelector(this.journal_filter_period);
     await this.page.click(this.journal_filter_period);
     // validate filter popup
     await this.page.waitForSelector(this.journal_filter_title);
@@ -1197,7 +1199,7 @@ async validateWrongContentFile(){
 async clickDetailsSummary(){
     await this.page.waitForSelector(this.journal_summary_details_button);
     await expect(this.page.locator(this.journal_summary_details_button)).toHaveText('Ringkasan Catatan Keuangan');
-    await this.page.click(this.journal_summary_details_button);
+    await this.page.click(this.journal_summary_details_button + ' ~ div');
 }
 
 async validateDetailsSummary(data, period, hint_value=''){
