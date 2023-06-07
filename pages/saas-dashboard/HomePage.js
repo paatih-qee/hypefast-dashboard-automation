@@ -255,6 +255,7 @@ async goToMyPromotionMenu() {
     // Check mobile view
     await this.checkMobileView();
     // Go to promosi saya
+    await this.page.waitForSelector(this.promosi_saya_menu);
     await this.page.click(this.promosi_saya_menu);
 }
 
@@ -1106,9 +1107,8 @@ async reconnectExpiredMarketplaceFromRandomMenu(menus, marketplace) {
 }
 
 async goToSellingIdeasMenu() {
-    // Check mobile view
-    await this.checkMobileView();
     // Go to promosi saya
+    await this.page.waitForSelector(this.selling_idea_menu);
     await this.page.click(this.selling_idea_menu);
     return await this.page.context().waitForEvent('page');
 }

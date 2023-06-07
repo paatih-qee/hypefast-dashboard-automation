@@ -49,7 +49,7 @@ constructor(page) {
     this.privasi_dan_keamanan_data_title = '.prose';
     this.syarat_dan_ketentuan_txt_title = '.prose';
     this.melaka_help_center_title_page = '//div[@spellcheck= "true" and (text()= "Melaka Help Center")]';
-    this.kembali_ke_dashboard_button = 'text="Kembali Ke Dashboard"';
+    this.kembali_ke_dashboard_button = 'text="Ke Dashboard"';
     this.melaka_market_txt_link = '[data-testid="landing-footer__text-link__reseller-platform"]';
     this.solusi_section_txt = 'text="Solusi"';
     this.schedule_demo_button = '[data-testid="landing__button__schedule-demo"]';
@@ -62,6 +62,8 @@ async goToLandingpage() {
 }
 
 async goToDashboardPage() {
+    await this.checkMobileView();
+    await this.page.waitForSelector(this.kembali_ke_dashboard_button);
     await this.page.click(this.kembali_ke_dashboard_button);
     await this.page.waitForTimeout(2000);
 }

@@ -570,6 +570,28 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
+      name: 'Customer Demographics - Smoke Test - E2E Test Melaka Dashboard'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-test-melaka-demographic-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
+      name: 'Main Dashboard - Smoke Test - E2E Test Melaka Dashboard'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-test-melaka-main-dashboard-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-multi-worker
       name: 'E2E Test Melaka Dashboard - Smoke Test Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -1009,7 +1031,8 @@ pipelines:
       - parallel:
         - step: *e2e-test-saas-landing-page-desktop
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker

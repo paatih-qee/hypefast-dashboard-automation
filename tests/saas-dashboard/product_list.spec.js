@@ -420,8 +420,9 @@ test('Filter by product stock ( tags: @melaka-inventory @melaka-parallel @melaka
     await productListPage.filterByInvalidStockRange(min_stock, max_stock);
 });
 
-test('Sync product data when already connected to shopee and tokopedia ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Sync product data when already connected to shopee and tokopedia ( tags: @melaka-inventory @melaka-serial)', async ({page})=>
 {
+    // excluded from smoke test for a while (temporary) to check impact to other TC
     test.slow();
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Auto Tokped Single No Varian', sku:'OTOTEST01', marketplace:'Tokopedia', category:'Film & Musik/Musik/CD & DVD Musik',desc:'Product Only On Tokopedia And Have No Varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'1', stock:'0', wholesale_price:[['20','49','45.000'],['50','99','40.000'],['100','10.000','35.000']]};
@@ -461,7 +462,7 @@ test('Validate last sync notification on Promotion List less than 1 hour ago ( t
     await promotionPage.validateLastSyncLessThanOneHourAgo();
 });
 
-test('Sync product data when already connected to shopee ( tags: @melaka-inventory @melaka-parallel)', async ({page})=>
+test('Sync product data when already connected to shopee ( tags: @melaka-inventory @melaka-parallel @melaka-regression-serial)', async ({page})=>
 {
     test.slow();
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};

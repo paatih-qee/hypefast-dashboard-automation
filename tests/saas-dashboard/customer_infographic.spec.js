@@ -80,7 +80,7 @@ test('Customer Infographic - User not login and directly access to the customer 
     await customerInfographicPage.hitDirectUrlCustomerInfographic();
 });
 
-test('Customer Infographic - Login with User access seller academy from customer demographic( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - Login with User access seller academy from customer demographic( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
@@ -95,7 +95,7 @@ test('Customer Infographic - Login with User access seller academy from customer
     await customerInfographicPage.AccessSellerAcademyTextLink();
 });
 
-test('Defect SAAS-4610 - Customer Infographic - Check title of Customer Demographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Defect SAAS-4610 - Customer Infographic - Check title of Customer Demographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
@@ -113,7 +113,7 @@ test('Defect SAAS-4610 - Customer Infographic - Check title of Customer Demograp
 
 });
 
-test('Customer Infographic - User have no marketplace connection can access to marketplace connection from customer infographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - User have no marketplace connection can access to marketplace connection from customer infographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'}
@@ -132,7 +132,7 @@ test('Customer Infographic - User have no marketplace connection can access to m
     await mpConnectionPage.verifyNoMarketplaceConnected()
 });
 
-test('Customer Infographic - Verify customer infographic with user that only connected to expired Tiktok and have order data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that only connected to expired Tiktok and have order data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
@@ -189,7 +189,7 @@ test('Customer Infographic - Verify customer infographic with user that only con
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Verify customer infographic with user that only connected to expired Tiktok and no order data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that only connected to expired Tiktok and no order data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akundummytiktokexpirednoorder@mail.com', password:'Testingdev123!'};
@@ -211,7 +211,7 @@ test('Customer Infographic - Verify customer infographic with user that only con
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Verify customer infographic with user that only connected to Tiktok and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user that only connected to Tiktok and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akundummytiktoknoorder@mail.com', password:'Testingdev123!'};
@@ -230,7 +230,7 @@ test('Customer Infographic - Verify customer infographic with user that only con
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Verify customer infographic with user only connected to Shopee Tokopedia and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user only connected to Shopee Tokopedia and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akundummyshopeetokopedia@mail.com', password:'Testingdev123!'};
@@ -249,7 +249,7 @@ test('Customer Infographic - Verify customer infographic with user only connecte
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Verify customer infographic with user only connected to Shopee Tiktok and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user only connected to Shopee Tiktok and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akundummyshopeetiktok@mail.com', password:'Testingdev123!'};
@@ -268,7 +268,7 @@ test('Customer Infographic - Verify customer infographic with user only connecte
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Verify customer infographic with user only connected to Tokopedia Tiktok and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Customer Infographic - Verify customer infographic with user only connected to Tokopedia Tiktok and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akundummytokopediatiktok@mail.com', password:'Testingdev123!'};
@@ -287,7 +287,7 @@ test('Customer Infographic - Verify customer infographic with user only connecte
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Filter data by all connected marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
+test('Customer Infographic - Filter data by all connected marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
@@ -322,7 +322,7 @@ test('Customer Infographic - Filter data by all connected marketplaces ( tags: @
     await customerInfographicPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Infographic - Filter data by date range for all marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
+test('Customer Infographic - Filter data by date range for all marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data
@@ -358,7 +358,7 @@ test('Customer Infographic - Filter data by date range for all marketplaces ( ta
     await customerInfographicPage.verifyFooterData();
 });
 
-test('Customer Infographic - Verify DKI Jakarta detail infographic for all marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @melaka-smoke-test-parallel )', async ({page})=>
+test('Customer Infographic - Verify DKI Jakarta detail infographic for all marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data
