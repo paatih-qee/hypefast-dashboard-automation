@@ -32,7 +32,7 @@ test('Search and view detail on product tokopedia only with variant ( tags: @mel
     await productListPage.viewDetailSingleProductwithVariant(product,variant1,variant2);
 });
 
-test('Search and view detail on product shopee only with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Search and view detail on product shopee only with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Auto Shopee Single With Varian', sku:'OTOTEST06', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Auto Product Single With Variant', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 90.000',min_order:'0', stock:'100', total_variant:'2', wholesale_price:[['12','36','88.000'],['37','64','85.000']]};
@@ -48,7 +48,7 @@ test('Search and view detail on product shopee only with variant ( tags: @melaka
     await productListPage.viewDetailSingleProductwithVariant(product,variant1,variant2);
 });
 
-test('Search and view detail on product tiktok only with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Search and view detail on product tiktok only with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Auto Case Iphone Grouped Good Condition', sku:'RED-Z-56940', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Case Iphone Grouped Good Condition description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 300.000', min_order:'0', stock:'100', total_variant:'2', wholesale_price:[]};
@@ -65,7 +65,7 @@ test('Search and view detail on product tiktok only with variant ( tags: @melaka
 });
 
 
-test('Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Test Product Auto Grouped', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 30.000',min_order:'0', stock:'342', total_variant:'3', wholesale_price:[]};
@@ -92,7 +92,7 @@ test('Search and view detail on grouped product shopee and tokopedia with varian
 });
 
 // SAAS-3704 - Scenario 1
-test('Defect SAAS-5114 - Search and view detail on grouped product tiktok same name no sku, tokopedia same name have same sku and shopee same name have same sku ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Defect SAAS-5114 - Search and view detail on grouped product tiktok same name no sku, tokopedia same name have same sku and shopee same name have same sku ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'One Auto Grouped Single Smartphone Case', sku:'ONE-AUTO-GROUP-SINGLE-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
@@ -114,7 +114,7 @@ test('Defect SAAS-5114 - Search and view detail on grouped product tiktok same n
 });
 
 // SAAS-3704 - Scenario 7
-test('Defect SAAS-5114 - Search and view detail on grouped product tiktok same name no sku, tokopedia different name have same sku and shopee same name have same sku ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Defect SAAS-5114 - Search and view detail on grouped product tiktok same name no sku, tokopedia different name have same sku and shopee same name have same sku ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'Seventh Auto Grouped Single Smartphone Case', sku:'SEVENTH-AUTO-GROUP-SINGLE-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'0', stock:'45', total_variant:'0', wholesale_price:[]};
@@ -167,7 +167,7 @@ test.skip('Search and view detail on grouped product shopee, tokopedia and tikto
     await productListPage.viewDetailGroupedProductwithVariant(tokped_product,variant_tokped1,variant_tokped2);
 });
 
-test('Search and view detail on product tokopedia only with no variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Search and view detail on product tokopedia only with no variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Auto Tokped Single No Varian', sku:'OTOTEST01', marketplace:'Tokopedia', category:'Film & Musik/Musik/CD & DVD Musik',desc:'Product Only On Tokopedia And Have No Varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'1', stock:'0', total_variant:'0', wholesale_price:[['20','49','45.000'],['50','99','40.000'],['100','10.000','35.000']]};
@@ -197,7 +197,7 @@ test('Search and view detail on product shopee only with no variant ( tags: @mel
 });
 
 // Defect SAAS-4400 that become Story
-test('Defect SAAS-4400 Search and view detail on product tiktok only with no variant and connected connection ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Defect SAAS-4400 Search and view detail on product tiktok only with no variant and connected connection ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Case Iphone Good Condition Black', sku:'CASE-IPHONE-GOOD-CONDITION-BLACK', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Case Iphone Good Condition Black Description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 1.000.000', min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
@@ -211,7 +211,7 @@ test('Defect SAAS-4400 Search and view detail on product tiktok only with no var
     await productListPage.viewDetailSingleProductwithNoVariant(product);
 });
 
-test('Search and view detail on product tiktok only with no variant and expired connection ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Search and view detail on product tiktok only with no variant and expired connection ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const product = {name:'Valve Steam Deck 512 GB of large storage', sku:'', marketplace:'TikTok Shop', category:'Data Storage & Software', desc:'Valve Steam Game that has largest storage of 512 GB', preorder:'Tidak', condition:'Baru', weight:'5 Kg', price:'Rp 20.000.000', min_order:'0', stock:'50', total_variant:'0', wholesale_price:[]};
@@ -347,7 +347,7 @@ test('Search and Filter by marketplace when already connected to shopee only ( t
     await productListPage.viewDetailSingleProductwithNoVariant(shopee_single_product);
 });
 
-test('Search and Filter by marketplace when already connected to tokopedia, shopee and tiktok ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Search and Filter by marketplace when already connected to tokopedia, shopee and tiktok ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'Auto Grouped Shopee No Varian', sku:'OTOTEST03', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Product Auto Grouped', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 100.000',min_order:'0', stock:'0', total_variant:'0', wholesale_price:[]};
@@ -392,7 +392,7 @@ test.skip('Search and Filter by marketplace when already connected to shopee, to
     await productListPage.verifyGroupedProductwithNoVariantList(shopee_product, tokped_product, tiktok_product);
 });
 
-test('Filter by product stock ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @melaka-smoke-test-parallel)', async ({page})=>
+test('Filter by product stock ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Auto Tokped Single No Varian', sku:'OTOTEST01', marketplace:'Tokopedia', category:'Film & Musik/Musik/CD & DVD Musik',desc:'Product Only On Tokopedia And Have No Varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'1', stock:'0', wholesale_price:[['20','49','45.000'],['50','99','40.000'],['100','10.000','35.000']]};

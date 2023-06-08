@@ -592,6 +592,39 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
+      name: 'Melaka Inventory - Smoke Test - E2E Test Melaka Inventory'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-test-melaka-inventory-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel
+      name: 'Melaka My Order - Smoke Test - E2E Test Melaka My Order'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-test-melaka-my-order-list-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
+      name: 'Melaka Accounts - Smoke Test - E2E Test Melaka Accounts'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-test-melaka-accounts-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-multi-worker
       name: 'E2E Test Melaka Dashboard - Smoke Test Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -1033,6 +1066,9 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker

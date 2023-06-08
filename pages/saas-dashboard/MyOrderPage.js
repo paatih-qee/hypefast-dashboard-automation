@@ -382,6 +382,50 @@ async verifyNoOrderInTheList() {
     await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
 }
 
+async verifyNoOrderInTheListWithAssertSyncOrderIsVisible() {
+    // Verify title header on header page
+    await this.verifyHeaderOrderPage();
+    // Verify all content in the order page
+    await expect(this.page.locator(this.sync_order_button)).toBeVisible();
+    await expect(this.page.locator(this.need_processing_label)).toHaveText("Butuh Diproses");
+    await expect(this.page.locator(this.need_processing_value)).toHaveText("0");
+    await expect(this.page.locator(this.total_order_label)).toHaveText("Total Order");
+    await expect(this.page.locator(this.total_order_value)).toHaveText("0");
+    await expect(this.page.locator(this.order_completed_label)).toHaveText("Order Selesai");
+    await expect(this.page.locator(this.order_completed_value)).toHaveText("0");
+    // Verify all tab is visible
+    await expect(this.page.locator(this.all_tab)).toBeVisible();
+    await expect(this.page.locator(this.all_tab)).toHaveText("Semua (0)");
+    await expect(this.page.locator(this.new_order_tab)).toBeVisible();
+    await expect(this.page.locator(this.new_order_tab)).toHaveText("Order Baru (0)");
+    await expect(this.page.locator(this.sent_tab)).toBeVisible();
+    await expect(this.page.locator(this.sent_tab)).toHaveText("Dikirim (0)");
+    await expect(this.page.locator(this.finished_tab)).toBeVisible();
+    await expect(this.page.locator(this.finished_tab)).toHaveText("Selesai (0)");
+    await expect(this.page.locator(this.cancelled_tab)).toBeVisible();
+    await expect(this.page.locator(this.cancelled_tab)).toHaveText("Batal (0)");
+    // Verify no order info on All tab
+    await this.selectSpesificTab('Semua');
+    await expect(this.page.locator(this.no_order_information_section)).toBeVisible();
+    await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
+    // Verify no order info on New Order tab
+    await this.selectSpesificTab('Order Baru');
+    await expect(this.page.locator(this.no_order_information_section)).toBeVisible();
+    await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
+    // Verify no order info on Sent tab
+    await this.selectSpesificTab('Dikirim');
+    await expect(this.page.locator(this.no_order_information_section)).toBeVisible();
+    await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
+    // Verify no order info on Sent tab
+    await this.selectSpesificTab('Selesai');
+    await expect(this.page.locator(this.no_order_information_section)).toBeVisible();
+    await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
+    // Verify no order info on Cancelled tab
+    await this.selectSpesificTab('Batal');
+    await expect(this.page.locator(this.no_order_information_section)).toBeVisible();
+    await expect(this.page.locator(this.no_order_information_text)).toBeVisible();
+}
+
 async verifyOrderListOnlyDisplaySpesificMarketplace(marketplace_name) {
     let total_list = await this.page.locator(this.order_list_marketplace_name).count();
     if (total_list != 0) {
