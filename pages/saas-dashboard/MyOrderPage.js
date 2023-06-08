@@ -837,8 +837,18 @@ async validateResellerCancelOptionPopup() {
 }
 
 async verifyMaximumLengthCancelReason() {
-    // Validate candel button is visible
+    const reason_cancel = 'Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel Cancel reason'
+    const expected_reason_cancel = 'Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel Cancel reas'
+
+    // Validate cancel button is visible and click cancel button
     await expect(this.page.locator(this.cancel_button)).toBeVisible();
+    await this.page.click(this.cancel_button);
+    // Choose all product
+    await this.page.click(this.popup_cancel_all_checkbox);
+    // Input 202 character on cancel reason field
+    await this.page.fill(this.popup_cancel_request_reason_cancel_field, reason_cancel)
+    // Assert only can input 200 character
+    await expect(this.page.locator(this.popup_cancel_request_reason_cancel_field)).toHaveValue(expected_reason_cancel);
 }
 
 async validateEnableToCancelOrderDueToEmptyStock() {
@@ -1450,7 +1460,7 @@ async validateGroupingStatusInDropdownList() {
     await this.page.click(this.my_order_popup_filter_status_field);
     await expect(this.page.locator(this.my_order_popup_filter_status_created).nth(1)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_payment)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_paid).nth(1)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_paid)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_waiting_awb_number)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_rejected_awb_input)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_shipment)).toBeVisible();
