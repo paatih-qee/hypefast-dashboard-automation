@@ -254,7 +254,7 @@ test('Verified User upload product stock cancelled and User upload product stock
     await managementInventoryStockMapping.stockMappingClickOtherMenu(product1);
 });
 
-test('//Defect SAAS-3611 - Verified User upload stock mapping using stock more than melaka value using single update ( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('[Defect SAAS-3611] - Verified User upload stock mapping using stock more than melaka value using single update ( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const stock ={ offline:'100', tokopedia:'100', shopee:'100', melaka:'' }
@@ -411,7 +411,7 @@ test('Verified User Melaka market update specific stock for specific product( ta
     const account = {email:process.env[env+'_SAAS_VENDOR_TIGA_EMAIL'], password:process.env[env+'_SAAS_VENDOR_TIGA_PASSWORD']}
     const product1 = { product_name:'auto kaos 1505003', product_sku:'ak-150503-s', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const stock ={ offline:'2', melaka_market:'2', melaka:''}
-    
+
 
     // saas-194
     // Go to login page from landing page
@@ -439,7 +439,7 @@ test('Verified User Melaka market update specific stock for specific product wit
     const product1_variant1 ={ variant_name:'', variant_sku:'', melaka_stock:'', melaka_market:'', offline_stock:''}
     const product1_variant2 ={ variant_name:'', variant_sku:'', melaka_stock:'', melaka_market:'', offline_stock:''}
     const stock ={ offline:'2', melaka_market:'2', melaka:''}
-    
+
 
     // saas-194
     // Go to login page from landing page

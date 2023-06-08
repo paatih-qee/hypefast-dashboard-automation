@@ -23,11 +23,12 @@ constructor(page) {
 }
 
 async successUpdateEmail(account_data) {
-    // Assert url
-    await expect(this.page).toHaveURL(/.*\/account\/profile\/change-email/);
     // Assert header
+    await this.page.waitForSelector(this.header_ubah_email_text,{timeout:10000});
     await expect(this.page.locator(this.header_ubah_email_text)).toHaveText('Ubah Email');
     await expect(this.page.locator(this.header_masukkan_email_baru_text)).toHaveText('Masukkan Email Baru');
+    // Assert url
+    await expect(this.page).toHaveURL(/.*\/account\/profile\/change-email/);
     // Input new email
     await this.page.fill(this.email_baru_field, await account_data.email);
     await this.page.click(this.ubah_email_button);
@@ -40,11 +41,12 @@ async successUpdateEmail(account_data) {
 }
 
 async successUpdateEmailWithInputPassword(account_data, new_user1) {
-    // Assert url
-    await expect(this.page).toHaveURL(/.*\/account\/profile\/change-email/);
     // Assert header
+    await this.page.waitForSelector(this.header_ubah_email_text,{timeout:10000});
     await expect(this.page.locator(this.header_ubah_email_text)).toHaveText('Ubah Email');
     await expect(this.page.locator(this.header_masukkan_email_baru_text)).toHaveText('Masukkan Email Baru');
+    // Assert url
+    await expect(this.page).toHaveURL(/.*\/account\/profile\/change-email/);
     // Wait session login expired
     await this.page.waitForTimeout(23000);
     // Input new email

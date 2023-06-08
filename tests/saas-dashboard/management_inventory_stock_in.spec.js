@@ -59,7 +59,7 @@ test('Verified user fill stock in form for pembelian only for Tokopedia and comp
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input as tokopedia 
+    // input as tokopedia
     await managementInventoryStockInPage.stockInChannelTokopedia(product1, product2);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
@@ -80,7 +80,7 @@ test('Verified user fill stock in form for pembelian only for Shopee and complet
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input as shopee 
+    // input as shopee
     await managementInventoryStockInPage.stockInChannelShopee(product1,product2);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
@@ -101,12 +101,12 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input as tiktok 
+    // input as tiktok
     await managementInventoryStockInPage.stockInChannelTiktok(product1,product2);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('// Defect SAAS-5767 - Verified user fill stock in form for pembelian only for All channel and complete the stock in( tags: @melaka-product-list @basic-stock-smoke-serial @melaka-regression-basic-stock-serial )', async ({page})=>
+test('[Defect SAAS-5767] Verified user fill stock in form for pembelian only for All channel and complete the stock in( tags: @melaka-product-list @basic-stock-smoke-serial @melaka-regression-basic-stock-serial )', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -122,7 +122,7 @@ test('// Defect SAAS-5767 - Verified user fill stock in form for pembelian only 
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input as all active channel 
+    // input as all active channel
     await managementInventoryStockInPage.stockInChannelAllChannel(product1,product2);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
@@ -134,7 +134,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant3 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'20000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant4 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'15000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    
+
     // saas-193 saas-2292
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -146,7 +146,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input for tokopedia product with variant 
+    // input for tokopedia product with variant
     await managementInventoryStockInPage.stockInProductWithVariantTokopedia(product, product_variant1, product_variant2, product_variant3, product_variant4);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
@@ -170,7 +170,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input for shopee product with variant 
+    // input for shopee product with variant
     await managementInventoryStockInPage.stockInProductWithVariantShopee(product, product_variant1, product_variant2, product_variant3, product_variant4)
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
@@ -192,7 +192,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input for tiktok product with variant 
+    // input for tiktok product with variant
     await managementInventoryStockInPage.stockInProductWithVariantTiktok(...product)
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
@@ -216,7 +216,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input for all active channel product with variant 
+    // input for all active channel product with variant
     await managementInventoryStockInPage.stockInProductWithVariantAllChannel(product, product_variant1, product_variant2, product_variant3, product_variant4);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
@@ -225,7 +225,7 @@ test('Verified User select product for Pembelian ( tags: @melaka-product-list @m
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    
+
     // saas-2289
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -243,13 +243,13 @@ test('Verified User select product for Pembelian ( tags: @melaka-product-list @m
     await managementInventoryStockInPage.selectAndAddProductFromPopup(product1);
     // validate product added
     await managementInventoryStockInPage.validateProductAddedToProductList(product1);
-});    
+});
 
 test('Verified User select product again for Pembelian and verified on product list( tags: @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    
+
     // saas-2289
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -279,7 +279,7 @@ test('Verified User search product on product list modal success and search fail
 {
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    
+
     // saas-2289
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -302,7 +302,7 @@ test('Verified User remove product through product list modal( tags: @melaka-pro
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const new_product = {product_name:'Auto multi ended 03', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
-    
+
     // saas-2289
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -327,7 +327,7 @@ test('Verified User remove variant from product through product list modal( tags
     const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant3 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant4 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    
+
     // saas-2289
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -352,7 +352,7 @@ test('Verified User only add 1 variant from product with variant in stockin form
     const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant3 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant4 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    
+
     // saas-2289
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -523,7 +523,7 @@ test('Verified User click pilih semua and reset button( tags: @melaka-product-li
     await managementInventoryStockInPage.selectAndAddProductFromPopup(product1, product2);
     // validate bulk update and reset checklist
     await managementInventoryStockInPage.validateBulkUpdateAndReset();
-    
+
 });
 
 test('Verified User bulk remove product for Pembelian( tags: @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
@@ -598,7 +598,7 @@ test('Verified User bulk edit product stock for Pembelian( tags:  @melaka-produc
     await managementInventoryStockInPage.validateProductStockBulkUpdate(product1, product2);
 });
 
-test('// Defect SAAS-5767 Verified user fill stock in form for pembelian only for Melaka market and complete the stock in( tags: @reseller-platform-r1 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('[Defect SAAS-5767] Verified user fill stock in form for pembelian only for Melaka market and complete the stock in( tags: @reseller-platform-r1 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const product1 = {product_name:'auto melaka market 080501', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -615,7 +615,7 @@ test('// Defect SAAS-5767 Verified user fill stock in form for pembelian only fo
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input as melaka market 
+    // input as melaka market
     await managementInventoryStockInPage.stockInChannelMelakaMarket(product1, product2);
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
     await managementInventoryStockMovementPage.stockMovementMMAccessStockInPembelian(product1, product2);
@@ -631,7 +631,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant3 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'20000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant4 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'15000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
-    
+
     // saas-193 saas-2292
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -643,7 +643,7 @@ test('Verified user fill stock in form for pembelian using product with variant 
     await homePage.goToProductListSubmenu();
     // access to pemetaan stock page
     await managementInventoryProductListPage.accessNewStockMovementStockIn();
-    // input for melaka market product with variant 
+    // input for melaka market product with variant
     await managementInventoryStockInPage.stockInProductWithVariantMelakaMarket(product, product_variant1, product_variant2, product_variant3, product_variant4);
     await managementInventoryStockMovementPage.stockMovementMMAccessStockInPembelianVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
     await managementInventoryStockMovementPage.stockMovementClickLihatDetail();

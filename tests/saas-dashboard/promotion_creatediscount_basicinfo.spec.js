@@ -227,7 +227,7 @@ test('Discount - verify basic info progress bar after complete input basic info(
     await discountAddProductPage.addProductBasicInfoProgressBar();
 });
 
-test('Discount - verify basic info validate save as draft with empty period //BUG SAAS-2195 (tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
+test('[BUG SAAS-2195] Discount - verify basic info validate save as draft with empty period (tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'-', promotion_end_time:'-', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
