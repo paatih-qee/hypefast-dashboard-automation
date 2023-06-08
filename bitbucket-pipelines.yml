@@ -267,7 +267,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-discount-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-discount-serial --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -702,6 +702,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-management-inventory-sku-single-worker
+      name: 'E2E Test Melaka Dashboard - Smoke Test Management Inventory SKU Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @management-inventory-sku-smoke-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
       name: 'Mobile E2E Test Melaka Dashboard - Smoke Test Selling Ideas Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -1075,6 +1086,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-management-inventory-sku-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker

@@ -102,7 +102,7 @@ test('Verified user validate add product and click cancel // Defect SAAS-4449 (t
     await managementInventoryAddMelakaProductPage.validateAddProductClickCancel(add_product);
 });
 
-test('Verified user add product only to melaka channel (tags:@sku-done @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified user add product only to melaka channel (tags:@sku-done @melaka-product-list @melaka-regression-basic-stock-serial @management-inventory-sku-smoke-serial)', async ({page})=>
 {
     const add_product = {name:'valid testing product', description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
 

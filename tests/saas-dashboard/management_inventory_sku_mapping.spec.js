@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventorySkuMappingPage = saasDashboard.getManagementInventorySkuMappingPage();
 });
 
-test('Verified user access to SKU mapping page (tags: @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified user access to SKU mapping page (tags: @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @management-inventory-sku-smoke-serial)', async ({page})=>
 {
     const product = {name:'251001 shopee product', product_sku:'SPT2501', }
 
@@ -40,7 +40,7 @@ test('Verified user access to SKU mapping page (tags: @done-sku2 @melaka-product
     await managementInventorySkuMappingPage.validateShowProductPerPage();
 });
 
-test('Verified user validate sku mapping page using product exist in all channel(tags:@done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified user validate sku mapping page using product exist in all channel(tags:@done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @management-inventory-sku-smoke-serial)', async ({page})=>
 {
     const product = {name:'Auto basic stock 05', product_sku:'0103abs05', }
 
@@ -61,7 +61,7 @@ test('Verified user validate sku mapping page using product exist in all channel
     // await managementInventorySkuMappingPage.accessEditMelakaProduct(product);
 });
 
-test('Verified user validate sku mapping page using product only in melaka and offline channel(tags:@done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified user validate sku mapping page using product only in melaka and offline channel(tags:@done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @management-inventory-sku-smoke-serial)', async ({page})=>
 {
     const product = {name:'testa nama valid', product_sku:'TES-Z-01940', }
 
@@ -83,7 +83,7 @@ test('Verified user validate sku mapping page using product only in melaka and o
     // await managementInventorySkuMappingPage.validateAddShopee(product);  // not implemented yet waiting story upload to channel
 });
 
-test('Verified user validate sku mapping page using product only in tokopedia(tags: @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified user validate sku mapping page using product only in tokopedia(tags: @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @management-inventory-sku-smoke-serial)', async ({page})=>
 {
     const product = {name:'Auto tokped ended 01', product_sku:'ATE01', }
 
@@ -105,7 +105,7 @@ test('Verified user validate sku mapping page using product only in tokopedia(ta
     await managementInventorySkuMappingPage.validateDeleteTokopedia(product);
 });
 
-test('Verified user validate sku mapping page using product only in shopee - validate action edit(tags:@done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified user validate sku mapping page using product only in shopee - validate action edit(tags:@done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @management-inventory-sku-smoke-serial)', async ({page})=>
 {
     const product = {name:'251001 shopee product', product_sku:'SPT2501', }
 
@@ -126,7 +126,7 @@ test('Verified user validate sku mapping page using product only in shopee - val
     await managementInventorySkuMappingPage.validateEditShopee(product);
 });
 
-test('Verified user validate sku mapping page using product only in shopee - validate action delete(tags:@sku-flacky @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified user validate sku mapping page using product only in shopee - validate action delete(tags:@sku-flacky @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @management-inventory-sku-smoke-serial)', async ({page})=>
 {
     const product = {name:'251001 shopee product', product_sku:'SPT2501', }
 
