@@ -116,6 +116,7 @@ async validateNgideJualanTitle(newTab = 'No New Tab') {
 async validateShowingTopicPopup(newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     await this.page.waitForSelector(this.selling_idea_topic_popup_title);
+    await expect(this.page).toHaveURL(/.*\/selling-ideas/);
     await expect(this.page.locator(this.selling_idea_topic_popup_title)).toHaveText('Pilih Topik Buat Jualan Kamu!');
 
     var topic_lists = await topics.topicIndex();

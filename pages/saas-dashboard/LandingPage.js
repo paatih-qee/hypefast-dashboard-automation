@@ -49,7 +49,8 @@ constructor(page) {
     this.privasi_dan_keamanan_data_title = '.prose';
     this.syarat_dan_ketentuan_txt_title = '.prose';
     this.melaka_help_center_title_page = '//div[@spellcheck= "true" and (text()= "Melaka Help Center")]';
-    this.kembali_ke_dashboard_button = 'text="Ke Dashboard"';
+    this.kembali_ke_dashboard_button = 'text="Kembali Ke Dashboard"';
+    this.kembali_ke_dashboard_mobile_button = 'text="Ke Dashboard"';
     this.melaka_market_txt_link = '[data-testid="landing-footer__text-link__reseller-platform"]';
     this.solusi_section_txt = 'text="Solusi"';
     this.schedule_demo_button = '[data-testid="landing__button__schedule-demo"]';
@@ -62,10 +63,18 @@ async goToLandingpage() {
 }
 
 async goToDashboardPage() {
-    await this.checkMobileView();
-    await this.page.waitForSelector(this.kembali_ke_dashboard_button);
-    await this.page.click(this.kembali_ke_dashboard_button);
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(1000);
+    const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
+    if (mobileview) {
+        await this.page.click(this.hamburger_menu);
+        await this.page.waitForSelector(this.kembali_ke_dashboard_mobile_button);
+        await this.page.click(this.kembali_ke_dashboard_mobile_button);
+        await this.page.waitForTimeout(2000);
+    } else {
+        await this.page.waitForSelector(this.kembali_ke_dashboard_button);
+        await this.page.click(this.kembali_ke_dashboard_button);
+        await this.page.waitForTimeout(2000);
+    }
 }
 
 async verifyOnTheLandingPage() {
@@ -264,7 +273,7 @@ async goToSellingIdeasPageFromBanner() {
     await expect(this.page.locator(this.search_selling_idea_banner_image).nth(1)).toBeVisible();
     await expect(this.page.locator(this.search_selling_idea_banner_btn).nth(1)).toBeEnabled();
     await this.page.click(this.search_selling_idea_banner_btn + ">> nth=1");
-    await expect(this.page).toHaveURL(/.*\/selling-ideas/);
+    await this.page.waitForTimeout(1000);
 }
 
 async goToMelakaMarket() {
