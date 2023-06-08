@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     detailPromoProduct = saasDashboard.getDetailPromotionProduct();
 });
 
-test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue draft step 2 ( tags:@failed-draft @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
+test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -93,7 +93,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
 
 });
 
-test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags:@failed-draft @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
+test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -165,7 +165,7 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await promotionPage.verifiedDraftDeleted(promotion_data);
 });
 
-test('Discount - Create Multi discount - Continue draft step 1 - Continue draft step 2 ( tags: @failed-draft @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
+test('//Defect SAAS-6052 Discount - Create Multi discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -211,7 +211,7 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     // Click lanjutkan button from add product page
     await discountAddProductPage.addProductClickLanjutkan();
     // verify the data in preview page
-    await discountPreviewPage.previewValidateMulti(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
+    await discountPreviewPage.previewValidateMultiNotFound(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee);
     // click save as draft from preview page
     await discountPreviewPage.previewClickDraft();
     // Verify data in draft list

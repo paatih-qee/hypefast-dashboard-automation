@@ -242,10 +242,10 @@ test('Discount - Create tokped & shopee discount with discount nominal single se
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1_tokped = {product_name:'Multi product 251001',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product1_shopee = {product_name:'Multi product 251001',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_tokped = {product_name:'auto poster mobil 862301',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'auto poster mobil 862301',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'auto poster mobil 862302',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'auto poster mobil 862302',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     test.slow();
     // access to login page from landing page
@@ -287,7 +287,7 @@ test('Discount - Create tokped & shopee discount with discount nominal single se
     await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     await promotionPage.verifyMultiplePromotionData(promotion_data);
-    await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
+    // await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
 });
 
 test('Discount - Create tokopedia discount - add and remove product ( tags:@test-tokped @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-serial)', async ({page})=>
@@ -377,12 +377,12 @@ test('Discount - Create tokped & shopee discount - add and remove product ( tags
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1_tokped = {product_name:'Multi product 251001',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product1_shopee = {product_name:'Multi product 251001',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product3_tokped = {product_name:'Multi product 251003',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product3_shopee = {product_name:'Multi product 251003',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_tokped = {product_name:'auto termos 862301',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'auto termos 862301',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'auto termos 862302',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'auto termos 862302',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product3_tokped = {product_name:'auto termos 862303',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product3_shopee = {product_name:'auto termos 862303',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     test.slow();
@@ -427,7 +427,7 @@ test('Discount - Create tokped & shopee discount - add and remove product ( tags
     // Back to promotion list
     await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.verifyMultiplePromotionData(promotion_data);
-    await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
+    // await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
 });
 
 test('Discount - Create tokopedia discount with discount nominal & no limit stock ( tags:@test-tokped @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
@@ -875,10 +875,10 @@ test('Discount - Create tokped & shopee discount setting with bulk then change t
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1_tokped = {product_name:'Multi product 251001',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product1_shopee = {product_name:'Multi product 251001',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_tokped = {product_name:'auto mangkok 862301',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'auto mangkok 862301',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'auto mangkok 862302',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'auto mangkok 862302',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     test.slow();
     // access to login page from landing page
@@ -922,17 +922,17 @@ test('Discount - Create tokped & shopee discount setting with bulk then change t
     // Back to promotion list
     await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.verifyMultiplePromotionData(promotion_data);
-    await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
+    // await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
 });
 
 test('Discount - Create tokped & shopee single setting, then change with bulk setting ( tags: @flacky-discount @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}
-    const product1_tokped = {product_name:'Multi product 251001',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product1_shopee = {product_name:'Multi product 251001',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_tokped = {product_name:'auto kaos 862301',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'auto kaos 862301',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'auto kaos 862302',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'auto kaos 862302',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     test.slow();
     // access to login page from landing page
@@ -976,7 +976,7 @@ test('Discount - Create tokped & shopee single setting, then change with bulk se
     // Back to promotion list
     await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.verifyMultiplePromotionData(promotion_data);
-    await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
+    // await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
 });
 
 test('Discount - Create tokopedia discount - failed and validate email ( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>

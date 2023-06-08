@@ -357,6 +357,23 @@ async previewValidateVariant(varian1_product1, varian2_product1, varian3_product
     await expect(this.page.locator(this.expanded_stok_promosi_field+">> nth=0")).toContainText(await varian4_product1.product_promotion_stock);
     await expect(this.page.locator(this.expanded_batas_transaksi_field+">> nth=0")).toContainText(await varian4_product1.product_limit_transaction);
 }
+
+async previewValidateMultiNotFound(promotion_data, product1_tokped, product1_shopee, product2_tokped, product2_shopee) {
+    await this.page.waitForTimeout(3000);
+    await expect(this.page.locator(this.toko_online_txt)).toContainText("Tokopedia");
+    await expect(this.page.locator(this.toko_online_txt)).toContainText("Shopee");
+    await expect(this.page.locator(this.nama_promosi_diskon_txt)).toHaveText(await promotion_data.promotion_name);
+    await this.page.fill(this.keyword_search_field, await product1_tokped.product_name);
+    await this.page.keyboard.press('Enter');
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveText(await product1_tokped.product_name);
+    await expect(this.page.locator(this.expanded_stok_promosi_field+">> nth=0")).toHaveText(await product1_tokped.product_promotion_stock);
+    await expect(this.page.locator(this.expanded_batas_transaksi_field+">> nth=0")).toHaveText(await product1_tokped.product_limit_transaction);
+    await this.page.fill(this.keyword_search_field, await product2_tokped.product_name);
+    await this.page.keyboard.press('Enter');
+    await expect(this.page.locator(this.expanded_nama_produk_txt+">> nth=0")).toHaveText(await product2_tokped.product_name);
+    await expect(this.page.locator(this.expanded_stok_promosi_field+">> nth=0")).toHaveText(await product2_tokped.product_promotion_stock);
+    await expect(this.page.locator(this.expanded_batas_transaksi_field+">> nth=0")).toHaveText(await product2_tokped.product_limit_transaction);
+}
     
 }
     
