@@ -31,6 +31,7 @@ constructor(page) {
     //  marketplace connection list
     this.marketplace_connection_list_toko_online = '[data-testid="marketplace-connection-list__text__marketplace"]:visible';
     this.marketplace_connection_list_toko_name = '[data-testid="marketplace-connection-list__text__marketplace-name"]:visible';
+    this.marketplace_connection_list_toko_name_first_index = '(//*[@data-testid="marketplace-connection-list__text__marketplace-name"])[1]'
     this.marketplace_connection_list_url_slug = '[data-testid="marketplace-connection-list__text__shop-url-slug"]:visible';
     this.marketplace_connection_list_copy_icon = '/ancestor::*[contains(@data-testid,"marketplace-connection-list")]/following-sibling::*[contains(@data-testid,"copy")]/descendant::button'
     this.marketplace_connection_list_status = '[data-testid="marketplace-connection-list__text__state"]:visible';
@@ -139,7 +140,7 @@ async verifyMarketplaceConnectOrNot(state, marketplace_name){
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionPage();
     // count total marketplaces in list
-    const has_data = await this.page.locator(this.marketplace_connection_list_toko_name).isVisible({strict:true});
+    const has_data = await this.page.locator(this.marketplace_connection_list_toko_name_first_index).isVisible();
     if (has_data === true){
         const total_list = await this.page.locator(this.marketplace_connection_list_toko_name).count();
         // verify marketplace connection list title

@@ -319,7 +319,7 @@ async goToHomepage() {
 
 async verifyDefaultIkhtisarMainDashboard() {
     // Assert title ikhtisar section
-    await expect(this.page.locator(this.ikhtisar_section_title)).toHaveText('Ikhtisar');
+    await expect(this.page.locator(this.ikhtisar_section_title)).toHaveText('Ikhtisar', {timeout: 5000});
     // Assert subtitle ikhtisar section
     await expect(this.page.locator(this.ikhtisar_section_subtitle)).toHaveText('Kamu dapat memilih maks. 6 metrik untuk ditampilkan dalam ikhtisar.');
     // Assert first section default

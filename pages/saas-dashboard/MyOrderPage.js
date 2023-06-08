@@ -1134,7 +1134,7 @@ async validateDeliveryProvider(delivery) {
     if (delivery.provider.toLowerCase() === '-') {
         await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_label + " ~ div span")).toHaveText(delivery.provider);
     } else {
-        await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_name + ":nth-child(1)")).toHaveText(delivery.provider);
+        await expect(this.page.locator(this.my_order_detail_popup_delivery_provider_name + ":visible")).toHaveText(delivery.provider);
     }
 }
 

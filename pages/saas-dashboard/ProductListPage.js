@@ -597,7 +597,7 @@ async viewDetailSingleProductwithVariant(product, ...variants){
 }
 async viewDetailSingleProductwithNoVariant(product){
     // click view details
-    await this.page.click(this.single_product_see_detail_button);
+    await this.page.click(this.single_product_see_detail_button, {timeout:5000});
     await this.page.waitForTimeout(3000);
     await this.verifyDetailProductInfo(product);
     let index = (product.wholesale_price.length === 0) ? 1:0;

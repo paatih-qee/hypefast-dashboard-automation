@@ -54,6 +54,7 @@ test('Access marketplace connection from campaign when user have 1 marketplace c
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.clickCreateNewPromotionButton();
     await promotionPage.verifyPopupNoAddMarketplaceConnection();
 });

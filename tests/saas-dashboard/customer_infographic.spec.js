@@ -132,7 +132,8 @@ test('Customer Infographic - User have no marketplace connection can access to m
     await mpConnectionPage.verifyNoMarketplaceConnected()
 });
 
-test('Customer Infographic - Verify customer infographic with user that only connected to expired Tiktok and have order data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
+// Data customer demographic is not showing up due to more than 90 days, mark as skip
+test.skip('Customer Infographic - Verify customer infographic with user that only connected to expired Tiktok and have order data ( tags: @melaka-demographics )', async ({page})=>
 {
     // Test data
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
