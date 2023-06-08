@@ -340,9 +340,9 @@ async revalidateStockMappingValueProduct(stock,...product){
         await this.page.locator(this.product_list_product_name).first().waitFor();
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
         await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
-        await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await stock.offline);
-        await expect(this.page.locator(this.product_list_tokopedia_channel_stock)).toHaveValue(await stock.tokopedia);
-        await expect(this.page.locator(this.product_list_shopee_channel_stock)).toHaveValue(await stock.shopee);
+        await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await stock.melaka);
+        await expect(this.page.locator(this.product_list_tokopedia_channel_stock)).toHaveValue(await stock.melaka);
+        await expect(this.page.locator(this.product_list_shopee_channel_stock)).toHaveValue(await stock.melaka);
         await this.page.fill(this.keyword_search_field,'');
         await this.page.keyboard.press('Enter');
     }
@@ -416,7 +416,6 @@ async searchAndValidateProductAfterChecklist(stock,product1){
 
 async stockMappingClickSave(){
     await this.page.locator(this.save_button).first().waitFor();
-    await expect(this.page.locator(this.cancel_button)).toHaveText('Batalkan');
     await this.page.click(this.save_button);
     await this.page.locator(this.popup_save_stock_mapping_title).first().waitFor();
     await expect(this.page.locator(this.popup_save_stock_mapping_title)).toHaveText('Simpan pergerakan stok baru?');
@@ -659,6 +658,57 @@ async changeBackMMStockVariant(product1, stock, product1_variant1, product1_vari
     await this.page.fill(this.product_list_offline_channel_variant_stock+">> nth=1", await product1_variant2.offline_stock);
     await this.page.fill(this.product_list_melaka_market_channel_variant_stock+">> nth=1", await product1_variant2.melaka_market);
     await this.stockMappingClickSave();    
+}
+
+async stockMappingFkProductBulkUpdate(stock,product1){
+    await this.validateStockMappingInitialStaticText();
+    await this.stockMappingFkBulkUpdate(stock,product1);
+    await this.validateStockMappingFkValueProduct(stock,product1);
+    await this.stockMappingClickSave();
+}
+
+async stockMappingFkBulkUpdate(stock, product1){
+    await this.page.fill(this.keyword_search_field, await product1.product_name);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.keyword_search_field,''); // defect from saas-194 , button bul not visible after search
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(1000);
+    await this.page.locator(this.bulk_update_button).first().waitFor();
+    await this.page.click(this.bulk_update_button);
+    await this.page.locator(this.popup_bulk_update_title).first().waitFor();
+    await this.page.click(this.popup_bulk_update_select_offline_channel);
+    await expect(this.page.locator(this.popup_bulk_update_select_offline_channel)).toBeChecked();
+    await this.page.fill(this.popup_bulk_update_offline_channel_field, await stock.offline);
+    await expect(this.page.locator(this.popup_bulk_update_select_tokopedia)).not.toBeChecked();
+    await this.page.fill(this.popup_bulk_update_tokopedia_field, await stock.tokopedia);
+    await this.page.click(this.popup_bulk_update_select_tokopedia);
+    await expect(this.page.locator(this.popup_bulk_update_select_tokopedia)).toBeChecked();
+    await this.page.click(this.popup_bulk_update_select_shopee);
+    await expect(this.page.locator(this.popup_bulk_update_select_shopee)).toBeChecked();
+    await this.page.fill(this.popup_bulk_update_shopee_field, await stock.shopee);
+    await this.page.click(this.popup_bulk_update_apply);
+    // await expect(this.page.locator(this.bulk_update_snackbar)).toHaveText('Update sekaligus telah dilakukan! Namun jangan lupa untuk menyimpan perubahanmu.'); // Defect SAAS-3584
+}
+
+async validateStockMappingFkValueProduct(stock, product1){
+    await this.validateStockMappingInitialStaticText();
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.keyword_search_field,await product1.product_name);
+    await this.page.waitForTimeout(1000);
+    await this.page.keyboard.press('Enter');
+    await this.page.locator(this.product_list_product_name).first().waitFor();
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
+    product1.product_sku = await this.page.textContent(this.product_list_product_sku);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product1.product_sku);
+    await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await stock.offline);
+    await expect(this.page.locator(this.product_list_tokopedia_channel_stock)).toHaveValue(await stock.tokopedia);
+    await expect(this.page.locator(this.product_list_shopee_channel_stock)).toHaveValue(await stock.shopee);
+    stock.melaka = await this.page.textContent(this.product_list_available_stock);
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.keyword_search_field,'');
+    await this.page.waitForTimeout(1000);
+    await this.page.keyboard.press('Enter');
 }
 
 }

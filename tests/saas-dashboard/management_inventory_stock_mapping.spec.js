@@ -79,7 +79,7 @@ test('Verified User click stock mapping on channel allocation and validate back 
     // await managementInventoryChannelAndStockAllocationPage.validateChannelAndAllocationStaticPage();
 });
 
-test('Verified User upload product stock to all channels use update sekaligus // defect saas-5110( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User upload product stock to all channels use update sekaligus( tags:@test-run @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const stock ={ offline:'2', tokopedia:'2', shopee:'2', melaka:'' }
@@ -100,7 +100,7 @@ test('Verified User upload product stock to all channels use update sekaligus //
     // click stock mapping button
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationClickSeeStockMapping();
     // user bulk update all product
-    await managementInventoryStockMapping.stockMappingProductBulkUpdate(stock, product1);
+    await managementInventoryStockMapping.stockMappingFkProductBulkUpdate(stock, product1);
     await homePage.goToProductListSubmenu();
     // Access to channel allocation page
     await managementInventoryProductListPage.productListClickChannelAndStock();
@@ -110,7 +110,7 @@ test('Verified User upload product stock to all channels use update sekaligus //
     await managementInventoryStockMapping.stockMappingChangeback(stock, product1);
 });
 
-test('Verified User upload variant stock to all channels use update sekaligus // defect saas-5110 ( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User upload variant stock to all channels use update sekaligus( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock variant 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variants:[]}
     const stock = { offline:'2', tokopedia:'2', shopee:'2'}
@@ -254,7 +254,7 @@ test('Verified User upload product stock cancelled and User upload product stock
     await managementInventoryStockMapping.stockMappingClickOtherMenu(product1);
 });
 
-test('Verified User upload stock mapping using stock more than melaka value using single update // defect saas-3611 ( tags:  @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('//Defect SAAS-3611 - Verified User upload stock mapping using stock more than melaka value using single update ( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const stock ={ offline:'100', tokopedia:'100', shopee:'100', melaka:'' }

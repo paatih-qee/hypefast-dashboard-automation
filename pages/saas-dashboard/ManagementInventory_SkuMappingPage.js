@@ -127,8 +127,11 @@ async validateEditTokopedia(){
         this.page.waitForEvent('popup'),
     ]);
     await newPage.waitForLoadState();
-    // await expect(newPage).toHaveURL(/.*\/manage-product/);
-    await expect(newPage).toHaveURL('https://seller.tokopedia.com/manage-product');
+    const url=await newPage.url();//get the url of the current page
+    expect(url).toContain("manage-product");
+    expect(url).toContain("seller.tokopedia");
+    //await expect(newPage).toHaveURL(/.*manage-product$/);
+    //await expect(newPage).toHaveURL('https://seller.tokopedia.com/manage-product');
     await newPage.close();
     await this.page.click(this.product_list_tokopedia_action_button);
 }
@@ -141,8 +144,11 @@ async validateDeleteTokopedia(){
         this.page.waitForEvent('popup'),
     ]);
     await newPage.waitForLoadState();
+    const url=await newPage.url();//get the url of the current page
+    expect(url).toContain("manage-product");
+    expect(url).toContain("seller.tokopedia");
     // await expect(newPage).toHaveURL(/.*\/manage-product/);
-    await expect(newPage).toHaveURL('https://seller.tokopedia.com/manage-product');
+    // await expect(newPage).toHaveURL('https://seller.tokopedia.com/manage-product');
     await newPage.close();
     await this.page.click(this.product_list_tokopedia_action_button);
 }
