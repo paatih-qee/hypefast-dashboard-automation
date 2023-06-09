@@ -33,6 +33,7 @@ constructor(page) {
     this.journal_indicator_hamburger= '[data-testid="journal__icon__indicator-hamburger"]:visible';
     this.price_monitoring_menu = '[data-testid="home__menu__price__monitoring"]:visible'
     this.promotion_whatsapp_menu = '[data-testid="home__menu__promotion-whatsapp"]:visible'
+    this.melaka_catalog_promotion_menu = '[data-testid="home__menu__promotion-catalog"]:visible';
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -203,6 +204,11 @@ async clickKoneksiTokoOnlineMenu() {
     await this.checkMobileView();
     await this.page.waitForSelector(this.koneksi_toko_online_menu);
     await this.page.click(this.koneksi_toko_online_menu);
+}
+
+async goToMelakaCatalogPromotionMenu() {
+    // Click melaka catalog promotion sub menu
+    await this.page.click(this.melaka_catalog_promotion_menu);
 }
 
 async clickGoToLandingPage() {

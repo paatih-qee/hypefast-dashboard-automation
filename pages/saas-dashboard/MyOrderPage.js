@@ -1647,10 +1647,8 @@ async validateOnlineShopeFilterInTheOrderList(marketplace) {
     // Get total order on the order list
     await this.page.locator(this.my_order_detail_order_button).first().waitFor();
     let totalOrder = await this.page.locator(this.my_order_detail_order_button).count();
-    console.log(totalOrder)
     // Open detail order
     for (let i = 0; i < totalOrder; i++)  {
-        console.log(i)
         await this.page.locator(this.my_order_detail_order_button).nth(i).click();
         // Assert marketplace name on the detail order
         await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText(marketplace);
