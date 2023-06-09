@@ -89,7 +89,7 @@ test('Add marketplace connection when user only have Shopee connection ( tags: @
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Shopee');
 });
 
-test('Add marketplace connection when user only have TikTok Shop connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Bug SAAS-6101 - Add marketplace connection when user only have TikTok Shop connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
 

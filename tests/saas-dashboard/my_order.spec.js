@@ -977,7 +977,7 @@ test('Validate reseller on paid without voucher and without buyer note then try 
     await myOrderPage.validateDataOrderDetailReseller(reseller_order_id, marketplace_data, delivery, price, variant1);
 });
 
-test('Validate reseller set up shipping ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel @melaka-regression-serial )', async ({page})=>
+test('Defect SAAS-6095 - Validate reseller set up shipping ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
     const reseller_order_id = '4968180351160';
@@ -987,8 +987,7 @@ test('Validate reseller set up shipping ( tags: @melaka-my-order @smoke-test-mel
     const delivery = {provider:'-', fee: 'Rp 10.000'};
     const price = {paid:'Rp 11.800', order:'Rp 1.800'};
     const awb_number = '1234567890';
-    const tracking_link = 'https://cekresi.jne.co.id/1234567890';
-    const courier = 'jne';
+    const courier = 'anteraja';
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -1003,8 +1002,7 @@ test('Validate reseller set up shipping ( tags: @melaka-my-order @smoke-test-mel
     await myOrderPage.verifyProductName(marketplace_data, product1);
     await myOrderPage.verifyProductVariantData(variant1);
     // Validate set delivery for reseller
-    await myOrderPage.validateSetDeliveryPopupReseller(awb_number, tracking_link);
-    // await myOrderPage.validateSetDeliveryPopupReseller(awb_number, courier); story in progress
+    await myOrderPage.validateSetDeliveryPopupReseller(awb_number, courier);
     // Validate back to order list again
     await myOrderPage.verifyProductName(marketplace_data, product1);
     await myOrderPage.verifyProductVariantData(variant1);

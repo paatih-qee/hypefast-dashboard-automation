@@ -129,12 +129,16 @@ constructor(page) {
     this.popup_tokopedia_dropoff_title = '[data-testid="my-order-popup__text__tokopedia-dropoff-title"]';
     this.popup_awb_field = '[data-testid="my-order-popup__field__awb"]';
     this.popup_dropoff_awb_field = '[data-testid="my-order-popup__field__dropoff-awb"]';
-    this.popup_dropoff_url_field = '[data-testid="my-order-popup__field__url-tracking"]';
     this.popup_dropoff_url_dropdown = '[data-testid="my-order-popup__dropdown__url-tracking"]';
     this.popup_dropoff_url_jne_dropdown = '[data-testid="my-order-popup__dropdown__jne-url-tracking"]';
     this.popup_dropoff_url_sicepat_dropdown = '[data-testid="my-order-popup__dropdown__sicepat-url-tracking"]';
     this.popup_dropoff_url_anteraja_dropdown = '[data-testid="my-order-popup__dropdown__anteraja-url-tracking"]';
     this.popup_dropoff_url_paxel_dropdown = '[data-testid="my-order-popup__dropdown__paxel-url-tracking"]';
+    this.popup_dropoff_url_indah_logistik_dropdown = '[data-testid="my-order-popup__dropdown__indah logistik-url-tracking"]';
+    this.popup_dropoff_url_kgx_dropdown = '[data-testid="my-order-popup__dropdown__kgx-url-tracking"]';
+    this.popup_dropoff_url_tiki_dropdown = '[data-testid="my-order-popup__dropdown__tiki-url-tracking"]';
+    this.popup_dropoff_url_pandu_logistik_dropdown = '[data-testid="my-order-popup__dropdown__pandu logistik-url-tracking"]';
+    this.popup_dropoff_url_ged_dropdown = '[data-testid="my-order-popup__dropdown__ged-url-tracking"]';
     this.order_list_edit_awb = '[data-testid="my-order__icon__edit-awb"]';
     this.order_list_save_awb = '[data-testid="my-order__icon__save-awb"]';
     this.order_list_awb_field = '[data-testid="my-order__field__awb"]';
@@ -995,7 +999,7 @@ async searchOrder(search_type, search_value) {
 }
 
 async selectResellerCourier(courier) {
-    await this.page.click(this.popup_dropoff_url_field);
+    await this.page.click(this.popup_dropoff_url_dropdown, {timeout:5000});
     switch (courier.toLowerCase()) {
         case 'jne':
             await this.page.click(this.popup_dropoff_url_jne_dropdown);
@@ -1012,6 +1016,26 @@ async selectResellerCourier(courier) {
         case 'paxel':
             await this.page.click(this.popup_dropoff_url_paxel_dropdown);
             await expect(this.page.locator(this.popup_dropoff_url_paxel_dropdown)).toBeVisible();
+            break;
+        case 'indah':
+            await this.page.click(this.popup_dropoff_url_indah_logistik_dropdown);
+            await expect(this.page.locator(this.popup_dropoff_url_indah_logistik_dropdown)).toBeVisible();
+            break;
+        case 'kgx':
+            await this.page.click(this.popup_dropoff_url_kgx_dropdown);
+            await expect(this.page.locator(this.popup_dropoff_url_kgx_dropdown)).toBeVisible();
+            break;
+        case 'tiki':
+            await this.page.click(this.popup_dropoff_url_tiki_dropdown);
+            await expect(this.page.locator(this.popup_dropoff_url_tiki_dropdown)).toBeVisible();
+            break;
+        case 'pandu':
+            await this.page.click(this.popup_dropoff_url_pandu_logistik_dropdown);
+            await expect(this.page.locator(this.popup_dropoff_url_pandu_logistik_dropdown)).toBeVisible();
+            break;
+        case 'ged':
+            await this.page.click(this.popup_dropoff_url_ged_dropdown);
+            await expect(this.page.locator(this.popup_dropoff_url_ged_dropdown)).toBeVisible();
             break;
     }
 }
@@ -1176,7 +1200,7 @@ async validateDataOrderBuyerNotes(buyer_notes) {
     await expect(this.page.locator(this.my_order_detail_popup_buyer_notes_value)).toHaveText(await buyer_notes);
 }
 
-async validateSetDeliveryPopupReseller(awb_number, tracking_link) {
+async validateSetDeliveryPopupReseller(awb_number, courier) {
     // click set delivery button
     await this.page.click(this.order_list_atur_pengiriman_button);
     // Verify drop off radio button is enabled and pickup radio button is visible
@@ -1194,12 +1218,10 @@ async validateSetDeliveryPopupReseller(awb_number, tracking_link) {
     await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
     // Input awb value
     await this.page.fill(this.popup_dropoff_awb_field, awb_number);
-    // Verify save button become enabled
-    await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
-    // Input url tracking value
-    await this.page.fill(this.popup_dropoff_url_field, tracking_link);
-    // Select drop down courier then validate it (story in progress)
-    // await this.selectResellerCourier(courier);
+    // Verify save button still disabled
+    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
+    // Select drop down courier then validate it
+    await this.selectResellerCourier(courier);
     // Verify save button still enabled
     await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
 

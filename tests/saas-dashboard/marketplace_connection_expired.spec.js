@@ -15,7 +15,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Reauthorize expired Tiktok connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Bug SAAS-6101 - Reauthorize expired Tiktok connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const tiktok =  {name:'TikTok Shop', shop_name:'Hypetest013', connection_state:'expired'};
@@ -27,7 +27,7 @@ test('Reauthorize expired Tiktok connection ( tags: @melaka-mp-connection @melak
     await mpConnectionPage.reconnectExpiredConnectionUntilMarketplaceLandingpage(tiktok);
 });
 
-test('Tiktok expired email redirect login user to Melaka connection page ( tags:  @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Bug SAAS-6101 - Tiktok expired email redirect login user to Melaka connection page ( tags:  @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const tiktok = {name:'TikTok Shop', shop_name:'Hypetest013', url:'', connection_state:'expired'};
