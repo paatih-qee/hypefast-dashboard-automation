@@ -763,8 +763,9 @@ async verifyBannerMelakaMarketIsExist(){
 }
 
 async askAboutMelakaMarketConnection(){
+    const wa_url = `https://api.whatsapp.com/send/?phone=6287777760336&text=Saya+tertarik+untuk+menjual+produk+di+Melaka+Market.&type=phone_number&app_absent=0`
     await this.page.click(this.melaka_market_banner_request_link);
-    await expect(this.page).toHaveURL(/.*\/api\.whatsapp\.com\/send\/\?phone=6287777760336/);
+    await expect(this.page).toHaveURL(wa_url);
 }
 
 async seeMelakaMarketFromBanner(){
