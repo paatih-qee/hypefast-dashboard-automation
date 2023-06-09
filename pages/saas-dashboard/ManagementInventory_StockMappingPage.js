@@ -100,7 +100,7 @@ constructor(page) {
 async validateStockMappingInitialStaticText(){
     await expect(this.page.locator(this.stock_mapping_title)).toHaveText('Pemetaan Stok');
     await expect(this.page.locator(this.stock_Mapping_subtitle)).toHaveText('Persebaran stok produk di tiap channel penjualanmu.');
-    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali'); 
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
     //await expect(this.page.locator(this.save_button)).toBeDisabled();
 }
 
@@ -181,17 +181,17 @@ async stockMappingClickCancel(){
 
 async stockmappingClickOtherMenu(){
     // click other menu
-    await this.page.locator(this.popup_others_stock_mapping_title).first().waitFor();
+    await this.page.waitForSelector(this.popup_others_stock_mapping_title,{timeout:10000});
     await expect(this.page.locator(this.popup_others_stock_mapping_title)).toHaveText("Yakin mau pindah halaman?");
     await this.page.click(this.page.locator(this.popup_others_stock_mapping_cancel));
     await expect(this.page.locator(this.stock_mapping_title)).toHaveText('Pemetaan Stok');
     // click other menu
-    await this.page.locator(this.popup_others_stock_mapping_title).first().waitFor();
+    await this.page.waitForSelector(this.popup_others_stock_mapping_title,{timeout:10000});
     await expect(this.page.locator(this.popup_others_stock_mapping_title)).toHaveText("Yakin mau pindah halaman?");
     await this.page.click(this.page.locator(this.popup_others_stock_mapping_close));
     await expect(this.page.locator(this.stock_mapping_title)).toHaveText('Pemetaan Stok');
     // click other menu
-    await this.page.locator(this.popup_others_stock_mapping_title).first().waitFor();
+    await this.page.waitForSelector(this.popup_others_stock_mapping_title,{timeout:10000});
     await expect(this.page.locator(this.popup_others_stock_mapping_title)).toHaveText("Yakin mau pindah halaman?");
     await this.page.click(this.page.locator(this.popup_others_stock_mapping_save));
     await expect(this.page.locator(this.stock_mapping_title)).not.toBeVisible();
@@ -502,7 +502,7 @@ async validateProductMappingProductWithStockProblem(product1, product2){
     await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue('12');
     await this.page.fill(this.keyword_search_field,'');
     await this.page.keyboard.press('Enter');
-    // search product with variant 
+    // search product with variant
     await this.page.fill(this.keyword_search_field, await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.product_list_available_variant);
@@ -511,7 +511,7 @@ async validateProductMappingProductWithStockProblem(product1, product2){
     await this.page.fill(this.keyword_search_field,'');
     await this.page.keyboard.press('Enter');
 }
-    
+
 async stockMappingChangeback(stock,product1) {
     await this.revalidateStockMappingValueProduct(stock,product1);
     await this.changeBackStockProduct(stock,product1)
@@ -579,7 +579,7 @@ async validateMMProductMappingProductWithStockProblem(product1, product2){
     await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await off_stock);
     await this.page.fill(this.keyword_search_field,'');
     await this.page.keyboard.press('Enter');
-    // search product with variant 
+    // search product with variant
     await this.page.fill(this.keyword_search_field, await product2.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.click(this.product_list_available_variant);
@@ -605,7 +605,7 @@ async stockMappingMMChangeback(stock,product1) {
 }
 
 async revalidateStockMappingMMValueSingleProduct(stock,product1){
-    await this.validateStockMappingInitialStaticText();    
+    await this.validateStockMappingInitialStaticText();
     await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
     await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product1.product_sku);
     await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await stock.offline);
@@ -616,7 +616,7 @@ async changeBackMMStockProduct(stock,...product){
     await this.validateStockMappingInitialStaticText();
     await this.page.fill(this.product_list_offline_channel_stock , await stock.melaka);
     await this.page.fill(this.product_list_melaka_market_channel_stock , await stock.melaka);
-    await this.stockMappingClickSave();    
+    await this.stockMappingClickSave();
 }
 
 async stockMapMMSingleUpdateAllVariant(product1,stock,product1_variant1,product1_variant2){
@@ -641,14 +641,14 @@ async stockMappingMMVariantChangeback(product1, stock, product1_variant1, produc
 }
 
 async revalidateStockMappingMMValueVariantProduct(product1, stock, product1_variant1, product1_variant2){
-    await this.validateStockMappingInitialStaticText();    
+    await this.validateStockMappingInitialStaticText();
     await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
     // validate first variant is updated with new value
     await expect(this.page.locator(this.product_list_offline_channel_variant_stock+">> nth=0")).toHaveValue(await stock.offline);
     await expect(this.page.locator(this.product_list_melaka_market_channel_variant_stock+">> nth=0")).toHaveValue(await stock.melaka_market);
     // validate second variant is have same value
     await expect(this.page.locator(this.product_list_offline_channel_variant_stock+">> nth=1")).toHaveValue(await product1_variant2.offline_stock);
-    await expect(this.page.locator(this.product_list_melaka_market_channel_variant_stock+">> nth=1")).toHaveValue(await product1_variant2.melaka_market); 
+    await expect(this.page.locator(this.product_list_melaka_market_channel_variant_stock+">> nth=1")).toHaveValue(await product1_variant2.melaka_market);
 }
 
 async changeBackMMStockVariant(product1, stock, product1_variant1, product1_variant2){
@@ -657,7 +657,7 @@ async changeBackMMStockVariant(product1, stock, product1_variant1, product1_vari
     await this.page.fill(this.product_list_melaka_market_channel_variant_stock+">> nth=0", await product1_variant1.melaka_market);
     await this.page.fill(this.product_list_offline_channel_variant_stock+">> nth=1", await product1_variant2.offline_stock);
     await this.page.fill(this.product_list_melaka_market_channel_variant_stock+">> nth=1", await product1_variant2.melaka_market);
-    await this.stockMappingClickSave();    
+    await this.stockMappingClickSave();
 }
 
 async stockMappingFkProductBulkUpdate(stock,product1){

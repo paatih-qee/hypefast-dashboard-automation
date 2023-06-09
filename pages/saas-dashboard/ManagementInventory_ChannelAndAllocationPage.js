@@ -190,7 +190,7 @@ async channelAndAllocationClickCancel(){
 
 async channelAndAllocationClickOtherMenu(){
     // click other menu
-    await this.page.locator(this.popup_others_stock_allocation_title).first().waitFor();
+    await this.page.waitForSelector(this.popup_others_stock_allocation_title,{timeout:10000});
     await expect(this.page.locator(this.popup_others_stock_allocation_title)).toHaveText("Yakin mau pindah halaman?");
     await expect(this.page(this.popup_others_stock_allocation_close)).toBeEnabled();
     await expect(this.page(this.popup_others_stock_allocation_cancel)).toBeEnabled();
@@ -389,7 +389,7 @@ async validateMMInitialStateStock(stock_allocation){
     await this.page.locator(this.offline_channel_allocation).first().waitFor();
     await expect(this.page.locator(this.melaka_market_channel_allocation)).toHaveValue(await stock_allocation.initial_stock);
     await expect(this.page.locator(this.offline_channel_allocation)).toHaveValue(await stock_allocation.initial_stock);
-    
+
 }
 
 }

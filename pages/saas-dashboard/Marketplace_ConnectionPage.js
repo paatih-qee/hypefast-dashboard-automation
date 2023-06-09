@@ -139,6 +139,7 @@ async verifyNoMarketplaceConnected(){
 async verifyMarketplaceConnectOrNot(state, marketplace_name){
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionPage();
+    await this.page.waitForTimeout(2000);
     // count total marketplaces in list
     const has_data = await this.page.locator(this.marketplace_connection_list_toko_name_first_index).isVisible();
     if (has_data === true){

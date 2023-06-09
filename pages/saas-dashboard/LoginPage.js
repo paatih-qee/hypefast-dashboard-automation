@@ -71,11 +71,12 @@ async loginWithUnverifiedAccountToSaaSDashboard() {
 }
 
 async loginWithCertainAccountToSaaSDashboard(email, password) {
-    await expect(this.page.locator(this.login_button)).toBeEnabled();
+    await this.page.waitForSelector(this.email_text_field);
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, await email);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, await password);
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     const cookies = await this.page.context().cookies();
     await expect(this.page).toHaveURL(/.*\//);
