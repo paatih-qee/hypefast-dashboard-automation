@@ -5,6 +5,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const email = 'test_autoku@email.com'
 const password = 'QWER' + (Math.floor(Math.random()*9000) + 1000);
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -25,7 +27,7 @@ test('Failed Reset Password with Invalid Password ( tags: @melaka-reset-password
     await resetPasswordPage.validateResetPasswordForm();
 });
 
-test('Reset Password with Valid Password ( tags: @melaka-reset-password @melaka-parallel @melaka-regression-reset-password-parallel @melaka-smoke-test-serial-onb )', async ({page})=>
+test('Reset Password with Valid Password ( tags: @melaka-reset-password @melaka-parallel @melaka-regression-serial @melaka-smoke-test-serial-onb )', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
     await forgotPasswordPage.inputEmailToResetPassword(email);

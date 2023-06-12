@@ -57,6 +57,7 @@ async inputEmailToResetPassword(email) {
     await expect(this.page.locator(this.popup_forgot_password_title_text)).toContainText('Instruksi Terkirim');
     await expect(this.page.locator(this.popup_forgot_password_subtitle_text)).toContainText('Kami telah mengirimkan instruksi untuk mengganti kata sandi ke email '+ email +', cek kotak masuk dan juga spam-mu.');
     await this.page.click(this.popup_forgot_password_ok_button);
+    await this.page.waitForTimeout(2000);
     await expect(this.page).toHaveURL(/.*\/login/);
 }
 

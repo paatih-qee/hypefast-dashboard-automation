@@ -34,12 +34,13 @@ async validateResetPasswordForm() {
     ]);
     await newPage.waitForLoadState();
     // form title
-    await newPage.waitForSelector(this.reset_password_title_text);
+    await newPage.waitForSelector(this.reset_password_title_text, {timeout:10000});
     await expect(newPage.locator(this.reset_password_title_text)).toContainText('Atur Ulang Kata Sandi');
     await expect(newPage.locator(this.reset_password_subtitle_text)).toContainText('Masukkan kata sandi barumu disini.');
     // #1
     // validate empty form
     await newPage.click(this.ubah_kata_sandi_button);
+    await newPage.waitForSelector(this.kata_sandi_error_message);
     await expect(newPage.locator(this.kata_sandi_error_message)).toContainText("Wajib diisi.");
     await expect(newPage.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
     await expect(newPage.locator(this.konfirmasi_kata_sandi_error_message)).toContainText("Wajib diisi.");
@@ -54,6 +55,7 @@ async validateResetPasswordForm() {
     await newPage.click(this.konfirmasi_kata_sandi_text_field);
     await newPage.fill(this.konfirmasi_kata_sandi_text_field, "mempunyaipedangpendek");
     await newPage.click(this.ubah_kata_sandi_button);
+    await newPage.waitForSelector(this.kata_sandi_error_message);
     await expect(newPage.locator(this.kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
     await expect(newPage.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
     await expect(newPage.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
@@ -64,6 +66,7 @@ async validateResetPasswordForm() {
     await newPage.click(this.konfirmasi_kata_sandi_text_field);
     await newPage.fill(this.konfirmasi_kata_sandi_text_field, "12345678");
     await newPage.click(this.ubah_kata_sandi_button);
+    await newPage.waitForSelector(this.kata_sandi_error_message);
     await expect(newPage.locator(this.kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
     await expect(newPage.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
     await expect(newPage.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
@@ -74,6 +77,7 @@ async validateResetPasswordForm() {
     await newPage.click(this.konfirmasi_kata_sandi_text_field);
     await newPage.fill(this.konfirmasi_kata_sandi_text_field, "qwe12");
     await newPage.click(this.ubah_kata_sandi_button);
+    await newPage.waitForSelector(this.kata_sandi_error_message);
     await expect(newPage.locator(this.kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
     await expect(newPage.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
     await expect(newPage.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
@@ -88,6 +92,7 @@ async validateResetPasswordForm() {
     await newPage.click(this.konfirmasi_kata_sandi_text_field);
     await newPage.fill(this.konfirmasi_kata_sandi_text_field, "QWER3456");
     // await newPage.click(this.ubah_kata_sandi_button);
+    await newPage.waitForSelector(this.konfirmasi_kata_sandi_error_message);
     await expect(newPage.locator(this.konfirmasi_kata_sandi_error_message)).toContainText('Belum sesuai dengan kata sandi.');
     await expect(newPage.locator(this.konfirmasi_kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
