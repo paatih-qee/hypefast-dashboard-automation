@@ -512,7 +512,7 @@ async filterBasedOnPromotionTypeAndverifyListPromotion(promotion_type) {
 }
 
 async filterBasedOnStatusAndverifyListPromotion(status) {
-    await this.page.waitForTimeout(3000);
+    await this.page.waitForSelector(this.semua_status_chips,{timeout:10000});
     // Click filter status
     if (status == 'Semua') {
         await this.page.click(this.semua_status_chips);

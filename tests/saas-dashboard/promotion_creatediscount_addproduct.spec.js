@@ -1090,6 +1090,7 @@ test('Discount - Create tokped & shopee discount and verify single setting ( tag
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
     // Complete create tokped & shopee discount basic info page and klik lanjutkan
