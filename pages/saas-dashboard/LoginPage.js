@@ -24,6 +24,7 @@ constructor(page) {
     this.forgot_password_text_link = '[data-testid="login__link__forgot-password"]>a';
     this.login_button = '[data-testid="login__button__login"]';
     this.register_text_link = '[data-testid="login_text-link__register"]';
+    this.one_signal_cancel = '[id="onesignal-slidedown-cancel-button"]'
 }
 
 async goToLoginPage() {
@@ -39,6 +40,7 @@ async loginWithVerifiedAccountToSaaSDashboard() {
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD']);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
+    await this.checkNotificationReminder();
 }
 
 async loginWithPromotionAccount() {
@@ -49,6 +51,7 @@ async loginWithPromotionAccount() {
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
+    await this.checkNotificationReminder();
 }
 
 async loginWithPromotionVoucherAccount() {
@@ -58,6 +61,7 @@ async loginWithPromotionVoucherAccount() {
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
+    await this.checkNotificationReminder();
 }
 
 async loginWithUnverifiedAccountToSaaSDashboard() {
@@ -68,6 +72,7 @@ async loginWithUnverifiedAccountToSaaSDashboard() {
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD']);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
+    await this.checkNotificationReminder();
 }
 
 async loginWithCertainAccountToSaaSDashboard(email, password) {
@@ -80,6 +85,7 @@ async loginWithCertainAccountToSaaSDashboard(email, password) {
     await this.page.click(this.login_button);
     const cookies = await this.page.context().cookies();
     await expect(this.page).toHaveURL(/.*\//);
+    await this.checkNotificationReminder();
 }
 
 async failedLoginWithEmptyData() {
@@ -197,6 +203,14 @@ async validateLoginForm(){
     await expect(this.page.locator(this.email_text_field)).toBeVisible();
     await expect(this.page.locator(this.kata_sandi_text_field)).toBeVisible();
     await expect(this.page.locator(this.login_button)).toBeVisible();
+}
+
+async checkNotificationReminder() {
+    await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000});
+    const oneSignalReminder = await this.page.locator(this.one_signal_cancel).isVisible();
+    if (oneSignalReminder) {
+        await this.page.click(this.one_signal_cancel);
+    }
 }
 
 }
