@@ -977,7 +977,7 @@ test('Validate reseller on paid without voucher and without buyer note then try 
     await myOrderPage.validateDataOrderDetailReseller(reseller_order_id, marketplace_data, delivery, price, variant1);
 });
 
-test('Defect SAAS-6095 - Validate reseller set up shipping ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel @melaka-regression-serial )', async ({page})=>
+test('Validate reseller set up shipping ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
     const reseller_order_id = '4968180351160';
