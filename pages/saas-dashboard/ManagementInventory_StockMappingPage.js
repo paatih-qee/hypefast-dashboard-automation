@@ -513,7 +513,7 @@ async validateProductMappingProductWithStockProblem(product1, product2){
 }
 
 async stockMappingChangeback(stock,product1) {
-    await this.revalidateStockMappingValueProduct(stock,product1);
+    // await this.revalidateStockMappingValueProduct(stock,product1);
     await this.changeBackStockProduct(stock,product1)
 }
 

@@ -173,7 +173,7 @@ test('Validate Stock out using bulk update( tags: @stock-out-done-adjust @melaka
     await managementInventoryStockOutPage.validateProductStockBulkUpdate(product1, product2);
 });
 
-test('Validate Stock out using single update( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('// Defect SAAS-5770 Validate Stock out using single update( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
