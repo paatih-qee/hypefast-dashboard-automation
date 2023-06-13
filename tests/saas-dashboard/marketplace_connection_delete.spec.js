@@ -175,7 +175,7 @@ test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @
     await mpConnectionPage.connectionDeletionTiktokConnected(tiktok, 'Arahkan Ke TikTok Shop Seller Center');
 });
 
-test('Bug SAAS-6101 - Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const tiktok =  {name:'TikTok Shop', shop_name:'Hypetest013', connection_state:'expired'};

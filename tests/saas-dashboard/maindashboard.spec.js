@@ -294,7 +294,7 @@ test('Filter main dashboard by diskon promotion type, tiktok case ( tags: @melak
     await homePage.verifyDefaultGrafikMainDashboard();
 });
 
-test('Bug SAAS-6101 - Verify value of metrics with expired connected Tiktok that has order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @smoke-test-melaka-main-dashboard-parallel)', async ({page})=>
+test('Verify value of metrics with expired connected Tiktok that has order data ( tags: @melaka-main-dashboard @melaka-parallel @melaka-regression-md-parallel @smoke-test-melaka-main-dashboard-parallel)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
 
