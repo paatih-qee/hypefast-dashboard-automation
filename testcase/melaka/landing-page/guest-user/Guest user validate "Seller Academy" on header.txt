@@ -1,0 +1,10 @@
+Feature : Guest user validate "Seller Academy" on header
+
+    GIVEN : Guest user validate "Edukasi" on header
+    testcase/melaka/landing-page/guest-user/Guest user validate "Edukasi" on header.txt
+
+    Scenario : 
+    WHEN "Edukasi" menu is expanded and show sub menu
+    AND User click "Seller academy"
+    THEN It should redirect to melaka academy page
+    

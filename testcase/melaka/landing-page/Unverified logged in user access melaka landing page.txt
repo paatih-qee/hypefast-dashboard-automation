@@ -1,0 +1,11 @@
+Feature : Unverified logged in user access melaka landing page
+
+    GIVEN : Login to Melaka dashboard using unverified account
+    testcase/melaka/user-onboarding/login/Login to Melaka dashboard using unverified account.txt
+
+    Scenario : 
+    WHEN User access to melaka landing page as a unverified user
+    AND Landing page is load succesfully
+    THEN User should be able to see melaka landing page
+    AND User should be able to see button "Kembali ke Dashboard" on the header
+    AND User should be able to validate profile picture on the header

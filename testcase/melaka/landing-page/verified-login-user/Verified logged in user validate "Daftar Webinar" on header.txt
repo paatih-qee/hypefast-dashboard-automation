@@ -1,0 +1,11 @@
+Feature : Verified logged in user validate "Daftar Webinar" on header
+
+    GIVEN : Verified Logged in user validate "Edukasi" on header
+    testcase/melaka/landing-page/verified-login-user/Verified Logged in user validate "Edukasi" on header.txt
+
+    Scenario : 
+    WHEN "Edukasi" menu is expanded and show sub menu
+    AND User click "Daftar webinar"
+    THEN It should redirect to melaka events page
+    WHEN User access the page as logged in user
+    THEN It should show profile picture with initial username on header

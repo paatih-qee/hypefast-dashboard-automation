@@ -1,0 +1,10 @@
+Feature : Verified logged in user validate "Manajemen Order" on header
+
+    GIVEN : Verified logged in user validate "solusi kami" on header
+    testcase/melaka/landing-page/verified-login-user/Verified logged in user validate "solusi kami" on header.txt
+
+    Scenario : 
+    WHEN "Solusi kami" menu is expanded and show sub menu
+    AND It shoudl show sub menu "Manajemen Order"
+    AND User click "Manajemen Order"
+    THEN It should redirect to "Order saya" page

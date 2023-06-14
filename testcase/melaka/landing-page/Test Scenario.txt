@@ -1,0 +1,76 @@
+
+Logged in user access melaka landing page
+    []unverified logged in user access melaka landing page
+    []verified logged in user access melaka landing page
+[]Guest user access melaka landing page
+
+[]Guest user access melaka, check redirection page, and validate as logged user
+    []
+
+###SAAS-5920###
+Logged in
+    []User validate "solusi kami" on header
+        []User validate "Integrasi marketplace" on header
+        []User validate "Manajemen Inventory" on header
+        []User validate "Manajemen Order" on header
+        []User validate "Catatan Keuangan" on header
+        []User validate "Analisa Pelanggan" on header
+        []User validate "Promosi Marketplace" on header
+        []User validate "Melaka Market" on header
+    []User validate "Edukasi" on header
+        []User validate "Daftar Webinar" on header
+        []User validate "Seller Accedemy" on header
+        []User validate "Pusat Bantuan" on header
+    []User validate "ngide jualan" on header
+    []User validate "Jadwalkan Demo" on header
+    []User validate "Kembali ke Dashboard" on header
+    []User validate "Profile picture" on header
+
+Guest
+    [tc]Guest user validate "solusi kami" on header
+        [tc]Guest user validate "Integrasi marketplace" on header
+        [tc]Guest user validate "Manajemen Inventory" on header
+        [tc]Guest user validate "Manajemen Order" on header
+        [tc]Guest user validate "Catatan Keuangan" on header
+        [tc]Guest user validate "Analisa Pelanggan" on header
+        [tc]Guest user validate "Promosi Marketplace" on header
+        [tc]Guest user validate "Melaka Market" on header
+    [tc]Guest user validate "Edukasi" on header
+        [tc]Guest user validate "Daftar Webinar" on header
+        [tc]Guest user validate "Seller Accedemy" on header
+        [tc]Guest user validate "Pusat Bantuan" on header
+    [tc]Guest user validate "ngide jualan" on header
+    [tc]Guest user validate "Jadwalkan Demo" on header
+    [tc]Guest user validate "Masuk" on header
+    [tc]Guest user validate "Daftar Sekarang" on header
+    
+
+###SAAS-5922###
+Logged in
+    [][?]User validate "MULAI GUNAKAN, GRATIS!" 
+    [tc]User validate "Jadwalkan Demo"
+    []User validate "Hubungi kami"
+
+Guest
+    [tc]Guest user validate "MULAI GUNAKAN, GRATIS!" on hero banner
+    []User validate "Jadwalkan Demo" 
+        []if mobile phone have whatsapp app, it will open whatsapp app
+    []User validate "Hubungi kami"
+        []if mobile phone have whatsapp app, it will open whatsapp app
+
+User validate Hero banner text
+    []User validate hero banner text title
+    []User validate hero banner text sub-title
+[]User validate image on the hero banner
+    -validate image size
+    -validate proporsional
+
+
+##Testimoni##
+- di desktop version apakah cuma menampilkan 3?
+- di mobile bagiamana mekanisme slide Testimoni
+
+Mobile view
+- body content terlalu memanjang , apakah gpp?
+- apakah ada helper button untuk scroll up & scroll down
+

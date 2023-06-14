@@ -1,0 +1,10 @@
+Feature : Verified logged in user validate "Analisa Pelanggan" on header
+
+    GIVEN : Verified logged in user validate "solusi kami" on header
+    testcase/melaka/landing-page/verified-login-user/Verified logged in user validate "solusi kami" on header.txt
+
+    Scenario : 
+    WHEN "Solusi kami" menu is expanded and show sub menu
+    AND It should show sub menu "Analisa pelanggan"
+    AND User click "Analisa pelanggan"
+    THEN It should redirect to "Demografis pmembeli" page

@@ -1,0 +1,14 @@
+Feature : Guest user validate "Edukasi" on header
+
+    GIVEN : Guest user access melaka landing page
+    testcase/melaka/landing-page/Guest user access melaka landing page.txt
+
+    Scenario : 
+    WHEN Guest user on landing page
+    AND User validate there are menu "Edukasi" on header
+    AND User click menu "Edukasi" on header
+    THEN Menu "Edukasi" will be expanded and showing some sub menu
+    AND it should show sub menu "Daftar webinar"
+    AND it should show sub menu "Seller academy"
+    AND it should show sub menu "Pusat Bantuan"
+    

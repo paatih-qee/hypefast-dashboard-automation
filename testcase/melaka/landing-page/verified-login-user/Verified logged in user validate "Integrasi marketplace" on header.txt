@@ -1,0 +1,10 @@
+Feature : Verified logged in user validate "Integrasi marketplace" on header
+
+    GIVEN : Verified logged in user validate "solusi kami" on header
+    testcase/melaka/landing-page/verified-login-user/Verified logged in user validate "solusi kami" on header.txt
+
+    Scenario : 
+    WHEN "Solusi kami" menu is expanded and show sub menu
+    AND It should show "Integrasi marketplace"
+    AND User click "Integrasi marketplace"
+    THEN It should redirect to "Koneksi toko online" page

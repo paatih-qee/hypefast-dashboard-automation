@@ -1,0 +1,11 @@
+Feature : Unverified logged in user validate "Manajemen Inventory" on header
+
+    GIVEN : Unverified logged in user validate "solusi kami" on header
+    testcase/melaka/landing-page/unverified-login-user/Unverified logged in user validate "solusi kami" on header.txt
+
+    Scenario : 
+    WHEN "Solusi kami" menu is expanded and show sub menu
+    AND It should show sub menu "Manajemen inventori"
+    AND User click "Manajemen Inventory"
+    THEN It should redirect to "Daftar produk" page as unverified user
+    AND There will be notification to do user verification

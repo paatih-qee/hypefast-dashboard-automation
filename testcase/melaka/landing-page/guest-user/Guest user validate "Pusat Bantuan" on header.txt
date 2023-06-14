@@ -1,0 +1,9 @@
+Feature : Guest user validate "Pusat Bantuan" on header
+
+    GIVEN : Guest user validate "Edukasi" on header
+    testcase/melaka/landing-page/guest-user/Guest user validate "Edukasi" on header.txt
+
+    Scenario : 
+    WHEN "Edukasi" menu is expanded and show sub menu
+    AND User click "Pusat bantuan"
+    THEN It should redirect to melaka help center page

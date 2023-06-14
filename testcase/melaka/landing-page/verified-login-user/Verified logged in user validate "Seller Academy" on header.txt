@@ -1,0 +1,10 @@
+Feature : Verified logged in user validate "Seller Academy" on header
+
+    GIVEN : Verified Logged in user validate "Edukasi" on header
+    testcase/melaka/landing-page/verified-login-user/Verified Logged in user validate "Edukasi" on header.txt
+
+    Scenario : 
+    WHEN "Edukasi" menu is expanded and show sub menu
+    AND User click "Seller academy"
+    THEN It should redirect to melaka academy page
+    

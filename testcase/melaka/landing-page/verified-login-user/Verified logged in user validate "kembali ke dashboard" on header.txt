@@ -1,0 +1,11 @@
+Feature : Verified logged in user validate "kembali ke dashboard" on header
+
+    GIVEN : Verified logged in user access melaka landing page
+    testcase/melaka/landing-page/Verified logged in user access melaka landing page.txt
+
+    Scenario : 
+    WHEN Guest user on landing page
+    AND User validate there are button "Kembali ke dashboard" on header
+    AND User click button "Kembali ke dashboard" on header
+    THEN User should redirect dashboard page as logged in user
+    
