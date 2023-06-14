@@ -260,10 +260,21 @@ async validateHeaderAsGuest() {
     if (mobileview) {
         await this.page.locator(this.hamburger_menu).isVisible();
     } else {
-        await expect(this.page.locator(this.home_txt_link).nth(0)).toBeVisible();
-        await expect(this.page.locator(this.edukasi_drop_list).nth(0)).toBeVisible();
-        await expect(this.page.locator(this.masuk_btn).nth(0)).toBeVisible();
-        await expect(this.page.locator(this.daftar_sekarang_btn).nth(0)).toBeVisible();
+        var flag = process.env[this.env+'_NEW_LANDING_FLAG'];
+
+        if (flag === 'TRUE'){
+            await expect(this.page.locator(this.melaka_logo).nth(0)).toBeVisible();
+            await expect(this.page.locator(this.solusi_kami_menu).nth(0)).toBeVisible();
+            await expect(this.page.locator(this.edukasi_drop_list).nth(0)).toBeVisible();
+            await expect(this.page.locator(this.selling_ideas_btn).nth(0)).toBeVisible();
+            await expect(this.page.locator(this.masuk_btn).nth(0)).toBeVisible();
+            await expect(this.page.locator(this.daftar_sekarang_btn).nth(0)).toBeVisible();
+        } else {
+            await expect(this.page.locator(this.home_txt_link).nth(0)).toBeVisible();
+            await expect(this.page.locator(this.edukasi_drop_list).nth(0)).toBeVisible();
+            await expect(this.page.locator(this.masuk_btn).nth(0)).toBeVisible();
+            await expect(this.page.locator(this.daftar_sekarang_btn).nth(0)).toBeVisible();
+        } 
     }
 }
 
@@ -344,11 +355,13 @@ async validateLandingPageHeaderMenu(){
     await expect(this.page.locator(this.customer_analytics_submenu)).toHaveText("Analisa Pelanggan");
     await expect(this.page.locator(this.marketplace_promotion_submenu)).toHaveText("Promosi Marketplace");
     await expect(this.page.locator(this.melaka_market_submenu)).toHaveText("Melaka Market");
-    await this.page.click(this.edukasi_menu);
+    await this.page.click(this.solusi_kami_menu);
+    await this.page.click(this.edukasi_drop_list);
     await this.page.waitForSelector(this.daftar_webinar_from_edukasi_drop_list);
     await expect(this.page.locator(this.daftar_webinar_from_edukasi_drop_list)).toHaveText("Daftar Webinar");
-    await expect(this.page.locator(this.seller_academy_from_edukasi_drop_list)).toHaveText("Seller Academi");
+    await expect(this.page.locator(this.seller_academy_from_edukasi_drop_list)).toHaveText("Seller Academy");
     await expect(this.page.locator(this.help_center_from_edukasi_drop_list)).toHaveText("Pusat Bantuan");
+    await this.page.click(this.edukasi_drop_list);
 }
 
 async goToMarketplaceIntegrationFromHeader(){

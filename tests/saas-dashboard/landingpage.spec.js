@@ -223,82 +223,103 @@ test('Landingpage - Validate schedule demo and contact us via whatsapp button ( 
 });
 
 //improvement
-test('Landingpage - Validate landing page header sub menu ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Validate landing page header sub menu ( tags:@new-header-lp @improvement-landing-page )', async ({page})=>
 {
     // checking header menu and sub menu
     await landingPage.validateLandingPageHeaderMenu();
     await landingPage.validateHeaderAsGuest();
 });
 
-test('Landingpage - Verified logged in user access integrasi marketplace from header ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access integrasi marketplace from header ( tags:@new-header-lp @improvement-landing-page )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
     // click access
     await landingPage.goToMarketplaceIntegrationFromHeader();
-    // validate move [R2 new landing page scope]
+    // validate move
 });
 
-test('Landingpage - Verified logged in user access manajemen inventori from header ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access manajemen inventori from header ( tags:@new-header-lp @improvement-landing-page )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
     // click access
     await landingPage.goToMngmntInventoryFromHeader();
-    // validate move [R2 new landing page scope]
+    // validate move
+
 });
 
-test('Landingpage - Verified logged in user access manajemen order from header ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access manajemen order from header ( tags:@new-header-lp @improvement-landing-page )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
     // click access
     await landingPage.goToMngmntOrderFromHeader();
-    // validate move [R2 new landing page scope]
+    // validate move
 });
 
-test('Landingpage - Verified logged in user access catatan keuangan from header ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access catatan keuangan from header ( tags:@new-header-lp @improvement-landing-page )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
     // click access
     await landingPage.goToFinanceReportFromHeader();
-    // validate move [R2 new landing page scope]
+    // validate move
+
 });
 
-test('Landingpage - Verified logged in user access analisa pelanggan from header ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access analisa pelanggan from header ( tags:@new-header-lp @improvement-landing-page )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
     // click access
     await landingPage.goToCustAnalyticFromHeader();
-    // validate move [R2 new landing page scope]
+    // validate move
+
 });
 
-test('Landingpage - Verified logged in user access promosi marketplace from header ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access promosi marketplace from header ( tags:@new-header-lp @improvement-landing-page )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
     // click access
     await landingPage.goToMarketplacePromotionFromHeader();
-    // validate move [R2 new landing page scope]
+    // validate move
 
 });
 
-test('Landingpage - Verified logged in user access melaka market from header ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access melaka market from header ( tags:@new-header-lp @improvement-landing-page )', async ({page})=>
 {
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
     // click access
     await landingPage.goToMelakaMarketFromHeader();
     // validate move [R2 new landing page scope]
@@ -312,6 +333,8 @@ test('Landingpage - Verified logged in user access "MULAI GUNAKAN, GRATIS!" from
     await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
     // click access
     await landingPage.goToStartNowFromHeroBanner("user_type");
 });
@@ -328,4 +351,5 @@ test('Landingpage - Verified logged in user access "Jadwalkan Demo" from hero ba
 {
     // click access
     await landingPage.goToRequestDemoFromheroBanner();
+
 });
