@@ -18,6 +18,7 @@ constructor(page) {
     // Dropdown menu list edukasi
     this.daftar_webinar_from_edukasi_drop_list = '[data-testid="landing__dropdown-menu__register-for-webinar"]:visible';
     this.seller_academy_from_edukasi_drop_list = '[data-testid="landing__dropdown-menu__learning-centre"]:visible';
+    this.help_center_from_edukasi_drop_list = '[data-testid="landing__dropdown-menu__help-center"]';
     // Body - Banner
     this.daftar_sekarang_banner_btn = '[data-testid="landing-banner__button__sign-up"]';
     this.banner_slide_first_dot = '[data-testid="landing__dot__banner_0"]';
@@ -53,8 +54,24 @@ constructor(page) {
     this.kembali_ke_dashboard_mobile_button = 'text="Ke Dashboard"';
     this.melaka_market_txt_link = '[data-testid="landing-footer__text-link__reseller-platform"]';
     this.solusi_section_txt = 'text="Solusi"';
-    this.schedule_demo_button = '[data-testid="landing__button__schedule-demo"]';
+    this.schedule_demo_button = '[data-testid="landing__button__schedule-demo"]:visible';
     this.contact_us_via_whatsapp_button = '[data-testid="landing__button__contact-us-via-whatsapp"]';
+    // improvement landing page dropdown solusi kami
+    this.solusi_kami_menu = '[data-testid="landing__menu__our_solutions"]';
+    this.integrasi_marketplace_submenu = '[data-testid="landing__dropdown-menu__marketplace-integration"]';
+    this.management_inventory_submenu = '[data-testid="landing__dropdown-menu__inventory-management"]';
+    this.management_order_submenu = '[data-testid="landing__dropdown-menu__order-management"]';
+    this.financial_report_submenu = '[data-testid="landing__dropdown-menu__accounting"]';
+    this.customer_analytics_submenu = '[data-testid="landing__dropdown-menu__customer-analytics"]';
+    this.marketplace_promotion_submenu = '[data-testid="landing__dropdown-menu__marketplace-promotion"]';
+    this.melaka_market_submenu = '[data-testid="landing__dropdown-menu__melaka_market"]';
+    // improvement hero banner
+    this.hero_banner_content = '[data-testid="landing-hero-banner__text__content"]';
+    this.hero_banner_subcontent = '[data-testid="landing-hero-banner__text__sub-content"]';
+    this.hero_banner_start_now_btn = '[data-testid="landing-hero-banner__button__starts-now"]';
+    this.hero_banner_request_demo = '[data-testid="landing-hero-banner__text-link__request-demo"]';
+    // melaka logo
+    this.melaka_logo = '[data-testid="landing__logo__melaka"]';
 }
 
 async goToLandingpage() {
@@ -88,10 +105,19 @@ async verifyNotOnTheLandingPage() {
 }
 
 async goToHomePage(login='') {
-    await this.checkMobileView();
-    await this.page.click(this.home_txt_link);
-    await this.page.waitForTimeout(1000);
-    await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']+login);
+    
+    var flag = process.env[this.env+'_NEW_LANDING_FLAG'];
+
+    if (flag === 'TRUE'){
+        await this.page.click(this.melaka_logo);
+        await this.page.waitForTimeout(1000);
+        await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']+login);
+    } else {
+        await this.checkMobileView();
+        await this.page.click(this.home_txt_link);
+        await this.page.waitForTimeout(1000);
+        await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']+login);
+    }
 }
 
 async validateRedirectToLandingpageWIthLoginSession() {
@@ -289,6 +315,7 @@ async goToMelakaMarket() {
 }
 
 async validateScheduleDemoButton() {
+    await this.page.waitForSelector(this.schedule_demo_button);
     const [page2] = await Promise.all([
         this.page.waitForEvent('popup'),
         this.page.click(this.schedule_demo_button)
@@ -304,6 +331,96 @@ async validateContactUsViaWhatsappButton() {
       ]);
     await expect(page3).toHaveURL('https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin%2C+saya+butuh+bantuan+terkait+Melaka&type=phone_number&app_absent=0');
     await page3.close();
+}
+
+async validateLandingPageHeaderMenu(){
+    await this.page.waitForSelector(this.solusi_kami_menu,{timeout:10000});
+    await this.page.click(this.solusi_kami_menu);
+    await this.page.waitForSelector(this.integrasi_marketplace_submenu);
+    await expect(this.page.locator(this.integrasi_marketplace_submenu)).toHaveText("Integrasi Marketplace");
+    await expect(this.page.locator(this.management_inventory_submenu)).toHaveText("Manajemen Inventori");
+    await expect(this.page.locator(this.management_order_submenu)).toHaveText("Manajemen Order");
+    await expect(this.page.locator(this.financial_report_submenu)).toHaveText("Catatan Keuangan");
+    await expect(this.page.locator(this.customer_analytics_submenu)).toHaveText("Analisa Pelanggan");
+    await expect(this.page.locator(this.marketplace_promotion_submenu)).toHaveText("Promosi Marketplace");
+    await expect(this.page.locator(this.melaka_market_submenu)).toHaveText("Melaka Market");
+    await this.page.click(this.edukasi_menu);
+    await this.page.waitForSelector(this.daftar_webinar_from_edukasi_drop_list);
+    await expect(this.page.locator(this.daftar_webinar_from_edukasi_drop_list)).toHaveText("Daftar Webinar");
+    await expect(this.page.locator(this.seller_academy_from_edukasi_drop_list)).toHaveText("Seller Academi");
+    await expect(this.page.locator(this.help_center_from_edukasi_drop_list)).toHaveText("Pusat Bantuan");
+}
+
+async goToMarketplaceIntegrationFromHeader(){
+    await this.page.click(this.solusi_kami_menu);
+    await this.page.waitForSelector(this.integrasi_marketplace_submenu);
+    await this.page.click(this.integrasi_marketplace_submenu);
+    // validate url integrasi marketplace page [R2 new landing page scope]
+}
+
+async goToMngmntInventoryFromHeader(){
+    await this.page.click(this.solusi_kami_menu);
+    await this.page.waitForSelector(this.management_inventory_submenu);
+    await this.page.click(this.management_inventory_submenu);
+    // validate url [R2 new landing page scope]
+}
+
+async goToMngmntOrderFromHeader(){
+    await this.page.click(this.solusi_kami_menu);
+    await this.page.waitForSelector(this.management_order_submenu);
+    await this.page.click(this.management_order_submenu);
+    // validate url [R2 new landing page scope]
+}
+
+async goToFinanceReportFromHeader(){
+    await this.page.click(this.solusi_kami_menu);
+    await this.page.waitForSelector(this.financial_report_submenu);
+    await this.page.click(this.financial_report_submenu);
+    // validate url [R2 new landing page scope]
+}
+
+async goToCustAnalyticFromHeader(){
+    await this.page.click(this.solusi_kami_menu);
+    await this.page.waitForSelector(this.customer_analytics_submenu);
+    await this.page.click(this.customer_analytics_submenu);
+    // validate url [R2 new landing page scope]
+}
+
+async goToMarketplacePromotionFromHeader(){
+    await this.page.click(this.solusi_kami_menu);
+    await this.page.waitForSelector(this.marketplace_promotion_submenu);
+    await this.page.click(this.marketplace_promotion_submenu);
+    // validate url [R2 new landing page scope]
+}
+
+async goToMelakaMarketFromHeader(){
+    await this.page.click(this.solusi_kami_menu);
+    await this.page.waitForSelector(this.melaka_market_submenu);
+    await this.page.click(this.melaka_market_submenu);
+    // validate url [R2 new landing page scope]
+}
+
+async goToStartNowFromHeroBanner(user_type){
+    await this.page.click(this.hero_banner_start_now_btn);
+    switch (user_type){
+        case ('login'):
+            await expect(this.page).toHaveURL(/.*\/dashboard/);
+            break;
+        case ('guest'):
+            await expect(this.page).toHaveURL(/.*\/register/);
+            break;
+        default:
+            throw Error('Please input : user type (login or guest)');
+    }
+}
+
+async goToRequestDemoFromheroBanner(){
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.hero_banner_request_demo)
+      ]);
+    await expect(page2).toHaveURL('https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin%2C+saya+mau+dijadwalkan+untuk+demo&type=phone_number&app_absent=0');
+    await page2.close();
 }
 
 }

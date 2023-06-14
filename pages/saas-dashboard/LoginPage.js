@@ -33,22 +33,24 @@ async goToLoginPage() {
 }
 
 async loginWithVerifiedAccountToSaaSDashboard() {
-    await expect(this.page.locator(this.login_button)).toBeEnabled();
+    await this.page.waitForSelector(this.email_text_field);
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD']);
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
     await this.checkNotificationReminder();
 }
 
 async loginWithPromotionAccount() {
-    await expect(this.page.locator(this.login_button)).toBeEnabled();
+    await this.page.waitForSelector(this.email_text_field);
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']);
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
     await this.checkNotificationReminder();
@@ -65,11 +67,12 @@ async loginWithPromotionVoucherAccount() {
 }
 
 async loginWithUnverifiedAccountToSaaSDashboard() {
-    await expect(this.page.locator(this.login_button)).toBeEnabled();
+    await this.page.waitForSelector(this.email_text_field);
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD']);
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
     await this.checkNotificationReminder();
@@ -206,10 +209,14 @@ async validateLoginForm(){
 }
 
 async checkNotificationReminder() {
-    await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000});
-    const oneSignalReminder = await this.page.locator(this.one_signal_cancel).isVisible();
+    try{
+        await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000}); 
+        const oneSignalReminder = await this.page.locator(this.one_signal_cancel).isVisible();
     if (oneSignalReminder) {
         await this.page.click(this.one_signal_cancel);
+    }
+    } catch (error) {
+        console.log("no pushup notif popup displayed");
     }
 }
 

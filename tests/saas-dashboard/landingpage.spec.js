@@ -133,7 +133,7 @@ test('Landingpage - Verify click syarat dan ketentuan text link on footer ( tags
     // wait syarat dan ketentuan page file for assert already move to event page after click syarat dan ketentuan text link from footer
 });
 
-test('Landingpage - User will be redirected to main dashboard if have login session ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - User will be redirected to main dashboard if have login session ( tags:  @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // Go to landingpage
     await landingPage.goToLandingpage();
@@ -151,12 +151,12 @@ test('Landingpage - User will be redirected to main dashboard if have login sess
     await landingPage.verifyNotOnTheLandingPage();
 });
 
-test('Landingpage - Verify click help center text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verify click help center text link on footer ( tags:  @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     await landingPage.goToHelpCenterPage();
 });
 
-test('Landingpage - Open landingpage from dashboard using verified account  ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Open landingpage from dashboard using verified account  ( tags:  @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
     const verified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME'], phone:'+6281281337720', email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']};
 
@@ -175,7 +175,7 @@ test('Landingpage - Open landingpage from dashboard using verified account  ( ta
     await homePage.HomePageCheck();
 });
 
-test('Landingpage - Open landingpage from dashboard using unverified account  ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Open landingpage from dashboard using unverified account  ( tags:  @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
     const unverified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME'], phone:'+6281281337728', email:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']};
 
@@ -200,7 +200,7 @@ test('Landingpage - Open Melaka Market from Melaka Landing Page ( tags: @melaka-
 });
 
 
-test('Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Validate schedule demo and contact us via whatsapp button ( tags:  @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // Validate schedule demo and contact us via whatsapp button on landing page non login
     await landingPage.validateScheduleDemoButton();
@@ -220,4 +220,112 @@ test('Landingpage - Validate schedule demo and contact us via whatsapp button ( 
     // Validate schedule demo and contact us via whatsapp button on landing page login
     await landingPage.validateScheduleDemoButton();
     await landingPage.validateContactUsViaWhatsappButton();
+});
+
+//improvement
+test('Landingpage - Validate landing page header sub menu ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // checking header menu and sub menu
+    await landingPage.validateLandingPageHeaderMenu();
+    await landingPage.validateHeaderAsGuest();
+});
+
+test('Landingpage - Verified logged in user access integrasi marketplace from header ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // click access
+    await landingPage.goToMarketplaceIntegrationFromHeader();
+    // validate move [R2 new landing page scope]
+});
+
+test('Landingpage - Verified logged in user access manajemen inventori from header ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // click access
+    await landingPage.goToMngmntInventoryFromHeader();
+    // validate move [R2 new landing page scope]
+});
+
+test('Landingpage - Verified logged in user access manajemen order from header ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // click access
+    await landingPage.goToMngmntOrderFromHeader();
+    // validate move [R2 new landing page scope]
+});
+
+test('Landingpage - Verified logged in user access catatan keuangan from header ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // click access
+    await landingPage.goToFinanceReportFromHeader();
+    // validate move [R2 new landing page scope]
+});
+
+test('Landingpage - Verified logged in user access analisa pelanggan from header ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // click access
+    await landingPage.goToCustAnalyticFromHeader();
+    // validate move [R2 new landing page scope]
+});
+
+test('Landingpage - Verified logged in user access promosi marketplace from header ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // click access
+    await landingPage.goToMarketplacePromotionFromHeader();
+    // validate move [R2 new landing page scope]
+
+});
+
+test('Landingpage - Verified logged in user access melaka market from header ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // click access
+    await landingPage.goToMelakaMarketFromHeader();
+    // validate move [R2 new landing page scope]
+});
+
+test('Landingpage - Verified logged in user access "MULAI GUNAKAN, GRATIS!" from hero banner ( tags: @improvement-landing-page )', async ({page})=>
+{
+    const user_type = "login";
+
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // click access
+    await landingPage.goToStartNowFromHeroBanner("user_type");
+});
+
+test('Landingpage - Guest user access "MULAI GUNAKAN, GRATIS!" from hero banner ( tags: @improvement-landing-page )', async ({page})=>
+{
+    const user_type = "guest";
+
+    // click access
+    await landingPage.goToStartNowFromHeroBanner(user_type);
+});
+
+test('Landingpage - Verified logged in user access "Jadwalkan Demo" from hero banner ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // click access
+    await landingPage.goToRequestDemoFromheroBanner();
 });
