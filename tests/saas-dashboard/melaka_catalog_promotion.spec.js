@@ -125,7 +125,22 @@ test.skip('Validate when bank acount name and bank account number less than 5 ch
     // Validate when bank acount name and bank account number less than 5 character
     await melakaCatalogPromotionPage.validateBankAccount(new_bank_account_view.bank_name, new_bank_account_view.name, new_bank_account_view.number);
     // Update bank account holder name & bank account number using old data
-    await melakaCatalogPromotionPage.updateBankAccountAndPhoneNumber(new_bank_account_data.bank_name, new_bank_account_data.name, new_bank_account_data.number, phone_number);
+    await melakaCatalogPromotionPage.updateBankAccountAndPhoneNumber(old_bank_account_data.bank_name, old_bank_account_data.name, old_bank_account_data.number, phone_number);
     // Validate phone number and bank account using old data
-    await melakaCatalogPromotionPage.validateBankAccount(new_bank_account_view.bank_name, new_bank_account_view.name, new_bank_account_view.number);
+    await melakaCatalogPromotionPage.validateBankAccount(old_bank_account_data.bank_name, old_bank_account_data.name, old_bank_account_data.number);
+});
+
+test.skip('Validate empty state on catalog list ( tags: @melaka-catalog-promotion )', async ({page})=>
+{
+    const account = {email:'verified@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Validate empty state catalog list
+    await melakaCatalogPromotionPage.validateEmptyStateOnCatalogList();
 });

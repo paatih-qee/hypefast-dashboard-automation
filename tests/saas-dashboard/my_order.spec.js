@@ -1462,7 +1462,7 @@ test('Validate sort order will be reset when move to other tab ( tags: @melaka-m
     // Validate active sort should older order in the order list page
     await myOrderPage.validateActiveSortInTheOrderList('Order Terlama');
     // Move to sent tab
-    await myOrderPage.selectSpesificTab('Dikirim');
+    await myOrderPage.selectSpesificTab('Selesai');
     // Validate selected sort default
     await myOrderPage.validateActiveSortInTheOrderList('Rekomendasi')
     // Validate active sort should reset to default recomendation sort option

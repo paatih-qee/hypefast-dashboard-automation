@@ -40,7 +40,28 @@ constructor(page) {
     this.promotion_melaka_catalog_bank_account_popup_bank_bri = 'text="BRI"';
     this.promotion_melaka_catalog_bank_account_popup_bank_cimb = 'text="CIMB Niaga"';
     this.promotion_melaka_catalog_bank_account_popup_save_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__save]';
-    this.promotion_melaka_catalog_bank_account_popup_close_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__close]';   
+    this.promotion_melaka_catalog_bank_account_popup_close_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__close]';
+    this.promotion_melaka_catalog_sku_product_list_title = '[data-testid="catalog-melaka-promotion__catalog-list__text__title"]';
+    this.promotion_melaka_catalog_sku_product_list_display_item_count = '[data-testid="catalog-melaka-promotion__catalog-list__text__display-item-count"]';
+    this.promotion_melaka_catalog_sku_product_list_empty_state_title = '[data-testid="catalog-melaka-promotion__catalog-list__text__empty-data-title"]';
+    this.promotion_melaka_catalog_sku_product_list_empty_state_description = '[data-testid="catalog-melaka-promotion__catalog-list__text__empty-data-description"]';
+    this.promotion_melaka_catalog_sku_product_list_create_catalog_button = '[data-testid="catalog-melaka-promotion__catalog-list__button__create-catalog"]';
+    this.promotion_melaka_catalog_card_catalog_name = '[data-testid="catalog-melaka-promotion__catalog-card__text__catalog-name"]';
+    this.promotion_melaka_catalog_card_catalog_status_active = '[data-testid="catalog-melaka-promotion__catalog-card__text__catalog-active-status"]';
+    this.promotion_melaka_catalog_card_catalog_toggle_active = '[data-testid="catalog-melaka-promotion__catalog-card__switch__toggle-catalog-active"]';
+    this.promotion_melaka_catalog_card_catalog_see_more_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-more-button"]';
+    this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-catalog-detail"]';
+    this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__delete-catalog"]';
+    this.promotion_melaka_catalog_card_catalog_created_at_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__created-at__label"]';
+    this.promotion_melaka_catalog_card_catalog_created_at_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__created-at__value"]';
+    this.promotion_melaka_catalog_card_catalog_total_sku_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__total-sku__label"]';
+    this.promotion_melaka_catalog_card_catalog_total_sku_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__total-sku__value"]';
+    this.promotion_melaka_catalog_card_catalog_view_count_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__view-count__label"]';
+    this.promotion_melaka_catalog_card_catalog_view_count_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__view-count__value"]';
+    this.promotion_melaka_catalog_card_catalog_order_count_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__orders-count__label"]';
+    this.promotion_melaka_catalog_card_catalog_order_count_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__orders-count__value"]';
+    this.promotion_melaka_catalog_card_copy_link_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__copy-link"]';
+    this.promotion_melaka_catalog_card_see_order_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-order"]';    
 }
 
 async clickAddCatalogButton() {
@@ -112,6 +133,49 @@ async updateBankAccountAndPhoneNumber(bank_name, bank_account_name, bank_account
     await this.page.fill(this.promotion_melaka_catalog_bank_account_popup_phone_number_field, phone);
     // Click save button
     await this.page.click(this.promotion_melaka_catalog_bank_account_popup_save_button);
+}
+
+async validateEmptyStateOnCatalogList() {
+    // Validate catalog list title
+    await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_title).nth(0)).toHaveText('Daftar Promosi Katalog Melaka');
+    // Validate counter total catalog list is visible
+    await this.page.locator(this.promotion_melaka_catalog_sku_product_list_display_item_count).nth(0).isVisible();
+     // Validate empty catalog list state title
+     await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_empty_state_title)).toHaveText('Belum ada data');
+     // Validate empty catalog list state description
+     await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_empty_state_description)).toHaveText('Buat promosi katalog baru untuk menampilkan data katalog produk.');
+    //  Validate "+ Katalog" button is enable
+    await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_create_catalog_button)).toBeEnabled();
+    // Validate function of "+ Katalog" button working well
+    await this.page.click(this.promotion_melaka_catalog_sku_product_list_create_catalog_button);
+    await expect(this.page).toHaveURL(/.*\/create/);
+}
+
+async validatecatalogList(catalog_name) {
+    // Assert catalog name
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(0)).toHaveText(catalog_name);
+    // Assert default status catalog
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0).isVisible();
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_status_active).nth(0).isVisible();
+    // Assert see more button
+    await this.page.click(this.promotion_melaka_catalog_card_catalog_see_more_button);
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button).nth(0).isVisible();
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).nth(0).isVisible();
+    // Assert created at 
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_label).nth(0)).toHaveText('Dibuat Pada');
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_value).nth(0).isVisible();
+    // Assert total sku
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_label).nth(0)).toHaveText('Jumlah SKU');
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(0).isVisible();
+    // Assert view counter
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_label).nth(0)).toHaveText('Telah Dilihat');
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(0).isVisible();
+    // Assert order count
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_label).nth(0)).toHaveText('Jumlah Pesanan');
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(0).isVisible();
+    // Assert copy link and see order button
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).nth(0)).toBeEnabled();
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_see_order_button).nth(0)).toBeEnabled();
 }
 
 }

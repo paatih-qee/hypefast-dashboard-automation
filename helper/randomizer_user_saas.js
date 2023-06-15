@@ -94,4 +94,9 @@ const RandomNIB = async ()  => {
     return nib;
 }
 
-module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB};
+const RandomCatalogName = async ()  => {
+    const catalog_name = "Catalog "+Math.random().toString(36).substring(3,9)+""
+    return catalog_name;
+}
+
+module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName};
