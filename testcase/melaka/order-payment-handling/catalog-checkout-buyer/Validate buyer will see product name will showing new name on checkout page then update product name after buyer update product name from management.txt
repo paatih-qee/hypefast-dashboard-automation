@@ -1,0 +1,9 @@
+Scenario : Validate buyer will see product name will showing new name on checkout page then update product name after buyer update product name from management
+
+    //SAAS-5400
+    Precondition :
+    GIVEN Buyer will redirect to the "Konfirmasi Pesanan" page after click 'Checkout’ button
+    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-checkout-buyer/Validate buyer will redirect to the "Konfirmasi Pesanan" page after click 'Checkout’ button.txt
+
+    WHEN Seller update product name from "old product name" to "new product name" from management inventory
+    THEN Buyer will see product name will showing new name on checkout page then update product name after buyer update product name from management

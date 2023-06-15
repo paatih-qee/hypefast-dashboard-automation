@@ -1,0 +1,19 @@
+Scenario : Validate user can select multiple product using search by product name
+    
+    //SAAS-5391
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    THEN User see "Promosi Katalog Melaka" page
+    WHEN User click "+ Katalog" button
+    THEN User see "Pilih Master SKU" popup
+    WHEN User search "Product 1" and click the checkbox
+    AND User search "Product 2" and click the checkbox
+    AND User click "Pilih dan Simpan" button
+    THEN User validate first second product will be displayed on the product list page

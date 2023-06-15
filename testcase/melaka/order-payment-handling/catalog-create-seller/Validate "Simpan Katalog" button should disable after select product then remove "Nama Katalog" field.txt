@@ -1,0 +1,25 @@
+Scenario : Validate "Simpan Katalog" button should disable after select product then remove "Nama Katalog" field
+
+    //SAAS-5390
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    AND User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    AND User see "Promosi Katalog Melaka" page
+    AND User click "+ Katalog" button
+    AND User see "Pernyataan" popup
+    AND User see text "Dengan melanjutkan pembuatan Katalog Melaka, kamu setuju dengan Syarat dan Ketentuan Katalog Melaka" beside checkbox
+    AND User click "Lanjutkan" button from "Pernyataan" popup
+    AND User will be redirected to the "Buat Katalog Promosi Baru" page
+    WHEN User input "Catalog Name" on "Nama Katalog" field
+    AND User click "Pilih SKU Produk" button
+    AND User select product
+    AND User click "Pilih dan Simpan" button
+    THEN User validate "Simpan Katalog" button will be enable after fill all mandatory data with discount
+    WHEN User remove value from "Nama Katalog" field
+    THEN User validate "Simpan Katalog" button will be disable

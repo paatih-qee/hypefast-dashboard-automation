@@ -1,0 +1,21 @@
+Scenario : Validate SKU that show in "Daftar SKU Produk" list will show following stock from master product
+
+    //SAAS-5391
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    THEN User see "Promosi Katalog Melaka" page
+    WHEN User click "+ Katalog" button
+    THEN User see "Pilih Master SKU" popup
+    WHEN User search for "Product 1" on the "Pilih Master SKU" popup
+    AND User will see "Product 1" on the search result
+    THEN User validate total stock that show in "Pilih Master SKU" popup list will show following stock from master product
+    WHEN User click checkbox on that product
+    AND User click "Pilih dan Simpan" button
+    THEN User validate SKU that show in "Daftar SKU Produk" list will show following stock from master product

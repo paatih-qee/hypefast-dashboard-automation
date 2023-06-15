@@ -1,0 +1,15 @@
+Scenario : Validate "Buat Katalog Promosi Baru" page will be display after click "+ Katalog" button
+
+    //SAAS-5425
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    AND User see "Promosi Katalog Melaka" page
+    AND User click "+ Katalog" button
+    THEN User validate "Buat Katalog Promosi Baru" page will be display after click

@@ -1,0 +1,9 @@
+Scenario : Seller share catalog url link to buyer
+
+    Precondition :
+    GIVEN Seller create catalog without discount
+    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-create-seller/Seller create catalog without discount.txt
+
+    WHEN Seller click "Salin Link" button
+    THEN Seller get url link (ex : https://{domain}/catalog/{catalog-name})
+    AND Seller share link to buyer

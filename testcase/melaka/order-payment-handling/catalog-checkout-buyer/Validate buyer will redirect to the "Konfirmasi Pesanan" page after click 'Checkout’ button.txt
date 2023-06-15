@@ -1,0 +1,8 @@
+Scenario : Validate buyer will redirect to the "Konfirmasi Pesanan" page after click 'Checkout’ button
+
+    //SAAS-5400
+    Precondition :
+    GIVEN Buyer select add product and quantity and click "Checkout" button catalog buyer page
+    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-buyer/Buyer select add product and quantity and click "Checkout" button catalog buyer page.txt
+
+    THEN Buyer will redirect to the "Konfirmasi Pesanan" page after click 'Checkout’ button

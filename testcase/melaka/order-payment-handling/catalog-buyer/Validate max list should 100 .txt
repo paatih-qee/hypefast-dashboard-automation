@@ -1,0 +1,7 @@
+Scenario : Validate max list should 100
+
+    // SAAS-5398
+    GIVEN Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    THEN Buyer will no see max list should 100 on the catalog page

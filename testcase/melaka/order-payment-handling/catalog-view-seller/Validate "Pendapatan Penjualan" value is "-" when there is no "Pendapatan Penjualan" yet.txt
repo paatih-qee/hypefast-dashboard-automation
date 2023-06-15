@@ -1,0 +1,14 @@
+Scenario : Validate "Pendapatan Penjualan" value is "-" when there is no "Pendapatan Penjualan" yet
+
+    //SAAS-5425
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    AND User see "Promosi Katalog Melaka" page
+    THEN User validate "Pendapatan Penjualan" value is "-" when there is no "Pendapatan Penjualan" yet

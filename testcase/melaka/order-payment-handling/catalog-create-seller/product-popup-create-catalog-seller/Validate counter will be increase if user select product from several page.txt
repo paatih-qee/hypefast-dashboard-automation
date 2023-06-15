@@ -1,0 +1,21 @@
+Scenario : Validate counter will be increase if user select product from several page
+
+    //SAAS-5391
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    THEN User see "Promosi Katalog Melaka" page
+    WHEN User click "+ Katalog" button
+    THEN User see "Pilih Master SKU" popup
+    WHEN User select first product on 1 page
+    AND User select second product on 1 page
+    AND User click arrow to move to 2 page
+    AND User select first product on 2 page
+    AND User select second product on 2 page
+    THEN User Validate counter label "4 SKU Terpilih" based on total variant selected

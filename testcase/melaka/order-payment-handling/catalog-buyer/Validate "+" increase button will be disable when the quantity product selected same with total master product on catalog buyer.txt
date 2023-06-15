@@ -1,0 +1,15 @@
+Scenario : Validate "+" increase button will be disable when the quantity product selected same with total master product on catalog buyer
+
+    //SAAS-5399
+    Precondition :
+    GIVEN Seller create catalog without discount
+    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-create-seller/Seller create catalog without discount.txt
+
+    AND Seller share catalog url link to buyer
+    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-view-seller/Seller share catalog url link to buyer.txt
+
+    AND Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    WHEN Buyer select product click increase button until total quantity same as total product stock
+    THEN Buyer will see "+" increase button will be disable when the quantity product selected same with total master product

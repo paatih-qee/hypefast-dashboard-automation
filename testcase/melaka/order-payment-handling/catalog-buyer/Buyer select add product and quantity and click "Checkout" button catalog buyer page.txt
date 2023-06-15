@@ -1,0 +1,16 @@
+Scenario : Buyer select add product and quantity and click "Checkout" button catalog buyer page
+
+    Precondition :
+    GIVEN Seller create catalog without discount
+    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-create-seller/Seller create catalog without discount.txt
+
+    AND Seller share catalog url link to buyer
+    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-view-seller/Seller share catalog url link to buyer.txt
+
+    AND Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    AND Buyer select and add 5 quantity for product "NewJeans - 1st EP Album “New Jeans” Bluebook"
+    AND Buyer select and add 5 quantity for product "IVE album AFTER LIKE PHOTOBOOK & JEWEL VER SEALED - LEESEO, album only"
+    THEN Buyer validate total price order on catalog page according to product selected and quantity of product
+    AND Buyer click "Checkout" button

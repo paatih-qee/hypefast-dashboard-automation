@@ -1,0 +1,7 @@
+Scenario : Validate label "Pesan dengan kuantitas minimal 1 produk." on the header catalog page (buyer side)
+
+    // SAAS-5398
+    GIVEN Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    THEN Buyer will see label "Pesan dengan kuantitas minimal 1 produk." on the header catalog page (buyer side)

@@ -1,0 +1,22 @@
+Scenario : Validate product that already removed from master product, the product should not showing in the "Pilih Master SKU" popup list
+
+    //SAAS-5391
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    THEN User see "Promosi Katalog Melaka" page
+    WHEN User click "+ Katalog" button
+    THEN User see "Pilih Master SKU" popup
+    WHEN User search for "Product 1" on the "Pilih Master SKU" popup
+    THEN User will see "Product 1" on the search result
+    WHEN User remove "Product 1" from master data
+    AND User click "+ Katalog" button
+    AND User see "Pilih Master SKU" popup
+    AND User search for "Product 1" on the "Pilih Master SKU" popup
+    THEN User will not see "Product 1" on the search result

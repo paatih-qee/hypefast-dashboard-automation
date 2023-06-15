@@ -1,0 +1,11 @@
+Scenario : Validate counter total quantity following selected product by buyer
+
+    // SAAS-5398
+    Precondition :
+    GIVEN Seller not set a discount for catalog 
+
+    GIVEN Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    AND Buyer increase quantity in the all product
+    THEN Buyer will see counter total quantity following selected product by buyer

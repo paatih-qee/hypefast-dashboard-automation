@@ -1,0 +1,11 @@
+Scenario : Validate "+" increase button will be disable when the quantity product selected same with total product (buyer side)
+
+    Precondition :
+    GIVEN User set product stock become 5 for the product "Product 19"
+
+    // SAAS-5398
+    GIVEN Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    AND Buyer increase quantity by clicking "Add" button until quantity 5
+    THEN Buyer will see "+" increase button will be disable when the quantity product selected same with total product (buyer side)

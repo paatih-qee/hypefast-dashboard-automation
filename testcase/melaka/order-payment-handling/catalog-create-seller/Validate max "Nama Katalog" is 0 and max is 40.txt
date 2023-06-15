@@ -1,0 +1,16 @@
+Scenario : Validate max "Nama Katalog" is 0 and max is 40
+
+    //SAAS-5390
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    AND User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    AND User see "Promosi Katalog Melaka" page
+    WHEN User input 41 character on "Nama Katalog" field
+    THEN User validate max "Nama Katalog" is 0 and max is 40
+    AND User can't type more than 40 char

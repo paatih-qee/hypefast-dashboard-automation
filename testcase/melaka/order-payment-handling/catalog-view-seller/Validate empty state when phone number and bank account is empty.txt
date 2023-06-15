@@ -1,0 +1,11 @@
+Scenario : Validate empty state when phone number and bank account is empty
+
+    //SAAS-5425
+
+    GIVEN User login using verified account and the account still doesn't have bank account and phone number
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    AND User see "Promosi Katalog Melaka" page
+    THEN User will see text "Akun Bank dan No. Handphone" section
+    AND User will see text "Belum tersedia" on bank account field
+    AND User will see text "Belum tersedia" on phone number field

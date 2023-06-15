@@ -1,0 +1,17 @@
+Scenario : Search product triggered when user type no need to press enter
+
+    //SAAS-5391
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    THEN User see "Promosi Katalog Melaka" page
+    WHEN User click "+ Katalog" button
+    THEN User see "Pilih Master SKU" popup
+    WHEN User type "Product 1" and no need to click enter
+    THEN User will see "Product 1" will appeared on the search reseult 

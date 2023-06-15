@@ -1,0 +1,26 @@
+Scenario : Validate second "Metode Diskon" section  will be displayed after click "Skema Diskon" button
+
+    //SAAS-5390
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    THEN User see "Promosi Katalog Melaka" page
+    WHEN User click "+ Katalog" button
+    THEN User see "Pernyataan" popup
+    AND User see text "Dengan melanjutkan pembuatan Katalog Melaka, kamu setuju dengan Syarat dan Ketentuan Katalog Melaka" beside checkbox
+    WHEN User click "Lanjutkan" button from "Pernyataan" popup
+    AND User will be redirected to the "Buat Katalog Promosi Baru" page
+    THEN User validate default "Nama Katalog" is empty
+    AND User validate default "Pengaturan Diskon" toggle is off
+    AND User validate default "Pilih SKU Produk" button is enable
+    AND User validate default "Simpan Katalog" button is disable
+    AND User validate default "Kembali" button is enable
+    WHEN User turn on "Pengaturan Diskon" toggle
+    AND User click "Skema Diskon" button
+    THEN User validate second "Metode Diskon" section  will be displayed after click "Skema Diskon" button

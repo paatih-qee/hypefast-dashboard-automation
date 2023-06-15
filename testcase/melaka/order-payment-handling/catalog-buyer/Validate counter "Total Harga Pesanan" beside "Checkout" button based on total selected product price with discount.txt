@@ -1,0 +1,11 @@
+Scenario : Validate counter "Total Harga Pesanan" beside "Checkout" button based on total selected product price with discount
+
+    // SAAS-5398
+    Precondition :
+    GIVEN Seller set a discount for catalog 
+
+    GIVEN Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    AND Buyer select product until total quantity met with criteria discount
+    THEN Buyer will see counter "Total Harga Pesanan" beside "Checkout" button based on total selected product price with discount

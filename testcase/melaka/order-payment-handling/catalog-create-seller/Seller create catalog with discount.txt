@@ -1,0 +1,26 @@
+Scenario : Seller create catalog with discount
+
+    Precondition :
+    GIVEN Seller login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND Seller login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN Seller click "Promosi Saya" menu
+    AND Seller click "Promosi Katalog Melaka" sub menu
+    THEN Seller see "Promosi Katalog Melaka" page
+    WHEN Seller click "+ Katalog" button
+    THEN Seller see "Pernyataan" popup
+    AND Seller see text "Dengan melanjutkan pembuatan Katalog Melaka, kamu setuju dengan Syarat dan Ketentuan Katalog Melaka" beside checkbox
+    WHEN Seller click "Lanjutkan" button from "Pernyataan" popup
+    AND Seller will be redirected to the "Buat Katalog Promosi Baru" page
+    AND Seller "Nama Katalog" value
+    AND Seller click "Pilih SKU Produk" button
+    AND Seller select some product
+    AND Seller click "Pilih dan Simpan" button
+    AND Seller click toggle to turn on discount feature
+    AND Seller field all mandatory data on discount section
+    AND Seller click "Simpan Katalog" button
+    THEN Seller successfully create catalog
+    AND Seller see success create catalog snackbar

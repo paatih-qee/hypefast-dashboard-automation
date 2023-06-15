@@ -1,0 +1,12 @@
+Scenario : Validate empty state when bank account is empty
+
+    //SAAS-5425
+
+    GIVEN User login using verified account and the account that already has a phone number and doesn't have a bank account
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    AND User see "Promosi Katalog Melaka" page
+    THEN User will see text "Akun Bank dan No. Handphone" section
+    AND User will see phone number being censored only displayed 4 characters in the front and 4 characters in the back
+    AND User will see account name being censored only displayed 2 characters in the front and 2 characters in the back
+    AND User will see account number being censored only displayed 4 digits in the back 

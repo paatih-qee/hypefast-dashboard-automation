@@ -1,0 +1,9 @@
+Scenario : Validate product price that already changed from management inventory should show in the catalog list following new price update
+
+    // SAAS-5398
+
+    GIVEN Buyer get catalog link from seller
+    AND Seller update product price on master product from management inventory
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    THEN Buyer will see product price that already changed from management inventory should show in the catalog list following new price update

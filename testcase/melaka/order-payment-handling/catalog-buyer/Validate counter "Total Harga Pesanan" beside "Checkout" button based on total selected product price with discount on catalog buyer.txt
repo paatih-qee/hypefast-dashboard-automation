@@ -1,0 +1,16 @@
+Scenario : Validate counter "Total Harga Pesanan" beside "Checkout" button based on total selected product price with discount on catalog buyer
+
+    //SAAS-5399
+    Precondition :
+    GIVEN Seller create catalog with discount
+    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-create-seller/Seller create catalog with discount.txt
+
+    AND Seller share catalog url link to buyer
+    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-view-seller/Seller share catalog url link to buyer.txt
+
+    AND Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    AND Buyer click "+" to increase quantity on spesific product
+    AND Buyer will see "Checkout" button become disable when user already selected min 1 product qty on catalog Buyer
+    THEN Buyer will see counter "Total Harga Pesanan" beside "Checkout" button based on total selected product price with discount on catalog buyer

@@ -1,0 +1,9 @@
+Scenario : Validate "Checkout" button become disable when user already selected min 1 product qty
+
+    // SAAS-5398
+
+    GIVEN Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    AND Buyer edit quantity become 1 on spesific product
+    THEN Buyer will see "Checkout" button become disable when user already selected min 1 product qty

@@ -1,0 +1,7 @@
+Scenario : Validate there are no pagination in the catalog page
+
+    // SAAS-5398
+    GIVEN Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    THEN Buyer will no see pagination in the catalog page

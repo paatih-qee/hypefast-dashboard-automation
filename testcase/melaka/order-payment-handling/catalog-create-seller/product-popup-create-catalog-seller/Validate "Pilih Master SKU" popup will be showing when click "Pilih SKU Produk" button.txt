@@ -1,0 +1,23 @@
+Scenario : Validate "Pilih Master SKU" popup will be showing when click "Pilih SKU Produk" button
+
+    //SAAS-5391
+    Precondition :
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+
+    AND User login using verified account that have tokopedia connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    WHEN User click "Promosi Saya" menu
+    AND User click "Promosi Katalog Melaka" sub menu
+    THEN User see "Promosi Katalog Melaka" page
+    WHEN User click "+ Katalog" button
+    THEN User see "Pilih Master SKU" popup
+    AND User see text "Pilih Master SKU" popup title 
+    AND User see product list that come from master product
+    AND User see product name on the list
+    AND User see product sku on the list
+    AND User see product stock on the list
+    AND User see counter "0 SKU terpiih"
+    AND User see "Pilih dan Simpan" button is disable
+    AND User see "Tutup" button is enable

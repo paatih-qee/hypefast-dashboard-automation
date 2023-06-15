@@ -1,0 +1,9 @@
+Scenario : Validate product name format in the katalog list
+
+    // SAAS-5398
+
+    GIVEN Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    THEN Buyer will see catalog name format is {product name - variant name} for product that has variant
+    AND Buyer will see catalog name format is {product name - product name} for product that has no variant

@@ -1,0 +1,8 @@
+Scenario : Validate store name following account melaka name
+
+    // SAAS-5398
+
+    GIVEN Buyer get catalog link from seller
+    WHEN Buyer open catalog link from seller
+    AND Buyer will see catalog page
+    THEN Buyer will see store name following seller account Melaka name
