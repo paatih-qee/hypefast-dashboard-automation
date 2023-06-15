@@ -287,6 +287,7 @@ test('Access to Marketplace Connection form Product List Page and Check notifica
     await productListPage.verifyPopupAddMarketplaceConnectionAndAccessMarketplaceConnectionPage();
     await mpConnectionPage.verifyNoMarketplaceConnected();
     await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.clickCreateNewPromotionButton();
     await promotionPage.validateNotificationBarProductDataSync();
 });
