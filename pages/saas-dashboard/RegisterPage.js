@@ -38,6 +38,8 @@ constructor(page) {
     this.register_complete_email_verification_sticky_box_text = '[data-testid="register-complete__sticky-box-text__verification"]';
     this.register_complete_text = '[data-testid="register-complete__text__subtitle"]';
     this.register_complete_lanjut_ke_dashboard_button = '[data-testid="register-complete__button__go-to-dashboard"]';
+    // melaka logo
+    this.melaka_logo = '[data-testid="landing__logo__melaka"]';
 }
 
 async goToRegisterPage() {
@@ -179,11 +181,19 @@ async failedToAddRegisteredEmail(user) {
 
 async goToHomeFromRegisterPage() {
     const home_url = process.env[this.env+'_SAAS_LANDINGPAGE_URL'];
-    await this.page.waitForTimeout(3000);
-    await this.header.checkMobileView();
-    await this.page.click(this.home_menu);
-    await this.page.waitForTimeout(3000);
-    await expect(this.page).toHaveURL(home_url);
+    var flag = process.env[this.env+'_NEW_LANDING_FLAG'];
+
+    if (flag === 'TRUE'){
+        await this.page.click(this.melaka_logo);
+        await this.page.waitForTimeout(1000);
+        await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']);
+    } else {
+        await this.page.waitForTimeout(3000);
+        await this.header.checkMobileView();
+        await this.page.click(this.home_menu);
+        await this.page.waitForTimeout(3000);
+        await expect(this.page).toHaveURL(home_url);
+    }
 }
 
 async goToEvenPageFromRegisterPage() {

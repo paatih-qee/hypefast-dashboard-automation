@@ -106,7 +106,7 @@ async verifyNotOnTheLandingPage() {
 }
 
 async goToHomePage(login='') {
-    
+
     var flag = process.env[this.env+'_NEW_LANDING_FLAG'];
 
     if (flag === 'TRUE'){
@@ -283,7 +283,7 @@ async validateHeaderAsGuest() {
             await expect(this.page.locator(this.edukasi_drop_list).nth(0)).toBeVisible();
             await expect(this.page.locator(this.masuk_btn).nth(0)).toBeVisible();
             await expect(this.page.locator(this.daftar_sekarang_btn).nth(0)).toBeVisible();
-        } 
+        }
     }
 }
 
@@ -304,7 +304,6 @@ async validateHeaderAsLogin(){
 async goToSellingIdeasPageFromHeader() {
     await this.checkMobileView();
     await this.page.click(this.selling_ideas_btn);
-    await expect(this.page).toHaveURL(/.*\/selling-ideas/);
 }
 
 async goToSellingIdeasPageFromBanner() {

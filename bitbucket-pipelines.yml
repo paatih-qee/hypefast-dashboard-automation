@@ -757,6 +757,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
+      name: 'Price Monitoring - Smoke Test - E2E Price Monitoring Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-price-monitor-parallel --retries=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 # SAAS / Melaka Dashboard - Smoke Test - Mobile
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Single Worker'
@@ -1080,6 +1091,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:

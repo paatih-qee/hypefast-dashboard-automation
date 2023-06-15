@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const env = process.env.ENV;
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -15,7 +16,7 @@ test.beforeEach(async({page}, testInfo)=>
     keywordDetails = saaSDashboard.getPriceMonitoringKeywordDetailsPage();
 });
 
-test('No access to Price Monitoring when user unverified ( tags: @price-monitoring )', async ({page})=>
+test('No access to Price Monitoring when user unverified ( tags: @price-monitoring @smoke-price-monitor-parallel)', async ({page})=>
 {
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
@@ -27,10 +28,10 @@ test('No access to Price Monitoring when user unverified ( tags: @price-monitori
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate no keyword monitoring as Free User ( tags: @price-monitoring )', async ({page})=>
+test('Validate no keyword monitoring as Free User ( tags: @price-monitoring @smoke-price-monitor-parallel)', async ({page})=>
 {
-    const email = process.env[env+'_FREE_PLAN_EMAIL'];
-    const password = process.env[env+'_FREE_PLAN_PASSWORD'];
+    const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
+    const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -40,16 +41,17 @@ test('Validate no keyword monitoring as Free User ( tags: @price-monitoring )', 
     await priceMonitor.validateUserType('free');
 });
 
-test('Validate no keyword monitoring as Paid User ( tags: @price-monitoring )', async ({page})=>
+test('Validate no keyword monitoring as Paid User ( tags: @price-monitoring @smoke-price-monitor-parallel)', async ({page})=>
 {
-    const email = process.env[env+'_PAID_PLAN_EMAIL'];
-    const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const email = process.env[env+'_PAID_NO_KEYWORD_EMAIL'];
+    const password = process.env[env+'_PAID_NO_KEYWORD_PASSWORD'];
+    const ex_date = '14 Jul 2050'
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
     await priceMonitor.validateNoKeyword();
-    await priceMonitor.validateUserType('paid');
+    await priceMonitor.validateUserType('paid', ex_date);
 });
 
 test('Validate a keyword monitoring details as Free User ( tags: @price-monitoring )', async ({page})=>
@@ -126,10 +128,10 @@ test('Validate alerted product from keyword monitoring result and visit store ( 
     await keywordDetails.clickKunjungiToko();
 });
 
-test('Validate form import file price monitoring ( tags: @price-monitoring )', async ({page})=>
+test('Validate form import file price monitoring ( tags: @price-monitoring @smoke-price-monitor-parallel)', async ({page})=>
 {
-    const email = process.env[env+'_PAID_PLAN_EMAIL'];
-    const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
+    const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -138,10 +140,10 @@ test('Validate form import file price monitoring ( tags: @price-monitoring )', a
     await addKeyword.validateFileTemplateInstructions();
 });
 
-test('Validate download template file price monitoring ( tags: @price-monitoring )', async ({page})=>
+test('Validate download template file price monitoring ( tags: @price-monitoring @smoke-price-monitor-parallel)', async ({page})=>
 {
-    const email = process.env[env+'_PAID_PLAN_EMAIL'];
-    const password = process.env[env+'_PAID_PLAN_PASSWORD'];
+    const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
+    const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);

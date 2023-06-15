@@ -26,6 +26,8 @@ constructor(page) {
     this.register_text_link = '[data-testid="login_text-link__register"]';
     this.one_signal_cancel = '[id="onesignal-slidedown-cancel-button"]';
     this.home_ikhtisar_title = '[data-testid="main-dashboard-ikhtisar__text__title"]';
+    // melaka logo
+    this.melaka_logo = '[data-testid="landing__logo__melaka"]';
 }
 
 async goToLoginPage() {
@@ -139,9 +141,18 @@ async goToRegisterFromLoginPageFromMelakaMarket() {
     await expect(this.page).toHaveURL(/.*\/register-market\?login_challenge=([a-f0-9]+)$/);
 }
 async goToHomeFromLoginPage() {
-    await this.header.checkMobileView();
-    await this.page.click(this.home_menu);
-    await expect(this.page).toHaveURL(/.*\//);
+    var flag = process.env[this.env+'_NEW_LANDING_FLAG'];
+
+    if (flag === 'TRUE'){
+        await this.page.click(this.melaka_logo);
+        await this.page.waitForTimeout(1000);
+        await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']);
+    } else {
+        await this.header.checkMobileView();
+        await this.page.click(this.home_menu);
+        await this.page.waitForTimeout(1000);
+        await expect(this.page).toHaveURL(/.*\//);
+    }
 }
 
 async goToEventsPageFromLoginPage() {
@@ -210,9 +221,9 @@ async validateLoginForm(){
 }
 
 async checkNotificationReminder() {
-    await this.page.waitForSelector(this.home_ikhtisar_title,{timeout:5000}); 
+    await this.page.waitForSelector(this.home_ikhtisar_title,{timeout:5000});
     try{
-        await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000}); 
+        await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000});
         const oneSignalReminder = await this.page.locator(this.one_signal_cancel).isVisible();
     if (oneSignalReminder) {
         await this.page.click(this.one_signal_cancel);

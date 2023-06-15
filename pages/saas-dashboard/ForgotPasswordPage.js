@@ -6,6 +6,7 @@ class ForgotPasswordPage {
 constructor(page) {
     this.page = page;
     // locator
+    this.env = process.env.ENV;
     this.header = new LandingPage(this.page);
     // headers
     this.home_menu = '[data-testid="landing__menu__home"]:visible';
@@ -22,6 +23,8 @@ constructor(page) {
     this.popup_forgot_password_title_text = '[data-testid="forgot-password-popup__text__title"]';
     this.popup_forgot_password_subtitle_text = '[data-testid="forgot-password-popup__text__subtitle"]';
     this.popup_forgot_password_ok_button = '[data-testid="forgot-password-popup__button__ok"]';
+    // melaka logo
+    this.melaka_logo = '[data-testid="landing__logo__melaka"]';
 }
 
 async validateForgotPasswordForm() {
@@ -62,9 +65,18 @@ async inputEmailToResetPassword(email) {
 }
 
 async goToHomeFromForgotPasswordPage() {
-    await this.header.checkMobileView();
-    await this.page.click(this.home_menu);
-    await expect(this.page).toHaveURL(/.*\//);
+    var flag = process.env[this.env+'_NEW_LANDING_FLAG'];
+
+    if (flag === 'TRUE'){
+        await this.page.click(this.melaka_logo);
+        await this.page.waitForTimeout(1000);
+        await expect(this.page).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']);
+    } else {
+        await this.header.checkMobileView();
+        await this.page.click(this.home_menu);
+        await this.page.waitForTimeout(1000);
+        await expect(this.page).toHaveURL(/.*\//);
+    }
 }
 
 async goToEventsPageFromForgotPasswordPage() {

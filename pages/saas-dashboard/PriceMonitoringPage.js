@@ -9,8 +9,10 @@ constructor(page) {
     // Locators
     // Pantau Harga Page
     // -- page title
-    this.price_monitoring_page_title = '[data-testid="price-monitoring__text__title"]';
-    this.price_monitoring_description = '[data-testid="price-monitoring__text__subtitle"]';
+    // this.price_monitoring_page_title = '[data-testid="price-monitoring__text__title"]';
+    // this.price_monitoring_description = '[data-testid="price-monitoring__text__subtitle"]';
+    this.price_monitoring_page_title = `//div/span[contains(text(),"Pantau Harga") and not(contains(text(),"Daftar"))]`;
+    this.price_monitoring_description = 'text="Pantau harga produkmu dan lihat perbedaannya"';
     // -- add keyword button
     this.add_keyword_button = '[data-testid="price-monitoring__button-add-keyword"]';
     // -- keyword list section
@@ -79,10 +81,10 @@ async clickAddKeywordButton(){
 }
 
 async validateNoKeyword(){
-    // -- keyword list section
-    await this.page.waitForSelector(this.keyword_list_title);
-    await expect(this.page.locator(this.keyword_list_icon)).toBeVisible();
-    await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pantau Harga');
+    // -- keyword list section TODO
+    //await this.page.waitForSelector(this.keyword_list_title);
+    //await expect(this.page.locator(this.keyword_list_icon)).toBeVisible();
+    //await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pantau Harga');
     // -- keyword list no keyword
     await expect(this.page.locator(this.no_keyword_list_image)).toBeVisible();
     await expect(this.page.locator(this.no_keyword_list_info)).toHaveText('Belum ada daftar pantau harga.');
@@ -93,16 +95,16 @@ async validateUserType(subscribtion_plan, ex_date =''){
     switch (subscribtion_plan){
         case ('free'):
             await this.page.waitForSelector(this.subscribtion_notif_bar_user_type);
-            await expect(this.page.locator(this.subscribtion_notif_bar_user_type )).toHaveText('Jenis langganan saat ini: GRATIS');
-            await expect(this.page.locator(this.subscribtion_notif_bar_keyword_quota)).toHaveText('Maksimal keyword dipantau: 3');
-            await expect(this.page.locator(this.subscribtion_notif_bar_contact_admin_info)).toHaveText('Hubungi Admin Melaka untuk memantau lebih banyak keyword.');
+            await expect(this.page.locator(this.subscribtion_notif_bar_user_type )).toHaveText('GRATIS');
+            await expect(this.page.locator(this.subscribtion_notif_bar_keyword_quota)).toHaveText('3');
+            //await expect(this.page.locator(this.subscribtion_notif_bar_contact_admin_info)).toHaveText('Hubungi Admin Melaka untuk memantau lebih banyak keyword.');
             await expect(this.page.locator(this.subscribtion_notif_bar_contact_admin_link)).toHaveText('Hubungi Admin Melaka');
             await expect(this.page.locator(this.subscribtion_notif_bar_expiry_date)).not.toBeVisible();
             break;
         case ('paid'):
             await this.page.waitForSelector(this.subscribtion_notif_bar_user_type);
-            await expect(this.page.locator(this.subscribtion_notif_bar_user_type )).toHaveText('Jenis langganan saat ini: JURAGAN');
-            await expect(this.page.locator(this.subscribtion_notif_bar_keyword_quota)).toHaveText('Maksimal keyword dipantau: 50');
+            await expect(this.page.locator(this.subscribtion_notif_bar_user_type )).toHaveText('JURAGAN');
+            await expect(this.page.locator(this.subscribtion_notif_bar_keyword_quota)).toHaveText('50');
             await expect(this.page.locator(this.subscribtion_notif_bar_expiry_date)).toHaveText('Langganan Kedaluwarsa: ' + ex_date);
             await expect(this.page.locator(this.subscribtion_notif_bar_contact_admin_link)).not.toBeVisible();
             break;

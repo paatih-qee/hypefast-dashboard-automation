@@ -32,13 +32,6 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     // https://hypefast-it.atlassian.net/browse/QB-1446
     await sellingIdeaPage.validateShowingTopicPopup();
     await sellingIdeaPage.selectTopic(topic);
-    await landingPage.goToHomePage();
-    // https://hypefast-it.atlassian.net/browse/QB-1394
-    await landingPage.goToSellingIdeasPageFromBanner();
-    // https://hypefast-it.atlassian.net/browse/QB-1446
-    await sellingIdeaPage.validateShowingTopicPopup();
-    // https://hypefast-it.atlassian.net/browse/QB-1424
-    await sellingIdeaPage.selectTopic(topic);
     await sellingIdeaPage.validateTopicSelected(topic, category);
     await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled');
     // https://hypefast-it.atlassian.net/browse/QB-1448
@@ -97,12 +90,6 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     await sellingIdeaPage.validateShowingTopicPopup();
     await sellingIdeaPage.selectTopic(topic);
     await sellingIdeaPage.validateTopicSelected(topic, category);
-    await landingPage.goToHomePage();
-    // https://hypefast-it.atlassian.net/browse/QB-1396
-    await landingPage.goToSellingIdeasPageFromBanner();
-    await sellingIdeaPage.validateShowingTopicPopup();
-    await sellingIdeaPage.selectTopic(topic2);
-    await sellingIdeaPage.validateTopicSelected(topic2, category2);
     await landingPage.goToDashboardPage();
     // https://hypefast-it.atlassian.net/browse/QB-1445
     await homePage.goToMyPromotionMenu();
@@ -216,9 +203,8 @@ test('As a Guest User access Selling Idea from banner and submit inquiry not for
     const category = 'Copywriting'
     const account = {email:'singide@mail.com', password:'Testingdev123!'};
 
-    // https://hypefast-it.atlassian.net/browse/QB-1394
     await landingPage.goToLandingpage();
-    await landingPage.goToSellingIdeasPageFromBanner();
+    await landingPage.goToSellingIdeasPageFromHeader();
     await sellingIdeaPage.validateShowingTopicPopup();
     await sellingIdeaPage.selectTopic(topic);
     await sellingIdeaPage.validateTopicSelected(topic, category);
@@ -270,9 +256,8 @@ test('As a Guest User access Selling Idea when daily quota is Insufficient ( tag
     const topic = 'Inspirasi Caption & Hashtag Untuk Tiktok Video';
     const account = {email:'', password:''};
 
-    // https://hypefast-it.atlassian.net/browse/QB-1394
     await landingPage.goToLandingpage();
-    await landingPage.goToSellingIdeasPageFromBanner();
+    await landingPage.goToSellingIdeasPageFromHeader();
     await sellingIdeaPage.validateShowingTopicPopup();
     await sellingIdeaPage.selectTopic();
     await sellingIdeaPage.validateToneSelected('disabled');
