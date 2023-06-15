@@ -25,9 +25,9 @@ constructor(page) {
     this.login_button = '[data-testid="login__button__login"]';
     this.register_text_link = '[data-testid="login_text-link__register"]';
     this.one_signal_cancel = '[id="onesignal-slidedown-cancel-button"]';
-    this.home_ikhtisar_title = '[data-testid="main-dashboard-ikhtisar__text__title"]';
+    this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     // melaka logo
-    this.melaka_logo = '[data-testid="landing__logo__melaka"]';
+    this.melaka_logo = '[data-testid="landing__logo__melaka"]';    
 }
 
 async goToLoginPage() {
@@ -221,7 +221,7 @@ async validateLoginForm(){
 }
 
 async checkNotificationReminder() {
-    await this.page.waitForSelector(this.home_ikhtisar_title,{timeout:20000});
+    await this.page.waitForSelector(this.akunku_menu,{timeout:5000});
     try{
         await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000});
         const oneSignalReminder = await this.page.locator(this.one_signal_cancel).isVisible();

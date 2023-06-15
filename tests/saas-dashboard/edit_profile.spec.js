@@ -134,6 +134,8 @@ test('Edit Profile - User successfully edit email and login using old email and 
     await landingPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Dismiss notification popup
+    await loginPage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button from edit profile page
@@ -171,6 +173,8 @@ test.skip('Edit Profile - User successfully edit email with input password and l
     await landingPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Dismiss notification popup
+    await loginPage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button from edit profile page
@@ -263,6 +267,8 @@ test('Edit Profile - User edit email using new email and register using old emai
     await landingPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Dismiss notification popup
+    await loginPage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button from edit profile page
@@ -300,6 +306,8 @@ test('Edit Profile - User successfully edit password and login using old passwor
     await landingPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Dismiss notification popup
+    await loginPage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button from edit profile page
@@ -372,6 +380,8 @@ test('Edit Profile - Change status account from unverified to verified after reg
     await landingPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Dismiss notification popup
+    await loginPage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button edit profile page
@@ -402,6 +412,8 @@ test('Edit Profile - Change status account from unverified to verified from edit
     await landingPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Dismiss notification popup
+    await loginPage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button edit profile page
@@ -428,6 +440,8 @@ test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edi
     await landingPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user2);
+    // Dismiss notification popup
+    await loginPage.checkNotificationReminder();
     // Click logout button from avatar
     await homePage.clickKeluarMenu();
     // Login using registered email and password
@@ -449,6 +463,8 @@ test.skip('Edit Profile - Verify expired verification link ( tags: @melaka-edit-
     await landingPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(new_user1);
+    // Dismiss notification popup
+    await loginPage.checkNotificationReminder();
     // Login using registered email and password
     await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
     // Click edit profile menu from akunku menu (avatar)
@@ -506,6 +522,8 @@ test('Edit Profile - Register new account and change email then open old email v
     await landingPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Dismiss notification popup
+    await loginPage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button edit profile page
