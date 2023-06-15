@@ -66,10 +66,11 @@ constructor(page) {
     this.marketplace_promotion_submenu = '[data-testid="landing__dropdown-menu__marketplace-promotion"]';
     this.melaka_market_submenu = '[data-testid="landing__dropdown-menu__melaka_market"]';
     // improvement hero banner
-    this.hero_banner_content = '[data-testid="landing-hero-banner__text__content"]';
-    this.hero_banner_subcontent = '[data-testid="landing-hero-banner__text__sub-content"]';
-    this.hero_banner_start_now_btn = '[data-testid="landing-hero-banner__button__starts-now"]';
-    this.hero_banner_request_demo = '[data-testid="landing-hero-banner__text-link__request-demo"]';
+    this.hero_banner_content = '[data-testid="landing-hero__text__title"]';
+    this.hero_banner_subcontent = '[data-testid="landing-hero__text__features"]';
+    this.hero_banner_start_now_btn = '[data-testid="landing-hero__button__sign-up"]';
+    this.hero_banner_request_demo = '[data-testid="landing-hero__button__schedule-demo"]';
+    this.hero_banner_image = '[data-testid="landing-hero__image__melaka-screenshot"]';
     // melaka logo
     this.melaka_logo = '[data-testid="landing__logo__melaka"]';
 }
@@ -153,11 +154,19 @@ async goToRegisterPage() {
 }
 
 async goToRegisterPageFromBanner() {
-    await this.page.waitForSelector(this.banner_slide_second_dot);
-    await this.page.click(this.banner_slide_second_dot);
-    await this.page.click(this.daftar_sekarang_banner_btn+">> nth=1");
-    await this.page.waitForTimeout(5000);
-    await expect(this.page).toHaveURL(/.*\/register/);
+    var flag = process.env[this.env+'_NEW_LANDING_FLAG'];
+
+    if (flag === 'TRUE'){
+        await this.page.click(this.hero_banner_start_now_btn);
+        await this.page.waitForTimeout(2000);
+        await expect(this.page).toHaveURL(/.*\/register/);
+    } else {
+        await this.page.waitForSelector(this.banner_slide_second_dot);
+        await this.page.click(this.banner_slide_second_dot);
+        await this.page.click(this.daftar_sekarang_banner_btn+">> nth=1");
+        await this.page.waitForTimeout(5000);
+        await expect(this.page).toHaveURL(/.*\/register/);
+    }
 }
 
 async goToPelajariLebihLanjutPage() {
@@ -434,6 +443,19 @@ async goToRequestDemoFromheroBanner(){
       ]);
     await expect(page2).toHaveURL('https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin%2C+saya+mau+dijadwalkan+untuk+demo&type=phone_number&app_absent=0');
     await page2.close();
+}
+
+async validateHeroBannerContent(){
+    await this.page.waitForSelector(this.hero_banner_image);
+    await expect(this.page.locator(this.hero_banner_content)).toHaveText("Jualan online dimana aja, kelola semuanya di Melaka!");
+    await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("Manajemen Inventori");
+    await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("Catatan Keuangan");
+    await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("Manajemen Order");
+    await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("Integrasi Marketplace");
+    await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("Webinar");
+    await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("Analisa Pelanggan");
+    await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("Promosi Marketplace");
+    await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("+ Fitur Lainnya");
 }
 
 }

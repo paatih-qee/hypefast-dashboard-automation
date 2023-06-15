@@ -45,7 +45,7 @@ test('Landingpage - Verify click daftar sekarang button on header ( tags: @melak
     // wait register page file for assert already move to login page after click masuk button
 });
 
-test('Landingpage - Verify click daftar sekarang link from banner ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verify click "MULAI GUNAKAN, GRATIS!" link from banner ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     await landingPage.goToRegisterPageFromBanner();
     // wait register page file for assert already move to login page after click masuk button
@@ -133,7 +133,7 @@ test('Landingpage - Verify click syarat dan ketentuan text link on footer ( tags
     // wait syarat dan ketentuan page file for assert already move to event page after click syarat dan ketentuan text link from footer
 });
 
-test('Landingpage - User will be redirected to main dashboard if have login session ( tags:  @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - User will be redirected to main dashboard if have login session ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // Go to landingpage
     await landingPage.goToLandingpage();
@@ -151,12 +151,12 @@ test('Landingpage - User will be redirected to main dashboard if have login sess
     await landingPage.verifyNotOnTheLandingPage();
 });
 
-test('Landingpage - Verify click help center text link on footer ( tags:  @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verify click help center text link on footer ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     await landingPage.goToHelpCenterPage();
 });
 
-test('Landingpage - Open landingpage from dashboard using verified account  ( tags:  @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Open landingpage from dashboard using verified account  ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
     const verified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME'], phone:'+6281281337720', email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']};
 
@@ -175,7 +175,7 @@ test('Landingpage - Open landingpage from dashboard using verified account  ( ta
     await homePage.HomePageCheck();
 });
 
-test('Landingpage - Open landingpage from dashboard using unverified account  ( tags:  @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Open landingpage from dashboard using unverified account  ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
     const unverified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME'], phone:'+6281281337728', email:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']};
 
@@ -200,7 +200,7 @@ test('Landingpage - Open Melaka Market from Melaka Landing Page ( tags: @melaka-
 });
 
 
-test('Landingpage - Validate schedule demo and contact us via whatsapp button ( tags:  @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // Validate schedule demo and contact us via whatsapp button on landing page non login
     await landingPage.validateScheduleDemoButton();
@@ -325,7 +325,7 @@ test('Landingpage - Verified logged in user access melaka market from header ( t
     // validate move [R2 new landing page scope]
 });
 
-test('Landingpage - Verified logged in user access "MULAI GUNAKAN, GRATIS!" from hero banner ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access "MULAI GUNAKAN, GRATIS!" from hero banner ( tags:@new-hero-banner @improvement-landing-page )', async ({page})=>
 {
     const user_type = "login";
 
@@ -336,18 +336,19 @@ test('Landingpage - Verified logged in user access "MULAI GUNAKAN, GRATIS!" from
     // go to landing page
     await homePage.clickGoToLandingPage();
     // click access
-    await landingPage.goToStartNowFromHeroBanner("user_type");
+    await landingPage.goToStartNowFromHeroBanner(user_type);
 });
 
-test('Landingpage - Guest user access "MULAI GUNAKAN, GRATIS!" from hero banner ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Guest user access "MULAI GUNAKAN, GRATIS!" from hero banner ( tags:@new-hero-banner @improvement-landing-page )', async ({page})=>
 {
     const user_type = "guest";
 
     // click access
+    await landingPage.validateHeroBannerContent();
     await landingPage.goToStartNowFromHeroBanner(user_type);
 });
 
-test('Landingpage - Verified logged in user access "Jadwalkan Demo" from hero banner ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access "Jadwalkan Demo" from hero banner ( tags:@new-hero-banner @improvement-landing-page )', async ({page})=>
 {
     // click access
     await landingPage.goToRequestDemoFromheroBanner();
