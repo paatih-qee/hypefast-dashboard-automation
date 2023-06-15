@@ -24,7 +24,8 @@ constructor(page) {
     this.forgot_password_text_link = '[data-testid="login__link__forgot-password"]>a';
     this.login_button = '[data-testid="login__button__login"]';
     this.register_text_link = '[data-testid="login_text-link__register"]';
-    this.one_signal_cancel = '[id="onesignal-slidedown-cancel-button"]'
+    this.one_signal_cancel = '[id="onesignal-slidedown-cancel-button"]';
+    this.home_ikhtisar_title = '[data-testid="main-dashboard-ikhtisar__text__title"]';
 }
 
 async goToLoginPage() {
@@ -209,6 +210,7 @@ async validateLoginForm(){
 }
 
 async checkNotificationReminder() {
+    await this.page.waitForSelector(this.home_ikhtisar_title,{timeout:5000}); 
     try{
         await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000}); 
         const oneSignalReminder = await this.page.locator(this.one_signal_cancel).isVisible();
