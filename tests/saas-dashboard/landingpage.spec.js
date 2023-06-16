@@ -230,7 +230,7 @@ test('Landingpage - Validate landing page header sub menu ( tags:@new-header-lp 
     await landingPage.validateHeaderAsGuest();
 });
 
-test('Landingpage - Verified logged in user access integrasi marketplace from header ( tags:@new-header-lp @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access integrasi marketplace from header ( tags: @new-header-lp @improvement-landing-page )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -243,7 +243,7 @@ test('Landingpage - Verified logged in user access integrasi marketplace from he
     // validate move
 });
 
-test('Landingpage - Verified logged in user access manajemen inventori from header ( tags:@new-header-lp @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access manajemen inventori from header ( tags: @new-header-lp @improvement-landing-page )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();

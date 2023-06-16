@@ -189,6 +189,8 @@ constructor(page) {
     this.notification_message_body = '[data-testid="innapp-notification-list__text__message-body"]';
     this.notification_message_time = '[data-testid="innapp-notification-list__text__message-time"]';
     this.notification_list_empty = '[data-testid="innapp-notification-list__text__empty-notification"]';
+    // push notification
+    this.one_signal_cancel = '[id="onesignal-slidedown-cancel-button"]';
 }
 
 async clickEditProfileMenu() {
@@ -1333,6 +1335,19 @@ async clickFirstNotification(){
     await this.page.click(this.notification_list_message);
     // validate notification list is closed
     await expect(this.page.locator(this.notification_list_message)).not.toBeVisible();
+}
+
+async checkNotificationReminder() {
+    await this.page.waitForSelector(this.akunku_menu,{timeout:5000});
+    try{
+        await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000});
+        const oneSignalReminder = await this.page.locator(this.one_signal_cancel).isVisible();
+    if (oneSignalReminder) {
+        await this.page.click(this.one_signal_cancel);
+    }
+    } catch (error) {
+        console.log("no pushup notif popup displayed");
+    }
 }
 
 }

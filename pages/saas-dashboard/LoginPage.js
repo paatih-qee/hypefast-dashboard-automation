@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const { HomePage } = require("./HomePage");
 const {LandingPage} = require('./LandingPage');
 
 class LoginPage {
@@ -8,6 +9,7 @@ constructor(page) {
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     this.header = new LandingPage(this.page);
+    this.home = new HomePage(this.page);
     // headers
     this.home_menu = '[data-testid="landing__menu__home"]:visible';
     this.edukasi_menu = '[data-testid="landing__menu__education"]:visible';
@@ -24,8 +26,6 @@ constructor(page) {
     this.forgot_password_text_link = '[data-testid="login__link__forgot-password"]>a';
     this.login_button = '[data-testid="login__button__login"]';
     this.register_text_link = '[data-testid="login_text-link__register"]';
-    this.one_signal_cancel = '[id="onesignal-slidedown-cancel-button"]';
-    this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     // melaka logo
     this.melaka_logo = '[data-testid="landing__logo__melaka"]';    
 }
@@ -44,7 +44,7 @@ async loginWithVerifiedAccountToSaaSDashboard() {
     await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
-    await this.checkNotificationReminder();
+    await this.home.checkNotificationReminder();
 }
 
 async loginWithPromotionAccount() {
@@ -56,7 +56,7 @@ async loginWithPromotionAccount() {
     await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
-    await this.checkNotificationReminder();
+    await this.home.checkNotificationReminder();
 }
 
 async loginWithPromotionVoucherAccount() {
@@ -66,7 +66,7 @@ async loginWithPromotionVoucherAccount() {
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']);
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
-    await this.checkNotificationReminder();
+    await this.home.checkNotificationReminder();
 }
 
 async loginWithUnverifiedAccountToSaaSDashboard() {
@@ -78,7 +78,7 @@ async loginWithUnverifiedAccountToSaaSDashboard() {
     await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
-    await this.checkNotificationReminder();
+    await this.home.checkNotificationReminder();
 }
 
 async loginWithCertainAccountToSaaSDashboard(email, password) {
@@ -91,7 +91,7 @@ async loginWithCertainAccountToSaaSDashboard(email, password) {
     await this.page.click(this.login_button);
     const cookies = await this.page.context().cookies();
     await expect(this.page).toHaveURL(/.*\//);
-    await this.checkNotificationReminder();
+    await this.home.checkNotificationReminder();
 }
 
 async failedLoginWithEmptyData() {
@@ -218,19 +218,6 @@ async validateLoginForm(){
     await expect(this.page.locator(this.email_text_field)).toBeVisible();
     await expect(this.page.locator(this.kata_sandi_text_field)).toBeVisible();
     await expect(this.page.locator(this.login_button)).toBeVisible();
-}
-
-async checkNotificationReminder() {
-    await this.page.waitForSelector(this.akunku_menu,{timeout:5000});
-    try{
-        await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000});
-        const oneSignalReminder = await this.page.locator(this.one_signal_cancel).isVisible();
-    if (oneSignalReminder) {
-        await this.page.click(this.one_signal_cancel);
-    }
-    } catch (error) {
-        console.log("no pushup notif popup displayed");
-    }
 }
 
 }

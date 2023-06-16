@@ -6,6 +6,7 @@ var env = process.env.ENV;
 // test data
 const verified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME'], phone:'+6281281337720', email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']};
 const unverified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME'], phone:'+6281281337728', email:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']};
+test.describe.configure({ mode: 'parallel' });
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -123,7 +124,7 @@ test('Edit Profile - User edit informasi umum then input name less than 5 char i
     await editProfilePage.inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField();
 });
 
-test('Edit Profile - User successfully edit email and login using old email and new email ( tags: @melaka-edit-profile @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
+test('Edit Profile - User successfully edit email and login using old email and new email ( tags:@flacky-test-only @melaka-edit-profile @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -135,7 +136,7 @@ test('Edit Profile - User successfully edit email and login using old email and 
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Dismiss notification popup
-    await loginPage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button from edit profile page
@@ -174,7 +175,7 @@ test.skip('Edit Profile - User successfully edit email with input password and l
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Dismiss notification popup
-    await loginPage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button from edit profile page
@@ -201,7 +202,7 @@ test.skip('Edit Profile - User successfully edit email with input password and l
     await homePage.verifySuccessLogin();
 });
 
-test('Edit Profile - User edit email using current email ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
+test('Edit Profile - User edit email using current email ( tags:@flacky-test-only @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -268,7 +269,7 @@ test('Edit Profile - User edit email using new email and register using old emai
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Dismiss notification popup
-    await loginPage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button from edit profile page
@@ -295,7 +296,7 @@ test('Edit Profile - User edit email using new email and register using old emai
     await registerPage.registerNewUserToSAASDashboard(new_user1);
 });
 
-test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-onb-production @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel)', async ({page})=>
+test('Edit Profile - User successfully edit password and login using old password and new password ( tags:@flacky-test-only @melaka-edit-profile @melaka-onb-production @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel)', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -307,7 +308,7 @@ test('Edit Profile - User successfully edit password and login using old passwor
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Dismiss notification popup
-    await loginPage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button from edit profile page
@@ -332,7 +333,7 @@ test('Edit Profile - User successfully edit password and login using old passwor
     await homePage.verifySuccessLogin();
 });
 
-test('Edit Profile - User successfully edit password using current password ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
+test('Edit Profile - User successfully edit password using current password ( tags:@flacky-test-only @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -370,7 +371,7 @@ test('Edit Profile - User edit password using invalid password ( tags: @melaka-e
     await editProfileChangePasswordPage.inputInvalidPassword();
 });
 
-test('Edit Profile - Change status account from unverified to verified after register account ( tags: @melaka-edit-profile @melaka-parallel @smoke-test-melaka-accounts-parallel)', async ({page})=>
+test('Edit Profile - Change status account from unverified to verified after register account ( tags:@flacky-test-only @melaka-edit-profile @melaka-parallel @smoke-test-melaka-accounts-parallel)', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -381,7 +382,7 @@ test('Edit Profile - Change status account from unverified to verified after reg
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Dismiss notification popup
-    await loginPage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button edit profile page
@@ -413,7 +414,7 @@ test('Edit Profile - Change status account from unverified to verified from edit
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Dismiss notification popup
-    await loginPage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button edit profile page
@@ -441,7 +442,7 @@ test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edi
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user2);
     // Dismiss notification popup
-    await loginPage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Click logout button from avatar
     await homePage.clickKeluarMenu();
     // Login using registered email and password
@@ -464,7 +465,7 @@ test.skip('Edit Profile - Verify expired verification link ( tags: @melaka-edit-
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(new_user1);
     // Dismiss notification popup
-    await loginPage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Login using registered email and password
     await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
     // Click edit profile menu from akunku menu (avatar)
@@ -496,7 +497,7 @@ test('Edit Profile - Logout from edit profile page ( tags: @melaka-edit-profile 
     await loginPage.verifySucessLogout();
 });
 
-test('Edit Profile - Logout from avatar ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Edit Profile - Logout from avatar ( tags:@flacky-test-only @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -523,7 +524,7 @@ test('Edit Profile - Register new account and change email then open old email v
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Dismiss notification popup
-    await loginPage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button edit profile page
