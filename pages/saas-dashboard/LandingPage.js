@@ -73,6 +73,71 @@ constructor(page) {
     this.hero_banner_image = '[data-testid="landing-hero__image__melaka-screenshot"]';
     // melaka logo
     this.melaka_logo = '[data-testid="landing__logo__melaka"]';
+    // improvement feature section
+    this.feature_title_marketplace_intergration = '[data-testid="landing-feature__text__marketplace-integration-title"]';
+    this.feature_content_marketplace_integration = '[data-testid="landing-feature__text__marketplace-integration-content"]';
+    this.feature_subcontent_marketplace_integration = '[data-testid="landing-feature__text__marketplace-integration-sub-content"]';
+    this.feature_redirection_marketplace_integration = '[data-testid="landing-feature__text-link__marketplace-integration-more"]';
+    this.feature_image_marketplace_integration = '[data-testid="landing-feature__image__marketplace-integration-image"]';
+    this.feature_title_shop_management = '[data-testid="landing-feature__text__shop-management-title"]';
+    this.feature_content_shop_management = '[data-testid="landing-feature__text__shop-management-content"]';
+    this.feature_subcontent_shop_management = '[data-testid="landing-feature__text__shop-management-sub-content"]';
+    this.feature_redirection_shop_management = '[data-testid="landing-feature__text-link__shop-management-more"]';
+    this.feature_image_shop_management = '[data-testid="landing-feature__image__shop-management-image"]';
+    this.feature_title_acc_jurnal = '[data-testid="landing-feature__text__acc-jurnal-title"]';
+    this.feature_content_acc_jurnal = '[data-testid="landing-feature__text__acc-jurnal-content"]';
+    this.feature_subcontent_acc_jurnal = '[data-testid="landing-feature__text__acc-jurnal-sub-content"]';
+    this.feature_redirection_acc_jurnal = '[data-testid="landing-feature__text-link__acc-jurnal-more"]';
+    this.feature_image_acc_jurnal = '[data-testid="landing-feature__image__acc-jurnal-image"]';
+    this.feature_title_consumer = '[data-testid="landing-feature__text__consumer-title"]';
+    this.feature_content_consumer = '[data-testid="landing-feature__text__consumer-content"]';
+    this.feature_subcontent_consumer = '[data-testid="landing-feature__text__consumer-sub-content"]';
+    this.feature_redirection_consumer = '[data-testid="landing-feature__text-link__consumer-more"]';
+    this.feature_image_consumer = '[data-testid="landing-feature__image__consumer-image"]';
+    this.feature_title_selling_idea = '[data-testid="landing-feature__text__selling-idea-title"]';
+    this.feature_content_selling_idea = '[data-testid="landing-feature__text__selling-idea-content"]';
+    this.feature_subcontent_selling_idea = '[data-testid="landing-feature__text__selling-idea-sub-content"]';
+    this.feature_redirection_selling_idea = '[data-testid="landing-feature__text-link__selling-idea-more"]';
+    this.feature_image_selling_idea = '[data-testid="landing-feature__image__selling-idea-image"]';
+    this.feature_title_melaka_academy = '[data-testid="landing-feature__text__melaka-academy-title"]';
+    this.feature_content_melaka_academy = '[data-testid="landing-feature__text__melaka-academy-content"]';
+    this.feature_subcontent_melaka_academy = '[data-testid="landing-feature__text__melaka-academy-sub-content"]';
+    this.feature_redirection_melaka_academy = '[data-testid="landing-feature__text-link__melaka-academy-more"]';
+    this.feature_image_melaka_academy = '[data-testid="landing-feature__image__melaka-academy-image"]';
+    // improvement testimonial section
+    this.testimonial_title = '[data-testid="landing-testimonial__text__title"]';
+    this.testimonial_first_content = '[data-testid="landing-testimonial__text__first-content"]';
+    this.testimonial_first_subcontent = '[data-testid="landing-testimonial__text__first-subcontent"]';
+    this.testimonial_first_content_sender = '[data-testid="landing-testimonial__text__first-content-sender"]';
+    this.testimonial_second_content = '[data-testid="landing-testimonial__text__second-content"]';
+    this.testimonial_second_subcontent = '[data-testid="landing-testimonial__text__second-subcontent"]';
+    this.testimonial_second_content_sender = '[data-testid="landing-testimonial__text__second-content-sender"]';
+    this.testimonial_third_content = '[data-testid="landing-testimonial__text__third-content"]';
+    this.testimonial_third_subcontent = '[data-testid="landing-testimonial__text__third-subcontent"]';
+    this.testimonial_third_content_sender = '[data-testid="landing-testimonial__text__third-content-sender"]';
+    this.testimonial_start_now_btn = '[data-testid="landing-testimonial__button__sign-up"]';
+    this.testimonial_request_demo = '[data-testid="landing-testimonial__button__schedule-demo"]';
+    // improvement one section above footer
+    this.above_footer_certified = '[data-testid="landing-above-footer__text__security-privacy-certified"]';
+    this.above_footer_customer_service = '[data-testid="landing-above-footer__text__customer_service"]';
+    this.above_footer_start_now_btn = '[data-testid="landing-above-footer__button__sign-up"]';
+    // improvement footer section
+    this.footer_melaka_logo = '[data-testid="landing-footer__image__melaka-logo"]';
+    this.footer_customer_care = '[data-testid="landing-footer__text__melaka-customer-care"]';
+    this.footer_complaint_contact = '[data-testid="landing-footer__text__complaint-contact"]';
+    this.footer_kominfo_logo = '[data-testid="landing-footer__image__kominfo-logo"]';
+    this.marketplace_integration_txt_link = '[data-testid="landing-footer__text-link__melaka-logo"]';
+    this.manajemen_inventori_txt_link = '[data-testid="landing-footer__text-link__manajemen-inventori"]';
+    this.manajemen_order_txt_link = '[data-testid="landing-footer__text-link__manajemen-order"]';
+    this.accounting_jurnal_txt_link = '[data-testid="landing-footer__text-link__accounting-jurnal"]';
+    this.consumer_demografis_txt_link = '[data-testid="landing-footer__text-link__consumer-demografis"]';
+    this.marketplace_promotion_txt_link = '[data-testid="landing-footer__text-link__marketplace-promotion"]';
+    this.selling_idea_txt_link = '[data-testid="landing-footer__text-link__selling-idea"]';
+    this.melaka_tiktok = '[data-testid="landing-footer__text-link__tiktok"]';
+    this.melaka_instagram = '[data-testid="landing-footer__text-link__instagram"]';
+    this.melaka_youtube = '[data-testid="landing-footer__text-link__youtube"]';
+    this.melaka_tiktok = '[data-testid="landing-footer__text-link__tiktok"]';
+    this.melaka_facebook = '[data-testid="landing-footer__text-link__facebook"]';
 }
 
 async goToLandingpage() {
@@ -455,6 +520,159 @@ async validateHeroBannerContent(){
     await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("Analisa Pelanggan");
     await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("Promosi Marketplace");
     await expect(this.page.locator(this.hero_banner_subcontent)).toContainText("+ Fitur Lainnya");
+}
+
+async validateFeatureMPIntegrationContent(){
+    await this.page.waitForSelector(this.feature_title_marketplace_intergration);
+    await expect(this.page.locator(this.feature_title_marketplace_intergration)).toHaveText("INTEGRASI ANTAR MARKETPLACE");
+    await expect(this.page.locator(this.feature_content_marketplace_integration)).toHaveText("Punya banyak toko di banyak marketplace? Koneksikan aja dulu");
+    await expect(this.page.locator(this.feature_subcontent_marketplace_integration)).toHaveText("Dengan Melaka, kamu dapat memusatkan seluruh manajemen toko online-mu diberbagai marketplace hanya di satu platform saja.");
+    await expect(this.page.locator(this.feature_redirection_marketplace_integration)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_image_marketplace_integration)).toBeVisible();
+}
+
+async accessFeatureMPIntegration(){
+    await this.page.waitForSelector(this.feature_redirection_marketplace_integration);
+    await this.page.click(this.feature_redirection_marketplace_integration);
+}
+
+async validateFeatureShopManajemenContent(){
+    await this.page.waitForSelector(this.feature_title_shop_management);
+    await expect(this.page.locator(this.feature_title_shop_management)).toHaveText("MANAJEMEN TOKO");
+    await expect(this.page.locator(this.feature_content_shop_management)).toHaveText("Atur inventori dan pesanan toko online-mu dengan mudah dan terpusat");
+    await expect(this.page.locator(this.feature_subcontent_shop_management)).toHaveText("Kurangi resiko stok tidak sinkron ataupun pesanan lupa diproses karena report mesti buka semua marketplace.");
+    await expect(this.page.locator(this.feature_redirection_shop_management)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_image_shop_management)).toBeVisible();
+}
+
+async accessFeatureShopManajemen(){
+    await this.page.waitForSelector(this.feature_redirection_shop_management);
+    await this.page.click(this.feature_redirection_shop_management);
+}
+
+async validateFeatureAccountingJurnalContent(){
+    await this.page.waitForSelector(this.feature_title_acc_jurnal);
+    await expect(this.page.locator(this.feature_title_acc_jurnal)).toHaveText("CATATAN KEUANGAN");
+    await expect(this.page.locator(this.feature_content_acc_jurnal)).toHaveText("Lihat hasil penjualan disemua toko online dengan mudah");
+    await expect(this.page.locator(this.feature_subcontent_acc_jurnal)).toHaveText("Tidak pusing lihat laporan penjualan satu per satu dari tiap marketplace. Melaka bisa tampilkan semuanya untukmu");
+    await expect(this.page.locator(this.feature_redirection_acc_jurnal)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_image_acc_jurnal)).toBeVisible();
+}
+
+async accessFeatureAccountingJurnal(){
+    await this.page.waitForSelector(this.feature_redirection_acc_jurnal);
+    await this.page.click(this.feature_redirection_acc_jurnal);
+}
+
+async validateFeatureConsumerDemographyContent(){
+    await this.page.waitForSelector(this.feature_title_consumer);
+    await expect(this.page.locator(this.feature_title_consumer)).toHaveText("ANALISIS PELANGGAN DAN PROMOSI");
+    await expect(this.page.locator(this.feature_content_consumer)).toHaveText("Bikin promosi yang tepat dan gak bingung kalau tahu targetnya!");
+    await expect(this.page.locator(this.feature_subcontent_consumer)).toHaveText("Maksimalkan keuntungan dari promosi yang kamu buat dengan mengetahui target pasarmu supaya promosi mu tepat sasaran.");
+    await expect(this.page.locator(this.feature_redirection_consumer)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_image_consumer)).toBeVisible();
+}
+
+async accessFeatureConsumerDemography(){
+    await this.page.waitForSelector(this.feature_redirection_consumer);
+    await this.page.click(this.feature_redirection_consumer);
+}
+
+async validateFeatureSellingIdeaContent(){
+    await this.page.waitForSelector(this.feature_title_selling_idea);
+    await expect(this.page.locator(this.feature_title_selling_idea)).toHaveText("CARI IDE BUAT BANTU JUALAN");
+    await expect(this.page.locator(this.feature_content_selling_idea)).toHaveText("Cari ide produk mudah banget dibantu sama AI");
+    await expect(this.page.locator(this.feature_subcontent_selling_idea)).toHaveText("cari ide produk ga ribet lagi, kali ini dibantu sama Kecerdasan Buatan (AI), yuk cobain di Melaka!");
+    await expect(this.page.locator(this.feature_redirection_selling_idea)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_image_selling_idea)).toBeVisible();
+}
+
+async accessFeatureSellingIdea(){
+    await this.page.waitForSelector(this.feature_redirection_selling_idea);
+    await this.page.click(this.feature_redirection_selling_idea);
+}
+
+async validateFeatureMelakaAcademyContent(){
+    await this.page.waitForSelector(this.feature_title_melaka_academy);
+    await expect(this.page.locator(this.feature_title_melaka_academy)).toHaveText("MELAKA ACADEMY");
+    await expect(this.page.locator(this.feature_content_melaka_academy)).toHaveText("Ikut webinar ekslusif untuk menambah ilmu berbisnis");
+    await expect(this.page.locator(this.feature_subcontent_melaka_academy)).toHaveText("Sebagai pengguna melaka, kamu dapat mengikuti webinar-webinar keren yang diadakan oleh Melaka, lho!");
+    await expect(this.page.locator(this.feature_redirection_melaka_academy)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_image_melaka_academy)).toBeVisible();
+}
+
+async accessFeatureMelakaAcademy(){
+    await this.page.waitForSelector(this.feature_redirection_melaka_academy);
+    await this.page.click(this.feature_redirection_melaka_academy);
+}
+
+async validateTestimonialContent(){
+    await this.page.waitForSelector(this.testimonial_title);
+    await expect(this.page.locator(this.testimonial_title)).toHaveText("1.000+ penjual online sudah menggunakan Melaka");
+    await expect(this.page.locator(this.testimonial_first_content)).toHaveText("Seriously,helpful banget!");
+    await expect(this.page.locator(this.testimonial_first_content_sender)).toHaveText("Imanda Restika - Soleram");
+    await expect(this.page.locator(this.testimonial_second_content)).toHaveText("So far sudah oke!Totally helpful");
+    await expect(this.page.locator(this.testimonial_second_content_sender)).toHaveText("Ahmad Nurul Fajri - Luxcrime");
+    await expect(this.page.locator(this.testimonial_third_content)).toHaveText("Love it!Fitur nya lengkap banget.");
+    await expect(this.page.locator(this.testimonial_third_content_sender)).toHaveText("Denny Santoso - Bonnels");
+}
+
+async goToRequestDemoFromTestimonial(){
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.testimonial_request_demo)
+      ]);
+    await expect(page2).toHaveURL('https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin%2C+saya+mau+dijadwalkan+untuk+demo&type=phone_number&app_absent=0');
+    await page2.close();
+}
+
+async goToStartNowFromTestimonialSection(user_type){
+    await this.page.click(this.hero_banner_start_now_btn);
+    switch (user_type){
+        case ('login'):
+            await expect(this.page).toHaveURL(/.*\/dashboard/);
+            break;
+        case ('guest'):
+            await expect(this.page).toHaveURL(/.*\/register/);
+            break;
+        default:
+            throw Error('Please input : user type (login or guest)');
+    }
+}
+
+async clickFooterMPIntegration() {
+    await this.page.waitForSelector(this.marketplace_integration_txt_link);
+    await this.page.click(this.marketplace_integration_txt_link);
+}
+
+async clickFooterInventoriManajemen() {
+    await this.page.waitForSelector(this.manajemen_inventori_txt_link);
+    await this.page.click(this.manajemen_inventori_txt_link);
+}
+
+async clickFooterOrderManajemen() {
+    await this.page.waitForSelector(this.manajemen_order_txt_link);
+    await this.page.click(this.manajemen_order_txt_link);
+}
+
+async clickFooterAccountingJurnal() {
+    await this.page.waitForSelector(this.accounting_jurnal_txt_link);
+    await this.page.click(this.accounting_jurnal_txt_link);
+}
+
+async clickFooterConsumerDemographic() {
+    await this.page.waitForSelector(this.consumer_demografis_txt_link);
+    await this.page.click(this.consumer_demografis_txt_link);
+}
+
+async clickFooterMPPromotion() {
+    await this.page.waitForSelector(this.marketplace_promotion_txt_link);
+    await this.page.click(this.marketplace_promotion_txt_link);
+}
+
+async clickFooterSellingIdea() {
+    await this.page.waitForSelector(this.selling_idea_txt_link);
+    await this.page.click(this.selling_idea_txt_link);
 }
 
 }

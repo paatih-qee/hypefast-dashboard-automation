@@ -14,6 +14,11 @@ test.beforeEach(async({page}, testInfo)=>
     homePage = SaasDashboard.getHomePage();
     editProfilePage = SaasDashboard.getEditProfilePage();
     await landingPage.goToLandingpage();
+    mpConnectionPage = SaasDashboard.getMarketplaceConnectionPage();
+    managementInventoryProductListPage = SaasDashboard.getManagementInventoryProductListPage();
+    myOrderPage = SaasDashboard.getMyOrderPage();
+    journalPage = SaasDashboard.getAccountingJournalPage();
+    customerInfographicPage = SaasDashboard.getCustomerInfographicPage();
 });
 
 test('Landingpage - Verify click home text link on header ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
@@ -353,4 +358,277 @@ test('Landingpage - Verified logged in user access "Jadwalkan Demo" from hero ba
     // click access
     await landingPage.goToRequestDemoFromheroBanner();
 
+});
+
+// new landing page , feature section 
+test('Landingpage - Verified logged in user validate feature section "INTEGRASI ANTAR MARKETPLACE" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access integrasi marketplace from feature section
+    await landing.accessFeatureMPIntegration();
+});
+
+test('Landingpage - Guest user validate feature section "INTEGRASI ANTAR MARKETPLACE" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // validate feature section integrasi marketplace
+    await landingPage.validateFeatureMPIntegrationContent();
+    // access integrasi marketplace from feature section
+    await landingPage.accessFeatureMPIntegration();
+});
+
+test('Landingpage - Verified logged in user validate feature section "Manajemen Toko" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access Manajemen Toko from feature section
+    await landingPage.accessFeatureShopManajemen();
+});
+
+test('Landingpage - Guest user validate feature section "Manajemen Toko" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // validate feature section Manajemen Toko
+    await landingPage.validateFeatureShopManajemenContent();
+    // access iManajemen Toko from feature section
+    await landingPage.accessFeatureShopManajemen();
+});
+
+test('Landingpage - Verified logged in user validate feature section "Catatan Keuangan" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access Catatan Keuangan from feature section
+    await landingPage.accessFeatureAccountingJurnal();
+});
+
+test('Landingpage - Guest user validate feature section "Catatan Keuangan" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // validate feature section Manajemen Toko
+    await landingPage.validateFeatureAccountingJurnalContent();
+    // access Catatan Keuangan from feature section
+    await landingPage.accessFeatureAccountingJurnal();
+});
+
+test('Landingpage - Verified logged in user validate feature section "Analisa Pelanggan & Promosi" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access Analisa Pelanggan & Promosi from feature section
+    await landingPage.accessFeatureConsumerDemography();
+});
+
+test('Landingpage - Guest user validate feature section "Analisa Pelanggan & Promosi" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // validate feature section Analisa Pelanggan & Promosi
+    await landingPage.validateFeatureConsumerDemographyContent();
+    // access Analisa Pelanggan & Promosi from feature section
+    await landingPage.accessFeatureConsumerDemography();
+});
+
+test('Landingpage - Verified logged in user validate feature section "Cari Ide" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access Cari Ide from feature section
+    await landingPage.accessFeatureSellingIdea();
+});
+
+test('Landingpage - Guest user validate feature section "Cari Ide" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // validate feature section Cari Ide
+    await landingPage.validateFeatureSellingIdeaContent();
+    // access Cari Ide from feature section
+    await landingPage.accessFeatureSellingIdea();
+});
+
+test('Landingpage - Verified logged in user validate feature section "Melaka Academy" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access Melaka acedemy from feature section
+    await landingPage.accessFeatureMelakaAcademy();
+});
+
+test('Landingpage - Guest user validate feature section "Melaka Academy" ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // validate feature section Melaka Acedemy
+    await landingPage.validateFeatureMelakaAcademyContent();
+    // access Melaka academy from feature section
+    await landingPage.accessFeatureMelakaAcademy();
+});
+
+//new landing page , testimonial section
+test('Landingpage - Verified logged in user validate access to "MULAI GUNAKAN,GRATIS" from testimonial section ( tags: @improvement-landing-page )', async ({page})=>
+{
+    const user_type = "login";
+
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access MULAI GUNAKAN GRATIS from testimonial section
+    await landingPage.goToStartNowFromTestimonialSection(user_type);
+});
+
+test('Landingpage - Guest user validate access to "MULAI GUNAKAN,GRATIS" from testimonial section ( tags: @improvement-landing-page )', async ({page})=>
+{
+    const user_type = "guest";
+
+    // validate testimonial section
+    await landingPage.validateTestimonialContent();
+    // click access MULAI GUNAKAN GRATIS from testimonial section
+    await landingPage.goToStartNowFromTestimonialSection(user_type);
+});
+
+test('Landingpage - Verified logged in user access "Jadwalkan Demo" from testimonial section ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // click access
+    await landingPage.goToRequestDemoFromTestimonial();
+});
+
+//new landing page , footer section 
+test('Landingpage - Verified logged in user access "Integrasi Antar Marketplace" from footer ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access integrasi marketplace from feature section
+    await landing.clickFooterMPIntegration();
+    // validate 
+    await mpConnectionPage.verifyMarketplaceConnectionPage();
+});
+
+test('Landingpage - Guest user access "Integrasi Antar Marketplace" from footer( tags: @improvement-landing-page )', async ({page})=>
+{
+    // access integrasi marketplace from feature section
+    await landingPage.clickFooterMPIntegration();
+    // login page
+    await loginPage.loginWithPromotionAccount();
+    // validate page marketplace integration page
+    await mpConnectionPage.verifyMarketplaceConnectionPage();
+});
+
+test('Landingpage - Verified logged in user access "Manajemen Inventori" from footer ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access integrasi marketplace from feature section
+    await landing.clickFooterInventoriManajemen();
+    // validate 
+    await managementInventoryProductListPage.validateProductListPageStaticText();
+});
+
+test('Landingpage - Guest user access "Manajemen Inventori" from footer( tags: @improvement-landing-page )', async ({page})=>
+{
+    // access integrasi marketplace from feature section
+    await landingPage.clickFooterInventoriManajemen();
+    // login page
+    await loginPage.loginWithPromotionAccount();
+    // validate page marketplace integration page
+    await managementInventoryProductListPage.validateProductListPageStaticText();
+});
+
+test('Landingpage - Verified logged in user access "Manajemen Order" from footer ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access integrasi marketplace from feature section
+    await landing.clickFooterOrderManajemen();
+    // validate 
+    await myOrderPage.verifyHeaderOrderPage();
+});
+
+test('Landingpage - Guest user access "Manajemen Order" from footer( tags: @improvement-landing-page )', async ({page})=>
+{
+    // access integrasi marketplace from feature section
+    await landingPage.clickFooterOrderManajemen();
+    // login page
+    await loginPage.loginWithPromotionAccount();
+    // validate page marketplace integration page
+    await myOrderPage.verifyHeaderOrderPage();
+});
+
+test('Landingpage - Verified logged in user access "Catatan Keuangan" from footer ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access integrasi marketplace from feature section
+    await landing.clickFooterAccountingJurnal();
+    // validate 
+    await journalPage.validateDisclaimerPopup();
+});
+
+test('Landingpage - Guest user access "Catatan Keuangan" from footer( tags: @improvement-landing-page )', async ({page})=>
+{
+    // access integrasi marketplace from feature section
+    await landingPage.clickFooterAccountingJurnal();
+    // login page
+    await loginPage.loginWithPromotionAccount();
+    // validate page marketplace integration page
+    await journalPage.validateDisclaimerPopup();
+});
+
+test('Landingpage - Verified logged in user access "Analisa Pelanggan" from footer ( tags: @improvement-landing-page )', async ({page})=>
+{
+    // go to login page
+    await landingPage.goToLoginPage();
+    // login using verified email
+    await loginPage.loginWithPromotionAccount();
+    // go to landing page
+    await homePage.clickGoToLandingPage();
+    // click access integrasi marketplace from feature section
+    await landing.clickFooterConsumerDemographic();
+    // validate 
+    await customerInfographicPage.verifyHeaderCustomerDemographicPage();
+});
+
+test('Landingpage - Guest user access "Analisa Pelanggan" from footer( tags: @improvement-landing-page )', async ({page})=>
+{
+    // access integrasi marketplace from feature section
+    await landingPage.clickFooterConsumerDemographic();
+    // login page
+    await loginPage.loginWithPromotionAccount();
+    // validate page marketplace integration page
+    await customerInfographicPage.verifyHeaderCustomerDemographicPage();
 });
