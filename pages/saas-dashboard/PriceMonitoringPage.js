@@ -9,8 +9,8 @@ constructor(page) {
     // Locators
     // Pantau Harga Page
     // -- page title
-    // this.price_monitoring_page_title = '[data-testid="price-monitoring__text__title"]';
-    // this.price_monitoring_description = '[data-testid="price-monitoring__text__subtitle"]';
+    this.price_monitoring_page_title = '[data-testid="price-monitoring__text__title"]';
+    this.price_monitoring_description = '[data-testid="price-monitoring__text__subtitle"]';
     this.price_monitoring_page_title = `//div/span[contains(text(),"Pantau Harga") and not(contains(text(),"Daftar"))]`;
     this.price_monitoring_description = 'text="Pantau harga produkmu dan lihat perbedaannya"';
     // -- add keyword button
@@ -28,17 +28,17 @@ constructor(page) {
     this.subscribtion_notif_bar_contact_admin_link = '[data-testid="price-monitoring-subscription__cta"]';
     this.subscribtion_notif_bar_expiry_date = '[data-testid="price-monitoring-subscription__expiry-date"]';
     // -- keyword list search bar
-    this.search_field = '[data-testid="price-monitoring__field__search"]';
+    this.search_field = '[data-testid="price-monitoring-keyword__search-bar"]';
     // -- keywords list result section (using index)
     this.keywords_text_link = '[data-testid="price-monitoring-keyword__name"]';
     this.see_detail_keywords_link = '[data-testid="price-monitoring-keyword__button__see-detail"]';
-    this.keywords_rules_price_title = '[data-testid="price-monitoring__text__price-rules-title"]';
-    this.keywords_rules_price_value = '[data-testid="price-monitoring-keyword__price"]';
-    this.keywords_rules_discount_title = '[data-testid="price-monitoring__text__discount-rules-title"]';
-    this.keywords_rules_discount_value = '[data-testid="price-monitoring-keyword__discount"]';
-    this.keywords_rules_frequency_title = '[data-testid="price-monitoring__text__freq-rules-title"]';
-    this.keywords_rules_frequency_value = '[data-testid="price-monitoring-keyword__frequency"]';
-    this.keywords_rules_channel_title = '[data-testid="price-monitoring__text__channel-rules-title"]';
+    this.keywords_rules_price_title = '[data-testid="price-monitoring-keyword__price__label"]';
+    this.keywords_rules_discount_title = '[data-testid="price-monitoring-keyword__discount__label"]';
+    this.keywords_rules_frequency_title = '[data-testid="price-monitoring-keyword__frequency__label"]';
+    this.keywords_rules_channel_title = '[data-testid="price-monitoring-keyword__channel__label"]';
+    this.keywords_rules_price_value = '[data-testid="price-monitoring-keyword__price__value"]';
+    this.keywords_rules_discount_value = '[data-testid="price-monitoring-keyword__discount__value"]';
+    this.keywords_rules_frequency_value = '[data-testid="price-monitoring-keyword__frequency__value"]';
     this.keywords_rules_channel_icon_shopee_value = '[data-testid="price-monitoring-keyword__channel-shopee"]';
     this.keywords_rules_channel_icon_tokopedia_value = '[data-testid="price-monitoring-keyword__channel-tokopedia"]';
     this.keywords_status = '[data-testid="price-monitoring__text__monitoring-status"]';
@@ -116,8 +116,11 @@ async validateUserType(subscribtion_plan, ex_date =''){
 async searchKeyword(query){
     // top of page
     await this.page.waitForSelector(this.search_field);
-    await expect(this.page.locator(this.search_field)).toHaveAttribute('placeholder','Cari Keyword');
-    await this.page.fill(this.search_field, query)
+    await expect(this.page.locator(this.search_field)).toHaveAttribute('placeholder','Cari keyword...');
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.search_field, query);
+    await this.page.locator(this.search_field).press('Enter');
+    await this.page.waitForTimeout(2000);
 }
 
 async clickLihatDetail(){
@@ -128,25 +131,25 @@ async clickLihatDetail(){
 async validateActiveKeyword(data){
     // -- keywords list result section (using first index)
     await this.page.waitForSelector(this.keywords_text_link);
-    await expect(this.page.locator(this.keywords_text_link).nth(0)).toHaveText(data.keyword);
-    await expect(this.page.locator(this.keywords_text_link).nth(0)).toBeClickable();
-    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).toHaveText('Lihat Detail');
-    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).toBeClickable();
-    await expect(this.page.locator(this.keywords_rules_price_title).nth(0)).toHaveText('Aturan Harga');
-    await expect(this.page.locator(this.keywords_rules_price_value).nth(0)).toHaveText(data.price_rules);
-    await expect(this.page.locator(this.keywords_rules_discount_title).nth(0)).toHaveText('Aturan Diskon');
-    await expect(this.page.locator(this.keywords_rules_discount_value).nth(0)).toHaveText(data.discount_rules);
-    await expect(this.page.locator(this.keywords_rules_frequency_title).nth(0)).toHaveText('Frekuensi');
-    await expect(this.page.locator(this.keywords_rules_frequency_value).nth(0)).toHaveText(data.freq_rules);
-    await expect(this.page.locator(this.keywords_rules_channel_title).nth(0)).toHaveText('Toko Online');
+    await expect(this.page.locator(this.keywords_text_link)).toHaveText(data.keyword);
+    await expect(this.page.locator(this.keywords_text_link)).toHaveAttribute('class',/text-blue-B700/)
+    await expect(this.page.locator(this.see_detail_keywords_link)).toHaveText('Lihat Detail');
+    await expect(this.page.locator(this.see_detail_keywords_link)).toBeEnabled();
+    await expect(this.page.locator(this.keywords_rules_price_title)).toHaveText('Aturan Harga');
+    await expect(this.page.locator(this.keywords_rules_price_value)).toHaveText(data.price_rules);
+    await expect(this.page.locator(this.keywords_rules_discount_title)).toHaveText('Aturan Diskon');
+    await expect(this.page.locator(this.keywords_rules_discount_value)).toHaveText(data.discount_rules);
+    await expect(this.page.locator(this.keywords_rules_frequency_title)).toHaveText('Frekuensi');
+    await expect(this.page.locator(this.keywords_rules_frequency_value)).toHaveText(data.freq_rules);
+    await expect(this.page.locator(this.keywords_rules_channel_title)).toHaveText('Toko Online');
     await this.validateChannelRules(data.channel_rules)
     // get latest update
-    let last_updated = await this.page.locator(this.keywords_rules_channel_title).nth(0).textContent();
+    let last_updated = await this.page.locator(this.keywords_latest_updates).textContent();
     last_updated = last_updated.replace('Update terakhir ', '');
-    await expect(this.page.locator(this.keywords_latest_updates).nth(0)).toHaveText('Update terakhir '+last_updated);
+    await expect(this.page.locator(this.keywords_latest_updates)).toHaveText('Update terakhir '+last_updated);
     // validate hapus keyword
-    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toHaveText('Hapus Keyword');
-    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toBeClickable();
+    await expect(this.page.locator(this.delete_keywords_button)).toHaveText('Hapus Keyword');
+    await expect(this.page.locator(this.delete_keywords_button)).toBeEnabled();
 }
 
 async validateOngoingKeyword(data){

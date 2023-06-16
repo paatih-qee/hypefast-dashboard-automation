@@ -9,7 +9,7 @@ constructor(page) {
     // Locators
     // Pantau Harga Page
     // -- page title
-    this.breadcrum_price_monitoring = '[data-testid="price-monitoring__text__breadcrumb"]';
+    this.breadcrum_price_monitoring = '[data-testid="breadcrumbs"]';
     this.price_monitoring_keyword_details_page_title = '[data-testid="price-monitoring-details__text__title"]';
     // -- period filter
     this.filter_period = '[data-testid="price-monitoring-details__icon__filter"]';
@@ -60,12 +60,12 @@ constructor(page) {
 async validateKeywordDetailsPageDefault(){
     // top of page
     // -- page title
-    await this.page.waitForSelector(this.price_monitoring_add_keyword_page_title);
+    await this.page.waitForSelector(this.price_monitoring_keyword_details_page_title);
     await expect(this.page.locator(this.breadcrum_price_monitoring).nth(0)).toHaveText('Pantau Harga');
     await expect(this.page.locator(this.breadcrum_price_monitoring).nth(1)).toHaveText('Detail Keyword');
     await expect(this.page.locator(this.price_monitoring_keyword_details_page_title)).toHaveText('Detail Keyword');
     await expect(this.page.locator(this.filter_period)).toBeVisible();
-    await expect(this.page.locator(this.filter_period_title)).toHaveText();
+    await expect(this.page.locator(this.filter_period_title)).toHaveText('Periode tanggal:');
     await expect(this.page.locator(this.filter_period_value)).toBeVisible(); // will convert to default later
 }
 
