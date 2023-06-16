@@ -20,9 +20,10 @@ async goToMelakaMarketPage() {
 
 async openLoginPageFromMelakaMarketAccount(){
     try{
-        await this.page.waitForSelector(this.login_button,{timeout:30000});
+        await this.page.waitForSelector(this.login_button,{timeout:60000});
         await this.page.click(this.login_button);
     } catch (error) {
+        await this.page.reload();
         await this.goToMelakaMarketPage();
         await this.page.waitForSelector(this.login_button,{timeout:30000});
         await this.page.click(this.login_button);

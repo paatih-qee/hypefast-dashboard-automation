@@ -126,16 +126,19 @@ async failedLoginWithInvalidPassword() {
 }
 
 async goToForgotPasswordFromLoginPage() {
-    await this.page.click(this.forgot_password_text_link );
+    await this.page.waitForSelector(this.forgot_password_text_link);
+    await this.page.click(this.forgot_password_text_link);
     await expect(this.page).toHaveURL(/.*\/forgot-password/);
 }
 
 async goToRegisterFromLoginPage() {
+    await this.page.waitForSelector(this.register_text_link);
     await this.page.click(this.register_text_link);
     await expect(this.page).toHaveURL(/.*\/register/);
 }
 
 async goToRegisterFromLoginPageFromMelakaMarket() {
+    await this.page.waitForSelector(this.register_text_link);
     await this.page.click(this.register_text_link);
     await this.page.waitForTimeout(3000);
     await expect(this.page).toHaveURL(/.*\/register-market\?login_challenge=([a-f0-9]+)$/);

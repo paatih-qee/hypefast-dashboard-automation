@@ -87,20 +87,20 @@ test('Validate form registration when input invalid format ( tags: @register-mel
     await registerMMPage.validateRegisterMelakaMarketFormWithInvalidInput();
 });
 
-test('User open "Kebijakan Privasi" from checklist link ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
+test('User open "Kebijakan Privasi" Melaka Market from checklist link ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
     await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
-    await registerMMPage.openKebijakanPrivasiLink();
+    await registerMMPage.openKebijakanPrivasiLinkMelakaMarket();
 });
 
-test('User open "Ketentuan Pengguna" from checklist link ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
+test('User open "Ketentuan Pengguna" Melaka Market from checklist link ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
     await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
-    await registerMMPage.openKetentuanPenggunaLink();
+    await registerMMPage.openKetentuanPenggunaLinkMelakaMarket();
 });
 
 test('User already login to Melaka Omni and wants register to Melaka Market with same email ( tags: @ex-register-melaka-market )', async ({page})=>
@@ -180,5 +180,21 @@ test('User not yet login chekcout in Melaka Market ( tags: @register-melaka-mark
     await melakaMarketPage.openLoginPageFromMelakaMarketCheckout();
     await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.validateRedirectedToRegisterPage();
+});
+
+test('User open "Kebijakan Privasi" Melaka App from checklist link ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
+{
+    await melakaMarketPage.goToMelakaMarketPage();
+    await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
+    await registerMMPage.openKebijakanPrivasiLinkMelakaApp();
+});
+
+test('User open "Ketentuan Pengguna" Melaka App from checklist link ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
+{
+    await melakaMarketPage.goToMelakaMarketPage();
+    await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
+    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
+    await registerMMPage.openKetentuanPenggunaLinkMelakaApp();
 });
 

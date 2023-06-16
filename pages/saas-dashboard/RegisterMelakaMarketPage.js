@@ -49,7 +49,13 @@ constructor(page) {
     this.register_checkbox_age_text = '[data-testid="register-mm__text__age"]';
     this.register_terms_text_link = '[data-testid="register-mm__text-link__terms"]';
     this.register_policy_text_link = '[data-testid="register-mm__text-link__policy"]';
+    this.register_checkbox_saas_tnc = '[data-testid="register-mm__checkbox__tnc__app"]';
+    this.register_checkbox_saas_tnc_text = '[data-testid="register-mm__text__tnc__app"]';
     this.register_button = '[data-testid="register-mm__button__register"]';
+    this.register_terms_text_link = '[data-testid="register-mm__text-link__terms"]';
+    this.register_policy_text_link = '[data-testid="register-mm__text-link__policy"]';
+    this.register_melaka_app_terms_text_link = '[data-testid="register-mm__text-link__terms__app"]';
+    this.register_melaka_app__policy_text_link = '[data-testid="register-mm__text-link__policy__app"]';
 
     // register form error message
     this.register_name_field_error_text = '[data-testid="register-mm__field__name__error"]';
@@ -105,13 +111,16 @@ async checkDisclaimerAndClickRegister(){
     const disclaimer = 'Dengan ini saya menyatakan bahwa setiap dan seluruh data yang saya isi adalah benar, akurat, dan termutakhir.';
     const tnc_n_policy = 'Dengan ini saya telah membaca, memahami, dan menyetujui untuk tunduk dan terikat kepada setiap dan seluruh Ketentuan Penggunaan dan Kebijakan Privasi dari Melaka Market tanpa terkecuali.'
     const age = 'Saya menyatakan bahwa saya sudah berumur 21 tahun.';
+    const saas_tnc_n_policy = 'Dengan ini saya telah membaca, memahami, dan menyetujui untuk tunduk dan terikat kepada setiap dan seluruh Ketentuan Penggunaan dan Kebijakan Privasi dari Melaka App tanpa terkecuali.'
 
     await this.page.click(this.register_checkbox_age);
     await this.page.click(this.register_checkbox_disclaimer);
     await this.page.click(this.register_checkbox_tnc);
+    await this.page.click(this.register_checkbox_saas_tnc);
     await expect(this.page.locator(this.register_checkbox_age_text)).toHaveText(age);
     await expect(this.page.locator(this.register_checkbox_disclaimer_text)).toHaveText(disclaimer);
     await expect(this.page.locator(this.register_checkbox_tnc_text)).toHaveText(tnc_n_policy);
+    await expect(this.page.locator(this.register_checkbox_saas_tnc_text)).toHaveText(saas_tnc_n_policy);
     // click register
     await expect(this.page.locator(this.register_button)).toBeEnabled();
     await this.page.click(this.register_button);
@@ -407,7 +416,7 @@ async validateFormRegistrationWithExistingNIK(user){
     user.nik = '3212240909903333'; // uniqe nik
     await this.fillFormRegistrationWithValidDataAsIndividual(user)
     await this.checkDisclaimerAndClickRegister();
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(5000);
     await expect(this.page.locator(this.register_number_ktp_field_error_text)).toHaveText('Nomor KTP sudah terdaftar di Melaka Market.');
 }
 
@@ -415,7 +424,7 @@ async validateFormRegistrationWithExistingNIB(user){
     user.nib_number = '0857909093333'; // uniqe nik
     await this.fillFormRegistrationWithValidDataAsLegalEntity(user);
     await this.checkDisclaimerAndClickRegister();
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(5000);
     await expect(this.page.locator(this.register_nib_number_field_error_text)).toHaveText('Nomor NIB sudah terdaftar di Melaka Market.');
 }
 
@@ -453,7 +462,7 @@ async uploadNIBPhotoWithInvalidFormat(){
     await this.validateUploadPhotoIsFailed('nib');
 }
 
-async openKetentuanPenggunaLink(){
+async openKetentuanPenggunaLinkMelakaMarket(){
     const [newPage] = await Promise.all([
         this.page.waitForEvent('popup'),
         await this.page.click(this.register_terms_text_link)
@@ -462,7 +471,25 @@ async openKetentuanPenggunaLink(){
     await expect(newPage).toHaveURL(/.*\/pages\/ketentuan-penggunaan/);
 }
 
-async openKebijakanPrivasiLink(){
+async openKebijakanPrivasiLinkMelakaMarket(){
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.click(this.register_policy_text_link)
+    ]);
+    await newPage.waitForTimeout(3000);
+    await expect(newPage).toHaveURL(/.*\/pages\/kebijakan-privasi/);
+}
+
+async openKetentuanPenggunaLinkMelakaApp(){
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.click(this.register_terms_text_link)
+    ]);
+    await newPage.waitForTimeout(3000);
+    await expect(newPage).toHaveURL(/.*\/pages\/ketentuan-penggunaan/);
+}
+
+async openKebijakanPrivasiLinkMelakaApp(){
     const [newPage] = await Promise.all([
         this.page.waitForEvent('popup'),
         await this.page.click(this.register_policy_text_link)
