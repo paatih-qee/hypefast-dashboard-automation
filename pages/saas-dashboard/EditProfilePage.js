@@ -104,6 +104,17 @@ async inputEmptyStringInNameAndPhoneNumberField() {
     await expect(this.page.locator(this.popup_error_message_name)).toHaveText('Wajib diisi, min. 5 karakter.');
 }
 
+async updatePhoneNumber(phone_number) {
+    // Click edit button
+    await this.page.click(this.informasi_umum_edit_button);
+    // Update phone number
+    await this.page.fill(this.popup_nomor_telepon_field, phone_number);
+    // Click save button
+    await this.page.click(this.popup_simpan_button);
+    // Validate phone number successfully created
+    await expect(this.page.locator(this.edit_profile_nomor_telepon_txt)).toContainText(phone_number);
+}
+
 async inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField() {
     // Click edit button
     await this.page.click(this.informasi_umum_edit_button);

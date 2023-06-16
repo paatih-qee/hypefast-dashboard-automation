@@ -58,7 +58,7 @@ async validateMinAndMaxCatalogNameChar(catalog_name, expected_catalog_name) {
     await expect(this.page.locator(this.promotion_melaka_catalog_name_field)).toHaveValue(expected_catalog_name);
 }
 
-async clickAddPromotionCatalog() {
+async clickChooseProductSkuButton() {
     // click choose product sku button
     await this.page.click(this.promotion_melaka_catalog_choose_product_sku_button);
 }
@@ -69,7 +69,7 @@ async checkSaveCatalogValidation(catalog_name, product_1, product_2) {
     // Assert save catalog button is enable when catalog name is filled and product not selected yet
     await expect(this.page.locator(this.promotion_melaka_catalog_save_catalog_button)).toBeDisabled();
     // click choose product sku button
-    await this.clickAddPromotionCatalog();
+    await this.clickChooseProductSkuButton();
     // Select product from master sku popup
     await this.searchProductFromChooseMasterSKUPopup(product_1.product_name, product_2.product_name);
     // click select and save button from master sku popup
@@ -112,7 +112,7 @@ async inputCatalogName(catalog_name) {
 
 async searchProductFromChooseMasterSKUPopup(...products) {
     // Assert title popup
-    await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title).first().waitFor();
+    await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text).first().waitFor();
     await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih Master SKU');
     // verify products
     for (let x = 0; x < products.length; x++)  {
@@ -136,6 +136,11 @@ async verifyProductInCatalogProductList(...products) {
         await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_name_text).nth(index_product)).toHaveText(await products[x].product_name+' - '+products[x].product_name);
         await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_sku_text).nth(index_sku)).toHaveText(await products[x].product_sku);
     }
+    
+}
+
+async assertSkuSelected(total_sku) {
+    await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_counter)).toHaveText(total_sku);
 }
 
 async getProductNameInList() {
@@ -165,7 +170,20 @@ async validatecatalogList() {
     await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_need_restock_label_text)).toHaveText(empty_stock_product_label);
 }
 
+async searchProductZeroStockFromChooseMasterSKUPopup(product) {
+    // Assert title popup
+    await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text).first().waitFor();
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih Master SKU');
+    // search spesific product
+    await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, product.product_name)
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_need_restock_label_text).nth(0)).toHaveText('Perlu Restock');
+    await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_product_checkbox);
+}
 
+async clickBackButtonFromCreateCatalogPage() {
+    // Click back button
+    await this.page.click(this.promotion_melaka_catalog_back_button);
+}
 
 }
 module.exports = {MelakaCatalogPromotionCreatePage};

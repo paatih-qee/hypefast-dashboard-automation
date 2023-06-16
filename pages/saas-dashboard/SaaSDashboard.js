@@ -46,6 +46,8 @@ const {PromotionWhatsapp_PromotionPage} = require("./PromotionWhatsapp_Promotion
 const {PromotionWhatsapp_RecipientProductPage} = require("./PromotionWhatsapp_RecipientProductPage");
 const {MelakaCatalogPromotionPage} = require('./MelakaCatalogPromotionPage');
 const {MelakaCatalogPromotionCreatePage} = require('./MelakaCatalogPromotionCreatePage');
+const {MelakaCatalogPromotionBuyerPage} = require('./MelakaCatalogPromotionBuyerPage');
+const {MelakaCatalogPromotionBuyerCheckoutPage} = require('./MelakaCatalogPromotionBuyerCheckoutPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -98,6 +100,8 @@ constructor(page) {
     this.promotionWhatsappRecipientProductPage = new PromotionWhatsapp_RecipientProductPage(this.page);
     this.melakaCatalogPromotionPage = new MelakaCatalogPromotionPage(this.page);
     this.melakaCatalogPromotionCreatePage = new MelakaCatalogPromotionCreatePage(this.page);
+    this.melakaCatalogPromotionBuyerPage = new MelakaCatalogPromotionBuyerPage(this.page);
+    this.melakaCatalogPromotionBuyerCheckoutPage = new MelakaCatalogPromotionBuyerCheckoutPage(this.page);
 }
 
 getLandingPage(){
@@ -289,6 +293,14 @@ getMelakaCatalogPromotionPage(){
 
 getMelakaCatalogPromotionCreatePage(){
     return this.melakaCatalogPromotionCreatePage;
+}
+
+getMelakaCatalogPromotionBuyerPage(){
+    return this.melakaCatalogPromotionBuyerPage;
+}
+
+getMelakaCatalogPromotionBuyerCheckoutPage(){
+    return this.melakaCatalogPromotionBuyerCheckoutPage;
 }
 
 }

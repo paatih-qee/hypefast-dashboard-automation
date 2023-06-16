@@ -29,6 +29,29 @@ constructor(page) {
     this.promotion_melaka_catalog_disclaimer_popup_tnc_hyperlink = '[data-testid="create-catalog-melaka-promotion__hyperlink__catalog-disclaimer-popup-tnc]';
     this.promotion_melaka_catalog_disclaimer_popup_continue_button = '[data-testid="create-catalog-melaka-promotion__button__catalog-disclaimer-continue]';
     this.promotion_melaka_catalog_disclaimer_popup_back_button = '[data-testid="create-catalog-melaka-promotion__button__catalog-disclaimer-back]';
+    this.promotion_melaka_catalog_sku_product_list_title = '[data-testid="catalog-melaka-promotion__catalog-list__text__title"]';
+    this.promotion_melaka_catalog_sku_product_list_display_item_count = '[data-testid="catalog-melaka-promotion__catalog-list__text__display-item-count"]';
+    this.promotion_melaka_catalog_sku_product_list_empty_state_title = '[data-testid="catalog-melaka-promotion__catalog-list__text__empty-data-title"]';
+    this.promotion_melaka_catalog_sku_product_list_empty_state_description = '[data-testid="catalog-melaka-promotion__catalog-list__text__empty-data-description"]';
+    this.promotion_melaka_catalog_sku_product_list_create_catalog_button = '[data-testid="catalog-melaka-promotion__catalog-list__button__create-catalog"]';
+    this.promotion_melaka_catalog_card_catalog_name = '[data-testid="catalog-melaka-promotion__catalog-card__text__catalog-name"]';
+    this.promotion_melaka_catalog_card_catalog_status_active = '[data-testid="catalog-melaka-promotion__catalog-card__text__catalog-active-status"]';
+    this.promotion_melaka_catalog_card_catalog_toggle_active = '[data-testid="catalog-melaka-promotion__catalog-card__switch__toggle-catalog-active"]';
+    this.promotion_melaka_catalog_card_catalog_see_more_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-more-button"]:visible';
+    this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-catalog-detail"]';
+    this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__delete-catalog"]';
+    this.promotion_melaka_catalog_card_catalog_created_at_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__created-at__label"]';
+    this.promotion_melaka_catalog_card_catalog_created_at_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__created-at__value"]';
+    this.promotion_melaka_catalog_card_catalog_total_sku_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__sku-count__label"]';
+    this.promotion_melaka_catalog_card_catalog_total_sku_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__sku-count__value"]';
+    this.promotion_melaka_catalog_card_catalog_view_count_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__view-count__label"]';
+    this.promotion_melaka_catalog_card_catalog_view_count_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__view-count__value"]';
+    this.promotion_melaka_catalog_card_catalog_order_count_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__orders-count__label"]';
+    this.promotion_melaka_catalog_card_catalog_order_count_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__orders-count__value"]';
+    this.promotion_melaka_catalog_card_copy_link_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__copy-link"]';
+    this.promotion_melaka_catalog_card_see_order_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-order"]';
+    this.promotion_melaka_catalog_card_no_phone_bank_account_info = '[data-testid="catalog-melaka-promotion__catalog-card__text__no-phone-bank-account"]';
+    // Setting bank acount and phone number
     this.promotion_melaka_catalog_bank_account_popup_header = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__text__header]';
     this.promotion_melaka_catalog_bank_account_popup_bank_name_dropdown = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__dropdown__bank-name]';
     this.promotion_melaka_catalog_bank_account_popup_account_bank_holder_name_field = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__account-bank-holder-name]';
@@ -41,27 +64,7 @@ constructor(page) {
     this.promotion_melaka_catalog_bank_account_popup_bank_cimb = 'text="CIMB Niaga"';
     this.promotion_melaka_catalog_bank_account_popup_save_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__save]';
     this.promotion_melaka_catalog_bank_account_popup_close_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__close]';
-    this.promotion_melaka_catalog_sku_product_list_title = '[data-testid="catalog-melaka-promotion__catalog-list__text__title"]';
-    this.promotion_melaka_catalog_sku_product_list_display_item_count = '[data-testid="catalog-melaka-promotion__catalog-list__text__display-item-count"]';
-    this.promotion_melaka_catalog_sku_product_list_empty_state_title = '[data-testid="catalog-melaka-promotion__catalog-list__text__empty-data-title"]';
-    this.promotion_melaka_catalog_sku_product_list_empty_state_description = '[data-testid="catalog-melaka-promotion__catalog-list__text__empty-data-description"]';
-    this.promotion_melaka_catalog_sku_product_list_create_catalog_button = '[data-testid="catalog-melaka-promotion__catalog-list__button__create-catalog"]';
-    this.promotion_melaka_catalog_card_catalog_name = '[data-testid="catalog-melaka-promotion__catalog-card__text__catalog-name"]';
-    this.promotion_melaka_catalog_card_catalog_status_active = '[data-testid="catalog-melaka-promotion__catalog-card__text__catalog-active-status"]';
-    this.promotion_melaka_catalog_card_catalog_toggle_active = '[data-testid="catalog-melaka-promotion__catalog-card__switch__toggle-catalog-active"]';
-    this.promotion_melaka_catalog_card_catalog_see_more_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-more-button"]';
-    this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-catalog-detail"]';
-    this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__delete-catalog"]';
-    this.promotion_melaka_catalog_card_catalog_created_at_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__created-at__label"]';
-    this.promotion_melaka_catalog_card_catalog_created_at_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__created-at__value"]';
-    this.promotion_melaka_catalog_card_catalog_total_sku_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__total-sku__label"]';
-    this.promotion_melaka_catalog_card_catalog_total_sku_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__total-sku__value"]';
-    this.promotion_melaka_catalog_card_catalog_view_count_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__view-count__label"]';
-    this.promotion_melaka_catalog_card_catalog_view_count_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__view-count__value"]';
-    this.promotion_melaka_catalog_card_catalog_order_count_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__orders-count__label"]';
-    this.promotion_melaka_catalog_card_catalog_order_count_value = '[data-testid="catalog-melaka-promotion__catalog-card__text__orders-count__value"]';
-    this.promotion_melaka_catalog_card_copy_link_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__copy-link"]';
-    this.promotion_melaka_catalog_card_see_order_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-order"]';    
+
 }
 
 async clickAddCatalogButton() {
@@ -151,12 +154,11 @@ async validateEmptyStateOnCatalogList() {
     await expect(this.page).toHaveURL(/.*\/create/);
 }
 
-async validatecatalogList(catalog_name) {
+async validateCatalogCard(catalog_name, total_sku) {
     // Assert catalog name
     await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(0)).toHaveText(catalog_name);
-    // Assert default status catalog
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0).isVisible();
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_status_active).nth(0).isVisible();
+    // Assert default toggle and status catalog and copy link button
+    await this.assertToggleAndstatusCatalogAndCopyLinkButton();
     // Assert see more button
     await this.page.click(this.promotion_melaka_catalog_card_catalog_see_more_button);
     await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button).nth(0).isVisible();
@@ -167,15 +169,76 @@ async validatecatalogList(catalog_name) {
     // Assert total sku
     await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_label).nth(0)).toHaveText('Jumlah SKU');
     await this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(0).isVisible();
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(0)).toHaveText(total_sku);
     // Assert view counter
     await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_label).nth(0)).toHaveText('Telah Dilihat');
     await this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(0).isVisible();
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(0)).toHaveText('0 kali');
     // Assert order count
     await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_label).nth(0)).toHaveText('Jumlah Pesanan');
     await this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(0).isVisible();
-    // Assert copy link and see order button
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).nth(0)).toBeEnabled();
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(0)).toHaveText('0');
+    // Assert see order button
     await expect(this.page.locator(this.promotion_melaka_catalog_card_see_order_button).nth(0)).toBeEnabled();
+}
+
+async assertToggleAndstatusCatalogAndCopyLinkButton() {
+    await this.page.waitForSelector(this.promotion_melaka_catalog_phone_number,{timeout:5000});
+    await this.page.locator(this.promotion_melaka_catalog_phone_number).textContent()
+    const phoneNumberNotAvailable = await this.page.locator(this.promotion_melaka_catalog_phone_number).textContent()
+    const bankAccountNotAvailable = await this.page.locator(this.promotion_melaka_catalog_bank_name).textContent()
+    if (bankAccountNotAvailable === 'Belum tersedia' ) {
+            // Assert toggle off when bank account not available
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','false');
+            // Assert status label active is hidden when bank account not available
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_status_active).nth(0)).not.toBeVisible();
+            // Assert info text when there is no phone number or bank account
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_no_phone_bank_account_info).nth(0)).toHaveText('Lengkapi nomor handphone dan akun bank-mu untuk mengaktifkan Salin Link.');
+            // Assert copy link is disable
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).nth(0)).toBeDisabled();
+        } else if (phoneNumberNotAvailable === 'Belum tersedia' ) {
+            // Assert toggle off when phone number not available
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','false');
+            // Assert status label active is hidden when phone number not available
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_status_active).nth(0)).not.toBeVisible();
+            // Assert info text when there is no phone number or bank account
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_no_phone_bank_account_info).nth(0)).toHaveText('Lengkapi nomor handphone dan akun bank-mu untuk mengaktifkan Salin Link.');
+            // Assert copy link is disable
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).nth(0)).toBeDisabled();
+        } else if (phoneNumberNotAvailable != 'Belum tersedia' && bankAccountNotAvailable != 'Belum tersedia') {
+            // Assert toggle on when bank account and phone number are available
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','true');
+            // Assert status label active appeared when bank account and phone number are available
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_status_active).nth(0)).toBeVisible();
+            // Assert copy link is enable
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).nth(0)).toBeEnabled();
+        }
+}
+
+async assertTitleCatalogListPage() {
+    // Assert title page
+    await expect(this.page.locator(this.promotion_melaka_catalog_header)).toHaveText('Promosi Katalog Melaka');
+    // Assert add promotion catalog button is enable
+    await expect(this.page.locator(this.promotion_melaka_catalog_add_catalog_button)).toBeEnabled();
+}
+
+async assertAllSalinkLinkIsEnableOrDisable(status) {
+    await this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).first().waitFor();
+    let salinLinkNumbers = await this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).count();
+    for (let i = 0; i < salinLinkNumbers; i++)  {
+        switch (status){
+            case ('Disable'):
+                // Assert copy link is disable when phone number not available
+                await expect(this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).nth(i)).toBeDisabled();
+                break;
+            case ('Enable'):
+                // Assert copy link is enable when phone number is available
+                await expect(this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).nth(i)).toBeEnabled();
+                break;
+            default:
+                throw Error('Please input : Disable or Enable');
+        }
+    }
 }
 
 }

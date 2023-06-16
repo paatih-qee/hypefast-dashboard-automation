@@ -80,6 +80,7 @@ test.skip('Create catalog without discount ( tags: @melaka-catalog-promotion )',
     const catalog_name = await randomizer.RandomCatalogName();
     const product_1 = {product_name:'Auto multi ended 01', product_sku:'AME01'}
     const product_2 = {product_name:'Auto multi ended 02', product_sku:'AME02'}
+    const total_sku = "2"
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -92,10 +93,56 @@ test.skip('Create catalog without discount ( tags: @melaka-catalog-promotion )',
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(catalog_name);
-    await melakaCatalogPromotionCreatePage.clickAddPromotionCatalog();
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
     await melakaCatalogPromotionCreatePage.verifyProductInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
-    await melakaCatalogPromotionPage.validatecatalogList(catalog_name);
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_name, total_sku);
+});
+
+test.skip('Validate user can choose and create product that have 0 stock ( tags: @melaka-catalog-promotion )', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const catalog_name = await randomizer.RandomCatalogName();
+    const product = {product_name:'Kupon Timezone', product_sku:'KUP-Z-15488'}
+    const total_sku = "1"
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(catalog_name);
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductZeroStockFromChooseMasterSKUPopup(product);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_name, total_sku);
+});
+
+test.skip('Validate user redirect to melaka promotion catalog list after click back button from create page ( tags: @melaka-catalog-promotion )', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Click back button from create catalog page
+    await melakaCatalogPromotionCreatePage.clickBackButtonFromCreateCatalogPage();
+    // Assert promotion catalog list page
+    await melakaCatalogPromotionPage.assertTitleCatalogListPage();
 });

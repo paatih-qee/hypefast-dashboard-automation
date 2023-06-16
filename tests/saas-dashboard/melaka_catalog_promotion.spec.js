@@ -12,6 +12,7 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saaSDashboard.getLoginPage();
     melakaCatalogPromotionPage = saaSDashboard.getMelakaCatalogPromotionPage();
     melakaCatalogPromotionCreatePage = saaSDashboard.getMelakaCatalogPromotionCreatePage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
     env = process.env.ENV;
 });
 
@@ -143,4 +144,38 @@ test.skip('Validate empty state on catalog list ( tags: @melaka-catalog-promotio
     await homePage.goToMelakaCatalogPromotionMenu();
     // Validate empty state catalog list
     await melakaCatalogPromotionPage.validateEmptyStateOnCatalogList();
+});
+
+test.skip('Validate salin link will be disable after user update phone number become empty ( tags: @melaka-catalog-promotion )', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const phone_number = {old_phone_number:'+6285797686754', new_phone_number:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Validate salin link are enable
+    await melakaCatalogPromotionPage.assertAllSalinkLinkIsEnableOrDisable('Enable');
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Update phone number
+    await editProfilePage.updatePhoneNumber(phone_number.new_phone_number);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Validate salin link are disable
+    await melakaCatalogPromotionPage.assertAllSalinkLinkIsEnableOrDisable('Disable');
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Update phone number
+    await editProfilePage.updatePhoneNumber(phone_number.old_phone_number);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Validate salin link are enable
+    await melakaCatalogPromotionPage.assertAllSalinkLinkIsEnableOrDisable('Enable');
 });
