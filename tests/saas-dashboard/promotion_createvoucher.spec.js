@@ -55,6 +55,7 @@ test('Bug SAAS-3960 - Voucher - Create new shop voucher with discount by percent
     // View details promotion product list
     await detailPromoProduct.verifyDetailProdukDalamPromosiVoucherToko();
     // access to promotion online store menu
+    await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
