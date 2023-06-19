@@ -1,0 +1,9 @@
+Verified User view Segmentation tab when has no segmentation data generated
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN Verified  user open "Analisa Pelanggan" menu
+        THEN User should be on "Segmentasi" menu
+        AND User should see conneted marketplace is active
+        AND User should see "Segmentasi" data is not generated
+        AND User should see "Tidak Ada Data"

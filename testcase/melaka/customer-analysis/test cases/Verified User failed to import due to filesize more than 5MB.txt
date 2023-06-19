@@ -1,0 +1,13 @@
+Verified User failed to import due to filesize more than 5MB
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN Verified  user open "Analisa Pelanggan" menu
+        AND User click "Impor Data Order" button
+        THEN User redirected to Import Data Order page
+        WHEN User choose marketplace to be imported
+        AND User click "Attach Dokumen" button
+        AND User provide invalid required file size document data order more than 5MB
+        THEN Attachment is failed
+        AND User should see warning notification bar with following error message:
+            "TODO"

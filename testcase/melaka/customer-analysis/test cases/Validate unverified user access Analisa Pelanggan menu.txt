@@ -1,0 +1,6 @@
+Validate unverified user access Analisa Pelanggan menu
+
+    Scenario:
+        GIVEN Unverified user login to Melaka dashboard
+        WHEN Unverified user open "Analisa Pelanggan" menu
+        THEN User should see popup to verify account

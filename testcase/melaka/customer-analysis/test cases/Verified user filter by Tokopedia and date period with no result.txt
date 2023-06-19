@@ -1,0 +1,10 @@
+Verified user filter by Tokopedia and has no result
+
+    Precondition: User has no more than 10 for Tokopedia but overall marketplace has more than 10 data
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN Verified  user open "Analisa Pelanggan" menu
+        THEN User should be on "Demografi Pelanggan" menu
+        AND User filter by marketplace with Tokopedia
+        THEN User should see no result "Demografi Pelanggan" data based on filter

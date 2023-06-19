@@ -1,0 +1,9 @@
+Verified User successfully import Shopify customer data
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN Verified  user open "Analisa Pelanggan" menu
+        AND User click "Impor Data Order" button
+        THEN User redirected to Import Data Order page
+        WHEN User choose "Shopify" marketplace
+        THEN User validate "Shopify" download template file instruction

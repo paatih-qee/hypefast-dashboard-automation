@@ -1,0 +1,10 @@
+Auto sync order will be triggered after user successfully connected with Tokopedia
+
+  Scenario:
+    Given user is logged in and has active products on Tokopedia shop
+    And user has successfully added Tokopedia connection and synced products
+    When the system triggers auto-sync order until 90 days before
+    And user clicks on the left menu "Analisa Pelanggan"
+    And tiktok checkbox filter is active and checked
+    Then the data on "Analisa Pelanggan" page is changed according to additional data from Tokopedia Shop order
+    And user sees a success message confirming auto-sync order is running

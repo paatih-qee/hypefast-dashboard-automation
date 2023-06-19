@@ -1,0 +1,11 @@
+Verified User attach a valid file customer data to be import
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN Verified  user open "Analisa Pelanggan" menu
+        AND User click "Impor Data Order" button
+        THEN User redirected to Import Data Order page
+        WHEN User choose marketplace to be imported
+        AND User click "Attach Dokumen" button
+        AND User provide valid document
+        THEN Attachment is success

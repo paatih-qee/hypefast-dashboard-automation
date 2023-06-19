@@ -1,0 +1,8 @@
+Verified User view Customer Demographic tab menu when has any marketplace connection active and has more than 10 data
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN Verified  user open "Analisa Pelanggan" menu
+        AND User click "Segmentasi" tab
+        THEN User should be on "Segmentasi" menu
+        AND User should see "Segmentasi" data is generated

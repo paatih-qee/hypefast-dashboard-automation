@@ -1,0 +1,10 @@
+Verified user filter date period and has no result
+
+    Precondition: User has not data for all marketplace in certain period
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN Verified  user open "Analisa Pelanggan" menu
+        THEN User should be on "Demografi Pelanggan" menu
+        WHEN User filter by period with certain period
+        THEN User should NOT see "Demografi Pelanggan" data based on filter

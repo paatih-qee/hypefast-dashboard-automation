@@ -1,0 +1,10 @@
+Verified User view Segmentation tab when segmentation data still updating
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN Verified  user open "Analisa Pelanggan" menu
+        THEN User should be on "Segmentasi" menu
+        AND User should see conneted marketplace is active
+        AND User should see "Segmentasi" data is still updating
+        AND User should see loading animation
+        AND User should see "Sedang diupdate"

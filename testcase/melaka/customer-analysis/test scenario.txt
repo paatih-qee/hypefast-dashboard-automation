@@ -1,8 +1,8 @@
 https://hypefast-it.atlassian.net/browse/SAAS-6016
-- Validate additional filter for melaka market
-- Validate additional filter for others
-- (NO AC) Validate melaka market filter disabled when no data
-- (NO AC) Validate others filter disabled when no data
+- Validate additional filter for melaka market (v)
+- Validate additional filter for others  (v)
+- (NO AC) Validate melaka market filter disabled when no data (v)
+- (NO AC) Validate others filter disabled when no data (v)
 - Validate melaka market filter enable when has data
 - Validate others filter enable when has data
 - Validate applied filter melaka market only when has data and showing only melaka market data
