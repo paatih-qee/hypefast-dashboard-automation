@@ -19,6 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     myOrderPage = SaasDashboard.getMyOrderPage();
     journalPage = SaasDashboard.getAccountingJournalPage();
     customerInfographicPage = SaasDashboard.getCustomerInfographicPage();
+    eventListPage = SaasDashboard.getEventListPage();
 });
 
 test('Landingpage - Verify click home text link on header ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
@@ -56,7 +57,7 @@ test('Landingpage - Verify click "MULAI GUNAKAN, GRATIS!" link from banner ( tag
     // wait register page file for assert already move to login page after click masuk button
 });
 
-test('Landingpage - Verify click pelajari lebih lanjut button from body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verify click pelajari lebih lanjut button from body ( tags:@new-landing @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     await landingPage.goToPelajariLebihLanjutPage();
 });
@@ -72,37 +73,43 @@ test('Landingpage - Verify click mulai ceritamu button on body ( tags: @melaka-l
     // wait register page file for assert already move to login page after click masuk button
 });
 
-test('Landingpage - Verify click manajemen promosi text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+// test is deprecated due to change to new landing page
+test('Landingpage - Verify click manajemen promosi text link on body ( tags: )', async ({page})=>
 {
     await landingPage.goToManajemenPromosiPage();
     // wait learning centre page file for assert already move to learning centre page after click manajemen promosi text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click hubungkan toko online text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+// test is deprecated due to change to new landing page
+test('Landingpage - Verify click hubungkan toko online text link on body ( tags:)', async ({page})=>
 {
     await landingPage.goToHubungkanTokoOnlinePage();
     // wait learning centre page file for assert already move to learning centre page after click hubungkan toko online text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click manajemen stok text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+// test is deprecated due to change to new landing page
+test('Landingpage - Verify click manajemen stok text link on body ( tags: )', async ({page})=>
 {
     await landingPage.goToManajemenStokPage();
     // wait learning centre page file for assert already move to learning centre page after click manajemen stok text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click evaluasi kinerja text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+// test is deprecated due to change to new landing page
+test('Landingpage - Verify click evaluasi kinerja text link on body ( tags: )', async ({page})=>
 {
     await landingPage.goToEvaluasiKinerjaPage();
     // wait learning centre page file for assert already move to learning centre page after click evaluasi kinerja text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click manajemen pesanan text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+// test is deprecated due to change to new landing page
+test('Landingpage - Verify click manajemen pesanan text link on body ( tags: )', async ({page})=>
 {
     await landingPage.goToManajemenPesananPage();
     // wait learning centre page file for assert already move to learning centre page after click manajemen pesanan text link from dropdown list edukasi
 });
 
-test('Landingpage - Verify click interaksi pelanggan text link on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+// test is deprecated due to change to new landing page
+test('Landingpage - Verify click interaksi pelanggan text link on body ( tags: )', async ({page})=>
 {
     await landingPage.goToInteraksiPelangganPage();
     // wait learning centre page file for assert already move to learning centre page after click interaksi pelanggan text link from dropdown list edukasi
@@ -138,7 +145,7 @@ test('Landingpage - Verify click syarat dan ketentuan text link on footer ( tags
     // wait syarat dan ketentuan page file for assert already move to event page after click syarat dan ketentuan text link from footer
 });
 
-test('Landingpage - User will be redirected to main dashboard if have login session ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - User will be redirected to main dashboard if have login session ( tags:@new-landing @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // Go to landingpage
     await landingPage.goToLandingpage();
@@ -161,7 +168,7 @@ test('Landingpage - Verify click help center text link on footer ( tags: @melaka
     await landingPage.goToHelpCenterPage();
 });
 
-test('Landingpage - Open landingpage from dashboard using verified account  ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Open landingpage from dashboard using verified account  ( tags:@new-landing @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
     const verified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME'], phone:'+6281281337720', email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']};
 
@@ -180,7 +187,7 @@ test('Landingpage - Open landingpage from dashboard using verified account  ( ta
     await homePage.HomePageCheck();
 });
 
-test('Landingpage - Open landingpage from dashboard using unverified account  ( tags: @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
+test('Landingpage - Open landingpage from dashboard using unverified account  ( tags:@new-landing @melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
     const unverified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME'], phone:'+6281281337728', email:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']};
 
@@ -205,7 +212,7 @@ test('Landingpage - Open Melaka Market from Melaka Landing Page ( tags: @melaka-
 });
 
 
-test('Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Validate schedule demo and contact us via whatsapp button ( tags:@new-landing @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // Validate schedule demo and contact us via whatsapp button on landing page non login
     await landingPage.validateScheduleDemoButton();
@@ -361,7 +368,7 @@ test('Landingpage - Verified logged in user access "Jadwalkan Demo" from hero ba
 });
 
 // new landing page , feature section 
-test('Landingpage - Verified logged in user validate feature section "INTEGRASI ANTAR MARKETPLACE" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user validate feature section "INTEGRASI ANTAR MARKETPLACE" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -370,10 +377,10 @@ test('Landingpage - Verified logged in user validate feature section "INTEGRASI 
     // go to landing page
     await homePage.clickGoToLandingPage();
     // click access integrasi marketplace from feature section
-    await landing.accessFeatureMPIntegration();
+    await landingPage.accessFeatureMPIntegration();
 });
 
-test('Landingpage - Guest user validate feature section "INTEGRASI ANTAR MARKETPLACE" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Guest user validate feature section "INTEGRASI ANTAR MARKETPLACE" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // validate feature section integrasi marketplace
     await landingPage.validateFeatureMPIntegrationContent();
@@ -381,7 +388,7 @@ test('Landingpage - Guest user validate feature section "INTEGRASI ANTAR MARKETP
     await landingPage.accessFeatureMPIntegration();
 });
 
-test('Landingpage - Verified logged in user validate feature section "Manajemen Toko" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user validate feature section "Manajemen Toko" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -393,7 +400,7 @@ test('Landingpage - Verified logged in user validate feature section "Manajemen 
     await landingPage.accessFeatureShopManajemen();
 });
 
-test('Landingpage - Guest user validate feature section "Manajemen Toko" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Guest user validate feature section "Manajemen Toko" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // validate feature section Manajemen Toko
     await landingPage.validateFeatureShopManajemenContent();
@@ -401,7 +408,7 @@ test('Landingpage - Guest user validate feature section "Manajemen Toko" ( tags:
     await landingPage.accessFeatureShopManajemen();
 });
 
-test('Landingpage - Verified logged in user validate feature section "Catatan Keuangan" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user validate feature section "Catatan Keuangan" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -413,7 +420,7 @@ test('Landingpage - Verified logged in user validate feature section "Catatan Ke
     await landingPage.accessFeatureAccountingJurnal();
 });
 
-test('Landingpage - Guest user validate feature section "Catatan Keuangan" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Guest user validate feature section "Catatan Keuangan" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // validate feature section Manajemen Toko
     await landingPage.validateFeatureAccountingJurnalContent();
@@ -421,7 +428,7 @@ test('Landingpage - Guest user validate feature section "Catatan Keuangan" ( tag
     await landingPage.accessFeatureAccountingJurnal();
 });
 
-test('Landingpage - Verified logged in user validate feature section "Analisa Pelanggan & Promosi" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user validate feature section "Analisa Pelanggan & Promosi" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -433,7 +440,7 @@ test('Landingpage - Verified logged in user validate feature section "Analisa Pe
     await landingPage.accessFeatureConsumerDemography();
 });
 
-test('Landingpage - Guest user validate feature section "Analisa Pelanggan & Promosi" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Guest user validate feature section "Analisa Pelanggan & Promosi" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // validate feature section Analisa Pelanggan & Promosi
     await landingPage.validateFeatureConsumerDemographyContent();
@@ -441,7 +448,7 @@ test('Landingpage - Guest user validate feature section "Analisa Pelanggan & Pro
     await landingPage.accessFeatureConsumerDemography();
 });
 
-test('Landingpage - Verified logged in user validate feature section "Cari Ide" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user validate feature section "Cari Ide" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -453,7 +460,7 @@ test('Landingpage - Verified logged in user validate feature section "Cari Ide" 
     await landingPage.accessFeatureSellingIdea();
 });
 
-test('Landingpage - Guest user validate feature section "Cari Ide" ( tags: @improvement-landing-page )', async ({page})=>
+test('DEFECT [SAAS-6421] Landingpage - Guest user validate feature section "Cari Ide" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // validate feature section Cari Ide
     await landingPage.validateFeatureSellingIdeaContent();
@@ -461,7 +468,7 @@ test('Landingpage - Guest user validate feature section "Cari Ide" ( tags: @impr
     await landingPage.accessFeatureSellingIdea();
 });
 
-test('Landingpage - Verified logged in user validate feature section "Melaka Academy" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user validate feature section "Melaka Academy" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -471,14 +478,16 @@ test('Landingpage - Verified logged in user validate feature section "Melaka Aca
     await homePage.clickGoToLandingPage();
     // click access Melaka acedemy from feature section
     await landingPage.accessFeatureMelakaAcademy();
+    await eventListPage.validateEventListPageAsLoginUser();
 });
 
-test('Landingpage - Guest user validate feature section "Melaka Academy" ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Guest user validate feature section "Melaka Academy" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // validate feature section Melaka Acedemy
     await landingPage.validateFeatureMelakaAcademyContent();
     // access Melaka academy from feature section
     await landingPage.accessFeatureMelakaAcademy();
+    await eventListPage.validateEventListPageAsGuest();
 });
 
 //new landing page , testimonial section

@@ -79,26 +79,26 @@ constructor(page) {
     this.feature_subcontent_marketplace_integration = '[data-testid="landing-feature__text__marketplace-integration-sub-content"]';
     this.feature_redirection_marketplace_integration = '[data-testid="landing-feature__text-link__marketplace-integration-more"]';
     this.feature_image_marketplace_integration = '[data-testid="landing-feature__image__marketplace-integration-image"]';
-    this.feature_title_shop_management = '[data-testid="landing-feature__text__shop-management-title"]';
-    this.feature_content_shop_management = '[data-testid="landing-feature__text__shop-management-content"]';
-    this.feature_subcontent_shop_management = '[data-testid="landing-feature__text__shop-management-sub-content"]';
-    this.feature_redirection_shop_management = '[data-testid="landing-feature__text-link__shop-management-more"]';
-    this.feature_image_shop_management = '[data-testid="landing-feature__image__shop-management-image"]';
-    this.feature_title_acc_jurnal = '[data-testid="landing-feature__text__acc-jurnal-title"]';
-    this.feature_content_acc_jurnal = '[data-testid="landing-feature__text__acc-jurnal-content"]';
-    this.feature_subcontent_acc_jurnal = '[data-testid="landing-feature__text__acc-jurnal-sub-content"]';
-    this.feature_redirection_acc_jurnal = '[data-testid="landing-feature__text-link__acc-jurnal-more"]';
-    this.feature_image_acc_jurnal = '[data-testid="landing-feature__image__acc-jurnal-image"]';
-    this.feature_title_consumer = '[data-testid="landing-feature__text__consumer-title"]';
-    this.feature_content_consumer = '[data-testid="landing-feature__text__consumer-content"]';
-    this.feature_subcontent_consumer = '[data-testid="landing-feature__text__consumer-sub-content"]';
-    this.feature_redirection_consumer = '[data-testid="landing-feature__text-link__consumer-more"]';
-    this.feature_image_consumer = '[data-testid="landing-feature__image__consumer-image"]';
-    this.feature_title_selling_idea = '[data-testid="landing-feature__text__selling-idea-title"]';
-    this.feature_content_selling_idea = '[data-testid="landing-feature__text__selling-idea-content"]';
-    this.feature_subcontent_selling_idea = '[data-testid="landing-feature__text__selling-idea-sub-content"]';
-    this.feature_redirection_selling_idea = '[data-testid="landing-feature__text-link__selling-idea-more"]';
-    this.feature_image_selling_idea = '[data-testid="landing-feature__image__selling-idea-image"]';
+    this.feature_title_shop_management = '[data-testid="landing-feature__text__store-management-title"]';
+    this.feature_content_shop_management = '[data-testid="landing-feature__text__store-management-content"]';
+    this.feature_subcontent_shop_management = '[data-testid="landing-feature__text__store-management-sub-content"]';
+    this.feature_redirection_shop_management = '[data-testid="landing-feature__text-link__store-management-more"]';
+    this.feature_image_shop_management = '[data-testid="landing-feature__image__store-management-image"]';
+    this.feature_title_acc_jurnal = '[data-testid="landing-feature__text__accounting-title"]';
+    this.feature_content_acc_jurnal = '[data-testid="landing-feature__text__accounting-content"]';
+    this.feature_subcontent_acc_jurnal = '[data-testid="landing-feature__text__accounting-sub-content"]';
+    this.feature_redirection_acc_jurnal = '[data-testid="landing-feature__text-link__accounting-more"]';
+    this.feature_image_acc_jurnal = '[data-testid="landing-feature__image__accounting-image"]';
+    this.feature_title_consumer = '[data-testid="landing-feature__text__promotion-title"]';
+    this.feature_content_consumer = '[data-testid="landing-feature__text__promotion-content"]';
+    this.feature_subcontent_consumer = '[data-testid="landing-feature__text__promotion-sub-content"]';
+    this.feature_redirection_consumer = '[data-testid="landing-feature__text-link__promotion-more"]';
+    this.feature_image_consumer = '[data-testid="landing-feature__image__promotion-image"]';
+    this.feature_title_selling_idea = '[data-testid="landing-feature__text__selling-ideas-title"]';
+    this.feature_content_selling_idea = '[data-testid="landing-feature__text__selling-ideas-content"]';
+    this.feature_subcontent_selling_idea = '[data-testid="landing-feature__text__selling-ideas-sub-content"]';
+    this.feature_redirection_selling_idea = '[data-testid="landing-feature__text-link__selling-ideas-more"]';
+    this.feature_image_selling_idea = '[data-testid="landing-feature__image__selling-ideas-image"]';
     this.feature_title_melaka_academy = '[data-testid="landing-feature__text__melaka-academy-title"]';
     this.feature_content_melaka_academy = '[data-testid="landing-feature__text__melaka-academy-content"]';
     this.feature_subcontent_melaka_academy = '[data-testid="landing-feature__text__melaka-academy-sub-content"]';
@@ -235,7 +235,7 @@ async goToRegisterPageFromBanner() {
 }
 
 async goToPelajariLebihLanjutPage() {
-    await this.page.click(this.pelajari_lebih_lanjut_btn);
+    await this.page.click(this.feature_redirection_marketplace_integration);
     await expect(this.page).toHaveURL(/.*\/help.melaka.app/);
     await this.page.locator(this.melaka_help_center_title_page).isVisible();
     await this.page.locator(this.melaka_help_center_title_page).first().waitFor();
@@ -524,66 +524,78 @@ async validateHeroBannerContent(){
 
 async validateFeatureMPIntegrationContent(){
     await this.page.waitForSelector(this.feature_title_marketplace_intergration);
-    await expect(this.page.locator(this.feature_title_marketplace_intergration)).toHaveText("INTEGRASI ANTAR MARKETPLACE");
+    await expect(this.page.locator(this.feature_title_marketplace_intergration)).toHaveText("Integrasi Antar Marketplace");
     await expect(this.page.locator(this.feature_content_marketplace_integration)).toHaveText("Punya banyak toko di banyak marketplace? Koneksikan aja dulu");
     await expect(this.page.locator(this.feature_subcontent_marketplace_integration)).toHaveText("Dengan Melaka, kamu dapat memusatkan seluruh manajemen toko online-mu diberbagai marketplace hanya di satu platform saja.");
-    await expect(this.page.locator(this.feature_redirection_marketplace_integration)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_redirection_marketplace_integration)).toHaveText("Pelajari Lebih Lanjut ");
     await expect(this.page.locator(this.feature_image_marketplace_integration)).toBeVisible();
 }
 
 async accessFeatureMPIntegration(){
     await this.page.waitForSelector(this.feature_redirection_marketplace_integration);
     await this.page.click(this.feature_redirection_marketplace_integration);
+    await this.page.locator(this.melaka_help_center_title_page).isVisible();
+    await this.page.locator(this.melaka_help_center_title_page).first().waitFor();
+    await expect(this.page.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
 }
 
 async validateFeatureShopManajemenContent(){
     await this.page.waitForSelector(this.feature_title_shop_management);
-    await expect(this.page.locator(this.feature_title_shop_management)).toHaveText("MANAJEMEN TOKO");
+    await expect(this.page.locator(this.feature_title_shop_management)).toHaveText("Manajemen Toko");
     await expect(this.page.locator(this.feature_content_shop_management)).toHaveText("Atur inventori dan pesanan toko online-mu dengan mudah dan terpusat");
-    await expect(this.page.locator(this.feature_subcontent_shop_management)).toHaveText("Kurangi resiko stok tidak sinkron ataupun pesanan lupa diproses karena report mesti buka semua marketplace.");
-    await expect(this.page.locator(this.feature_redirection_shop_management)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_subcontent_shop_management)).toHaveText("Kurangi resiko stok tidak sinkron atau pun pesanan lupa diproses karena repot mesti buka semua marketplace.");
+    await expect(this.page.locator(this.feature_redirection_shop_management)).toHaveText("Pelajari Lebih Lanjut ");
     await expect(this.page.locator(this.feature_image_shop_management)).toBeVisible();
 }
 
 async accessFeatureShopManajemen(){
     await this.page.waitForSelector(this.feature_redirection_shop_management);
     await this.page.click(this.feature_redirection_shop_management);
+    await this.page.locator(this.melaka_help_center_title_page).isVisible();
+    await this.page.locator(this.melaka_help_center_title_page).first().waitFor();
+    await expect(this.page.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
 }
 
 async validateFeatureAccountingJurnalContent(){
     await this.page.waitForSelector(this.feature_title_acc_jurnal);
-    await expect(this.page.locator(this.feature_title_acc_jurnal)).toHaveText("CATATAN KEUANGAN");
-    await expect(this.page.locator(this.feature_content_acc_jurnal)).toHaveText("Lihat hasil penjualan disemua toko online dengan mudah");
-    await expect(this.page.locator(this.feature_subcontent_acc_jurnal)).toHaveText("Tidak pusing lihat laporan penjualan satu per satu dari tiap marketplace. Melaka bisa tampilkan semuanya untukmu");
-    await expect(this.page.locator(this.feature_redirection_acc_jurnal)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_title_acc_jurnal)).toHaveText("Catatan Keuangan");
+    await expect(this.page.locator(this.feature_content_acc_jurnal)).toHaveText("Lihat hasil penjualan di semua toko online dengan mudah");
+    await expect(this.page.locator(this.feature_subcontent_acc_jurnal)).toHaveText("Tidak pusing lihat laporan penjualan satu per satu dari tiap marketplace. Melaka bisa tampilkan semuanya untukmu.");
+    await expect(this.page.locator(this.feature_redirection_acc_jurnal)).toHaveText("Pelajari Lebih Lanjut ");
     await expect(this.page.locator(this.feature_image_acc_jurnal)).toBeVisible();
 }
 
 async accessFeatureAccountingJurnal(){
     await this.page.waitForSelector(this.feature_redirection_acc_jurnal);
     await this.page.click(this.feature_redirection_acc_jurnal);
+    await this.page.locator(this.melaka_help_center_title_page).isVisible();
+    await this.page.locator(this.melaka_help_center_title_page).first().waitFor();
+    await expect(this.page.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
 }
 
 async validateFeatureConsumerDemographyContent(){
     await this.page.waitForSelector(this.feature_title_consumer);
-    await expect(this.page.locator(this.feature_title_consumer)).toHaveText("ANALISIS PELANGGAN DAN PROMOSI");
-    await expect(this.page.locator(this.feature_content_consumer)).toHaveText("Bikin promosi yang tepat dan gak bingung kalau tahu targetnya!");
-    await expect(this.page.locator(this.feature_subcontent_consumer)).toHaveText("Maksimalkan keuntungan dari promosi yang kamu buat dengan mengetahui target pasarmu supaya promosi mu tepat sasaran.");
-    await expect(this.page.locator(this.feature_redirection_consumer)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_title_consumer)).toHaveText("Analisis Pelanggan & Promosi");
+    await expect(this.page.locator(this.feature_content_consumer)).toHaveText("Bikin promosi yang tepat gak bingung kalau tahu targetnya!");
+    await expect(this.page.locator(this.feature_subcontent_consumer)).toHaveText("Maksimalkan keuntungan dari promosi yang kamu buat dengan mengetahui target pasarmu supaya promosimu tepat sasaran.");
+    await expect(this.page.locator(this.feature_redirection_consumer)).toHaveText("Pelajari Lebih Lanjut ");
     await expect(this.page.locator(this.feature_image_consumer)).toBeVisible();
 }
 
 async accessFeatureConsumerDemography(){
     await this.page.waitForSelector(this.feature_redirection_consumer);
     await this.page.click(this.feature_redirection_consumer);
+    await this.page.locator(this.melaka_help_center_title_page).isVisible();
+    await this.page.locator(this.melaka_help_center_title_page).first().waitFor();
+    await expect(this.page.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
 }
 
 async validateFeatureSellingIdeaContent(){
     await this.page.waitForSelector(this.feature_title_selling_idea);
-    await expect(this.page.locator(this.feature_title_selling_idea)).toHaveText("CARI IDE BUAT BANTU JUALAN");
+    await expect(this.page.locator(this.feature_title_selling_idea)).toHaveText("Cari Ide Buat Bantu Jualan");
     await expect(this.page.locator(this.feature_content_selling_idea)).toHaveText("Cari ide produk mudah banget dibantu sama AI");
     await expect(this.page.locator(this.feature_subcontent_selling_idea)).toHaveText("cari ide produk ga ribet lagi, kali ini dibantu sama Kecerdasan Buatan (AI), yuk cobain di Melaka!");
-    await expect(this.page.locator(this.feature_redirection_selling_idea)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_redirection_selling_idea)).toHaveText("Pelajari Lebih Lanjut ");
     await expect(this.page.locator(this.feature_image_selling_idea)).toBeVisible();
 }
 
@@ -594,10 +606,10 @@ async accessFeatureSellingIdea(){
 
 async validateFeatureMelakaAcademyContent(){
     await this.page.waitForSelector(this.feature_title_melaka_academy);
-    await expect(this.page.locator(this.feature_title_melaka_academy)).toHaveText("MELAKA ACADEMY");
+    await expect(this.page.locator(this.feature_title_melaka_academy)).toHaveText("Melaka Academy");
     await expect(this.page.locator(this.feature_content_melaka_academy)).toHaveText("Ikut webinar ekslusif untuk menambah ilmu berbisnis");
-    await expect(this.page.locator(this.feature_subcontent_melaka_academy)).toHaveText("Sebagai pengguna melaka, kamu dapat mengikuti webinar-webinar keren yang diadakan oleh Melaka, lho!");
-    await expect(this.page.locator(this.feature_redirection_melaka_academy)).toHaveText("Pelajari Lebih lanjut");
+    await expect(this.page.locator(this.feature_subcontent_melaka_academy)).toHaveText("Sebagai pengguna Melaka, kamu dapat mengikuti webinar-webinar keren yang diadakan oleh Melaka, lho!");
+    await expect(this.page.locator(this.feature_redirection_melaka_academy)).toHaveText("Pelajari Lebih Lanjut ");
     await expect(this.page.locator(this.feature_image_melaka_academy)).toBeVisible();
 }
 

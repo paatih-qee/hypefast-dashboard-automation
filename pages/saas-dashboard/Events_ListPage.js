@@ -34,7 +34,7 @@ async goToEventListsPage() {
 }
 
 async validateEventListPageAsLoginUser(){
-    await expect(this.page.locator(this.event_list_page_title)).toHaveText('Webinar Kami');
+    await expect(this.page.locator(this.event_list_page_title).nth(0)).toHaveText('Webinar Kami');
     await expect(this.page.locator(this.new_event_tab)).toHaveText('Baru');
 }
 
