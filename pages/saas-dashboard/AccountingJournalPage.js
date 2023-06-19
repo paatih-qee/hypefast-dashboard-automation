@@ -337,12 +337,14 @@ async validateDisclaimerPopup(visibility='visible') {
 }
 
 async clickAgreeAndContinueDisclaimer(){
+    await this.page.waitForSelector(this.journal_popup_disclaimer_button);
     await this.page.click(this.journal_popup_disclaimer_button);
     await this.validateDisclaimerPopup('not visible');
 }
 
 async confirmDisclaimerIfExist(){
     try{
+        await this.page.waitForSelector(this.journal_popup_disclaimer_button);
         await this.page.click(this.journal_popup_disclaimer_button);
         await this.validateDisclaimerPopup('not visible');
     } catch (error) {

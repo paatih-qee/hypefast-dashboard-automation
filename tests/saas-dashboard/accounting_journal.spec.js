@@ -34,7 +34,7 @@ test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regre
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial @melaka-parallel-production )', async ({page})=>
+test('[Defect SAAS-5962] Validate marketplace connection popup ( tags: @check @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial @melaka-parallel-production )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
@@ -47,6 +47,7 @@ test('Validate marketplace connection popup ( tags: @melaka-journal @melaka-regr
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddMarketplaceConnectionButton();
     await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist(); // Issue [Defect SAAS-5962]
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddNotesButton();
     // await journalPage.validateDefaultFormManualEntry(); not ready
@@ -253,7 +254,7 @@ test('Validate form submission accounting journal ( tags: @melaka-journal @melak
     // await journalPage.clickConfirmDeleteEntryButton();
 });
 
-test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+test('[Defect SAAS-5962] Validate submit edit and delete manual notes entry ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
@@ -277,6 +278,7 @@ test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal
     await journalPage.validateAddEntrySuccess();
     await journalPage.validatePreviousCategoryStillExist(entry_data.category);
     await journalPage.backToCatatanKeuanganViaBreadcrum();
+    await journalPage.confirmDisclaimerIfExist(); // Issue [Defect SAAS-5962]
     // validate details entry
     await journalPage.validateManualEntryDetails(entry_data);
     // edit manual entry

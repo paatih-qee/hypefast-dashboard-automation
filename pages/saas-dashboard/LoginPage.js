@@ -27,7 +27,7 @@ constructor(page) {
     this.login_button = '[data-testid="login__button__login"]';
     this.register_text_link = '[data-testid="login_text-link__register"]';
     // melaka logo
-    this.melaka_logo = '[data-testid="landing__logo__melaka"]';    
+    this.melaka_logo = '[data-testid="landing__logo__melaka"]';
 }
 
 async goToLoginPage() {
@@ -169,6 +169,13 @@ async goToRegisterFromLoginPage() {
 }
 
 async goToRegisterFromLoginPageFromMelakaMarket() {
+    const login_message1= 'Jika kamu sudah memiliki akun Melaka,';
+    const login_message2= 'silakan lakukan login terlebih dahulu.';
+
+    await this.page.waitForSelector(`text="${login_message1}"`);
+    await expect(this.page.locator('.bg-orange-O200')).toBeVisible();
+    await expect(this.page.locator(`text="${login_message1}"`)).toBeVisible();
+    await expect(this.page.locator(`text="${login_message2}"`)).toBeVisible();
     await this.page.waitForSelector(this.register_text_link);
     await this.page.click(this.register_text_link);
     await this.page.waitForTimeout(3000);
