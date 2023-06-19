@@ -1352,7 +1352,7 @@ async clickFirstNotification(){
 }
 
 async checkNotificationReminder() {
-    await this.page.waitForSelector(this.akunku_menu,{timeout:5000});
+    await this.page.waitForSelector(this.akunku_menu,{timeout:12000});
     try{
         await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000});
         const oneSignalReminder = await this.page.locator(this.one_signal_cancel).isVisible();

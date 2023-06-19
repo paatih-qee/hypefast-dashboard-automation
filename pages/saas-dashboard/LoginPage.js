@@ -41,6 +41,12 @@ async loginWithVerifiedAccountToSaaSDashboard() {
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD']);
+    try {
+        await expect(this.page.locator(this.login_button)).toBeDisabled();
+        console.log('Login button is disable')
+    } catch (error) {
+        console.log('Login button is enable')
+    }
     await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
@@ -53,6 +59,12 @@ async loginWithPromotionAccount() {
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']);
+    try {
+        await expect(this.page.locator(this.login_button)).toBeDisabled();
+        console.log('Login button is disable')
+    } catch (error) {
+        console.log('Login button is enable')
+    }
     await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
@@ -64,6 +76,13 @@ async loginWithPromotionVoucherAccount() {
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']);
+    try {
+        await expect(this.page.locator(this.login_button)).toBeDisabled();
+        console.log('Login button is disable')
+    } catch (error) {
+        console.log('Login button is enable')
+    }
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
     await this.home.checkNotificationReminder();
@@ -75,6 +94,12 @@ async loginWithUnverifiedAccountToSaaSDashboard() {
     await this.page.fill(this.email_text_field, process.env[this.env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, process.env[this.env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD']);
+    try {
+        await expect(this.page.locator(this.login_button)).toBeDisabled();
+        console.log('Login button is disable')
+    } catch (error) {
+        console.log('Login button is enable')
+    }
     await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
@@ -87,6 +112,12 @@ async loginWithCertainAccountToSaaSDashboard(email, password) {
     await this.page.fill(this.email_text_field, await email);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, await password);
+    try {
+        await expect(this.page.locator(this.login_button)).toBeDisabled();
+        console.log('Login button is disable')
+    } catch (error) {
+        console.log('Login button is enable')
+    }
     await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     const cookies = await this.page.context().cookies();
