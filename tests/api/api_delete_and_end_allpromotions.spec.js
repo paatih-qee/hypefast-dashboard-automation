@@ -18,6 +18,7 @@ test('Promotion - Delete and End All Scheduled Discount (tags : @api-delete-all-
     const cookies = await login.loginViaAPI(email,password);
     await discount.deleteAllDiscount(cookies, 'scheduled');
     await discount.endAllOngoingDiscount(cookies);
+    console.log("akun deleted = "+email);
 });
 
 test('Promotion - Delete and End All Scheduled Voucher (tags : @api-delete-all-promotion @api-delete-all-voucher)', async ({request})=>
@@ -27,6 +28,7 @@ test('Promotion - Delete and End All Scheduled Voucher (tags : @api-delete-all-p
     const cookies = await login.loginViaAPI(email,password);
     await voucher.deleteAllVouchers(cookies, 'scheduled');
     await voucher.endAllOngoingVouchers(cookies);
+    console.log("akun deleted = "+email);
 });
 
 test('Promotion - Delete and End All Draft (tags : @api-delete-all-promotion @api-delete-all-draft)', async ({request})=>
@@ -36,4 +38,5 @@ test('Promotion - Delete and End All Draft (tags : @api-delete-all-promotion @ap
     const cookies = await login.loginViaAPI(email,password);
     await voucher.deleteAllVouchers(cookies, 'draft');
     await discount.deleteAllDiscount(cookies, 'draft');
+    console.log("akun deleted = "+email);
 });
