@@ -550,6 +550,7 @@ test('Discount - Create shopee discount with discount nominal & no limit stock (
     // View details promotion product list
     //await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionOnlineStoreMenu();
     // search
     await promotionPage.searchPromotion(promotion_data);
@@ -596,6 +597,7 @@ test('Discount - Create shopee discount with discount percentage & no limit stoc
     // View details promotion product list
     await detailPromoProduct.verifyProductDicountInList(product1, product2);
     // Back to promotion list
+    await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionOnlineStoreMenu();
     // search
     await promotionPage.searchPromotion(promotion_data);

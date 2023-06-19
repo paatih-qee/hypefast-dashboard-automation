@@ -268,8 +268,22 @@ async goToMyPromotionMenu() {
 }
 
 async goToPromotionOnlineStoreMenu() {
-    // Go to promosi toko online menu
-    await this.page.click(this.promosi_toko_online_menu);
+    const flag = process.env[this.env+'_NEW_PROMOTION_MENU_FLAG'];
+
+    if (flag.toLowerCase() === 'true') {
+        let promosi_toko_online_menu_visible = await this.page.locator(this.promosi_toko_online_menu).isVisible();
+
+        if (!promosi_toko_online_menu_visible) {
+            // Check mobile view
+            await this.checkMobileView();
+            // Go to promosi saya
+            await this.page.waitForSelector(this.promosi_saya_menu);
+            await this.page.click(this.promosi_saya_menu);
+        }
+
+        // Go to promosi toko online menu
+        await this.page.click(this.promosi_toko_online_menu);
+    }
 }
 
 async goToPromotionWhatsappMenu() {

@@ -521,6 +521,7 @@ test('Voucher - Create new product voucher with discount by percentage and set a
     // View details promotion product list
     await detailPromoProduct.verifyProductInVoucherList(first_product_data, second_product_data)
     // access to promotion online store menu
+    await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionOnlineStoreMenu();
     // Filter dijadwalkan promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
