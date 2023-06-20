@@ -14,7 +14,7 @@ constructor(page) {
     // Koneksi toko online page
     this.marketplace_connection_title = '[data-testid="marketplace-connection__text__title"]';
     this.marketplace_connection_subtitle = '[data-testid="marketplace-connection__text__subtitle"]';
-    this.add_new_marketplace_button = '[data-testid="marketplace-connection__button__add-new-marketplace"]';
+    this.add_new_marketplace_button = '[data-testid="marketplace-connection__button__add-new-marketplace"]:visible';
     this.add_new_marketplace_tooltip= '[id="headlessui-popover-panel-\\:r7\\:"]';
     // marketplace connection list section
     this.marketplace_connection_list_title = '[data-testid="marketplace-connection-list__text__title"]:visible';
@@ -162,17 +162,20 @@ async verifyMarketplaceConnectOrNot(state, marketplace_name){
 async verifyVerificationNotifiactionBar(){
     await this.page.waitForSelector(this.kirim_link_verifikasi_email_notification_bar_title);
     await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar_title)).toHaveText('Kamu belum melakukan verifikasi email.');
-    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar_subtitle)).toHaveText('Cek email yang kamu daftarkan dan lakukan verifikasi agar dapat menambah koneksi toko online.');
-    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar_link)).toHaveText('KIRIM ULANG LINK VERIFIKASI');
+    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar_subtitle)).toHaveText('Cek email-mu untuk melakukan verifikasi email agar kamu dapat menggunakan Melaka dengan maksimal.');
+    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar_link)).toHaveText('Kirim ulang link verifikasi');
+    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar_link)).toHaveAttribute('class', /uppercase/)
     await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar_link)).toBeEnabled();
 }
 
 async verifyMarketplaceConnectedforUnverifiedUser(){
-    // verify verification notification bar
-    // await this.verifyVerificationNotifiactionBar();
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionPage();
     // verify button is disabled
+    await this.page.waitForSelector(this.add_new_marketplace_button, {timeout:10000});
+    await this.page.waitForSelector(this.marketplace_connection_list_add_new_marketplace_button,{timeout:10000});
+    await this.page.waitForTimeout(1000);
+    //await expect(this.page.locator(this.add_new_marketplace_button)).toHaveAttribute('disabled');
     var hasDisabledAttribute = await this.page.$eval('[data-testid="marketplace-connection__button__add-new-marketplace"]', element => element.hasAttribute('disabled'));
     expect(hasDisabledAttribute).toBe(true);
     hasDisabledAttribute = await this.page.$eval('[data-testid="marketplace-connection-list__button__add-new-marketplace"]', element => element.hasAttribute('disabled'));
@@ -184,10 +187,11 @@ async verifyMarketplaceConnectedforUnverifiedUser(){
     await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText('0 toko online sudah terkoneksi');
     // verify no data
     await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_title)).toHaveText('Belum ada toko online terkoneksi')
-    await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_subtitle)).toHaveText('Koneksikan toko online untuk menampilkan produkmu.')
+    await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_subtitle)).toHaveText('Koneksikan toko online untuk menampilkan produkmu.');
+    // await expect(this.page.locator(this.marketplace_connection_list_add_new_marketplace_buttonn)).toBeDisabled();
     await expect(this.page.locator(this.marketplace_connection_list_toko_online)).not.toBeVisible();
-    //await this.page.click(this.marketplace_connection_list_add_new_marketplace_button);
-    //await expect(this.page.locator(this.add_new_marketplace_tooltip)).toHaveText('Lakukan verifikasi akun Melaka untuk menambah toko online.');
+    // verify verification notification bar
+    await this.verifyVerificationNotifiactionBar();
 }
 
 async clickAddNewConnection(){

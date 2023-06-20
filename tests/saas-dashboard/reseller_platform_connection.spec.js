@@ -15,7 +15,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('No Melaka Market banner when user unverified ( tags:@flacky-test-only @melaka-market @melaka-mobile-smoke-test-parallel @melaka-regression-mission-parallel)', async ({page})=>
+test('No Melaka Market banner when user unverified ( tags: @flacky-test-only @melaka-market @melaka-mobile-smoke-test-parallel @melaka-regression-mission-parallel)', async ({page})=>
 {
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     await homePage.clickKoneksiTokoOnlineMenu();
