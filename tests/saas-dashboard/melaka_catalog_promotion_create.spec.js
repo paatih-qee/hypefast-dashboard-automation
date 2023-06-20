@@ -74,12 +74,12 @@ test.skip('Validate empty stock label on master sku popup ( tags: @melaka-catalo
     await melakaCatalogPromotionCreatePage.checkEmptyStockLabelOnMasterSkuPopup(product);
 });
 
-test.skip('Create catalog without discount ( tags: @melaka-catalog-promotion )', async ({page})=>
+test.skip('Create catalog product no variant without discount ( tags: @melaka-catalog-promotion )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const catalog_name = await randomizer.RandomCatalogName();
-    const product_1 = {product_name:'Auto multi ended 01', product_sku:'AME01'}
-    const product_2 = {product_name:'Auto multi ended 02', product_sku:'AME02'}
+    const product_1 = {product_name:'Auto multi ended 01', product_sku:'', product_price:''}
+    const product_2 = {product_name:'Auto multi ended 02', product_sku:'', product_price:''}
     const total_sku = "2"
 
     // Go to login page
@@ -97,6 +97,36 @@ test.skip('Create catalog without discount ( tags: @melaka-catalog-promotion )',
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
     await melakaCatalogPromotionCreatePage.verifyProductInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_name, total_sku);
+});
+
+test.skip('Create catalog product with variant without discount ( tags: @melaka-catalog-promotion )', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const catalog_name = await randomizer.RandomCatalogName();
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:''}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:''}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:''}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:''}
+    const total_sku = "4"
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(catalog_name);
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductNameWithVariantFromChooseMasterSKUPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     await melakaCatalogPromotionCreatePage.assertSkuSelected(total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_name, total_sku);

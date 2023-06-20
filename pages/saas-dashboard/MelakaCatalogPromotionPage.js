@@ -160,7 +160,7 @@ async validateCatalogCard(catalog_name, total_sku) {
     // Assert default toggle and status catalog and copy link button
     await this.assertToggleAndstatusCatalogAndCopyLinkButton();
     // Assert see more button
-    await this.page.click(this.promotion_melaka_catalog_card_catalog_see_more_button);
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).nth(0).click();
     await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button).nth(0).isVisible();
     await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).nth(0).isVisible();
     // Assert created at 
@@ -239,6 +239,47 @@ async assertAllSalinkLinkIsEnableOrDisable(status) {
                 throw Error('Please input : Disable or Enable');
         }
     }
+}
+
+async settingToggleCatalog(toggle_status) {
+    const checkCurrentToggleStatus = await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','false');
+    switch (toggle_status){
+        case ('On'):
+            if (checkCurrentToggleStatus === true ) {
+                await this.page.click(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0);
+            }
+            // Assert toggle status after turn on the toggle
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','true');
+            break;
+        case ('Off'):
+            if (checkCurrentToggleStatus === false ) {
+                await this.page.click(this.promotion_melaka_catalog_card_catalog_toggle_active);
+            }
+            // Assert toggle status after turn off the toggle
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','false');
+            break;
+        default:
+            throw Error('Please input : On or Off');
+    }
+}
+
+async assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive(status_catalog) {
+    switch (status_catalog){
+        case ('Active'):
+            // Assert copy link is disable when there is phone number or bank account but catalog is active
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).nth(0)).toBeEnabled();
+            // Assert info text when there is phone number or bank account but catalog is active
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_no_phone_bank_account_info).nth(0)).not.toBeVisible();
+            break;
+        case ('Inactive'):
+            // Assert copy link is disable when there is phone number or bank account but catalog is inactive
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_copy_link_button).nth(0)).toBeDisabled();
+            // Assert info text when there is phone number or bank account but catalog is inactive
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_no_phone_bank_account_info).nth(0)).not.toBeVisible();
+            break;
+        default:
+            throw Error('Please input : Active or Inactive');
+    }    
 }
 
 }

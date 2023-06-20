@@ -1482,7 +1482,7 @@ async validateGroupingStatusInDropdownList() {
     await this.page.click(this.my_order_popup_filter_status_field);
     await expect(this.page.locator(this.my_order_popup_filter_status_created).nth(1)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_payment)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_paid).nth(1)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_paid)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_waiting_awb_number)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_rejected_awb_input)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_shipment)).toBeVisible();

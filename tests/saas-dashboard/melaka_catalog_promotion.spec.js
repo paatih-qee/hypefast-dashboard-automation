@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas')
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -179,3 +180,40 @@ test.skip('Validate salin link will be disable after user update phone number be
     // Validate salin link are enable
     await melakaCatalogPromotionPage.assertAllSalinkLinkIsEnableOrDisable('Enable');
 });
+
+test.skip('Validate salin link will be disable after user turn off toggle catalog ( tags: @melaka-catalog-promotion )', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const catalog_name = await randomizer.RandomCatalogName();
+    const product_1 = {product_name:'Auto multi ended 01', product_sku:'AME01'}
+    const product_2 = {product_name:'Auto multi ended 02', product_sku:'AME02'}
+    const total_sku = "2"
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(catalog_name);
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_name, total_sku);
+    // Turn off the toggle catalog
+    await melakaCatalogPromotionPage.settingToggleCatalog('Off');
+    // Assert copy link button after status catalog is inactive
+    await melakaCatalogPromotionPage.assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive('Inactive');
+    // Turn on the toggle catalog
+    await melakaCatalogPromotionPage.settingToggleCatalog('On');
+    // Assert copy link button after status catalog is inactive
+    await melakaCatalogPromotionPage.assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive('Active');
+});
+
