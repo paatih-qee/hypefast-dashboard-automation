@@ -51,7 +51,7 @@ test('Search and view detail on product shopee only with variant ( tags: @melaka
 test('Search and view detail on product tiktok only with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Auto Case Iphone Grouped Good Condition', sku:'RED-Z-56940', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Case Iphone Grouped Good Condition description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 300.000', min_order:'0', stock:'100', total_variant:'2', wholesale_price:[]};
+    const product = {name:'Auto Case Smartphone Grouped Good Condition', sku:'AUT-Z-44641', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Case Smartphone Grouped Good Condition description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 300.000', min_order:'0', stock:'100', total_variant:'2', wholesale_price:[]};
     const variant1 = {name:'Black', sku:'OTOTEST04A', stock:'50', price:'Rp300.000'};
     const variant2 = {name:'Red', sku:'OTOTEST04B', stock:'50', price:'Rp300.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -200,7 +200,7 @@ test('Search and view detail on product shopee only with no variant ( tags: @mel
 test('Defect SAAS-4400 Search and view detail on product tiktok only with no variant and connected connection ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Case Iphone Good Condition Black', sku:'CASE-IPHONE-GOOD-CONDITION-BLACK', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Case Iphone Good Condition Black Description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 1.000.000', min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
+    const product = {name:'Auto Case Smartphone Grouped Best Condition', sku:'AUTO-CASE-BEST-CONDITION', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Case Smartphone Grouped Best Condition description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 1.000.000', min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
@@ -247,7 +247,7 @@ test.skip('Search and view detail on grouped product shopee, tokopedia and tikto
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'Auto Grouped Shopee No Varian', sku:'OTOTEST03', marketplace:'shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Product Auto Grouped', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 100.000',min_order:'0', stock:'0', total_variant:'0', wholesale_price:[]};
     const tokped_product = {name:'Auto Grouped No Varian', sku:'OTOTEST03', marketplace:'tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto Grouped No Variant', preorder:'Tidak', condition:'Baru', weight:'0.3 Kg', price:'Rp 10.000',min_order:'1', stock:'0', total_variant:'0', wholesale_price:[]};
-    const tiktok_product = {name:'Auto Grouped Tiktok No Varian', sku: 'OTOTEST03', marketplace:'tiktok', category:'Phones & Electronics - Audio & Video - Audio & Video Accessories', desc:'Auto Grouped Tiktok No Varian Description', preorder:'', condition:'', weight:'0.3 Kg', price:'Rp 100.000', min_order:'', stock:'0', total_variant:'0', wholesale_price:[]};
+    const tiktok_product = {name:'Auto Case Smartphone Grouped Best Condition', sku: 'OTOTEST03', marketplace:'tiktok', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Case Smartphone Grouped Best Condition description', preorder:'', condition:'', weight:'0.3 Kg', price:'Rp 100.000', min_order:'', stock:'0', total_variant:'0', wholesale_price:[]};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();

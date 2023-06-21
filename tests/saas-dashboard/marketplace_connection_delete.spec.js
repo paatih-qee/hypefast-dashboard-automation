@@ -158,7 +158,7 @@ test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-jobs)', asyn
 test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const tiktok = {name:'TikTok Shop', shop_name:'Hypetest171', connection_state:'connected'};
+    const tiktok = {name:'TikTok Shop', shop_name:'Hypetest36', connection_state:'connected'};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
