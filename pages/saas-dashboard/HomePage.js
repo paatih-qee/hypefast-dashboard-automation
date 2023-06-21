@@ -23,6 +23,9 @@ constructor(page) {
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.infografis_pembeli_menu = '[data-testid="home__menu__demographics"]:visible'
+    // --- revamp --- //
+    this.customer_analysis_menu = '[data-testid="home__menu__customer-analysis"]:visible'
+    // -------------- //
     this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
     this.my_order_menu = '[data-testid="home__menu__order"]:visible'

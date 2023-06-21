@@ -19,7 +19,7 @@ const {DetailPromotion_LaporanPage} = require('./DetailPromotion_LaporanPage');
 const {DetailPromotion_ProductUnderPromotionPage} = require('./DetailPromotion_ProductUnderPromotionPage');
 const {MarketplaceConnectionPage} = require('./Marketplace_ConnectionPage');
 const {MainDashboardPage} = require('./MainDashboardPage');
-const {CustomerInfographicPage} = require('./CustomerInfographicPage');
+const {CustomerAnalysis_DemographyPage} = require('./CustomerAnalysis_DemographyPage');
 const {ProductListPage} = require('./ProductListPage');
 const {EventsListPage} = require('./Events_ListPage');
 const {EventsDetailsPage} = require('./Events_DetailsPage');
@@ -73,7 +73,7 @@ constructor(page) {
     this.detailPromotionProduct = new DetailPromotion_ProductUnderPromotionPage(this.page);
     this.marketplaceConnection = new MarketplaceConnectionPage(this.page);
     this.mainDashboard = new MainDashboardPage(this.page);
-    this.customerInfographic = new CustomerInfographicPage(this.page);
+    this.customerAnalysisDemography = new CustomerAnalysis_DemographyPage(this.page);
     this.productList = new ProductListPage(this.page);
     this.eventList = new EventsListPage(this.page);
     this.detailEvents = new EventsDetailsPage(this.page);
@@ -188,8 +188,8 @@ getMainDashboardPage(){
     return this.mainDashboard;
 }
 
-getCustomerInfographicPage(){
-    return this.customerInfographic;
+getCustomerAnalysis_DemographyPage(){
+    return this.customerAnalysisDemography;
 }
 
 getProductListPage(){

@@ -1,6 +1,6 @@
 const { expect } = require("@playwright/test");
 
-class CustomerInfographicPage {
+class CustomerAnalysis_DemographyPage {
 
 constructor(page) {
     this.page = page;
@@ -20,9 +20,18 @@ constructor(page) {
     this.shopee_checkbox = '[data-testid="demographics__checkbox____dropdownlist__shopee"]';
     this.tokopedia_checkbox = '[data-testid="demographics__checkbox____dropdownlist__tokopedia"]';
     this.tiktok_checkbox = '[data-testid="demographics__checkbox____dropdownlist__tiktok"]';
+    // ---- revamp ---- //
+    this.melaka_market_checkbox = '[data-testid="demographics__checkbox____dropdownlist__melaka-market"]';
+    this.shopify_checkbox = '[data-testid="demographics__checkbox____dropdownlist__shopify"]';
+    this.offline_checkbox = '[data-testid="demographics__checkbox____dropdownlist__offline"]';
     // placeholder text when have no marketplace connection
     this.no_mp_placeholder_heading_text = '[data-testid="demographics__text__no-mp-placeholder-heading-text"]';
     this.no_mp_placeholder_normal_text = '[data-testid="demographics__text__no-mp-placeholder-normal-text"]';
+    this.tambah_toko_online_button = '[data-testid="demographics__button__add-marketplace-connection"]';
+    // ---- revamp ---- //
+    this.no_data_image = '[data-testid="demographics__no-data__image"]';
+    this.no_data_text = '[data-testid="demographics__no-data__text"]';
+    this.import_order_data_button = '[data-testid="demographics__no-data__import__button"]';
     this.tambah_toko_online_button = '[data-testid="demographics__button__add-marketplace-connection"]';
     // --  infographic section  -- //
     // customer location section
@@ -672,4 +681,4 @@ async validateIndonesiaMapsVisible(){
 
 }
 
-module.exports = {CustomerInfographicPage};
+module.exports = {CustomerAnalysis_DemographyPage};

@@ -16,7 +16,7 @@ test.beforeEach(async({page}, testInfo)=>
     editProfileChangeEmailPage = saasDashboard.getChangeEmailPage();
     homePage = saasDashboard.getHomePage();
     mpConnectionPage = saasDashboard.getMarketplaceConnectionPage();
-    customerInfographicPage = saasDashboard.getCustomerInfographicPage();
+    customerDemographyPage = saasDashboard.getCustomerAnalysis_DemographyPage();
     mailtrapPage = saasDashboard.getMailtrapPage();
     env = process.env.ENV;
 });
@@ -57,7 +57,7 @@ test('Customer Infographic - Login using verified Melaka account and change emai
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
-    await customerInfographicPage.verifyCustomerInfographicPageWhenNoMarketplaceConnection();
+    await customerDemographyPage.verifyCustomerInfographicPageWhenNoMarketplaceConnection();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click ubah email button
@@ -72,12 +72,12 @@ test('Customer Infographic - Login using verified Melaka account and change emai
     await homePage.backToBerandaFromUnverifiedPopupNotification();
 });
 
-test('Customer Infographic - User not login and directly access to the customer infographic menu url ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
+test('Customer Infographic - User not login and directly access to the customer infographic menu url ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
 {
     // Go to Melaka landing page
     await landingPage.goToLandingpage();
     // Hit direct url customer infographic page
-    await customerInfographicPage.hitDirectUrlCustomerInfographic();
+    await customerDemographyPage.hitDirectUrlCustomerInfographic();
 });
 
 test('Customer Infographic - Login with User access seller academy from customer demographic( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -92,7 +92,7 @@ test('Customer Infographic - Login with User access seller academy from customer
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify access seller academy page
-    await customerInfographicPage.AccessSellerAcademyTextLink();
+    await customerDemographyPage.AccessSellerAcademyTextLink();
 });
 
 test('Defect SAAS-4610 - Customer Infographic - Check title of Customer Demographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -107,9 +107,9 @@ test('Defect SAAS-4610 - Customer Infographic - Check title of Customer Demograp
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify marketplace filter checkbox of Tiktok is enabled and checked
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Tokopedia', 'Shopee', 'Tiktok');
+    await customerDemographyPage.verifyConnectedMarketplaceFilter('Tokopedia', 'Shopee', 'Tiktok');
     // Verify customer infography visibility
-    await customerInfographicPage.verifyHeaderCustomerDemographicPage(); // Defect SAAS-4610
+    await customerDemographyPage.verifyHeaderCustomerDemographicPage(); // Defect SAAS-4610
 
 });
 
@@ -125,9 +125,9 @@ test('Customer Infographic - User have no marketplace connection can access to m
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
-    await customerInfographicPage.verifyCustomerInfographicPageWhenNoMarketplaceConnection();
+    await customerDemographyPage.verifyCustomerInfographicPageWhenNoMarketplaceConnection();
     // access to marketplace connection page
-    await customerInfographicPage.verifyAddMarketplaceConnectionButton();
+    await customerDemographyPage.verifyAddMarketplaceConnectionButton();
     // verify no marketplace connected
     await mpConnectionPage.verifyNoMarketplaceConnected()
 });
@@ -152,41 +152,41 @@ test('Customer Infographic - Verify customer infographic with user that only con
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify marketplace filter checkbox of Tiktok is enabled and checked
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Tiktok');
+    await customerDemographyPage.verifyConnectedMarketplaceFilter('Tiktok');
     // Verify marketplace filter checkbox of Shopee Tokopedia is disabled and unchecked
-    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
+    await customerDemographyPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
     // Verify customer infography visibility
-    // await customerInfographicPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
-    await customerInfographicPage.verifySellerAcademyTextLink();
-    await customerInfographicPage.verifyDefaultTransactionPeriodFilter();
-    await customerInfographicPage.verifyCustomerLocationProvincesDataVisible();
-    await customerInfographicPage.verifyNominalTransactionDataVisible();
-    await customerInfographicPage.verifyOrderFrequenciesDataVisible();
-    await customerInfographicPage.verifyFooterData();
+    // await customerDemographyPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
+    await customerDemographyPage.verifySellerAcademyTextLink();
+    await customerDemographyPage.verifyDefaultTransactionPeriodFilter();
+    await customerDemographyPage.verifyCustomerLocationProvincesDataVisible();
+    await customerDemographyPage.verifyNominalTransactionDataVisible();
+    await customerDemographyPage.verifyOrderFrequenciesDataVisible();
+    await customerDemographyPage.verifyFooterData();
     // Validate all data
-    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
-    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
-    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq);
-    await customerInfographicPage.verifyGenderDataSpecificValue(gender);
+    await customerDemographyPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
+    await customerDemographyPage.verifyNominalTransactionWithSpecificValue(aov);
+    await customerDemographyPage.verifyOrderFrequenciesDataSpecificValue(orderFreq);
+    await customerDemographyPage.verifyGenderDataSpecificValue(gender);
     // Filter by Marketplace Tiktok to be checked
-    await customerInfographicPage.filterByMarketplace('Tiktok')
+    await customerDemographyPage.filterByMarketplace('Tiktok')
     // Validate all data
-    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
-    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
-    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq);
-    await customerInfographicPage.verifyGenderDataSpecificValue(gender);
+    await customerDemographyPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
+    await customerDemographyPage.verifyNominalTransactionWithSpecificValue(aov);
+    await customerDemographyPage.verifyOrderFrequenciesDataSpecificValue(orderFreq);
+    await customerDemographyPage.verifyGenderDataSpecificValue(gender);
     // Filter by Date
-    await customerInfographicPage.filterByDate(startDate, endDate);
+    await customerDemographyPage.filterByDate(startDate, endDate);
     // Validate specific data
-    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
-    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
-    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(orderFreq);
-    await customerInfographicPage.verifyGenderDataSpecificValue(gender);
+    await customerDemographyPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
+    await customerDemographyPage.verifyNominalTransactionWithSpecificValue(aov);
+    await customerDemographyPage.verifyOrderFrequenciesDataSpecificValue(orderFreq);
+    await customerDemographyPage.verifyGenderDataSpecificValue(gender);
     // Filter by Marketplace Tiktok to be unchecked
-    await customerInfographicPage.resetFilter();
-    await customerInfographicPage.filterByMarketplace('No Marketplace');
+    await customerDemographyPage.resetFilter();
+    await customerDemographyPage.filterByMarketplace('No Marketplace');
     // Verify customer infografic overview page
-    await customerInfographicPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
 test('Customer Infographic - Verify customer infographic with user that only connected to expired Tiktok and no order data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -201,14 +201,14 @@ test('Customer Infographic - Verify customer infographic with user that only con
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify marketplace filter checkbox of Tiktok is enabled and checked
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Tiktok');
+    await customerDemographyPage.verifyConnectedMarketplaceFilter('Tiktok');
     // Verify marketplace filter checkbox of Shopee Tokopedia is disabled and unchecked
-    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
+    await customerDemographyPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
     // Verify customer infography visibility have no data
-    await customerInfographicPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.verifyAllsectionNoOrderData();
     // Filter by Marketplace Tiktok to be checked
-    await customerInfographicPage.filterByMarketplace('Tiktok');
-    await customerInfographicPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.filterByMarketplace('Tiktok');
+    await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
 test('Customer Infographic - Verify customer infographic with user that only connected to Tiktok and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -223,11 +223,11 @@ test('Customer Infographic - Verify customer infographic with user that only con
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify marketplace filter checkbox of Tiktok is enabled and checked
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Tiktok');
+    await customerDemographyPage.verifyConnectedMarketplaceFilter('Tiktok');
     // Verify marketplace filter checkbox of Shopee and Tokopedia is disabled and unchecked
-    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
+    await customerDemographyPage.verifyUnconnectedMarketplaceFilter('Shopee', 'Tokopedia');
     // Verify customer infography visibility have no data
-    await customerInfographicPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
 test('Customer Infographic - Verify customer infographic with user only connected to Shopee Tokopedia and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -242,11 +242,11 @@ test('Customer Infographic - Verify customer infographic with user only connecte
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify marketplace filter checkbox of Shopee is checked
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia');
+    await customerDemographyPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia');
     // Verify marketplace filter checkbox of Tokopedia is checked
-    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Tiktok');
+    await customerDemographyPage.verifyUnconnectedMarketplaceFilter('Tiktok');
     // Verify customer infography visibility have no data
-    await customerInfographicPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
 test('Customer Infographic - Verify customer infographic with user only connected to Shopee Tiktok and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -261,11 +261,11 @@ test('Customer Infographic - Verify customer infographic with user only connecte
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify marketplace filter checkbox of Shopee is checked
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tiktok');
+    await customerDemographyPage.verifyConnectedMarketplaceFilter('Shopee', 'Tiktok');
     // Verify marketplace filter checkbox of Tokopedia is checked
-    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Tokopedia');
+    await customerDemographyPage.verifyUnconnectedMarketplaceFilter('Tokopedia');
     // Verify customer infography visibility have no data
-    await customerInfographicPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
 test('Customer Infographic - Verify customer infographic with user only connected to Tokopedia Tiktok and have no data ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -280,11 +280,11 @@ test('Customer Infographic - Verify customer infographic with user only connecte
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify marketplace filter checkbox of Shopee is checked
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Tokopedia', 'Tiktok');
+    await customerDemographyPage.verifyConnectedMarketplaceFilter('Tokopedia', 'Tiktok');
     // Verify marketplace filter checkbox of Tokopedia is checked
-    await customerInfographicPage.verifyUnconnectedMarketplaceFilter('Shopee');
+    await customerDemographyPage.verifyUnconnectedMarketplaceFilter('Shopee');
     // Verify customer infography visibility have no data
-    await customerInfographicPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
 test('Customer Infographic - Filter data by all connected marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
@@ -299,27 +299,27 @@ test('Customer Infographic - Filter data by all connected marketplaces ( tags: @
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infografic overview page
-    await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia', 'Tiktok');
+    await customerDemographyPage.verifyConnectedMarketplaceFilter('Shopee', 'Tokopedia', 'Tiktok');
     // Filter by Shopee
-    await customerInfographicPage.filterByMarketplace('Shopee');
+    await customerDemographyPage.filterByMarketplace('Shopee');
     // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    await customerDemographyPage.verifyCustomerInfographyVisibleWithData();
     // Filter by Tokopedia
-    await customerInfographicPage.filterByMarketplace('Tokopedia');
+    await customerDemographyPage.filterByMarketplace('Tokopedia');
     // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    await customerDemographyPage.verifyCustomerInfographyVisibleWithData();
     // Filter by Tiktok
-    await customerInfographicPage.filterByMarketplace('Tiktok');
+    await customerDemographyPage.filterByMarketplace('Tiktok');
     // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    await customerDemographyPage.verifyCustomerInfographyVisibleWithData();
     // Filter by Shopee and Tokopedia
-    await customerInfographicPage.filterByMarketplace('All');
+    await customerDemographyPage.filterByMarketplace('All');
     // Verify customer infography visibility
-    await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+    await customerDemographyPage.verifyCustomerInfographyVisibleWithData();
     // Filter by Uncheck All Marketplace
-    await customerInfographicPage.filterByMarketplace('No Marketplace');
+    await customerDemographyPage.filterByMarketplace('No Marketplace');
     // Verify customer infografic overview page
-    await customerInfographicPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
 test('Customer Infographic - Filter data by date range for all marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
@@ -343,19 +343,19 @@ test('Customer Infographic - Filter data by date range for all marketplaces ( ta
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infographic pages
-    // await customerInfographicPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
-    await customerInfographicPage.verifySellerAcademyTextLink();
+    // await customerDemographyPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
+    await customerDemographyPage.verifySellerAcademyTextLink();
     // Filter by Date
-    await customerInfographicPage.filterByDate(startDate, endDate1);
-    await customerInfographicPage.resetFilter();
-    await customerInfographicPage.verifyDefaultTransactionPeriodFilter();
-    await customerInfographicPage.filterByDate(startDate, endDate2);
+    await customerDemographyPage.filterByDate(startDate, endDate1);
+    await customerDemographyPage.resetFilter();
+    await customerDemographyPage.verifyDefaultTransactionPeriodFilter();
+    await customerDemographyPage.filterByDate(startDate, endDate2);
     // Validate specific data
-    await customerInfographicPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
-    await customerInfographicPage.verifyNominalTransactionWithSpecificValue(aov);
-    await customerInfographicPage.verifyOrderFrequenciesDataSpecificValue(order_freq);
-    await customerInfographicPage.verifyGenderDataSpecificValue(gender);
-    await customerInfographicPage.verifyFooterData();
+    await customerDemographyPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
+    await customerDemographyPage.verifyNominalTransactionWithSpecificValue(aov);
+    await customerDemographyPage.verifyOrderFrequenciesDataSpecificValue(order_freq);
+    await customerDemographyPage.verifyGenderDataSpecificValue(gender);
+    await customerDemographyPage.verifyFooterData();
 });
 
 test('Customer Infographic - Verify DKI Jakarta detail infographic for all marketplaces ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
@@ -379,10 +379,10 @@ test('Customer Infographic - Verify DKI Jakarta detail infographic for all marke
     // Verify user can access customer infographic menu
     await homePage.clickCustomerInfographicMenu();
     // Verify customer infographic pages
-    // await customerInfographicPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
+    // await customerDemographyPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
     // Filter by Date
-    await customerInfographicPage.filterByDate(startDate, endDate);
-    await customerInfographicPage.validateDKIData(jakartaData);
+    await customerDemographyPage.filterByDate(startDate, endDate);
+    await customerDemographyPage.validateDKIData(jakartaData);
 });
 
 // test.skip('(X - No Account) Customer Infographic - Verify customer infographic with user that only connected to tokopedia ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
@@ -397,9 +397,9 @@ test('Customer Infographic - Verify DKI Jakarta detail infographic for all marke
 //     // Verify user can access customer infographic menu
 //     await homePage.clickCustomerInfographicMenu();
 //     // Verify customer infografic overview page
-//     await customerInfographicPage.verifyConnectedMarketplaceFilter('Tokopedia only');
+//     await customerDemographyPage.verifyConnectedMarketplaceFilter('Tokopedia only');
 //     // Verify customer infography visibility
-//     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+//     await customerDemographyPage.verifyCustomerInfographyVisibleWithData();
 // });
 
 // test.skip('(X - No account) Customer Infographic - Login with User that already connected to marketplace but have no customer infographic data ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
@@ -414,7 +414,7 @@ test('Customer Infographic - Verify DKI Jakarta detail infographic for all marke
 //     // Verify user can access customer infographic menu
 //     await homePage.clickCustomerInfographicMenu();
 //     // Verify customer infografic overview page
-//     await customerInfographicPage.verifyAllsectionNoOrderData();
+//     await customerDemographyPage.verifyAllsectionNoOrderData();
 // });
 
 // test.skip('(X - No Account) Customer Infographic - Verify customer infographic with user that only connected to shopee ( tags: @melaka-demographics @melaka-serial )', async ({page})=>
@@ -429,7 +429,7 @@ test('Customer Infographic - Verify DKI Jakarta detail infographic for all marke
 //     // Verify user can access customer infographic menu
 //     await homePage.clickCustomerInfographicMenu();
 //     // Verify marketplace source of order
-//     await customerInfographicPage.verifyConnectedMarketplaceFilter('Shopee');
+//     await customerDemographyPage.verifyConnectedMarketplaceFilter('Shopee');
 //     // Verify customer infography visibility
-//     await customerInfographicPage.verifyCustomerInfographyVisibleWithData();
+//     await customerDemographyPage.verifyCustomerInfographyVisibleWithData();
 // });

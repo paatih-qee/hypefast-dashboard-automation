@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryProductListPage = SaasDashboard.getManagementInventoryProductListPage();
     myOrderPage = SaasDashboard.getMyOrderPage();
     journalPage = SaasDashboard.getAccountingJournalPage();
-    customerInfographicPage = SaasDashboard.getCustomerInfographicPage();
+    customerDemographyPage = SaasDashboard.getCustomerAnalysis_DemographyPage();
     eventListPage = SaasDashboard.getEventListPage();
 });
 
@@ -367,7 +367,7 @@ test('Landingpage - Verified logged in user access "Jadwalkan Demo" from hero ba
 
 });
 
-// new landing page , feature section 
+// new landing page , feature section
 test('Landingpage - Verified logged in user validate feature section "INTEGRASI ANTAR MARKETPLACE" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
@@ -521,7 +521,7 @@ test('Landingpage - Verified logged in user access "Jadwalkan Demo" from testimo
     await landingPage.goToRequestDemoFromTestimonial();
 });
 
-//new landing page , footer section 
+//new landing page , footer section
 test('Landingpage - Verified logged in user access "Integrasi Antar Marketplace" from footer ( tags: @improvement-landing-page )', async ({page})=>
 {
     // go to login page
@@ -532,7 +532,7 @@ test('Landingpage - Verified logged in user access "Integrasi Antar Marketplace"
     await homePage.clickGoToLandingPage();
     // click access integrasi marketplace from feature section
     await landing.clickFooterMPIntegration();
-    // validate 
+    // validate
     await mpConnectionPage.verifyMarketplaceConnectionPage();
 });
 
@@ -556,7 +556,7 @@ test('Landingpage - Verified logged in user access "Manajemen Inventori" from fo
     await homePage.clickGoToLandingPage();
     // click access integrasi marketplace from feature section
     await landing.clickFooterInventoriManajemen();
-    // validate 
+    // validate
     await managementInventoryProductListPage.validateProductListPageStaticText();
 });
 
@@ -580,7 +580,7 @@ test('Landingpage - Verified logged in user access "Manajemen Order" from footer
     await homePage.clickGoToLandingPage();
     // click access integrasi marketplace from feature section
     await landing.clickFooterOrderManajemen();
-    // validate 
+    // validate
     await myOrderPage.verifyHeaderOrderPage();
 });
 
@@ -604,7 +604,7 @@ test('Landingpage - Verified logged in user access "Catatan Keuangan" from foote
     await homePage.clickGoToLandingPage();
     // click access integrasi marketplace from feature section
     await landing.clickFooterAccountingJurnal();
-    // validate 
+    // validate
     await journalPage.validateDisclaimerPopup();
 });
 
@@ -628,8 +628,8 @@ test('Landingpage - Verified logged in user access "Analisa Pelanggan" from foot
     await homePage.clickGoToLandingPage();
     // click access integrasi marketplace from feature section
     await landing.clickFooterConsumerDemographic();
-    // validate 
-    await customerInfographicPage.verifyHeaderCustomerDemographicPage();
+    // validate
+    await customerDemographyPage.verifyHeaderCustomerDemographicPage();
 });
 
 test('Landingpage - Guest user access "Analisa Pelanggan" from footer( tags: @improvement-landing-page )', async ({page})=>
@@ -639,5 +639,5 @@ test('Landingpage - Guest user access "Analisa Pelanggan" from footer( tags: @im
     // login page
     await loginPage.loginWithPromotionAccount();
     // validate page marketplace integration page
-    await customerInfographicPage.verifyHeaderCustomerDemographicPage();
+    await customerDemographyPage.verifyHeaderCustomerDemographicPage();
 });
