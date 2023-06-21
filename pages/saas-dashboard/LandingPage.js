@@ -594,7 +594,7 @@ async validateFeatureSellingIdeaContent(){
     await this.page.waitForSelector(this.feature_title_selling_idea);
     await expect(this.page.locator(this.feature_title_selling_idea)).toHaveText("Cari Ide Buat Bantu Jualan");
     await expect(this.page.locator(this.feature_content_selling_idea)).toHaveText("Cari ide produk mudah banget dibantu sama AI");
-    await expect(this.page.locator(this.feature_subcontent_selling_idea)).toHaveText("cari ide produk ga ribet lagi, kali ini dibantu sama Kecerdasan Buatan (AI), yuk cobain di Melaka!");
+    await expect(this.page.locator(this.feature_subcontent_selling_idea)).toHaveText("Cari ide produk ga ribet lagi, kali ini dibantu sama Kecerdasan Buatan (AI), yuk cobain di Melaka!");
     await expect(this.page.locator(this.feature_redirection_selling_idea)).toHaveText("Pelajari Lebih Lanjut ");
     await expect(this.page.locator(this.feature_image_selling_idea)).toBeVisible();
 }

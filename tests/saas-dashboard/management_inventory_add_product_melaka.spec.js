@@ -64,7 +64,7 @@ test('Verified user validate add product with variant form - wrong input(tags: @
     await managementInventoryAddMelakaProductPage.validateVariantWrongInput(product,variant);
 });
 
-test('Verified user validate add product and move to another page // Defect SAAS-4447 (tags: @sku-done @melaka-basic-sku @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('defect [SAAS-4447] Verified user validate add product and move to another page // Defect SAAS-4447 (tags: @sku-done @melaka-basic-sku @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const add_product = {name:'valid product test', description:'valid description for product testing', price:'500', stock:'10', weight:'200', product_sku:''}
 

@@ -460,7 +460,7 @@ test('Landingpage - Verified logged in user validate feature section "Cari Ide" 
     await landingPage.accessFeatureSellingIdea();
 });
 
-test('DEFECT [SAAS-6421] Landingpage - Guest user validate feature section "Cari Ide" ( tags:@new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user validate feature section "Cari Ide" ( tags: @new-landing @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // validate feature section Cari Ide
     await landingPage.validateFeatureSellingIdeaContent();
