@@ -75,6 +75,7 @@ async validatePriceMonitoringPage(){
     await expect(this.page.locator(this.add_keyword_button)).toHaveText('Tambah Keyword');
     await expect(this.page.locator(this.add_keyword_button)).toBeEnabled();
 }
+
 async clickAddKeywordButton(){
     await this.page.click(this.add_keyword_button);
     await this.page.waitForTimeout(1000);
@@ -142,7 +143,7 @@ async validateActiveKeyword(data){
     await expect(this.page.locator(this.keywords_rules_frequency_title)).toHaveText('Frekuensi');
     await expect(this.page.locator(this.keywords_rules_frequency_value)).toHaveText(data.freq_rules);
     await expect(this.page.locator(this.keywords_rules_channel_title)).toHaveText('Toko Online');
-    await this.validateChannelRules(data.channel_rules)
+    await this.validateChannelRules(data.channel_rules);
     // get latest update
     let last_updated = await this.page.locator(this.keywords_latest_updates).textContent();
     last_updated = last_updated.replace('Update terakhir ', '');
@@ -155,48 +156,48 @@ async validateActiveKeyword(data){
 async validateOngoingKeyword(data){
     // -- keywords list result section (using first index)
     await this.page.waitForSelector(this.keywords_text_link);
-    await expect(this.page.locator(this.keywords_text_link).nth(0)).toHaveText(data.keyword);
-    await expect(this.page.locator(this.keywords_text_link).nth(0)).not.toBeClickable();
-    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).toHaveText('Lihat Detail');
-    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).not.toBeClickable();
-    await expect(this.page.locator(this.keywords_rules_price_title).nth(0)).toHaveText('Aturan Harga');
-    await expect(this.page.locator(this.keywords_rules_price_value).nth(0)).toHaveText(data.price_rules);
-    await expect(this.page.locator(this.keywords_rules_discount_title).nth(0)).toHaveText('Aturan Diskon');
-    await expect(this.page.locator(this.keywords_rules_discount_value).nth(0)).toHaveText(data.discount_rules);
-    await expect(this.page.locator(this.keywords_rules_frequency_title).nth(0)).toHaveText('Frekuensi');
-    await expect(this.page.locator(this.keywords_rules_frequency_value).nth(0)).toHaveText(data.freq_rules);
-    await expect(this.page.locator(this.keywords_rules_channel_title).nth(0)).toHaveText('Toko Online');
-    await this.validateChannelRules(data.channel_rules)
+    await expect(this.page.locator(this.keywords_text_link)).toHaveText(data.keyword);
+    await expect(this.page.locator(this.keywords_text_link)).toHaveAttribute('class',/text-disabled/)
+    await expect(this.page.locator(this.see_detail_keywords_link)).toHaveText('Lihat Detail');
+    await expect(this.page.locator(this.see_detail_keywords_link)).toBeDisabled();
+    await expect(this.page.locator(this.keywords_rules_price_title)).toHaveText('Aturan Harga');
+    await expect(this.page.locator(this.keywords_rules_price_value)).toHaveText(data.price_rules);
+    await expect(this.page.locator(this.keywords_rules_discount_title)).toHaveText('Aturan Diskon');
+    await expect(this.page.locator(this.keywords_rules_discount_value)).toHaveText(data.discount_rules);
+    await expect(this.page.locator(this.keywords_rules_frequency_title)).toHaveText('Frekuensi');
+    await expect(this.page.locator(this.keywords_rules_frequency_value)).toHaveText(data.freq_rules);
+    await expect(this.page.locator(this.keywords_rules_channel_title)).toHaveText('Toko Online');
+    await this.validateChannelRules(data.channel_rules);
     // validate status
-    await expect(this.page.locator( this.keywords_status).nth(0)).toHaveText('Sedang diupdate');
+    await expect(this.page.locator(this.keywords_latest_updates)).toHaveText('Sedang diupdate');
     // validate hapus keyword
-    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toHaveText('Hapus Keyword');
-    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toBeClickable();
+    await expect(this.page.locator(this.delete_keywords_button)).toHaveText('Hapus Keyword');
+    await expect(this.page.locator(this.delete_keywords_button)).toBeEnabled();
 }
 
 async validateNoResultKeyword(data){
     let info = 'Keyword ini tidak memiliki data, silakan hapus keyword untuk ganti keyword lainnya'
-    // -- keywords list result section (using first index)
-    await this.page.waitForSelector(this.keywords_text_link);
-    await expect(this.page.locator(this.keywords_text_link).nth(0)).toHaveText(data.keyword);
-    await expect(this.page.locator(this.keywords_text_link).nth(0)).not.toBeClickable();
-    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).toHaveText('Lihat Detail');
-    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).not.toBeClickable();
-    await expect(this.page.locator(this.keywords_rules_price_title).nth(0)).toHaveText('Aturan Harga');
-    await expect(this.page.locator(this.keywords_rules_price_value).nth(0)).toHaveText(data.price_rules);
-    await expect(this.page.locator(this.keywords_rules_discount_title).nth(0)).toHaveText('Aturan Diskon');
-    await expect(this.page.locator(this.keywords_rules_discount_value).nth(0)).toHaveText(data.discount_rules);
-    await expect(this.page.locator(this.keywords_rules_frequency_title).nth(0)).toHaveText('Frekuensi');
-    await expect(this.page.locator(this.keywords_rules_frequency_value).nth(0)).toHaveText(data.freq_rules);
-    await expect(this.page.locator(this.keywords_rules_channel_title).nth(0)).toHaveText('Toko Online');
-    await this.validateChannelRules(data.channel_rules)
+      // -- keywords list result section (using first index)
+      await this.page.waitForSelector(this.keywords_text_link);
+      await expect(this.page.locator(this.keywords_text_link)).toHaveText(data.keyword);
+      await expect(this.page.locator(this.keywords_text_link)).toHaveAttribute('class',/text-disabled/);
+      await expect(this.page.locator(this.see_detail_keywords_link)).toHaveText('Lihat Detail');
+      await expect(this.page.locator(this.see_detail_keywords_link)).toBeDisabled();
+      await expect(this.page.locator(this.keywords_rules_price_title)).toHaveText('Aturan Harga');
+      await expect(this.page.locator(this.keywords_rules_price_value)).toHaveText(data.price_rules);
+      await expect(this.page.locator(this.keywords_rules_discount_title)).toHaveText('Aturan Diskon');
+      await expect(this.page.locator(this.keywords_rules_discount_value)).toHaveText(data.discount_rules);
+      await expect(this.page.locator(this.keywords_rules_frequency_title)).toHaveText('Frekuensi');
+      await expect(this.page.locator(this.keywords_rules_frequency_value)).toHaveText(data.freq_rules);
+      await expect(this.page.locator(this.keywords_rules_channel_title)).toHaveText('Toko Online');
+      await this.validateChannelRules(data.channel_rules);
     // get latest update
-    let last_updated = await this.page.locator(this.keywords_rules_channel_title).nth(0).textContent();
+    let last_updated = await this.page.locator(this.keywords_latest_updates).nth(0).textContent();
     last_updated = last_updated.replace('Update terakhir ', '');
     await expect(this.page.locator(this.keywords_latest_updates).nth(0)).toHaveText('Update terakhir '+last_updated);
     // validate hapus keyword
     await expect(this.page.locator(this.delete_keywords_button).nth(0)).toHaveText('Hapus Keyword');
-    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toBeClickable();
+    await expect(this.page.locator(this.delete_keywords_button)).toBeEnabled();
     // -- keywords list result section when no result
     await expect(this.page.locator(this.keywords_no_result_info).nth(0)).toHaveText(info);
 }
@@ -208,7 +209,7 @@ async validateExpiredKeyword(data){
     await expect(this.page.locator(this.keywords_text_link).nth(0)).toHaveText(data.keyword);
     await expect(this.page.locator(this.keywords_text_link).nth(0)).not.toBeClickable();
     await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).toHaveText('Lihat Detail');
-    await expect(this.page.locator(this.see_detail_keywords_link).nth(0)).not.toBeClickable();
+    await expect(this.page.locator(this.keywords_text_link)).toHaveAttribute('class',/text-disabled/);
     await expect(this.page.locator(this.keywords_rules_price_title).nth(0)).toHaveText('Aturan Harga');
     await expect(this.page.locator(this.keywords_rules_price_value).nth(0)).toHaveText(data.price_rules);
     await expect(this.page.locator(this.keywords_rules_discount_title).nth(0)).toHaveText('Aturan Diskon');
@@ -223,7 +224,7 @@ async validateExpiredKeyword(data){
     await expect(this.page.locator(this.keywords_latest_updates).nth(0)).toHaveText('Update terakhir '+last_updated);
     // validate hapus keyword
     await expect(this.page.locator(this.delete_keywords_button).nth(0)).toHaveText('Hapus Keyword');
-    await expect(this.page.locator(this.delete_keywords_button).nth(0)).toBeClickable();
+    await expect(this.page.locator(this.delete_keywords_button)).toBeEnabled();
     // -- keywords list result section when no result
     await expect(this.page.locator(this.keywords_expired_info).nth(0)).toHaveText(info);
 }

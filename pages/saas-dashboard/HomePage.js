@@ -995,6 +995,7 @@ async goToMyOrderMenu() {
 async seeUnverifiedPopupNotification() {
     const title = 'Verifikasi Akun Kamu';
     const content = 'Untuk mengakses halaman ini, harap lakukan verifikasi akunmu terlebih dahulu melalui email yang kamu daftarkan di Melaka.';
+    await this.page.waitForSelector(this.popup_unverified_notification_title)
     await expect(this.page.locator(this.popup_unverified_notification_title)).toBeVisible();
     await expect(this.page.locator(this.popup_unverified_notification_content)).toBeVisible();
     await expect(this.page.locator(this.popup_unverified_notification_title)).toHaveText(title);
