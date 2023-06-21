@@ -19,6 +19,9 @@ constructor(page) {
     this.no_data_text = '[data-testid="customer-analysis__no-data__text"]';
     this.import_order_data_button = '[data-testid="customer-analysis__no-data__import__button"]';
     this.tambah_toko_online_button = '[data-testid="customer-analysis__button__add-marketplace-connection"]';
+    // Snackbars
+    this.success_snackbar = '[data-testid="customer-analysis__snackbar__success"]';
+    this.failed_snackbar = '[data-testid="customer-analysis__snackbar__failed"]';
 }
 
 async verifyHeaderCustomerInfographicPage() {
