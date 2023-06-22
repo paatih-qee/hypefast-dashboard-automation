@@ -67,8 +67,8 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndSetAmountForMaximumDisco
     await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+ await shop_voucher_data.maximum_discount_price);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data) {
@@ -91,8 +91,8 @@ async verifyCreateShopVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscoun
     await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await shop_voucher_data.maximum_discount_price);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
@@ -113,8 +113,8 @@ async verifyCreateShopVoucherWithDiscountbyFixAmount(shop_voucher_data) {
     await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('Rp '+ await shop_voucher_data.nominal_reward);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(shop_voucher_data) {
@@ -136,8 +136,8 @@ async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximum
    await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+ await shop_voucher_data.maximum_discount_price);
    await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
    await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
-   await this.page.click(this.lanjutkan_button);
-   await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+   // Click continue button from preview voucher page
+   await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice(shop_voucher_data) {
@@ -159,8 +159,8 @@ async verifyCreateShopVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDi
     await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText(await shop_voucher_data.maximum_discount_price);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateShopVoucherWithDisplayVoucherEarly(shop_voucher_data) {
@@ -182,8 +182,8 @@ async verifyCreateShopVoucherWithDisplayVoucherEarly(shop_voucher_data) {
     await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('Rp '+ await shop_voucher_data.nominal_reward);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateShopWithGeneralDisplayVoucherPage(shop_voucher_data) {
@@ -205,8 +205,8 @@ async verifyCreateShopWithGeneralDisplayVoucherPage(shop_voucher_data) {
     await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+ await shop_voucher_data.maximum_discount_price);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data) {
@@ -228,8 +228,8 @@ async verifyCreateShopVoucherWithPrivateDisplayVoucherPage(shop_voucher_data) {
     await expect(this.page.locator(this.maksimal_jumlah_diskon_txt)).toHaveText('Rp '+ await shop_voucher_data.maximum_discount_price);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_data) {
@@ -253,8 +253,8 @@ async verifyCreateShopVoucherWithSpesificChannelDislpayVoucherPage(shop_voucher_
     await expect(this.page.locator(this.persentase_diskon_txt)).toHaveText(await shop_voucher_data.discount_amount+'%');
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText(await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data) {
@@ -279,9 +279,8 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndSetAmountForMaximumDi
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
-    // Click lanjutkan button
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data) {
@@ -304,9 +303,8 @@ async verifyCreateProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDisc
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
-    // Click lanjutkan button
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, first_product_data, second_product_data) {
@@ -329,9 +327,8 @@ async verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, fi
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
-    // Click lanjutkan button
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data) {
@@ -355,9 +352,8 @@ async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndSetAmountForMaxi
    await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
    // Assert product list
    await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
-   // Click lanjutkan button
-   await this.page.click(this.lanjutkan_button);
-   await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+   // Click continue button from preview voucher page
+   await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data, first_product_data, second_product_data) {
@@ -380,9 +376,8 @@ async verifyCreateProductVoucherWithCoinsCashbackbyPercentageAndNoLimitForMaximu
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
-    // Click lanjutkan button
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateProductVoucherWithDisplayVoucherEarly(product_voucher_data, first_product_data, second_product_data) {
@@ -406,9 +401,8 @@ async verifyCreateProductVoucherWithDisplayVoucherEarly(product_voucher_data, fi
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
-    // Click lanjutkan button
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateProductVoucherWithGeneralDisplayVoucherPage(product_voucher_data, first_product_data, second_product_data) {
@@ -431,9 +425,8 @@ async verifyCreateProductVoucherWithGeneralDisplayVoucherPage(product_voucher_da
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
-    // Click lanjutkan button
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateProductVoucherWithPrivateDisplayVoucherPage(product_voucher_data, first_product_data, second_product_data) {
@@ -456,9 +449,8 @@ async verifyCreateProductVoucherWithPrivateDisplayVoucherPage(product_voucher_da
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await product_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
-    // Click lanjutkan button
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyCreateProductVoucherWithSpesificChannelDislpayVoucherPage(product_voucher_data, first_product_data, second_product_data) {
@@ -484,9 +476,8 @@ async verifyCreateProductVoucherWithSpesificChannelDislpayVoucherPage(product_vo
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
     // Assert product list
     await this.verifyProductListOnPreviewPage(first_product_data, second_product_data);
-    // Click lanjutkan button
-    await this.page.click(this.lanjutkan_button);
-    await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
 }
 
 async verifyProductListOnPreviewPage(first_product_data, second_product_data) {
@@ -512,6 +503,7 @@ async verifyNoresultFoundState() {
 
 async clickSaveAsDraftButton() {
     await this.page.click(this.keluar_dan_simpan_sebagai_draft_button);
+    await expect(this.page.locator(this.popup_kembali_ke_daftar_promosi_button)).toBeEnabled();
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
 }
 
@@ -534,6 +526,7 @@ async verifyErrorDuplicateVoucherCode(shop_voucher_data) {
     await expect(this.page.locator(this.nominal_reward_txt)).toHaveText('Rp '+await shop_voucher_data.nominal_reward);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
+    await expect(this.page.locator(this.lanjutkan_button)).toBeEnabled();
     await this.page.click(this.lanjutkan_button);
     // Error message or snackbar will be displayed
     await expect(this.page.locator(this.snackbar_voucher_code_telah_digunakan_error)).toBeVisible();
@@ -541,12 +534,14 @@ async verifyErrorDuplicateVoucherCode(shop_voucher_data) {
 
 async duplicateVoucherCodeError() {
     // Error message or snackbar will be displayed
+    await expect(this.page.locator(this.lanjutkan_button)).toBeEnabled();
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.snackbar_voucher_code_telah_digunakan_error)).toBeVisible();
 }
 
 async draftDuplicateVoucherCodeError() {
     // Error message or snackbar will be displayed
+    await expect(this.page.locator(this.lanjutkan_button)).toBeEnabled();
     await this.page.click(this.lanjutkan_button);
     await expect(this.page.locator(this.snackbar_voucher_code_telah_digunakan_error)).toBeVisible();
     await this.page.click(this.keluar_dan_simpan_sebagai_draft_btn);
@@ -572,7 +567,16 @@ async verifyCreateShopVoucherForEndedStatus(shop_voucher_data) {
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.minimum_pembelian_txt)).toHaveText('Rp '+ await shop_voucher_data.minimum_basket_price);
     await expect(this.page.locator(this.kuota_maksimal_txt)).toHaveText(await shop_voucher_data.usage_quantity);
+    // Click continue button from preview voucher page
+    await this.clickLanjutkanAndBackToPromotionListButton();
+}
+
+async clickLanjutkanAndBackToPromotionListButton() {
+    // Click continue button from preview voucher page
+    await expect(this.page.locator(this.lanjutkan_button)).toBeEnabled();
     await this.page.click(this.lanjutkan_button);
+    // Click back to promotiom list button from preview voucher page
+    await expect(this.page.locator(this.popup_kembali_ke_daftar_promosi_button)).toBeEnabled();
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
 }
 

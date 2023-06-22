@@ -1480,20 +1480,20 @@ async verifyUnconnectedMarketplaceFilterOms(...UnconnectedMarketplaces) {
 
 async validateGroupingStatusInDropdownList() {
     await this.page.click(this.my_order_popup_filter_status_field);
-    await expect(this.page.locator(this.my_order_popup_filter_status_created).nth(1)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_payment)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_paid)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_awb_number)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_rejected_awb_input)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_shipment)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_shipping).nth(1)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_shipping_arrived_tobepickup)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_shipping_arrived)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_completed).nth(1)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_shipping_dispute)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_return).nth(1)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_cancelled).nth(1)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_returned)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_created).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_payment).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_paid).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_awb_number).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_rejected_awb_input).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_shipment).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_shipping).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_shipping_arrived_tobepickup).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_shipping_arrived).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_completed).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_shipping_dispute).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_return).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_cancelled).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_returned).nth(0)).toBeVisible();
 }
 
 async chooseStatusFilter(...status) {
