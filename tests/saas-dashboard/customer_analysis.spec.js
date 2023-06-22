@@ -32,6 +32,8 @@ test('Customer Infographic - Login using verified Melaka account and change emai
     await landingPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Handle notification when opening to Edit Profile, from Register page
+    await homePage.checkNotificationReminder()
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button edit profile page
