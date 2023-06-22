@@ -120,7 +120,7 @@ async searchProductFromChooseMasterSKUPopup(...products) {
         await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, products[x].product_name)
         await this.page.waitForTimeout(2000);
         await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text)).toHaveText(products[x].product_name);
-        products[x].product_sku = await this.page.textContent(this.promotion_melaka_catalog_choose_sku_popup_variant_sku_text);
+        products[x].product_sku = await this.page.textContent(this.promotion_melaka_catalog_choose_sku_popup_product_sku_text);
         await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_all_checkbox);
     }
 }
@@ -206,30 +206,95 @@ async verifyProductNameWithVariantInCatalogProductList(...products) {
     }
 }
 
+async searchProductNameWithVariantFromChooseMasterSKUPopup(...products) {
+    // Assert title popup
+    await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text).first().waitFor();
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih Master SKU');
+    // verify products
+    for (let x = 0; x < products.length; x++)  {
+        // search spesific product
+        await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, products[x].product_name)
+        await this.page.waitForTimeout(2000);
+        await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text)).toHaveText(products[x].product_name);
+        // Expand product variant
+        await this.expandProductVariantList();
+        // Assert variant name and sku
+        if (x % 2 === 0) {
+            // Assert variant name
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_variant_name_text).nth(0)).toHaveText(products[x].product_variant);
+            // Assert variant sku
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_variant_sku_text).nth(0)).toHaveText(products[x].product_sku);
+            // Assert variant total stock
+            await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_variant_total_stock_text).nth(0).isVisible();
+            // Click checkbox
+            await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_variant_checkbox).nth(0).click();
+        } else {
+            // Assert variant name
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_variant_name_text).nth(1)).toHaveText(products[x].product_variant);
+            // Assert variant sku
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_variant_sku_text).nth(1)).toHaveText(products[x].product_sku);
+            // Assert variant total stock
+            await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_variant_total_stock_text).nth(0).isVisible();
+            // Click checkbox
+            await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_variant_checkbox).nth(1).click();
+        }
+    }
+}
+
+async expandProductVariantList() {
+    for (let x = 0; x < 10 ; x++)  {
+        try {
+            const visible_variant_product = await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_variant_name_text).isVisible();
+            if (visible_variant_product === false){
+                await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_expand_variant_arrow);
+            }
+          } catch (error) {
+            console.log("Already expand");
+            break;
+          }
+    }
+}
+
+async verifyProductNameWithVariantInCatalogProductList(...products) {
+    // get product name in list
+    let product_names_list = await this.getProductNameInList();
+    let product_sku_list = await this.getProductSkuInList();
+    // verify products
+    for (let x = 0; x < products.length; x++)  {
+        let index_product = product_names_list.indexOf(await products[x].product_name+' - '+products[x].product_variant);
+        let index_sku = product_sku_list.indexOf(await products[x].product_sku);
+        // Assert data product
+        await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_name_text).nth(index_product)).toHaveText(await products[x].product_name+' - '+products[x].product_variant);
+        await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_sku_text).nth(index_sku)).toHaveText(await products[x].product_sku);
+        // Get product price
+        products[x].product_price = await this.page.textContent(this.promotion_melaka_catalog_sku_product_list_variant_price_text+">> nth="+x);
+    }
+}
+
 async assertSkuSelected(total_sku) {
     await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_counter)).toHaveText(total_sku);
 }
 
 async getProductNameInList() {
-    let product_names = [];
+    let product_names_list = [];
     await this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_name_text).first().waitFor();
     let productNumbers = await this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_name_text).count();
     // get product name in list
     for (let i = 0; i < productNumbers; i++)  {
-        product_names.push(await this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_name_text).nth(i).textContent());
+        product_names_list.push(await this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_name_text).nth(i).textContent());
     }
-    return product_names
+    return product_names_list
 }
 
 async getProductSkuInList() {
-    let product_sku = [];
+    let product_sku_list = [];
     await this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_sku_text).first().waitFor();
     let productSkuNumbers = await this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_sku_text).count();
     // get product sku in list
     for (let i = 0; i < productSkuNumbers; i++)  {
-        product_sku.push(await this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_sku_text).nth(i).textContent());
+        product_sku_list.push(await this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_sku_text).nth(i).textContent());
     }
-    return product_sku
+    return product_sku_list
 }
 
 async validatecatalogList() {

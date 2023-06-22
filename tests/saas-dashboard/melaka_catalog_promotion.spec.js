@@ -216,4 +216,3 @@ test.skip('Validate salin link will be disable after user turn off toggle catalo
     // Assert copy link button after status catalog is inactive
     await melakaCatalogPromotionPage.assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive('Active');
 });
-

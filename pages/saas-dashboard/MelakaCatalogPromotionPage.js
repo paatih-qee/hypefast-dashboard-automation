@@ -64,7 +64,6 @@ constructor(page) {
     this.promotion_melaka_catalog_bank_account_popup_bank_cimb = 'text="CIMB Niaga"';
     this.promotion_melaka_catalog_bank_account_popup_save_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__save]';
     this.promotion_melaka_catalog_bank_account_popup_close_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__close]';
-
 }
 
 async clickAddCatalogButton() {
@@ -159,10 +158,6 @@ async validateCatalogCard(catalog_name, total_sku) {
     await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(0)).toHaveText(catalog_name);
     // Assert default toggle and status catalog and copy link button
     await this.assertToggleAndstatusCatalogAndCopyLinkButton();
-    // Assert see more button
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).nth(0).click();
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button).nth(0).isVisible();
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).nth(0).isVisible();
     // Assert created at 
     await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_label).nth(0)).toHaveText('Dibuat Pada');
     await this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_value).nth(0).isVisible();
@@ -180,6 +175,17 @@ async validateCatalogCard(catalog_name, total_sku) {
     await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(0)).toHaveText('0');
     // Assert see order button
     await expect(this.page.locator(this.promotion_melaka_catalog_card_see_order_button).nth(0)).toBeEnabled();
+    // Assert see more button
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).nth(0).click();
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button).nth(0).isVisible();
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).nth(0).isVisible();
+}
+
+async deleteCatalog(catalog_name) {
+    // Click delete catalog button
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).click();
+    // Validate catalog already removed fro catalog list
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(0)).not.toHaveText(catalog_name);
 }
 
 async assertToggleAndstatusCatalogAndCopyLinkButton() {

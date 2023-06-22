@@ -27,6 +27,7 @@ constructor(page) {
     this.promotion_melaka_catalog_buyer_checkout_total_product_order_text = '[data-testid="catalog-melaka-promotion_buyer_checkout__text__total-product-order"]';
     this.promotion_melaka_catalog_buyer_catalog_melaka_promotion_total_price_text= '[data-testid="buyer-catalog-melaka-promotion__text__total-price"]';
     this.promotion_melaka_catalog_buyer_checkout_order_now_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__button__order-now"]';
+    this.promotion_melaka_catalog_buyer_checkout_order_back_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__button__back"]';
 }
 
 
