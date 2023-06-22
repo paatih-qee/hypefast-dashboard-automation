@@ -53,7 +53,7 @@ constructor(page) {
     this.kembali_ke_dashboard_button = 'text="Kembali Ke Dashboard"';
     this.kembali_ke_dashboard_mobile_button = 'text="Ke Dashboard"';
     this.melaka_market_txt_link = '[data-testid="landing-footer__text-link__reseller-platform"]';
-    this.solusi_section_txt = 'text="Solusi"';
+    this.solusi_section_txt = 'text="Solusi Kami"';
     this.schedule_demo_button = '[data-testid="landing__button__schedule-demo"]:visible';
     this.contact_us_via_whatsapp_button = '[data-testid="landing__button__contact-us-via-whatsapp"]';
     // improvement landing page dropdown solusi kami
@@ -126,18 +126,19 @@ constructor(page) {
     this.footer_customer_care = '[data-testid="landing-footer__text__melaka-customer-care"]';
     this.footer_complaint_contact = '[data-testid="landing-footer__text__complaint-contact"]';
     this.footer_kominfo_logo = '[data-testid="landing-footer__image__kominfo-logo"]';
-    this.marketplace_integration_txt_link = '[data-testid="landing-footer__text-link__melaka-logo"]';
-    this.manajemen_inventori_txt_link = '[data-testid="landing-footer__text-link__manajemen-inventori"]';
-    this.manajemen_order_txt_link = '[data-testid="landing-footer__text-link__manajemen-order"]';
-    this.accounting_jurnal_txt_link = '[data-testid="landing-footer__text-link__accounting-jurnal"]';
-    this.consumer_demografis_txt_link = '[data-testid="landing-footer__text-link__consumer-demografis"]';
-    this.marketplace_promotion_txt_link = '[data-testid="landing-footer__text-link__marketplace-promotion"]';
-    this.selling_idea_txt_link = '[data-testid="landing-footer__text-link__selling-idea"]';
-    this.melaka_tiktok = '[data-testid="landing-footer__text-link__tiktok"]';
-    this.melaka_instagram = '[data-testid="landing-footer__text-link__instagram"]';
-    this.melaka_youtube = '[data-testid="landing-footer__text-link__youtube"]';
-    this.melaka_tiktok = '[data-testid="landing-footer__text-link__tiktok"]';
-    this.melaka_facebook = '[data-testid="landing-footer__text-link__facebook"]';
+    this.marketplace_integration_txt_link = '[data-testid="landing-footer__text-link__marketplace-integration"]';
+    this.manajemen_inventori_txt_link = '[data-testid="landing-footer__text-link__inventory-management"]';
+    this.manajemen_order_txt_link = '[data-testid="landing-footer__text-order-management"]';
+    this.accounting_jurnal_txt_link = '[data-testid="landing-footer__text-link__accounting"]';
+    this.consumer_demografis_txt_link = '[data-testid="landing-footer__text-link__customer-analysis"]';
+    this.marketplace_promotion_txt_link = '[data-testid="landing-footer__text-link__promotion-marketplace"]';
+    this.selling_idea_txt_link = '[data-testid="landing-footer__text-link__selling-ideas"]';
+    this.melaka_tiktok = '[data-testid="landing__text__tiktok"]';
+    this.melaka_instagram = '[data-testid="landing__text__instagram"]';
+    this.melaka_youtube = '[data-testid="landing__text__youtube"]';
+    this.melaka_facebook = '[data-testid="landing__text__facebook"]';
+    // improvement video section
+    this.video_start_now_btn = '[data-testid="landing-video__button__sign-up"]';   
 }
 
 async goToLandingpage() {
@@ -388,7 +389,7 @@ async goToSellingIdeasPageFromBanner() {
 
 async goToMelakaMarket() {
     await this.page.waitForSelector(this.solusi_section_txt);
-    await expect(this.page.locator(this.solusi_section_txt)).toHaveText('Solusi');
+    await expect(this.page.locator(this.solusi_section_txt).nth(1)).toHaveText('Solusi Kami');
     await expect(this.page.locator(this.melaka_market_txt_link)).toHaveText('Melaka Market'); // Defect SAAS-5056
     const [newPage] = await Promise.all([
         this.page.waitForEvent('popup'),
@@ -655,36 +656,113 @@ async goToStartNowFromTestimonialSection(user_type){
 async clickFooterMPIntegration() {
     await this.page.waitForSelector(this.marketplace_integration_txt_link);
     await this.page.click(this.marketplace_integration_txt_link);
+    await expect(this.page.locator(this.marketplace_integration_txt_link)).toHaveAttribute('href','#marketplace-integration');
 }
 
 async clickFooterInventoriManajemen() {
     await this.page.waitForSelector(this.manajemen_inventori_txt_link);
     await this.page.click(this.manajemen_inventori_txt_link);
+    await expect(this.page.locator(this.manajemen_inventori_txt_link)).toHaveAttribute('href','#store-management');
 }
 
 async clickFooterOrderManajemen() {
     await this.page.waitForSelector(this.manajemen_order_txt_link);
     await this.page.click(this.manajemen_order_txt_link);
+    await expect(this.page.locator(this.manajemen_order_txt_link)).toHaveAttribute('href','#store-management');
 }
 
 async clickFooterAccountingJurnal() {
     await this.page.waitForSelector(this.accounting_jurnal_txt_link);
     await this.page.click(this.accounting_jurnal_txt_link);
+    await expect(this.page.locator(this.accounting_jurnal_txt_link)).toHaveAttribute('href','#accounting');
 }
 
 async clickFooterConsumerDemographic() {
     await this.page.waitForSelector(this.consumer_demografis_txt_link);
     await this.page.click(this.consumer_demografis_txt_link);
+    await expect(this.page.locator(this.consumer_demografis_txt_link)).toHaveAttribute('href','#promotion');
 }
 
 async clickFooterMPPromotion() {
     await this.page.waitForSelector(this.marketplace_promotion_txt_link);
     await this.page.click(this.marketplace_promotion_txt_link);
+    await expect(this.page.locator(this.marketplace_promotion_txt_link)).toHaveAttribute('href','#promotion');
 }
 
 async clickFooterSellingIdea() {
     await this.page.waitForSelector(this.selling_idea_txt_link);
     await this.page.click(this.selling_idea_txt_link);
+    await expect(this.page).toHaveURL(/.*\/selling-ideas/);
+}
+
+async clickFooterTiktok() {
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.melaka_tiktok)
+      ]);
+    await expect(page2).toHaveURL('https://www.tiktok.com/@melaka_app');
+    await page2.close();
+}
+
+async clickFooterInstagram() {
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.melaka_instagram)
+      ]);
+    await expect(page2).toHaveURL('https://www.instagram.com/melaka_app/');
+    await page2.close();
+}
+
+async clickFooterFacebook() {
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.melaka_facebook)
+      ]);
+    await expect(page2).toHaveURL('https://www.facebook.com/people/Melaka-App/100088205575106/?mibextid=ZbWKwL');
+    await page2.close();
+}
+
+async clickFooterYoutube() {
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.melaka_youtube)
+      ]);
+    await expect(page2).toHaveURL('https://www.youtube.com/@melaka_app/videos');
+    await page2.close();
+}
+
+async goToStartNowFromAboveFooterSection(user_type){
+    await this.page.click(this.above_footer_start_now_btn);
+    switch (user_type){
+        case ('login'):
+            await expect(this.page).toHaveURL(/.*\/dashboard/);
+            break;
+        case ('guest'):
+            await expect(this.page).toHaveURL(/.*\/register/);
+            break;
+        default:
+            throw Error('Please input : user type (login or guest)');
+    }
+}
+
+async validateAboveFooterContent() {
+    await this.page.waitForSelector(this.above_footer_start_now_btn);
+    await expect(this.page.locator(this.above_footer_certified)).toHaveText("Keamanan & Privasi Terjamin");
+    await expect(this.page.locator(this.above_footer_customer_service)).toHaveText("Layanan Pelanggan 24/7");
+}
+
+async goToStartNowFromVideoSection(user_type){
+    await this.page.click(this.video_start_now_btn);
+    switch (user_type){
+        case ('login'):
+            await expect(this.page).toHaveURL(/.*\/dashboard/);
+            break;
+        case ('guest'):
+            await expect(this.page).toHaveURL(/.*\/register/);
+            break;
+        default:
+            throw Error('Please input : user type (login or guest)');
+    }
 }
 
 }
