@@ -53,6 +53,7 @@ async addProductInPromotionAndVerifyProductlist(first_product_data, second_produ
     // Assert header
     await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Voucher Produk Baru');
     // Add product
+    await expect(this.page.locator(this.tambah_produk_button)).toBeEnabled();
     await this.page.click(this.tambah_produk_button);
     // Assert header popup add product
     await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
@@ -120,6 +121,7 @@ async verifyCreateProductVoucherWithoutAddProduct() {
 
 async verifyChooseProductButtonOnThePopupDisable() {
     // Add product
+    await expect(this.page.locator(this.tambah_produk_button)).toBeEnabled();
     await this.page.click(this.tambah_produk_button);
     // Assert lanjutkan button should be disable
     await expect(this.page.locator(this.popup_pilih_produk_btn)).toBeDisabled();
@@ -127,6 +129,7 @@ async verifyChooseProductButtonOnThePopupDisable() {
 
 async verifyAddProductWithEmptyProductSelected() {
     // Add product
+    await expect(this.page.locator(this.tambah_produk_button)).toBeEnabled();
     await this.page.click(this.tambah_produk_button);
     // Assert header popup add product
     await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
@@ -146,6 +149,7 @@ async deleteProductAndVerifyProductDeleted() {
     // Assert header
     await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Voucher Produk Baru');
     // Add product
+    await expect(this.page.locator(this.tambah_produk_button)).toBeEnabled();
     await this.page.click(this.tambah_produk_button);
     // Assert header popup add product
     await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');
@@ -226,6 +230,7 @@ async changeDuplicatedPrefilledVoucherProductsValue(products1,products2) {
 
 async addProductforDuplicate(first_product_data,second_product_data){
     // Add product
+    await expect(this.page.locator(this.tambah_produk_button)).toBeEnabled();
     await this.page.click(this.tambah_produk_button);
     // Assert header popup add product
     await expect(this.page.locator(this.popup_pilih_produk_header_text)).toHaveText('Pilih Produk');

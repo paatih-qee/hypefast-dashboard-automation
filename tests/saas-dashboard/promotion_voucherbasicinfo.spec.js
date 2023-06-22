@@ -51,8 +51,8 @@ test('Voucher - Validate blank field error on create voucher form page ( tags: @
     await promotionPage.createNewShopVoucher();
     // Validate datepicker error on voucher basic info page
     await voucherBasicInfoPage.validateErrorCreateVoucherOnBasicInfoPage();
-    // Select my promotion menu
-    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
     // Click new promotion
     await promotionPage.createNewProductVoucher();
     // Validate datepicker error on voucher basic info page
