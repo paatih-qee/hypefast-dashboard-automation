@@ -15,6 +15,17 @@ constructor(page) {
     this.filter_period = '[data-testid="price-monitoring-details__icon__filter"]';
     this.filter_period_title = '[data-testid="price-monitoring-details__text__filter-title"]';
     this.filter_period_value = '[data-testid="price-monitoring-details__text__filter-value"]';
+    // -- period filter popup
+    this.filter_popup_title = 'text="Filter Periode Terpilih"';
+    this.filter_popup_subtitle = 'text="Tentukan periode tanggal"';
+    this.filter_popup_start_date = 'text="Pilih tanggal mulai"';
+    this.filter_popup_end_date = 'text="Pilih tanggal selesai"';
+    this.filter_popup_button_terapkan = 'button:has-text("Terapkan")';
+    // marketplace filter
+    this.shopee_checkbox = '#Shopee-checkbox';
+    this.tokopedia_checkbox = '#Tokopedia-checkbox';
+    this.shopee_checkbox_label = '[for="Shopee-checkbox"] span';
+    this.tokopedia_checkbox_label = '[for="Tokopedia-checkbox"] span';
     // -- keyword information
     this.keyword_title = '[data-testid="price-monitoring-details__text__keyword_label"]';
     this.keyword_value = '[data-testid="price-monitoring-details__text__keyword_value"]';
@@ -27,6 +38,7 @@ constructor(page) {
     this.graph_price_axis_title = '[data-testid="price-monitoring-details__text__left-y-axis-title"]';
     this.graph_discount_axis_title = '[data-testid="price-monitoring-details__text__right-y-axis-title"]';
     this.graph_chart = '[data-testid="price-monitoring-details__graph-chart"]';
+    this.graph_x_axis = 'g.apexcharts-xaxis tspan'
     this.graph_avg_price_legend = '[data-testid="price-monitoring-details__text__avg_price_legend"]';
     this.graph_avg_discount_legend = '[data-testid="price-monitoring-details__text__avg_discount_legend"]';
     // -- monitoring data calculation
@@ -67,7 +79,7 @@ async validateKeywordDetailsPageDefault(){
     await expect(this.page.locator(this.price_monitoring_keyword_details_page_title)).toHaveText('Detail Keyword');
     await expect(this.page.locator(this.filter_period)).toBeVisible();
     await expect(this.page.locator(this.filter_period_title)).toHaveText('Periode tanggal:');
-    await expect(this.page.locator(this.filter_period_value)).toBeVisible(); // will convert to default later
+    await expect(this.page.locator(this.filter_period_value)).toBeVisible();
 }
 
 async validateKeywordDetailsInformation(data){
@@ -162,6 +174,94 @@ async clickKunjungiToko(channel, url){
     await this.page.click(this.visit_channel_alerted_product + '>> nth='+index);
     // expected redirection
     await expect(this.page).toHaveURL(url);
+}
+
+async filterPeriod(start_date, end_date, range){
+    await this.page.click(this.filter_period);
+    await this.page.waitForSelector(this.filter_popup_title);
+    await this.page.fill(this.filter_popup_start_date, start_date);
+    await this.page.fill(this.filter_popup_end_date, end_date);
+    await this.page.locator(this.filter_popup_button_terapkan).click();
+    await this.page.waitForSelector(this.filter_period);
+    await expect(this.page.locator(this.filter_period_value)).toHaveText(range)
+}
+
+async validateCheckboxNotChecked(checkbox){
+    let isSelected = false;
+    switch (checkbox.toLowerCase()) {
+        case 'shopee':
+            isSelected = await this.page.locator(this.shopee_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.shopee_checkbox).uncheck();
+            }
+            break;
+        case 'tokopedia':
+            isSelected = await this.page.locator(this.tokopedia_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.tokopedia_checkbox).uncheck();
+            }
+            break;
+    }
+}
+
+async filterByMarketplace(marketplace){
+    // uncheck all for precondition
+    await this.validateCheckboxNotChecked('shopee');
+    await this.validateCheckboxNotChecked('tokopedia');
+    switch (marketplace.toLowerCase()) {
+        case 'shopee & tokopedia':
+            await this.page.click(this.shopee_checkbox);
+            await this.page.click(this.tokopedia_checkbox);
+            await this.page.waitForTimeout(5000);
+            break;
+        case 'shopee':
+            await this.page.click(this.shopee_checkbox);
+            await this.page.waitForTimeout(5000);
+            break;
+        case 'tokopedia':
+            await this.page.click(this.tokopedia_checkbox);
+            await this.page.waitForTimeout(5000);
+            break;
+        case ('no marketplace'):
+            console.log('already unchecked all');
+            break;
+    }
+}
+
+async validateAllAlertedProductFilteredByMarketplace(channel){
+    const xpath_shopee = `//div[@class="grid gap-2"][1]//span[@data-testid="price-monitoring-alert-product__product-name"]/preceding::div[@data-testid="price-monitoring-alert-product__product-channel-shopee"]`
+    const xpath_tokopedia = `//div[@class="grid gap-2"][1]//span[@data-testid="price-monitoring-alert-product__product-name"]/preceding::div[@data-testid="price-monitoring-alert-product__product-channel-tokopedia"]`
+    switch (channel){
+        case ('shopee & tokopedia'):
+            await expect(this.page.locator(xpath_shopee)).toBeVisible();
+            await expect(this.page.locator(xpath_tokopedia)).toBeVisible();
+            break;
+        case ('shopee'):
+            await expect(this.page.locator(xpath_shopee)).toBeVisible();
+            await expect(this.page.locator(xpath_tokopedia)).not.toBeVisible();
+            break;
+        case ('tokopedia'):
+            await expect(this.page.locator(xpath_tokopedia)).toBeVisible();
+            await expect(this.page.locator(xpath_shopee)).not.toBeVisible();
+            break;
+        case ('no marketplace'):
+            await expect(this.page.locator(xpath_shopee)).not.toBeVisible();
+            await expect(this.page.locator(xpath_tokopedia)).not.toBeVisible();
+            break;
+        default:
+            throw Error('Wrong input');
+        }
+}
+
+async validateActiveMarketplace(channel){
+    await this.page.click(this.filter_period);
+}
+
+async validateGraphDateRange(value){
+    let total_range = await this.page.locator(this.graph_x_axis).count();
+    for (let i = 0; i < total_range; i++)  {
+        await expect(this.page.locator(this.graph_x_axis).nth(i)).toHaveText(value[i]);
+    }
 }
 
 async excludeAlertedProduct(){

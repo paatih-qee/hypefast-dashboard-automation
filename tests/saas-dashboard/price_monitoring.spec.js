@@ -269,7 +269,7 @@ test('Validate import keyword when reach maximum keyword limit ( tags: @price-mo
     await addKeyword.validateImportMaxQuotaLimit();
 });
 
-test('Validate import using new keyword, partial success keyword, and reach maximum daily quota limit ( tags: @price-monitoring )', async ({page})=>
+test('[Setup Account and CSV and delete API] Validate import using new keyword, partial success keyword, and reach maximum daily quota limit ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
     const password = process.env[env+'_PAID_PLAN_PASSWORD'];
@@ -283,7 +283,7 @@ test('Validate import using new keyword, partial success keyword, and reach maxi
     await addKeyword.validateUploadWithValidFile(path, filename);
 });
 
-test('Validate import using similar keyword ( tags: @price-monitoring )', async ({page})=>
+test('[Setup Account and CSV] Validate import using similar keyword ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
     const password = process.env[env+'_PAID_PLAN_PASSWORD'];
@@ -297,7 +297,7 @@ test('Validate import using similar keyword ( tags: @price-monitoring )', async 
     await addKeyword.validateUploadWithValidFile(path, filename);
 });
 
-test('Validate import all failed keyword ( tags: @price-monitoring )', async ({page})=>
+test('[Defect] Validate import all failed keyword ( tags: @price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_PLAN_EMAIL'];
     const password = process.env[env+'_PAID_PLAN_PASSWORD'];
@@ -311,53 +311,58 @@ test('Validate import all failed keyword ( tags: @price-monitoring )', async ({p
     await addKeyword.validateUploadWithValidFile(path, filename);
 });
 
-test('Validate filter period price monitoring ( tags: @price-monitoring )', async ({page})=>
+test('Validate filter period price monitoring ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
-    const email = process.env[env+'_FREE_PLAN_EMAIL'];
-    const password = process.env[env+'_FREE_PLAN_PASSWORD'];
-    const query = '';
-    const data = '';
-    const start_date ='';
-    const end_date = '';
+    const email = process.env[env+'_FREE_ALERTED_EMAIL'];
+    const password = process.env[env+'_FREE_ALERTED_PASSWORD'];
+    const data = {keyword:'Bohopanna silky pyjamas',price_rules:'>= Rp 100.000',discount_rules:'> 50%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
+    const summaries = {sales_estimation:'Rp 152.209.500',sold_goods:'1905',avg_prices:'Rp 79.900', avg_discount:'2%'}
+    const start_date ='2023-05-12';
+    const end_date = '2023-05-31';
+    const range_value = '12 Mei - 31 Mei 2023';
+    const graph_date_range = ['12 Mei','19 Mei','26 Mei'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
-    await priceMonitor.validateUserType('free');
-    await priceMonitor.searchKeyword(query);
+    await priceMonitor.searchKeyword(data.keyword);
     await priceMonitor.validateActiveKeyword(data);
     await priceMonitor.clickLihatDetail();
     await keywordDetails.validateKeywordDetailsPageDefault();
-    await keywordDetails.filterPeriod(start_date, end_date);
+    await keywordDetails.filterPeriod(start_date, end_date, range_value);
+    // Keyword details
     await keywordDetails.validateKeywordDetailsInformation(data);
     await keywordDetails.validateKeywordDetailsGraph();
-    await keywordDetails.validateKeywordDetailsSummaryCalculation(data);
+    await keywordDetails.validateGraphDateRange(graph_date_range);
+    await keywordDetails.validateKeywordDetailsSummaryCalculation(summaries);
 });
 
-test('Validate filter marketplace price monitoring ( tags: @price-monitoring )', async ({page})=>
+test('Validate filter marketplace price monitoring ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
-    const email = process.env[env+'_PAID_PLAN_EMAIL'];
-    const password = process.env[env+'_PAID_PLAN_PASSWORD'];
-    const query = '';
-    const data = '';
-    const start_date ='';
-    const end_date = '';
-
+    const email = process.env[env+'_FREE_ALERTED_EMAIL'];
+    const password = process.env[env+'_FREE_ALERTED_PASSWORD'];
+    const query = 'Rucas Black Caviar';
+    const data = {keyword:'Rucas Black Caviar',price_rules:'>= Rp 100.000',discount_rules:'> 50%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
+    const shopee_summaries = {sales_estimation:'Rp 3.220.726.800',sold_goods:'5612',avg_prices:'Rp 573.900', avg_discount:'3%'};
+    const tokopedia_summaries = {sales_estimation:'Rp 170.043.600',sold_goods:'92',avg_prices:'Rp 1.848.300', avg_discount:'0%'};
+    const no_marketplace_summaries = {sales_estimation:'Rp 0',sold_goods:'0',avg_prices:'Rp 0', avg_discount:'0%'};
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
     await priceMonitor.validateUserType('free');
     await priceMonitor.searchKeyword(query);
-    await priceMonitor.validateActiveKeyword(data);
     await priceMonitor.clickLihatDetail();
     await keywordDetails.validateKeywordDetailsPageDefault();
+    await keywordDetails.validateKeywordDetailsInformation(data);
+    await keywordDetails.validateKeywordDetailsGraph();
+    // filter by shopee
+    await keywordDetails.filterByMarketplace('no marketplace');
+    await keywordDetails.validateKeywordDetailsSummaryCalculation(no_marketplace_summaries);
+    await keywordDetails.validateAllAlertedProductFilteredByMarketplace('no marketplace');
     await keywordDetails.filterByMarketplace('shopee');
-    await keywordDetails.validateKeywordDetailsInformation(data);
-    await keywordDetails.validateKeywordDetailsGraph();
-    await keywordDetails.validateKeywordDetailsSummaryCalculation(data);
+    await keywordDetails.validateKeywordDetailsSummaryCalculation(shopee_summaries);
+    await keywordDetails.validateAllAlertedProductFilteredByMarketplace('shopee');
     await keywordDetails.filterByMarketplace('tokopedia');
-    await keywordDetails.validateKeywordDetailsInformation(data);
-    await keywordDetails.validateKeywordDetailsGraph();
-    await keywordDetails.validateKeywordDetailsSummaryCalculation(data);
-
+    await keywordDetails.validateKeywordDetailsSummaryCalculation(tokopedia_summaries);
+    await keywordDetails.validateAllAlertedProductFilteredByMarketplace('tokopedia');
 });

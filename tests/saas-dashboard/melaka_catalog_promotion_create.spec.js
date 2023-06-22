@@ -127,7 +127,7 @@ test.skip('Create catalog product no variant without discount ( tags: @melaka-ca
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
 });
 
-test.skip('Create catalog product with variant without discount ( tags: @melaka-catalog-promotion )', async ({page})=>
+test.skip('[TO DO] Create catalog product with variant without discount ( tags: @melaka-catalog-promotion )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_name = await randomizer.RandomCatalogName();
