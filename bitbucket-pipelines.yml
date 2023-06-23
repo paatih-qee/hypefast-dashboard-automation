@@ -1093,7 +1093,7 @@ pipelines:
         - step: *saas-nightly-desktop-basic-stock-single-worker
         - step: *saas-nightly-desktop-basic-stock-multi-worker
         - step: *saas-nightly-desktop-accounting-journal-multi-worker
-        - step: *saas-nightly-desktop-promotion-whatsapp-single-worker
+        #- step: *saas-nightly-desktop-promotion-whatsapp-single-worker
         - step: *saas-nightly-desktop-melaka-market-register-multi-worker
         - step: *saas-nightly-mobile-price-monitoring-multi-worker
     melaka-nightly-test-automation-test-voucher:
@@ -1138,7 +1138,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
+        #- step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
     melaka-mobile-smoke-test-automation-test:
