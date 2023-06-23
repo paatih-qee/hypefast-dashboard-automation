@@ -26,7 +26,7 @@ constructor(page) {
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.infografis_pembeli_menu = '[data-testid="home__menu__demographics"]:visible'
     // --- revamp --- //
-    this.customer_analysis_menu = '[data-testid="home__menu__customer-analysis"]:visible'
+    this.customer_analysis_menu = '[data-testid="home__menu__analysis"]:visible'
     // -------------- //
     this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
@@ -253,13 +253,6 @@ async clickKeluarMenu() {
 
 async verifySuccessLogin() {
     await expect(this.page.locator(this.akunku_menu)).toBeVisible();
-}
-
-async validateUnverifiedUserAccess(){
-    await expect(this.page.locator(this.akunku_menu)).toBeVisible();
-    await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
-    await expect(this.page.locator(this.manajemen_inventory_menu)).not.toBeVisible();
-    await expect(this.page.locator(this.infografis_pembeli_menu)).not.toBeVisible();
 }
 
 async verifyAvatar(name) {
@@ -937,15 +930,16 @@ async verifyLearnPromotionLink() {
     await expect(page1).toHaveURL(/.*\/academy.melaka.app/);
 }
 
-async customerInfographicMenuHidden() {
-    await expect(this.page.locator(this.infografis_pembeli_menu)).not.toBeVisible();
-}
-
 async clickCustomerInfographicMenu() {
     // Check mobile view
     await this.checkMobileView();
     // Go to promosi saya
-    await this.page.click(this.infografis_pembeli_menu);
+    var flag = process.env[this.env+'_CUST_ANALYSIS_FLAG'];
+    if (flag === 'TRUE'){
+        await this.page.click(this.customer_analysis_menu);
+    } else {
+        await this.page.click(this.infografis_pembeli_menu);
+    }
     await this.page.waitForTimeout(2000);
 }
 
@@ -1080,7 +1074,12 @@ async #selectExpiredMarketplaceConnectionFromMenus(menus, marketplace) {
             await this.#validateExpiredMarketplaceNotificationBar(marketplace);
             break;
         case 'Demografis Pembeli':
-            await this.page.locator(this.infografis_pembeli_menu).click();
+            var flag = process.env[this.env+'_CUST_ANALYSIS_FLAG'];
+            if (flag === 'TRUE'){
+                await this.page.click(this.customer_analysis_menu);
+            } else {
+                await this.page.click(this.infografis_pembeli_menu);
+            }
             await this.#validateExpiredMarketplaceNotificationBar(marketplace);
             break;
         case 'Promosi Saya':
@@ -1389,7 +1388,7 @@ async checkFinancingBannerAndClose(){
         if (mobileview) {
             await this.page.click(this.finance_banner_close_mobile);
             console.log("mobile finance banner");
-        }    
+        }
         else if(bannerVisible) {
             await this.page.click(this.finance_banner_close);
             console.log("desktop finance promotion banner");

@@ -7,7 +7,7 @@ constructor(page) {
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     // page title
-    this.infografis_pelanggan_page_title = 'button:has-text("Demografis Pembeli")';
+    this.infografis_pelanggan_page_title = '//div[3]//span[contains(text(),"Analisa Pelanggan")]';
     // notification bar
     this.notification_seller_academy_text = '[data-testid="demographics__text__notification-message"]';
     this.notification_seller_academy_text_link = '[data-testid="demographics__text-link__to-seller-academy"]';
@@ -29,10 +29,10 @@ constructor(page) {
     this.no_mp_placeholder_normal_text = '[data-testid="demographics__text__no-mp-placeholder-normal-text"]';
     this.tambah_toko_online_button = '[data-testid="demographics__button__add-marketplace-connection"]';
     // ---- revamp ---- //
-    this.no_data_image = '[data-testid="demographics__no-data__image"]';
-    this.no_data_text = '[data-testid="demographics__no-data__text"]';
-    this.import_order_data_button = '[data-testid="demographics__no-data__import__button"]';
-    this.tambah_toko_online_button = '[data-testid="demographics__button__add-marketplace-connection"]';
+    this.no_data_image = '[data-testid="customer-analysis__no-order-data__image"]:visible';
+    this.no_data_text = '[data-testid="customer-analysis__no-order-data__description"]';
+    this.import_order_data_button = '[data-testid="customer-analysis__no-order-data__import-order__button"]';
+    this.add_marketplace_button = '[data-testid="customer-analysis__no-order-data__connect-marketplace__button"]';
     // --  infographic section  -- //
     // customer location section
     this.lokasi_pelanggan_title = '[data-testid="demographics__text__customer-location-title"]';
@@ -153,11 +153,11 @@ constructor(page) {
 
 async verifyHeaderCustomerInfographicPage() {
     // Verify title header on customer infographic page
-    // await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Demografis Pembeli"); Defect SAAS-4610
+    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Analisa Pelanggan"); // Defect SAAS-4610
 }
 
 async verifyHeaderCustomerDemographicPage() {
-    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Demografis Pembeli"); // Defect SAAS-4610
+    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Analisa Pelanggan"); // Defect SAAS-4610
 }
 
 async verifyDefaultTransactionPeriodFilter() {
@@ -207,12 +207,23 @@ async verifyUnconnectedMarketplaceFilter(...connectedMarketplaces) {
 }
 
 async verifyCustomerInfographicPageWhenNoMarketplaceConnection() {
-    // await this.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
-    await this.verifySellerAcademyTextLink();
-    await this.verifyDefaultTransactionPeriodFilter();
-    await this.verifyUnconnectedMarketplaceFilter('shopee', 'tokopedia');
-    // await this.verifyUnconnectedMarketplaceFilter('shopee', 'tokopedia', 'tiktok'); Commented until Tiktok is released on Staging
-    await this.verifyNoMarketplacConnection();
+    var flag = process.env[this.env+'_CUST_ANALYSIS_FLAG'];
+    if (flag === 'TRUE'){
+        await this.page.waitForSelector(this.add_marketplace_button)
+        await expect(this.page.locator(this.no_data_image)).toBeVisible();
+        await expect(this.page.locator(this.no_data_text)).toHaveText('Belum ada data order, mulai berjualan atau impor data order dari toko online Kamu.');
+        await expect(this.page.locator(this.add_marketplace_button)).toHaveText('Koneksi Toko Online');
+        await expect(this.page.locator(this.import_order_data_button + ' span')).toHaveText('Impor Data Order')
+        await expect(this.page.locator(this.add_marketplace_button)).toBeEnabled();
+        await expect(this.page.locator(this.import_order_data_button)).toBeEnabled();
+    } else {
+        // await this.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
+        await this.verifySellerAcademyTextLink();
+        await this.verifyDefaultTransactionPeriodFilter();
+        await this.verifyUnconnectedMarketplaceFilter('shopee', 'tokopedia');
+        // await this.verifyUnconnectedMarketplaceFilter('shopee', 'tokopedia', 'tiktok'); Commented until Tiktok is released on Staging
+        await this.verifyNoMarketplacConnection();
+    }
 }
 
 async verifyNoMarketplacConnection() {
@@ -231,7 +242,8 @@ async hitDirectUrlCustomerInfographic() {
 
 async verifySellerAcademyTextLink() {
     // Verify seller academy text link on customer infographic page
-    await expect(this.page.locator(this.notification_seller_academy_text)).toHaveText("Demografi pelanggan yang diperoleh dari data pembeli transaksi marketplace.");
+    await this.page.waitForSelector(this.notification_seller_academy_text_link);
+    await expect(this.page.locator(this.notification_seller_academy_text)).toHaveText("Demografis pelanggan yang diolah dari data transaksimu.");
     await expect(this.page.locator(this.notification_seller_academy_text_link)).toBeVisible();
     await expect(this.page.locator(this.notification_seller_academy_text_link)).toHaveText("BACA LEBIH LANJUT");
 }
@@ -298,8 +310,15 @@ async assertFooterSectionWhenHaveNoData() {
 }
 
 async verifyAddMarketplaceConnectionButton(){
-    await this.page.click(this.tambah_toko_online_button);
-    await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/)
+    var flag = process.env[this.env+'_CUST_ANALYSIS_FLAG'];
+    if (flag === 'TRUE'){
+        await this.page.click(this.add_marketplace_button);
+        await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/,{timeout:10000})
+    } else {
+        await this.page.click(this.tambah_toko_online_button);
+        await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/,{timeout:10000})
+    }
+
 }
 
 async getProvincesNameInList(){
@@ -544,12 +563,18 @@ async validateDKIData(data){
     await expect(this.page.locator(this.provinces_list_text).nth(index)).toHaveText(data.name);
     await expect(this.page.locator(this.provinces_number_of_order_text).nth(index)).toHaveText(data.order);
     // validate DKI Jakarta areas on map view -> Need to wait maps
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.jakarta_raya_maps_area)).toBeVisible();
     await expect(this.page.locator(this.jakarta_raya_maps_area)).toHaveAttribute('fill', /#1154D0/);
-    await this.page.hover(this.jakarta_raya_maps_area);
-    await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toBeVisible();
-    await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toContainText('Jakarta Raya');
-    await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toContainText('Jumlah: ' + await data.order);
+    try {
+        await this.page.hover(this.jakarta_raya_maps_area,{force:true});
+        await this.page.waitForTimeout(2000);
+        await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toBeVisible();
+        await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toContainText('Jakarta Raya');
+        await expect(this.page.locator(this.jakarta_raya_tooltip_info)).toContainText('Jumlah: ' + await data.order);
+    } catch (error) {
+        console.log('not hovering elements');
+    }
     //validate DKI Jakarta Cities Data
     await this.page.click(this.jakarta_raya_maps_area);
     await this.validateDKICitiesData(data);

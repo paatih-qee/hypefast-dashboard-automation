@@ -9,7 +9,6 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
     registerPage = saasDashboard.getRegisterPage();
     editProfilePage = saasDashboard.getEditProfilePage();
     loginPage = saasDashboard.getLoginPage();
@@ -28,8 +27,7 @@ test('Customer Infographic - Login using verified Melaka account and change emai
     update_email_data = {email:randomizer.RandomEmail()}
 
     // Go to register page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToRegisterPage();
+    await registerPage.goToRegisterPage();
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Handle notification when opening to Edit Profile, from Register page
@@ -77,7 +75,7 @@ test('Customer Infographic - Login using verified Melaka account and change emai
 test('Customer Infographic - User not login and directly access to the customer infographic menu url ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
 {
     // Go to Melaka landing page
-    await landingPage.goToLandingpage();
+    await loginPage.goToLoginPage();
     // Hit direct url customer infographic page
     await customerDemographyPage.hitDirectUrlCustomerInfographic();
 });
@@ -97,7 +95,7 @@ test('Customer Infographic - Login with User access seller academy from customer
     await customerDemographyPage.AccessSellerAcademyTextLink();
 });
 
-test('Defect SAAS-4610 - Customer Infographic - Check title of Customer Demographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Infographic - Check title of Customer Demographic ( tags: @melaka-demographics @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
