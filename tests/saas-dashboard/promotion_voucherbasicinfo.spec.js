@@ -17,13 +17,11 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saasDashboard.getMailtrapPage();
     promotionPage = saasDashboard.getPromotionPage();
     voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
+    await loginPage.goToLoginPage();
 });
 
 test('Voucher - Verify dropdown list toko online value ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -38,9 +36,6 @@ test('Voucher - Verify dropdown list toko online value ( tags: @melaka-voucher @
 
 test('Voucher - Validate blank field error on create voucher form page ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -61,9 +56,6 @@ test('Voucher - Validate blank field error on create voucher form page ( tags: @
 
 test('Voucher - Verify minimum and maximum length voucher name value ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -78,9 +70,6 @@ test('Voucher - Verify minimum and maximum length voucher name value ( tags: @me
 
 test('Voucher - Verify maximum length voucher code value ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -95,9 +84,6 @@ test('Voucher - Verify maximum length voucher code value ( tags: @melaka-voucher
 
 test.skip('Voucher - Select start date is greater than end date ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -109,9 +95,6 @@ test.skip('Voucher - Select start date is greater than end date ( tags: @melaka-
 
 test.skip('Voucher - Select start date is less than current time ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -123,9 +106,6 @@ test.skip('Voucher - Select start date is less than current time ( tags: @melaka
 
 test.skip('Voucher - Validate duration period more than 90 days ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -137,9 +117,6 @@ test.skip('Voucher - Validate duration period more than 90 days ( tags: @melaka-
 
 test.skip('Voucher - Set display voucher early date more than start date or end date ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -151,9 +128,7 @@ test.skip('Voucher - Set display voucher early date more than start date or end 
 
 test('Voucher - Input discount percentage value with alfabet and special characters ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    /// Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -168,9 +143,6 @@ test('Voucher - Input discount percentage value with alfabet and special charact
 
 test('Voucher - Set discount by percentage and input maximum and minimum length number ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -185,9 +157,6 @@ test('Voucher - Set discount by percentage and input maximum and minimum length 
 
 test('Voucher - Set discount by percentage and input maximum discount price amount with alphabet and special characters ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -202,9 +171,6 @@ test('Voucher - Set discount by percentage and input maximum discount price amou
 
 test('Voucher - Input minimum Pembelian Jumlah Pasti <= Jumlah Pasti ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -219,9 +185,6 @@ test('Voucher - Input minimum Pembelian Jumlah Pasti <= Jumlah Pasti ( tags: @me
 
 test('Voucher - Set tampilkan Voucher Lebih Awal date in product voucher and make sure default display setting radio button active is Display on all pages ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -236,9 +199,6 @@ test('Voucher - Set tampilkan Voucher Lebih Awal date in product voucher and mak
 
 test('Voucher - Set discount by persentase and input Maksimum Jumlah Diskon amount < 1 ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -253,9 +213,6 @@ test('Voucher - Set discount by persentase and input Maksimum Jumlah Diskon amou
 
 test('Voucher - Set discount by persentase and input Minimum Pembelian > Maksimum Diskon ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -270,9 +227,6 @@ test('Voucher - Set discount by persentase and input Minimum Pembelian > Maksimu
 
 test('Voucher - Verify processing save as draft error when online shop and voucher name is empty ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -287,9 +241,6 @@ test('Voucher - Verify processing save as draft error when online shop and vouch
 
 test('Voucher - Verify tooltip on setting display voucher ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -304,9 +255,6 @@ test('Voucher - Verify tooltip on setting display voucher ( tags: @melaka-vouche
 
 test('Voucher - Verify prefix code ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -321,9 +269,6 @@ test('Voucher - Verify prefix code ( tags: @melaka-voucher @melaka-create-vouche
 
 test('Voucher - Verify date picker validation ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu

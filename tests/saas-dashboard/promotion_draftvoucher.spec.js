@@ -17,6 +17,7 @@ test.beforeEach(async({page}, testInfo)=>
     voucherPreviewPage = saasDashboard.getVoucherPreviewPage();
     detailPromoLaporan = saasDashboard.getDetailPromotionLaporan();
     detailPromoProduct = saasDashboard.getDetailPromotionProduct();
+    await loginPage.goToLoginPage();
 });
 
 test('Voucher - Delete draft voucher toko from promotion list ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
@@ -24,9 +25,6 @@ test('Voucher - Delete draft voucher toko from promotion list ( tags: @melaka-vo
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Draft'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -52,9 +50,6 @@ test('Voucher - Continue voucher toko with discount percentage draft from basic 
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'5000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', marketplace_name:'Shopee', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -104,9 +99,6 @@ test('Voucher - Continue voucher toko with nominal discount draft from basic inf
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', marketplace_name:'Shopee', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -154,9 +146,6 @@ test('Voucher - Continue voucher toko with coins cashback draft from basic info 
     // Test data
     shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -204,9 +193,6 @@ test('Voucher - Continue voucher toko with blank mandatory field from basic info
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -244,9 +230,6 @@ test('Voucher - Create draft voucher toko for back date when verify period time 
     // Test data
     shop_voucher_data = {promotion_name:'Draft shop voucher backdate', voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', marketplace_name:'Shopee', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -270,9 +253,6 @@ test('Voucher - Continue draft from promotion voucher toko and verify back date 
     // Test data
     shop_voucher_data = {promotion_name:'Draft shop voucher backdate', voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', marketplace_name:'Shopee', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -302,9 +282,6 @@ test('Bug SAAS-3999 - Voucher - Verify error duplicate voucher code from draft e
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -368,9 +345,6 @@ test('Voucher - Continue voucher produk with discount percentage draft from basi
    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-   // Go to login page from landing page
-   await landingPage.goToLandingpage();
-   await landingPage.goToLoginPage();
    // Login using verified email
    await loginPage.loginWithPromotionVoucherAccount();
    // Select my promotion menu
@@ -422,9 +396,6 @@ test('Voucher - Continue voucher produk with nominal discount draft from basic i
     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -438,7 +409,7 @@ test('Voucher - Continue voucher produk with nominal discount draft from basic i
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Search based on promotion name
-   await promotionPage.searchPromotion(product_voucher_data);
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // Click continue draft button
@@ -450,7 +421,7 @@ test('Voucher - Continue voucher produk with nominal discount draft from basic i
     // Verify basic info data on preview page
     await voucherPreviewPage.verifyCreateProductVoucherWithDiscountbyFixAmount(product_voucher_data, first_product_data, second_product_data);
     // Search based on promotion name
-   await promotionPage.searchPromotion(product_voucher_data);
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -474,9 +445,6 @@ test('Voucher - Continue voucher produk with coins cashback draft from basic inf
     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -490,7 +458,7 @@ test('Voucher - Continue voucher produk with coins cashback draft from basic inf
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Search based on promotion name
-   await promotionPage.searchPromotion(product_voucher_data);
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // Click continue draft button
@@ -504,7 +472,7 @@ test('Voucher - Continue voucher produk with coins cashback draft from basic inf
     // Filter draft promotion
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Search based on promotion name
-   await promotionPage.searchPromotion(product_voucher_data);
+    await promotionPage.searchPromotion(product_voucher_data);
     // Verify data on promotion list page
     await promotionPage.verifySinglePromotionData(product_voucher_data);
     // See details promotion
@@ -528,9 +496,6 @@ test('Voucher - Continue voucher produk draft from add product page ( tags: @mel
     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -582,9 +547,6 @@ test('Voucher - Continue voucher produk with blank mandatory field from basic in
     // Test data
     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -624,9 +586,6 @@ test('Voucher - Continue voucher produk draft from add product page then user cl
     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -670,9 +629,6 @@ test('Voucher - Delete draft voucher produk from promotion list ( tags: @melaka-
     // Test data
     product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -698,9 +654,6 @@ test('Voucher - Create draft voucher produk for back date when verify period tim
     // Test data
     product_voucher_data = {promotion_name:'Draft produk voucher backdate', voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -722,9 +675,6 @@ test('Voucher - Continue draft from promotion voucher produk and verify back dat
     // Test data
     product_voucher_data = {promotion_name:'Draft produk voucher backdate', voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -760,9 +710,6 @@ test('Voucher - Verify error duplicate voucher code from draft entry point on vo
     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -830,9 +777,6 @@ test('Voucher - Fill half mandatory field then save as draft and continue create
     // Test data
     shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'5000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', marketplace_name:'Shopee', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -884,9 +828,6 @@ test('Voucher - Fill half mandatory field then save as draft and continue create
    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-   // Go to login page from landing page
-   await landingPage.goToLandingpage();
-   await landingPage.goToLoginPage();
    // Login using verified email
    await loginPage.loginWithPromotionVoucherAccount();
    // Select my promotion menu
@@ -938,15 +879,12 @@ test('Bug SAAS-2287 - Voucher - Create draft with empty period time then save as
    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
-   // Go to login page from landing page
-   await landingPage.goToLandingpage();
-   await landingPage.goToLoginPage();
    // Login using verified email
    await loginPage.loginWithPromotionVoucherAccount();
    // Select my promotion menu
    await homePage.goToMyPromotionMenu();
-    // access to promotion online store menu
-    await homePage.goToPromotionOnlineStoreMenu();
+   // access to promotion online store menu
+   await homePage.goToPromotionOnlineStoreMenu();
    // Click new promotion
    await promotionPage.createNewProductVoucher();
    // Input basic info and click lanjutkan button on basic info page

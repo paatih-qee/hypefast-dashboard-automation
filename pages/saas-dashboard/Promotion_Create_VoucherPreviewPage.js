@@ -573,10 +573,10 @@ async verifyCreateShopVoucherForEndedStatus(shop_voucher_data) {
 
 async clickLanjutkanAndBackToPromotionListButton() {
     // Click continue button from preview voucher page
-    await expect(this.page.locator(this.lanjutkan_button)).toBeEnabled();
+    await this.page.waitForSelector(this.lanjutkan_button,{timeout:20000});
     await this.page.click(this.lanjutkan_button);
     // Click back to promotiom list button from preview voucher page
-    await expect(this.page.locator(this.popup_kembali_ke_daftar_promosi_button)).toBeEnabled();
+    await this.page.waitForSelector(this.popup_kembali_ke_daftar_promosi_button,{timeout:20000});
     await this.page.click(this.popup_kembali_ke_daftar_promosi_button);
 }
 
