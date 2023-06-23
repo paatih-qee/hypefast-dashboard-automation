@@ -8,7 +8,7 @@ constructor(page) {
     // Breadcrumb
     this.breadcrumb_promosi_whatsapp = 'button:has-text("Promosi Whatsapp")';
     // Promosi Tab (SAAS-4267)
-    this.whatsapp_promosi_tab = '[data-testid="whatsapp-promotion__text__tab"]';
+    this.whatsapp_promosi_tab = '//*[@data-testid="__tab"]/*[text()="Promosi"]';
     // Insight (SAAS-4267)
     this.whatsapp_laporan_icon = '[data-testid="whatsapp-report__icon__icon"]';
     this.whatsapp_laporan_title = '[data-testid="whatsapp-report__text__title"]';
@@ -18,10 +18,10 @@ constructor(page) {
     // Riwayat Broadcast (SAAS-4267)
     this.whatsapp_riwayat_broadcast_icon = '[data-testid="whatsapp-history__icon__icon"]';
     this.whatsapp_riwayat_broadcast_title = '[data-testid="whatsapp-history__text__title"]';
-    this.whatsapp_riwayat_broadcast_card_title = '[data-testid="whatsapp-history-card__text__title"]';
-    this.whatsapp_riwayat_broadcast_card_datetime = '[data-testid="whatsapp-history-card__text__datetime"]';
-    this.whatsapp_riwayat_broadcast_card_status = '[data-testid="whatsapp-history-card__text__status"]'; // example : Dalam Proses or Selesai
-    this.whatsapp_riwayat_broadcast_card_detail_button = '[data-testid="whatsapp-history-card__button__detail"]';
+    this.whatsapp_riwayat_broadcast_card_title = '(//*[@data-testid="whatsapp-history-card__text__title"])[1]';
+    this.whatsapp_riwayat_broadcast_card_datetime = '(//*[@data-testid="whatsapp-history-card__text__datetime"])[1]';
+    this.whatsapp_riwayat_broadcast_card_status = '(//*[@data-testid="whatsapp-history-card__text__status"])[1]'; // example : Dalam Proses or Selesai
+    this.whatsapp_riwayat_broadcast_card_detail_button = '(//*[@data-testid="whatsapp-history-card__button__detail"])[1]';
     this.whatsapp_riwayat_broadcast_card_template_title = '[data-testid="whatsapp-history-card__text__template-title"]';
     this.whatsapp_riwayat_broadcast_card_template_desc = '[data-testid="whatsapp-history-card__text__template-desc"]';
     this.whatsapp_riwayat_broadcast_card_jumlah_penerima_title = '[data-testid="whatsapp-history-card__text__recipient-amount-title"]';
@@ -39,8 +39,8 @@ constructor(page) {
     // Empty State Laporan dan Riwayat Broadcast (SAAS-4267)
     this.whatsapp_riwayat_broadcast_laporan_empty_image = '[data-testid="whatsapp-history__image__empty-report"]';
     this.whatsapp_riwayat_broadcast_laporan_empty_title = '[data-testid="whatsapp-history__text__empty-report"]';
-    this.whatsapp_riwayat_broadcast_riwayat_empty_image = '[data-testid="whatsapp-history__image__empty-history"]';
-    this.whatsapp_riwayat_broadcast_riwayat_empty_title = '[data-testid="whatsapp-history__text__empty-history"]';
+    this.whatsapp_riwayat_broadcast_riwayat_empty_image = '[data-testid="whatsapp-history__empty-history__image__empty-state"]';
+    this.whatsapp_riwayat_broadcast_riwayat_empty_title = '[data-testid="whatsapp-history__empty-history__description__empty-state"]';
 }
 
 async validatePromotionInsight() {
@@ -52,8 +52,8 @@ async validatePromotionInsight() {
 }
 
 async validatePromotionHistoryEmptyState() {
-    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_laporan_empty_image)).toBeVisible({timeout:3000});
-    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_laporan_empty_title)).toBeVisible();
+    // await expect(this.page.locator(this.whatsapp_riwayat_broadcast_laporan_empty_image)).toBeVisible({timeout:3000}); for release 2
+    // await expect(this.page.locator(this.whatsapp_riwayat_broadcast_laporan_empty_title)).toBeVisible(); for release 2
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_riwayat_empty_image)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_riwayat_empty_title)).toBeVisible();
 }

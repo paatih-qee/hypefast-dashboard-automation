@@ -125,7 +125,7 @@ Questions
 + How many file size are allowed ? Usually 5 MB is allowed
 + Maximum rows data are eligible to import ?
 
-// SAAS-4263
+// SAAS-4263 // SAAS-5514
 Test Cases
 - Broadcast button default state is disabled
 - Broadcast button is enabled when campaign quota > than how many daftar penerima

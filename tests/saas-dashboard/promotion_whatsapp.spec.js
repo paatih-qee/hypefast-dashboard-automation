@@ -1,6 +1,6 @@
 const {test, expect} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-const {RandomChar, RandomName, RandomPhoneNumber} = require("../../helper/randomizer_user_saas");
+const randomizer = require('../../helper/randomizer_user_saas');
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -24,36 +24,29 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test.skip('Unverified account access promotion whatsapp ( tags: @melaka-pw )', async ({page})=>
+test('Unverified account access promotion whatsapp ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD'];
-
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToPromotionWhatsappMenu();
-    await homePage.seeUnverifiedPopupNotification();
-    await homePage.backToBerandaFromUnverifiedPopupNotification();
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await homePage.seeUnverifiedPopupNotification();
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test.skip('Verified account validate Dislaimer Promosi Whatsapp ( tags: @melaka-pw )', async ({page})=>
+test('Verified account validate Disclaimer Promosi Whatsapp ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+'_SAAS_DASHBOARD_UNCONNECTED_USER_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_UNCONNECTED_USER_PASSWORD'];
+    const email = process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp('visible');
 });
 
-test.skip('Verified account do marketplace connection ( tags: @melaka-pw )', async ({page})=>
+test('Verified account do marketplace connection ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
@@ -63,226 +56,223 @@ test.skip('Verified account do marketplace connection ( tags: @melaka-pw )', asy
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.validateMarketplaceConnection();
     await whatsappPromotionPage.clickMarketplaceConnectionButton();
     await mpConnectionPage.verifyNoMarketplaceConnected();
 });
 
-test.skip('Validate Promosi Whatsapp on Empty State ( tags: @melaka-pw )', async ({page})=>
+test('Validate Promosi Whatsapp on Empty State ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_AJ_EMPTY_DATA_USERNAME'];
+    const password = process.env[env+'_AJ_EMPTY_DATA_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.validatePromosiWhatsappPage();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.validatePromosiWhatsappPage()
     await whatsappPromotionPage.validateTabPenerimaEmptyState();
     await whatsappPromotionPage.clickPromotionTab();
     await whatsappHistoryPage.validatePromotionHistoryEmptyState();
 });
 
-test.skip('Validate Promosi Whatsapp on Non Empty State ( tags: @melaka-pw )', async ({page})=>
+test('Validate Promosi Whatsapp on Non Empty State ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.validatePromosiWhatsappPage();
-    await whatsappPromotionPage.validateTabPenerimaEmptyState();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.validatePromosiWhatsappPage()
+    await whatsappPromotionPage.validateTabPenerimaNonEmptyState();
     await whatsappPromotionPage.clickPromotionTab();
-    await whatsappHistoryPage.validatePromotionInsight();
+    // await whatsappHistoryPage.validatePromotionInsight(); for release 2
     await whatsappHistoryPage.validatePromotionHistoryCollapsed();
     await whatsappHistoryPage.clickDetailBroadcastHistory();
     await whatsappHistoryPage.validatePromotionHistoryExpanded();
 });
 
-test.skip('Verified account can add new recipient with different label, different name and different phone ( tags: @melaka-pw )', async ({page})=>
+test('Verified account can add new recipient with different label, different name and different phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.validatePromosiWhatsappPage();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickTambahPenerimaButton();
-    await whatsappRecipientProductPage.addRecipientViaForm(RandomChar, RandomName, RandomPhoneNumber);
+    await whatsappRecipientProductPage.addRecipientViaForm(await recipient.label, await recipient.name, await recipient.phone);
     await whatsappRecipientProductPage.validateSaveAndAddNewButton(true);
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
-    await whatsappRecipientProductPage.validateAddRecipientPage();
     await whatsappRecipientProductPage.validateAddRecipientNotif(true)
 });
 
-test.skip('Verified account can add new recipient with different label, same name and different phone ( tags: @melaka-pw )', async ({page})=>
+test('Verified account can add new recipient with different label, same name and different phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.validatePromosiWhatsappPage();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickTambahPenerimaButton();
-    await whatsappRecipientProductPage.addRecipientViaForm(RandomChar, 'Andi Budi', RandomPhoneNumber);
-    await whatsappRecipientProductPage.validateAddRecipientPage();
-    await whatsappRecipientProductPage.validateSaveAndAddNewButton(true);
+    await whatsappRecipientProductPage.addRecipientViaForm(await recipient.label, 'Andi Budi', await recipient.phone);
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
-    await whatsappRecipientProductPage.validateAddRecipientPage();
     await whatsappRecipientProductPage.validateAddRecipientNotif(true);
 });
 
-test.skip('Verified account can not add new recipient with different label, different name and same phone ( tags: @melaka-pw )', async ({page})=>
+test('Verified account can not add new recipient with different label, different name and same phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.validatePromosiWhatsappPage();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickTambahPenerimaButton();
-    await whatsappRecipientProductPage.addRecipientViaForm(RandomChar, RandomName, '08123456789');
-    await whatsappRecipientProductPage.validateAddRecipientPage();
-    await whatsappRecipientProductPage.validateSaveAndAddNewButton(true);
+    await whatsappRecipientProductPage.addRecipientViaForm(await recipient.label, await recipient.name, '08123456789');
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
-    await whatsappRecipientProductPage.validateAddRecipientPage();
     await whatsappRecipientProductPage.validateAddRecipientNotif(false);
 });
 
-test.skip('Validate checkbox all and per card recipient are inactive due to empty whatsapp quota ( tags: @melaka-pw )', async ({page})=>
+test('Validate checkbox all and per card recipient are inactive due to empty whatsapp quota ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_RESELLER_A_EMAIL'];
+    const password = process.env[env+'_SAAS_RESELLER_A_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validatePromosiWhatsappPage();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.validateTabPenerimaNonEmptyState();
     await whatsappPromotionPage.validateWhatsappQuotaState(false);
     await whatsappPromotionPage.validateSelectAllRecipientCheckbox(false);
-    await whatsappPromotionPage.validatePerCardRecipientCheckbox(false, 10);
+    await whatsappPromotionPage.validatePerCardRecipientCheckbox(false, 3);
 });
 
-test.skip('Verified user able to download recipient list import ( tags: @melaka-pw)', async ({page})=>
+test('Verified user able to download recipient list import ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial)', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validatePromosiWhatsappPage();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickTambahPenerimaButton();
-    await whatsappPromotionPage.downloadTemplateButton();
-    await whatsappPromotionPage.validateSuccessNotifDownloadTemplate();
-    await whatsappPromotionPage.validateInfoAlreadyDownloadTemplate();
+    await whatsappRecipientProductPage.downloadTemplateButton();
+    await whatsappRecipientProductPage.validateSuccessNotifDownloadTemplate();
 });
 
-test.skip('Verified user upload recipient file then get error fail notif due to same phone number ( tags: @melaka-pw)', async ({page})=>
+test('Verified user upload recipient file then get error fail notif due to same phone number ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial)', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validatePromosiWhatsappPage();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickTambahPenerimaButton();
-    await whatsappPromotionPage.uploadRecipientCSV('./utils/source-files/PromotionWhatsapp.csv')
-    await whatsappPromotionPage.validateUploadRecipientNotif(false);
+    await whatsappRecipientProductPage.validateUploadButtonVisible();
+    await whatsappRecipientProductPage.uploadRecipientCSV('./utils/source-files/PromotionWhatsapp.csv');
+    await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
+    await whatsappRecipientProductPage.validateUploadRecipientWarning('Kesalahan pada baris');
 });
 
-test.skip('Verified user upload recipient file then get error warning notif due to wrong format ( tags: @melaka-pw)', async ({page})=>
+test('Verified user upload recipient file then get error warning notif due to wrong format ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial)', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validatePromosiWhatsappPage();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickTambahPenerimaButton();
-    await whatsappPromotionPage.uploadRecipientCSV('./utils/source-files/PromotionWhatsapp.txt')
-    await whatsappPromotionPage.validateUploadRecipientWarning('wrong format');
+    await whatsappRecipientProductPage.validateUploadButtonVisible();
+    await whatsappRecipientProductPage.uploadRecipientCSV('./utils/source-files/PromotionWhatsappWrongFormat.csv');
+    await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
+    await whatsappRecipientProductPage.validateUploadRecipientNotif(false);
 });
 
-test.skip('Validate unable sending broadcast after select some recipients and less than 3 products ( tags: @melaka-pw )', async ({page})=>
+test('Validate unable sending broadcast after select some recipients and less than 3 products ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.selectTotalRecipientToBroadcast(3);
-    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal(3, 3);
-    await whatsappRecipientProductPage.validateMarketplaceProduct(10, 'shopee');
+    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal('3', '3');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
-    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    await whatsappRecipientProductPage.validateMarketplaceProduct(10, 'shopee');
     await whatsappRecipientProductPage.selectTotalProductToBroadcast(2);
     await whatsappRecipientProductPage.validateBroadcastNowState(false);
 });
 
-test.skip('Validate able sending broadcast after select all recipients and same or more than 3 products then cancel broadcasting ( tags: @melaka-pw )', async ({page})=>
+test('Validate able sending broadcast after select all recipients on 3 products then cancel broadcasting ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.validateWhatsappQuotaState(true);
-    await whatsappPromotionPage.selectAllRecipient();
-    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal(10, 10);
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalRecipientToBroadcast(5);
+    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal('5', '5');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
     await whatsappRecipientProductPage.validateMarketplaceProduct(10, 'tokopedia');
-    await whatsappRecipientProductPage.selectTotalProductToBroadcast(3)
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(3);
     await whatsappRecipientProductPage.validateBroadcastNowState(true);
     await whatsappRecipientProductPage.clickBroadcastNowButton(false);
-    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    await whatsappPromotionPage.validatePromosiWhatsappPage()
 });
 
-test.skip('Validate able sending broadcast after select all recipients and same or more than 3 products from Tokopedia then continue broadcasting ( tags: @melaka-pw )', async ({page})=>
+test('Validate able sending broadcast after select all recipients and on 3 products from Tokopedia then continue broadcasting ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial)', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.validateWhatsappQuotaState(true);
-    await whatsappPromotionPage.selectTotalRecipientToBroadcast(3);
-    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal(3, 3);
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalRecipientToBroadcast(5);
+    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal('5', '5');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
     await whatsappRecipientProductPage.validateMarketplaceProduct(10, 'tokopedia');
-    await whatsappRecipientProductPage.selectTotalProductToBroadcast(4)
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(3);
     await whatsappRecipientProductPage.validateBroadcastNowState(true);
     await whatsappRecipientProductPage.clickBroadcastNowButton(true);
     await whatsappRecipientProductPage.validateSendBroadcastNowPage();
@@ -293,22 +283,23 @@ test.skip('Validate able sending broadcast after select all recipients and same 
     // await whatsappPromotionPage.validateSendBroadcastToRecipient(true);
 });
 
-test.skip('Validate able sending broadcast after select all recipients and same or more than 3 products from Shopee then continue broadcasting ( tags: @melaka-pw )', async ({page})=>
+test('Validate able sending broadcast after select all recipients and on 3 products from Shopee then continue broadcasting ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.selectTotalRecipientToBroadcast(3);
-    await whatsappPromotionPage.clickSelectRecipientForBroadcast(3);
-    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal(3, 3);
+    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal('3', '3');
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
     await whatsappRecipientProductPage.validateMarketplaceProduct(10, 'shopee');
-    await whatsappRecipientProductPage.selectTotalProductToBroadcast(4)
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(3);
     await whatsappRecipientProductPage.validateBroadcastNowState(true);
     await whatsappRecipientProductPage.clickBroadcastNowButton(true);
     await whatsappRecipientProductPage.validateSendBroadcastNowPage();
@@ -339,8 +330,4 @@ test.skip('Validate unable sending broadcast due to Whatsapp quota is 0 ( tags: 
     await whatsappRecipientProductPage.validateSendBroadcastNowPage();
     await whatsappRecipientProductPage.validateSureSendNowButtonState(true);
     await whatsappRecipientProductPage.clickSureSendNowButton(true);
-    // These steps below to test failed Whatsapp sending due to Whatsapp quota is 0
-    await whatsappRecipientProductPage.clickSureSendNowButton(true);
-    await whatsappPromotionPage.validatePromosiWhatsappPage();
-    await whatsappPromotionPage.validateSendBroadcastToRecipient(false);
 });

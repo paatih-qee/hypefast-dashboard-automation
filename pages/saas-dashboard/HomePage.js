@@ -38,6 +38,7 @@ constructor(page) {
     this.journal_indicator_hamburger= '[data-testid="journal__icon__indicator-hamburger"]:visible';
     this.price_monitoring_menu = '[data-testid="home__menu__price__monitoring"]:visible'
     this.promotion_whatsapp_menu = '[data-testid="home__menu__promotion-whatsapp"]:visible'
+    this.promotion_whatsapp_menu_baru = '//*[@data-testid="home__menu__promotion-whatsapp"]/descendant::*[text()="Baru"]'
     this.melaka_catalog_promotion_menu = '[data-testid="home__menu__promotion-catalog"]:visible';
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
@@ -297,6 +298,12 @@ async goToPromotionOnlineStoreMenu() {
 
 async goToPromotionWhatsappMenu() {
     // Go to promosi whatsapp menu
+    try {
+        await expect(this.page.locator(this.promotion_whatsapp_menu_baru)).toBeVisible();
+        console.log('Session has ended, Promosi Whatsapp Baru info still shows');
+    } catch (err) {
+        console.log('Session still persist, Promosi Whatsapp Baru not show' );
+    }
     await this.page.click(this.promotion_whatsapp_menu);
 }
 

@@ -1,0 +1,15 @@
+Whatsapp quota can be added by admin due to empty quota
+
+Precondition:
+    User already have daftar penerima and kuota is 0
+
+// SAAS-4275
+Scenario:
+    Given verified user login to Melaka
+    When user click menu of Promosi Whatsapp
+    Then user get page of Penerima with list of Daftar Penerima
+    And user see quota amount nomor is 0
+    And user's expiry date is still not expired
+    When user request admin to add user's quota whatsapp
+    And admin (melaka approver) add user's quota whatsapp as many as {amount} quota
+    Then user see quota is increasing as many as {amount} quota

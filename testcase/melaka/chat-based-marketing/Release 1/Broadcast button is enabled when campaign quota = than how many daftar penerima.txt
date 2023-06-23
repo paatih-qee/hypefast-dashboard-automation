@@ -3,7 +3,7 @@ Broadcast button is enabled when campaign quota = than how many daftar penerima
 Precondition:
     User already approve TnC, have recipient before and still have whatsapp quota
 
-// SAAS-4263
+// SAAS-4263 // SAAS-5514
 Scenario:
     Given verified user login to Melaka
     When user open menu of Promosi Whatsapp
