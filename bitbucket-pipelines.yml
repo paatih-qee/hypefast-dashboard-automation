@@ -1021,10 +1021,10 @@ steps:
         - node
       script:
         - npx playwright test --grep @api-delete-all-discount --project=api --reporter=line,html
-        - npx playwright test --grep @api-delete-all-voucher --project=api --reporter=line,html
         - npx playwright test --grep @api-delete-all-draft --project=api --reporter=line,html
         - CLEANUP_DISCOUNT_USERNAME="seller_shopee@mail.com"
         - npx playwright test --grep @api-delete-all-discount --project=api --reporter=line,html
+        - npx playwright test --grep @api-delete-all-voucher --project=api --reporter=line,html
       artifacts:
         - playwright-report/**
 

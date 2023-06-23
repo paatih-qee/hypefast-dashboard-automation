@@ -87,10 +87,13 @@ constructor(page) {
     this.email_confirmation_popup_no_button = '[data-testid="register-email-confirmation__button__no"]';
 
     // success register popup
-    this.register_success_popup__icon = '[data-testid="register-mm-success__icon__checked"] >> nth=1 ';
-    this.register_success_popup__title = '[data-testid="register-mm-success__text__title"]:visible';
-    this.register_success_popup__description = '[data-testid="register-mm-success__text__description"]:visible';
-    this.register_success_popup__back_to_mm_button = '[data-testid="register-mm-success__button__back-to-mm"]:visible';
+    this.register_success_page_icon = '[data-testid="register-mm-success__icon__checked"] >> nth=1 ';
+    this.register_success_page_title = '[data-testid="register-mm-success__text__title"]:visible';
+    this.register_success_page_description = '[data-testid="register-mm-success__text__description"]:visible';
+    this.register_success_page_password_field = '[data-testid="register-mm__field__password"]';
+    this.register_success_page_eye_button = '[data-testid="register-mm__icon__eye-password"]';
+    this.register_success_page_error_password = '[data-testid="register-mm__field__password__error"]';
+    this.register_success_page_back_to_mm_button = '[data-testid="register-mm-success__button__back-to-mm"]:visible';
 }
 
 async validateRegisterFormTitle(){
@@ -218,12 +221,14 @@ async fillFormRegistrationWithValidDataAsLegalEntity(user){
 
 async validateSuccessfullyRegistered(){
     // success register popup
-    await this.page.waitForSelector(this.register_success_popup__icon);
-    await expect(this.page.locator(this.register_success_popup__icon)).toBeVisible();
-    await expect(this.page.locator(this.register_success_popup__title)).toHaveText('Registrasi Melaka Market berhasil!');
-    await expect(this.page.locator(this.register_success_popup__description)).toHaveText('Kamu dapat langsung menggunakan data-data yang telah kamu daftarkan untuk masuk ke akun Melaka Market.');
-    await expect(this.page.locator(this.register_success_popup__back_to_mm_button)).toBeVisible();
-    await expect(this.page.locator(this.register_success_popup__back_to_mm_button)).toHaveText('Login ke Melaka Market');
+    await this.page.waitForSelector(this.register_success_page_icon);
+    await expect(this.page.locator(this.register_success_page_icon)).toBeVisible();
+    await expect(this.page.locator(this.register_success_page_title)).toHaveText('Registrasi Melaka Market berhasil!');
+    await expect(this.page.locator(this.register_success_page_description)).toHaveText('Kamu dapat langsung menggunakan data-data yang telah kamu daftarkan untuk masuk ke akun Melaka Market.');
+    await expect(this.page.locator(this.register_success_page_back_to_mm_button)).toBeVisible();
+    await expect(this.page.locator(this.register_success_page_back_to_mm_button)).toHaveText('Ke Melaka Market');
+    await this.page.click(this.register_success_page_back_to_mm_button);
+    await this.validateRedirectedToMelakaMarket();
 }
 
 async validateEmailConfirmationPage(email){
@@ -496,6 +501,47 @@ async openKebijakanPrivasiLinkMelakaApp(){
     ]);
     await newPage.waitForTimeout(3000);
     await expect(newPage).toHaveURL(/.*\/pages\/kebijakan-privasi/);
+}
+
+async validateSuccessRegisterWithPasswordField(){
+    // success register popup
+    await this.page.waitForSelector(this.register_success_page_icon);
+    await expect(this.page.locator(this.register_success_page_icon)).toBeVisible();
+    await expect(this.page.locator(this.register_success_page_title)).toHaveText('Registrasi Melaka Market berhasil!');
+    await expect(this.page.locator(this.register_success_page_description)).toHaveText('Kamu dapat langsung menggunakan data-data yang telah kamu daftarkan untuk masuk ke akun Melaka Market.');
+    await expect(this.page.locator(this.register_success_page_password_field)).toBeVisible();
+    await expect(this.page.locator(this.register_success_page_eye_button)).toBeVisible();
+    await expect(this.page.locator(this.register_success_page_back_to_mm_button)).toHaveText('Ke Melaka Market');
+}
+
+async validateSuccessRegisterWithInvalidPassword(){
+    // success register popup
+    await this.page.waitForSelector(this.register_success_page_password_field);
+    await expect(this.page.locator(this.register_success_page_password_field)).toBeVisible();
+    await expect(this.page.locator(this.register_success_page_back_to_mm_button)).toBeDisabled();
+    await this.page.fill(this.register_success_page_password_field,'')
+    await this.page.click(this.register_success_page_eye_button);
+    await expect(this.page.locator(this.register_success_page_error_password)).toHaveText('Wajib diisi.');
+    await this.page.fill(this.register_success_page_password_field,'WrongPassword')
+    await this.page.click(this.register_success_page_eye_button);
+    await this.page.click(this.register_success_page_back_to_mm_button);
+    await expect(this.page.locator(this.register_success_page_error_password)).toHaveText('Kata sandi tidak sesuai.');
+}
+
+async validateSuccessRegisterWithValidPassword(password){
+    // success register popup
+    await this.page.waitForSelector(this.register_success_page_password_field);
+    await expect(this.page.locator(this.register_success_page_password_field)).toBeVisible();
+    await this.page.fill(this.register_success_page_password_field, password);
+    await this.page.click(this.register_success_page_eye_button);
+    await this.page.click(this.register_success_page_back_to_mm_button);
+    await this.validateRedirectedToMelakaMarket();
+}
+
+async validateRedirectedToMelakaMarket(){
+    const url = process.env[this.env+'_MELAKA_MARKET_URL']
+    await this.page.waitForTimeout(5000);
+    await expect(this.page).toHaveURL(url+'/challenge',{timeout:10000});
 }
 
 }

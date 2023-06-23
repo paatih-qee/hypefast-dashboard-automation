@@ -10,6 +10,7 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
+    registerPage = saaSDashboard.getRegisterPage();
     registerMMPage = saaSDashboard.getRegisterMelakaMarketPage();
     melakaMarketPage = saaSDashboard.getMelakaMarketPage();
     loginPage = saaSDashboard.getLoginPage();
@@ -27,6 +28,7 @@ test('User successfully register to Melaka Market with new email as individual (
     await registerMMPage.checkDisclaimerAndClickRegister();
     await registerMMPage.validateSuccessfullyRegistered();
     // goto melaka market
+
 });
 
 test('User successfully register to Melaka Market with new email as legal entity ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel)', async ({page})=>
@@ -103,24 +105,23 @@ test('User open "Ketentuan Pengguna" Melaka Market from checklist link ( tags: @
     await registerMMPage.openKetentuanPenggunaLinkMelakaMarket();
 });
 
-test('User already login to Melaka Omni and wants register to Melaka Market with same email ( tags: @ex-register-melaka-market )', async ({page})=>
+test('User already login to Melaka Omni and wants register to Melaka Market with same email ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
 {
-    const email = process.env[env+'_RESELLER_EMAIL'];
-    const password = process.env[env+'_RESELLER_PASSWORD'];
-    var user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), password:randomizer.RandomPassword(), nik:'', address_ktp:'Jalan Testing'}
+    const new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:'Testingdev123!', nik:randomizer.RandomNIK(), address_ktp:'Jalan Testing'}
 
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.clickEditProfileMenu();
+    await registerPage.goToRegisterPage();
+    await registerPage.registerNewUserToSAASDashboard(new_user1);
+    await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
     await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
-    await registerMMPage.validateRegistereFormUsingSameEmail(email);
-    await registerMMPage.fillFormRegistrationWithValidDataWithExistingEmail(user);
+    await registerMMPage.validateRegistereFormUsingSameEmail(new_user1.email);
+    await registerMMPage.fillFormRegistrationWithValidDataWithExistingEmail(new_user1);
     await registerMMPage.checkDisclaimerAndClickRegister();
-    await registerMMPage.validateEmailConfirmationPage();
-
+    await registerMMPage.validateSuccessRegisterWithPasswordField();
+    await registerMMPage.validateSuccessRegisterWithInvalidPassword();
+    await registerMMPage.validateSuccessRegisterWithValidPassword(new_user1.password);
 });
 
 test('User already login to Melaka Omni and wants register to Melaka Market with different email ( tags: @ex-register-melaka-market )', async ({page})=>
@@ -141,21 +142,6 @@ test('User already login to Melaka Omni and wants register to Melaka Market with
     await registerMMPage.validateEmailConfirmationPage();
     await registerMMPage.clickRegisterWithDifferentEmail();
     await registerMMPage.validateRegistereFormUsingDifferentEmail();
-});
-
-test('User not yet login to Melaka Omni and wants register to Melaka Market with registered email in Melaka Omni and continue to Login( tags: @ex-register-melaka-market )', async ({page})=>
-{
-    const email = process.env[env+'_RESELLER_EMAIL'];
-    const password = process.env[env+'_RESELLER_PASSWORD'];
-    var user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), password:randomizer.RandomPassword(), nik:'', address_ktp:'Jalan Testing'}
-
-    await melakaMarketPage.goToMelakaMarketPage();
-    await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
-    await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
-    await registerMMPage.fillFormRegistrationWithMelakaOmniEmailAccount();
-    await registerMMPage.validateEmailConfirmationPage();
-    await registerMMPage.clickRegisterWithDSameEmail();
-    await registerMMPage.validateRedirectedToLoginPage();
 });
 
 test('User not yet login to Melaka Omni and wants register to Melaka Market with registered email in Melaka Omni but change with different email ( tags: @ex-register-melaka-market )', async ({page})=>
