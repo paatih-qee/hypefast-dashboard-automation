@@ -276,7 +276,7 @@ test('[Defect SAAS-3611] - Verified User upload stock mapping using stock more t
     await managementInventoryStockMapping.validateSingleUpdateError(stock, product1);
 });
 
-test('Verified User upload stock mapping using stock more than melaka value using bulk update( tags: @done-adjust @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
+test('Verified User upload stock mapping using stock more than melaka value using bulk update( tags:@flacky-test-only @done-adjust @melaka-product-list @basic-stock-smoke-parallel @melaka-regression-basic-stock-parallel)', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const stock ={ offline:'100', tokopedia:'100', shopee:'100', melaka:'' }

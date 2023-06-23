@@ -232,6 +232,7 @@ async accessNewStockMovementStockOut(){
 async accessStockMovement(){
     await this.validateProductListPageStaticText();
     await this.page.click(this.stock_movement_button);
+    await this.page.waitForSelector(this.breadcrumb_pergerakan_stok_link,{timeout:10000});
     await expect(this.page.locator(this.breadcrumb_pergerakan_stok_link)).toBeVisible({timeout:5000});
 }
 

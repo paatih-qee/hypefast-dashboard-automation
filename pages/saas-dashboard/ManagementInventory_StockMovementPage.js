@@ -60,6 +60,7 @@ constructor(page){
 }
 
 async stockMovementPageStaticText(){
+    await this.page.waitForSelector(this.stock_movement_title,{timeout:10000});
     await expect(this.page.locator(this.stock_movement_title)).toHaveText('Pergerakan Stok');
     await expect(this.page.locator(this.stock_movement_subtitle)).toHaveText('Seluruh pergerakan stok masuk dan stok keluar produk-produkmu.');
     await expect(this.page.locator(this.all_stock_movement_filter)).toHaveText('Semua');

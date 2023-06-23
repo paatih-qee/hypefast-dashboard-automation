@@ -525,8 +525,8 @@ async validateProductChecklist(stock,product1){
 async validateBulkUpdateError(stock,product1){
     await this.page.fill(this.keyword_search_field, await product1.product_name);
     await this.page.keyboard.press('Enter');
-    await this.page.waitForTimeout(1000);
-    //await this.page.click(this.product_list_select_product);
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
     //await this.page.locator(this.popup_bulk_update_title).first().waitFor(); // defect saas-3601
     await this.page.fill(this.keyword_search_field,''); // defect from saas-194 , button bul not visible after search
     await this.page.keyboard.press('Enter');
@@ -551,7 +551,7 @@ async validateSingleUpdateError(stock,product1){
     await this.page.fill(this.keyword_search_field, await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(1000);
-    await this.page.click(this.product_list_select_product);
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
     await this.page.fill(this.product_list_offline_channel_stock, '');
     await expect(this.page.locator(this.product_list_error_stock_offline)).toHaveText('Wajib diisi');
     await this.page.fill(this.product_list_offline_channel_stock, await stock.offline);

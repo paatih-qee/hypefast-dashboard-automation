@@ -212,12 +212,15 @@ async selectAndAddProductFromPopup(...product){
     await this.page.waitForTimeout(1000);
     
     for (let x = 0; x < product.length; x++)  {
+        await expect(this.page.locator(this.popup_add_product_product_name).nth(1)).toBeVisible();
         await this.page.fill(this.popup_add_product_keyword_search,await product[x].product_name);
         await this.page.waitForTimeout(2000);
-        await this.page.click(this.popup_add_product_select_all);
+        await expect(this.page.locator(this.popup_add_product_product_name).nth(1)).not.toBeVisible();
         await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product[x].product_name);
+        await this.page.click(this.popup_add_product_select_all);
         product[x].product_sku = await this.page.textContent(this.popup_add_product_product_sku);
         await this.page.fill(this.popup_add_product_keyword_search,'');
+        await this.page.waitForTimeout(2000);
     }
     // click pilih SKU
     await this.page.click(this.popup_add_product_add_sku);

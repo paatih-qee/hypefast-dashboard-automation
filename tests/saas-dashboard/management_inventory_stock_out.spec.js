@@ -20,6 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
     env = process.env.ENV;
+    await loginPage.goToLoginPage();
 });
 
 test('Verified user fill stock in form for pengembalian( tags: @melaka-product-list )', async ({page})=>
@@ -27,9 +28,6 @@ test('Verified user fill stock in form for pengembalian( tags: @melaka-product-l
     const order_data = {order_id:'', marketplace_name:'', shipping_name:'', shipping_id:'', product_name:''}
 
     // saas-2126
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -44,9 +42,6 @@ test('Verified user fill stock in form for pengembalian( tags: @melaka-product-l
 test('Verified User fill stock out form for Barang Rusak atau Hilang( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {   
     // saas-221 // saas-3162 
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -66,9 +61,6 @@ test('Verified user add stock out( tags: @stock-out-done-adjust @melaka-product-
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     
     // saas-221 // saas-3164
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -86,9 +78,6 @@ test('Validate stock movement detail if there are stock movement (stock out)( ta
     const movement_info = {category_activity:'', activity_date:'', saving_notes:'only for testing'};
     
     // saas-227
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -111,9 +100,6 @@ test('Validate user add and remove product for stock out( tags: @stock-out-done-
     const new_product = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-221
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -136,9 +122,6 @@ test('Validate stock out using product with variant( tags:@stock-out-done-adjust
     const product_variant4 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'15000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
 
     // saas-221
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -150,15 +133,12 @@ test('Validate stock out using product with variant( tags:@stock-out-done-adjust
     await managementInventoryStockOutPage.stockOutProductWithVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
 
-test('Validate Stock out using bulk update( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Validate Stock out using bulk update( tags:@flacky-test-only @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01',product_stock_out_stock:'2', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02',product_stock_out_stock:'2', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-221
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -173,16 +153,13 @@ test('Validate Stock out using bulk update( tags: @stock-out-done-adjust @melaka
     await managementInventoryStockOutPage.validateProductStockBulkUpdate(product1, product2);
 });
 
-test('// Defect SAAS-5770 Validate Stock out using single update( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Validate Stock out using single update( tags:@flacky-test-only @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product3 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-221 // saas-3162 // saas-3164 // saas-3162 // saas-3164
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -209,9 +186,6 @@ test('Verified User click pilih semua and reset button stock out ( tags:@stock-o
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-3163 // saas-3164
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -228,15 +202,12 @@ test('Verified User click pilih semua and reset button stock out ( tags:@stock-o
     
 });
 
-test('Verified User bulk remove product for stock out( tags: @stock-out-done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('Verified User bulk remove product for stock out( tags:@flacky-test-only @stock-out-done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // saas-3163 // saas-3164
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -261,9 +232,6 @@ test('Verified user Melaka market add stock out( tags: @reseller-platform-r2)', 
     const product2 = {product_name:'auto melaka market 090501', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     
     // saas-221 // saas-3164
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to melaka market)
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page
@@ -285,9 +253,6 @@ test('Validate user melaka market stock out using product with variant( tags: @r
     const product_variant4 = {variant_name:'', variant_sku:'', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'15000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
 
     // saas-221
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to melaka market)
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page

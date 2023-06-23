@@ -174,11 +174,11 @@ async validateStockOutAfterSelectCategory(){
 async stockOutCategorySelectBarangRusak(){
     await this.validateStockOutInitialPage();
     await this.page.click(this.category_activity_dropdown);
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.category_activity_dropdown_penjualan)).toBeDisabled();
     await expect(this.page.locator(this.category_activity_dropdown_barang_rusak)).toBeEnabled();
     await this.page.click(this.category_activity_dropdown_barang_rusak);
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(2000);
     await this.validateStockOutAfterSelectCategory();
 }
 
@@ -193,12 +193,15 @@ async selectAndAddProductFromPopup(...product){
     await this.page.waitForTimeout(1000);
     
     for (let x = 0; x < product.length; x++)  {
+        await expect(this.page.locator(this.popup_add_product_product_name).nth(1)).toBeVisible();
         await this.page.fill(this.popup_add_product_keyword_search,await product[x].product_name);
         await this.page.waitForTimeout(2000);
-        await this.page.click(this.popup_add_product_select_all);
+        await expect(this.page.locator(this.popup_add_product_product_name).nth(1)).not.toBeVisible();
         await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product[x].product_name);
         product[x].product_sku = await this.page.textContent(this.popup_add_product_product_sku);
+        await this.page.click(this.popup_add_product_select_all);
         await this.page.fill(this.popup_add_product_keyword_search,'');
+        await this.page.waitForTimeout(2000);
     }
     // click pilih SKU
     await this.page.click(this.popup_add_product_add_sku);

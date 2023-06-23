@@ -21,14 +21,12 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
     managementInventoryStockMovementDetailsPage = saasDashboard.getManagementInventoryStockMovementDetailsPage();
     env = process.env.ENV;
+    await loginPage.goToLoginPage();
 });
 
 test('Verified user click stock movement all and filter( tags:@stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
     // saas-2126 // saas-434
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -50,9 +48,6 @@ test('Verified user see stock movement specific product( tags: @stock-out-done-a
     const movement = {total_product:''}
 
     // saas-2126 saas-2083 saas-2816
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -70,9 +65,6 @@ test('Validate stock movement for stock out barang rusak atau hilang ( tags: @de
     const movement_info = {category_activity:'', activity_date:'', saving_notes:'only for testing'};
 
     // saas-2126 // saas-2083
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -102,9 +94,6 @@ test('Validate stock movement for stock in pembelian product with variant( tags:
     const movement_info = {category_activity:'', activity_date:'', saving_notes:'only for testing'};
 
     // saas-2126 // saas-2083
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -129,9 +118,6 @@ test('Validate stock movement for stock out barang rusak atau hilang product wit
     const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_out:'2',variant_cost_price:'111', variant_total_cost_price:''}
 
     // saas-2126 // saas-2083
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -151,9 +137,7 @@ test('Validate stock movement for stock out barang rusak atau hilang product wit
 // Related defect SAAS-3992
 test('Validate bread crumb on stock in and stock out ( tags:@melaka-product-list )', async ({page})=>
 {
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -174,9 +158,6 @@ test('Verified user melaka market validate stock movement for stock out barang r
     const movement_info = {category_activity:'', activity_date:'', saving_notes:'only for testing'};
 
     // saas-2126 // saas-2083
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to melaka market)
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page
@@ -206,9 +187,6 @@ test('Verified user melaka market Validate stock movement for stock out barang r
     const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_total_stock_out:'2',variant_cost_price:'111', variant_total_cost_price:''}
 
     // saas-2126 // saas-2083
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified user (connect to melaka market)
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page
