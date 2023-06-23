@@ -20,6 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
     email_shopee = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
     password_shopee = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+    await loginPage.goToLoginPage();
 });
 
 test('Discount - Create tokopedia discount and save to draft from add product then verify the data ( tags: @melaka-discount @melaka-create-discount-nontrx, @melaka-regression-discount-serial )', async ({page})=>
@@ -29,9 +30,6 @@ test('Discount - Create tokopedia discount and save to draft from add product th
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -58,9 +56,6 @@ test('Discount - Create shopee discount and save to draft from add product then 
     const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
@@ -89,9 +84,6 @@ test('Discount - Create tokped & shopee discount and save to draft from add prod
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -127,9 +119,6 @@ test('Discount - Create tokopedia discount and save to draft from preview page t
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -167,9 +156,6 @@ test('Discount - Create shopee discount and save to draft from preview page then
     const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
@@ -210,9 +196,6 @@ test('Discount - Create tokped & shopee discount and save to draft from preview 
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -252,9 +235,6 @@ test('Discount - Complete create tokopedia discount until add product and then v
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -290,9 +270,6 @@ test('Discount - Complete create shopee discount until add product and then veri
     const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
@@ -330,9 +307,6 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -368,9 +342,6 @@ test('Discount - Complete create tokopedia discount until add product and then c
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -409,9 +380,6 @@ test('Discount - Complete create shopee discount until add product and then chan
     const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -452,9 +420,6 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -492,9 +457,6 @@ test('Discount - Complete create tokopedia discount until add product and then c
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -533,9 +495,6 @@ test('Discount - Complete create shopee discount until add product and then chan
     const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
@@ -576,9 +535,6 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -618,9 +574,6 @@ test('Discount - Create tokopedia discount and verify add and remove product ( t
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product3 = {product_name:'Auto tokped 03', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -659,9 +612,6 @@ test('Discount - Create shopee discount and verify add and remove product ( tags
     const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product3 = {product_name:'251001 shopee product', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
@@ -704,9 +654,6 @@ test('Discount - Create tokped & shopee discount and verify add and remove produ
     const product3_tokped = {product_name:'Multi product 251003',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product3_shopee = {product_name:'Multi product 251003',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -745,9 +692,6 @@ test('Discount - Create tokopedia discount and verify add product popup page ( t
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -768,9 +712,6 @@ test('Discount - Create shopee discount and verify negative cases for add produc
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -789,9 +730,6 @@ test('Discount - Create tokped & shopee discount and verify negative cases for a
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -813,9 +751,6 @@ test('Discount - Create tokopedia discount and verify bulk setting ( tags: @mela
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -846,9 +781,6 @@ test('Discount - Create shopee discount and verify bulk setting ( tags: @melaka-
     const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
@@ -881,9 +813,6 @@ test('Discount - Create tokped & shopee discount and verify bulk setting ( tags:
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -914,9 +843,6 @@ test('Discount - Create tokopedia discount and verify bulk setting negative ( ta
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -947,9 +873,6 @@ test('Discount - Create shopee discount and verify bulk setting negative ( tags:
     const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
@@ -982,9 +905,6 @@ test('Discount - Create tokped & shopee discount and verify bulk setting negativ
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -1015,9 +935,6 @@ test('Discount - Create tokopedia discount and verify single setting ( tags: @me
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -1048,9 +965,6 @@ test('Discount - Create shopee discount and verify single setting ( tags: @melak
     const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
@@ -1083,9 +997,6 @@ test('Discount - Create tokped & shopee discount and verify single setting ( tag
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -1116,9 +1027,6 @@ test('Discount - Create tokopedia discount and verify single setting negative va
     const product1 = {product_name:'Auto tokped 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -1149,9 +1057,6 @@ test('Discount - Create shopee discount and verify single setting negative value
     const product1 = {product_name:'Auto shopee 001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // access to my promotion menu
@@ -1184,9 +1089,6 @@ test('Discount - Create tokped & shopee discount and verify single setting negat
     const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu

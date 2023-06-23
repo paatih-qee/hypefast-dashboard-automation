@@ -15,6 +15,7 @@ test.beforeEach(async({page}, testInfo)=>
     promotionPage = saasDashboard.getPromotionPage();
     discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
     discountAddProductPage = saasDashboard.getDiscountAddProductPage();
+    await loginPage.goToLoginPage();
 });
 
 test('Discount - Create tokopedia discount and save to draft from basic info then verify the data ( tags: @melaka-discount @melaka-create-discount-nontrx , @melaka-regression-discount-serial )', async ({page})=>
@@ -22,9 +23,6 @@ test('Discount - Create tokopedia discount and save to draft from basic info the
     //testdata
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -47,9 +45,6 @@ test('Discount - Create shopee discount and save to draft from basic info then v
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -72,9 +67,6 @@ test('Discount - Create tokped & shopee discount and save to draft from basic in
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -104,9 +96,6 @@ test('Discount - Create tokopedia discount and click lanjutkan and save as draft
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -131,9 +120,6 @@ test('Discount - Create shopee discount and click lanjutkan and save as draft fr
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -158,9 +144,6 @@ test('Discount - Create tokped & shopee discount and click lanjutkan and save as
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -186,9 +169,6 @@ test('Discount - verify basic info page( tags: @melaka-discount @melaka-create-d
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -211,9 +191,6 @@ test('Discount - verify basic info progress bar after complete input basic info(
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -232,9 +209,6 @@ test('[BUG SAAS-2195] Discount - verify basic info validate save as draft with e
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'-', promotion_end_time:'-', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu

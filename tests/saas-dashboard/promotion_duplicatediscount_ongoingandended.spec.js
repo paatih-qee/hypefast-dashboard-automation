@@ -14,6 +14,7 @@ test.beforeEach(async({page}, testInfo)=>
     discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
     discountAddProductPage = saasDashboard.getDiscountAddProductPage();
     discountPreviewPage = saasDashboard.getDiscountPreviewPage();
+    await loginPage.goToLoginPage();
 });
 
 test('Discount - Create tokopedia discount for ended cases ( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>
@@ -23,9 +24,6 @@ test('Discount - Create tokopedia discount for ended cases ( tags: @melaka-disco
     const product1 = {product_name:'Auto tokped ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto tokped ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
@@ -79,9 +77,6 @@ test.skip('Discount - Create shopee discount for ended cases ( tags: @melaka-dis
     const product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu
@@ -235,9 +230,6 @@ test.skip('Discount - Create tokped & shopee for ended cases( tags: @melaka-disc
     const product2_tokped = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
     const product2_shopee = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to my promotion menu

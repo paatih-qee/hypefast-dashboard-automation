@@ -18,6 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     detailPromoProduct = saasDashboard.getDetailPromotionProduct();
     detailPromoLaporan = saasDashboard.getDetailPromotionLaporan();
     detailPromoProduct = saasDashboard.getDetailPromotionProduct();
+    await loginPage.goToLoginPage();
 });
 
 test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
@@ -29,8 +30,6 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
 
     // access to login page from landing page
     test.slow();
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -102,8 +101,6 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
 
     // access to login page from landing page
     test.slow();
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -176,8 +173,6 @@ test('//Defect SAAS-6052 Discount - Create Multi discount - Continue draft step 
 
     // access to login page from landing page
     test.slow();
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -251,8 +246,6 @@ test('Discount - Create discount Tokopedia - Continue Draft when product already
 
     // access to login page from landing page
     test.slow();
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -322,8 +315,6 @@ test('Discount - Create discount Shopee - Continue Draft when product already us
 
     // access to login page from landing page
     test.slow();
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -395,9 +386,6 @@ test.skip('Discount - Create Multi discount - Continue Draft when product alread
     const product2_tokped_updated = {product_name:'Multi update 002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2_shopee_updated = {product_name:'Multi update 002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -469,9 +457,6 @@ test.skip('Discount - Create discount Tokopedia partial success - Continue Draft
     const creation_status = 'Berhasil Sebagian';
     const subject_email = '';
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -560,9 +545,6 @@ test('Discount - Create discount Shopee partial success-failed - Continue Draft 
     const subject_email = '';
     const creation_status = 'Gagal';
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -645,9 +627,6 @@ test.skip('Discount - Create Multi discount partial success - Shopee discount sh
     const subject_email_shopee = '';
 
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
@@ -744,9 +723,6 @@ test('Discount - Create discount Shopee - Continue Draft when product already us
     const subject_email = '';
     const creation_status = 'Berhasil';
 
-    // access to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
