@@ -283,7 +283,7 @@ test('Landingpage - Verified logged in user access manajemen order from header (
     // validate move
 });
 
-test('Landingpage - Verified logged in user access catatan keuangan from header ( tags:@new-header-lp @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verified logged in user access catatan keuangan from header ( tags:@new-header-lp @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -297,7 +297,7 @@ test('Landingpage - Verified logged in user access catatan keuangan from header 
 
 });
 
-test('Landingpage - Verified logged in user access analisa pelanggan from header ( tags:@new-header-lp @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verified logged in user access analisa pelanggan from header ( tags:@new-header-lp @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -311,7 +311,7 @@ test('Landingpage - Verified logged in user access analisa pelanggan from header
 
 });
 
-test('Landingpage - Verified logged in user access promosi marketplace from header ( tags:@new-header-lp @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verified logged in user access promosi marketplace from header ( tags:@new-header-lp @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -325,7 +325,7 @@ test('Landingpage - Verified logged in user access promosi marketplace from head
 
 });
 
-test('Landingpage - Verified logged in user access melaka market from header ( tags:@new-header-lp @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verified logged in user access melaka market from header ( tags:@new-header-lp @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -338,7 +338,7 @@ test('Landingpage - Verified logged in user access melaka market from header ( t
     // validate move [R2 new landing page scope]
 });
 
-test('Landingpage - Verified logged in user access "MULAI GUNAKAN, GRATIS!" from hero banner ( tags:@new-hero-banner @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access "MULAI GUNAKAN, GRATIS!" from hero banner ( tags:@new-hero-banner @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     const user_type = "login";
 
@@ -352,7 +352,7 @@ test('Landingpage - Verified logged in user access "MULAI GUNAKAN, GRATIS!" from
     await landingPage.goToStartNowFromHeroBanner(user_type);
 });
 
-test('Landingpage - Guest user access "MULAI GUNAKAN, GRATIS!" from hero banner ( tags:@new-hero-banner @improvement-landing-page )', async ({page})=>
+test('Landingpage - Guest user access "MULAI GUNAKAN, GRATIS!" from hero banner ( tags:@new-hero-banner @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     const user_type = "guest";
 
@@ -523,7 +523,7 @@ test('Landingpage - Verified logged in user access "Jadwalkan Demo" from testimo
 });
 
 //new landing page , footer section 
-test('Landingpage - Verified logged in user access "Integrasi Antar Marketplace" from footer ( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verified logged in user access "Integrasi Antar Marketplace" from footer ( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -535,13 +535,13 @@ test('Landingpage - Verified logged in user access "Integrasi Antar Marketplace"
     await landingPage.clickFooterMPIntegration();
 });
 
-test('Landingpage - Guest user access "Integrasi Antar Marketplace" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "Integrasi Antar Marketplace" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterMPIntegration();
 });
 
-test('Landingpage - Verified logged in user access "Manajemen Inventori" from footer ( tags:@landing-footer  @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verified logged in user access "Manajemen Inventori" from footer ( tags:@landing-footer  @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -553,13 +553,13 @@ test('Landingpage - Verified logged in user access "Manajemen Inventori" from fo
     await landingPage.clickFooterInventoriManajemen();
 });
 
-test('Landingpage - Guest user access "Manajemen Inventori" from footer( tags:@landing-footer  @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "Manajemen Inventori" from footer( tags:@landing-footer  @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterInventoriManajemen();
 });
 
-test('Landingpage - Verified logged in user access "Manajemen Order" from footer ( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verified logged in user access "Manajemen Order" from footer ( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -571,13 +571,13 @@ test('Landingpage - Verified logged in user access "Manajemen Order" from footer
     await landingPage.clickFooterOrderManajemen();
 });
 
-test('Landingpage - Guest user access "Manajemen Order" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "Manajemen Order" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterOrderManajemen();
 });
 
-test('Landingpage - Verified logged in user access "Catatan Keuangan" from footer ( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verified logged in user access "Catatan Keuangan" from footer ( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -589,13 +589,13 @@ test('Landingpage - Verified logged in user access "Catatan Keuangan" from foote
     await landingPage.clickFooterAccountingJurnal();
 });
 
-test('Landingpage - Guest user access "Catatan Keuangan" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "Catatan Keuangan" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterAccountingJurnal();
 });
 
-test('Landingpage - Verified logged in user access "Analisa Pelanggan" from footer ( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verified logged in user access "Analisa Pelanggan" from footer ( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -607,13 +607,13 @@ test('Landingpage - Verified logged in user access "Analisa Pelanggan" from foot
     await landingPage.clickFooterConsumerDemographic();
 });
 
-test('Landingpage - Guest user access "Analisa Pelanggan" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "Analisa Pelanggan" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterConsumerDemographic();
 });
 
-test('Landingpage - Verified logged in user access "Ngide Jualan" from footer ( tags:@landing-footer @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access "Ngide Jualan" from footer ( tags:@landing-footer @melaka-landing-page @improvement-landing-page )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -625,38 +625,38 @@ test('Landingpage - Verified logged in user access "Ngide Jualan" from footer ( 
     await landingPage.clickFooterSellingIdea();
 });
 
-test('Landingpage - Guest user access "Ngide Jualan" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "Ngide Jualan" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterSellingIdea();
 });
 
-test('Landingpage - Guest user access "tiktok icon" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "tiktok icon" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterTiktok();
 });
 
-test('Landingpage - Guest user access "instagram icon" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "instagram icon" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterInstagram();
 });
 
-test('Landingpage - Guest user access "youtube icon" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "youtube icon" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterYoutube();
 });
 
-test('Landingpage - Guest user access "facebook icon" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "facebook icon" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterFacebook();
 });
 
 //new landing page , one section above footer
-test('Landingpage - Verified logged in user validate access to "MULAI GUNAKAN,GRATIS" from above footer section ( tags:@landing-above-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verified logged in user validate access to "MULAI GUNAKAN,GRATIS" from above footer section ( tags:@landing-above-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     const user_type = "login";
 
@@ -670,7 +670,7 @@ test('Landingpage - Verified logged in user validate access to "MULAI GUNAKAN,GR
     await landingPage.goToStartNowFromAboveFooterSection(user_type);
 });
 
-test('Landingpage - Guest user validate access to "MULAI GUNAKAN,GRATIS" from above footer section ( tags:@landing-above-footer @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user validate access to "MULAI GUNAKAN,GRATIS" from above footer section ( tags:@landing-above-footer @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     const user_type = "guest";
 
@@ -681,7 +681,7 @@ test('Landingpage - Guest user validate access to "MULAI GUNAKAN,GRATIS" from ab
 });
 
 //new landing page , video section
-test('Landingpage - Verified logged in user validate access to "MULAI GUNAKAN,GRATIS" from video section ( tags:@landing-video @improvement-landing-page @melaka-landing-parallel @melaka-lp-production)', async ({page})=>
+test('Landingpage - Verified logged in user validate access to "MULAI GUNAKAN,GRATIS" from video section ( tags:@landing-video @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production)', async ({page})=>
 {
     const user_type = "login";
 
@@ -695,7 +695,7 @@ test('Landingpage - Verified logged in user validate access to "MULAI GUNAKAN,GR
     await landingPage.goToStartNowFromVideoSection(user_type);
 });
 
-test('Landingpage - Guest user validate access to "MULAI GUNAKAN,GRATIS" from video section ( tags:@landing-video @improvement-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user validate access to "MULAI GUNAKAN,GRATIS" from video section ( tags:@landing-video @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     const user_type = "guest";
 
