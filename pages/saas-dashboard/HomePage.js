@@ -1,10 +1,12 @@
 const { expect } = require("@playwright/test");
 const {randomOneValue} = require("../../helper/randomValues");
+const {AccountingJournalPage} = require("./AccountingJournalPage");
 
 class HomePage {
 
 constructor(page) {
     this.page = page;
+    this.accjournal = new AccountingJournalPage(this.page);
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     //locators
@@ -194,6 +196,10 @@ constructor(page) {
     this.notification_list_empty = '[data-testid="innapp-notification-list__text__empty-notification"]';
     // push notification
     this.one_signal_cancel = '[id="onesignal-slidedown-cancel-button"]';
+    // financing banner
+    this.finance_banner_close = '[data-testid="__close"]';
+    this.finance_banner_contact_cs = '[data-testid="dashboard-financing-modal__button__primary"]';
+    this.finance_banner_close_mobile = '[data-testid="dashboard-financing-modal__button__secondary"]';
 }
 
 async clickEditProfileMenu() {
@@ -1365,6 +1371,24 @@ async checkNotificationReminder() {
     }
     } catch (error) {
         console.log("no pushup notif popup displayed");
+    }
+}
+
+async checkFinancingBannerAndClose(){
+    try{
+        await this.page.waitForSelector(this.finance_banner_contact_cs,{timeout:10000});
+        const bannerVisible = await this.page.locator(this.finance_banner_close).isVisible();
+        const mobileview = await this.page.locator(this.finance_banner_close_mobile).isVisible();
+        if (mobileview) {
+            await this.page.click(this.finance_banner_close_mobile);
+            console.log("mobile finance banner");
+        }    
+        else if(bannerVisible) {
+            await this.page.click(this.finance_banner_close);
+            console.log("desktop finance promotion banner");
+        }
+    } catch (error) {
+        console.log("no finance promotion banner");
     }
 }
 

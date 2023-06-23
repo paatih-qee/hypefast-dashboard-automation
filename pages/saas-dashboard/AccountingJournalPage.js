@@ -266,6 +266,10 @@ constructor(page) {
     this.journal_change_cogs_product_base_price_value= '[data-testid="journal-change-cogs__text__base-price-value"]';
     this.journal_change_cogs_product_save_button= '[data-testid="journal-change-cogs__button__save-cogs"]';
     this.journal_change_cogs_product_skip_button= '[data-testid="journal-change-cogs__button__skip-save-cogs"]';
+    // accjur financing banner
+    this.accjur_finance_banner_close = '[data-testid="__close"]:visible';
+    this.accjur_finance_banner_contact_cs = '[data-testid="journal-financing-modal__button__primary"]:visible';
+    this.accjur_finance_banner_close_mobile = '[data-testid="journal-financing-modal__button__secondary"]:visible';
 }
 
 async validateConnectionPopup() {
@@ -1548,6 +1552,24 @@ async validatePreviousCategoryStillExist(category){
 async backToCatatanKeuanganViaBreadcrum(){
     await this.page.waitForSelector(this.breadcrum_catatan_keuangan);
     await this.page.click(this.breadcrum_catatan_keuangan);
+}
+
+async accJournalCheckFinancingBannerAndClose(){
+    try{
+        await this.page.waitForSelector(this.accjur_finance_banner_contact_cs,{timeout:10000});
+        const bannerVisible = await this.page.locator(this.accjur_finance_banner_close).isVisible();
+        const mobileview = await this.page.locator(this.accjur_finance_banner_close_mobile).isVisible();
+        if (mobileview) {
+            await this.page.click(this.accjur_finance_banner_close_mobile);
+            console.log("accounting journal mobile finance banner");
+        }    
+        else if(bannerVisible) {
+            await this.page.click(this.accjur_finance_banner_close);
+            console.log("accounting journal desktop finance promotion banner");
+        }
+    } catch (error) {
+        console.log("no accounting journal finance promotion banner");
+    }
 }
 
 }
