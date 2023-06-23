@@ -339,18 +339,17 @@ test('Validate filter period price monitoring ( tags: @price-monitoring @smoke-p
 
 test('Validate filter marketplace price monitoring ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
-    const email = process.env[env+'_FREE_ALERTED_EMAIL'];
-    const password = process.env[env+'_FREE_ALERTED_PASSWORD'];
-    const query = 'Rucas Black Caviar';
+    const email = process.env[env+'_DUMMY_KEYWORD_EMAIL'];
+    const password = process.env[env+'_DUMMY_KEYWORD_PASSWORD'];
     const data = {keyword:'Rucas Black Caviar',price_rules:'>= Rp 100.000',discount_rules:'> 50%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
-    const shopee_summaries = {sales_estimation:'Rp 3.220.726.800',sold_goods:'5612',avg_prices:'Rp 573.900', avg_discount:'3%'};
-    const tokopedia_summaries = {sales_estimation:'Rp 170.043.600',sold_goods:'92',avg_prices:'Rp 1.848.300', avg_discount:'0%'};
+    const shopee_summaries = {sales_estimation:'Rp 1.200.000',sold_goods:'1',avg_prices:'Rp 1.200.000', avg_discount:'0%'};
+    const tokopedia_summaries = {sales_estimation:'Rp 2.694.000',sold_goods:'3',avg_prices:'Rp 898.000', avg_discount:'0%'};
     const no_marketplace_summaries = {sales_estimation:'Rp 0',sold_goods:'0',avg_prices:'Rp 0', avg_discount:'0%'};
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
     await priceMonitor.validateUserType('free');
-    await priceMonitor.searchKeyword(query);
+    await priceMonitor.searchKeyword(data.keyword);
     await priceMonitor.clickLihatDetail();
     await keywordDetails.validateKeywordDetailsPageDefault();
     await keywordDetails.validateKeywordDetailsInformation(data);
