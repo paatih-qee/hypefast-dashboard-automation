@@ -988,6 +988,7 @@ async goToProductListSubmenu() {
     // Check mobile view
     await this.checkMobileView();
     // Go to pemetaan produk (live)
+    await this.page.waitForSelector(this.manajemen_inventory_product_list_submenu);
     await this.page.locator(this.manajemen_inventory_product_list_submenu).click();
     await expect(this.page).toHaveURL(/.*\/inventory\/products/,{timeout:10000});
     // Validate breadcrumbs of Manajemen Inventori and Daftar Produk
