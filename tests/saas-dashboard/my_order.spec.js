@@ -69,6 +69,7 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
     // Go to my order page
     await homePage.goToMyOrderMenu();
     await homePage.seeUnverifiedPopupNotification();
