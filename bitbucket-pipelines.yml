@@ -349,7 +349,7 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &saas-nightly-desktop-customer-demographics-multi-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Customer Demographics Multi Worker'
+      name: 'E2E Test Melaka Dashboard - Nightly Customer Analysis Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -548,7 +548,7 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &saas-nightly-mobile-phone-customer-demographics-multi-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Mobile Customer Demographics Multi Worker'
+      name: 'E2E Test Melaka Dashboard - Nightly Mobile Customer Analysis Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -593,7 +593,7 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
-      name: 'Customer Demographics - Smoke Test - E2E Test Melaka Dashboard'
+      name: 'Customer Analysis - Smoke Test - E2E Test Melaka Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
@@ -903,13 +903,13 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &e2e-test-saas-dashboard-customer-demographics
-      name: 'E2E Test Melaka Dashboard - Customer Demographics'
+      name: 'E2E Test Melaka Dashboard - Customer Analysis'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-demographics --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-cust-analysis --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**

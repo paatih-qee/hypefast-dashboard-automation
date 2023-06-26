@@ -930,7 +930,7 @@ async verifyLearnPromotionLink() {
     await expect(page1).toHaveURL(/.*\/academy.melaka.app/);
 }
 
-async clickCustomerInfographicMenu() {
+async clickCustomerAnalysisMenu() {
     // Check mobile view
     await this.checkMobileView();
     // Go to promosi saya
@@ -1373,9 +1373,9 @@ async checkNotificationReminder() {
     try{
         await this.page.waitForSelector(this.one_signal_cancel,{timeout:10000});
         const oneSignalReminder = await this.page.locator(this.one_signal_cancel).isVisible();
-    if (oneSignalReminder) {
-        await this.page.click(this.one_signal_cancel);
-    }
+        if (oneSignalReminder) {
+            await this.page.click(this.one_signal_cancel);
+        }
     } catch (error) {
         console.log("no pushup notif popup displayed");
     }
