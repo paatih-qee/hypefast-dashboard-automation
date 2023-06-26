@@ -519,13 +519,13 @@ async validateSuccessRegisterWithInvalidPassword(){
     await this.page.waitForSelector(this.register_success_page_password_field);
     await expect(this.page.locator(this.register_success_page_password_field)).toBeVisible();
     await expect(this.page.locator(this.register_success_page_back_to_mm_button)).toBeDisabled();
-    await this.page.fill(this.register_success_page_password_field,'')
-    await this.page.click(this.register_success_page_eye_button);
-    await expect(this.page.locator(this.register_success_page_error_password)).toHaveText('Wajib diisi.');
     await this.page.fill(this.register_success_page_password_field,'WrongPassword')
     await this.page.click(this.register_success_page_eye_button);
     await this.page.click(this.register_success_page_back_to_mm_button);
     await expect(this.page.locator(this.register_success_page_error_password)).toHaveText('Kata sandi tidak sesuai.');
+    await this.page.fill(this.register_success_page_password_field,'')
+    await this.page.click(this.register_success_page_eye_button);
+    await expect(this.page.locator(this.register_success_page_error_password)).toHaveText('Wajib diisi.');
 }
 
 async validateSuccessRegisterWithValidPassword(password){

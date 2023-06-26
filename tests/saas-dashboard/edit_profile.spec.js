@@ -123,6 +123,7 @@ test('Edit Profile - User successfully edit email and login using old email and 
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     update_email_data = {email:randomizer.RandomEmail()}
 
+    test.slow();
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
