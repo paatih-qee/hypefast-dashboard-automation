@@ -67,11 +67,12 @@ test('Landingpage - Verify testimonials section card should be displayed on body
     await landingPage.verifyTestimonialsSectionCard();
 });
 
-test('Landingpage - Verify click mulai ceritamu button on body ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+// test is deprecated due to change to new landing page
+/*test('Landingpage - Verify click mulai ceritamu button on body ( tags: )', async ({page})=>
 {
     await landingPage.goToMulaiCeritamuPage();
     // wait register page file for assert already move to login page after click masuk button
-});
+});*/
 
 // test is deprecated due to change to new landing page
 test('Landingpage - Verify click manajemen promosi text link on body ( tags: )', async ({page})=>
