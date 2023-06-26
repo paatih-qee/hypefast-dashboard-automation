@@ -151,6 +151,8 @@ test('Participate to an Events as a Non Logged-in User( tags: @melaka-events @me
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,cookies);
     await detailEventPage.validateEventDetailsAsParticipant('Guest', data_events_details.data);
     await loginPage.goToLoginPage();
+    await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
     await homePage.clickKeluarMenu();
 });
 

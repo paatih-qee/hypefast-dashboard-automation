@@ -22,6 +22,9 @@ test('User success register with phone number data ( tags: @melaka-register @mel
 {
     await registerPage.registerNewUserToSAASDashboard(new_user1);
     await homePage.verifyAvatar(await new_user1.name);
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
     await homePage.clickKeluarMenu();
     await loginPage.loginWithCertainAccountToSaaSDashboard(new_user1.email, new_user1.password);
     await homePage.verifyAvatar(await new_user1.name);
