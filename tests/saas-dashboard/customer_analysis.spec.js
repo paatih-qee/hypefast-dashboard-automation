@@ -31,7 +31,9 @@ test('Customer Infographic - Login using verified Melaka account and change emai
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Handle notification when opening to Edit Profile, from Register page
-    await homePage.checkNotificationReminder()
+    await homePage.checkNotificationReminder();
+    // Handle financing banner
+    await homePage.checkFinancingBannerAndClose();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click logout button edit profile page
@@ -50,6 +52,10 @@ test('Customer Infographic - Login using verified Melaka account and change emai
     await mailtrapPage.verifyEmail(await new_user1.email);
     // Go to login page
     await loginPage.goToLoginPage();
+    // Handle notification when opening login page
+    await homePage.checkNotificationReminder();
+    // Handle financing banner
+    await homePage.checkFinancingBannerAndClose();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
