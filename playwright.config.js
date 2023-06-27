@@ -58,7 +58,8 @@ const config = {
         headless: true,
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',
-        viewport : {width:1536,height:864}
+        viewport : {width:1536,height:864},
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36',
       },
     },
     /* Test against mobile viewports. */
