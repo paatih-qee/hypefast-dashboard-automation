@@ -16,6 +16,8 @@ test.beforeEach(async({page}, testInfo)=>
     homePage = saasDashboard.getHomePage();
     mpConnectionPage = saasDashboard.getMarketplaceConnectionPage();
     customerDemographyPage = saasDashboard.getCustomerAnalysis_DemographyPage();
+    customerSegmentationPage = saasDashboard.getCustomerAnalysis_SegmentationPage();
+    customerImportPage = saasDashboard.getCustomerAnalysis_ImportPage();
     mailtrapPage = saasDashboard.getMailtrapPage();
     env = process.env.ENV;
 });
@@ -407,7 +409,7 @@ test.skip('Customer Segmentation - Verify customer segmentations default page (n
     // Verify customer demography pages
     await customerDemographyPage.clickCustomerSegmentationTab();
     // Validate customer segmentation when has data
-    await customerSegmentation.validateNoCustomerData();
+    await customerSegmentationPage.validateNoCustomerData();
 });
 
 test.skip('Customer Segmentation - Verify customer segmentations when customer segmentation data already generated( tags: @x-melaka-cust-analysis )', async ({page})=>
@@ -416,7 +418,6 @@ test.skip('Customer Segmentation - Verify customer segmentations when customer s
     // Need to fill the data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
     const data = {best:'',loyal:'',brave:'',routine:'',new:'',stale:'',regular:''};
-
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -427,7 +428,7 @@ test.skip('Customer Segmentation - Verify customer segmentations when customer s
     // Verify customer demography pages
     await customerDemographyPage.clickCustomerSegmentationTab();
     // Validate customer segmentation when has data
-    await customerSegmentation.validateCustomerSegmentation(data);
+    await customerSegmentationPage.validateCustomerSegmentation(data);
 });
 
 test.skip('Customer Segmentation - Verify customer segmentations when return no segmented customer ( tags: @x-melaka-cust-analysis )', async ({page})=>
@@ -445,7 +446,7 @@ test.skip('Customer Segmentation - Verify customer segmentations when return no 
     // Verify customer demography pages
     await customerDemographyPage.clickCustomerSegmentationTab();
     // Validate customer segmentation when has data
-    await customerSegmentation.validateNoCustomerSegmentationData();
+    await customerSegmentationPage.validateNoCustomerSegmentationData();
 });
 
 test.skip('Customer Segmentation - Verify learn more about customer segmentation ( tags: @x-melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -459,8 +460,10 @@ test.skip('Customer Segmentation - Verify learn more about customer segmentation
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
+    // Verify customer demography pages
+    await customerDemographyPage.clickCustomerSegmentationTab();
     // Verify access seller academy page
-    await customerDemographyPage.AccessSegmentationLearnMoreTextLink();
+    await customerSegmentationPage.AccessSegmentationLearnMoreTextLink();
 
 });
 
@@ -468,12 +471,50 @@ test.skip('Customer Analysis Import - Validate form import instructions all mark
 {
     const email = process.env[env+'_EMAIL'];
     const password = process.env[env+'_PASSWORD'];
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // click import
+    await customerDemographyPage.clickImportButton();
+    // validate import page
+    await customerImportPage.validateImportPage();
+    await customerImportPage.chooseMarketplace('shopee');
+    await customerImportPage.validateInstruction('shopee');
+    await customerImportPage.validateUploadSection();
+    await customerImportPage.chooseMarketplace('tokopedia');
+    await customerImportPage.validateInstruction('tokopedia');
+    await customerImportPage.validateUploadSection();
+    await customerImportPage.chooseMarketplace('tiktok');
+    await customerImportPage.validateInstruction('tiktok');
+    await customerImportPage.validateUploadSection();
+    await customerImportPage.chooseMarketplace('shopify');
+    await customerImportPage.validateInstruction('shopify');
+    await customerImportPage.validateUploadSection();
+    await customerImportPage.chooseMarketplace('offline');
+    await customerImportPage.validateInstruction('offline');
+    await customerImportPage.validateUploadSection();
 });
 
 test.skip('Customer Analysis Import - Validate download template file offline channel ( tags: @x-melaka-cust-analysis )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL'];
     const password = process.env[env+'_PASSWORD'];
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // click import
+    await customerDemographyPage.clickImportButton();
+    await customerImportPage.chooseMarketplace('offline');
+    await customerImportPage.clickDownload();
+    await customerImportPage.validateDownloadSuccess();
 });
 
 test.skip('Customer Analysis Import - Validate import using invalid extention file ( tags: @x-melaka-cust-analysis )', async ({page})=>
@@ -482,42 +523,148 @@ test.skip('Customer Analysis Import - Validate import using invalid extention fi
     const password = process.env[env+'_PASSWORD'];
     const path = './utils/source-files/bannerv2.png';
 
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // click import
+    await customerDemographyPage.clickImportButton();
+    await customerImportPage.chooseMarketplace('shopee');
+    await customerImportPage.validateUploadWithInvalidFileExtention(path);
 });
 
 test.skip('Customer Analysis Import - Validate import using invalid file size ( tags: @x-melaka-cust-analysis )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL'];
     const password = process.env[env+'_PASSWORD'];
+    const path = './utils/source-files/bannerv2.png';
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // click import
+    await customerDemographyPage.clickImportButton();
+    await customerImportPage.chooseMarketplace('tiktok');
+    await customerImportPage.validateUploadWithInvalidFileSize(path);
+});
+
+test.skip('Customer Analysis Import - Validate import using file with invalid value ( tags: @x-melaka-cust-analysis )', async ({page})=>
+{
+    const email = process.env[env+'_EMAIL'];
+    const password = process.env[env+'_PASSWORD'];
+    const path = '';
+    const filename = '';
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // click import
+    await customerDemographyPage.clickImportButton();
+    await customerImportPage.chooseMarketplace('tokopedia');
+    await customerImportPage.validateUploadWithInvalidValue(path,filename);
 });
 
 test.skip('Customer Analysis Import - Validate success import Shopee customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL'];
     const password = process.env[env+'_PASSWORD'];
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // click import
+    await customerDemographyPage.clickImportButton();
+    await customerImportPage.chooseMarketplace('shopee');
+    await customerImportPage.uploadOrderEntriesFile('shopee');
+    await customerImportPage.clickSimpan();
+    await customerImportPage.validateUploadSuccess();
 });
 
 test.skip('Customer Analysis Import - Validate success import Tokopedia customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL'];
     const password = process.env[env+'_PASSWORD'];
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // click import
+    await customerDemographyPage.clickImportButton();
+    await customerImportPage.chooseMarketplace('tokopedia');
+    await customerImportPage.uploadOrderEntriesFile('tokopedia');
+    await customerImportPage.clickSimpan();
+    await customerImportPage.validateUploadSuccess();
 });
 
 test.skip('Customer Analysis Import - Validate success import TikTok customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL'];
     const password = process.env[env+'_PASSWORD'];
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // click import
+    await customerDemographyPage.clickImportButton();
+    await customerImportPage.chooseMarketplace('tiktok');
+    await customerImportPage.uploadOrderEntriesFile('tiktok');
+    await customerImportPage.clickSimpan();
+    await customerImportPage.validateUploadSuccess();
 });
 
 test.skip('Customer Analysis Import - Validate success import Shopify customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL'];
     const password = process.env[env+'_PASSWORD'];
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // click import
+    await customerDemographyPage.clickImportButton();
+    await customerImportPage.chooseMarketplace('shopify');
+    await customerImportPage.uploadOrderEntriesFile('shopify');
+    await customerImportPage.clickSimpan();
+    await customerImportPage.validateUploadSuccess();
 });
 
 test.skip('Customer Analysis Import - Validate success import Offline Channel customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL'];
     const password = process.env[env+'_PASSWORD'];
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // click import
+    await customerDemographyPage.clickImportButton();
+    await customerImportPage.chooseMarketplace('offline');
+    await customerImportPage.uploadOrderEntriesFile('offline');
+    await customerImportPage.clickSimpan();
+    await customerImportPage.validateUploadSuccess();
 });
 
 // test.skip('(X - No Account) Customer Demography - Verify customer demography with user that only connected to tokopedia ( tags: @melaka-cust-analysis @melaka-serial )', async ({page})=>

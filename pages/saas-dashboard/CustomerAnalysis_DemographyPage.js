@@ -704,6 +704,10 @@ async validateIndonesiaMapsVisible(){
     await expect(this.page.locator(this.yogyakarta_maps_area)).toBeVisible();
 }
 
+async clickImportButton(){
+    await this.page.click(this.import_order_data_button);
+}
+
 }
 
 module.exports = {CustomerAnalysis_DemographyPage};

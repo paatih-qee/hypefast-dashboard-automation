@@ -1,6 +1,6 @@
 const { expect } = require("@playwright/test");
 
-class CustomerAnalysisPage {
+class CustomerAnalysis_SegmentationPage {
 
 constructor(page) {
     this.page = page;
@@ -591,4 +591,4 @@ async AccessSegmentationLearnMoreTextLink() {
 
 }
 
-module.exports = {CustomerAnalysisPage};
+module.exports = {CustomerAnalysis_SegmentationPage};

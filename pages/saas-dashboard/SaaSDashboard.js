@@ -20,6 +20,9 @@ const {DetailPromotion_ProductUnderPromotionPage} = require('./DetailPromotion_P
 const {MarketplaceConnectionPage} = require('./Marketplace_ConnectionPage');
 const {MainDashboardPage} = require('./MainDashboardPage');
 const {CustomerAnalysis_DemographyPage} = require('./CustomerAnalysis_DemographyPage');
+const {CustomerAnalysisPage} = require('./CustomerAnalysisPage');
+const {CustomerAnalysis_ImportPage} = require('./CustomerAnalysis_ImportPage');
+const {CustomerAnalysis_SegmentationPage} = require('./CustomerAnalysis_SegmentationPage');
 const {ProductListPage} = require('./ProductListPage');
 const {EventsListPage} = require('./Events_ListPage');
 const {EventsDetailsPage} = require('./Events_DetailsPage');
@@ -75,6 +78,9 @@ constructor(page) {
     this.marketplaceConnection = new MarketplaceConnectionPage(this.page);
     this.mainDashboard = new MainDashboardPage(this.page);
     this.customerAnalysisDemography = new CustomerAnalysis_DemographyPage(this.page);
+    this.customerAnalysisSegmentation = new CustomerAnalysis_SegmentationPage(this.page);
+    this.customerAnalysisImport = new CustomerAnalysis_ImportPage(this.page);
+    this.customerAnalysis = new CustomerAnalysisPage(this.page);
     this.productList = new ProductListPage(this.page);
     this.eventList = new EventsListPage(this.page);
     this.detailEvents = new EventsDetailsPage(this.page);
@@ -192,6 +198,18 @@ getMainDashboardPage(){
 
 getCustomerAnalysis_DemographyPage(){
     return this.customerAnalysisDemography;
+}
+
+getCustomerAnalysis_SegmentationPage(){
+    return this.customerAnalysisSegmentation;
+}
+
+getCustomerAnalysis_ImportPage(){
+    return this.customerAnalysisImport;
+}
+
+getCustomerAnalysisPage(){
+    return this.customerAnalysis;
 }
 
 getProductListPage(){
