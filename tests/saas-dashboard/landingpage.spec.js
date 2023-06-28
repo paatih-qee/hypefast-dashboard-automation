@@ -493,7 +493,7 @@ test('Landingpage - Guest user validate feature section "Melaka Academy" ( tags:
 });
 
 //new landing page , testimonial section
-test('Landingpage - Verified logged in user validate access to "MULAI GUNAKAN,GRATIS" from testimonial section ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user validate access to "MULAI GUNAKAN,GRATIS" from testimonial section ( tags:@testi-test @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     const user_type = "login";
 
@@ -507,7 +507,7 @@ test('Landingpage - Verified logged in user validate access to "MULAI GUNAKAN,GR
     await landingPage.goToStartNowFromTestimonialSection(user_type);
 });
 
-test('Landingpage - Guest user validate access to "MULAI GUNAKAN,GRATIS" from testimonial section ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Guest user validate access to "MULAI GUNAKAN,GRATIS" from testimonial section ( tags:@testi-test @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     const user_type = "guest";
 
@@ -517,7 +517,7 @@ test('Landingpage - Guest user validate access to "MULAI GUNAKAN,GRATIS" from te
     await landingPage.goToStartNowFromTestimonialSection(user_type);
 });
 
-test('Landingpage - Verified logged in user access "Jadwalkan Demo" from testimonial section ( tags: @improvement-landing-page )', async ({page})=>
+test('Landingpage - Verified logged in user access "Jadwalkan Demo" from testimonial section ( tags:@testi-test @improvement-landing-page @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // click access
     await landingPage.goToRequestDemoFromTestimonial();

@@ -106,15 +106,15 @@ constructor(page) {
     this.feature_image_melaka_academy = '[data-testid="landing-feature__image__melaka-academy-image"]';
     // improvement testimonial section
     this.testimonial_title = '[data-testid="landing-testimonial__text__title"]';
-    this.testimonial_first_content = '[data-testid="landing-testimonial__text__first-content"]';
-    this.testimonial_first_subcontent = '[data-testid="landing-testimonial__text__first-subcontent"]';
-    this.testimonial_first_content_sender = '[data-testid="landing-testimonial__text__first-content-sender"]';
-    this.testimonial_second_content = '[data-testid="landing-testimonial__text__second-content"]';
-    this.testimonial_second_subcontent = '[data-testid="landing-testimonial__text__second-subcontent"]';
-    this.testimonial_second_content_sender = '[data-testid="landing-testimonial__text__second-content-sender"]';
-    this.testimonial_third_content = '[data-testid="landing-testimonial__text__third-content"]';
-    this.testimonial_third_subcontent = '[data-testid="landing-testimonial__text__third-subcontent"]';
-    this.testimonial_third_content_sender = '[data-testid="landing-testimonial__text__third-content-sender"]';
+    this.testimonial_first_content = '[data-testid="landing-testimonial__text__0-content"]';
+    this.testimonial_first_subcontent = '[data-testid="landing-testimonial__text__0-subcontent"]';
+    this.testimonial_first_content_sender = '[data-testid="landing-testimonial__text__0-content-sender"]';
+    this.testimonial_second_content = '[data-testid="landing-testimonial__text__1-content"]';
+    this.testimonial_second_subcontent = '[data-testid="landing-testimonial__text__1-subcontent"]';
+    this.testimonial_second_content_sender = '[data-testid="landing-testimonial__text__1-content-sender"]';
+    this.testimonial_third_content = '[data-testid="landing-testimonial__text__2-content"]';
+    this.testimonial_third_subcontent = '[data-testid="landing-testimonial__text__2-subcontent"]';
+    this.testimonial_third_content_sender = '[data-testid="landing-testimonial__text__2-content-sender"]';
     this.testimonial_start_now_btn = '[data-testid="landing-testimonial__button__sign-up"]';
     this.testimonial_request_demo = '[data-testid="landing-testimonial__button__schedule-demo"]';
     // improvement one section above footer
@@ -622,11 +622,11 @@ async accessFeatureMelakaAcademy(){
 async validateTestimonialContent(){
     await this.page.waitForSelector(this.testimonial_title);
     await expect(this.page.locator(this.testimonial_title)).toHaveText("1.000+ penjual online sudah menggunakan Melaka");
-    await expect(this.page.locator(this.testimonial_first_content)).toHaveText("Seriously,helpful banget!");
+    await expect(this.page.locator(this.testimonial_first_content)).toHaveText("“Seriously, helpful banget!”");
     await expect(this.page.locator(this.testimonial_first_content_sender)).toHaveText("Imanda Restika - Soleram");
-    await expect(this.page.locator(this.testimonial_second_content)).toHaveText("So far sudah oke!Totally helpful");
+    await expect(this.page.locator(this.testimonial_second_content)).toHaveText("“So far sudah oke! Totally helpful!”");
     await expect(this.page.locator(this.testimonial_second_content_sender)).toHaveText("Ahmad Nurul Fajri - Luxcrime");
-    await expect(this.page.locator(this.testimonial_third_content)).toHaveText("Love it!Fitur nya lengkap banget.");
+    await expect(this.page.locator(this.testimonial_third_content)).toHaveText("“Love it! Fitur nya lengkap banget.”");
     await expect(this.page.locator(this.testimonial_third_content_sender)).toHaveText("Denny Santoso - Bonnels");
 }
 
@@ -640,7 +640,7 @@ async goToRequestDemoFromTestimonial(){
 }
 
 async goToStartNowFromTestimonialSection(user_type){
-    await this.page.click(this.hero_banner_start_now_btn);
+    await this.page.click(this.testimonial_start_now_btn);
     switch (user_type){
         case ('login'):
             await expect(this.page).toHaveURL(/.*\/dashboard/);
