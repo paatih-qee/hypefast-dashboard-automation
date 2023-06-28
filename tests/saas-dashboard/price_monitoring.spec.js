@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas')
 const env = process.env.ENV;
 
 test.describe.configure({ mode: 'parallel' });
@@ -12,6 +13,8 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
     priceMonitor = saaSDashboard.getPriceMonitoringPage();
+    registerPage = saaSDashboard.getRegisterPage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
     addKeyword = saaSDashboard.getPriceMonitoringAddKeywordPage();
     keywordDetails = saaSDashboard.getPriceMonitoringKeywordDetailsPage();
 });
@@ -269,46 +272,73 @@ test('Validate import keyword when reach maximum keyword limit ( tags: @price-mo
     await addKeyword.validateImportMaxQuotaLimit();
 });
 
-test('[Setup Account and CSV and delete API] Validate import using new keyword, partial success keyword, and reach maximum daily quota limit ( tags: @price-monitoring )', async ({page})=>
+test('Validate import using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
-    const email = process.env[env+'_PAID_PLAN_EMAIL'];
-    const password = process.env[env+'_PAID_PLAN_PASSWORD'];
-    const path = '';
-    const filename = '';
+    // Test data
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_FREE_NO_KEYWORD_PASSWORD']}
+    const new_keyword_path = './utils/source-files/two-keyword-template.csv';
+    const filename1 = 'two-keyword-template.csv';
+    const new_keyword_data1 = {keyword:'Bohopanna Baby Jump Suite Rock',price_rules:'> Rp 62.000',discount_rules:'>= 3%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
+    const new_keyword_data2 = {keyword:'Bohopanna Baby jeans gentle',price_rules:'= Rp 62.000',discount_rules:'= 3%',freq_rules:'Mingguan',channel_rules:'tokopedia'};
+    const similar_keyword_path = './utils/source-files/similar-keyword.csv';
+    const filename2 = 'similar-keyword.csv';
+    const similar_keyword_data1 = {keyword:'Bohopanna Baby Jump Suite Rock',price_rules:'<= Rp 72.000',discount_rules:'<= 30%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
+    const similar_keyword_data2 = {keyword:'Bohopanna Baby jeans gentle',price_rules:'< Rp 72.000',discount_rules:'= 20%',freq_rules:'Mingguan',channel_rules:'tokopedia'};
+    const different_keyword_path = './utils/source-files/two-different-keyword.csv';
+    const filename3 = 'two-different-keyword.csv';
+    const different_keyword_data = {keyword:'Soleram Sendal',price_rules:'> Rp 62.000',discount_rules:'>= 3%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
 
+    // Go to register page
+    await registerPage.goToRegisterPage();
+    // Register using new data
+    await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
+    await mailtrapPage.verifyEmail(await new_user1.email);
+    // Go to login page
     await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
+    // price monitoring
     await homePage.goToPriceMonitoringMenu();
     await priceMonitor.clickAddKeywordButton();
-    await addKeyword.validateUploadWithValidFile(path, filename);
+    await addKeyword.validateUploadWithValidFile(new_keyword_path, filename1);
+    await addKeyword.validateSnackbarImportSuccess('2', '2');
+    await priceMonitor.validateNotificationImportSuccess();
+    await priceMonitor.searchKeyword(new_keyword_data1.keyword);
+    await priceMonitor.validateKeywordResult(new_keyword_data1);
+    await priceMonitor.searchKeyword(new_keyword_data2.keyword);
+    await priceMonitor.validateKeywordResult(new_keyword_data2);
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithValidFile(similar_keyword_path, filename2);
+    await addKeyword.validateSnackbarImportSuccess('2', '2');
+    await priceMonitor.validateNotificationImportSuccess();
+    await priceMonitor.searchKeyword(similar_keyword_data1.keyword);
+    await priceMonitor.validateKeywordResult(similar_keyword_data1);
+    await priceMonitor.searchKeyword(similar_keyword_data2.keyword);
+    await priceMonitor.validateKeywordResult(similar_keyword_data2);
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithValidFile(different_keyword_path , filename3);
+    await addKeyword.validateSnackbarImportSuccess('1', '2');
+    await priceMonitor.validateNotificationImportPartialSuccess();
+    await priceMonitor.searchKeyword(different_keyword_data.keyword);
+    await priceMonitor.validateKeywordResult(different_keyword_data);
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateImportReachDailyLimit();
 });
 
-test('[Setup Account and CSV] Validate import using similar keyword ( tags: @price-monitoring )', async ({page})=>
+test('Validate import all failed keyword ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
-    const email = process.env[env+'_PAID_PLAN_EMAIL'];
-    const password = process.env[env+'_PAID_PLAN_PASSWORD'];
-    const path = '';
-    const filename = '';
+    const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
+    const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToPriceMonitoringMenu();
     await priceMonitor.clickAddKeywordButton();
-    await addKeyword.validateUploadWithValidFile(path, filename);
-});
-
-test('[Defect] Validate import all failed keyword ( tags: @price-monitoring )', async ({page})=>
-{
-    const email = process.env[env+'_PAID_PLAN_EMAIL'];
-    const password = process.env[env+'_PAID_PLAN_PASSWORD'];
-    const path = '';
-    const filename = '';
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToPriceMonitoringMenu();
-    await priceMonitor.clickAddKeywordButton();
-    await addKeyword.validateUploadWithValidFile(path, filename);
+    await addKeyword.validateUploadWithInvalidFile();
 });
 
 test('Validate filter period price monitoring ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>

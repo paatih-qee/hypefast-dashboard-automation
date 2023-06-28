@@ -35,8 +35,8 @@ constructor(page) {
     this.cancel_button = '[data-testid="price-monitoring-add-keyword__button__cancel"]';
     // Snackbars
     this.success_snackbar= 'text="Download template berhasil."';
-    // this.success_snackbar = '[data-testid="price-monitoring-add-keyword__snackbar__success"]';
-    this.failed_snackbar = '[data-testid="price-monitoring-add-keyword__snackbar__failed"]';
+    this.success_import_snackbar = '[data-testid="price-monitoring-add-keyword__snackbar__success"]';
+    this.failed_import_snackbar = '[data-testid="price-monitoring-add-keyword__snackbar__failed__message"]';
 }
 
 async validateAddKeywordPriceMonitoringPage(){
@@ -70,6 +70,7 @@ async validateFileTemplateInstructions(){
     const instructions6 = 'Frequency: Tentukan interval waktu isi dengan “d” (daily/harian) atau “w” (weekly/mingguan) untuk memperbarui data dan melihat perubahan harga produk.';
     const instructions7 = 'Shopee: Isi dengan “Y” atau “N” untuk menentukan apakah kata kunci akan dimonitor di platform Shopee.';
     const instructions8 = 'Tokopedia: Isi dengan “Y” atau “N” untuk menentukan apakah kata kunci akan dimonitor di platform Tokopedia.';
+    const notification = 'Frekuensi untuk free user akan terganti dengan nilai “w” pada saat mengupload dokumen daftar keyword.';
 
     await this.validateAddKeywordPriceMonitoringPage();
     await expect(this.page.locator(this.template_instructions_section)).not.toBeVisible();
@@ -80,7 +81,7 @@ async validateFileTemplateInstructions(){
     await expect(this.page.locator(this.template_instructions).nth(2)).toHaveText(instructions3);
     await expect(this.page.locator(this.template_instructions).nth(3)).toHaveText(instructions4);
     await expect(this.page.locator(this.template_instructions).nth(4)).toHaveText(instructions5);
-    await expect(this.page.locator(this.template_instructions).nth(5)).toHaveText(instructions6);
+    await expect(this.page.locator(this.template_instructions).nth(5)).toHaveText(instructions6+notification);
     await expect(this.page.locator(this.template_instructions).nth(6)).toHaveText(instructions7);
     await expect(this.page.locator(this.template_instructions).nth(7)).toHaveText(instructions8);
     await this.page.click(this.template_instructions_collapse_expand_icon);
@@ -101,9 +102,10 @@ async uploadFile(path){
     await this.page.locator(this.upload_button).setInputFiles(path);
 }
 
-async validateUploadWithValidFile(path, filename){
+async validateUploadWithValidFile(path,filename){
     await this.uploadFile(path);
-    await expect(this.page.locator(this.uplaod_file_input)).toHaveText(filename);
+    await expect(this.page.locator(this.template_instructions_filename)).toHaveText(filename);
+    await this.page.click(this.submit_button);
 }
 
 async validateUploadWithInvalidFileExtention(path){
@@ -140,20 +142,22 @@ async validateUploadWithInvalidFileSize(path){
 }
 
 async validateImportReachDailyLimit(){
-    let path = '';
-    let filename = '';
-    let title = '';
-    let content = '';
+    let path = './utils/source-files/reach-limit-keyword.csv';
+    let filename = 'reach-limit-keyword.csv';
+    let title = 'Melebihi Batas Impor Harian';
+    let content = 'Maaf, kamu telah melebihi batas waktu impor file hari ini. Silakan coba lagi besok.';
     await this.uploadFile(path);
     await expect(this.page.locator(this.template_instructions_filename)).toHaveText(filename);
+    await expect(this.page.locator(this.submit_button)).toBeEnabled();
+    await this.page.click(this.submit_button);
     // --- warning notification bar
     await this.page.waitForSelector(this.import_keywords_warning__notification_bar);
     await expect(this.page.locator(this.import_keywords_warning__notification_bar_title)).toHaveText(title);
     await expect(this.page.locator(this.import_keywords_warning__notification_bar_content)).toHaveText(content);
 }
 
-async validateImportMaxQuotaLimit(path=''){
-    path = './utils/source-files/reach-limit-keyword.csv';
+async validateImportMaxQuotaLimit(){
+    let path = './utils/source-files/reach-limit-keyword.csv';
     let filename = 'reach-limit-keyword.csv';
     let title = 'Batas Maksimum Kata Kunci Tercapai';
     let content = 'Maaf, kamu telah mencapai batas maksimum jumlah keyword yang dapat dipantau. Silakan hapus beberapa kata kunci dan coba lagi.';
@@ -168,7 +172,34 @@ async validateImportMaxQuotaLimit(path=''){
     // --- warning notification bar
     await this.page.waitForSelector(`text=${title}`);
     await expect(this.page.locator(`text=${title}`)).toHaveText(title);
-    await expect(this.page.locator(`text=${content}`)).toHaveText(content);}
+    await expect(this.page.locator(`text=${content}`)).toHaveText(content);
 }
 
+async validateSnackbarImportSuccess(total_success_keyword, total_keyword){
+    let message = 'Tambah '+total_success_keyword+' dari '+total_keyword+' Keyword berhasil';
+    await this.page.waitForSelector(this.success_import_snackbar)
+    await expect(this.page.locator(this.success_import_snackbar)).toHaveText(await message);
+}
+
+async validateUploadWithInvalidFile(){
+    let path = './utils/source-files/invalid-keyword.csv';
+    let filename = 'invalid-keyword.csv';
+    await this.uploadFile(path);
+    await expect(this.page.locator(this.template_instructions_filename)).toHaveText(filename);
+    try {
+        await this.page.click(this.submit_button);
+        await this.validateSnackbarImportAllFailed();
+    } catch (error) {
+        await this.page.click(this.submit_button);
+        await this.validateSnackbarImportAllFailed();
+        console.log('retry submit');
+    }
+}
+
+async validateSnackbarImportAllFailed(){
+    let message = 'Semua Keyword gagal ditambahkan. Periksa kembali dokumen Kamu';
+    await this.page.waitForSelector(this.failed_import_snackbar);
+    await expect(this.page.locator(this.failed_import_snackbar)).toHaveText(message);
+}
+}
 module.exports = { PriceMonitoring_AddKeywordPage };

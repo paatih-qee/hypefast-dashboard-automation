@@ -53,9 +53,9 @@ constructor(page) {
     this.partial_success__notification_bar_content ='[data-testid="price-monitoring__notification-bar__partial__content"]';
     this.partial_success__notification_bar_mistake ='[data-testid="price-monitoring__notification-bar__partial__mistake"]';
     // --- success notification bar
-    this.success__notification_bar='[data-testid="price-monitoring__notification-bar__success"]';
-    this.success__notification_bar_title ='[data-testid="price-monitoring__notification-bar__success__title"]';
-    this.success__notification_bar_content ='[data-testid="price-monitoring__notification-bar_success__content"]';
+    this.success__notification_bar='[data-testid="price-monitoring__notification-bar__success"]:visible';
+    this.success__notification_bar_title ='[data-testid="price-monitoring__notification-bar__success__title"]:visible';
+    this.success__notification_bar_content ='[data-testid="price-monitoring__notification-bar__success__content"] span span:visible';
     // Snackbars
     this.success_snackbar = '[data-testid="price-monitoring__snackbar__success"]';
     this.failed_snackbar = '[data-testid="price-monitoring__snackbar__failed"]';
@@ -77,6 +77,7 @@ async validatePriceMonitoringPage(){
 }
 
 async clickAddKeywordButton(){
+    await this.page.waitForSelector(this.add_keyword_button);
     await this.page.click(this.add_keyword_button);
     await this.page.waitForTimeout(1000);
 }
@@ -175,6 +176,23 @@ async validateOngoingKeyword(data){
     await expect(this.page.locator(this.delete_keywords_button)).toBeEnabled();
 }
 
+async validateKeywordResult(data){
+    // -- keywords list result section (using first index)
+    await this.page.waitForSelector(this.keywords_text_link);
+    await expect(this.page.locator(this.keywords_text_link)).toHaveText(data.keyword);
+    await expect(this.page.locator(this.keywords_rules_price_title)).toHaveText('Aturan Harga');
+    await expect(this.page.locator(this.keywords_rules_price_value)).toHaveText(data.price_rules);
+    await expect(this.page.locator(this.keywords_rules_discount_title)).toHaveText('Aturan Diskon');
+    await expect(this.page.locator(this.keywords_rules_discount_value)).toHaveText(data.discount_rules);
+    await expect(this.page.locator(this.keywords_rules_frequency_title)).toHaveText('Frekuensi');
+    await expect(this.page.locator(this.keywords_rules_frequency_value)).toHaveText(data.freq_rules);
+    await expect(this.page.locator(this.keywords_rules_channel_title)).toHaveText('Toko Online');
+    await this.validateChannelRules(data.channel_rules);
+    // validate hapus keyword
+    await expect(this.page.locator(this.delete_keywords_button)).toHaveText('Hapus Keyword');
+    await expect(this.page.locator(this.delete_keywords_button)).toBeEnabled();
+}
+
 async validateNoResultKeyword(data){
     let info = 'Keyword ini tidak memiliki data, silakan hapus keyword untuk ganti keyword lainnya'
       // -- keywords list result section (using first index)
@@ -248,15 +266,6 @@ async validateChannelRules(channel){
     }
 }
 
-async validateNotificationImportPartialSuccess(error){
-    let mistake = 'Ada kesalahan pada baris ke'+error+'Silakan periksa kembali dokumen Kamu.'
-    // --- warning notification bar
-    await this.page.waitForSelector(this.partial_success__notification_bar)
-    await expect(this.page.locator(this.partial_success__notification_bar_title)).toHaveText('Proses Impor Sebagian Berhasil');
-    await expect(this.page.locator(this.partial_success__notification_bar_content)).toHaveText('Kami sedang mengumpulkan informasi Anda. Mohon tunggu 5-10 menit.');
-    await expect(this.page.locator(this.partial_success__notification_bar_mistake)).toHaveText(mistake);
-}
-
 async validateNotificationImportSuccess(){
     // --- success notification bar
     await this.page.waitForSelector(this.success__notification_bar)
@@ -264,10 +273,12 @@ async validateNotificationImportSuccess(){
     await expect(this.page.locator(this.success__notification_bar_content)).toHaveText('Kami sedang mengumpulkan informasi Anda. Mohon tunggu 5-10 menit.');
 }
 
-async validateSnackbarImportSuccess(total_keyword){
-    let message = 'Tambah '+total_keyword+' dari '+total_keyword+' Keyword berhasil';
-    await this.page.waitForSelector(this.success_snackbar)
-    await expect(this.page.locator(this.success_snackbar)).toHaveText(message);
+async validateNotificationImportPartialSuccess(){
+    // --- success notification bar
+    await this.page.waitForSelector(this.success__notification_bar)
+    await expect(this.page.locator(this.success__notification_bar_title)).toHaveText('Proses Impor Sebagian Berhasil');
+    await expect(this.page.locator(this.success__notification_bar_content).nth(0)).toHaveText('Kami sedang mengumpulkan informasi Anda. Mohon tunggu 5-10 menit.');
+    await expect(this.page.locator(this.success__notification_bar_content).nth(1)).toHaveText('Ada kesalahan pada baris ke 3. Silakan periksa kembali dokumen Kamu.');
 }
 
 async validateSnackbarImportPartialSuccess(total_failed,total_keyword){
