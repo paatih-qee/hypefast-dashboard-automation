@@ -51,6 +51,16 @@ constructor(page) {
     // Notification Snackbar
     this.whatsapp_success_notif = '[data-testid="broadcast__snackbar__success]';
     this.whatsapp_failed_notif = '[data-testid="broadcast__snackbar__failed]';
+    // Daftar Penerima (SAAS-4414)
+    this.whatsapp_daftar_penerima_title = '[data-testid="whatsapp-recipient-list-popup__text__title"]';
+    this.whatsapp_daftar_penerima_close_icon = '[data-testid="whatsapp-recipient-list-popup__icon__close"]';
+    this.whatsapp_daftar_penerima_label = '[data-testid="whatsapp-recipient-list-popup__text__label-name"]';
+    this.whatsapp_daftar_penerima_delete_button = '[data-testid="whatsapp-recipient-list-popup__button__delete"]';
+    this.whatsapp_daftar_penerima_header = '[data-testid="whatsapp-recipient-list-popup__text__recipient-list-header"]';
+    this.whatsapp_daftar_penerima_total = '[data-testid="whatsapp-recipient-list-popup__text__recipient-list-total"]';
+    this.whatsapp_daftar_penerima_name = '[data-testid="whatsapp-recipient-list-popup__text__recipient-name"]';
+    this.whatsapp_daftar_penerima_number = '[data-testid="whatsapp-recipient-list-popup__text__recipient-number"]';
+    this.whatsapp_daftar_penerima_close_button = '[data-testid="whatsapp-recipient-list-popup__button__close"]';
 }
 
 async validateDisclaimerPromosiWhatsapp(visibility='visible') {

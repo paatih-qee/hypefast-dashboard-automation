@@ -9,7 +9,7 @@ constructor(page) {
     this.breadcrumb_promosi_whatsapp = 'button:has-text("Promosi Whatsapp")';
     // Promosi Tab (SAAS-4267)
     this.whatsapp_promosi_tab = '//*[@data-testid="__tab"]/*[text()="Promosi"]';
-    // Insight (SAAS-4267)
+    // Insight (SAAS-4267) (SAAS-4268)
     this.whatsapp_laporan_icon = '[data-testid="whatsapp-report__icon__icon"]';
     this.whatsapp_laporan_title = '[data-testid="whatsapp-report__text__title"]';
     this.whatsapp_laporan_pengaturan = '[data-testid="whatsapp-report__button__setting"]';
@@ -41,6 +41,9 @@ constructor(page) {
     this.whatsapp_riwayat_broadcast_laporan_empty_title = '[data-testid="whatsapp-history__text__empty-report"]';
     this.whatsapp_riwayat_broadcast_riwayat_empty_image = '[data-testid="whatsapp-history__empty-history__image__empty-state"]';
     this.whatsapp_riwayat_broadcast_riwayat_empty_title = '[data-testid="whatsapp-history__empty-history__description__empty-state"]';
+    // Success Notif Pengaturan Promosi berhasil disimpan (SAAS-4261)
+    this.whatsapp_success_notif = '[data-testid="broadcast__snackbar__success]';
+    this.whatsapp_failed_notif = '[data-testid="broadcast__snackbar__failed]';
 }
 
 async validatePromotionInsight() {
