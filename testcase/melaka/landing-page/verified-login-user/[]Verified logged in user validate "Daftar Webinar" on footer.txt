@@ -1,0 +1,11 @@
+Feature : Verified logged in user validate "Daftar Webinar" on footer
+
+    GIVEN : Verified logged in user access melaka landing page
+    testcase/melaka/landing-page/Verified logged in user access melaka landing page.txt
+
+    Scenario : 
+    WHEN Guest user on landing page
+    AND User click "Daftar Webinar" on footer section
+    THEN It should redirect to melaka events page
+    WHEN User access the page as logged in user
+    THEN It should show profile picture with initial username on header

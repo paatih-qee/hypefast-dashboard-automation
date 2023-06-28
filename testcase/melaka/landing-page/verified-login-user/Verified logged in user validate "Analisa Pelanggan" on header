@@ -7,4 +7,4 @@ Feature : Verified logged in user validate "Analisa Pelanggan" on header
     WHEN "Solusi kami" menu is expanded and show sub menu
     AND It should show sub menu "Analisa pelanggan"
     AND User click "Analisa pelanggan"
-    THEN It should redirect to "Demografis pmembeli" page
+    THEN It should redirect to "Demografis pembeli" page

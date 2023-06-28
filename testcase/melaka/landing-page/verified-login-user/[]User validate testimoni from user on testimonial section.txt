@@ -1,0 +1,19 @@
+Feature : []User validate testimoni from user on testimonial section
+
+    GIVEN : Guest user access melaka landing page
+    testcase/melaka/landing-page/Guest user access melaka landing page.txt
+
+    Scenario : 
+    WHEN Guest user on landing page
+    AND User validate testimonial section
+    THEN It have 3 testimonial from 3 different user
+    WHEN User validate testimonial with title "Seriously, helpful banget!"
+    THEN It should from "Imanda Restika - Soleram"
+    AND User validate testmoni body message
+    WHEN User validate testimonial with title "So far sudah oke! Totally helpful!"
+    THEN It should from "Ahmad Nurul Fajri - Luxcrime"
+    AND User validate testmoni body message
+    WHEN User validate testimonial with title "Love it! Fiturnya lengkap banget."
+    THEN It should from "Denny Santoso - Bonnels"
+    AND User validate testmoni body message
+    

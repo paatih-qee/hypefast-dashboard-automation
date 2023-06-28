@@ -1,30 +1,29 @@
 
 Logged in user access melaka landing page
-    []unverified logged in user access melaka landing page
-    []verified logged in user access melaka landing page
-[]Guest user access melaka landing page
+    [tc]unverified logged in user access melaka landing page
+    [tc]verified logged in user access melaka landing page
+[tc]Guest user access melaka landing page
 
-[]Guest user access melaka, check redirection page, and validate as logged user
-    []
+[tc]Guest user access melaka, check redirection page, and validate as logged user
 
 ###SAAS-5920###
 Logged in
-    []User validate "solusi kami" on header
-        []User validate "Integrasi marketplace" on header
-        []User validate "Manajemen Inventory" on header
-        []User validate "Manajemen Order" on header
-        []User validate "Catatan Keuangan" on header
-        []User validate "Analisa Pelanggan" on header
-        []User validate "Promosi Marketplace" on header
-        []User validate "Melaka Market" on header
-    []User validate "Edukasi" on header
-        []User validate "Daftar Webinar" on header
-        []User validate "Seller Accedemy" on header
-        []User validate "Pusat Bantuan" on header
-    []User validate "ngide jualan" on header
-    []User validate "Jadwalkan Demo" on header
-    []User validate "Kembali ke Dashboard" on header
-    []User validate "Profile picture" on header
+    [tc]User validate "solusi kami" on header
+        [tc]User validate "Integrasi marketplace" on header
+        [tc]User validate "Manajemen Inventory" on header
+        [tc]User validate "Manajemen Order" on header
+        [tc]User validate "Catatan Keuangan" on header
+        [tc]User validate "Analisa Pelanggan" on header
+        [tc]User validate "Promosi Marketplace" on header
+        [tc]User validate "Melaka Market" on header
+    [tc]User validate "Edukasi" on header
+        [tc]User validate "Daftar Webinar" on header
+        [tc]User validate "Seller Accedemy" on header
+        [tc]User validate "Pusat Bantuan" on header
+    [tc]User validate "ngide jualan" on header
+    [tc]User validate "Jadwalkan Demo" on header
+    [tc]User validate "Kembali ke Dashboard" on header
+    [tc]User validate "Profile picture" on header
 
 Guest
     [tc]Guest user validate "solusi kami" on header
@@ -47,23 +46,17 @@ Guest
 
 ###SAAS-5922###
 Logged in
-    [][?]User validate "MULAI GUNAKAN, GRATIS!" 
+    [tc][?]User validate "MULAI GUNAKAN, GRATIS!" 
     [tc]User validate "Jadwalkan Demo"
-    []User validate "Hubungi kami"
+    [tc]User validate "Hubungi kami"
 
 Guest
     [tc]Guest user validate "MULAI GUNAKAN, GRATIS!" on hero banner
-    []User validate "Jadwalkan Demo" 
-        []if mobile phone have whatsapp app, it will open whatsapp app
-    []User validate "Hubungi kami"
-        []if mobile phone have whatsapp app, it will open whatsapp app
+    [tc]User validate "Jadwalkan Demo" 
+        [?]if mobile phone have whatsapp app, it will open whatsapp app
+    [tc]User validate "Hubungi kami"
+        [?]if mobile phone have whatsapp app, it will open whatsapp app
 
-User validate Hero banner text
-    []User validate hero banner text title
-    []User validate hero banner text sub-title
-[]User validate image on the hero banner
-    -validate image size
-    -validate proporsional
 
 
 ##Testimoni##
@@ -74,3 +67,79 @@ Mobile view
 - body content terlalu memanjang , apakah gpp?
 - apakah ada helper button untuk scroll up & scroll down
 
+
+###SAAS-5924###UI Improvement on Home Landing Page On Video Section
+[]User validate video section title and subtitle
+[]Guest user validate "Mulai Gunakan, gratis!" on video section
+[]Verified logged in user validate "Mulai Gunakan, gratis!" on video section
+[]User click video thumbnail, and validate it will show popup with selected video content
+[]User click close icon to close video content
+[]User click other element to close video content
+
+###SAAS-5921###UI Improvement on Home Landing Page Feature Section
+[]User validate feature content "Integrasi antar market place"
+[]User validate feature image "Integrasi antar market place"
+[]User validate redirection "pelajari lebih lanjut" feature "Integrasi antar market place"
+[]User validate feature content "Manajemen Toko"
+[]User validate feature image "Manajemen Toko"
+[]User validate redirection "pelajari lebih lanjut" feature "Manajemen Toko"
+[]User validate feature content "Catatan Keuangan"
+[]User validate feature image "Catatan Keuangan"
+[]User validate redirection "pelajari lebih lanjut" feature "Catatan Keuangan"
+[]User validate feature content "Analisa Pelanggan dan Promosi"
+[]User validate feature image "Analisa Pelanggan dan Promosi"
+[]User validate redirection "pelajari lebih lanjut" feature "Analisa Pelanggan dan Promosi"
+[]User validate feature content "Cari Ide Buat Bantu Jualan"
+[]User validate feature image "Cari Ide Buat bantu Jualan"
+[]User validate redirection "pelajari lebih lanjut" feature "Cari Ide Buat Bantu Jualan"
+[]User validate feature content "Melaka Academy"
+[]User validate feature image "Melaka Academy"
+[]User validate redirection "pelajari lebih lanjut" feature "Melaka Academy"
+
+
+###SAAS-5928###UI Improvement on Home Landing Page On Testimonial Section
+[tc]Guest user validate "Mulai Gunakan, gratis!" on testimoni section
+[tc]Verified logged in user validate "Mulai Gunakan, gratis!" on testimonial section
+[tc]Guest user validate "Jadwalkan Demo" on testimonial section
+[tc]User validate content on testimonial section
+tc
+
+###SAAS-5930###UI Improvement on Home Landing Page On One section above Footer Section
+[]Guest user validate "Mulai Gunakan, gratis!" on one section above footer
+[]Verified logged in user validate "Mulai Gunakan, gratis!" on one section above footer
+[]User validate content on one section above footer
+
+###SAAS-5596###UI Improvement on Home Landing Page On Footer Section
+[]User validate footer content
+Guest
+    [tc]Guest user validate "Integrasi marketplace" on footer
+    [tc]Guest user validate "Manajemen Inventory" on footer
+    [tc]Guest user validate "Manajemen Order" on footer
+    [tc]Guest user validate "Analisa Pelanggan" on footer
+    [tc]Guest user validate "catatan keuangan" on footer
+    [tc]Guest user validate "Promosi Marketplace" on footer
+    [tc]Guest user validate "ngide jualan" on footer
+    [tc]Guest user validate "Melaka Market" on footer
+    [tc]Guest user validate "Daftar Webinar" on footer
+    [tc]Guest user validate "Seller Accedemy" on footer
+    [tc]Guest user validate "Pusat Bantuan" on footer
+
+Login
+    [tc]Verified logged in user validate "Integrasi marketplace" on footer
+    [tc]Verified logged in user validate "Manajemen Inventory" on footer
+    [tc]Verified logged in user validate "Manajemen Order" on footer
+    [tc]Verified logged in user validate "Analisa Pelanggan" on footer
+    [tc]Verified logged in user validate "catatan keuangan" on footer
+    [tc]Verified logged in user validate "Promosi Marketplace" on footer
+    [tc]Verified logged in user validate "ngide jualan" on footer
+    [tc]Verified logged in user validate "Melaka Market" on footer
+    [tc]Verified logged in user validate "Daftar Webinar" on footer
+    [tc]Verified logged in user validate "Seller Accedemy" on footer
+    [tc]Verified logged in user validate "Pusat Bantuan" on footer
+
+[]User validate "Privasi dan Keamanan Data" on footer
+[]User validate "Syarat dan Ketentuan" on footer
+[]User validate melaka app tiktok redirection
+[]User validate melaka app instagram redirection
+[]User validate melaka app youtube redirection
+[]User validate melaka app facebook redirection

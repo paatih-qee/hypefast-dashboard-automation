@@ -1,0 +1,9 @@
+Feature : Verified logged in user validate "Integrasi marketplace" on footer
+
+    GIVEN : Verified logged in user access melaka landing page
+    testcase/melaka/landing-page/Verified logged in user access melaka landing page.txt
+
+    Scenario : 
+    WHEN Guest user on landing page
+    AND User click "Integrasi marketplace" on footer section
+    THEN It should redirect to "Koneksi toko online" page

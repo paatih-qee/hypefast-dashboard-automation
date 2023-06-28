@@ -1,0 +1,9 @@
+Feature : Verified logged in user validate "catatan keuangan" on footer
+
+    GIVEN : Verified logged in user access melaka landing page
+    testcase/melaka/landing-page/Verified logged in user access melaka landing page.txt
+
+    Scenario : 
+    WHEN Guest user on landing page
+    AND User click "Catatan Keuangan" on footer section
+    THEN It should redirect to "Catatan keuangan" page

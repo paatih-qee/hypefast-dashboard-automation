@@ -1,0 +1,13 @@
+Feature : Guest user validate "Integrasi marketplace" on footer
+
+    GIVEN : Guest user access melaka landing page
+    testcase/melaka/landing-page/Guest user access melaka landing page.txt
+
+    Scenario : 
+    WHEN Guest user on landing page
+    AND User click "Integrasi marketplace" on footer section
+    THEN It should redirect to login page
+    WHEN User input valid username
+    AND User input valid password
+    AND User click "Login"
+    THEN It should redirect to "Koneksi toko online" page

@@ -1,0 +1,11 @@
+Feature : Verified logged in user validate "Mulai Gunakan, gratis!" on testimonial section.txt
+
+    GIVEN : Verified logged in user access melaka landing page
+    testcase/melaka/landing-page/Verified logged in user access melaka landing page.txt
+
+    Scenario : 
+    WHEN Guest user on landing page
+    AND User validate testimonial section
+    AND It should show button "Daftar Sekarang" on testimonial section
+    AND User click button "Daftar Sekarang" on testimonial section
+    THEN User should redirect to melaka dashboard page (home page)
