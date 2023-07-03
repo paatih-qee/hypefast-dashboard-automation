@@ -7,12 +7,12 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     // Locators
-    // Pantau Harga Page
+    // Pelacak Trend Keyword Page
     // -- page title
     this.price_monitoring_page_title = '[data-testid="price-monitoring__text__title"]';
     this.price_monitoring_description = '[data-testid="price-monitoring__text__subtitle"]';
-    this.price_monitoring_page_title = `//div/span[contains(text(),"Pantau Harga") and not(contains(text(),"Daftar"))]`;
-    this.price_monitoring_description = 'text="Pantau harga produkmu dan lihat perbedaannya"';
+    this.price_monitoring_page_title = `//div/span[contains(text(),"Pelacak Trend Keyword") and not(contains(text(),"Daftar"))]`;
+    this.price_monitoring_description = 'text="Lacak trend keyword produkmu dan lihat perbedaannya"';
     // -- add keyword button
     this.add_keyword_button = '[data-testid="price-monitoring__button-add-keyword"]';
     // -- keyword list section
@@ -70,8 +70,8 @@ constructor(page) {
 async validatePriceMonitoringPage(){
     // top of page
     await this.page.waitForSelector(this.price_monitoring_page_title);
-    await expect(this.page.locator(this.price_monitoring_page_title)).toHaveText('Pantau Harga');
-    await expect(this.page.locator(this.price_monitoring_description)).toHaveText('Pantau harga produkmu dan lihat perbedaannya');
+    await expect(this.page.locator(this.price_monitoring_page_title)).toHaveText('Pelacak Trend Keyword');
+    await expect(this.page.locator(this.price_monitoring_description)).toHaveText('Lacak trend keyword produkmu dan lihat perbedaannya');
     await expect(this.page.locator(this.add_keyword_button)).toHaveText('Tambah Keyword');
     await expect(this.page.locator(this.add_keyword_button)).toBeEnabled();
 }
@@ -84,12 +84,12 @@ async clickAddKeywordButton(){
 
 async validateNoKeyword(){
     // -- keyword list section TODO
-    //await this.page.waitForSelector(this.keyword_list_title);
-    //await expect(this.page.locator(this.keyword_list_icon)).toBeVisible();
-    //await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pantau Harga');
+    await this.page.waitForSelector(this.keyword_list_title);
+    await expect(this.page.locator(this.keyword_list_icon)).toBeVisible();
+    await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pelacak Trend Keyword');
     // -- keyword list no keyword
     await expect(this.page.locator(this.no_keyword_list_image)).toBeVisible();
-    await expect(this.page.locator(this.no_keyword_list_info)).toHaveText('Belum ada daftar pantau harga.');
+    await expect(this.page.locator(this.no_keyword_list_info)).toHaveText('Belum ada daftar trend keyword terlacak.');
 }
 
 async validateUserType(subscribtion_plan, ex_date =''){

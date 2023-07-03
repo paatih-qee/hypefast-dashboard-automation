@@ -7,7 +7,7 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     // Locators
-    // Pantau Harga Page
+    // Pelacak Trend Keyword Page
     // --- Add keyword pages --- //
     this.breadcrum_price_monitoring = '[data-testid="breadcrumbs"]';
     // Import Forms
@@ -43,7 +43,7 @@ async validateAddKeywordPriceMonitoringPage(){
     // top of page
     // --- Add keyword pages --- //
     await this.page.waitForSelector(this.price_monitoring_add_keyword_page_title);
-    await expect(this.page.locator(this.breadcrum_price_monitoring).nth(0)).toHaveText('Pantau Harga');
+    await expect(this.page.locator(this.breadcrum_price_monitoring).nth(0)).toHaveText('Pelacak Trend Keyword');
     await expect(this.page.locator(this.breadcrum_price_monitoring).nth(1)).toHaveText('Tambah Keyword');
     await expect(this.page.locator(this.price_monitoring_add_keyword_page_title)).toHaveText('Tambah Keyword');
     // --- download section
