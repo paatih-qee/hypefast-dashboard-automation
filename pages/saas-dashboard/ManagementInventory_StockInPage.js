@@ -399,15 +399,32 @@ async validateSearchOnAddProductPopup(product){
     await this.page.click(this.add_sku_master);
     // validate search got data
     await this.page.fill(this.popup_add_product_keyword_search,await product.product_name);
+    await this.page.keyboard.press('Enter');
+    try {
+        await expect(this.page.locator(this.popup_add_product_product_name).nth(1)).not.toBeVisible({timeout:10000});
+        await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product.product_name);
+        console.log("one time search");
+    } catch (error) {
+        await this.page.fill(this.popup_add_product_keyword_search,await product.product_name);
+        await this.page.keyboard.press('Enter');
+        console.log("re-search");
+    }
     await this.page.waitForTimeout(2000);
     await this.page.click(this.popup_add_product_select_first_list);
     await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product.product_name);
-    await this.page.fill(this.popup_add_product_keyword_search,'');
     // validate search got no data
     await this.page.fill(this.popup_add_product_keyword_search,'rrrrr');
-    await this.page.locator(this.popup_add_product_select_first_list).first().waitFor();
+    await this.page.keyboard.press('Enter');
+    try {
+        await expect(this.page.locator(this.popup_add_product_product_name).nth(0)).not.toBeVisible({timeout:10000});
+        await expect(this.page.locator(this.popup_add_product_product_not_found)).toHaveText('Maaf, tidak ada hasil sesuai filter.Ubah filtermu untuk menampilkan data.');
+        console.log("one time search");
+    } catch (error) {
+        await this.page.fill(this.popup_add_product_keyword_search,'rrrrr');
+        await this.page.keyboard.press('Enter');
+        console.log("re-search");
+    }
     await expect(this.page.locator(this.popup_add_product_product_not_found)).toHaveText('Maaf, tidak ada hasil sesuai filter.Ubah filtermu untuk menampilkan data.');
-    await this.page.fill(this.popup_add_product_keyword_search,'');
 }
 
 async addProductAndRemoveProductFromPopup(new_product,...product){
