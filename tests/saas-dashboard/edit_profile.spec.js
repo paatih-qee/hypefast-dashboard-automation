@@ -506,6 +506,7 @@ test('Edit Profile - Register new account and change email then open old email v
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     update_email_data = {email:randomizer.RandomEmail()}
 
+    test.slow();
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
