@@ -2,210 +2,517 @@ Figma https://www.figma.com/file/1MM90TwYlMHzhXORjFpjm4/%5BHandoff%5D-PRD-Order-
 https://hypefast-it.atlassian.net/wiki/spaces/TECHPRODUC/pages/77037778/Technical+Research+-+Omnichannel+Order+Management+System
 
 ---
-SAAS-2023
-When 1st time sync order Then show order for last 60 days based on order creation date with sort newest to latest
-When 2nd, 3rd etc.. Then show order for last 60 days based on order creation date with sort newest to latest
-When expired connection and sync order Then should not show order ?
-When re-sync after re-activate expired connection Then show order for last 60 days based on order creation date with sort newest to latest
-When see order page for 1st time Then default opened tab is semua with recommended sorting (create test case per status).
-- WAITING_PAYMENT_BUYER (addition)
-- PAID
-- WAITING_FOR_SHIPMENT
-- SHIPPING_ARRIVED
-- COMPLETED
-- CANCELLED
-- CANCELLED_SELLER
-- FULL REFUND ?
-- PARTIAL REFUND ?
- - Variant ?
- - Non Variant ?
-When tokopedia shopee tiktok connected Then orders from tokopedia shopee tiktok should be shown
-When no tiktok connection Then should not show orders from tiktok
-When reconnect after remove tiktok connection Then should show tiktok orders
-When re-sync but no changes in tiktok order Then should not show changes in tiktok orders
-When sync order is failed Then should show warning notification to try sync again
-When in progress sync order and there is update status order from seller center Then latest update order should be shown on oms
-#TODO Add transaction Tiktok without Promotion, check on Main Dashboard
+SAAS-2023 - Reviewed
+- When first time sync order Then show order list for last 90 days based on order creation date with sort newest to latest
+   with expectations all order status :
+   - Semua state
+   - Menunggu Pembayaran state
+   - Belum Diproses state
+   - Atur Pengiriman state
+   - Dikirim state
+   - Selesai state
+   - Dibatalkan state
+   - Bermasalah state
+- When first time connection and see OMS should show Order Tab semua as default
+- When first time connection Then validate recently created order from Tiktok should coming to OMS
+- When do manual sync order Then show order list for last 3 days based on order creation date with sort newest to latest
+- When no tiktok connection Then should not show order list from tiktok and should show pop up connection toko online
+- When removed tiktok connection then should not show existing order list
+- When reconnect after remove tiktok connection Then should show tiktok order list on Melaka + newest order list from Tiktok Seller Center
+- When Tiktok Shop A get remove connection and replace with connection from Tiktok Shop B
+    Then on OMS should remove all order list from Tiktok Shop A to be replace by showing all order list from Tiktok Shop B
+- When expired connection Then should show last order list before expired connection
+- When expired connection Then should show banner of expired connection
+- Status Tiktok di Melaka expired, ketika ada order baru dari Tiktok, seharusnya order baru dari Tiktok tersebut tidak masuk ke Melaka
+- Status Tiktok di Melaka expired, ketika ada order baru dari Tiktok dan seller melakukan manual sync order, seharusnya order baru dari Tiktok tersebut tidak masuk ke Melaka
+- When re-sync after expired connection Then show order list for last 90 days based on order creation date with sort newest to latest
+- When still unverified, should open unverified pop up
+- When still no marketplace connection, should open pop up to connect marketplace
+- When see order page for 1st time for Tokopedia - Shopee - Tiktok, Then default opened tab is semua with recommended sorting
+    - PAID
+      ACCEPTED
+      WAITING_RESI_INPUT
+      SHIPPING_DISPUTE
+      OUTSTANDING_PASSED
+      REJECTED_RESI_INPUT
+      FRAUD_REVIEW
+      RETURN
+      the rest will be sort by the newest order created (waiting payment, paid, shipping, etc)
+ - When see order page for 1st time for Tiktok only, Then default opened tab is semua with recommended sorting
+    - PAID
+      ACCEPTED
+      SHIPPING_DISPUTE
+      the rest will be sort by the newest order created
+- When tiktok connected only Then order list from tiktok only should be shown
+- When tokopedia tiktok connected Then order list from tokopedia tiktok should be shown
+- When shopee tiktok connected Then order list from shopee tiktok should be shown
+- When tokopedia shopee tiktok connected Then order list from tokopedia shopee tiktok should be shown
+- Validate order card list for 1 product without variant
+- Validate order card list for multi product without variant
+- Validate order card list for 1 product with multi variant
+- Validate order card list for multi product with multi variant
+
+- Validate order list elements for Belum Diproses
+ - Order Status value
+ - Icon Marketplace
+ - Tooltip created order : text, icon
+ - Order Number : title, value
+ - Created Time Order : title, tooltip
+ - Jasa Pengiriman : title, value, tooltip
+ - Product : image, title, variant, sku, quantity, price
+ - Detail Pesanan button
+ - Particular order sync : value, button
+ - Total Pendapatan : title, value
+ - Batalkan button
+ - Atur Pengiriman button
+
+ - Validate order list elements for Atur Pengiriman
+  - Order Status value
+  - Icon Marketplace
+  - Tooltip created order : text, icon
+  - Order Number : title, value
+  - AWB : title, value, copy button
+  - Jasa Pengiriman : title, value, tooltip
+  - Product : image, title, variant, sku, quantity, price
+  - Detail Pesanan button
+  - Particular order sync : value, button
+  - Total Pendapatan : title, value
+  - Cetak Label Pengiriman button
+
+ - Validate order list elements for Dikirim
+   - Order Status value
+   - Icon Marketplace
+   - Tooltip created order : text, icon
+   - Order Number : title, value
+   - AWB : title, value, copy button
+   - Jasa Pengiriman : title, value, tooltip
+   - Product : image, title, variant, sku, quantity, price
+   - Detail Pesanan button
+   - Particular order sync : value, button
+   - Total Pendapatan : title, value
+   - Lacak button ?
+   - Cetak Label Pengiriman button ?
+
+  - Validate order list elements for Selesai
+   - Order Status value
+   - Icon Marketplace
+   - Tooltip created order : text, icon
+   - Order Number : title, value
+   - AWB : title, value, copy button
+   - Jasa Pengiriman : title, value, tooltip
+   - Product : image, title, variant, sku, quantity, price
+   - Detail Pesanan button
+   - Particular order sync : value, button
+   - Total Pendapatan : title, value
+   - Tambah Stok button ?
+
+ - Validate order list elements for Dibatalkan
+   - Order Status value
+   - Icon Marketplace
+   - Tooltip created order : text, icon
+   - Order Number : title, value
+   - Jasa Pengiriman : title, value, tooltip
+   - Product : image, title, variant, sku, quantity, price
+   - Detail Pesanan button
+   - Particular order sync : value, button
+   - Total Pendapatan : title, value (Rp 0)
+
+ - Validate order list elements for Bermasalah
+    - Order Status value
+    - Icon Marketplace
+    - Tooltip created order : text, icon
+    - Order Number : title, value
+    - Jasa Pengiriman : title, value, tooltip
+    - Product : image, title, variant, sku, quantity, price
+    - Detail Pesanan button
+    - Particular order sync : value, button
+    - Total Pendapatan : title, value (Rp 0)
+    - Buka Seller Center Button
+    - Retur Stok button (if from marketplace confirmed there is valid return stock)
+
+ - Showing product level for quantity are
+  - there is product image
+  - there is product title
+  - there is sku (if any)
+  - there is quantity (example x1 or x2)
+  - there is calculation of product price with product discount (if any)
+
+- Showing variant level for quantity are
+  - there is variant image
+  - there is variant title
+  - there is sku (if any)
+  - there is quantity (example x1 or x2)
+  - there is calculation of variant price with variant discount (if any)
+
+ - Showing product price for product discount fixed price = product price - product discount fixed price
+ - Showing variant price for variant discount fixed price = variant price - variant discount fixed price
+ - Showing product price for product discount percentage price = product price - product discount percentage price
+ - Showing variant price for variant discount percentage price = variant price - variant discount percentage price
+
+ - Showing total pendapatan for product discount fixed price = (product price - product discount fixed price) x product quantity - voucher
+ - Showing total pendapatan for variant discount fixed price = (variant price - variant discount fixed price) x variant quantity - voucher
+ - Showing total pendapatan for product discount percentage price = (product price - product discount fixed price) x product quantity - voucher
+ - Showing total pendapatan for variant discount percentage price = (variant price - variant discount fixed price) x variant quantity - voucher
 
 Questions
-Current OMS Toped & Shopee latest is 90 days not 60 days
-Refund case ? Manual Set Refund (only for Manual Order)
-Is there any partial refund for TikTok OMS ?
-Why Batal - Bermasalah is Active (Yes) not Inactive (No) ?
+- Current OMS Toped & Shopee latest is 90 days not 60 days ?
+- Refund case ? Manual Set Refund (only for Manual Order)
+- Is there any partial refund for TikTok OMS ?
+- Why Batal - Bermasalah is Active (Yes) not Inactive (No) ?
+- Where is Figma for Tiktok OMS ?
++ Filter Marketplace should include in Tiktok OMS release ?
++ Di order list menunggu pembayaran, apa ada button untuk Batalkan ?
++ Di order list atur pengiriman, apa ada button untuk Ganti Nomor Resi ?
++ Di order list dikirim, apa ada button untuk Batalkan ?
++ Di order list dikirim, kapan saatnya munculkan button Lacak, kapan saatnya munculkan button Cetak Label Pengiriman ?
++ Di order list selesai, kapan saatnya munculkan button Tambah Stok ?
+
+Notes
++ If Tiktok connection is removed then on Filter Toko Online should not show Tiktok on Pilih opsi
++ Kalau koneksi Tiktok diganti dari Tiktok akun A ke Tiktok akun B, seharusnya stok
 
 ---
-SAAS-2024
-When there is active orders Then oms should show that active orders
-When there is inactive orders Then oms should show that inactive orders.
-When seller center order status is changed from active to inactive Then order should be inactive
-When seller center order status is changed from inactive to active Then order should be active
-When seller center order status is changed Then oms order should be changed without refreshing the page ?
-When there is new order with order price Then should have order price (product price only, without discount and shipping price) and total order price (product price only x quantity order)
-When there is new order with order price without discount Then should have order price with discount (without shipping price) and total order price with discount (product price with discount x quantity order)
-Validate order card list
- - 1 product without variant in 1 order
- - 2 product without variant in 1 order
- - 1 product with 1 variant in 1 order
- - 1 product with 2 variant in 1 order
- - 2 product with 2 variant in 1 order
-When there is new order Then order card Tiktok should show Order ID because in Seller Center it shows Order ID
-When there is new order Then Created date time tooltip in order card should sync with seller center
+SAAS-2024 - Reviewed
+- Validate still get new incoming order when unverified and get pop up unverified
+- Validate can't get new incoming order when no marketplace connection to Tiktok
+- Validate incoming order from Tiktok only when marketplace connection to Tiktok only
+- Validate incoming order from Tokopedia - Shopee - Tiktok when marketplace connection to Tokopedia - Shopee - Tiktok
+- Validate incoming order from Tokopedia - Shopee when marketplace connection to Tokopedia - Shopee - Tiktok then remove Tiktok connection
+- Validate Customer Demography shouldn't show increase graphic after there's new order Waiting Payment (Menunggu Pembayaran)
+- Validate Customer Demography should show increase graphic after there's new order Paid (Belum Diproses)
+- Validate Main Dashboard shouldn't show increase graphic after there's new order waiting payment
+- Validate Main Dashboard shouldn't show increase graphic after there's new order paid without Promotion
+- Validate Main Dashboard should show increase graphic after there's new order paid with Promotion Voucher Produk
+- Validate Main Dashboard should show increase graphic after there's new order paid with Promotion Voucher Toko
+- Validate Main Dashboard should show increase graphic after there's new order paid with Promotion Diskon
+- Validate Main Dashboard should show decrease graphic after there's new order cancel with Promotion Voucher Produk
+- Validate Main Dashboard should show decrease graphic after there's new order cancel with Promotion Voucher Toko
+- Validate Main Dashboard should show decrease graphic after there's new order cancel with Promotion Diskon
+- Validate Accounting Journal's Pemasukan from Penjualan should increase after there's new order complete
+- Validate new incoming order with single product no variant after there is order from Tiktok with single product no variant
+- When buyer create new order from Tiktok with multiple product no variant Then seller should see new incoming order with multiple product no variant
+- When buyer create new order from Tiktok with single product multiple variant Then seller should see new incoming order with single product multiple variant
+- When buyer create new order from Tiktok with multiple product multiple variant Then seller should see new incoming order with multiple product multiple variant
+- When buyer create new order from Tiktok with product discount fixed price for product level Then seller should see new incoming order with product discount fixed price for product level
+- When buyer create new order from Tiktok with product discount fixed price for variant level Then seller should see new incoming order with product discount fixed price for variant level
+- When buyer create new order from Tiktok with product discount percentage price for product level Then seller should see new incoming order with product discount percentage price for product level
+- When buyer create new order from Tiktok with product discount percentage price for variant level Then seller should see new incoming order with product discount percentage price for variant level
+- When buyer create new order from Tiktok with with voucher toko fixed price Then seller should see new incoming order with with voucher toko fixed price
+- When buyer create new order from Tiktok with voucher toko percentage price Then seller should see new incoming order with voucher toko percentage price
+- When buyer create new order from Tiktok with voucher product fixed price Then seller should see new incoming order with voucher product fixed price
+- When buyer create new order from Tiktok with voucher product percentage price Then seller should see new incoming order with voucher product percentage price
+- When buyer create new order from Tiktok with status menunggu pembayaran and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status waiting payment (menunggu pembayaran)
+- When buyer create new order from Tiktok with status sudah dibayar and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status paid (belum diproses)
+- When buyer have order from Tiktok with status menunggu dikirim and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status waiting for shipment (belum diproses)
+- When buyer have order from Tiktok with status sedang dikirim and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status shipping (dikirim)
+- When buyer have order from Tiktok with status shipping arrived (dikirim) and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status diterima oleh buyer (waiting confirm to complete)
+- When buyer have order from Tiktok with status selesai and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status completed (selesai)
+- When buyer cancel order from Tiktok and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status cancel (dibatalkan)
+- When seller cancel order from Tiktok and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status cancel (dibatalkan)
+
+-- Less Priority -- according to SAAS-6473
+- When buyer request refund from Tiktok and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status shipping dispute (order bermasalah)
+- When buyer request refund and return from Tiktok and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status shipping dispute (order bermasalah)
+- When buyer request refund on order waiting shipment and seller reject that request refund and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status waiting shipment (menunggu dikirim)
+- When buyer request refund on order in transit (shipping) and seller reject that request refund and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status shipping (dikirim)
+- When seller accept refund from Tiktok and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with cancel (order batal)
+- When buyer not yet send the problematic package to seller and seller accept request refund and return from Tiktok and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status shipping dispute (order bermasalah)
+- When buyer already send the problematic package to seller and seller accept request refund and return from Tiktok and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status shipping dispute (order bermasalah)
+- When seller accept request refund and return from Tiktok and seller accept the problematic package from seller and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status return (order diretur) - tab order batal bermasalah
+- When seller accept request refund and return from Tiktok but seller reject the problematic package from buyer and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status shipping arrived (order diterima pelanggan dan menunggu konfirmasi)
+- When seller reject the problematic package from buyer (seller reject request refund) and there is auto update status from Tiktok and seller do first time connection from Melaka to Tiktok
+    Then seller should see new incoming order with status completed (order selesai)
 
 Questions
-All orders should have order price with voucher (without shipping price) and total order price with voucher (product price with voucher x quantity order). Do we have voucher in Tiktok ?
+- Order status if seller send partial items ?
+- Order status if buyer want partial retur ?
+- Order status if buyer want partial refund ?
+- Order status if buyer want partial retur and refund ?
+- Shopee statusnya unpaid, buyer cancel, status order auto cancel tanpa approval dari seller. Apa Tiktok juga sama atau beda ?
+- Shopee statusnya paid, buyer cancel, status order auto cancel tanpa approval dari seller. Apa Tiktok juga sama atau beda ?
+- Shopee statusnya waiting for shipment, buyer cancel, status order jadi shipping dispute, kemudian perlu approval dari seller.
+    Ketika seller approve, status ordernya jadi cancel. Apa Tiktok juga sama atau beda ?
+- Expired payment di Tiktok itu berapa hari ?
+- Tokopedia dan Shopee ketika buyer terima barang kemudian buyer belum confirm selama 2 atau 3 hari, status akan menjadi auto confirm (order status complete)
+    Apa Tiktok juga sama atau beda ?
+- Validate Customer Demography should show decrease graphic after there's new order Cancel ?
+- Validate Accounting Journal's Pemasukan from Penjualan should decrease after there's new order shipping dispute (order bermasalah) ?
+- Request to Difa and Septian untuk story dan figma terpisah related voucher dan discount ?
+- Tokopedia and Shopee punya voucher marketplace yang bukan dari settingan seller center. Apa Tiktok juga ada ? (mesti dicek)
+- Karena status Tiktok terakhir ketika seller reject refund and return itu shipping dispute, bagaimana seller bisa tetap dapat uang penjualan ?
+- Karena status Tiktok terakhir ketika seller accept refund and return itu shipping dispute, bagaimana buyer bisa tetap dapat uang pengembalian ?
+- Ketika shipping arrived sebagai status terakhir order di kasus retur and refund, kelanjutannya itu bagaimana, karena seharusnya ada otomatis
+    status berubah dari shipping arrived ke complete atau cancel ? Kemudian apa buyer sudah confirm bisa mendapatkan uangnya ?
+- Bagaimana integrasi Tiktok OMS dengan accounting journal ?
+
+Notes
+- Input ke qa sign off, order yang diretur kemudian direject seller, statusnya jadi shipping dispute bukan complete. Jadi tidak masuk ke accounting journal
+- Input ke qa sign off, order yang diretur kemudian diapprove seller, statusnya jadi shipping dispute bukan complete. Jadi tidak masuk ke accounting journal
 
 ---
-SAAS-2025
-When there's order status changes and still in active state Then oms should show order status changes that still in active status with order status changes
-    Active to Active :
-    - Unpaid to Paid
-    - Paid to Waiting for Shipment
-    - Waiting for Shipment to Shipping
-    - Shipping to Order delivered but not confirmed by buyer
-    - Order delivered to Confirmed by buyer
-    ...
-When there's order status changes and still in inactive state Then oms should show order status changes that still in inactive status with order status changes
-    Inactve to Inactive :
-    - ... ?
-When there's order status changes from active to inactive state Then oms should show order status changes from active to inactive state
-    Active to Inactive :
-        Unpaid to Cancel by buyer
-        Paid to Cancel by buyer
-        Paid to Cancel by seller
-        Usual reject by seller
-        Empty stock reject by sellerf
-        Waiting For Shipment to Cancel
-        Shipping Arrived to Cancel
-When there's order status changes from inactive to active state Then oms should show order status changes from inactive to active state.
-When there's order status changes from active/inactive to active/inactive and connection is expired Then should not show on OMS
-When status changes to cancel (inactive) Then resi number should be still exist on Tiktok OMS (now defect on Toped Shopee OMS)
+SAAS-2025 - Reviewed
+- When buyer order status changes from waiting payment to paid and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from waiting payment to paid
+- When buyer order status changes from waiting payment to cancel due to buyer abort payment and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from waiting payment to cancel
+- When buyer order status changes from waiting payment to cancel due to buyer expired payment and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from waiting payment to cancel
+- When buyer order status changes from paid to cancel due to buyer request cancel and seller approve cancellation and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from paid to cancel
+- When buyer order status changes from paid to cancel due to seller not process the order and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from paid to cancel
+- When seller do order cancellation and webhook run from Tiktok to Melaka Then Melaka OMS should show changes of that order from paid to cancel
+- When seller do process of waiting shipment and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from paid to waiting shipment
+- When seller already ship the package to courier and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from waiting shipment to shipping
+- When buyer already accept the package from courier and haven't confirm to complete the order and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping to shipping arrived
+- When buyer already accept the package from courier and already confirm to complete the order and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping arrived to complete
+- When buyer already accept the package from courier and buyer not confirm for certain time so the order status become auto complete
+    and webhook run from Tiktok to Melaka Then Melaka OMS should show changes of that order from shipping arrived to complete
+
+-- Less Priority -- according to SAAS-6473
+- When buyer already accept the package from courier and request refund and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping arrived to shipping dispute (order bermasalah)
+- When buyer already accept the package from courier and request refund and return and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping arrived to shipping dispute (order bermasalah)
+- When buyer request refund on order awaiting collection (waiting shipment) but seller reject refund and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to waiting shipment (menunggu dikirim)
+- When buyer request refund on order in transit (shipping) but seller reject refund and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to shipping (dikirim)
+- When buyer request refund and seller accept refund and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to cancel (order batal)
+- When buyer request refund return but seller reject refund return and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to shipping arrived (order diterima pelanggan dan menunggu konfirmasi)
+- When buyer request refund return and buyer not yet send problematic package to seller and seller accept refund return and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to shipping dispute (order bermasalah)
+- When buyer request refund return and buyer already send problematic package to seller and seller accept refund return and webhook run from Tiktok to Melaka
+     Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to shipping dispute (order bermasalah)
+- When buyer request refund return and seller accept refund return and seller already verify ok the problematic package from buyer and webhook run from Tiktok to Melaka
+      Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to return (order diretur) - tab order batal bermasalah
+- When buyer request refund return and seller accept refund return and seller already verify not ok the problematic package from buyer and webhook run from Tiktok to Melaka
+       Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to shipping arrived (order telah diterima oleh pelanggan dan menunggu konfirmasi)
+- When seller already verify not ok the problematic package (seller reject refund return from buyer) and there is auto update status from Tiktok and webhook run from Tiktok to Melaka
+       Then Melaka OMS should show changes of that order from shipping arrived (order telah diterima oleh pelanggan dan menunggu konfirmasi)
+       to completed (order selesai)
+- When there's order status changes and connection is expired Then OMS should not show changes status of existing order in order list
+- When there's order status changes and connection is removed Then OMS should not show any orders in order list
+- When there is order status changes from Tiktok and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order without refreshing the OMS page
+- When order status changes to cancel Then resi number should be still exist on OMS (now defect on Tokopedia and Shopee OMS)
+- When order status changes to shipping dispute (bermasalah) Then resi number should be still exist on OMS
 
 Questions
-What is inactive to inactive state on Tiktok OMS ?
-Why there is no cancelled incoming order story ?
+- What is inactive to inactive state on Tiktok OMS ?
+- Why there is no cancelled incoming order story ?
+- Buyer cancel, kalau auto approve jadi cancel, status mappingnya itu cancel
+   Tapi kalau yang tidak punya auto approve jadi cancel, status mappingnya di Tiktok itu jadi apa ?
+- Buyer request refund ketika barangnya sedang dikirim ke buyer, kemudian seller approve refund sehingga buyer dapat kembali uangnya
+    Ketika barang akhirnya diterima buyer, apakah akhirnya buyer benar mendapatkan uangnya ?
 
 ---
-SAAS-2026
-When cron run on 11 a.m or p.m Then bulk sync order from seller center is run
-When there is a new order created from marketpalce (means from tokopedia, shopee and tiktok) Then new order data is received
-When there is existing order in melaka from marketplace (means from tokopedia, shopee and tiktok) Then existing order status is updated.
-When bulk sync on expired connection Then should not get sync bulk orders
-When latest order is on 10 a.m. Then automatic bulk on 11 p.m run, latest order on 10 a.m. should not get by TikTok OMS
-When latest order is on 11 a.m. Then automatic bulk on 11 p.m run, latest order on 11 a.m. should get by TikTok OMS
+SAAS-2026 - Reviewed
+- When cron run on 11 a.m. Then bulk sync order from Tiktok seller center to OMS from previous 11 p.m. until 11 a.m.
+- When cron run on 11 p.m. Then bulk sync order from Tiktok seller center to OMS from previous 11 a.m. until 11 p.m.
+- When Melaka have Tiktok expired connection bulk Then cron should not run to do bulk sync order
+- When Melaka have Tiktok removed connection bulk Then cron should not run to do bulk sync order
+- When manual sync order is run Then bulk sync on 11 a.m. should not run (skipped)
+- When manual sync order is run Then bulk sync on 11 p.m. should not run (skipped)
+- When latest order is on 10 a.m. and automatic bulk run on 11 p.m, Then that latest order on 10 a.m. should not get updated to Tiktok OMS
+- When latest order is on 10 p.m. and automatic bulk run on 11 a.m, Then that latest order on 10 p.m. should not get updated to Tiktok OMS
 
 Questions
-What is the correct latest order that can get by OMS, 12 hours or 24 hours ?
-What's the difference between sync bulk order and usual sync order ?
+- What is the correct latest order that can get by OMS, 12 hours or 24 hours ?
+- What's the difference between sync bulk order and usual manual sync order ?
+- When bulk sync order still run then can trigger manual sync order button ?
 
 ---
-SAAS-2027
-When remove connection Then order data is soft delete and oms should not be shown
-When remove connection Then order data is soft delete and check on Main Dashboard
-When remove connection Then order data is soft delete and check on Customer Demographic
-When remove connection Then order data is soft delete and check on Product List
-When remove connection Then order data is soft delete and check on Product Mapping
-When on progress sync order Then still able to remove connection and sync order is stopped
-When remove TikTok connection from Seller Center Then Tiktok become expired and should not show on OMS
-When remove TikTok connection from Seller Center Then Tiktok become expired and check on Main Dashboard
-When remove TikTok connection from Seller Center Then Tiktok become expired and check on Customer Demographic
-When remove TikTok connection from Seller Center Then Tiktok become expired and check on Product List
-When remove TikTok connection from Seller Center Then Tiktok become expired and check on Product Mapping
+SAAS-2027 - Reviewed
+- When seller do Tiktok remove connection from Melaka Then Melaka OMS should not show any orders
+- When seller do Tiktok remove connection from Tiktok Seller
+    Then Melaka Tiktok connection become expired and Melaka OMS should still show orders
+    And Melaka OMS can't get new incoming order from Tiktok Seller Center
+    And Melaka OMS can't get update order status from Tiktok Seller Center
+- When on progress sync order on OMS Then seller still able to do remove connection from Melaka to Tiktok
+- Ketika OMS connect ke Tiktok A, kemudian seller melakukan removal Tiktok A untuk diganti koneksi ke Tiktok B
+   Seharusnya tidak ada order yang tampil dari Tiktok A, untuk kemudian OMS hanya menampilkan new incoming order dari Tiktok B
 
-Questions
-Those 2 scenarios are same, what's the difference ?
+Question
+- What happens when deleting Tiktok connection but delete different Tiktok account ?
 
 ---
-SAAS-2030
-When click atur pengiriman and seller center is logging in Then redirected to seller center for new order
-When click atur pengiriman and seller center is logging in Then redirected to seller center for existing order (active or inactive) ?
-When click atur pengiriman and seller center is logging out Then open Tiktok seller center login page
-When on mobile view Then check view of action to order
+SAAS-2030 - Reviewed
+- Seller shouldn't see seller center button on order list when order status is paid (belum diproses in melaka)
+- Seller shouldn't see seller center button on order list when order status is waiting shipment (belum diproses in melaka)
+- Seller shouldn't see seller center button on order list when order status is shipping (dikirim in melaka)
+- Seller shouldn't see seller center button on order list when order status is shipping arrived (dikirim in melaka)
+- Seller shouldn't see seller center button on order list when order status is complete (selesai in melaka)
+- Seller shouldn't see seller center button on order list when order status is cancel (batal in melaka)
+- Seller shouldn't see seller center button on order list when order status is shipping dispute (bermasalah in melaka)
+- When seller have order list with status shipping dispute and click seller center button
+    Then seller redirected to Tiktok seller center
+- When seller have connection to Tokopedia and Tiktok and seller get order from Tokopedia with status shipping dispute
+    Then seller should able to see and click that seller center button of order from Tokopedia
+- When seller have connection to Shopee and Tiktok and seller get order from Tokopedia with status shipping dispute
+    Then seller should able to see and click that seller center button of order from Shopee
 
 Questions
-How to handle when Tiktok seller center is login on different credential, will Melaka disable buttons and give warning info ?
-If there's complain in order, how to handle this
-Where is the entry points for this click atur pengiriman ? Order Baru? Semua? Dikirim? Selesai? Batal?
+- Acceptance criteria needs to be changed, since not cover scenarios from paid until complete ?
+- For click action to an order, is there entry point on all tabs (Order Baru, Semua, Dikirim, Selesai) ?
+- Scenario click action to an order, if seller center is log out ?
+- If there’s complain order case from seller center, is this click action to an order also have functionality to handle that ?
+- What happens when access seller center but different Tiktok account ?
 
 ---
-SAAS-2031
-When click filter button Then filter pop up is shown
-When open dropdown list Then there is tiktok option dropdown list
-When select Status, Jasa Pengiriman and Toko Online Then the fields option is multiple checkbox
-When select Status Cetak and Note Then the fields option is single selection
-When on semua tab Then all fields of filter should be default as empty or null.
-When on order baru tab Then should show default status on order baru and date field is for order order baru
-When on dikirim tab Then should show default status on dikirim and date field is for order dikirim
-When on selesai tab Then should show default status on selesai and date field is for order selesai
-When on batal tab Then should show default status on batal and date field is for order batal
-When click terapkan Then pop up filter button is close and back to oms page with applied filter on oms
-When expired connection and do filter Then filter toko Tiktok should not be shown and should show oms empty result
-When removed connection and do filter Then filter toko Tiktok should not be shown and should show oms empty result
-When select filter's Jasa Pengiriman Then compare to list of Jasa Pengiriman on Seller Center vs Melaka
-When select filter's Jasa Pengiriman JNE Express Then
-When select filter's Status and there is data click Terapkan Then show result of related filter's Status
-When select filter's Jasa Pengiriman and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman
-When select filter's Jasa Pengiriman JNE Express and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman JNE Express
-When select filter's Jasa Pengiriman J&T Express and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman J&T Express
-When select filter's Jasa Pengiriman Sicepat and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman Sicepat
-When select filter's Jasa Pengiriman Ninja Van and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman Ninja Van
-When select filter's Jasa Pengiriman JNE Express, J&T Express, Sicepat and Ninja Van and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman JNE Express, J&T Express, Sicepat and Ninja Van
-When select filter's Status Cetak and there is data and click Terapkan Then show result of related filter's Status Cetak
-When select filter's Toko Online and there is data and click Terapkan Then show result of related filter's Toko Online
-When select filter's Catatan Pembeli and there is data and click Terapkan Then show result of related filter's Catatan Pembeli
-When select filter's Order Dibuat and there is data and click Terapkan Then show result of related filter's Order Dibuat
-When select filter's Order Tiba and there is data and click Terapkan Then show result of related filter's Order Tiba
-When select filter's Order Dikirim and there is data and click Terapkan Then show result of related filter's Order Dikrim
-When select filter's Order Bermasalah and there is data and click Terapkan Then show result of related filter's Order Bermasalah
-When select filter's Status and no data click Terapkan Then show empty result
-When select filter's Jasa Pengiriman and no data and click Terapkan Then show empty result
-When select filter's Status Cetak and no data and click Terapkan Then show empty result
-When select filter's Toko Online and no data and click Terapkan Then show empty result
-When select filter's Catatan Pembeli and no data and click Terapkan Then show empty result
-When select filter's Order Dibuat and no data and click Terapkan Then show empty result
-When select filter's Order Tiba and no data and click Terapkan Then show empty result
-When select filter's Order Dikirim and no data and click Terapkan Then show empty result
-When select filter's Order Bermasalah and no data and click Terapkan Then show empty result
-When on mobile view Then check view of filter order
+SAAS-2031 - Story Dropped - No Need Review
+- When click filter button Then filter pop up is shown
+- When open dropdown list Then there is tiktok option dropdown list
+- When select Status, Jasa Pengiriman and Toko Online Then the fields option is multiple checkbox
+- When select Status Cetak and Note Then the fields option is single selection
+- When on semua tab Then all fields of filter should be default as empty or null.
+- When on order baru tab Then should show default status on order baru and date field is for order order baru
+- When on dikirim tab Then should show default status on dikirim and date field is for order dikirim
+- When on selesai tab Then should show default status on selesai and date field is for order selesai
+- When on batal tab Then should show default status on batal and date field is for order batal
+- When click terapkan Then pop up filter button is close and back to oms page with applied filter on oms
+- When expired connection and do filter Then filter toko Tiktok should not be shown and should show oms empty result
+- When removed connection and do filter Then filter toko Tiktok should not be shown and should show oms empty result
+- When select filter's Jasa Pengiriman Then compare to list of Jasa Pengiriman on Seller Center vs Melaka
+- When select filter's Jasa Pengiriman JNE Express Then
+- When select filter's Status and there is data click Terapkan Then show result of related filter's Status
+- When select filter's Jasa Pengiriman and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman
+- When select filter's Jasa Pengiriman JNE Express and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman JNE Express
+- When select filter's Jasa Pengiriman J&T Express and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman J&T Express
+- When select filter's Jasa Pengiriman Sicepat and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman Sicepat
+- When select filter's Jasa Pengiriman Ninja Van and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman Ninja Van
+- When select filter's Jasa Pengiriman JNE Express, J&T Express, Sicepat and Ninja Van and there is data and click Terapkan Then show result of related filter's Jasa Pengiriman JNE Express, J&T Express, Sicepat and Ninja Van
+- When select filter's Status Cetak and there is data and click Terapkan Then show result of related filter's Status Cetak
+- When select filter's Toko Online and there is data and click Terapkan Then show result of related filter's Toko Online
+- When select filter's Catatan Pembeli and there is data and click Terapkan Then show result of related filter's Catatan Pembeli
+- When select filter's Order Dibuat and there is data and click Terapkan Then show result of related filter's Order Dibuat
+- When select filter's Order Tiba and there is data and click Terapkan Then show result of related filter's Order Tiba
+- When select filter's Order Dikirim and there is data and click Terapkan Then show result of related filter's Order Dikrim
+- When select filter's Order Bermasalah and there is data and click Terapkan Then show result of related filter's Order Bermasalah
+- When select filter's Status and no data click Terapkan Then show empty result
+- When select filter's Jasa Pengiriman and no data and click Terapkan Then show empty result
+- When select filter's Status Cetak and no data and click Terapkan Then show empty result
+- When select filter's Toko Online and no data and click Terapkan Then show empty result
+- When select filter's Catatan Pembeli and no data and click Terapkan Then show empty result
+- When select filter's Order Dibuat and no data and click Terapkan Then show empty result
+- When select filter's Order Tiba and no data and click Terapkan Then show empty result
+- When select filter's Order Dikirim and no data and click Terapkan Then show empty result
+- When select filter's Order Bermasalah and no data and click Terapkan Then show empty result
+- When on mobile view Then check view of filter order
 
 Questions
-Is this filter order will be started implemented on Tiktok OMS ? Will it be on Release 1, Release 2, etc ?
-If Status is auto complete, why still need drop down and multiple select functionality ?
-Why the placement UI filter between Stage: Order Baru and Stage: Dikirim is not consistent ?
-What's the purpose of Status Cetak of Tidak (Tidak Tercetak), isn't Dikirim stage means it should be printed (Tercetak) ? Better naming of stage is Proses Pengiriman not Dikirim
-Combination of Tanggal Order's Order Dibuat, Order Tiba and Order Dikirim is too much and too complex (for example Stage: Selesai)
-Why there is only Order Bermasalah (Batal), there is no Order Dibatalkan (Batal) ? https://hypefast-it.atlassian.net/wiki/spaces/TECHPRODUC/pages/77037778/Technical+Research+-+Omnichannel+Order+Management+System#Status-Mapping
-When expired connection and do filter Then filter toko Tiktok should not be shown and should show oms empty result
-Validation of Today vs Filter Date ?
-Validation of Filter Date Order Dikirim > Order Order Dibuat ?
-What is the filter for tab of Semua ?
-Is it sure the mapping of these tabs ? Order Baru, Dikirim, Selesai, Batal
+- Is this filter order will be started implemented on Tiktok OMS ? Will it be on Release 1, Release 2, etc ?
+- If Status is auto complete, why still need drop down and multiple select functionality ?
+- Why the placement UI filter between Stage: Order Baru and Stage: Dikirim is not consistent ?
+- What's the purpose of Status Cetak of Tidak (Tidak Tercetak), isn't Dikirim stage means it should be printed (Tercetak) ? Better naming of stage is Proses Pengiriman not Dikirim
+- Combination of Tanggal Order's Order Dibuat, Order Tiba and Order Dikirim is too much and too complex (for example Stage: Selesai)
+- Why there is only Order Bermasalah (Batal), there is no Order Dibatalkan (Batal) ? https://hypefast-it.atlassian.net/wiki/spaces/TECHPRODUC/pages/77037778/Technical+Research+-+Omnichannel+Order+Management+System#Status-Mapping
+- When expired connection and do filter Then filter toko Tiktok should not be shown and should show oms empty result
+- Validation of Today vs Filter Date ?
+- Validation of Filter Date Order Dikirim > Order Order Dibuat ?
+- What is the filter for tab of Semua ?
+- Is it sure the mapping of these tabs ? Order Baru, Dikirim, Selesai, Batal
 
 ---
-SAAS-2032
-When typing minimum 3 characters at order id Then search result automatically shown.
-When less than 3 characters then should show warning notification
-When select Order ID / Invoice / Nomor Resi and input valid query with exact id of order / invoice / no resi then should show result
-When select Order ID / Invoice / Nomor Resi and input valid query with similar id of order / invoice / no resi then should show result
-When select Order ID / Invoice / Nomor Resi and input invalid query then should show empty result
-When clear the query then should show all results
-When removed connection and search query Then should show empty results
-When expired connection and search query Then should show empty results
-When on mobile view Then check view of search order
+SAAS-2032 - Reviewed
+- Validate there is no order results when search valid order number when connection removed
+- Validate there is no order results when search valid awb number when connection removed
+- Validate show order results when search valid order number when expired connection
+- Validate show order results when search valid awb number when expired connection
+- Validate show all orders when user do reset (clear query) search field
+- Validate show warning message of Masukkan minimal 3 karakter untuk mencari when user search less than 3 characters
+- When user have order status waiting payment and search valid order number
+    Then user see that order on semua tab and menunggu pembayaran tab
+- When user have order status paid and search valid order number
+    Then user see that order on semua tab and belum diproses tab
+- When user have order status awaiting shipment and search valid order number
+    Then user see that order on semua tab and atur pengiriman tab
+- When user have order status shipping and search valid order number
+    Then user see that order on semua tab and dikirim tab
+- When user have order status shipping arived and search order number
+    Then user see that order on semua tab and dikirim tab
+- When user have order status complete and search valid order number
+    Then user see that order on semua tab and selesai tab
+- When user have order status cancel and search valid order number
+    Then user see that order on semua tab and dibatalkan tab
+- When user have order status shipping dispute and search valid order number
+    Then user see that order on semua tab and bermasalah tab
+- When user have order status waiting payment and search valid order number
+    Then user see that order on semua tab and menunggu pembayaran tab
+- When user have order status paid and search valid awb number
+    Then user see that order on semua tab and belum diproses tab
+- When user have order status awaiting shipment and search valid awb number
+    Then user see that order on semua tab and atur pengiriman tab
+- When user have order status shipping and search valid awb number
+    Then user see that order on semua tab and dikirim tab
+- When user have order status shipping arived and search valid awb number
+    Then user see that order on semua tab and dikirim tab
+- When user have order status complete and search valid awb number
+    Then user see that order on semua tab and selesai tab
+- When user have order status cancel and search valid awb number
+    Then user see that order on semua tab and dibatalkan tab
+- When user have order status shipping dispute and search valid awb number
+    Then user see that order on semua tab and bermasalah tab
+- Validate automatically show no orders result on all tabs when user type invalid order number
+- Validate automatically show no orders result on all tabs when user type invalid awb number
 
 Questions
-Validation of testing this story in Tokopedia and Shopee, ask Adi
+- Search order, AC of removing connection ?
+- Search order, AC of expired connection ?
 
 ---
-SAAS-2034
-When melaka get response endpoint shipping success from seller center Then oms should show latest status.
+SAAS-2034 - Reviewed
+- Validate order changes from paid to waiting shipment status after user success submit shipping from drop off option
+- Validate order changes paid to waiting shipment status after user success submit shipping from pick up option
+- Validate on order list, there is Pickup info if success submit shipping plan before is from Pickup option
+- Validate on order list, there is Dropoff info if success submit shipping plan before is from Dropoff option
+- When Tiktok connection expired and user submit shipping
+    Then user should unable to get success submit shipping and order status unable to change from paid to waiting shipment
+    (When Seller is on pop up Atur Pengiriman page
+    And Seller open Tiktok Seller Center then do removal connection from Tiktok to Melaka
+    After 30 minutes, then Melaka automatically become expired connection to Tiktok Seller Center)
+- After success submit shipping via option drop off Then user redirected to order card with these elements to be validated
+  - Order status is change to Dikirim
+  - Jasa Pengiriman title, Jasa Pengiriman value (should be match with option of drop off option before)
+  - No Resi dropoff value (should be match with no resi on Tiktok Seller Center)
+  - Dropoff label (should be match with option Dropoff option on popup before)
+- After success submit shipping via option pickup Then user redirected to order card with these elements to be validated
+  - Order status is change to Dikirim
+  - Jasa Pengiriman title, Jasa Pengiriman value (should be match with option of pick up option before)
+  - No Resi pickup value (should be match with no resi on Tiktok Seller Center)
+  - Pickup label (should be match with option Pickup option on popup before)
 
 Questions
-Where is the more detailed story for shipping? In this story also?
-When TikTok has responded the api request for shipping submission with failed 4XX Then should show related warning of 4XX
-When TikTok has responded the api request for shipping submission with failed 5XX Then should show related warning of 5XX
+- Need add AC for submit shipping when Tiktok connection expired ?
+- Need add Figma for submit shipping when Tiktok connection expired ?
+- Is there any scenario if submit shipping plan due to problem from Melaka ?
+- Is there any scenario if submit shipping plan due to problem from Tiktok seller center ?
 
 --
-SAAS-2035
+SAAS-2035 - Story Dropped - No Need Review
 When click bulk print of several orders Then open new tab with consist of selected orders that were selected.
 When select several orders for bulk print Then show how many orders are selected, no need to show how many numbers of Cetak Label Pengiriman
 When select several orders for bulk print that can not be handled by Melaka Then show warning notification
@@ -219,90 +526,187 @@ When already generate print shipping label from tiktok Then melaka can detect it
 Why there is no dedicated bulk print button ?
 
 ---
-SAAS-2037 (dropped) same as SAAS-4118 and SAAS-4131
-When OMS shown Then floating button bulk pick up is hidden
-When user select only 1 card order Then floating button bulk pick up is hidden
-When user select more than 1 card order then floating button bulk pick up is shown
-When user select pilih semua order then floating button bulk pick up is shown
-When floating button bulk pick up is shown Then several buttons are shown :
-    Order Dipilih : xx number
-    Batalkan : (xx number) ?
-    Atur Pengiriman Dropoff : (xx number) ?
-    Atur Pengiriman Pickup : (xx number) ?
-When pop up bulk pick-up is shown Then should show :
-    Marketplace Icon
-    Marketplace Name
-    Lihat XX order terkait
-    Order Dipilih (show xx number)
-    Batalkan (should not show xx number)
-    Atur Pengiriman Dropoff (should not show xx number)
-    Atur Pengiriman Pickup (should not show xx number)
-    Kembali button is enabled
-    Konfirmasi button is disabled
-    Warning info (if any)
-When pop up bulk pick-up is shown and click Atur Pengiriman Pickup Then should show Atur Pengiriman Pickup page
-When select tanggal pickup Then default state is today
-When select waktu pickup Then default state is H+1 until H+4
-When select Kembali Then back to bulk pick up pop up
-When all tanggal and waktu pick up are filled Then konfirmasi button is enabled
-When atur pengiriman pickup page shown Then all alamat toko for each marketplaces are shown
-When atur pengiriman pickup page shown Then per each card is per shipping + type of shipment level
-When per each card of Lihat XX order terkait is shown Then there are :
-    Order ID
-        order id (number)
-        marketplace icon
-        marketplace name
-    Nama Produk
-        1st product name
-        2nd product name
-    Varian
-        1st variant from 1st product name
-        2nd variant from 1st product name
-        1st variant from 2nd product name
-        2nd variant from 2nd product name
-When bulk pick up success Then show success notif on oms page
-When bulk pick up failed Then show failed notif on oms page.
-When user check several orders and do batalkan Then user see several orders are unchecked
-When removed connection Then unable to bulk pickup
-When expired connection Then unable to bulk pickup
-When success bulk pickup Then check on related tab oms, should be moved
-When success bulk pickup Then check on related marketplace
-When success bulk pickup Then check on related main dashboard
-When success bulk pickup Then check on related customer demography
-When failed bulk pickup Then check on related marketplace
-When failed bulk pickup Then check on related main dashboard
-When failed bulk pickup Then check on related customer demography
-When on mobile view Then check view of bulk orders
-When success partial bulk pickup Then check notif success partial success bulk pickup
+SAAS-4118 - Reviewed
+- When user see order page Then default floating button bulk action with view of Dropoff, Pickup is not shown
+- When user select only 1 order card Then floating button bulk action with view of Dropoff, Pickup is not shown
+- When user select more than 1 order card then floating button bulk action with view of Dropoff, Pickup is not shown
+- When user on status Unpaid And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Unpaid And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Paid And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is shown
+- When user on status Paid And user select more than 1 order card Then floating bulk with view of Dropoff, Pickup is shown
+- When user on status Waiting Shipment And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Waiting Shipment And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping Arrived And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping Arrived And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Complete And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Complete And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Cancel And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Cancel And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping Dispute And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping Dispute And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Return And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Return And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user select 2 checkbox order cards (order A and order B) of paid status from Tiktok
+    And order A and B eligible for pickup
+    Then user see floating bulk shipping of Order Dipilih: 2
+    And user see Atur Pengiriman Pickup (2)
+    When user click Atur Pengiriman Pickup (2)
+    Then user see order A on pop up of Atur Pengiriman Pickup
+    And user see order B on pop up of Atur Pengiriman Pickup
+- When user select 3 checkbox order cards (order A Tiktok, order B Shopee, order C Toped) of paid status
+    And order A, B and C eligible for pickup
+    Then user see floating bulk shipping of Order Dipilih: 3
+    And user see Atur Pengiriman Pickup (3)
+    When user click Atur Pengiriman Pickup 3)
+    Then user see order A on pop up of Atur Pengiriman Pickup
+    And user see order B on pop up of Atur Pengiriman Pickup
+    And user see order C on pop up of Atur Pengiriman Pickup
+- When user select 3 checkbox order cards (order A, order B and order C) of paid status from Tiktok
+    And order A and B eligible for pickup
+    And order C not eligible for pickup
+    Then user see floating bulk action of Order Dipilih: 3
+    And user see Atur Pengiriman Pickup (2)
+    When user click Atur Pengiriman Pickup (2)
+    Then user see order A on pop up of Atur Pengiriman Pickup
+    And user see order B on pop up of Atur Pengiriman Pickup
+    And user don't see order C on pop up of Atur Pengiriman Pickup
+- When user select orders for bulk pick up from Tiktok only
+    Then Atur Pengiriman Pickup only show orders from Tiktok
+    And alamat toko only show from Tiktok only
+- When user select orders for bulk pick up from Tiktok and Shopee
+    Then Atur Pengiriman Pickup show orders from Tiktok and Shopee
+    And alamat toko show from Tiktok and Shopee
+- When user select orders for bulk pick up from Tiktok and Tokopedia
+    Then Atur Pengiriman Pickup show orders from Tiktok and Tokopedia
+    And alamat toko show from Tiktok and Tokopedia
+    And show notif bar of Maksimal 24 jam sejak Request Pickup...Hubungi Tokopedia Care
+    When user click link of Hubungi Tokopedia Care
+    Then user open new tab of https://www.tokopedia.com/help/article/driver-belum-melakukan-pickup
+- When user select orders for bulk drop off from Tiktok, Shopee and Tokopedia
+    Then Atur Pengiriman Pickup show orders from Tiktok, Shopee and Tokopedia
+    And alamat toko show from Tiktok, Shopee and Tokopedia
+    And show notif bar of Maksimal 24 jam sejak Request Pickup...Hubungi Tokopedia Care
+    When user click link of Hubungi Tokopedia Care
+    Then user open new tab of https://www.tokopedia.com/help/article/driver-belum-melakukan-pickup
+- Validate closing pop up Atur Pengiriman Pickup and back to order list page after clicking X (close) button
+- Validate closing pop up Atur Pengiriman Pickup and back to order list page after clicking Kembali button
+- Each marketplace has dropdown Lihat {number] order terkait with default state is collapsed
+- Dropdown Lihat {number] order terkait is expanded And show details of bulk pickup Order ID, Nama Produk and Varian When user click it
+- If there is single product no variant for that order bulk pickup Tiktok
+    Then Atur Pengiriman pickup should show that single product name on first line of Nama Produk column
+    And Atur Pengiriman pickup should show that single product name on first line of Varian column ?
+- If there is product A and product B with no variant for that order pickup Tiktok
+    Then Atur Pengiriman pickup should show that product A name on first line of Nama Produk column
+    And Atur Pengiriman pickup should show that product B name on second line of Nama Produk column
+    And Atur Pengiriman pickup should show that product A name on first line of Varian column ?
+    And Atur Pengiriman pickup should show that product B name on second line of Varian column ?
+- If there is single product with single variant for that order bulk pickup Tiktok
+    Then Atur Pengiriman pickup should show that single product name on first line of Nama Produk column
+    And Atur Pengiriman pickup should show that single variant name on first line of Varian column
+- If there is single product with variant A and variant B for that order bulk pickup Tiktok
+    Then Atur Pengiriman pickup should show that single product name on first line of Nama Produk column
+    And Atur Pengiriman pickup should show that variant A name on first line of Varian column
+    Then Atur Pengiriman pickup should show that single product name on second line of Nama Produk column
+    And Atur Pengiriman pickup should show that variant B name on second line of Varian column
+- When Tiktok order A & order B use JnT only for pickup Then Atur Pengiriman Pickup should show courier from JnT only
+- When Tiktok order A use JnT & order B use JnE for pickup
+    Then Atur Pengiriman Pickup should show courier from JnT & JnE
+- When Tiktok order A use JnT & Shopee order B use JnT & Tokopedia order C use JnE for pickup
+    Then Atur Pengiriman Pickup should show courier from JnT for Tiktok
+    And Atur Pengiriman Pickup should show courier from JnT for Shopee
+    And Atur Pengiriman Pickup should show courier from JnE for Tokopedia
+- When select date pickup Then default date is today
+- User should unable to select date pickup yesterday
+- User should able to select date pickup tomorrow
+- User should see 29 February if current year is kabisat
+- Format of date should be Indonesian (example 2 Mar 2023)
+- Format of time should be Indonesian (example 15.00 - 18.00)
+- User should able to select time to nearest next hour (example, currently is 13.45, then user should able to choose 14.00)
+    - User should able to select tanggal pickup & waktu per each marketplace and courier separately
+- When user see date pick up Then date pick up on Melaka should match with date pick up on Seller Center
+- When user see time pick up Then time pick up on Melaka should match with time pick up on Seller Center
 
 Questions
-This story is for bulk pick up, where is the story for bulk drop off ?
-Where is the Figma for bulk pick up for Tokopedia, Shopee and Tiktok (currently there is only for Tokopedia and Shopee) ?
-Is there any Minimum and maximum availability of Tanggal and Waktu pick up for TikTok ?
-In floating button pick up, why need these number values ?
-    Batalkan (3)
-    Atur Pengiriman Dropoff (2)
-    Atur Pengiriman Pickup (2)
-    Need to update Figma to refine this UI UX ?
-Where is the design Figma for failed bulk pick up ?
-Explore in TikTok, which courier shipping can be set for pick up ?
-If there is 2 orders for drop off and pick up, how to handle the scenario ?
+- Tiktok apa juga ada notif bar of Maksimal 24 jam sejak Request Pickup seperti Tokopedia ?
+- Pilihan Tanggal dan Pickup didapatkan dari API ? API Melaka atau langsung API Marketplace atau API Kurir ?
+- Maximum date time yang dapat dipilih (berapa hari, berapa jam) ? Dari API juga ?
+- Range waktunya itu apa 3 jam sesuai dengan yang di Figma ? Dari API juga ?
+- If on certain date is holiday, bulk pickup should continue do success process ?
+- Maximum orders for bulk pickup ?
+- Tiktok OMS, ketika cuma pilih 1 order card, tetap tampil atau seharusnya tidak tampil, bulk floating shipping ?
+- Untuk Tiktok, status order waiting shipment aja juga bisa memunculkan bulk shipping ? Selain status paid
 
----
-SAAS-2039
-When user click Cetak Label Pengiriman button Then show new tab of attached TikTok printed awb.
-When user click Cetak Label Pengiriman and new tab of printing is success rendered Then should increment the total printed number
-When user click Cetak Label Pengiriman and new tab of printing is not rendered because internet problem Then should not increment the total printed number
-When success print cetak label Then compare to print cetak label from marketplace
-When removed connection Then unable to print tiktok order shipping
-When expired connection Then unable to print tiktok order shipping
-When on mobile view Then check view of new tab of printing shipping label
+Notes
+- To do, create combination of orders from Toped, Shopee and Tiktok for set up bulk pick up which are eligible and non eligible
+
+SAAS-4131 - Reviewed
+- When there are 2 Tiktok orders still on paid status and expect success for Atur Pengiriman pickup And user click Konfirmasi button
+    Then user redirected back to order list page
+    And user see notif bar of Pengaturan pickup 2 dari 2 order berhasil, order telah masuk ke menu Dikirim!
+    And user validate those 2 orders status changes to be shipping on Melaka
+    And user validate those 2 orders status also changes to be shipping on Tiktok Seller Center
+- When there are 2 Tiktok orders (order A on paid status & B actually already awaiting shipment status) and expect partial success for Atur Pengiriman pickup
+    And user click Konfirmasi button
+    Then user redirected back to order list page
+    And user see notif bar of Pengaturan pickup 1 dari 2 order berhasil, order telah masuk ke menu Dikirim!
+    And OMS should autosync order status for order B
+    And user validate order A status changes to be shipping on Melaka
+    And user validate order A also changes to be shipping on Tiktok Seller Center
+    And user validate order B status already change to awaiting shipment on Melaka
+    And user validate order B status is awaiting shipment on Tiktok Seller Center
+- When there are 2 Tiktok orders (order A & B actually already awaiting shipment status) and expect failed for Atur Pengiriman pickup
+    And user click Konfirmasi button
+    Then user redirected back to order list page
+    And user see fail notif bar of Pengaturan pickup 0 dari 2 order gagal
+    And OMS should autosync order status for order A & B
+    And user validate order A status already change to awaiting shipment on Melaka
+    And user validate order A status is awaiting shipment on Tiktok Seller Center
+    And user validate order B status already change to awaiting shipment on Melaka
+    And user validate order B status is awaiting shipment on Tiktok Seller Center
+- When there are 2 orders from Shopee (order B) and Tiktok (order C) with real order status is paid
+    And expect success for Atur Pengiriman pickup
+    And user click Konfirmasi button
+    Then user redirected back to order list page
+    And user see notif bar of Pengaturan pickup 2 dari 2 order berhasil, order telah masuk ke menu Dikirim!
+    And user validate order B status already change to shipping on Melaka
+    And user validate order B status is shipping on Shopee Seller Center
+    And user validate order C status already change to shipping on Melaka
+    And user validate order C status is shipping on Tiktok Seller Center
+- When there are 1 Tiktok order still on paid status and expect success for Atur Pengiriman pickup
+    And user set waktu pengiriman 15.00 - 18.00
+    And user let the pop up page of Atur Pengiriman Pickup opened until 18.01
+    And user click Konfirmasi button at 18.01
+    Then user redirected back to order list page
+    And user see fail notif bar of bulk pickup shipping
 
 Questions
-Where's Figma for TikTok user journey shipping label ?
+- Perlu fail notif ketika semua bulk order pickup gagal ?
 
 ---
-SAAS-2040
+SAAS-2039 - Reviewed
+- When user click Cetak Label Pengiriman button Then show new tab of attached TikTok printed awb
+- When user click Cetak Label Pengiriman and new tab of printing is success rendered Then should increment the total printed number
+- When user click Cetak Label Pengiriman and new tab of printing is failed Then should not increment the total printed number
+- When success print cetak label Then compare to print cetak label from marketplace
+- When success print cetak label Then compare order no on print label with order card's order no
+- When success print cetak label Then compare awb on print label with order card's awb
+- When success print cetak label Then compare address on print label with order card's address
+- When expired connection Then should able to print cetak label
+- When order status waiting shipment Then user should able to click cetak label pengiriman
+- When order status non-waiting shipment Then user should unable to see cetak label pengiriman
+- When buyer order 1 product only Then print label show 1 product of : nama produk, sku (if any), variasi and quantity
+- When buyer order 2 product Then print label show 2 product of : nama produk, sku (if any), variasi and quantity
+- When buyer order 1 product 2 variants Then print label show 2 variant of : nama produk, sku (if any), variasi and quantity
+- When buyer order 2 product 2 variants
+    Then print label show 2 variant of : nama produk, sku (if any), variasi and quantity from product 1
+    And print label show 2 variant of : nama produk, sku (if any), variasi and quantity from product 2
+Questions
+- Where's Figma for TikTok user journey shipping label ?
+
+---
+SAAS-2040 - Story Dropped - No Need Review
 When user open page of order detail and there's order from Tiktok that's not variant Then user see Tiktok icon on that Tiktok order detail with no variant
 When user open page of order detail and there's order from Tiktok that's variant Then user see Tiktok icon on that Tiktok order detail with variant
 When user open page of order detail and there's bulk order from Tiktok that's not variant Then user see Tiktok icon on that Tiktok bulk order with no variant
@@ -319,270 +723,678 @@ What is the text for Tiktok, is it Tiktok or TikTok Shop ?
 Order card should show Store Name beneath the Marketplace Icon
 
 ---
-SAAS-4006
-When there's no buyer note from marketplace Then on order should hide that buyer note
-When there's a buyer note from marketplace of |Product| with |Variant| Then on order should show that buyer note |Product| with |Variant|
-    | Product |  | Variant     |
-    | Single  |  | Non Variant |
-    | Non Single | Variant     |
-When there's a buyer note with non alpha number (special character) from marketplace Then on order should show that special character buyer note
-When on mobile view Then check view of tiktok icon buyer notes
-Check the format in Melaka, is it good or not ? When already input a good format in TikTok
-Ask if there's TikTOk with variation : 1 product without variant, 1 product with 2 variants and 1 product with 1 variant
+SAAS-4006 - Reviewed
+- When user click Detail Pesanan button on order list Then user see Detail Pesanan pop up with there is Detail Pesanan title
+- When there is order from Tiktok store A Then user see : Icon of Tiktok - Tiktok marketplace title - Tiktok store A title
+- Validate there is Nomor Order that match with Nomor Order in Tiktok Seller Center
+- Validate there is Jasa Kirim's courier information that match with courier information in Tiktok Seller Center when order status is already paid (tab belum diproses)
+- Validate there is Jasa Kirim's courier information and AWB number that match with courier information and AWB number in Tiktok Seller Center when order status is awaiting shipment (tab atur pengiriman)
+- Validate there is copy button of AWB number so user can click that button to copy the AWB number information
+- When order status in seller center is waiting payment buyer Then Order Detail's status is Menunggu Pembayaran
+- When order status in seller center is paid Then Order Detail's status is Sudah Dibayar
+- When order status in seller center is waiting for shipment Then Order Detail's status is Menunggu Dikirim
+- When order status in seller center is shipping Then Order Detail's status is Dikirim
+- When order status in seller center is shipping arrived Then Order Detail's status is Order telah diterima oleh pelanggan dan menunggu konfirmasi
+- When order status in seller center is completed Then Order Detail's status is Order Selesai
+- When order status in seller center is cancelled Then Order Detail's status is Batal
+- When order status in seller center is shipping dispute Then Order Detail's status is Order Bermasalah
+- When order status in seller center is return Then Order Detail's status is Order Diretur
+- Validate there is buyer's name that match with buyer name in Tiktok Seller Center on Order Detail's Penerima
+- When there's no buyer note Then on order detail should hide that buyer note
+- When there's buyer note Then on order detail should show that buyer note that match with buyer note in Tiktok Seller Center
+- If there is order with single product with x quantity, validate order detail show product price for single product and multiple by x quantity
+- If there is order with multiple product with x quantity, validate order detail show product price for multiple product multiple by x quantity
+- If there is order with single product multi variant with x quantity, validate order detail show product price for single product multi variant multiple by x quantity
+- If there is order with multi product multi variant with x quantity, validate order detail show product price for multi product multi variant multiple by x quantity
+- Validate product price to show is product price only when there is order that doesn't have discount product
+- Validate calculation of product price = product price - discount product and show harga coret when there is order that have discount product
+- Validate showing biaya ongkos kirim that match with delivery cost in Tiktok Seller center when order have biaya ongkos kirim
+- Validate showing gratis ongkos kirim when order have gratis biaya ongkos kirim
+- If there is order with tax then order detail show Biaya Lain on Potongan Penjualan
+- If there is order with small_order_fee then order detail show Biaya Lain on Potongan Penjualan
+- If there is order with shipping_fee_seller_discount then order detail show Biaya Lain on Potongan Penjualan
+- When order use voucher from seller then order detail show Voucher value with its voucher code on Order Detail
+- When order use voucher that is provided by Tiktok marketplace then order detail show Tiktok Voucher value on Order Detail
+- Calculation of Harga Dibayarkan = (Harga Produk x Quantity) + Biaya Ongkos Kirim + Potongan Penjualan (Biaya Lain) - Voucher
+- Calculation of Total Pendapatan = (Harga Produk x Quantity) - Voucher
+- When order on cancel status Then order detail should only show : Harga Produk after discount, Ongkos Kirim, Harga Dibayarkan and Total Pendapatan
+- When order on bermasalah status Then order detail should only show : Harga Produk after discount, Ongkos Kirim, Harga Dibayarkan and Total Pendapatan
+- When user click X (close) button Then pop up order detail closed and user see order list page again
+- When user click Tutup button Then pop up order detail closed and user see order list page again
+- When user click Lihat Di Seller Center Then user redirected to Tiktok Seller Center page
 
 Questions
-Do we need scenario or Figma for variant and non variant combination cases ?
-Need to add test case for unverified user
-If empty notes, why not use - (strip) instead of empty
+- Validate there is 'Menunggu Informasi Kurir' or Jasa Kirim empty or Jasa Kirim to be hide or Jasa Kirim inputted as - (dash) when order status is waiting payment (tab menunggu pembayaran) ?
+- Kalau ada biaya yang belum dicover oleh TSD atau technical research, seharusnya di-hide atau ditampilkan sebagai biaya lain ?
+- Request dedicated Figma design untuk Tiktok ?
+- Kalau belum ada AWB, tampilannya kosong atau strip ?
+- Expected format Tiktok Notes, perlu design Figma ?
+- Kalau di Shopee ada otomatis gratis ongkir dari Shopeenya (bukan dari buyer), di Tiktok apa juga ada ?
+- small_order_fee and shipping_fee_seller_discount di biaya lain itu penjelesannya bagaimana ?
 
 ---
-SAAS-4010
-When login as unverified user Then user can't access order saya page and order history page
-When click order detail on | Tab | Then show pop up order detail
-    | Tab        |
-    | Semua      |
-    | Order Baru |
-    | Dikirim    |
-    | Selesai    |
-    | Batal      |
-When click order detail on | Tab | Then show pop up order detail with tracking logistic
-    | Tab        |
-    | Dikirim    |
-    | Selesai    |
-    | Batal      |
-When click order detail on Lacak button Then show pop up order detail with tracking logistic
-When open pop order detail Then should show these fields
-    Icon Marketplace
-    Marketplace Name
-    No. Order
-    Jasa Kirim
-    Status
-    Penerima
-    Catatan
-    Rincian Harga
-        Harga Produk
-            Single Product
-                Single Variant
-                Multi Variant
-            Multi Product
-                Single Variant
-                Multi Variant
-    Ongkos Kirim
-    Biaya Layanan Pembeli
-    Potongan Penjualan
-    Voucher
-        Single Voucher
-        Multi Voucher
-    Harga Dibayarkan
-    Harga Pesanan
-    Timeline Order
-When order is in state order baru and user click detail pesanan Then user get detail pesanan that is in order baru (menunggu pembayaran, dibayarkan...)
-When order is in state order dikirim and user click detail pesanan Then user get detail pesanan that is in order dikirim (menunggu dikirim, dikirim...)
-When order is in state order selesai and user click detail pesanan Then user get detail pesanan that is in order selesai (completed, etc...)
-When order is in state order batal and user click detail pesanan Then user get detail pesanan that is in order batal (cancel by buyer, cancel by seller, etc...)
+SAAS-4010 - Reviewed
+- When user click Detail Pesanan button on any order status Then user see pop up order detail that show order history
+- When order status in shipping and user click Lacak button on order list Then user see pop up order detail that show order history
+- When order status is waiting payment Then user see order history title of Menunggu Pembayaran
+    And order history content of Order telah dibuat dan sedang menunggu pembayaran.
+    And status update : Diupdate dari Tiktok
+    And creation date time of order status waiting payment
+- When order status is paid Then user see order history title of Sudah Dibayar
+    And order history content of Order siap dibuat dan sedang menunggu pembayaran.
+    And status update : Diupdate dari Tiktok
+    And creation date time of order status waiting payment
+- When user do submit shipping from Melaka, so order status is waiting shipment Then user see order history title of Menunggu Dikirim
+    And order history content of Tunggu! Kurir segera datang.
+    And status update : Diupdate dari Melaka
+    And creation date time of order status waiting shipment
+    And there is logo logistic
+- When user do submit shipping from Tiktok, so order status is waiting shipment Then user see order history title of Menunggu Dikirim
+    And order history content of Tunggu! Kurir segera datang.
+    And status update : Diupdate dari Tiktok
+    And creation date time of order status waiting shipment
+    And there is logo logistic
+- When order status is shipping Then user see order history title of Dikirim
+    And order history content of Order sedang dikirim kurir. Segera sampai di tangan pelanggan.
+    And status update : Diupdate dari Jasa Pengiriman
+    And creation date time of order status shipping
+    And there is logo logistic
+- When order status is shipping arrived Then user see order history title of Order Sampai
+    And order history content of Order telah diterima oleh pelanggan dan menunggu konfirmasi.
+    And status update : Diupdate dari Tiktok
+    And creation date time of order status shipping arrived
+    And there is logo logistic
+- When order status is complete Then user see order history title of Order Selesai
+    And order history content of Pelanggan telah mengkonfirmasi order, selamat!
+    And status update : Diupdate dari Tiktok
+    And creation date time of order status complete
+- When user do submit order cancel from Melaka, so order status is cancel Then user see order history title of Batal
+    And order history content of Pembatalan order berhasil. Jangan patah semangat!
+    And status update : Diupdate dari Melaka
+    And creation date time of order status cancel
+- When user do submit order cancel from Tiktok, so order status is cancel Then user see order history title of Batal
+    And order history content of Pembatalan order berhasil. Jangan patah semangat!
+    And status update : Diupdate dari Tiktok
+    And creation date time of order status cancel
+- When order status is shipping dispute Then user see order history title of Order Bermasalah
+    And order history content of Aduh, ada masalah dari orderan Kamu. Ayo cek di seller center!
+    And status update : Diupdate dari Tiktok
+    And creation date time of order status shipping dispute
+- When order status is return Then user see order history title of Order Telah Diretur
+    And order history content of Barang berhasil diretur. Jangan patah semangat!
+    And status update : Diupdate dari Tiktok
+    And creation date time of order status return
+
+ Question
+ - Request dedicated Figma Tiktok Order History versi full ?
+
+ #TODO
+- Add test case terkait status di setiap order history status
+- Make sure, ketika test, cek statusnya tidak duplicate di order history status
+
+---
+SAAS-4016 - Reviewed
+- When click Atur Pengiriman Then should show pop up of Atur Pengiriman
+- When click Atur Pengiriman close button then back to order list page
+- When click Atur Pengiriman batalkan button then back to order list page
+- When open pop up Atur Pengiriman and related shipping is available for pick up Then show Pickup option enabled
+- When open pop up Atur Pengiriman and related shipping is not available for pick up Then show Pickup option disabled
+- When open pop up Atur Pengiriman and related shipping is available for drop off Then show drop off option enabled
+- When open pop up Atur Pengiriman and related shipping is not available for drop off Then show drop off option disabled
+- When select pickup, user see list of date and time pick up values (backend get it from courier API)
+- When select Pilih Tanggal hari ini Then should show time from current time
+- Validate date time of pick up on OMS shipping plan is match with date time of pick up on Tiktok Seller Center
+- Pastikan ketika kurir support Drop off dan Pickup kemudian default radio button nya tidak ada yang kepilih, button Simpan seharusnya disable
+- Validate button Simpan is still disabled when date time pickup is not yet selected, for case pick up
+- Validate button Simpan is still disabled when drop off option is not yet selected
+- Ketika sudah pilih pilihan jam yang jam 12.00 - 14.00, kemudian screennya dibiarkan sehingga waktu berlanjut hingga jam 14.05
+    Apa yang terjadi dengan screen pilihan jam tersebut ketika klik Simpan ?
+- Validate address on shipping plan pop up is match with address on Tiktok Seller Center
+- When user see pop up atur pengiriman Then user see these elements
+ - Atur Pengiriman title
+ - X (close) button
+ - Drop Off :
+    - option radio button
+    - Masukkan No Resi title
+    - Masukkan No Resi value
+ - Pickup :
+    - option radio button
+    - Alamat Toko title
+    - Alamat Toko value
+    - Pilih Tanggal dan Waktu Pickup Title
+    - Pilih Tanggal Pickup list value
+    - Pilih Waktu Pickup list value
+ - Batalkan button
+ - Simpan button
 
 Question
-Is there any entry point Order Detail on tab Batal ?
-There is 2 kind of cancellation : Pembatalan dan Bermasalah, how about those cases ?
-If cancel from TikTok, how is the handling ?
+- When expired connection then OMS should can't do shipping ?
+- When Pilih Tanggal dan Waktu Pickup and there are holidays date Then related holidays date are disabled or not shown ?
+- Is Tiktok able to input drop off without nomer resi ?
+- Beberapa kurir punya drop off awb otomatis, set kemungkinan testing selain drop off awb manual juga drop off awb otomatis ?
+- Pilihan date time pick up itu, lebih jelasnya dari backend Melaka atau backend Tiktok atau backend kurir ?
+- Tiktok drop off option di set up shipping plan, apa bisa ada input manual awb di pilihan drop off ?
+- Ketika pilihan kurir support drop off dan pickup, default pilihan radio button Atur Pengiriman itu apa, Drop Off atau Pickup ?
 
 ---
-SAAS-4016
-When login as unverified user Then user can't access order saya page and pop up atur pengiriman page
-When open pop up Atur Pengiriman and related shipping is available for pick up Then show Drop Off enabled and Pickup option enabled
-When open pop up Atur Pengiriman and related shipping is not available for pick up Then show Drop Off enabled and Pickup option disabled
-When select Drop Off or Pickup Then update the data to seller center ?
-When Pilih Tanggal dan Waktu Pickup Then get the data of them from seller center endpoint ?
-When Pilih Tanggal dan Waktu Pickup Then only 3 list for Tanggal and 5 list for Waktu ?
-When Pilih Tanggal dan Waktu Pickup and there are holidays date Then related holidays date are disabled or not shown ?
-When unverified try select atur pengiriman Then unverified user can't select atur pengiriman
-When select Pilih Tanggal Then should show from current time ? Contohnya, sekarang jam 3 sore, seharusnya ga muncul pilihan jam 10 pagi
+SAAS-4091 - Reviewed
+- When real status of order from Tiktok Seller Center is waiting shipping and user click atur pengiriman on order list
+    Then get notif error of "Maaf, Order {xxx} gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya."
+    And that order status is automatically synced from marketplace
+    And that order status changed to be waiting shipping
+- When real status of order from Tiktok Seller Center is cancelled and user click atur pengiriman on order list
+    Then get notif error of "Maaf, Order {xxx} gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya."
+    And that order status is automatically synced from marketplace
+    And that order status changed to be cancelled
+- When real status of order from Tiktok Seller Center is completed and user click atur pengiriman on order list
+    Then get notif error of "Maaf, Order {xxx} gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya."
+    And that order status is automatically synced from marketplace
+    And that order status changed to be completed
+- When real status of order from Tiktok Seller Center is bermasalah and user click atur pengiriman on order list
+    Then get notif error of "Maaf, Order {xxx} gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya."
+    And that order status is automatically synced from marketplace
+    And that order status changed to be bermasalah
+- When real status of order from Tiktok Seller Center is cancelled and user click simpan on pop up atur pengiriman Then get notif error
+    Then get notif error of "Maaf, Order {xxx} gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya."
+    And that order status is automatically synced from marketplace
+    And that order status changed to be cancelled
+- When real status of order from Tiktok Seller Center is completed and user click simpan on pop up atur pengiriman Then get notif error
+    Then get notif error of "Maaf, Order {xxx} gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya."
+    And that order status is automatically synced from marketplace
+    And that order status changed to be completed
+- When real status of order from Tiktok Seller Center is bermasalah and user click simpan on pop up atur pengiriman Then get notif error
+    Then get notif error of "Maaf, Order {xxx} gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya."
+    And that order status is automatically synced from marketplace
+    And that order status changed to be bermasalah
+- When real status of order from Tiktok Seller Center is waiting shipping and user click simpan on pop up atur pengiriman
+    And user select pick up
+    Then get notif error
+    And get notif error of "Maaf, Order {xxx} gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya."
+    And that order status is automatically synced from marketplace
+    And that order status changed to be waiting shipping
+- When real status of order from Tiktok Seller Center is waiting shipping and user click simpan on drop off atur pengiriman
+    And user select pick up
+    Then get notif error
+    And get notif error of "Maaf, Order {xxx} gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya."
+    And that order status is automatically synced from marketplace
+    And that order status changed to be waiting shipping
+
+Notes
+- Cukup 1 sampel order yang statusnya beda, tidak usah terlalu banyak case order yang statusnya beda
+- Untuk testing drop off dan pick up wajib dicoba
+- Kalau ada bandwith, bisa test semua scenario perubahan status diatas
+
+---
+SAAS-4109 - Reviewed
+- When Melaka status order is waiting payment Then user shouldn't see button Batalkan on order card
+- When Melaka status order is paid and real status order in Tiktok Seller center is paid and user click button Batalkan
+    Then user see pop up of Batalkan Order
+- When Melaka status order is paid and real status order in Tiktok Seller center is waiting shipment and user click button Batalkan
+    Then user see pop up of Batalkan Order
+- When Melaka status order is waiting shipment and real status order in Tiktok Seller center is waiting shipment and user click button Batalkan
+    Then user see pop up of Batalkan Order
+- When Melaka status order is paid and real status order in Tiktok Seller center is shipping and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When Melaka status order is paid and real status order in Tiktok Seller center is shipping arrived and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When Melaka status order is paid and real status order in Tiktok Seller center is completed and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When Melaka status order is paid and real status order in Tiktok Seller center is cancelled and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When Melaka status order is paid and real status order in Tiktok Seller center is bermasalah and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When Melaka status order is waiting shipment and real status order in Tiktok Seller center is shipping and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When Melaka status order is waiting shipment and real status order in Tiktok Seller center is shipping arrived and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When Melaka status order is waiting shipment and real status order in Tiktok Seller center is completed and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When Melaka status order is waiting shipment and real status order in Tiktok Seller center is cancelled and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When Melaka status order is waiting shipment and real status order in Tiktok Seller center is bermasalah and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When cancelled order have single product and user success click Batalkan button on order card
+    Then user see single product on pop up of Batalkan Order
+- When cancelled order have multiple product and user success click Batalkan button on order card
+    Then user see multiple product on pop up of Batalkan Order
+- When cancelled order have single product with single variant and user success click Batalkan button on order card
+    Then user see single product with single variant on pop up of Batalkan Order
+    And that single variant item is under that product
+- When cancelled order have single product with multi variant and user success click Batalkan button on order card
+    Then user see single product with multi variant on pop up of Batalkan Order
+    And that multi variant item is under that product
+- When cancelled order have multi product with multi variant and user success click Batalkan button on order card
+    Then user see multi product with multi variant on pop up of Batalkan Order
+    And each multi variant item is under each product
+- User should see title of Batalkan Order and text of Pilih inventory yang tidak memiliki stok pada No. Order: {order number}
+- Order Number on pop up Batalkan Order should be match with Order Number on order card
+- When user click Pilih Semua checkbox on pop up Batalkan Order Then user should see all products become selected (checked)
+- When user click certain checkbox product on pop up Batalkan Order Then user should see that product only become selected (checked)
+- User should able input alphanumeric and special characters on Berikan alasan singkat field
+- User should be able input reason less or same with 200 characters on Berikan alasan singkat field
+- User should unable input reason more than 200 characters on Berikan alasan singkat field
+- When user click X (close) button on pop up Batalkan Order Then pop up Batalkan Order is closed and user redirected back to order card
+- When user click Kembali button on pop up Batalkan Order Then pop up Batalkan Order is closed and user redirected back to order card
+- When user select product only but not input reason Then Batalkan Order should still disabled
+- When user not select product but input reason Then Batalkan Order should still disabled
+- When user select product and input reason Then Batalkan Order should be enabled
 
 Question
-If already click the Simpan, can it be changed again ?
-Is maximum time of shipping in TikTok is 3 days, same as Tokopedia and Shopee ?
-Is there any validation of notification success after click Simpan ?
+- AC for expired connection of OMS do cancelling ?
+- Cancel dari Melaka seharusnya tidak bisa dilakukan ketika real order status itu shipping atau shipping arrived
+    tetapi dari TSD Tiktok OMS, buyer masih bisa mengajukan refund ketika real order status itu shipping atau shipping arrived ?
+- Belum ada Figma untuk cancellation proses in mobile view ?
 
 ---
-SAAS-4091
-When from marketplace order is expired or shipping plan is applied and user click set up plan (atur pengiriman otomatis) Then get notif error
-When from marketplace order is expired or shipping plan is applied and user click shipping plan (atur pengiriman) Then get notif error
-When from marketplace order is done or cancelled is applied and user click shipping plan (atur pengiriman) Then get notif error ?
-
----
-SAAS-4099
-When get sync webhook and order is active and status order are | STATUS | Then stock in marketplace is reduced
-| STATUS                |
-| UNPAID                |
-| PAID                  |
-| WAITING_FOR_SHIPMENT  |
-When get sync webhook and order is active and status order are | STATUS | Then stock in melaka is reduced
-| STATUS                |
-| UNPAID                |
-| PAID                  |
-| WAITING_FOR_SHIPMENT  |
-
----
-SAAS-4106
-When get sync webhook and order is from active to inactive before Then stock in stock mapping channel is increased
-When get sync webhook and order is inactive and status order are | STATUS | Then stock in marketplace is increased
-| STATUS
-| CANCELLED by buyer    |
-| CANCELLED by seller   |
-| RETURN by seller      |
-When get sync webhook and order is inactive and status order are | STATUS | Then stock in melaka is increased
-| STATUS
-| CANCELLED by buyer    |
-| CANCELLED by seller   |
-| RETURN by seller      |
-
----
-SAAS-4109
-When login as unverified Then user can't access order saya page and do the cancellation from order saya page
-When login as verified and open desktop view and order from marketplace still can be cancelled and user click cancel order Then show pop up cancel
-When login as verified and open desktop view and order from marketplace is already dikirim / selesai / batal and user do sinkronisasi order until finish and user click cancel order Then show pop up cancel
-When login as verified and open desktop view and order from marketplace is already dikirim and user click cancel order Then show failed notification
-When login as verified and open desktop view and order from marketplace is already selesai and user click cancel order Then show failed notification
-When login as verified and open desktop view and order from marketplace is already batal and user click cancel order Then show failed notification
-When login as verified and open desktop view and 1 product of 2 products in order from marketplace is already dikirim / selesai / batal and user click cancel order Then show failed notification
-When login as verified and open desktop view and 1 variant of 2 variants in 1 product of order from marketplace is already dikirim / selesai / batal and user click cancel order Then show failed notification
-When real status order from marketplace is dikirim and user get failed notification of cancel Then automatically sync get latest status of melaka order to be dikirim and order status move to dikirim tab
-When real status order from marketplace is selesai and user get failed notification of cancel Then automatically sync get latest status of melaka order to be selesai and order status move to selesai tab
-When real status order from marketplace is batal and user get failed notification of cancel Then automatically sync get latest status of melaka order to be batal and order status move to batal tab
-When login as verified and open mobile view and order from marketplace still can be cancelled and user click cancel order Then show pop up cancel
-When login as verified and open mobile view and order from marketplace is already dikirim / selesai / batal and user do sinkronisasi order until finish and user click cancel order Then show pop up cancel
-When login as verified and open mobile view and order from marketplace is already dikirim and user click cancel order Then show failed notification
-When login as verified and open mobile view and order from marketplace is already selesai and user click cancel order Then show failed notification
-When login as verified and open mobile view and order from marketplace is already batal and user click cancel order Then show failed notification
+SAAS-4113 - Reviewed
+- When user already select products and input reason and real status order in Tiktok Seller center is shipping and user click button Batalkan Order
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When user already select products and input reason and real status order in Tiktok Seller center is shipping arrived and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When user already select products and input reason and real status order in Tiktok Seller center is completed and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When user already select products and input reason and real status order in Tiktok Seller center is cancelled and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When user already select products and input reason and real status order in Tiktok Seller center is bermasalah and user click button Batalkan
+    Then user see error message in a snackbar "Maaf, Order {order_id} gagal dibatalkan. Mohon sinkronisasi data terlebih dahulu."
+    And automatically sync this particular order to get latest status
+- When Melaka connect to Tokopedia, Shopee and Tiktok
+    And there is single product and user select that product and user input reason cancellation and user success click Batalkan Order
+    Then order status change to be cancelled
+    And that product become 0 on Tokopedia, Shopee and Tiktok Seller Center
+    And that product become deactivated on Tiktok Seller Center
+    And that product become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And that product become 0 on Melaka Toko Offline Stock
+- When there is single product and user select that product and user input reason cancellation and user success click Batalkan Order
+    Then order status change to be cancelled
+    And that product become 0 on Tiktok Seller Center
+    And that product become deactivated on Tiktok Seller Center
+    And that product become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And that product become 0 on Melaka Toko Offline Stock
+- When there are product A and product B (multi product) and user select all products (product A and product B)
+    And user input reason cancellation and user success click Batalkan Order
+    Then order status change to be cancelled
+    And stock product A become 0 on Tiktok Seller Center
+    And product A become deactivated on Tiktok Seller Center
+    And stock product A become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock product A become 0 on Melaka Toko Offline Stock
+    And stock product B become 0 on Tiktok Seller Center
+    And stock product B become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock product B become 0 on Melaka Toko Offline Stock
+- When Melaka connect to Tokopedia, Shopee and Tiktok
+    And there are product A and product B (multi product) and user select certain products (product A only)
+    And user input reason cancellation and user success click Batalkan Order
+    Then order status change to be cancelled
+    And that product become 0 on Tokopedia, Shopee and Tiktok Seller Center
+    And product A become deactivated on Tiktok Seller Center
+    And stock product A become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock product A become 0 on Melaka Toko Offline Stock
+    And stock product B become reverted on Tokopedia, Shopee and Tiktok Seller Center
+    And stock product B become reverted on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock product B become reverted on Melaka Toko Offline Stock
+- When there are product A and product B (multi product) and user select certain products (product A only)
+    And user input reason cancellation and user success click Batalkan Order
+    Then order status change to be cancelled
+    And stock product A become 0 on Tiktok Seller Center
+    And product A become deactivated on Tiktok Seller Center
+    And stock product A become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock product A become 0 on Melaka Toko Offline Stock
+    And stock product B become reverted on Tiktok Seller Center
+    And stock product B become reverted on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock product B become reverted on Melaka Toko Offline Stock
+- When there is single product with variant A and variant B (multi variant) And user select that product
+    And user input reason cancellation and user success click Batalkan Order
+    Then order status change to be cancelled
+    And stock variant A become 0 on Tiktok Seller Center
+    And stock variant B become 0 on Tiktok Seller Center
+    And that product with its variant (A & B) become deactivated on Tiktok Seller Center
+    And stock variant A become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock variant A become 0 on Melaka Toko Offline Stock
+    And stock variant B become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock variant B become 0 on Melaka Toko Offline Stock
+- When there are product A with variant AA and variant AB (multi variant)
+    And product B with variant BA and variant BB (multi variant)
+    And user select all products
+    And user input reason cancellation and user success click Batalkan Order
+    Then order status change to be cancelled
+    And stock variant AA become 0 on Tiktok Seller Center
+    And stock variant AB become 0 on Tiktok Seller Center
+    And that product with its variant (AA & AB) become deactivated on Tiktok Seller Center
+    And stock variant AA become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock variant AB become 0 on Melaka Toko Offline Stock
+    And stock variant BA become 0 on Tiktok Seller Center
+    And stock variant BB become 0 on Tiktok Seller Center
+    And that product with its variant (BA & BB) become deactivated on Tiktok Seller Center
+    And stock variant BA become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock variant BB become 0 on Melaka Toko Offline Stock
+- When there are product A with variant AA and variant AB (multi variant)
+    And product B with variant BA and variant BB (multi variant)
+    And user select certain product A with variant AA and variant AB only
+    And user input reason cancellation and user success click Batalkan Order
+    Then order status change to be cancelled
+    And stock variant AA become 0 on Tiktok Seller Center
+    And stock variant AB become 0 on Tiktok Seller Center
+    And that variant (AA & AB) become deactivated on Tiktok Seller Center
+    And stock variant AA become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock variant AB become 0 on Melaka Toko Offline Stock
+    And stock variant BA become reverted on Tiktok Seller Center
+    And stock variant BB become reverted on Tiktok Seller Center
+    And that product with its variant (BA & BB) still active on Tiktok Seller Center
+    And stock variant BA become reverted on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock variant BB become reverted on Melaka Toko Offline Stock
 
 Question
-Konfirmasi unable to cancel itu di card order saya atau di pop up cancel order ?
-Konfirmasi setelah failed notif kemudian latest sync ordernya itu specific sync order produk itu saja atau sync ordder keseluruhan produk ?
-Kalau ada 1 produk dari 2 produk dalam 1 order sudah dikirim / selesai / batal, bagaimana failed cancellation ordernya ?
-Kalau ada 1 variant dari 2 variants dalam 1 product dari 1 order sudah dikirim / selesai / batal, bagaimana failed cancellation ordernya ?
+- Belum ada AC atau Figma ketika user sudah pilih product tapi belum isi alasan kemudian klik Batalkan Order ?
+- Belum ada AC atau Figma ketika user belum pilih product tapi sudah isi alasan kemudian klik Batalkan Order ?
+- Stok produk 0 apa jadi deactivated product di Tiktok Seller Center ?
+Notes
+- Stok 0 jadi deactivate atau tidak tergantung behavior marketplace
 
 ---
-SAAS-4113
-When unverified user login to melaka and do cancellation order Then user can't do the cancellation order
-When open pop up alasan batalkan order and select | Alasan | Then order become cancelled and related stock is increased on Melaka and Marketplace ?
-When open pop up alasan batalkan order and select Area di luar jangkauan Then order become cancelled
-When open pop up alasan batalkan order and select COD tidak tersedia Then order become cancelled
-When open pop up alasan batalkan order and select Pembeli mengajukan pembatalan Then order become cancelled
-When success batalkan order with promotion Then main dashboard counting is decreased
-When success batalkan order without promotion Then main dashboard counting is not affected
-When success batalkan order with promotion Then customer demographic counting is decreased
-When success batalkan order without promotion Then customer demographic counting is decreased
-When success batalkan order Then related stock is increased in marketplace ?
-When success batalkan order Then related stock is increased in basic stock ?
-When select stock habis for 1 product and click Batalkan order Then cancel success with pop up disappear and notif full cancel success
-When select stock habis for 1 product 1 variant and click Batalkan order Then cancel success with pop up disappear and notif full cancel success
-When select stock habis for 1 product 2 variant and click Batalkan order all variants Then cancel success with pop up disappear and notif full cancel success
-When select stock habis for 1 product 2 variant A B and click Batalkan order variant A Then cancel success with pop up disappear and notif partial cancel success
-When select stock habis for 2 product A & B - 1 variant product A and click Batalkan product B Then cancel success with pop up disappear and notif partial cancel success
-When select stock habis for 2 product A & B - 1 variant product A - 1 variant product B and click Batalkan variant A Then cancel success with pop up disappear and notif partial cancel success
-When select stock habis for 2 product A & B - 2 variant product A - 1 variant product B and click Batalkan product A 1 variant & product B 1 variant Then cancel success with pop up disappear and notif partial cancel success
-When select stock habis for 2 product A & B - 2 variant product A - 2 variant product B and click Batalkan product A 2 variant & product B 1 variant Then cancel success with pop up disappear and notif partial cancel success
-When process cancel order using mobile view Then check the page in mobile view
-
-Question
-When batalkan order is success Then related stock is increased in basic stock ?
-When batalkan order is success Then related stock is increased in marketplace ?
-There is no AC and Figma for partial cancellation success
+SAAS-4116 - Reviewed
+- When user select order A with real order status is paid and order B with real order status in Seller Center is waiting shipment
+    And user do bulk shipping action
+    And user click Atur Pengiriman Dropoff or Atur Pengiriman Pickup button
+    Then user see Maaf, 1 Order gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya.
+    And that order B status automatically change to waiting shipment
+- When user select order A with real order status is paid and order B with real order status in Seller Center is waiting shipment
+    And user do bulk shipping action
+    And user click Atur Pengiriman Pickup button
+    Then user see Maaf, 1 Order gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya.
+    And that order B status automatically change to waiting shipment
+- When user select order A with real order status in Seller Center is waiting shipment and order B with real order status in Seller Center is waiting shipment
+    And user do bulk shipping action
+    And user click Atur Pengiriman Pickup button
+    Then user see Maaf, 2 Order gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya.
+    And that order A status automatically change to waiting shipment
+    And that order B status automatically change to waiting shipment
+- When user select order A with real order status paid and order B with real order status paid
+    And user do bulk shipping action
+    And user click Atur Pengiriman Drop off button
+    Then user see Drop off pop up button
+- When user select order A with real order status paid and order B with real order status paid
+    And user do bulk shipping action
+    And user click Atur Pengiriman Pick up button
+    Then user see Pick up pop up button
+- When user on Atur Pengiriman Pickup pop up
+    And user have order A with real order status is paid and order B with real order status in Seller Center is waiting shipment
+    And user click Konfirmasi button
+    Then user see error notif of Maaf, 1 Order gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya.
+    And that order B status automatically change to waiting shipment
+    And that order A status also automatically change to waiting shipment
+- When user on Atur Pengiriman Pickup pop up
+    And user have order A with real order status in Seller Center is waiting shipment and order B with real order status in Seller Center is waiting shipment
+    And user click Konfirmasi button
+    Then user see error notif of Maaf, 2 Order gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya.
+    And that order A status automatically change to waiting shipment
+    And that order B status automatically change to waiting shipment
+- When user on Atur Pengiriman Pickup pop up
+    And user have order A with real order status is paid  and order B is paid
+    And user click Konfirmasi button
+    Then user see success notif
+    And that order A status automatically change to waiting shipment
+    And that order B status automatically change to waiting shipment
+- When user on Atur Pengiriman Drop off pop up
+    And user have order A with real order status is paid and order B with real order status in Seller Center is waiting shipment
+    And user click Konfirmasi button
+    Then user see error notif of Maaf, 1 Order gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya.
+    And that order B status automatically change to waiting shipment
+    And that order A status also automatically change to waiting shipment
+- When user on Atur Pengiriman Drop off pop up
+    And user have order A with real order status in Seller Center is waiting shipment and order B with real order status in Seller Center is waiting shipment
+    And user click Konfirmasi button
+    Then user see error notif of Maaf, 2 Order gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya.
+    And that order A status automatically change to waiting shipment
+    And that order B status automatically change to waiting shipment
+- When user on Atur Pengiriman Drop off pop up
+    And user have order A with real order status is paid and order B is paid
+    And user click Konfirmasi button
+    Then user see success notif
+    And that order A status automatically change to waiting shipment
+    And that order B status automatically change to waiting shipment
 
 ---
-SAAS-4116
-When unverified user login and open oms page and try to bulk shipping plan Then user can't do that since get pop up notif to verify first to open oms page
-When user select several order and select floating button pick up and order is already shipped Then bulk pick up get notif warning error
-When user select several order and select floating button pick up and order is already completed Then bulk pick up get notif warning error
-When user select several order and select floating button pick up and order is already expired Then bulk pick up get notif warning error
-When user select several order and select floating button drop off and order is already shipped Then bulk pick up get notif warning error
-When user select several order and select floating button drop off and order is already completed Then bulk pick up get notif warning error
-When user select several order and select floating button drop off and order is already expired Then bulk pick up get notif warning error
-When user select several order and select floating button atur pengiriman and order is already shipped Then bulk pick up get notif warning error
-When user select several order and select floating button atur pengiriman and order is already completed Then bulk pick up get notif warning error
-When user select several order and select floating button atur pengiriman and order is already expired Then bulk pick up get notif warning error
+SAAS-4125 - Reviewed
+- When user see order page Then default floating button bulk action with view of Dropoff, Pickup is not shown
+- When user select only 1 order card Then floating button bulk action with view of Dropoff, Pickup is not shown
+- When user select more than 1 order card then floating button bulk action with view of Dropoff, Pickup is not shown
+- When user on status Unpaid And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Unpaid And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Paid And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is shown
+- When user on status Paid And user select more than 1 order card Then floating bulk with view of Dropoff, Pickup is shown
+- When user on status Waiting Shipment And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Waiting Shipment And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping Arrived And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping Arrived And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Complete And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Complete And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Cancel And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Cancel And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping Dispute And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Shipping Dispute And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Return And user select Pilih Semua Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user on status Return And user select more than 1 order card Then floating bulk action with view of Dropoff, Pickup is not shown
+- When user select 2 checkbox order cards (order A, order B) of paid status
+    And order A and B eligible for dropoff
+    Then user see floating bulk shipping of Order Dipilih: 2
+    And user see Atur Pengiriman Dropoff (2)
+    When user click Atur Pengiriman Dropoff (2)
+    Then user see order A on pop up of Atur Pengiriman Dropoff
+    And user see order B on pop up of Atur Pengiriman Dropoff
+- When user select 3 checkbox order cards (order A, order B and order C) of paid status
+    And order A and B eligible for dropoff
+    And order C not eligible for dropoff
+    Then user see floating bulk shipping of Order Dipilih: 3
+    And user see Atur Pengiriman Dropoff (2)
+    When user click Atur Pengiriman Dropoff (2)
+    Then user see order A on pop up of Atur Pengiriman Dropoff
+    And user see order B on pop up of Atur Pengiriman Dropoff
+    And user don't see order C on pop up of Atur Pengiriman Dropoff
+- When user select orders for bulk drop off from Tiktok only
+    Then Atur Pengiriman Dropoff only show orders from Tiktok
+- When user select orders for bulk drop off from Tiktok and Shopee
+    Then Atur Pengiriman Dropoff show orders from Tiktok and Shopee
+- Validate closing pop up Atur Pengiriman Dropoff and back to order list page after clicking X (close) button
+- Validate closing pop up Atur Pengiriman Dropoff and back to order list page after clicking Kembali button
+- Validate order number on pop up dropoff should be match with order number on order card
+- Validate icon marketplace and store name should be match with icon marketplace and store name on order card
+- Validate field of Aksi kolom should be Drop off only if all bulk dropoff order from Tiktok only
+- Validate field of Aksi kolom should be Drop off only if all bulk dropoff order from Tiktok and Shopee
+- If there is single product no variant for that order bulk drop off Tiktok
+    Then Atur Pengiriman Dropoff should show that single product name on first line of Nama Produk column
+    And Atur Pengiriman Dropoff should show that single product name on first line of Varian column
+- If there is product A and product B with no variant for that order bulk drop off Tiktok
+    Then Atur Pengiriman Dropoff should show that product A name on first line of Nama Produk column
+    And Atur Pengiriman Dropoff should show that product B name on second line of Nama Produk column
+    And Atur Pengiriman Dropoff should show that product A name on first line of Varian column
+    And Atur Pengiriman Dropoff should show that product B name on second line of Varian column
+- If there is single product with single variant for that order bulk drop off Tiktok
+    Then Atur Pengiriman Dropoff should show that single product name on first line of Nama Produk column
+    And Atur Pengiriman Dropoff should show that single variant name on first line of Varian column
+- If there is single product with variant A and variant B for that order bulk drop off Tiktok
+    Then Atur Pengiriman Dropoff should show that single product name on first line of Nama Produk column
+    And Atur Pengiriman Dropoff should show that variant A name on first line of Varian column
+    Then Atur Pengiriman Dropoff should show that single product name on second line of Nama Produk column
+    And Atur Pengiriman Dropoff should show that variant B name on second line of Varian column
 
 Questions
-If order is completed, then get notif warning error ?
-Figma floating button untuk bulk pick up / drop off dan atur pengiriman untuk story ini belum ada ?
+- Tokopedia sudah ada Tokopedia drop off Figma, sementara belum ada flow Tiktok drop off Figma ?
+- AC untuk bulk pick up ketika Tiktok expired connection, apa bisa klik Atur Pengiriman Pickup ?
+- AC untuk bulk pick up ketika Tiktok expired connection, apa bisa klik Konfirmasi ?
+- Kalau Tiktok produk tidak punya varian, kolom Varian diisi nama produk tersebut atau diisi kosong ?
+- Maximum orders for bulk drop off ?
+- When user select only 1 order card Then floating button bulk action with view of Dropoff, Pickup is not shown or shown ?
 
 ---
-
-SAAS-4125
-When login as unverified user and try to bulk drop off Then user unable to bulk drop off because there is pop up on oms page to verify first
-When user select several orders and click bulk drop off Then bulk drop off page shown with these fields and their values should show (Order ID, Nama Produk, Varian (with sku), Aksi)
-When user open bulk drop off and click Kembali Then back to oms page and bulk drop off page disappeared
-When user open bulk drop off and doesn't input no resi for Shopee on Aksi field and click Konfirmasi button Then success bulk drop off
-When user open bulk drop off and input no resi for Tokopedia on Aksi field and click Konfirmasi button Then success bulk drop off
-When user open bulk drop off and doesn't input no resi for Tokopedia on Aksi field and click Konfirmasi button Then fail bulk drop off
-When user open bulk drop off and pick 2 orders and click Konfirmasi and success bulk drop off 2 order Then show success notif of 2 orders bulk drop off success
-When user open bulk drop off and pick 2 orders and click Konfirmasi and success bulk drop off only 1 order Then show success notif of 1 order bulk drop off success (partial)
-When user open bulk drop and using mobile web view Then check format and run the scenario of mobile web view for bulk drop off
+SAAS-6259 - Reviewed
+- When there are 2 Tiktok orders still on paid status and expect success for Atur Pengiriman Dropff And user click Konfirmasi button
+    Then user redirected back to order list page
+    And user see notif bar of Pengaturan dropoff 2 dari 2 order berhasil, order telah masuk ke menu Atur Pengiriman!
+    And user validate those 2 orders status changes to be waiting shipment on Melaka
+    And user validate those 2 orders status also changes to be waiting shipment on Tiktok Seller Center
+- When there are 2 Tiktok orders (order A on paid status & B actually already awaiting shipment status) and expect partial success for Atur Pengiriman Dropff
+    And user click Konfirmasi button
+    Then user redirected back to order list page
+    And user see notif bar of Pengaturan dropoff 1 dari 2 order berhasil, order telah masuk ke menu Atur Pengiriman!
+    And OMS should autosync order status for order B
+    And user validate order A status changes to be waiting shipment on Melaka
+    And user validate order A also changes to be waiting shipment on Tiktok Seller Center
+    And user validate order B status already change to awaiting shipment on Melaka
+    And user validate order B status is awaiting shipment on Tiktok Seller Center
+- When there are 2 Tiktok orders (order A & B actually already awaiting shipment status) and expect failed for Atur Pengiriman Dropff
+    And user click Konfirmasi button
+    Then user redirected back to order list page
+    And user see fail notif of Pengaturan dropoff 0 dari 2 order gagal ?
+    And OMS should autosync order status for order A & B
+    And user validate order A status already change to awaiting shipment on Melaka
+    And user validate order A status is awaiting shipment on Tiktok Seller Center
+    And user validate order B status already change to awaiting shipment on Melaka
+    And user validate order B status is awaiting shipment on Tiktok Seller Center
+- When there are 3 orders from Tokopedia (order A), Shopee (order B) and Tiktok (order C) with real order status is paid
+    And expect success for Atur Pengiriman Dropff
+    And user click Konfirmasi button
+    Then user redirected back to order list page
+    And user see notif bar of Pengaturan dropoff 3 dari 3 order berhasil, order telah masuk ke menu Atur Pengiriman!
+    And user validate order A status already change to awaiting shipment on Melaka
+    And user validate order A status is awaiting shipment on Tokopedia Seller Center
+    And user validate order B status already change to awaiting shipment on Melaka
+    And user validate order B status is awaiting shipment on Shopee Seller Center
+    And user validate order C status already change to awaiting shipment on Melaka
+    And user validate order C status is awaiting shipment on Tiktok Seller Center
 
 Questions
-When user open bulk drop off and click Konfirmasi and failed Then show failed notif (where is the AC n Figma) ?
-When user open bulk drop off and doesn't input no resi on Aksi field and click Konfirmasi button Then success bulk drop off ?
-When user already set bulk drop off related orders Then user able to set bulk drop off that related orders again ?
+- Perlu dedicated Figma untuk error message on snackbar kalau semua bulk order drop off nya fail ?
 
 ---
-SAAS-4133
-When login as unverified Then can't completely see numeric metric due to covered by pop up akun belum terverifikasi
-When today is 2 January 2023 (for example) and there are 20 orders with | STATUS | from 1 Jan - 2 Jan and 3 orders with | STATUS | on 31 December 2022 Then Numeric Metric show 20 order Butuh Diproses
-| STATUS                |
-| UNPAID                |
-| PAID                  |
-| WAITING_FOR_SHIPMENT  |
-| RETURN                | -> Return by Buyer ?
-When today is 2 January 2023 (for example) and there are 120 orders with | STATUS | from 1 Jan - 2 Jan and 3 orders with | STATUS | on 1 - 31 December 2022 Then Numeric Metric show 120 order Butuh Diproses
-| STATUS                |
-| SHIPPING_ARRIVED      |
-| COMPLETED             |
-When today is 2 January 2023 (for example) and there are 160 orders with | STATUS | from 1 Jan - 2 Jan and 3 orders with | STATUS | on 1 - 31 December 2022 Then Numeric Metric show 120 order Butuh Diproses
-| STATUS                |
-| UNPAID                |
-| PAID                  |
-| WAITING_FOR_SHIPMENT  |
-| SHIPPING_ARRIVED      |
-| COMPLETED             |
-| CANCELLED             |
-| CANCELLED_SELLER      | -> Reject by Seller ?
-When there is 1 order PAID or WAITING_FOR_SHIPMENT with promotion
-    Then Numeric Metric show increase 1 order Butuh Diproses
-    And Numeric Metric show increase 1 order Total Order
-    And increase 1 number in Main Dashboard and Customer Demographic
-    And decrease 1 number in Basic Stock
-When there is 1 order PAID or WAITING_FOR_SHIPMENT without promotion
-    Then Numeric Metric show increase 1 order Butuh Diproses
-    And increase 1 number in Customer Demographic
-    And decrease 1 number in Basic Stock
-When there is 1 order RETURN with promotion
-    Then Numeric Metric show increase 1 order Butuh Diproses
-    And decrease 1 number in Main Dashboard and Customer Demographic
-When there is 1 order RETURN without promotion
-    Then Numeric Metric show increase 1 order Butuh Diproses
-    And decrease 1 number in Customer Demographic
-When there is 1 order CANCELLED_SELLER with promotion
-    Then Numeric Metric show no increase order Butuh Diproses
-    And Numeric Metric show no increase order Order Selesai
-    And decrease 1 number in Main Dashboard and Customer Demographic
-    And increase 1 number in Basic Stock
-When there is 1 order CANCELLED_SELLER without promotion
-    Then Numeric Metric show no increase order Butuh Diproses
-    And Numeric Metric show no increase order Order Selesai
-    And decrease 1 number in Customer Demographic
-    And increase 1 number in Basic Stock
-When there is 1 order SHIPPING_ARRIVED or COMPLETED with promotion
-    Then Numeric Metric show increase 1 order Order Selesai
-    And increase 1 number in Main Dashboard and Customer Demographic
-    And decrease 1 number in Basic Stock
-When there is 1 order SHIPPING_ARRIVED or COMPLETED without promotion
-    Then Numeric Metric show increase 1 order Order Selesai
-    And increase 1 number in Customer Demographic
-    And decrease 1 number in Basic Stock
+SAAS-4133 - Reviewed
+- When login as unverified Then can't completely see numeric metric due to covered by pop up akun belum terverifikasi
+- When user see section of Order Numeric Metrics Then user see info bar of Data berdasarkan akumulasi bulan {current month} {current year}
+- When user get {x} orders with status : paid, shipping dispute and return from start month until today
+    And user get {y} orders with status : unpaid, awaiting shipment, shipping arrived, shipping, complete, cancel from start month until today
+    And Melaka still connected to Tiktok
+    And today, user check butuh diproses metric
+    Then user see calculation {x} number on butuh diproses metric
+    And user shouldn't see calculation {y} number on butuh diproses metric
+    And user shouldn't see calculation {x} + {y} number on butuh diproses metric
+- When user get {x} orders with status : paid, shipping dispute and return from start month until today
+    And user get {y} orders with status : unpaid, awaiting shipment, shipping arrived, shipping, complete, cancel from start month until today
+    And Melaka has expired connection to Tiktok on today
+    And today, user check butuh diproses metric
+    Then user should still see calculation {x} number on butuh diproses metric
+    And user shouldn't see calculation {y} number on butuh diproses metric
+    And user shouldn't see calculation {x} + {y} number on butuh diproses metric
+- When user get {x} orders with status : paid, shipping dispute and return from start month until today
+    And user get {y} orders with status : unpaid, awaiting shipment, shipping arrived, shipping, complete, cancel from start month until today
+    And Melaka still connected to Tiktok
+    And today, user check total order metric
+    Then user see calculation {x} + {y} number on total order metric
+    And user shouldn't see calculation {x} number only on total order metric
+    And user shouldn't see calculation {y} number only on total order metric
+- When user get {x} orders with status : paid, shipping dispute and return from start month until today
+    And user get {y} orders with status : unpaid, awaiting shipment, shipping arrived, shipping, complete, cancel from start month until today
+    And Melaka has expired connection to Tiktok on today
+    And today, user check total order metric
+    Then user should still see calculation {x} number on butuh diproses metric
+    And user shouldn't see calculation {y} number on butuh diproses metric
+    And user shouldn't see calculation {x} + {y} number on butuh diproses metric
+- When user get {x} orders with status : shipping arrived and complete from start month until today
+    And user get {y} orders with status : unpaid, paid, awaiting shipment, shipping, cancel and return from start month until today
+    And Melaka still connected to Tiktok
+    And today, user check total order metric
+    Then user see calculation {x} number on order selesai metric
+    And user shouldn't see calculation {y} number only on order selesai metric
+    And user shouldn't see calculation {x} + {y} number only on total order metric
+- When user get {x} orders with status : shipping arrived and complete from start month until today
+    And user get {y} orders with status : unpaid, paid, awaiting shipment, shipping, cancel and return from start month until today
+    And Melaka has expired connection to Tiktok on today
+    And today, user check total order metric
+    Then user see calculation {x} number on order selesai metric
+    And user shouldn't see calculation {y} number only on order selesai metric
+    And user shouldn't see calculation {x} + {y} number only on total order metric
 
 Questions
-end_date is today is current hour minute second or 23:59:59 ?
-Perbedaan OMS status antara Story dengan Technical Research Doc
-Kalkulasi kecepatan pengemasan didapat dari mana, ga ada di acceptance criteria ?
-Untuk Tiktok, UNPAID itu masuk ke metric Butuh Diproses ?
+- end_date is today is current hour minute second or 23:59:59 ?
+- Status PAID, ACCEPTED, OUTSTANDING_PASSED, INVALID_RESI_INPUT, REJECTED_RESI_INPUT, SHIPPING_DISPUTE, FRAUD_REVIEW, CANCELLED_BY_FRAUD, RETURN
+    perlu diupdate untuk Tiktok status ?
+- Di Toped and Shopee, Order Selesai hanya untuk Completed, sedangkan di Tiktok, Order Selesai untuk Completed dan Shipping Arrived ?
 
+
+SAAS-6473 - Reviewed
+- When buyer already accept the package from courier and request refund and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping arrived to shipping dispute (order bermasalah)
+- When buyer request refund and seller accept refund and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to cancel (order batal)
+- When buyer request refund return and buyer not yet send problematic package to seller and seller accept refund return and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to shipping dispute (order bermasalah)
+- When buyer request refund return and buyer already send problematic package to seller and seller accept refund return and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to shipping dispute (order bermasalah)
+- When buyer request refund return and seller accept refund return and seller already verify ok the problematic package from buyer and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to return (order diretur) - tab order batal bermasalah
+- When buyer request refund return and seller accept refund return and seller already verify not ok the problematic package from buyer and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping dispute (order bermasalah) to shipping arrived (order telah diterima oleh pelanggan dan menunggu konfirmasi)
+- When seller already verify not ok the problematic package (seller reject refund return from buyer) and there is auto update status from Tiktok and webhook run from Tiktok to Melaka
+    Then Melaka OMS should show changes of that order from shipping arrived (order telah diterima oleh pelanggan dan menunggu konfirmasi) to completed (order selesai)
+- Validate order list elements for Bermasalah
+    - Order Status value
+    - Icon Marketplace
+    - Tooltip created order : text, icon
+    - Order Number : title, value
+    - Jasa Pengiriman : title, value, tooltip
+    - Product : image, title, variant, sku, quantity, price
+    - Detail Pesanan button
+    - Particular order sync : value, button
+    - Total Pendapatan : title, value
+    - Buka Seller Center Button
+- When order status is shipping dispute Then user see order history title of Order Bermasalah
+    And order history content of Aduh, ada masalah dari orderan Kamu. Ayo cek di seller center!
+    And status update : Diupdate dari Tiktok
+    And creation date time of order status shipping dispute
+
+SAAS-6422 - Reviewed
+- When order have product with non variant
+    Then order card show product name on product name level
+    And order card show product name on variant name level (below product name level)
+    And order card show product sku code on variant name level
+    And order card show product x {quantity} on variant name level
+    And order card show product price after discount on variant name level
+- When order have product with single variant
+    Then order card show product name on product name level
+    And order card show that single variant name on variant name level (below product name level)
+    And order card show that single variant sku code on variant name level
+    And order card show that single variant x {quantity} on variant name level
+    And order card show that single variant price after discount on variant name level
+- When order have product with multi variant (variant A & B)
+    Then order card show product name on product name level
+    And order card show that variant A name on variant name level (below product name level)
+    And order card show sku code variant A on variant name level
+    And order card show x {quantity} variant A on variant name level
+    And order card show variant A price after discount on variant name level
+    And order card show that variant B name on variant name level (below product name level)
+    And order card show sku code variant B on variant name level
+    And order card show x {quantity} variant B on variant name level
+    And order card show variant B price after discount on variant name level
+
+ SAAS-6617 - Reviewed
+ - When there is order status of paid Then acc journal income entry should not be increased
+ - When there is order status of complete without product discount
+    Then acc journal income entry should be increased with calculation of income from product price only
+ - When there is order status of complete with product discount
+    Then acc journal income entry should be increased with calculation of income from product price - product discount
+ - When there is order status of complete with voucher seller
+     Then acc journal income entry should be increased with calculation of income from product price - voucher seller
