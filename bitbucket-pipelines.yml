@@ -447,6 +447,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-melaka-catalog-promotion-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Melaka Catalog Promotion Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-regression-mcp-serial --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -589,6 +600,17 @@ steps:
         - node
       script:
         - npx playwright test --grep @melaka-smoke-test-serial-onb --retries=1 --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion
+      name: 'Melaka Catalog Promotion - Smoke Test - E2E Test Melaka Catalog Promotion'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-smoke-test-serial-mcp --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1096,6 +1118,7 @@ pipelines:
         #- step: *saas-nightly-desktop-promotion-whatsapp-single-worker
         - step: *saas-nightly-desktop-melaka-market-register-multi-worker
         - step: *saas-nightly-mobile-price-monitoring-multi-worker
+        - step: *saas-nightly-desktop-melaka-catalog-promotion-single-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -1141,6 +1164,7 @@ pipelines:
         #- step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:

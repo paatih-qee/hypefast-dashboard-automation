@@ -201,6 +201,11 @@ async verifyVerifiedAccountAfterChangeEmail(new_account_data, old_account_data) 
     await expect(this.page.locator(this.verified_email_icon)).toBeVisible();
 }
 
+async verifyPhoneNumber(phone_number) {
+    // Validate phone number
+    await expect(this.page.locator(this.edit_profile_nomor_telepon_txt)).toContainText(phone_number);
+}
+
 }
 
 module.exports = {EditProfilePage};

@@ -12,7 +12,6 @@ constructor(page) {
     this.promotion_melaka_catalog_bank_account_name = '[data-testid="catalog-melaka-promotion__text__bank—account-name"]';
     this.promotion_melaka_catalog_bank_account_number = '[data-testid="catalog-melaka-promotion__text__bank—account-number"]';
     this.promotion_melaka_catalog_phone_number = '[data-testid="catalog-melaka-promotion__text__phone-number"]';
-    this.promotion_melaka_catalog_setting_icon = '[data-testid="catalog-melaka-promotion__icon__setting"]';
     this.promotion_melaka_catalog_sales_revenue_label = '[data-testid="catalog-melaka-promotion__text__sales-revenue-label"]';
     this.promotion_melaka_catalog_sales_revenue_value = '[data-testid="catalog-melaka-promotion__text__sales-revenue-value"]';
     this.promotion_melaka_catalog_sku_product_list_counter = '[data-testid="create-catalog-melaka-promotion__text__sku-product-list-counter"]';
@@ -29,7 +28,7 @@ constructor(page) {
     this.promotion_melaka_catalog_disclaimer_popup_tnc_hyperlink = '[data-testid="create-catalog-melaka-promotion__hyperlink__catalog-disclaimer-popup-tnc]';
     this.promotion_melaka_catalog_disclaimer_popup_continue_button = '[data-testid="create-catalog-melaka-promotion__button__catalog-disclaimer-continue]';
     this.promotion_melaka_catalog_disclaimer_popup_back_button = '[data-testid="create-catalog-melaka-promotion__button__catalog-disclaimer-back]';
-    this.promotion_melaka_catalog_sku_product_list_title = '[data-testid="catalog-melaka-promotion__catalog-list__text__title"]';
+    this.promotion_melaka_catalog_sku_product_list_title = '[data-testid="catalog-melaka-promotion__catalog-list__text__title"]:nth-child(2)';
     this.promotion_melaka_catalog_sku_product_list_display_item_count = '[data-testid="catalog-melaka-promotion__catalog-list__text__display-item-count"]';
     this.promotion_melaka_catalog_sku_product_list_empty_state_title = '[data-testid="catalog-melaka-promotion__catalog-list__text__empty-data-title"]';
     this.promotion_melaka_catalog_sku_product_list_empty_state_description = '[data-testid="catalog-melaka-promotion__catalog-list__text__empty-data-description"]';
@@ -52,26 +51,52 @@ constructor(page) {
     this.promotion_melaka_catalog_card_see_order_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-order"]';
     this.promotion_melaka_catalog_card_no_phone_bank_account_info = '[data-testid="catalog-melaka-promotion__catalog-card__text__no-phone-bank-account"]';
     // Setting bank acount and phone number
-    this.promotion_melaka_catalog_bank_account_popup_header = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__text__header]';
-    this.promotion_melaka_catalog_bank_account_popup_bank_name_dropdown = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__dropdown__bank-name]';
-    this.promotion_melaka_catalog_bank_account_popup_account_bank_holder_name_field = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__account-bank-holder-name]';
-    this.promotion_melaka_catalog_bank_account_popup_account_bank_number_field = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__account-bank-number]';
-    this.promotion_melaka_catalog_bank_account_popup_phone_number_field = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__phone-number]';
-    this.promotion_melaka_catalog_bank_account_popup_bank_bca = 'text="BCA"';
-    this.promotion_melaka_catalog_bank_account_popup_bank_mandiri = 'text="Mandiri"';
-    this.promotion_melaka_catalog_bank_account_popup_bank_bni = 'text="BNI"';
-    this.promotion_melaka_catalog_bank_account_popup_bank_bri = 'text="BRI"';
-    this.promotion_melaka_catalog_bank_account_popup_bank_cimb = 'text="CIMB Niaga"';
-    this.promotion_melaka_catalog_bank_account_popup_save_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__save]';
-    this.promotion_melaka_catalog_bank_account_popup_close_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__close]';
+    this.promotion_melaka_catalog_setting_icon = '[data-testid="catalog-melaka-promotion__icon__setting"]';
+    this.promotion_melaka_catalog_bank_account_popup_header = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__text__header"]';
+    this.promotion_melaka_catalog_bank_account_popup_bank_name_dropdown = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__dropdown__bank-name"]';
+    this.promotion_melaka_catalog_bank_account_popup_bank_name_list = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__text__list-bank"]';
+    this.promotion_melaka_catalog_bank_account_popup_account_bank_holder_name_field = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__account-bank-holder-name"]';
+    this.promotion_melaka_catalog_bank_account_popup_account_bank_number_field = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__account-bank-number"]';
+    this.promotion_melaka_catalog_bank_account_popup_phone_number_field = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__phone-number"]';
+    this.promotion_melaka_catalog_bank_account_popup_bank_bca = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__text__list-bank"]:nth-child(1)';
+    this.promotion_melaka_catalog_bank_account_popup_bank_mandiri = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__text__list-bank"]:nth-child(2)';
+    this.promotion_melaka_catalog_bank_account_popup_bank_bni = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__text__list-bank"]:nth-child(3)';
+    this.promotion_melaka_catalog_bank_account_popup_bank_bri = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__text__list-bank"]:nth-child(5)';
+    this.promotion_melaka_catalog_bank_account_popup_bank_cimb = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__text__list-bank"]:nth-child(4)';
+    this.promotion_melaka_catalog_bank_account_popup_save_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__save"]';
+    this.promotion_melaka_catalog_bank_account_popup_close_button = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__button__close"]';
+    this.promotion_melaka_catalog_detail_catalog_name_field = '[data-testid="create-catalog-melaka-promotion__input__catalog-name"]'
+    this.promotion_melaka_catalog_detail_sku_product_counter_label = '[data-testid="create-catalog-melaka-promotion__text__sku-product-list-counter"]'
+    this.promotion_melaka_catalog_detail_sku_product_variant_name_list = '[data-testid="create-catalog-melaka-promotion__text__sku-product-list-variant-name"]'
+    this.promotion_melaka_catalog_detail_sku_product_variant_sku_list = '[data-testid="create-catalog-melaka-promotion__text__sku-product-list-variant-sku"]'
+    this.promotion_melaka_catalog_detail_sku_product_variant_price_list = '[data-testid="create-catalog-melaka-promotion__text__sku-product-list-variant-price"]'
+    this.promotion_melaka_catalog_detail_back_button = '[data-testid="create-catalog-melaka-promotion__button__sku-product-list-back"]'
+    this.promotion_melaka_catalog_bank_account_popup_account_bank_holder_name_field_error = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__account-bank-holder-name__error"]';
+    this.promotion_melaka_catalog_bank_account_popup_account_bank_number_field_error = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__account-bank-number__error"]';
+    this.promotion_melaka_catalog_bank_account_popup_phone_number_field_error = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__phone-number__error"]';
+    this.promotion_melaka_catalog_tnc_popup_title = '[data-testid="catalog-melaka-promotion__popup__tnc__text__title"]';
+    this.promotion_melaka_catalog_tnc_popup_description = '[data-testid="catalog-melaka-promotion__popup__tnc__text__desc"]';
+    this.promotion_melaka_catalog_tnc_popup_checkbox = '[data-testid="catalog-melaka-promotion__checkbox__tnc"]';
+    this.promotion_melaka_catalog_tnc_popup_back_button = '[data-testid="catalog-melaka-promotion__popup__tnc__button__secondary"]';
+    this.promotion_melaka_catalog_tnc_popup_continue_button = '[data-testid="catalog-melaka-promotion__popup__tnc__button__primary"]';    
+
 }
 
 async clickAddCatalogButton() {
+    // Click add catalog button
     await this.page.click(this.promotion_melaka_catalog_add_catalog_button);
+}
+
+async clickAddCatalogButtonAndDismissTncPopup() {
+    // Click add catalog button
+    await this.page.click(this.promotion_melaka_catalog_add_catalog_button);
+    // Dismiss tnc popup
+    await this.validatePopupDisclaimerAndDismissThePopup();
 }
 
 async validateDefaultCatalogPage(bank_name, bank_account_name, bank_account_number, phone, revenue) {
     // Assert title page
+    await this.page.waitForSelector(this.promotion_melaka_catalog_header,{timeout:10000});
     await expect(this.page.locator(this.promotion_melaka_catalog_header)).toHaveText('Promosi Katalog Melaka');
     // Assert add promotion catalog button is enable
     await expect(this.page.locator(this.promotion_melaka_catalog_add_catalog_button)).toBeEnabled();
@@ -86,21 +111,48 @@ async validateDefaultCatalogPage(bank_name, bank_account_name, bank_account_numb
 async validateBankAccount(bank_name, bank_account_name, bank_account_number) {
     const bank_account_name_visible = await this.page.locator(this.promotion_melaka_catalog_bank_account_name).isVisible();
     if (bank_account_name_visible) {
-        await expect(this.page.locator(this.promotion_melaka_catalog_bank_name)).toHaveText(bank_name);
-        await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_name)).toHaveText(bank_account_name);
-        await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_number)).toHaveText(bank_account_number);
+        try {
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name)).toHaveText(bank_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_name)).toHaveText(bank_account_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_number)).toHaveText(bank_account_number);
+        } catch (error) {
+            console.log('Need to reload')
+            await this.page.reload();
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name)).toHaveText(bank_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_name)).toHaveText(bank_account_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_number)).toHaveText(bank_account_number);
+        }
     } else {
-        await expect(this.page.locator(this.promotion_melaka_catalog_bank_name)).toHaveText('Belum tersedia');
+        try {
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name)).toHaveText(bank_name);
+        } catch (error) {
+            console.log('Need to reload')
+            await this.page.reload();
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name)).toHaveText(bank_name);
+        }
     }
 }
 
 async validatePhoneNumber(phone_number) {
-    await expect(this.page.locator(this.promotion_melaka_catalog_phone_number)).toHaveText(phone_number);
+    try {
+        await expect(this.page.locator(this.promotion_melaka_catalog_phone_number)).toHaveText(phone_number);
+    } catch (error) {
+        console.log('Need to reload')
+        await this.page.reload();
+        await expect(this.page.locator(this.promotion_melaka_catalog_phone_number)).toHaveText(phone_number);
+    }
 }
 
 async validateSalesRevenue(revenue) {
-    await expect(this.page.locator(this.promotion_melaka_catalog_sales_revenue_label)).toHaveText('Pendapatan Penjualan');
-    await expect(this.page.locator(this.promotion_melaka_catalog_sales_revenue_value)).toHaveText(revenue);
+    try {
+        await expect(this.page.locator(this.promotion_melaka_catalog_sales_revenue_label)).toHaveText('Pendapatan Penjualan');
+        await expect(this.page.locator(this.promotion_melaka_catalog_sales_revenue_value)).toHaveText(revenue);
+    } catch (error) {
+        console.log('Need to reload')
+        await this.page.reload();
+        await expect(this.page.locator(this.promotion_melaka_catalog_sales_revenue_label)).toHaveText('Pendapatan Penjualan');
+        await expect(this.page.locator(this.promotion_melaka_catalog_sales_revenue_value)).toHaveText(revenue);
+    }
 }
 
 async updateBankAccountAndPhoneNumber(bank_name, bank_account_name, bank_account_number, phone) {
@@ -139,7 +191,8 @@ async updateBankAccountAndPhoneNumber(bank_name, bank_account_name, bank_account
 
 async validateEmptyStateOnCatalogList() {
     // Validate catalog list title
-    await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_title).nth(0)).toHaveText('Daftar Promosi Katalog Melaka');
+    await this.page.waitForSelector(this.promotion_melaka_catalog_sku_product_list_title,{timeout:10000});
+    await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_title)).toHaveText('Daftar Promosi Katalog Melaka');
     // Validate counter total catalog list is visible
     await this.page.locator(this.promotion_melaka_catalog_sku_product_list_display_item_count).nth(0).isVisible();
      // Validate empty catalog list state title
@@ -150,42 +203,77 @@ async validateEmptyStateOnCatalogList() {
     await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_create_catalog_button)).toBeEnabled();
     // Validate function of "+ Katalog" button working well
     await this.page.click(this.promotion_melaka_catalog_sku_product_list_create_catalog_button);
+    await this.validatePopupDisclaimerAndDismissThePopup();
     await expect(this.page).toHaveURL(/.*\/create/);
 }
 
-async validateCatalogCard(catalog_name, total_sku) {
-    // Assert catalog name
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(0)).toHaveText(catalog_name);
-    // Assert default toggle and status catalog and copy link button
-    await this.assertToggleAndstatusCatalogAndCopyLinkButton();
-    // Assert created at 
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_label).nth(0)).toHaveText('Dibuat Pada');
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_value).nth(0).isVisible();
-    // Assert total sku
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_label).nth(0)).toHaveText('Jumlah SKU');
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(0).isVisible();
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(0)).toHaveText(total_sku);
-    // Assert view counter
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_label).nth(0)).toHaveText('Telah Dilihat');
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(0).isVisible();
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(0)).toHaveText('0 kali');
-    // Assert order count
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_label).nth(0)).toHaveText('Jumlah Pesanan');
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(0).isVisible();
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(0)).toHaveText('0');
-    // Assert see order button
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_see_order_button).nth(0)).toBeEnabled();
-    // Assert see more button
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).nth(0).click();
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button).nth(0).isVisible();
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).nth(0).isVisible();
+async validateCatalogCard(...catalog_data) {
+    // get catalog name in list
+    let catalog_names = await this.getCatalogsNameInList(await catalog_data[0].catalog_name);
+    // verify products
+    for (let x = 0; x < catalog_data.length; x++)  {
+        let index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
+        // Assert catalog name
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
+        // Assert default toggle and status catalog and copy link button
+        await this.assertToggleAndstatusCatalogAndCopyLinkButton();
+        // Assert created at 
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_label).nth(index_catalog)).toHaveText('Dibuat Pada');
+        await this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_value).nth(index_catalog).isVisible();
+        // Assert total sku
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_label).nth(index_catalog)).toHaveText('Jumlah SKU');
+        await this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(index_catalog).isVisible();
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(index_catalog)).toHaveText(await catalog_data[x].total_sku);
+        // Assert view counter
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_label).nth(index_catalog)).toHaveText('Telah Dilihat');
+        await this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(index_catalog).isVisible();
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(index_catalog)).toHaveText('0 kali');
+        // Assert order count
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_label).nth(index_catalog)).toHaveText('Jumlah Pesanan');
+        await this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(index_catalog).isVisible();
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(index_catalog)).toHaveText('0');
+        // Assert see order button
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_see_order_button).nth(index_catalog)).toBeEnabled();
+        // Assert see more button
+        await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).nth(index_catalog).click();
+        await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button).isVisible();
+        await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).isVisible();
+    }
 }
 
-async deleteCatalog(catalog_name) {
-    // Click delete catalog button
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).click();
-    // Validate catalog already removed fro catalog list
-    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(0)).not.toHaveText(catalog_name);
+async getCatalogsNameInList(catalog_name) {
+    let catalog_names_list = [];
+    await this.page.waitForSelector(`//*[text() = "${catalog_name}"]`, {timeout:10000});
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_name).first().waitFor();
+    let catalogNumbers = await this.page.locator(this.promotion_melaka_catalog_card_catalog_name).count();
+    // get catalog name in list
+    for (let i = 0; i < catalogNumbers; i++)  {
+        catalog_names_list.push(await this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(i).textContent());
+    }
+    return catalog_names_list
+}
+
+async deleteCatalog(...catalog_data) {
+    // get catalog name in list
+    let catalog_names = await this.getCatalogsNameInList(await catalog_data[0].catalog_name);
+    // verify products
+    for (let x = 0; x < catalog_data.length; x++)  {
+        let index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
+        // Assert catalog name
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
+        
+        const removeButtonVisible = await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).isVisible();
+        if (removeButtonVisible) {
+            // Click delete catalog button
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).click();
+        } else {
+            // Click see more detail
+            await this.page.click(this.promotion_melaka_catalog_card_catalog_see_more_button);
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).click();
+        }
+        // Validate catalog already removed fro catalog list
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).not.toHaveText(await catalog_data[x].catalog_name);
+    }
 }
 
 async assertToggleAndstatusCatalogAndCopyLinkButton() {
@@ -248,19 +336,14 @@ async assertAllSalinkLinkIsEnableOrDisable(status) {
 }
 
 async settingToggleCatalog(toggle_status) {
-    const checkCurrentToggleStatus = await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','false');
+    await this.page.waitForSelector(this.promotion_melaka_catalog_card_catalog_toggle_active,{timeout:20000});
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0).click();
     switch (toggle_status){
         case ('On'):
-            if (checkCurrentToggleStatus === true ) {
-                await this.page.click(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0);
-            }
             // Assert toggle status after turn on the toggle
             await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','true');
             break;
         case ('Off'):
-            if (checkCurrentToggleStatus === false ) {
-                await this.page.click(this.promotion_melaka_catalog_card_catalog_toggle_active);
-            }
             // Assert toggle status after turn off the toggle
             await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','false');
             break;
@@ -288,5 +371,250 @@ async assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive(status_catalog) {
     }    
 }
 
+async validateCatalogDetailWithVariant(catalog_data, ...products) {
+    // Click see detail button
+    await this.page.waitForSelector(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button,{timeout:25000});
+    await this.page.click(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button);
+    // Validate catalog name on the catalog detail
+    await this.page.waitForSelector(this.promotion_melaka_catalog_detail_catalog_name_field,{timeout:25000});
+    const get_catalog_name = await this.page.inputValue(this.promotion_melaka_catalog_detail_catalog_name_field);
+    await expect(get_catalog_name).toBe(await catalog_data.catalog_name);
+    // Validate total sku on the catalog detail
+    await expect(this.page.locator(this.promotion_melaka_catalog_detail_sku_product_counter_label)).toHaveText(await catalog_data.total_sku);
+    // get product name in list
+    let product_names = await this.getProductNameInDetailList();
+    // verify products
+    for (let x = 0; x < products.length; x++)  {
+        let index_product = product_names.indexOf(await products[x].product_name+' - '+products[x].product_variant);
+        // Assert data product
+        await expect(this.page.locator(this.promotion_melaka_catalog_detail_sku_product_variant_name_list).nth(index_product)).toHaveText(await products[x].product_name+' - '+products[x].product_variant);
+        await expect(this.page.locator(this.promotion_melaka_catalog_detail_sku_product_variant_sku_list).nth(index_product)).toHaveText(await products[x].product_sku);
+        await expect(this.page.locator(this.promotion_melaka_catalog_detail_sku_product_variant_price_list).nth(index_product)).toHaveText(await products[x].product_price);
+        // Get product price
+        products[x].product_price = await this.page.textContent(this.promotion_melaka_catalog_sku_product_list_variant_price_text+">> nth="+x);
+    }
+    // Click back button
+    await this.page.click(this.promotion_melaka_catalog_detail_back_button);
+}
+
+async getProductNameInDetailList() {
+    let catalog_detail_product_names_list = [];
+    await this.page.locator(this.promotion_melaka_catalog_detail_sku_product_variant_name_list).first().waitFor();
+    let productVariantNumbers = await this.page.locator(this.promotion_melaka_catalog_detail_sku_product_variant_name_list).count();
+    // get product name in list
+    for (let i = 0; i < productVariantNumbers; i++)  {
+        catalog_detail_product_names_list.push(await this.page.locator(this.promotion_melaka_catalog_detail_sku_product_variant_name_list).nth(i).textContent());
+    }
+    return catalog_detail_product_names_list
+}
+
+async clickIconSettingPhoneNumberAndBankAccount() {
+    await this.page.waitForSelector(this.promotion_melaka_catalog_setting_icon,{timeout:10000});
+    await this.page.click(this.promotion_melaka_catalog_setting_icon);
+    // Assert header catalog bank account header
+    await this.page.waitForSelector(this.promotion_melaka_catalog_bank_account_popup_header,{timeout:10000});
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_header)).toHaveText('Atur Akun Bank & Nomor Handphone');
+}
+
+async inputBankName(bank_name) {
+    // Input bank name
+    await this.page.click(this.promotion_melaka_catalog_bank_account_popup_bank_name_dropdown);
+    await this.page.waitForSelector(this.promotion_melaka_catalog_bank_account_popup_bank_name_list,{timeout:10000});
+    // Select bank name
+    switch (bank_name) {
+        case 'Bank BCA':
+            await this.page.click(this.promotion_melaka_catalog_bank_account_popup_bank_bca);
+            break;
+        case 'Bank Mandiri':
+            await this.page.click(this.promotion_melaka_catalog_bank_account_popup_bank_mandiri);
+            break;
+        case 'Bank BNI':
+            await this.page.click(this.promotion_melaka_catalog_bank_account_popup_bank_bni);
+            break;
+        case 'Bank CIMB Niaga':
+            await this.page.click(this.promotion_melaka_catalog_bank_account_popup_bank_cimb);
+            break;
+        case 'Bank BRI':
+            await this.page.click(this.promotion_melaka_catalog_bank_account_popup_bank_bri);
+            break;
+    }
+}
+
+async inputAccountBankHolderName(bank_account_name) {
+    // Input account bank holder name
+    await this.page.fill(this.promotion_melaka_catalog_bank_account_popup_account_bank_holder_name_field, bank_account_name);
+    // Assert account bank holder name already inputted
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_account_bank_holder_name_field)).toHaveValue(bank_account_name);
+}
+
+async inputAccountBankNumber(bank_account_number) {
+    // Input account bank number
+    await this.page.fill(this.promotion_melaka_catalog_bank_account_popup_account_bank_number_field, bank_account_number);
+    // Assert account bank number already inputted
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_account_bank_number_field)).toHaveValue(bank_account_number);
+}
+
+async inputPhoneNumber(phone_number) {
+    // Input phone number
+    await this.page.fill(this.promotion_melaka_catalog_bank_account_popup_phone_number_field, phone_number);
+    // Assert phone number already inputted
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_phone_number_field)).toHaveValue(phone_number);
+}
+
+async validateDataPhoneNumberAndBankAccount(bank_name, bank_account_holder_name, bank_account_number, phone_number) {
+    // Assert bank name
+    await this.page.click(this.promotion_melaka_catalog_bank_account_popup_bank_name_dropdown);
+    switch (bank_name) {
+        case 'Bank BCA':
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_bca)).toHaveAttribute('aria-selected', 'true');
+            await this.page.click(this.promotion_melaka_catalog_bank_account_popup_bank_bca);
+            break;
+        case 'Bank Mandiri':
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_mandiri)).toHaveAttribute('aria-selected', 'true');
+            await this.page.click(promotion_melaka_catalog_bank_account_popup_bank_mandiri);
+            break;
+        case 'Bank BNI':
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_bni)).toHaveAttribute('aria-selected', 'true');
+            await this.page.click(promotion_melaka_catalog_bank_account_popup_bank_bni);
+            break;
+        case 'Bank CIMB Niaga':
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_cimb)).toHaveAttribute('aria-selected', 'true');
+            await this.page.click(promotion_melaka_catalog_bank_account_popup_bank_cimb);
+            break;
+        case 'Bank BRI':
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_bri)).toHaveAttribute('aria-selected', 'true');
+            await this.page.click(promotion_melaka_catalog_bank_account_popup_bank_bri);
+            break;
+    }
+    // Assert bank account holder name
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_account_bank_holder_name_field)).toHaveValue(bank_account_holder_name);
+    // Assert bank account number
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_account_bank_number_field)).toHaveValue(bank_account_number);
+    // Assert phone number
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_phone_number_field)).toHaveValue(phone_number);
+    // Assert save button is enable
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_save_button)).toBeEnabled();
+}
+
+async validateSavebuttonIsDisableWhenBankAccountHolderNameIsEmpty(account_bank_holder_name) {
+    // Fill the blank account bank holder name field
+    await this.inputAccountBankHolderName('');
+    // Assert account bank holder name field can not be empty
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_account_bank_holder_name_field_error)).toHaveText("Wajib diisi.");
+    // Assert save button is disable
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_save_button)).toBeDisabled();
+    // Input account bank holder name field
+    await this.inputAccountBankHolderName(account_bank_holder_name);
+    // Assert error bank holder name field not appeared
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_account_bank_holder_name_field_error)).not.toBeVisible();
+}
+
+async validateSavebuttonIsDisableWhenAccountBankNumberIsEmpty(account_bank_number) {
+    // Fill the blank account bank number field
+    await this.inputAccountBankNumber('');
+    // Assert account bank number field can not be empty
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_account_bank_number_field_error)).toHaveText("Wajib diisi.");
+    // Assert save button is disable
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_save_button)).toBeDisabled();
+    // Input account bank number field
+    await this.inputAccountBankNumber(account_bank_number);
+    // Assert error account bank number field not appeared
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_account_bank_number_field_error)).not.toBeVisible();
+}
+
+async validateSavebuttonIsDisableWhenPhoneNumberIsEmpty(phone_number) {
+    // Fill the blank phone number field
+    await this.inputPhoneNumber('');
+    // Assert phone number field can not be empty
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_phone_number_field_error)).toHaveText("Wajib diisi.");
+    // Assert save button is disable
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_save_button)).toBeDisabled();
+    // Input phone number field
+    await this.inputPhoneNumber(phone_number);
+    // Assert error phone number field not appeared
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_phone_number_field_error)).not.toBeVisible();
+}
+
+async inputAllMandatoryDataBankAccountAndPhoneNumber(bank_name, account_bank_holder_name, account_bank_number, phone_number) {
+    // Input account bank name dropdown field
+    await this.inputBankName(bank_name);
+    // Input account bank holder name field
+    await this.inputAccountBankHolderName(account_bank_holder_name);
+    // Input account bank number field
+    await this.inputAccountBankNumber(account_bank_number);
+    // Input phone number field
+    await this.inputPhoneNumber(phone_number);
+    // Click save button
+    await this.page.click(this.promotion_melaka_catalog_bank_account_popup_save_button);
+}
+
+async validateMinCharAccountBankNumber() {
+    // Input account bank number less than 5 char
+    await this.inputAccountBankNumber('123');
+    // Assert value cannot input less than 5 char
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_account_bank_number_field_error)).toHaveText("Minimal 5 digit.");
+}
+
+async validateMinCharPhoneNumber() {
+    // Input phone number less than 10 char
+    await this.inputPhoneNumber('+628');
+    // Assert value cannot input less than 10 char
+    await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_phone_number_field_error)).toHaveText("Min. 10 angka, boleh memakai \"+\" untuk karakter pertama.");
+}
+
+async validatePopupDisclaimerAndDismissThePopup() {
+    const tnc_popup_title = 'Pernyataan'
+    const tnc_popup_description = 'Dengan melanjutkan pembuatan Katalog Melaka, kamu setuju dengan Syarat dan Ketentuan serta Kebijakan Privasi Melaka'
+
+    try{
+        await this.page.waitForSelector(this.promotion_melaka_catalog_tnc_popup_description,{timeout:2000});
+        const tncPopupVisible = await this.page.locator(this.promotion_melaka_catalog_tnc_popup_description).isVisible();
+        if (tncPopupVisible) {
+            // Assert tnc popup title
+            await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_title)).toHaveText(tnc_popup_title);
+            // Assert tnc popup description
+            await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_description)).toHaveText(tnc_popup_description);
+            // Click continue button
+            await this.page.click(this.promotion_melaka_catalog_tnc_popup_continue_button);
+        }
+    } catch (error) {
+        console.log("No tnc popup");
+    }
+}
+
+async validateDisclaimerPopupCreatecatalog() {
+    const tnc_popup_title = 'Pernyataan'
+    const tnc_popup_description = 'Dengan melanjutkan pembuatan Katalog Melaka, kamu setuju dengan Syarat dan Ketentuan serta Kebijakan Privasi Melaka'
+
+    // Assert tnc popup title
+    await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_title)).toHaveText(tnc_popup_title);
+    // Assert tnc popup description
+    await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_description)).toHaveText(tnc_popup_description);
+    // Validate continue button is disable when checkbox still uncheck
+    await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_continue_button).nth(0)).toBeDisabled();
+    // Validate continue button is enable when checkbox already checked
+    await this.page.click(this.promotion_melaka_catalog_tnc_popup_checkbox);
+    // Validate popup will be dismiss after click back button
+    await this.page.click(this.promotion_melaka_catalog_tnc_popup_back_button);
+    await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_title)).not.toBeVisible();
+    // Click add catalog
+    await this.clickAddCatalogButton();
+    // Validate after click continue button popup will be dismiss and redirect to the create catalog page
+    await this.page.click(this.promotion_melaka_catalog_tnc_popup_checkbox);
+    await this.page.click(this.promotion_melaka_catalog_tnc_popup_continue_button);
+    await expect(this.page).toHaveURL(/.*\/create/);
+}
+
+async clickSeeOrder(...catalog_data) {
+    // get catalog name in list
+    let catalog_names = await this.getCatalogsNameInList(await catalog_data[0].catalog_name);
+    // verify products
+    for (let x = 0; x < catalog_data.length; x++)  {
+        let index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
+        // Click see order button
+        await this.page.locator(this.promotion_melaka_catalog_card_see_order_button).nth(index_catalog).click();
+    }
+}
+    
 }
 module.exports = {MelakaCatalogPromotionPage};

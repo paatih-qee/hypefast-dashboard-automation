@@ -314,6 +314,9 @@ constructor(page) {
     this.my_order_popup_filter_shipping_dispute_order_field = '[data-testid="my-order__text__popup-filter-shipping-dispute-order"]';
     this.my_order_popup_filter_start_date_field = '[data-testid="my-order__field__popup-filter-start-date"]';
     this.my_order_popup_filter_end_date_field = '[data-testid="my-order__field__popup-filter-end-date"]';
+    this.my_order_detail_page_channel_name = '[data-testid="my-order-detail-page-detail-popup__text__channel"]';
+    this.my_order_detail_page_back_button = '[data-testid="my-order-detail-page__button__back"]:visible';
+    this.order_list_recipient_order = '[data-testid="my-order__text__order-list-time"]';
 }
 
 async verifyNoMPConnected() {
@@ -2141,6 +2144,86 @@ async validateTooltipDescription(status) {
         default:
             throw Error('Please input : CREATED, WAITING_3PL, PAID, ACCEPTED, INVALID_AWB_INPUT, REJECTED_AWB_INPUT');
     }
+}
+
+async verifyNoMPConnectedButHasOrderFromMelakaCatalogPromotion() {
+    await expect(this.page.locator(this.no_marketplace_popup_title)).not.toBeVisible();
+    await expect(this.page.locator(this.no_marketplace_popup_content)).not.toBeVisible();
+}
+
+async validateMelakaCatalogFilterInTheOrderList(channel) {
+    // Get total order on the order list
+    await this.page.locator(this.my_order_detail_order_button).first().waitFor();
+    let totalOrder = await this.page.locator(this.my_order_detail_order_button).count();
+    // Validate default on all tab
+    await expect(this.page.locator(this.all_tab)).toHaveAttribute('aria-selected','true');
+    // Open detail order
+    for (let i = 0; i < totalOrder; i++)  {
+        await this.page.locator(this.my_order_detail_order_button).nth(i).click();
+        // Assert marketplace name on the detail order
+        await expect(this.page.locator(this.my_order_detail_page_channel_name)).toHaveText(channel);
+        // Click close button order detail
+        await this.page.locator(this.my_order_detail_page_back_button).nth(0).click();
+    }
+}
+
+async validateOrderCardMelakacatalog(total_payment, catalog_data, recepient_data, ...products) {
+    // verify products on order card
+    let order_ids = await this.getOrderIdInList(await catalog_data.order_id);
+    for (let x = 0; x < catalog_data.length; x++)  {
+        let index_order_id = order_ids.indexOf(await catalog_data[x].order_id);
+        // Assert order id
+        await expect(this.page.locator(this.order_list_orderid).nth(index_order_id)).toHaveText(await catalog_data[x].order_id);
+        // Assert status order
+        await expect(this.page.locator(this.order_list_status).nth(index_order_id)).toHaveText(await catalog_data[x].status);
+        // Assert recipient order
+        await expect(this.page.locator(this.order_list_recipient_order).nth(index_order_id)).toHaveText(await recepient_data[x].name);
+        // Assert total price
+        await expect(this.page.locator(this.order_list_product_order_price_value).nth(index_order_id)).toHaveText(total_payment);
+    }
+
+    // Assert product variant on order card
+    let product_variants = await this.getCatalogsProductVariantNameInList(await catalog_data.order_id);
+    for (let x = 0; x < products.length; x++)  {
+        let index_product_variant = product_variants.indexOf(await products[x].product_variant);
+        // Assert product variant name
+        await expect(this.page.locator(this.order_list_product_variant_name).nth(index_product_variant)).toHaveText(await products[x].product_variant);
+        // Assert product variant sku
+        await expect(this.page.locator(this.order_list_product_variant_sku_value).nth(index_product_variant)).toHaveText(await products[x].product_sku);
+        // Assert product variant quantity
+        await expect(this.page.locator(this.order_list_product_variant_total).nth(index_product_variant)).toHaveText('x'+await products[x].quantity);
+        // Assert product variant price
+        await expect(this.page.locator(this.order_list_product_variant_price).nth(index_product_variant)).toHaveText(await products[x].product_price);
+    }
+}
+
+async getOrderIdInList(order_id) {
+    let order_id_list = [];
+    // Get total order id in list
+    await this.page.waitForSelector(`//*[text() = "${order_id}"]`, {timeout:10000});
+    await this.page.locator(this.order_list_orderid).first().waitFor();
+    let orderIdNumbers = await this.page.locator(this.order_list_orderid).count();
+    // get order id in order list
+    for (let i = 0; i < orderIdNumbers; i++)  {
+        order_id_list.push(await this.page.locator(this.order_list_orderid).nth(i).textContent());
+    }
+    return order_id_list
+}
+
+async getCatalogsProductVariantNameInList() {
+    let product_variant_list = [];
+    // Get total variant list on order card
+    await this.page.locator(this.order_list_product_variant_name).first().waitFor();
+    let productVariantNumbers = await this.page.locator(this.order_list_product_variant_name).count();
+    // get product variant in order list
+    for (let i = 0; i < productVariantNumbers; i++)  {
+        product_variant_list.push(await this.page.locator(this.order_list_product_variant_name).nth(i).textContent());
+    }
+    return product_variant_list
+}
+
+async clickDetailOrder() {
+    await this.page.locator(this.my_order_detail_order_button).click();
 }
 
 }

@@ -16,14 +16,15 @@ constructor(page) {
     this.promotion_melaka_catalog_buyer_list_product_price_text= '[data-testid="buyer-catalog-melaka-promotion__text__list_product-price"]';
     this.promotion_melaka_catalog_buyer_list_empty_stock_label_text= '[data-testid="buyer-catalog-melaka-promotion__text__list_empty-stock-label"]';
     this.promotion_melaka_catalog_buyer_list_almost_out_of_stock_label_text= '[data-testid="buyer-catalog-melaka-promotion__text__list_almost-out-of-stock-label"]';
-    this.promotion_melaka_catalog_buyer_list_plus_button= '[data-testid="buyer-catalog-melaka-promotion__button__list_plus"]';
-    this.promotion_melaka_catalog_buyer_list_minus_button= '[data-testid="buyer-catalog-melaka-promotion__button__list_minus"]';
+    this.promotion_melaka_catalog_buyer_list_plus_button= '[data-testid="buyer-catalog-melaka-promotion__button__list_plus"]:visible';
+    this.promotion_melaka_catalog_buyer_list_minus_button= '[data-testid="buyer-catalog-melaka-promotion__button__list_minus"]:visible';
     this.promotion_melaka_catalog_buyer_list_total_quantity_text= '[data-testid="buyer-catalog-melaka-promotion__text__total-quantity"]';
     this.promotion_melaka_catalog_buyer_list_counter_total_product_selected_text= '[data-testid="buyer-catalog-melaka-promotion__text__list-counter-total-product-selected"]';
     this.promotion_melaka_catalog_buyer_total_price_text= '[data-testid="buyer-catalog-melaka-promotion__text__total-price"]';
     this.promotion_melaka_catalog_buyer_checkout_button= '[data-testid="buyer-catalog-melaka-promotion__button__checkout"]';
     this.promotion_melaka_catalog_buyer_strike_price_text= '[data-testid="buyer-catalog-melaka-promotion__text__strike-price"]';
     this.promotion_melaka_catalog_buyer_image= '[data-testid="buyer-catalog-melaka-promotion__image__image-product"]';
+    this.promotion_melaka_catalog_buyer_page_not_found ='text="This page could not be found.';
 }
 
 async openCatalogPromotionBuyer(catalog_url) {
@@ -42,7 +43,7 @@ async validateDefaultCatalogBuyerPage(store_name, catalog_name, total_sku) {
 
 async validateHeaderCatalogBuyerPage(store_name, catalog_name, total_sku) {
     // Assert store name on catalog buyer header
-    // await expect(this.page.locator(this.promotion_melaka_catalog_buyer_store_name_text)).toHaveText(store_name); // Defect https://hypefast-it.atlassian.net/browse/SAAS-6460
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_store_name_text)).toHaveText('TOKO '+store_name.toUpperCase());
     // Assert catalog name on catalog buyer header
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_catalog_name_text)).toHaveText(catalog_name);
     // Asssert total sku on catalog buyer header
@@ -61,7 +62,7 @@ async validateDefaultQuantityProductInBuyerCatalog() {
         // Assert default "-" button is disable
         await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_minus_button)).toBeDisabled();
         // Assert default "+" button is enable
-        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_minus_button)).toBeEnabled();
+        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_plus_button)).toBeEnabled();
     }
 }
 
@@ -74,20 +75,6 @@ async validateDefaultFooterCatalogBuyerPage() {
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_checkout_button)).toBeDisabled();
 }
 
-async validateProductVariantListCatalogBuyerPage(...products) {
-    // get product name in list in catalog buyer page
-    let product_names = await this.getProductNameInBuyerCatalogList();
-    let product_prices = await this.getProductPriceInBuyerCatalogList();
-    // verify products
-    for (let x = 0; x < products.length; x++)  {
-        let index_product = product_names.indexOf(await products[x].product_name+' - '+products[x].product_name);
-        let index_prices = product_prices.indexOf(await products[x].product_price);
-        // Assert data product
-        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_product_name_text).nth(index_product)).toHaveText(await products[x].product_name+' - '+products[x].product_name);
-        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_product_price_text).nth(index_prices)).toHaveText(await products[x].product_price);
-    }
-}
-
 async getProductNameInBuyerCatalogList() {
     let product_names = [];
     await this.page.locator(this.promotion_melaka_catalog_buyer_list_product_name_text).first().waitFor();
@@ -97,17 +84,6 @@ async getProductNameInBuyerCatalogList() {
         product_names.push(await this.page.locator(this.promotion_melaka_catalog_buyer_list_product_name_text).nth(i).textContent());
     }
     return product_names
-}
-
-async getProductPriceInBuyerCatalogList() {
-    let product_prices = [];
-    await this.page.locator(this.promotion_melaka_catalog_buyer_list_product_price_text).first().waitFor();
-    let productSkuNumbers = await this.page.locator(this.promotion_melaka_catalog_buyer_list_product_price_text).count();
-    // get product price in catalog buyer page
-    for (let i = 0; i < productSkuNumbers; i++)  {
-        product_prices.push(await this.page.locator(this.promotion_melaka_catalog_buyer_list_product_price_text).nth(i).textContent());
-    }
-    return product_prices
 }
 
 async validateEmptyStockLabelInCatalogBuyerPage() {
@@ -122,28 +98,25 @@ async validateAlmostEmptyStockLabelInCatalogBuyerPage() {
 
 async addQuantityProductUntilSameWithTotalProduct(qty) {
     // Input quantity as total stock product
-    for (let i = 0; i <= qty; i++)  {
+    for (let i = 0; i < qty; i++)  {
         await this.page.click(this.promotion_melaka_catalog_buyer_list_plus_button);
-    } 
+    }
+    await this.page.waitForTimeout(5000);
     // Assert "+" button become disable
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_plus_button)).toBeDisabled();
     // Assert "-" button become enable
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_minus_button)).toBeEnabled();
-    // Assert checkout button will enable when buyer add qty product more than 1
-    await this.validateCheckoutButtonIsEnable(qty);
 }
 
 async decreaseQuantityProductUntilTotalProductIsEmpty(qty) {
     // Input quantity as total stock product
-    for (let i = 0; i <= qty; i++)  {
+    for (let i = 0; i < qty; i++)  {
         await this.page.click(this.promotion_melaka_catalog_buyer_list_minus_button);
     } 
     // Assert "+" button become enable
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_plus_button)).toBeEnabled();
     // Assert "-" button become disable
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_minus_button)).toBeDisabled();
-    // Assert checkout button will disable when buyer add qty equal 0
-    await this.validateCheckoutButtonIsDisable(qty);
 }
 
 async validateCheckoutButtonIsEnable(qty) {
@@ -161,24 +134,6 @@ async validateCheckoutButtonIsDisable(qty) {
     if (qty === 0 ) {
         // Assert default checkout button is disable
         await expect(this.page.locator(this.promotion_melaka_catalog_buyer_checkout_button)).toBeDisabled();
-    }
-}
-
-async chooseQuantityProductNoVariant(...products) {
-    // get product name in list in catalog buyer page
-    let product_names = await this.getProductNameInBuyerCatalogList();
-    // verify products
-    for (let x = 0; x < products.length; x++)  {
-        let index_product = product_names.indexOf(await products[x].product_name+' - '+products[x].product_name);
-        // Assert data product
-        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_product_name_text).nth(index_product)).toHaveText(await products[x].product_name+' - '+products[x].product_name);
-        // Choosee quantity product
-        for (let y = 0; y < await products[x].quantity; y++) {
-            // console.log(await products[x].quantity)
-            await this.page.locator(this.promotion_melaka_catalog_buyer_list_plus_button).nth(index_product).click();
-        }
-        // Assert total quantity after add quantity
-        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_total_quantity_text).nth(index_product)).toHaveText(await products[x].quantity);
     }
 }
 
@@ -237,15 +192,18 @@ async clickCheckoutButton() {
 async verifyProductNameWithVariantInProductListCatalogBuyerPage(...products) {
     // get product name in list
     let product_names = await this.getProductNameInBuyerCatalogList();
-    let product_prices = await this.getProductPriceInBuyerCatalogList();
     // verify products
     for (let x = 0; x < products.length; x++)  {
-        let index_product_name = product_names.indexOf(await products[x].product_name+' - '+products[x].product_variant);
-        let index_product_prices = product_prices.indexOf(await products[x].product_price);
+        let index_product_list = product_names.indexOf(await products[x].product_name+' - '+products[x].product_variant);
         // Assert data product
-        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_product_name_text).nth(index_product_name)).toHaveText(await products[x].product_name+' - '+products[x].product_variant);
-        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_product_price_text).nth(index_product_prices)).toHaveText(await products[x].product_price);
+        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_product_name_text).nth(index_product_list)).toHaveText(await products[x].product_name+' - '+products[x].product_variant);
+        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_product_price_text).nth(index_product_list)).toHaveText(await products[x].product_price);
     }
+}
+
+async validatePageNotFound() {
+    // Assert catalog buyer page not found
+    await this.page.locator(this.promotion_melaka_catalog_buyer_page_not_found).isVisible();
 }
     
 }

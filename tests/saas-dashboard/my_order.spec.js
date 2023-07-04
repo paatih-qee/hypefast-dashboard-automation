@@ -34,7 +34,7 @@ test('User open the order list page without marketplace connection and verify in
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Validate user can access other menu
-    await homePage.clickEditProfileMenu
+    await homePage.clickEditProfileMenu();
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Validate no marketplace connected popup in the order page
@@ -1735,4 +1735,23 @@ test('Validate tooltip description for all status on order card ( tags: @melaka-
     await myOrderPage.searchOrder('Order Id', '2211144WTUCASA999');
     // Validate tooltip description for order that has status rejected_awb_input
     await myOrderPage.validateTooltipDescription('REJECTED_AWB_INPUT');
+});
+
+test('Validate user can access oms when user has minimum 1 order from promotion catalog melaka and not connected yet with marketplace account ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+{
+    const account = {email:'promotion_catalog1@mail.com', password:'Testingdev123!'};
+
+    // SAAS-1537
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Open Marketplace Connection menu
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // Validate no connected to the marketplace account
+    await mpConnectionPage.verifyNoMarketplaceConnected();
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate no marketplace connected popup in the order page
+    await myOrderPage.verifyNoMPConnectedButHasOrderFromMelakaCatalogPromotion();
+    // Filter order list based on melaka catalog promotion
+    await myOrderPage.validateMelakaCatalogFilterInTheOrderList('Katalog Melaka')
 });
