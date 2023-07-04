@@ -130,6 +130,7 @@ async inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField() {
 
 async clickUbahEmailButton() {
     // Click ubah email button
+    await this.page.waitForSelector(this.ubah_email_button,{timeout:10000});
     await this.page.click(this.ubah_email_button);
 }
 

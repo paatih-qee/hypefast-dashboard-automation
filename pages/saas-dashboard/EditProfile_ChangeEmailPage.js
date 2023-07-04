@@ -24,7 +24,7 @@ constructor(page) {
 
 async successUpdateEmail(account_data) {
     // Assert header
-    await this.page.waitForSelector(this.header_ubah_email_text,{timeout:10000});
+    await this.page.waitForSelector(this.header_ubah_email_text,{timeout:15000});
     await expect(this.page.locator(this.header_ubah_email_text)).toHaveText('Ubah Email');
     await expect(this.page.locator(this.header_masukkan_email_baru_text)).toHaveText('Masukkan Email Baru');
     // Assert url

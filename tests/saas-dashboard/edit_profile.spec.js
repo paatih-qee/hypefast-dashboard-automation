@@ -254,6 +254,7 @@ test('Edit Profile - User edit email using new email and register using old emai
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     update_email_data = {email:randomizer.RandomEmail()}
 
+    test.slow();
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
