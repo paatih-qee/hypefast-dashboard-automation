@@ -1,0 +1,11 @@
+Feature : User validate filter with empty end date
+
+    GIVEN User validate stock movement filter popup
+    testcase/melaka/management-inventory/stock-r3/User validate stock movement filter popup.txt
+
+    Scenario : 
+    WHEN User click start date field
+    AND User select start date value
+    THEN Start date field should be filled with selected date
+    AND End date field should remains empty
+    AND Button "terapkan" should be disabled

@@ -1,0 +1,10 @@
+Feature : User validate search on stock movement page using product name
+
+    GIVEN : User validate search on stock movement page
+    testcase/melaka/management-inventory/stock-r3/User validate search on stock movement page.txt
+
+    Scenario : 
+    WHEN User input search field with selected product name
+    AND User press "enter"
+    THEN Stock movement list will be reload 
+    AND It shoudl show stock movement with selected product name

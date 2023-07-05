@@ -1,0 +1,12 @@
+Feature : User validate search on stock movement page with multi variant on the same movement card
+
+    GIVEN : User validate search on stock movement page
+    testcase/melaka/management-inventory/stock-r3/User validate search on stock movement page.txt
+
+    Scenario : 
+    WHEN User input search field with selected product name 
+    AND Product have stock movement with product variant
+    AND User press "enter"
+    THEN Stock movement list will be reload 
+    AND It shoudl show stock movement with selected product name
+    AND It will show other variant on the same card

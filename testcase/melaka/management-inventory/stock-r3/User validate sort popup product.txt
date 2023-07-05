@@ -1,0 +1,11 @@
+Feature : User validate sort popup product
+
+    GIVEN : Verified user access to "Daftar Produk" page
+    testcase/melaka/management-inventory/stock-r3/Verified user access to "Daftar Produk" page.txt
+
+    Scenario :
+    WHEN User click "Urutkan" on product list page
+    THEN It will show product sort popup
+    AND It will show popup header "Urutkan berdasarkan"
+    AND Button "Atur ulang" should be disabled
+    AND Button "Terapkan" should be enabled

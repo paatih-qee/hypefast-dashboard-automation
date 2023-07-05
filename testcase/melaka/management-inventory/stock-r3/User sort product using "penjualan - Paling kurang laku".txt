@@ -1,0 +1,17 @@
+Feature : User sort product using "penjualan - Paling kurang laku"
+
+    GIVEN : User validate initial sorting product
+    testcase/melaka/management-inventory/stock-r3/User validate initial sorting product.txt
+
+    Scenario : 
+    WHEN User click category sort dropdown
+    AND User click "Penjualan"
+    THEN It will select penjualan as sort category
+    AND It will show option "paling laku" not selected
+    AND It will show option "paling kurang laku" not selected
+    WHEN User click to select "Paling kurang laku"
+    THEN Button "Terapkan" will be enabled
+    WHEN User click "Terapkan"
+    THEN Popup will be closed
+    AND product list will be sorted
+    AND It will show product with less selling value on top of the list

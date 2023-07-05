@@ -1,0 +1,18 @@
+Feature : User validate input same date for start date and end date
+
+    GIVEN User validate stock movement filter popup
+    testcase/melaka/management-inventory/stock-r3/User validate stock movement filter popup.txt
+
+    Scenario : 
+    WHEN User click start date field
+    AND User select start date value
+    THEN Start date field should be filled with selected date
+    WHEN User click end date field
+    AND User select end date value same with start date
+    THEN End date field should be filled with selected date
+    AND "Terapkan" button should be enabled
+    WHEN User click "terapkan" button
+    THEN Stock movement list will be loaded with data
+    AND it will show earliest data from 00:00 from selected start date
+    AND it will show latest data from 23:59 from selected end date
+   

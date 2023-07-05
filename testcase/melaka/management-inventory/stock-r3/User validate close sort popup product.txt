@@ -1,0 +1,11 @@
+Feature : User validate close sort popup product
+
+    GIVEN : User validate sort popup product
+    testcase/melaka/management-inventory/stock-r3/User validate sort popup product.txt
+
+    Scenario :
+    WHEN User click "x" icon on the popup
+    THEN Sort popup will be closed
+    AND Sort will used latest setup
+
+

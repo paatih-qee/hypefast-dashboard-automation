@@ -1,0 +1,17 @@
+Feature : User sort product using "waktu pejualan - Terbaru"
+
+    GIVEN : User validate initial sorting product
+    testcase/melaka/management-inventory/stock-r3/User validate initial sorting product.txt
+
+    Scenario : 
+    WHEN User click category sort dropdown
+    AND User click "waktu penjualan"
+    THEN It will select penjualan as sort category
+    AND It will show option "Terbaru" not selected
+    AND It will show option "Terlama" not selected
+    WHEN User click to select "Terbaru"
+    THEN Button "Terapkan" will be enabled
+    WHEN User click "Terapkan"
+    THEN Popup will be closed
+    AND product list will be sorted
+    AND It will show product with newest transaction on top of the list

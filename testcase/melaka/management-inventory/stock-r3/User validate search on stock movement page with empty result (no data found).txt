@@ -1,0 +1,11 @@
+Feature : User validate search on stock movement page with empty result (no data found)
+
+    GIVEN : User validate search on stock movement page
+    testcase/melaka/management-inventory/stock-r3/User validate search on stock movement page.txt
+
+    Scenario : 
+    WHEN User input search field with random name ("rrrr")
+    AND User press "enter"
+    THEN Stock movement list will be reload 
+    AND It should show stock movement list with empty data
+    AND It should show "Maaf, tidak ada hasil sesuai filter"

@@ -1,0 +1,10 @@
+Feature : User validate initial sorting product
+
+    GIVEN : Verified user access to "Daftar Produk" page
+    testcase/melaka/management-inventory/stock-r3/Verified user access to "Daftar Produk" page.txt
+
+    Scenario :
+    WHEN User click "Urutkan" on product list page
+    THEN It will show product sort popup
+    AND It will prefilled with selection "Waktu pembuatan produk" as category
+    AND It will prefilled with selection "terlama"

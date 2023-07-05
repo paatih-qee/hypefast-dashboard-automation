@@ -1,0 +1,18 @@
+Feature : User validate click atur ulang on popup filter
+
+    GIVEN User validate stock movement filter popup
+    testcase/melaka/management-inventory/stock-r3/User validate stock movement filter popup.txt
+
+    Scenario : 
+    WHEN User click start date field
+    AND User select start date value
+    THEN Start date field should be filled with selected date
+    WHEN User click end date field
+    AND User select end date value
+    THEN End date field should be filled with selected date
+    WHEN User click "atur ulang" button
+    THEN It will reset the pop up
+    AND Start date value shpuld be empty
+    AND End date value should be empty
+    AND Terapkan button should be disabled
+   
