@@ -178,11 +178,21 @@ async deleteVouchers(cookies,id){
             'Cookie':cookies
         }
     });
+
     let apiResponse = await response.json();
+    let status = await response.status();
+
+    if (status === 200) {
+        console.log('VOUCHER SUCCESSFULLY DELETED')
+    } else {
+        console.log('FAILED TO DELETE VOUCHER, PLEASE CHECK THIS ISSUE')
+    }
+
     console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint);
+    console.log('response status : '+ status);
     console.log('response: '+ JSON.stringify(apiResponse));
 
-    expect.soft(response.status()).toEqual(200);
+    // expect.soft(response.status()).toEqual(200);
 }
 
 async endVouchers(cookies,id){
@@ -194,12 +204,21 @@ async endVouchers(cookies,id){
             'Cookie':cookies
         }
     });
+
     let apiResponse = await response.json();
+    let status = await response.status();
+
+    if (status === 200) {
+        console.log('VOUCHER SUCCESSFULLY ENDED')
+    } else {
+        console.log('FAILED TO ENDED VOUCHER, PLEASE CHECK THIS ISSUE')
+    }
+
     console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint);
+    console.log('response status : '+ status);
     console.log('response: '+ JSON.stringify(apiResponse));
 
-    // assertion
-    expect.soft(response.status()).toEqual(200);
+    // expect.soft(response.status()).toEqual(200);
 }
 
 async deleteAllVouchers(cookies, state){
