@@ -34,6 +34,18 @@ steps:
         - node
       script:
         - npm ci
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
 # Marketing Dashboard
   - step: &e2e-test-marketing-dashboard
       name: 'E2E Test Marketing Dashboard'
@@ -99,6 +111,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+        - source .envs
+      after-script:
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-landing-page-mobile-phone
       name: 'E2E Test Melaka Landing Page - Mobile Phone'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -201,6 +225,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-production-dashboard-promotion
       name: 'Production E2E Test Melaka Dashboard - Promotion'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -213,6 +249,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-production-dashboard-others-parallel
       name: 'Production E2E Test Melaka Dashboard - Others - Paralel'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -225,6 +273,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-production-landing
       name: 'Production E2E Test Melaka Dashboard - Landing Page'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -237,6 +297,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   # SAAS / Melaka Dashboard - Nightly - Desktop
   - step: &saas-nightly-desktop-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Single Worker'
@@ -603,6 +675,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion
       name: 'Melaka Catalog Promotion - Smoke Test - E2E Test Melaka Catalog Promotion'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -614,6 +698,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
       name: 'Customer Analysis - Smoke Test - E2E Test Melaka Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -625,6 +721,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
       name: 'Main Dashboard - Smoke Test - E2E Test Melaka Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -636,6 +744,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
       name: 'Melaka Inventory - Smoke Test - E2E Test Melaka Inventory'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -647,6 +767,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel
       name: 'Melaka My Order - Smoke Test - E2E Test Melaka My Order'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -658,6 +790,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
       name: 'Melaka Accounts - Smoke Test - E2E Test Melaka Accounts'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -669,6 +813,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-voucher-single-worker
       name: 'Voucher Single Worker - Smoke Test - E2E Test Melaka Voucher'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -680,6 +836,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-discount-single-worker
       name: 'Discount Tokopedia & Multi Channel - Smoke Test - E2E Test Melaka Discount'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -691,6 +859,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
       name: 'Discount Shopee - Smoke Test - E2E Test Melaka Discount'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -702,6 +882,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-events-single-worker
       name: 'Events Management - Smoke Test - E2E Test Melaka Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -713,6 +905,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
       name: 'Basic Stock Multi Worker - Smoke Test - E2E Test Melaka Basic Stock Inventory'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -724,6 +928,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
       name: 'Basic Stock Single Worker - Smoke Test - E2E Test Melaka Basic Stock Inventory'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -735,6 +951,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-management-inventory-sku-single-worker
       name: 'Management Inventory SKU Single Worker - Smoke Test - E2E Test Melaka Management Inventory SKU'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -746,6 +974,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
       name: 'Selling Ideas Mobile - Smoke Test -  E2E Test Melaka Seling Idea Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -757,6 +997,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-mobile-single-worker
       name: 'Mobile Platform Single Worker - Smoke Test - Mobile E2E Test Melaka Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -768,6 +1020,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
       name: 'Mobile Platform Multi Worker - Smoke Test - Mobile E2E Test Melaka Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -779,6 +1043,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
       name: 'Accounting Journal Mobile - Smoke Test - E2E Test Melaka Accounting Journal Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -790,6 +1066,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
       name: 'Promotion Whatsapp Mobile - Smoke Test - E2E Test Melaka Promotion Whatsapp Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -801,6 +1089,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
       name: 'Register Melaka Market - Smoke Test - E2E Register Melaka Market Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -812,6 +1112,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
       name: 'Price Monitoring - Smoke Test - E2E Price Monitoring Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -823,6 +1135,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
 # SAAS / Melaka Dashboard - Smoke Test - Mobile
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Single Worker'
@@ -1049,6 +1373,50 @@ steps:
         - npx playwright test --grep @api-delete-all-voucher --project=api --reporter=line,html
       artifacts:
         - playwright-report/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
+  - step: &jira-issue-check
+      name: "Checking Jira issue"
+      script:
+        - ./deployment/jira-issue-check.sh
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
+  - step: &end-check
+      name: "Checking End State"
+      script:
+        - echo "export CURRENT_STATE=test_end" > .envs
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
 
 pipelines:
   default:
@@ -1090,6 +1458,8 @@ pipelines:
         - step: *e2e-test-saas-landing-page-mobile-tablet
         - step: *e2e-test-saas-dashboard-mobile-tablet-parallel
         - step: *e2e-test-saas-dashboard-mobile-tablet
+    # this melaka-production-automation-test for manual start,
+    # during deployment, will use for-deployment-melaka-sanity-test
     melaka-production-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1141,6 +1511,8 @@ pipelines:
         - step: *saas-nightly-mobile-phone-main-dashboard-multi-worker
         - step: *saas-nightly-mobile-phone-customer-demographics-multi-worker
         - step: *saas-nightly-mobile-phone-inventory-multi-worker
+    # this melaka-smoke-test-automation-test for manual start,
+    # during deployment, will use for-deployment-melaka-smoke-test
     melaka-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1222,6 +1594,59 @@ pipelines:
     melaka-cleanup-promotion:
       - step: *install-dependencies
       - step: *cleanup-promotion
+    for-deployment-melaka-smoke-test:
+      - step: *jira-issue-check
+      - step:
+          name: "Setup environment variables"
+          script:
+            - echo "export CURRENT_TEST=smoke_test CURRENT_STATE=test_running" > .envs
+          artifacts:
+            - .envs
+      - step: *install-dependencies
+      # add cleanup promotion
+      - step: *cleanup-promotion
+      - parallel:
+        - step: *e2e-test-saas-landing-page-desktop
+        - step: *e2e-test-saas-dashboard-smoke-test-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-management-inventory-sku-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
+        #- step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
+      # must be final step
+      - step: *end-check
+    for-deployment-melaka-sanity-test:
+      - variables:
+        - name: JIRA_ISSUE_KEY
+          default: ""
+      - step: *jira-issue-check
+      - step:
+          name: "Setup environment variables"
+          script:
+            - echo "export CURRENT_TEST=sanity_test CURRENT_STATE=test_running" > .envs
+          artifacts:
+            - .envs
+      - step: *install-dependencies
+      - parallel:
+        - step: *e2e-production-landing
+        - step: *e2e-production-dashboard-user-onb
+        - step: *e2e-production-dashboard-promotion
+        - step: *e2e-production-dashboard-others-parallel
+      # must be final step
+      - step: *end-check
 
 definitions:
   caches:
