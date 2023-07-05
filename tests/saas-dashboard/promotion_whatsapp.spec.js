@@ -310,24 +310,17 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     // await whatsappPromotionPage.validateSendBroadcastToRecipient(true);
 });
 
-test.skip('Validate unable sending broadcast due to Whatsapp quota is 0 ( tags: @melaka-pw )', async ({page})=>
+test('Validate unable sending broadcast due to Whatsapp quota is 0 ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
-    const email = process.env[env+''];
-    const password = process.env[env+''];
+    const email = process.env[env+'_SAAS_RESELLER_A_EMAIL'];
+    const password = process.env[env+'_SAAS_RESELLER_A_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.selectTotalRecipientToBroadcast(3);
-    await whatsappPromotionPage.clickSelectRecipientForBroadcast(3);
-    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
-    await whatsappRecipientProductPage.validateMarketplaceProduct(10, 'tokopedia');
-    await whatsappRecipientProductPage.selectTotalProductToBroadcast(4)
-    await whatsappRecipientProductPage.validateBroadcastNowState(true);
-    await whatsappRecipientProductPage.clickBroadcastNowButton(true);
-    await whatsappRecipientProductPage.validateSendBroadcastNowPage();
-    await whatsappRecipientProductPage.validateSureSendNowButtonState(true);
-    await whatsappRecipientProductPage.clickSureSendNowButton(true);
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.validateSelectAllRecipientCheckbox(false);
+    await whatsappPromotionPage.validatePerCardRecipientCheckbox(false, 3);
 });
