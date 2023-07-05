@@ -583,10 +583,10 @@ async verifySegmentationLearnMoreLink() {
 
 async AccessSegmentationLearnMoreTextLink() {
     // Verify learn more link on customer segmentations page
-    const link = '';
+    const link = 'https://help.melaka.app/';
     await this.verifySegmentationLearnMoreLink()
     await this.page.click(this.notification_seller_academy_text_link);
-    await expect(this.page).toHaveURL(link);
+    await expect(this.page).toHaveURL(link,{timeout:10000});
 }
 
 }

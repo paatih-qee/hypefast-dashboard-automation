@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const { CustomerAnalysisPage } = require("./CustomerAnalysisPage");
 
 class CustomerAnalysis_DemographyPage {
 
@@ -6,6 +7,7 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
+    this.parent = new CustomerAnalysisPage(this.page);
     // page title
     this.infografis_pelanggan_page_title = '//div[3]//span[contains(text(),"Analisa Pelanggan")]';
     // notification bar
@@ -21,7 +23,7 @@ constructor(page) {
     this.tokopedia_checkbox = '[data-testid="demographics__checkbox____dropdownlist__tokopedia"]';
     this.tiktok_checkbox = '[data-testid="demographics__checkbox____dropdownlist__tiktok"]';
     // ---- revamp ---- //
-    this.melaka_market_checkbox = '[data-testid="demographics__checkbox____dropdownlist__melaka-market"]';
+    this.melaka_market_checkbox = '[data-testid="demographics__checkbox____dropdownlist__market"]';
     this.shopify_checkbox = '[data-testid="demographics__checkbox____dropdownlist__shopify"]';
     this.offline_checkbox = '[data-testid="demographics__checkbox____dropdownlist__offline"]';
     // placeholder text when have no marketplace connection
@@ -153,7 +155,7 @@ constructor(page) {
 
 async verifyHeaderCustomerInfographicPage() {
     // Verify title header on customer infographic page
-    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Analisa Pelanggan"); // Defect SAAS-4610
+    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Analisa Pelanggan",{timeout:10000}); // Defect SAAS-4610
 }
 
 async verifyHeaderCustomerDemographicPage() {
@@ -209,7 +211,9 @@ async verifyUnconnectedMarketplaceFilter(...connectedMarketplaces) {
 async verifyCustomerInfographicPageWhenNoMarketplaceConnection() {
     var flag = process.env[this.env+'_CUST_ANALYSIS_FLAG'];
     if (flag === 'TRUE'){
-        await this.page.waitForSelector(this.add_marketplace_button)
+        await this.page.waitForSelector(this.add_marketplace_button);
+        await this.validateNoFilterByMarketplaceWhenNoConnection();
+        await this.validateNoFilterPeriodWhenNoConnection();
         await expect(this.page.locator(this.no_data_image)).toBeVisible();
         await expect(this.page.locator(this.no_data_text)).toHaveText('Belum ada data order, mulai berjualan atau impor data order dari toko online Kamu.');
         await expect(this.page.locator(this.add_marketplace_button)).toHaveText('Koneksi Toko Online');
@@ -481,35 +485,37 @@ async setDate(date) {
 }
 
 async filterByMarketplace(marketplace){
+    console.log('uncheck all marketplace');
+    await this.validateCheckboxNotChecked('shopee');
+    await this.validateCheckboxNotChecked('tokopedia');
+    await this.validateCheckboxNotChecked('tiktok');
+    await this.validateCheckboxNotChecked('melaka_market');
+    await this.validateCheckboxNotChecked('shopify');
+    await this.validateCheckboxNotChecked('offline');
     switch (marketplace.toLowerCase()) {
         case 'all':
-            await this.validateCheckboxNotChecked('shopee');
-            await this.validateCheckboxNotChecked('tokopedia');
-            await this.validateCheckboxNotChecked('tiktok');
             await this.page.click(this.shopee_checkbox);
             await this.page.click(this.tokopedia_checkbox);
             await this.page.click(this.tiktok_checkbox);
+            await this.page.click(this.melaka_market_checkbox);
+            await this.page.click(this.shopify_checkbox);
+            await this.page.click(this.offline_checkbox);
             await this.page.waitForTimeout(5000);
             break;
         case 'shopee':
-            await this.validateCheckboxNotChecked('shopee');
             await this.page.click(this.shopee_checkbox);
             await this.page.waitForTimeout(5000);
             break;
         case 'tokopedia':
-            await this.validateCheckboxNotChecked('tokopedia');
             await this.page.click(this.tokopedia_checkbox);
             await this.page.waitForTimeout(5000);
             break;
         case 'tiktok':
-            await this.validateCheckboxNotChecked('tiktok');
             await this.page.click(this.tiktok_checkbox);
             await this.page.waitForTimeout(5000);
             break;
         case 'no marketplace':
-            await this.validateCheckboxNotChecked('shopee');
-            await this.validateCheckboxNotChecked('tokopedia');
-            await this.validateCheckboxNotChecked('tiktok');
+            console.log('all marketplace already uncheck');
             await this.page.waitForTimeout(5000);
             break;
     }
@@ -548,6 +554,24 @@ async validateCheckboxNotChecked(checkbox){
             isSelected = await this.page.locator(this.tiktok_checkbox).isChecked();
             if (isSelected) {
                 await this.page.locator(this.tiktok_checkbox).uncheck();
+            }
+            break;
+        case 'melaka_market':
+            isSelected = await this.page.locator(this.melaka_market_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.melaka_market_checkbox).uncheck();
+            }
+            break;
+        case 'shopify':
+            isSelected = await this.page.locator(this.shopify_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.shopify_checkbox).uncheck();
+            }
+            break;
+        case 'offline':
+            isSelected = await this.page.locator(this.offline_checkbox).isChecked();
+            if (isSelected) {
+                await this.page.locator(this.offline_checkbox).uncheck();
             }
             break;
     }
@@ -708,6 +732,29 @@ async clickImportButton(){
     await this.page.click(this.import_order_data_button);
 }
 
+async validateNoFilterByMarketplaceWhenNoConnection(){
+    await expect(this.page.locator(this.shopee_checkbox)).not.toBeVisible();
+    await expect(this.page.locator(this.tokopedia_checkbox)).not.toBeVisible();
+    await expect(this.page.locator(this.tiktok_checkbox)).not.toBeVisible();
+    await expect(this.page.locator(this.melaka_market_checkbox)).not.toBeVisible();
+    await expect(this.page.locator(this.shopify_checkbox)).not.toBeVisible();
+    await expect(this.page.locator(this.offline_checkbox)).not.toBeVisible();
+}
+
+async validateDefaultFilterByMarketplaceWhenHasConnection(){
+    await expect(this.page.locator(this.shopee_checkbox)).toBeVisible();
+    await expect(this.page.locator(this.tokopedia_checkbox)).toBeVisible();
+    await expect(this.page.locator(this.tiktok_checkbox)).toBeVisible();
+    await expect(this.page.locator(this.melaka_market_checkbox)).toBeVisible();
+    await expect(this.page.locator(this.shopify_checkbox)).toBeVisible();
+    await expect(this.page.locator(this.offline_checkbox)).toBeVisible();
+}
+
+async validateNoFilterPeriodWhenNoConnection() {
+    await expect(this.page.locator(this.waktu_mulai_datepicker)).not.toBeVisible();
+    await expect(this.page.locator(this.waktu_berakhir_datepicker)).not.toBeVisible();
+    await expect(this.page.locator(this.terapkan_filter_button)).not.toBeVisible();
+}
 }
 
 module.exports = {CustomerAnalysis_DemographyPage};

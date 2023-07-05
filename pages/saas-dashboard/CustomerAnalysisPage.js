@@ -8,8 +8,8 @@ constructor(page) {
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     // page title
     this.customer_analysis_page_title = '[data-testid="customer-analysis__title"]';
-    this.customer_demography_tab = '[data-testid="customer-analysis__demography__tab"]';
-    this.customer_segmentation_tab = '[data-testid="customer-analysis__segmentation__tab"]';
+    this.customer_demography_tab = '[data-testid="customer-analysis__tab"] >> nth=0';
+    this.customer_segmentation_tab = '[data-testid="customer-analysis__tab"] >> nth=1';
     this.import_order_data_button = '[data-testid="customer-analysis__import__button"]';
     // notification bar --> if shared component
     this.notification_seller_academy_text = '[data-testid="customer-analysis__text__notification-message"]';
@@ -28,6 +28,15 @@ async verifyHeaderCustomerInfographicPage() {
     // Verify title header on customer analysis page
     await expect(this.page.locator(this.customer_analysis_page_title)).toHaveText("Analisa Pelanggan");
 }
+
+async clickCustomerSegmentationTab(){
+    await this.page.click(this.customer_segmentation_tab);
+}
+
+async clickCustomerDemographicTab(){
+    await this.page.click(this.customer_demography_tab);
+}
+
 }
 
 module.exports = {CustomerAnalysisPage};
