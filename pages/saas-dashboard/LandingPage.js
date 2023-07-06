@@ -48,7 +48,7 @@ constructor(page) {
     this.privasi_dan_keamanan_data_txt_link = '[data-testid="landing__text-link__privacy"]';
     this.syarat_dan_ketentuan_txt_link = '[data-testid="landing__text-link__term-and-condition"]';
     this.privasi_dan_keamanan_data_title = '.prose';
-    this.syarat_dan_ketentuan_txt_title = '.prose';
+    this.syarat_dan_ketentuan_txt_title = '.prose>h1';
     this.melaka_help_center_title_page = '//div[@spellcheck= "true" and (text()= "Melaka Help Center")]';
     this.kembali_ke_dashboard_button = 'text="Kembali Ke Dashboard"';
     this.kembali_ke_dashboard_mobile_button = 'text="Ke Dashboard"';
@@ -311,7 +311,7 @@ async goToSyaratDanKetentuanPage() {
     await this.page.click(this.syarat_dan_ketentuan_txt_link);
     await expect(this.page).toHaveURL(/.*\/term-condition/);
     await this.page.locator(this.syarat_dan_ketentuan_txt_title).isVisible();
-    await expect(this.page.locator(this.syarat_dan_ketentuan_txt_title)).toContainText("Syarat dan Ketentuan");
+    await expect(this.page.locator(this.syarat_dan_ketentuan_txt_title)).toContainText("Ketentuan Penggunaan");
 }
 
 async goToHelpCenterPage() {
