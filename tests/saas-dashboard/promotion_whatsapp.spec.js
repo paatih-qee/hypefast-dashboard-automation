@@ -224,8 +224,8 @@ test('Validate unable sending broadcast after select some recipients and less th
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.selectTotalRecipientToBroadcast(3);
-    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal('3', '3');
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(3);
+    await whatsappPromotionPage.validateSelectedLabelRecipient('3');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
@@ -244,8 +244,8 @@ test('Validate able sending broadcast after select all recipients on 3 products 
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.selectTotalRecipientToBroadcast(5);
-    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal('5', '5');
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(5);
+    await whatsappPromotionPage.validateSelectedLabelRecipient('5');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
@@ -266,8 +266,8 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.selectTotalRecipientToBroadcast(5);
-    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal('5', '5');
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(5);
+    await whatsappPromotionPage.validateSelectedLabelRecipient('5');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
@@ -293,8 +293,8 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.selectTotalRecipientToBroadcast(3);
-    await whatsappPromotionPage.validateSelectedLabelAndRecipientTotal('3', '3');
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(5);
+    await whatsappPromotionPage.validateSelectedLabelRecipient('5');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();

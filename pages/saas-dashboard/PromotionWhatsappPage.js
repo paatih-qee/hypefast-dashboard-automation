@@ -163,11 +163,22 @@ async clickTambahPenerimaButton() {
 async selectAllRecipient(amountLabel, amountRecipient) {
     await this.page.click(this.whatsapp_pilih_semua_checkbox, {timeout:5000});
 }
+async validateSelectedLabelRecipient(label) {
+    await expect(this.page.locator(this.whatsapp_penerima_label_terpilih_value)).toHaveText(label, {timeout:5000});
+}
 
 async validateSelectedLabelAndRecipientTotal(label, recipient) {
     await expect(this.page.locator(this.whatsapp_penerima_label_terpilih_value)).toHaveText(label, {timeout:5000});
     await expect(this.page.locator(this.whatsapp_penerima_total_penerima_value)).toHaveText(recipient);
+}
 
+async selectTotalLabelRecipientToBroadcast(amount) {
+    await this.page.waitForTimeout(1000);
+
+    while (amount > 0) {
+        await this.page.click(this.whatsapp_penerima_card_checkbox_dynamic + '['+amount+']', {timeout:1000});
+        amount--;
+    }
 }
 
 async selectTotalRecipientToBroadcast(amount) {
