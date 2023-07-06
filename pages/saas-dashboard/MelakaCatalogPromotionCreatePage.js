@@ -44,10 +44,15 @@ constructor(page) {
     this.promotion_melaka_discount_method_percentage_radio_button = '[data-testid="create-catalog-melaka-promotion__radio-button__discount-method-percentage"]';
     this.promotion_melaka_discount_method_fixed_amount_radio_button = '[data-testid="create-catalog-melaka-promotion__radio-button__discount-method-fixed-amount"]';
     this.promotion_melaka_percentage_field = '[data-testid="create-catalog-melaka-promotion__field__percentage"]';
+    this.promotion_melaka_percentage_field_error = '[data-testid="create-catalog-melaka-promotion__field__percentage__error"]';
     this.promotion_melaka_maximum_discount_amount_field = '[data-testid="create-catalog-melaka-promotion__field__maximum-discount-amount"]';
+    this.promotion_melaka_maximum_discount_amount_field_error = '[data-testid="create-catalog-melaka-promotion__field__maximum-discount-amount__error"]';
     this.promotion_melaka_minimum_purchase_field = '[data-testid="create-catalog-melaka-promotion__field__minimum-purchase"]';
+    this.promotion_melaka_minimum_purchase_field_error = '[data-testid="create-catalog-melaka-promotion__field__minimum-purchase__error"]';
     this.promotion_melaka_fixed_amount_field = '[data-testid="create-catalog-melaka-promotion__field__fixed-amount"]';
+    this.promotion_melaka_fixed_amount_field_error = '[data-testid="create-catalog-melaka-promotion__field__fixed-amount__error"]';
     this.promotion_melaka_add_discount_scheme_button = '[data-testid="create-catalog-melaka-promotion__button__discount-scheme"]';
+    this.promotion_melaka_delete_discount_scheme_button = '[data-testid="create-catalog-melaka-promotion__button__delete-discount-scheme"]';
 }
 
 async validateDefaultCatalogCreatePage() {
@@ -99,10 +104,12 @@ async checkSaveCatalogValidation(catalog_name, product_1, product_2) {
 }
 
 async clickSaveButtonFromMasterSkuPopup() {
+    await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_save_button).first().waitFor();
     await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_save_button);
 }
 
 async clickSaveCatalogButton() {
+    await this.page.locator(this.promotion_melaka_catalog_save_catalog_button).first().waitFor();
     await this.page.click(this.promotion_melaka_catalog_save_catalog_button);
 }
 
@@ -130,9 +137,15 @@ async searchProductFromChooseMasterSKUPopup(...products) {
     // verify products
     for (let x = 0; x < products.length; x++)  {
         // search spesific product
-        await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, products[x].product_name)
-        await this.page.waitForTimeout(2000);
-        await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text)).toHaveText(products[x].product_name);
+        try {
+            await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, products[x].product_name)
+            await this.page.waitForSelector(`//*[contains(text(),"${products[x].product_name}")]`, {timeout:20000});
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text)).toHaveText(products[x].product_name);
+        } catch (error) {
+            console.log('Need to wait until spesific search result is showing')
+            await this.page.waitForTimeout(4000);
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text)).toHaveText(products[x].product_name);
+        }
         products[x].product_sku = await this.page.textContent(this.promotion_melaka_catalog_choose_sku_popup_product_sku_text);
         await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_all_checkbox);
     }
@@ -305,6 +318,90 @@ async searchProductThatNoHaveSku() {
 
 async validateThereIsNoProductAppearedOnTheListPopup() {
     await this.page.locator(this.promotion_melaka_catalog_sku_product_search_not_found_state).isVisible();
+}
+
+async clickSetDiscountToggle() {
+    // Click setting discount toggle
+    await this.page.locator(this.promotion_melaka_setting_discount_toggle).first().waitFor();
+    await this.page.click(this.promotion_melaka_setting_discount_toggle);
+}
+
+async validateAllDiscountFieldValidation() {
+    // Click setting discount toggle
+    await this.clickSetDiscountToggle();
+    // Validate default percentage discount section
+    // Default radio button selected is percentage
+    await expect(this.page.locator(this.promotion_melaka_discount_method_percentage_radio_button)).toBeChecked();
+    // Validate default percentage default
+    const get_default_value_percentage_field = await this.page.inputValue(this.promotion_melaka_percentage_field);
+    expect(get_default_value_percentage_field).toBe('');
+    // Validate default maximum discount value
+    const get_default_value_max_discount_value_field = await this.page.inputValue(this.promotion_melaka_maximum_discount_amount_field);
+    // expect(get_default_value_max_discount_value_field).toBe(''); // https://hypefast-it.atlassian.net/browse/SAAS-6922
+    // Validate default minimum purchase value
+    const get_default_value_min_purchase_value_field = await this.page.inputValue(this.promotion_melaka_minimum_purchase_field);
+    expect(get_default_value_min_purchase_value_field).toBe('1');
+    // Validate trash icon not showing when discount scheme is 1
+    // await expect(this.page.locator(this.promotion_melaka_delete_discount_scheme_button)).not.toBeVisible(); // https://hypefast-it.atlassian.net/browse/SAAS-6919
+    // validate error message will be appeared when fill percentage empty value
+    await this.page.fill(this.promotion_melaka_percentage_field, '8');
+    await this.page.fill(this.promotion_melaka_percentage_field, '');
+    await expect(this.page.locator(this.promotion_melaka_percentage_field_error)).toHaveText('Wajib diisi.');
+    // Validate minimum value percentage is 1
+    await this.page.fill(this.promotion_melaka_percentage_field, '1');
+    await expect(this.page.locator(this.promotion_melaka_percentage_field_error)).not.toBeVisible();
+    // validate error message will be appeared when fill max discount value empty value
+    await this.page.fill(this.promotion_melaka_maximum_discount_amount_field, '8');
+    await this.page.fill(this.promotion_melaka_maximum_discount_amount_field, '');
+    await expect(this.page.locator(this.promotion_melaka_maximum_discount_amount_field_error)).toHaveText('Wajib diisi.');
+    // Validate minimum value maximum discount amount is 1
+    await this.page.fill(this.promotion_melaka_maximum_discount_amount_field, '1');
+    await expect(this.page.locator(this.promotion_melaka_maximum_discount_amount_field_error)).not.toBeVisible();
+    // validate error message will be appeared when fill minimum purchase empty value
+    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '8');
+    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '');
+    await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).toHaveText('Wajib diisi.');
+    // Validate minimum value minimum minimum purchase is 1
+    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '1');
+    await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).not.toBeVisible();
+    
+
+    // Validate default nominal section
+    await this.page.click(this.promotion_melaka_discount_method_fixed_amount_radio_button);
+    // Validate default percentage default
+    const get_default_value_fixed_amount_field = await this.page.inputValue(this.promotion_melaka_fixed_amount_field);
+    // expect(get_default_value_fixed_amount_field).toBe(''); // https://hypefast-it.atlassian.net/browse/SAAS-6922
+    // Validate default minimum purchase value
+    const get_default_value_fixed_amount_min_purchase_value_field = await this.page.inputValue(this.promotion_melaka_minimum_purchase_field);
+    expect(get_default_value_fixed_amount_min_purchase_value_field).toBe('1');
+    // Validate trash icon not showing when discount scheme is 1
+    // await expect(this.page.locator(this.promotion_melaka_delete_discount_scheme_button)).not.toBeVisible(); // https://hypefast-it.atlassian.net/browse/SAAS-6919
+    // validate error message will be appeared when fill max discount value empty value
+    await this.page.fill(this.promotion_melaka_fixed_amount_field, '8')
+    await this.page.fill(this.promotion_melaka_fixed_amount_field, '')
+    await expect(this.page.locator(this.promotion_melaka_fixed_amount_field_error)).toHaveText('Wajib diisi.');
+    // Validate minimum value minimum fix amount is 1
+    await this.page.fill(this.promotion_melaka_fixed_amount_field, '1')
+    await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).not.toBeVisible();
+    // validate error message will be appeared when fill minimum purchase empty value
+    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '8')
+    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '')
+    await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).toHaveText('Wajib diisi.');
+    // Validate minimum value minimum minimum purchase is 1
+    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '1')
+    await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).not.toBeVisible();
+
+    // Validate add until met max scheme discount tier is 3
+    for (var z = 0; z < 2; z++){
+        await this.page.click(this.promotion_melaka_add_discount_scheme_button);
+    }
+    await expect(this.page.locator(this.promotion_melaka_add_discount_scheme_button)).not.toBeVisible();
+
+    // Validate delete discount scheme
+    for (var z = 0; z < 2; z++){
+        await this.page.click(this.promotion_melaka_delete_discount_scheme_button);
+    }
+    // await expect(this.page.locator(this.promotion_melaka_delete_discount_scheme_button)).not.toBeVisible(); // https://hypefast-it.atlassian.net/browse/SAAS-6919
 }
 
 }

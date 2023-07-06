@@ -687,14 +687,14 @@ steps:
             ISSUE: "$JIRA_ISSUE_KEY"
             TRANSITION: "$JIRA_TRANSITION_NAME"
             #DEBUG: false
-  - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
       name: 'Melaka Catalog Promotion - Smoke Test - E2E Test Melaka Catalog Promotion'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-smoke-test-serial-mcp --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-parallel-mcp --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1536,7 +1536,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:

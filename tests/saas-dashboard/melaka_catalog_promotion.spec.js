@@ -17,7 +17,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate default create melaka catalog promotion page ( tags: @melaka-regression-mcp-serial )', async ({page})=>
+test('Validate default create melaka catalog promotion page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -52,9 +52,9 @@ test('Validate melaka catalog promotion page when phone number and bank account 
     await melakaCatalogPromotionPage.validateDefaultCatalogPage(bank_account.bank_name, bank_account.name, bank_account.number, phone_number, sales_revenue);
 });
 
-test('Validate empty state when phone number and bank account and sales revenue is empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate empty state when phone number and bank account and sales revenue is empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog3@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
     const bank_account = {bank_name:'Belum tersedia', name:'-',number:'-'};
     const phone_number = 'Belum tersedia';
     const sales_revenue = 'Rp -';
@@ -70,9 +70,9 @@ test('Validate empty state when phone number and bank account and sales revenue 
     await melakaCatalogPromotionPage.validateDefaultCatalogPage(bank_account.bank_name, bank_account.name, bank_account.number, phone_number, sales_revenue);
 });
 
-test('Validate empty state when bank account is empty and phone number is not empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate empty state when bank account is empty and phone number is not empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog4@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG4'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG4']}
     const bank_account = {bank_name:'Belum tersedia', name:'-',number:'-'};
     const phone_number = '+628******7226';
 
@@ -88,9 +88,9 @@ test('Validate empty state when bank account is empty and phone number is not em
     await melakaCatalogPromotionPage.validatePhoneNumber(phone_number);
 });
 
-test('Validate empty state when phone number is empty and account number is not empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate empty state when phone number is empty and account number is not empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog5@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG5'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG5']}
     const bank_account = {bank_name:'Bank BCA', name:'An** ****na',number:'****2666'};
     const phone_number = 'Belum tersedia';
 
@@ -132,9 +132,9 @@ test('Validate when bank acount name and bank account number less than 5 charact
     await melakaCatalogPromotionPage.validateBankAccount(old_bank_account_data.bank_name, old_bank_account_data.name, old_bank_account_data.number);
 });
 
-test('Validate empty state on catalog list ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
-{
-    const account = {email:'promotion_catalog3@mail.com', password:'Testingdev123!'};
+test('Validate empty state on catalog list ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{   
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -147,9 +147,9 @@ test('Validate empty state on catalog list ( tags: @melaka-regression-mcp-serial
     await melakaCatalogPromotionPage.validateEmptyStateOnCatalogList();
 });
 
-test('Validate salin link will be disable after user update phone number become empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate salin link will be disable after user update phone number become empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog1@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const phone_number = {old_phone_number:'+6281281337228', new_phone_number:''}
 
     // Go to login page
@@ -179,7 +179,7 @@ test('Validate salin link will be disable after user update phone number become 
     await melakaCatalogPromotionPage.assertAllSalinkLinkIsEnableOrDisable('Enable');
 });
 
-test('Validate salin link will be disable after user turn off toggle catalog ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate salin link will be disable after user turn off toggle catalog ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
@@ -214,9 +214,9 @@ test('Validate salin link will be disable after user turn off toggle catalog ( t
     await melakaCatalogPromotionPage.assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive('Active');
 });
 
-test('Validate default all mandatory data field is already filled when there is data that has been stored before ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate default all mandatory data field is already filled when there is data that has been stored before ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog6@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG6'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG6']}
     const bank_account_data = {bank_name:'Bank BCA', bank_account_holder_name:'Andi Sujana', bank_account_number:'1234567890'}
     const phone_number = '+6281281337228'
 
@@ -233,9 +233,9 @@ test('Validate default all mandatory data field is already filled when there is 
     await melakaCatalogPromotionPage.validateDataPhoneNumberAndBankAccount(await bank_account_data.bank_name, await bank_account_data.bank_account_holder_name, await bank_account_data.bank_account_number, phone_number);
 });
 
-test('Validate save button on setting phone number and bank account popup is disable when one of or all mandatory data not filled yet ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate save button on setting phone number and bank account popup is disable when one of or all mandatory data not filled yet ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog6@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG6'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG6']}
     const bank_account_data = {bank_name:'Bank BCA', bank_account_holder_name:'Andi Sujana', bank_account_number:'1234567890'}
     const phone_number = '+6281281337228'
 
@@ -258,9 +258,9 @@ test('Validate save button on setting phone number and bank account popup is dis
     await melakaCatalogPromotionPage.validateSavebuttonIsDisableWhenPhoneNumberIsEmpty(phone_number);
 });
 
-test('Validate minimum length account bank number is 5 ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate minimum length account bank number is 5 ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog6@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG6'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG6']}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -275,9 +275,9 @@ test('Validate minimum length account bank number is 5 ( tags: @melaka-regressio
     await melakaCatalogPromotionPage.validateMinCharAccountBankNumber();
 });
 
-test('Validate minimum length phone number is 10 ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate minimum length phone number is 10 ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog6@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG6'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG6']}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -292,7 +292,7 @@ test('Validate minimum length phone number is 10 ( tags: @melaka-regression-mcp-
     await melakaCatalogPromotionPage.validateMinCharPhoneNumber();
 });
 
-test('Validate new user can add bank account and phone number from empty to success added and validate on catalog list ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate new user can add bank account and phone number from empty to success added and validate on catalog list ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     // Test data
     new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'+6281281765480', password:randomizer.RandomPassword()}
@@ -326,7 +326,7 @@ test('Validate new user can add bank account and phone number from empty to succ
     await melakaCatalogPromotionPage.validateDefaultCatalogPage(await bank_account_data_expected.bank_name, await bank_account_data_expected.bank_account_holder_name, await bank_account_data_expected.bank_account_number, await bank_account_data_expected.phone_number, await bank_account_data_expected.revenue);
 });
 
-test('Validate user can add phone number from catalog list page and validate on edit profile ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate user can add phone number from catalog list page and validate on edit profile ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     // Test data
     new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
@@ -364,9 +364,9 @@ test('Validate user can add phone number from catalog list page and validate on 
     await editProfilePage.verifyPhoneNumber(await bank_account_data.phone_number);
 });
 
-test('Validate user can update all mandatory data ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate user can update all mandatory data ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog7@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG7'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG7']}
     const old_bank_account_data = {bank_name:'Bank BCA', bank_account_holder_name:'Irwan Julana', bank_account_number:'1234567890', phone_number :'+6281281337220'}
     const old_bank_account_data_expected = {bank_name:'Bank BCA', bank_account_holder_name:'Ir*** ****na', bank_account_number:'******7890', phone_number :'+628******7220', revenue:'Rp -'}
     const new_bank_account_data = {bank_name:'Bank BRI', bank_account_holder_name:'Ihsan Amanah', bank_account_number:'2234567891', phone_number :'+6281281337228'}
@@ -393,7 +393,7 @@ test('Validate user can update all mandatory data ( tags: @melaka-regression-mcp
     await melakaCatalogPromotionPage.validateDefaultCatalogPage(await old_bank_account_data_expected.bank_name, await old_bank_account_data_expected.bank_account_holder_name, await old_bank_account_data_expected.bank_account_number, await old_bank_account_data_expected.phone_number, await old_bank_account_data_expected.revenue);
 });
 
-test('Create catalog product no variant without discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Create catalog product no variant without discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}

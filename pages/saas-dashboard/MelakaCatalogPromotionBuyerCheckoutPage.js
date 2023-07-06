@@ -185,8 +185,14 @@ async checklistTncCheckbox() {
     const tnc_description = 'Pengguna dengan ini menyatakan bahwa Pengguna dengan penuh kesadaran dan tanpa paksaan akan memberikan data Pengguna kepada kami (Kami atau PT Melaka Commerce Technologies) untuk diolah serta diteruskan kepada Penjual untuk mengoordinasikan pembayaran, memproses pesanan, dan mengoordinasikan pengembalian.'
 
     // Checklist tnc checkbox
-    await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_checkout_tnc_checkbox,{timeout:20000});
-    await this.page.click(this.promotion_melaka_catalog_buyer_checkout_tnc_checkbox);
+    try {
+        await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_checkout_tnc_checkbox,{timeout:20000});
+        await this.page.click(this.promotion_melaka_catalog_buyer_checkout_tnc_checkbox);
+    } catch (error) {
+        console.log('Need to wait until checkbox showing and clickable')
+        await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_checkout_tnc_checkbox,{timeout:30000});
+        await this.page.click(this.promotion_melaka_catalog_buyer_checkout_tnc_checkbox);
+    }
     // Validate tnc content description 
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_checkout_tnc_description)).toHaveText(tnc_description);
     // Click close button

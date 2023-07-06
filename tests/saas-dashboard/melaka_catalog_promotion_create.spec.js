@@ -17,9 +17,9 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate minimum & maximum catalog name character ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate minimum & maximum catalog name character ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog1@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_name = 'catalog promotion for casing xiaomi mi 91'
     const expected_catalog_name = 'catalog promotion for casing xiaomi mi 9'
 
@@ -36,9 +36,9 @@ test('Validate minimum & maximum catalog name character ( tags: @melaka-regressi
     await melakaCatalogPromotionCreatePage.validateMinAndMaxCatalogNameChar(catalog_name, expected_catalog_name);
 });
 
-test('[Defect SAAS-6798] Validate disclaimer popup create catalog when there is no catalog yet ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate disclaimer popup create catalog when there is no catalog yet ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog3@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
     const catalog_name = 'catalog promotion for casing xiaomi mi 91'
     const expected_catalog_name = 'catalog promotion for casing xiaomi mi 9'
 
@@ -52,15 +52,15 @@ test('[Defect SAAS-6798] Validate disclaimer popup create catalog when there is 
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Validate disclaimer popup create catalog when there is no catalog yet
-    await melakaCatalogPromotionCreatePage.validateDisclaimerPopupCreatecatalog();
+    await melakaCatalogPromotionPage.validateDisclaimerPopupCreatecatalog();
 });
 
-test('Save catalog button validation ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Save catalog button validation ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const catalog_name = await randomizer.RandomCatalogName();
-    const product_1 = {product_name:'Auto multi ended 01', product_sku:'AME01'}
-    const product_2 = {product_name:'Auto multi ended 02', product_sku:'AME02'}
+    const product_1 = {product_name:'Auto multi ended 03', product_sku:'AME03'}
+    const product_2 = {product_name:'Ini Produk Untuk Test', product_sku:'SKUKKAA'}
 
 
     // Go to login page
@@ -76,7 +76,7 @@ test('Save catalog button validation ( tags: @melaka-regression-mcp-serial @mela
     await melakaCatalogPromotionCreatePage.checkSaveCatalogValidation(catalog_name, product_1, product_2);
 });
 
-test('Validate empty stock label on master sku popup ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate empty stock label on master sku popup ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {product_name:'Auto Tokped Single No Varian'}
@@ -94,7 +94,7 @@ test('Validate empty stock label on master sku popup ( tags: @melaka-regression-
     await melakaCatalogPromotionCreatePage.checkEmptyStockLabelOnMasterSkuPopup(product);
 });
 
-test('Create catalog product no variant without discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Create catalog product no variant without discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
@@ -126,7 +126,7 @@ test('Create catalog product no variant without discount ( tags: @melaka-regress
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product with variant without discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Create catalog product with variant without discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
@@ -160,7 +160,7 @@ test('Create catalog product with variant without discount ( tags: @melaka-regre
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Validate user can choose and create product that have 0 stock ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate user can choose and create product that have 0 stock ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const store_name = 'Account B'
@@ -205,9 +205,9 @@ test('Validate user can choose and create product that have 0 stock ( tags: @mel
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Validate user can choose and create product that have less than 5 stock ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate user can choose and create product that have less than 5 stock ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog1@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const store_name = 'Account Testing Promotion Catalog 1'
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
     const product = {product_name:'Testing Product for Stock less than 5', product_variant:'Testing Product for Stock less than 5', product_sku:'TES-Z-73653', quantity:'4'}
@@ -259,7 +259,7 @@ test('Validate user can choose and create product that have less than 5 stock ( 
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Validate user redirect to melaka promotion catalog list after click back button from create page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate user redirect to melaka promotion catalog list after click back button from create page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
 
@@ -278,12 +278,12 @@ test('Validate user redirect to melaka promotion catalog list after click back b
     await melakaCatalogPromotionPage.assertTitleCatalogListPage();
 });
 
-test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
     const store_name = 'Account B'
-    const product = {product_name:'Auto voucher baju kemeja',product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
+    const product = {product_name:'new bola 2503',product_variant:'new bola 2503', product_sku:'', product_price:'', quantity:'1'};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -324,7 +324,7 @@ test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-serial 
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Delete catalog from catalog list ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Delete catalog from catalog list ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
@@ -354,9 +354,9 @@ test('Delete catalog from catalog list ( tags: @melaka-regression-mcp-serial @me
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Validate user not found state when search product ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate user not found state when search product ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog1@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
 
     // Go to login page
@@ -376,7 +376,7 @@ test('Validate user not found state when search product ( tags: @melaka-regressi
     await melakaCatalogPromotionCreatePage.validateSearchNotFoundState();
 });
 
-test('Validate user can search by product name ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate user can search by product name ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
@@ -398,7 +398,7 @@ test('Validate user can search by product name ( tags: @melaka-regression-mcp-se
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
 });
 
-test('Validate user can delete product or variant selected from Daftar SKU Produk section ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate user can delete product or variant selected from Daftar SKU Produk section ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
@@ -423,7 +423,7 @@ test('Validate user can delete product or variant selected from Daftar SKU Produ
     await melakaCatalogPromotionCreatePage.deleteProductFromListSkuProductSection();
 });
 
-test('Validate SKU value label is strip when there is no SKU value ( tags: @melaka-catalog-promotion @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate SKU value label is strip when there is no SKU value ( tags: @melaka-catalog-promotion )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
@@ -444,9 +444,9 @@ test('Validate SKU value label is strip when there is no SKU value ( tags: @mela
     await melakaCatalogPromotionCreatePage.searchProductThatNoHaveSku();
 });
 
-test('Validate choose master SKU popup list when melaka account not connect to any marketplace and there is no master product yet ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate choose master SKU popup list when melaka account not connect to any marketplace and there is no master product yet ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog7@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG7'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG7']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
 
     // Go to login page
@@ -466,7 +466,7 @@ test('Validate choose master SKU popup list when melaka account not connect to a
     await melakaCatalogPromotionCreatePage.validateThereIsNoProductAppearedOnTheListPopup();
 });
 
-test('Validate open catalog link using invalid url ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-serial-mcp )', async ({page})=>
+test('Validate open catalog link using invalid url ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' ,url:'https://staging.melaka.io/catalog/aaa-catalog-checkout-validation'}
 
@@ -474,4 +474,21 @@ test('Validate open catalog link using invalid url ( tags: @melaka-regression-mc
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
     // Validate 404 header catalog buyer page
     await melakaCatalogPromotionBuyerPage.validatePageNotFound()
+});
+
+test('Validate all discount field validation ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Validate all discount field validation  
+    await melakaCatalogPromotionCreatePage.validateAllDiscountFieldValidation();
 });

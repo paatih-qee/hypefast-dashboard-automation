@@ -88,7 +88,7 @@ constructor(page) {
     this.no_order_information_text = 'text="Belum ada order masuk."';
     this.my_order_page_header_title = 'text="Order"';
     this.my_order_page_header_highlight = 'text="Seluruh order dari toko online kamu."';
-    this.order_list_status = '[data-testid="my-order__text__order-list__label"]';
+    this.order_list_status = '[data-testid="my-order__text__order-list__label"]:visible';
     this.order_list_time = '[data-testid="my-order__text__order-list-time"]';
     this.order_list_orderid = '[data-testid="my-order__text__order-list-orderid"]';
     this.order_list_marketplace_name = '[data-testid="my-order__text__order-list-marketplace-name"]';
@@ -144,14 +144,14 @@ constructor(page) {
     this.order_list_awb_field = '[data-testid="my-order__field__awb"]';
     this.order_id_search_result = '[data-testid="my-order-modal-search-result__text__order-id"]';
     this.popup_cancel_title = '[data-testid="my-order-popup-cancel__text__title"]';
-    this.popup_cancel_order_id = '[data-testid="my-order-popup-cancel__text__cancel-order-id"]';
+    this.popup_cancel_order_id = '[data-testid="my-order-popup-cancel__text__cancel-order-id"]>b';
     this.popup_cancel_out_of_range_radio_button = '[data-testid="my-order-popup-cancel_radio-button__out-of-range"]';
     this.popup_cancel_cod_not_available_radio_button = '[data-testid="my-order-popup-cancel__radio-button__cod-not-available"]';
     this.popup_cancel_empty_stock_radio_button = '[data-testid="my-order-popup-cancel__radio-button__empty-stock"]';
     this.popup_cancel_request_from_buyer_radio_button = '[data-testid="my-order-popup-cancel__radio-button__request-from-buyer"]';
     this.popup_cancel_request_reason_cancel_field = '[data-testid="my-order-popup-cancel__field__reason_cancel"]';
     this.popup_cancel_back_button = '[data-testid="my-order-popup-cancel__button__back"]';
-    this.popup_cancel_order_button = '[data-testid="my-order-popup-cancel__button__cancel"]';
+    this.popup_cancel_cancel_order_button = '[data-testid="my-order-popup-cancel__button__cancel"]';
     this.popup_cancel_all_checkbox = '[data-testid="my-order-popup-cancel__checkbox__select-all"]';
     this.popup_cancel_checkbox = '[data-testid="my-order-popup-cancel__checkbox__product"]';
     this.my_order_breadcrumb = '[data-testid="breadcrumbs"]';
@@ -314,9 +314,38 @@ constructor(page) {
     this.my_order_popup_filter_shipping_dispute_order_field = '[data-testid="my-order__text__popup-filter-shipping-dispute-order"]';
     this.my_order_popup_filter_start_date_field = '[data-testid="my-order__field__popup-filter-start-date"]';
     this.my_order_popup_filter_end_date_field = '[data-testid="my-order__field__popup-filter-end-date"]';
+    this.my_order_detail_page_shipping_fee_field = '[data-testid="my-order-detail-page__shipping-fee-form__input__delivery-fee"]';
+    this.my_order_detail_page_shipping_fee_save_button = '[data-testid="my-order-detail-page__shipping-fee-form__button__submit"]';
+    this.my_order_detail_page_shipping_fee_info_label = '[data-testid="my-order-detail-page__shipping-fee-form__text__button-info"]';
+    this.my_order_detail_page_payment_method_info_label = '[data-testid="my-order-detail-page__text__catalog-promotion-notification__content"]';
+    this.my_order_detail_page_payment_method_field = '[data-testid="my-order-detail-page__field__catalog-promotion-payment-method"]';
+    this.my_order_detail_page_payment_method_field_instruction_label = '[data-testid="my-order-detail-page__field__catalog-promotion-payment-method__error"]';
+    this.my_order_detail_page_delivery_provider_dropdown = '[data-testid="my-order-detail-page__dropdown__catalog-promotion-delivery-provider"]';
+    this.my_order_detail_page_delivery_provider_dropdown_field_selected_value = '[data-testid="my-order-detail-page__dropdown__catalog-promotion-delivery-provider__selected-value"]';
+    this.my_order_detail_page_awb_number_field = '[data-testid="my-order-detail-page__field__catalog-promotion-awb-number"]';
+    this.my_order_detail_page_payment_method_save_button = '[data-testid="my-order-detail-page__button__catalog-promotion-payment-save"]';
+    this.my_order_detail_page_shipping_delivery_search_field = '[data-testid="my-order-detail-page__dropdown__catalog-promotion-delivery-provider__search-input"]';
+    this.my_order_detail_page_shipping_delivery_search_list = '[data-testid="my-order-detail-page__dropdown__catalog-promotion-delivery-provider__option"]';
     this.my_order_detail_page_channel_name = '[data-testid="my-order-detail-page-detail-popup__text__channel"]';
+    this.my_order_detail_page_order_number = '[data-testid="my-order-detail-page-detail-popup__text__order-number"]';
+    this.my_order_detail_page_order_status = '[data-testid="my-order-detail-page-detail-popup__text__status__value"]';
+    this.my_order_detail_page_recipient_name = '[data-testid="my-order-detail-page-detail-popup__text__delivery-provider-receiver__value"]';
+    this.my_order_detail_page_recipient_phone_number = '[data-testid="my-order-detail-page-detail-popup__text__receiver-phone-number__value"]';
+    this.my_order_detail_page_recipient_address = '[data-testid="my-order-detail-page-detail-popup__text__receiver-full-address__value"]';
+    this.my_order_detail_page_product_variant_name = '[data-testid="my-order-detail-page-detail-popup__text__product-variant-name"]';
+    this.my_order_detail_page_product_variant_price = '[data-testid="my-order-detail-page-detail-popup__text__product-variant-discounted-price"]';
+    this.my_order_detail_page_delivery_fee = '[data-testid="my-order-detail-page-detail-popup__text__delivery-fee__value"]';
+    this.my_order_detail_page_total_income_price = '[data-testid="my-order-detail-page-detail-popup__text__price-total__value"]';
+    this.my_order_detail_page_total_paid_price = '[data-testid="my-order-detail-page-detail-popup__text__price-paid__value"]';
     this.my_order_detail_page_back_button = '[data-testid="my-order-detail-page__button__back"]:visible';
     this.order_list_recipient_order = '[data-testid="my-order__text__order-list-time"]';
+    this.my_order_detail_page_edit_shipping_fee_button = '[data-testid="my-order-detail-page__shipping-fee-form__button__toggle-edit"]:visible';
+    this.my_order_detail_page_edit_shipping_fee_send_whatsapp_button = '[data-testid="my-order-detail-page__shipping-fee-form__button__send-whatsapp"]:visible';
+    this.my_order_detail_page_payment_confirmation_button = '[data-testid="my-order-detail-page__popup__catalog-promotion-submit-confirmation__button__primary"]';
+    this.my_order_detail_page_delivery_provider_name = '[data-testid="my-order-detail-page-detail-popup__text__delivery-provider-name"]';
+    this.my_order_detail_page_delivery_provider_awb = '[data-testid="my-order-detail-page-detail-popup__text__delivery-provider-awb"]';
+    this.my_order_detail_page_recipient_city = '[data-testid="my-order-detail-page-detail-popup__text__receiver-city__value"]';
+    this.my_order_detail_page_recipient_zip_code = '[data-testid="my-order-detail-page-detail-popup__text__receiver-zip-code__value"]';
 }
 
 async verifyNoMPConnected() {
@@ -2161,6 +2190,7 @@ async validateMelakaCatalogFilterInTheOrderList(channel) {
     for (let i = 0; i < totalOrder; i++)  {
         await this.page.locator(this.my_order_detail_order_button).nth(i).click();
         // Assert marketplace name on the detail order
+        await this.page.locator(this.my_order_detail_page_channel_name).first().waitFor();
         await expect(this.page.locator(this.my_order_detail_page_channel_name)).toHaveText(channel);
         // Click close button order detail
         await this.page.locator(this.my_order_detail_page_back_button).nth(0).click();
@@ -2222,10 +2252,266 @@ async getCatalogsProductVariantNameInList() {
     return product_variant_list
 }
 
+async getCatalogsProductVariantNameInOrderDetail() {
+    let product_variant_list_on_order_detail = [];
+    // Get total variant list on order card
+    await this.page.locator(this.my_order_detail_page_product_variant_name).first().waitFor();
+    let productVariantOrderDetailNumbers = await this.page.locator(this.my_order_detail_page_product_variant_name).count();
+    // get product variant in order list
+    for (let i = 0; i < productVariantOrderDetailNumbers; i++)  {
+        product_variant_list_on_order_detail.push(await this.page.locator(this.my_order_detail_page_product_variant_name).nth(i).textContent());
+    }
+    return product_variant_list_on_order_detail
+}
+
+async validateOrderDetailMelakacatalog(channel, shipping_data, status_order, total_payment, catalog_data, recepient_data, shipping_fee, ...products) {
+    // Validate channel
+    await this.page.waitForSelector(this.my_order_detail_page_channel_name,{timeout:10000});
+    await expect(this.page.locator(this.my_order_detail_page_channel_name)).toHaveText(channel);
+    // Validate no order
+    await expect(this.page.locator(this.my_order_detail_page_order_number)).toHaveText(await catalog_data.order_id);
+    // Validate delivery courier
+    const deliveryProviderName = await this.page.locator(this.my_order_detail_page_delivery_provider_name).isVisible();
+        if (deliveryProviderName) {
+            // Validate provider name
+            await expect(this.page.locator(this.my_order_detail_page_delivery_provider_name)).toHaveText(await shipping_data.delivery_courier);
+            // Validate provider awb number
+            await expect(this.page.locator(this.my_order_detail_page_delivery_provider_awb)).toHaveText(await shipping_data.awb_number);
+        }
+    // Validate status
+    await expect(this.page.locator(this.my_order_detail_page_order_status)).toHaveText(status_order);
+    // Validate recipient name
+    await expect(this.page.locator(this.my_order_detail_page_recipient_name)).toHaveText(await recepient_data.name);
+    // Validate recipient phone number
+    await expect(this.page.locator(this.my_order_detail_page_recipient_phone_number)).toHaveText(await recepient_data.phone_number);
+    // Validate recipient address
+    await expect(this.page.locator(this.my_order_detail_page_recipient_address)).toHaveText(await recepient_data.address);
+    // Validate recipient city
+    await expect(this.page.locator(this.my_order_detail_page_recipient_city)).toHaveText(await recepient_data.city);
+    // Validate recipient zip code
+    await expect(this.page.locator(this.my_order_detail_page_recipient_zip_code)).toHaveText(await recepient_data.zip_code);
+    // Assert product variant on order detail
+    await this.validateProductVariantOnOrderDetail(...products)
+    // Validate paid price on order detail
+    await this.validatePaidPriceOnOrderDetail(shipping_fee, ...products);
+    // Validate total income on order detail
+    await this.validateTotalIncomeOnOrderDetail(shipping_fee, ...products);
+}
+
+async validateProductVariantOnOrderDetail(...products) {
+    // Assert product variant on order detail
+    let product_variants = await this.getCatalogsProductVariantNameInOrderDetail();
+    for (let x = 0; x < products.length; x++)  {
+        let index_product_variant_order_detail = product_variants.indexOf(await products[x].product_name+' '+await products[x].product_variant);
+        // Assert product variant name
+        await expect(this.page.locator(this.my_order_detail_page_product_variant_name).nth(index_product_variant_order_detail)).toHaveText(await products[x].product_name+' '+await products[x].product_variant);
+    }
+}
+
+async validatePaidPriceOnOrderDetail(shipping_fee, ...products) {
+    let product_variants = await this.getCatalogsProductVariantNameInOrderDetail();
+    let total_product_prices = 0
+    let get_total_product_prices = [];
+    // Validate total price of variant
+    for (let i = 0; i < products.length; i++)  {
+        let index_product_variant_order_detail1 = product_variants.indexOf(await products[i].product_name+' '+await products[i].product_variant);
+        products[i].price = parseInt(products[i].product_price.replace(/\D/g, "")) * parseInt(products[i].quantity);
+        get_total_product_prices.push(products[i].price);
+        products[i].price = products[i].price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        await expect(this.page.locator(this.my_order_detail_page_product_variant_price).nth(index_product_variant_order_detail1)).toHaveText('Rp '+products[i].price);
+    }
+
+    // Validate paid price
+    const shippingFee = await this.page.locator(this.my_order_detail_page_delivery_fee).isVisible();
+        if (shippingFee) {
+            for (var z = 0; z < get_total_product_prices.length; z++){
+                var paid_price_int = total_product_prices += parseInt(get_total_product_prices[z]);
+            }
+            var paid_price_int = paid_price_int + parseInt(shipping_fee);
+            var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+        else {
+            for (var z = 0; z < get_total_product_prices.length; z++){
+                var paid_price_int = total_product_prices += parseInt(get_total_product_prices[z]);
+            }
+            var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+    await expect(this.page.locator(this.my_order_detail_page_total_paid_price)).toHaveText('Rp '+paid_price_str);
+}
+
+async validateTotalIncomeOnOrderDetail(shipping_fee, ...products) {
+    let product_variants = await this.getCatalogsProductVariantNameInOrderDetail();
+    let total_paid_prices = 0
+    let get_total_product_prices1 = [];
+    // Validate total price of variant
+    for (let i = 0; i < products.length; i++)  {
+        let index_product_variant_order_detail1 = product_variants.indexOf(await products[i].product_name+' '+await products[i].product_variant);
+        products[i].price = parseInt(products[i].product_price.replace(/\D/g, "")) * parseInt(products[i].quantity);
+        get_total_product_prices1.push(products[i].price);
+        products[i].price = products[i].price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        await expect(this.page.locator(this.my_order_detail_page_product_variant_price).nth(index_product_variant_order_detail1)).toHaveText('Rp '+products[i].price);
+    }
+
+    // Validate total income
+    const shippingFee = await this.page.locator(this.my_order_detail_page_delivery_fee).isVisible();
+        if (shippingFee) {
+            for (var z = 0; z < get_total_product_prices1.length; z++){
+                var total_product_price_int = total_paid_prices += parseInt(get_total_product_prices1[z]);
+            }
+            var total_product_price_int = total_product_price_int + parseInt(shipping_fee);
+            var total_product_pricess_str = total_product_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");    
+        }
+        else {
+            for (var z = 0; z < get_total_product_prices1.length; z++){
+                var total_product_price_int = total_paid_prices += parseInt(get_total_product_prices1[z]);
+            }
+            var total_product_pricess_str = total_product_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");    
+        }
+
+    await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+total_product_pricess_str);
+}
+
 async clickDetailOrder() {
     await this.page.locator(this.my_order_detail_order_button).click();
 }
 
+async validateCancelValidationForMelakaCatalogPromotion(order_id) {
+    const reason_cancel = 'Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel Cancel reason'
+    const expected_reason_cancel = 'Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel reason Cancel Cancel reas'
+
+    // Validate cancel button appeared on order that has status unpaid
+    await expect(this.page.locator(this.cancel_button)).toBeVisible();
+    // Click cancel button from order card
+    await this.page.click(this.cancel_button);
+    // Assert order id on cancel popup
+    await expect(this.page.locator(this.popup_cancel_order_id)).toHaveText(order_id);
+    // Input 202 character on cancel reason field
+    await this.page.fill(this.popup_cancel_request_reason_cancel_field, reason_cancel)
+    // Assert only can input 200 character
+    await expect(this.page.locator(this.popup_cancel_request_reason_cancel_field)).toHaveValue(expected_reason_cancel);
+}
+
+async cancelOrderForMelakaCatalogPromotion() {
+    // Click cancel button from order card
+    await this.page.click(this.cancel_button);
+    // Input cancel reason field
+    await this.page.fill(this.popup_cancel_request_reason_cancel_field, 'Stok habis')
+    // Click cancel order button
+    await this.page.click(this.popup_cancel_cancel_order_button);
+}
+
+async validateStatusOrderOnOrderCard(status) {
+    // Validate status order on order card
+    await this.page.waitForSelector(this.order_list_status,{timeout:10000});
+    await expect(this.page.locator(this.order_list_status)).toHaveText(status);
+}
+
+async validateCancelButtonNotShowingOnTheOrderCardWhenTheStatusIsCancelled() {
+    // Assert cancel button not showing on the order card when the status order cancelled
+    await expect(this.page.locator(this.cancel_button)).not.toBeVisible();
+}
+
+async validateDefaultShippingFeeSection() {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button).click();
+    // Validate default shipping fee section
+    const get_default_value_shipping_fee = await this.page.inputValue(this.my_order_detail_page_shipping_fee_field);
+    expect(get_default_value_shipping_fee).toBe('');
+    // Save button for shipping fee is disable
+    await expect(this.page.locator(this.my_order_detail_page_shipping_fee_save_button)).toBeDisabled();
+    // Assert shipping fee info label
+    await expect(this.page.locator(this.my_order_detail_page_shipping_fee_info_label)).toHaveText("*Kirim info berfungsi untuk mengirimkan total harga produk dan biaya pengiriman ke pelanggan melalui Whatsapp.");
+    // Assert edit icon not appeared
+    await expect(this.page.locator(this.my_order_detail_page_edit_shipping_fee_button)).not.toBeVisible();
+}
+
+async validateDefaultPaymentMethodAndShippingInfoSection() {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button).click();
+    // Validate default payment method and shipping info section
+    await expect(this.page.locator(this.my_order_detail_page_payment_method_info_label)).toHaveText("Form dibawah ini diisi setelah menerima pembayaran dari pembeli.");
+    // Validate default payment method field
+    const get_default_value_payment_method = await this.page.inputValue(this.my_order_detail_page_payment_method_field);
+    expect(get_default_value_payment_method).toBe('');
+    // Validate default instruction label payment method
+    await expect(this.page.locator(this.my_order_detail_page_payment_method_field_instruction_label)).toHaveText("Masukkan dengan Metode Pembayaran yang digunakan oleh pembeli.");
+    // Validate default shipping delivery section
+    const get_default_value_shipping_delivery = await this.page.inputValue(this.my_order_detail_page_delivery_provider_dropdown_field_selected_value);
+    expect(get_default_value_shipping_delivery).toBe('Custom Logistik Service Normal');
+    // Validate default awb number field
+    const get_default_value_awb_number = await this.page.inputValue(this.my_order_detail_page_awb_number_field);
+    expect(get_default_value_awb_number).toBe('');
+    // Save button for payment method is disable
+    await expect(this.page.locator(this.my_order_detail_page_payment_method_save_button)).toBeDisabled();
+}
+
+async validateWhatsappShippingFee(fee) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button).click();
+    // Click send shipping fee whatsapp
+    await this.clickSendShippingFeeWhatsapp();
+}
+
+async inputShippingFeeOnOrderDetail(fee) {
+    // Input shipping fee field on order detail
+    await this.page.waitForSelector(this.my_order_detail_page_shipping_fee_field,{timeout:10000});
+    await this.page.fill(this.my_order_detail_page_shipping_fee_field, fee)
+    // Click save button
+    await this.page.locator(this.my_order_detail_page_shipping_fee_save_button).click();
+    // Assert after success save shipping fee button save change to send whatsapp button
+    await expect(this.page.locator(this.my_order_detail_page_edit_shipping_fee_send_whatsapp_button)).toBeVisible();
+}
+
+async clickSeeOrderDetailButton() {
+    // Click see detail order button
+    await this.page.waitForSelector(this.my_order_detail_order_button,{timeout:10000});
+    await this.page.locator(this.my_order_detail_order_button).click();
+}
+
+async editShippingFeeOnOrderDetail(update_fee) {
+    // Click edit shipping fee button
+    await this.page.waitForSelector(this.my_order_detail_page_edit_shipping_fee_button,{timeout:10000});
+    await this.page.locator(this.my_order_detail_page_edit_shipping_fee_button).click();
+    // Input shipping fee field on order detail
+    await this.page.fill(this.my_order_detail_page_shipping_fee_field, update_fee)
+    // Click save button
+    await this.page.locator(this.my_order_detail_page_shipping_fee_save_button).click();
+}
+
+async clickSendShippingFeeWhatsapp() {
+    await this.page.waitForSelector(this.my_order_detail_page_edit_shipping_fee_send_whatsapp_button,{timeout:10000});
+    const [page1] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        // Click send shipping fee whsatsapp button
+        this.page.click(this.my_order_detail_page_edit_shipping_fee_send_whatsapp_button)
+      ]);
+      // Assert url whatsapp link
+      await expect(page1).toHaveURL(/.api.whatsapp.com/);
+    await page1.close();
+}
+
+async inputPaymentMethodAndShippingDataOnOrderDetail(shipping_data) {
+    const payment_method = 'Transfer Bank BCA'
+
+    // Input shipping fee field on order detail
+    await this.page.waitForSelector(this.my_order_detail_page_payment_method_field,{timeout:10000});
+    await this.page.fill(this.my_order_detail_page_payment_method_field, payment_method);
+    // Input delivery provider
+    await this.page.locator(this.my_order_detail_page_delivery_provider_dropdown).click();
+    await this.page.waitForSelector(this.my_order_detail_page_shipping_delivery_search_field,{timeout:10000});
+    await this.page.fill(this.my_order_detail_page_shipping_delivery_search_field, await shipping_data.delivery_courier);
+    await this.page.waitForSelector(`//span[contains(text(),"${await shipping_data.delivery_courier}")]`);
+    await this.page.locator(this.my_order_detail_page_shipping_delivery_search_list).click();
+    // Input awb number
+    await this.page.waitForSelector(this.my_order_detail_page_awb_number_field,{timeout:10000});
+    await this.page.fill(this.my_order_detail_page_awb_number_field, await shipping_data.awb_number);
+    // Click save button
+    await this.page.locator(this.my_order_detail_page_payment_method_save_button).click();
+    // Click confirmation button
+    await this.page.waitForSelector(this.my_order_detail_page_payment_confirmation_button,{timeout:10000});
+    await this.page.locator(this.my_order_detail_page_payment_confirmation_button).click();
+}
+    
 }
 
 module.exports = {MyOrderPage};

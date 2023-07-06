@@ -74,12 +74,13 @@ constructor(page) {
     this.promotion_melaka_catalog_bank_account_popup_account_bank_holder_name_field_error = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__account-bank-holder-name__error"]';
     this.promotion_melaka_catalog_bank_account_popup_account_bank_number_field_error = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__account-bank-number__error"]';
     this.promotion_melaka_catalog_bank_account_popup_phone_number_field_error = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__field__phone-number__error"]';
-    this.promotion_melaka_catalog_tnc_popup_title = '[data-testid="catalog-melaka-promotion__popup__tnc__text__title"]';
-    this.promotion_melaka_catalog_tnc_popup_description = '[data-testid="catalog-melaka-promotion__popup__tnc__text__desc"]';
-    this.promotion_melaka_catalog_tnc_popup_checkbox = '[data-testid="catalog-melaka-promotion__checkbox__tnc"]';
-    this.promotion_melaka_catalog_tnc_popup_back_button = '[data-testid="catalog-melaka-promotion__popup__tnc__button__secondary"]';
-    this.promotion_melaka_catalog_tnc_popup_continue_button = '[data-testid="catalog-melaka-promotion__popup__tnc__button__primary"]';    
-
+    this.promotion_melaka_catalog_tnc_popup_title = '[data-testid="catalog-melaka-promotion__popup__disclaimer__text__title"]';
+    this.promotion_melaka_catalog_tnc_popup_description = '[data-testid="catalog-melaka-promotion__popup__disclaimer__text__desciption"]';
+    this.promotion_melaka_catalog_tnc_popup_checkbox = '[data-testid="catalog-melaka-promotion__popup__disclaimer-checkbox"]';
+    this.promotion_melaka_catalog_tnc_popup_back_button = '[data-testid="catalog-melaka-promotion__popup__disclaimer__button__secondary"]';
+    this.promotion_melaka_catalog_tnc_popup_continue_button = '[data-testid="catalog-melaka-promotion__popup__disclaimer__button__primary"]';
+    this.promotion_melaka_catalog_tnc_hyperlink = '[data-testid="catalog-melaka-promotion__popup__disclaimer-link-terms-condition"]';
+    this.promotion_melaka_catalog_privacy_policy_hyperlink = '[data-testid="catalog-melaka-promotion__popup__disclaimer-link-privacy-policy"]';
 }
 
 async clickAddCatalogButton() {
@@ -563,17 +564,13 @@ async validateMinCharPhoneNumber() {
 }
 
 async validatePopupDisclaimerAndDismissThePopup() {
-    const tnc_popup_title = 'Pernyataan'
-    const tnc_popup_description = 'Dengan melanjutkan pembuatan Katalog Melaka, kamu setuju dengan Syarat dan Ketentuan serta Kebijakan Privasi Melaka'
-
     try{
         await this.page.waitForSelector(this.promotion_melaka_catalog_tnc_popup_description,{timeout:2000});
         const tncPopupVisible = await this.page.locator(this.promotion_melaka_catalog_tnc_popup_description).isVisible();
         if (tncPopupVisible) {
-            // Assert tnc popup title
-            await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_title)).toHaveText(tnc_popup_title);
-            // Assert tnc popup description
-            await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_description)).toHaveText(tnc_popup_description);
+            await this.page.waitForSelector(this.promotion_melaka_catalog_tnc_popup_continue_button,{timeout:2000});
+            // Checklist the disclaimer checkbox
+            await this.page.click(this.promotion_melaka_catalog_tnc_popup_checkbox);
             // Click continue button
             await this.page.click(this.promotion_melaka_catalog_tnc_popup_continue_button);
         }
@@ -587,22 +584,48 @@ async validateDisclaimerPopupCreatecatalog() {
     const tnc_popup_description = 'Dengan melanjutkan pembuatan Katalog Melaka, kamu setuju dengan Syarat dan Ketentuan serta Kebijakan Privasi Melaka'
 
     // Assert tnc popup title
+    await this.page.waitForSelector(this.promotion_melaka_catalog_tnc_popup_title,{timeout:2000});
     await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_title)).toHaveText(tnc_popup_title);
     // Assert tnc popup description
     await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_description)).toHaveText(tnc_popup_description);
+    // Validate disclaimer tnc
+    await this.validateDisclaimerTermAndCondition();
+    // Validate disclaimer privacy policy
+    await this.validateDisclaimerPrivacyPolicy();
     // Validate continue button is disable when checkbox still uncheck
-    await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_continue_button).nth(0)).toBeDisabled();
-    // Validate continue button is enable when checkbox already checked
+    await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_continue_button)).toBeDisabled();
+    // Checklist the disclaimer checkbox
     await this.page.click(this.promotion_melaka_catalog_tnc_popup_checkbox);
+    // Validate continue button is enable when checkbox already checked
+    await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_continue_button)).toBeEnabled();
     // Validate popup will be dismiss after click back button
-    await this.page.click(this.promotion_melaka_catalog_tnc_popup_back_button);
     await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_title)).not.toBeVisible();
     // Click add catalog
     await this.clickAddCatalogButton();
     // Validate after click continue button popup will be dismiss and redirect to the create catalog page
-    await this.page.click(this.promotion_melaka_catalog_tnc_popup_checkbox);
+    await this.page.waitForSelector(this.promotion_melaka_catalog_tnc_popup_continue_button,{timeout:10000});
     await this.page.click(this.promotion_melaka_catalog_tnc_popup_continue_button);
     await expect(this.page).toHaveURL(/.*\/create/);
+}
+
+async validateDisclaimerTermAndCondition() {
+    await this.page.waitForSelector(this.promotion_melaka_catalog_tnc_hyperlink);
+        const [page1] = await Promise.all([
+            this.page.waitForEvent('popup'),
+            this.page.click(this.promotion_melaka_catalog_tnc_hyperlink)
+          ]);
+        await expect(page1).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']+'/term-condition');
+        await page1.close();
+}
+
+async validateDisclaimerPrivacyPolicy() {
+    await this.page.waitForSelector(this.promotion_melaka_catalog_privacy_policy_hyperlink);
+        const [page2] = await Promise.all([
+            this.page.waitForEvent('popup'),
+            this.page.click(this.promotion_melaka_catalog_privacy_policy_hyperlink)
+          ]);
+        await expect(page2).toHaveURL(process.env[this.env+'_SAAS_LANDINGPAGE_URL']+'/privacy-policy');
+        await page2.close();
 }
 
 async clickSeeOrder(...catalog_data) {
