@@ -104,9 +104,8 @@ test('Discount - Duplicate scheduled shopee promotion using different period ( t
     const new_product2 = {product_name:'Auto shopee 231001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     test.slow();
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionAccount();
     // Select my promotion menu
