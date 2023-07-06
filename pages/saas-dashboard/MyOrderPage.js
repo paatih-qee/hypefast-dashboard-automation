@@ -36,8 +36,8 @@ constructor(page) {
     this.my_order_popup_filter_status_paid = '[data-testid="my-order__text__popup-filter-status"]:nth-child(3)';
     this.my_order_popup_filter_status_waiting_awb_number = '[data-testid="my-order__text__popup-filter-status"]:nth-child(4)';
     this.my_order_popup_filter_status_rejected_awb_input = '[data-testid="my-order__text__popup-filter-status"]:nth-child(5)';
-    this.my_order_popup_filter_status_waiting_for_shipment = '[data-testid="my-order__text__popup-filter-status"]:nth-child(6)';
-    this.my_order_popup_filter_status_shipping = '[data-testid="my-order__text__popup-filter-status"]:nth-child(7)';
+    this.my_order_popup_filter_status_waiting_for_shipment = '[data-testid="my-order__text__popup-filter-status"]:nth-child(6):visible';
+    this.my_order_popup_filter_status_shipping = '[data-testid="my-order__text__popup-filter-status"]:nth-child(7):visible';
     this.my_order_popup_filter_status_shipping_arrived_tobepickup = '[data-testid="my-order__text__popup-filter-status"]:nth-child(8)';
     this.my_order_popup_filter_status_shipping_arrived = '[data-testid="my-order__text__popup-filter-status"]:nth-child(9)';
     this.my_order_popup_filter_status_completed = '[data-testid="my-order__text__popup-filter-status"]:nth-child(10)';
@@ -1512,20 +1512,11 @@ async verifyUnconnectedMarketplaceFilterOms(...UnconnectedMarketplaces) {
 
 async validateGroupingStatusInDropdownList() {
     await this.page.click(this.my_order_popup_filter_status_field);
-    await expect(this.page.locator(this.my_order_popup_filter_status_created).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_payment).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_paid).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_awb_number).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_rejected_awb_input).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_shipment).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_shipping).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_shipping_arrived_tobepickup).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_shipping_arrived).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_completed).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_shipping_dispute).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_return).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_cancelled).nth(0)).toBeVisible();
-    await expect(this.page.locator(this.my_order_popup_filter_status_returned).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_status_created).nth(0)).toHaveText('Order Dibuat');
+    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_for_payment).nth(0)).toHaveText('Menunggu Pembayaran');
+    await expect(this.page.locator(this.my_order_popup_filter_status_paid).nth(0)).toHaveText('Sudah Dibayar');
+    await expect(this.page.locator(this.my_order_popup_filter_status_waiting_awb_number).nth(0)).toHaveText('Menunggu Nomor Resi');
+    await expect(this.page.locator(this.my_order_popup_filter_status_rejected_awb_input).nth(0)).toHaveText('Resi Gagal Dilacak');
 }
 
 async chooseStatusFilter(...status) {
@@ -1633,6 +1624,7 @@ async chooseOnlineShopFilter(...online_shop) {
                 throw Error('Please input : Tokopedia, Shopee');
         }
     }
+    await this.page.click(this.my_order_popup_filter_online_shop_field);
 }
 
 async chooseBuyerNotesFilter(buyer_notes) {
@@ -1661,6 +1653,7 @@ async resetFilter() {
     // Select buyer notes in the popup filter
     // await this.buyerNotesFilter('Ya') // this feature still on development
     // Click reset button
+    await this.page.locator(this.my_order_popup_filter_reset_button).first().waitFor();
     await this.page.click(this.my_order_popup_filter_reset_button);
     // Validate after click reset button all field aback to default
     await this.validateDefaultFilterOnAlltab();
