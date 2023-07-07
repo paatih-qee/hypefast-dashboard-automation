@@ -58,6 +58,7 @@ constructor(page) {
     this.my_order_popup_filter_online_shop_field = '[data-testid="my-order__field__popup-filter-online-shop"]';
     this.my_order_popup_filter_online_shop_tokopedia = '[data-testid="my-order__text__popup-filter-online-shop-tokopedia"]';
     this.my_order_popup_filter_online_shop_shopee = '[data-testid="my-order__text__popup-filter-online-shop-shopee"]';
+    this.my_order_popup_filter_online_shop_tiktok = '[data-testid="my-order__text__popup-filter-online-shop-tiktok"]';
     this.my_order_popup_filter_buyer_notes_field = '[data-testid="my-order__field__popup-filter-buyer-notes"]';
     this.my_order_popup_filter_buyer_notes_yes = '[data-testid="my-order__text__popup-filter-buyer-notes-yes"]';
     this.my_order_popup_filter_buyer_notes_no = '[data-testid="my-order__text__popup-filter-buyer-notes-no"]';
@@ -109,6 +110,7 @@ constructor(page) {
     this.order_list_product_order_price_tooltip_info = '[data-testid="my-order__text__order-list-order-price__tooltip__message"]'
     this.order_list_atur_pengiriman_button = '[data-testid="my-order__secondary-action-button"]';
     this.order_list_checkbox = '[data-testid="my-order__text__order-list__checkbox"]';
+    this.order_list_checkbox_dynamic = '(//*[@data-testid="my-order__text__order-list__checkbox"])';
     this.order_list_awb_tracking_label = '[data-testid="my-order__text__delivery-provider__label"]';
     this.order_list_awb_value = '[data-testid="my-order__text__delivery-provider-awb"]';
     this.order_list_tracking_value = '[data-testid="my-order__text__delivery-provider-tracking-url"]';
@@ -126,6 +128,10 @@ constructor(page) {
     this.popup_cancel_button = '[data-testid="my-order-popup__button__cancel"]';
     this.popup_dropoff_radio_button = '[data-testid="my-order-popup__radio-dropoff"]';
     this.popup_pickup_radio_button = '[data-testid="my-order-popup__radio-pickup"]';
+    this.popup_pickup_address_title = '[data-testid="my-order-popup__text__pickup-address__label"]';
+    this.popup_pickup_address_desc = '[data-testid="my-order-popup__text__pickup-address__value"]';
+    this.popup_pickup_date_dynamic = '(//*[@data-testid="my-order-popup__text__pickup-date"])';
+    this.popup_pickup_time_dynamic = '(//*[@data-testid="my-order-popup__text__pickup-time"])';
     this.popup_tokopedia_dropoff_title = '[data-testid="my-order-popup__text__tokopedia-dropoff-title"]';
     this.popup_awb_field = '[data-testid="my-order-popup__field__awb"]';
     this.popup_dropoff_awb_field = '[data-testid="my-order-popup__field__dropoff-awb"]';
@@ -139,6 +145,14 @@ constructor(page) {
     this.popup_dropoff_url_tiki_dropdown = '[data-testid="my-order-popup__dropdown__tiki-url-tracking"]';
     this.popup_dropoff_url_pandu_logistik_dropdown = '[data-testid="my-order-popup__dropdown__pandu logistik-url-tracking"]';
     this.popup_dropoff_url_ged_dropdown = '[data-testid="my-order-popup__dropdown__ged-url-tracking"]';
+    this.popup_action_dropoff = '[data-testid="__bulk-action__drop-off"]';
+    this.popup_action_pickup = '[data-testid="__bulk-action__pickup"]';
+    this.popup_action_dropoff_order_no = '[data-testid="my-order__text__order-no__value"]';
+    this.popup_action_dropoff_nama_toko = '[data-testid="my-order__text__order-channel__value"]';
+    this.popup_action_dropoff_nama_produk = '[data-testid="my-order__text__product-name__value"]';
+    this.popup_action_dropoff_varian = '[data-testid="my-order__text__variant-name__value"]';
+    this.popup_action_dropoff_varian_sku = '[data-testid="my-order__text__variant-sku__value"]';
+    this.popup_action_dropoff_action = '[data-testid="my-order__text__supported__value"]';
     this.order_list_edit_awb = '[data-testid="my-order__icon__edit-awb"]';
     this.order_list_save_awb = '[data-testid="my-order__icon__save-awb"]';
     this.order_list_awb_field = '[data-testid="my-order__field__awb"]';
@@ -154,6 +168,11 @@ constructor(page) {
     this.popup_cancel_cancel_order_button = '[data-testid="my-order-popup-cancel__button__cancel"]';
     this.popup_cancel_all_checkbox = '[data-testid="my-order-popup-cancel__checkbox__select-all"]';
     this.popup_cancel_checkbox = '[data-testid="my-order-popup-cancel__checkbox__product"]';
+    this.popup_cancel_product_name = '[data-testid="my-order-popup-cancel__text__product-name__value"]';
+    this.popup_cancel_product_sku_title = '[data-testid="data-testid="my-order-popup-cancel__text__variant-sku__label"]';
+    this.popup_cancel_product_sku_value = '[data-testid="data-testid="my-order-popup-cancel__text__variant-sku__value"]';
+    this.popup_cancel_variant_name = '[data-testid="my-order-popup-cancel__text__variant-name__value"]';
+    this.popup_cancel_variant_quantity = '[data-testid="my-order-popup-cancel__text__variant-price-quantity__value"]';
     this.my_order_breadcrumb = '[data-testid="breadcrumbs"]';
     this.bulk_action_bar_total_order = '[data-testid="my-order-bulk_action_bar__text__total-order"]';
     this.bulk_action_bar_cancel_order_button = '[data-testid="my-order-bulk_action_bar__button__cancel-order"]';
@@ -794,15 +813,18 @@ async searchbyOrderId(order_id) {
     await this.page.click(this.search_order_field+">> nth=0");
 }
 
-async validateCancelOptionPopup (order_id) {
+async validateCancelOptionPopup(order_id) {
     await expect(this.page.locator(this.popup_cancel_title)).toBeVisible();
-    await expect(this.page.locator(this.popup_cancel_title)).toHaveText("Alasan Batalkan Order");
+    await expect(this.page.locator(this.popup_cancel_title)).toHaveText("Batalkan Order");
     await expect(this.page.locator(this.popup_cancel_order_id)).toHaveText(order_id);
-    await expect(this.page.locator(this.popup_out_of_range_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.popup_cod_not_available_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.popup_empty_stock_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.popup_request_from_buyer_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.popup_request_reason_cancel_field)).toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_request_reason_cancel_field)).toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_all_checkbox)).toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_checkbox)).toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_product_name)).toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_product_sku_title)).toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_product_sku_value)).toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_variant_name)).toBeVisible();
+    await expect(this.page.locator(this.popup_cancel_variant_quantity)).toBeVisible();
 }
 
 async validateDefaultCancelOptionPopup(order_id) {
@@ -1172,6 +1194,9 @@ async openSellerCentreFromOrderCard(marketplace) {
                 console.log('url :', err);
               }
             break;
+        case ('Tiktok'):
+            expect(url1).toContain("https://seller-id.tiktok.com/");
+            break;
         default:
             throw Error('Please input : Shopee or Tokopedia');
     }
@@ -1486,6 +1511,9 @@ async verifyConnectedMarketplaceFilterOms(...connectedMarketplaces) {
             case ('Tokopedia'):
                 await expect(this.page.locator(this.my_order_popup_filter_online_shop_tokopedia)).toBeEnabled();
                 break;
+            case ('Tiktok'):
+                await expect(this.page.locator(this.my_order_popup_filter_online_shop_tiktok)).toBeEnabled();
+                break;
             default:
                 throw Error('Please input : Shopee, Tokopedia');
         }
@@ -1620,8 +1648,11 @@ async chooseOnlineShopFilter(...online_shop) {
             case ('Shopee'):
                 await this.page.click(this.my_order_popup_filter_online_shop_shopee);
                 break;
+            case ('Tiktok'):
+                await this.page.click(this.my_order_popup_filter_online_shop_tiktok);
+                break;
             default:
-                throw Error('Please input : Tokopedia, Shopee');
+                throw Error('Please input : Tokopedia, Shopee, Tiktok');
         }
     }
     await this.page.click(this.my_order_popup_filter_online_shop_field);
@@ -2352,13 +2383,13 @@ async validateTotalIncomeOnOrderDetail(shipping_fee, ...products) {
                 var total_product_price_int = total_paid_prices += parseInt(get_total_product_prices1[z]);
             }
             var total_product_price_int = total_product_price_int + parseInt(shipping_fee);
-            var total_product_pricess_str = total_product_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");    
+            var total_product_pricess_str = total_product_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
         else {
             for (var z = 0; z < get_total_product_prices1.length; z++){
                 var total_product_price_int = total_paid_prices += parseInt(get_total_product_prices1[z]);
             }
-            var total_product_pricess_str = total_product_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");    
+            var total_product_pricess_str = total_product_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
 
     await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+total_product_pricess_str);
@@ -2504,7 +2535,85 @@ async inputPaymentMethodAndShippingDataOnOrderDetail(shipping_data) {
     await this.page.waitForSelector(this.my_order_detail_page_payment_confirmation_button,{timeout:10000});
     await this.page.locator(this.my_order_detail_page_payment_confirmation_button).click();
 }
-    
+
+async clickCancelButton() {
+    await this.page.click(this.cancel_button, {timeout:5000});
+}
+
+async validateAturPengirimanButton(state) {
+    // Validate Atur Pengiriman Button is enabled or disabled
+    if (state) {
+        await expect(this.page.locator(this.order_list_atur_pengiriman_button)).toBeEnabled();
+    } else {
+        await expect(this.page.locator(this.order_list_atur_pengiriman_button)).toBeDisabled();
+    }
+}
+
+async clickAturPengirimanButton() {
+    await this.page.click(this.order_list_atur_pengiriman_button, {timeout:5000});
+}
+
+async selectAturPengiriman(option) {
+    if (option.toLowerCase() === 'drop off') {
+        await this.page.click(this.popup_dropoff_radio_button, {timeout:5000});
+    } else {
+        await this.page.click(this.popup_pickup_radio_button, {timeout:5000});
+    }
+}
+
+async validateAturPengirimanSimpanButton(state) {
+    if (state) {
+        await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
+    } else {
+        await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
+    }
+}
+
+async clickAturPengirimanSimpanOrBatalkan(state) {
+    if (state) {
+        await this.page.click(this.popup_save_button);
+    } else {
+        await this.page.click(this.popup_cancel_button);
+    }
+}
+
+async validateAturPengirimanPickupAddress() {
+    await expect(this.page.locator(this.popup_pickup_address_title)).toBeVisible();
+    await expect(this.page.locator(this.popup_pickup_address_desc)).toBeVisible();
+}
+
+async selectAturPengirimanPickupDate(option) {
+    await this.page.click(this.popup_pickup_date_dynamic + {option});
+}
+
+async selectAturPengirimanPickupTime(option) {
+    await this.page.click(this.popup_pickup_time_dynamic + {option});
+}
+
+async selectCheckboxOrderCard(option) {
+    while (option > 0) {
+        await this.page.click(this.order_list_checkbox_dynamic + {option});
+    }
+    option--;
+}
+
+async validatePopupAturPengirmanDropoffValue(order_no, store_name, product_name, variant, sku, action) {
+    await expect(this.page.locator(this.popup_action_dropoff_order_no)).toHaveText(order_no, {timeout:5000});
+    await expect(this.page.locator(this.popup_action_dropoff_nama_toko)).toHaveText(store_name);
+    await expect(this.page.locator(this.popup_action_dropoff_nama_produk)).toHaveText(product_name);
+    await expect(this.page.locator(this.popup_action_dropoff_varian)).toHaveText(variant);
+    await expect(this.page.locator(this.popup_action_dropoff_varian_sku)).toHaveText(sku);
+    await expect(this.page.locator(this.popup_action_dropoff_action)).toHaveText(action);
+}
+
+async clickAturPengirimanDropoffButton(button) {
+    if (button.toLowerCase() === 'konfirmasi') {
+        await this.page.click(this.my_order_confirmation_button);
+    } else {
+        await this.page.click(this.my_order_back_button);
+    }
+}
+
 }
 
 module.exports = {MyOrderPage};

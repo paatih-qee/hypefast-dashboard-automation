@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('User open the order list page without marketplace connection and verify info there is no data in the order list ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel @melaka-regression-serial )', async ({page})=>
+test('User open the order list page without marketplace connection and verify info there is no data in the order list ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel @melaka-regression-serial @melaka-my-order-shopee @melaka-my-order-tokopedia @melaka-my-order-tiktok )', async ({page})=>
 {
     const account = {email:'akunf@mail.com', password:'Testingdev123!'};
 
@@ -43,7 +43,7 @@ test('User open the order list page without marketplace connection and verify in
     await mpConnectionPage.verifyMarketplaceConnectionPage();
 });
 
-test('User open the order list page after marketplace connected and there is no data in the order list then verify empty state info ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel @melaka-regression-serial )', async ({page})=>
+test('User open the order list page after marketplace connected and there is no data in the order list then verify empty state info ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel @melaka-regression-serial @melaka-my-order-shopee @melaka-my-order-tokopedia @melaka-my-order-tiktok )', async ({page})=>
 {
     const account = {email:'saprudin@mail.com', password:'Testingdev123!'};
 
@@ -56,7 +56,7 @@ test('User open the order list page after marketplace connected and there is no 
     await myOrderPage.verifyNoOrderInTheListWithAssertSyncOrderIsVisible();
 });
 
-test('Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel @melaka-regression-serial )', async ({page})=>
+test('Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel @melaka-regression-serial @melaka-my-order-shopee @melaka-my-order-tokopedia @melaka-my-order-tiktok )', async ({page})=>
 {
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     update_email_data = {email:randomizer.RandomEmail()}
@@ -108,7 +108,7 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
     await homePage.seeUnverifiedPopupNotification();
 });
 
-test.skip('Login using account that already connected to marketplace then change email and verify order list when the status account still in unverified ( tags: @melaka-my-order )', async ({page})=>
+test.skip('Login using account that already connected to marketplace then change email and verify order list when the status account still in unverified ( tags: @melaka-my-order @melaka-my-order-shopee @melaka-my-order-tokopedia @melaka-my-order-tiktok )', async ({page})=>
 {
     const account = {name:'saprul inkole', email:'saprul@mail.com', phone:'+6287856788765', password:'Testingdev123!'}
     const account1 = {name:'saprul inkole', email:'saprul2@mail.com', phone:'+6287856788765', password:'Testingdev123!'}
@@ -222,6 +222,142 @@ test.skip('Verify order list that only connected to Tokopedia account ( tags: @m
     await myOrderPage.verifyOrderListOnlyParticularStatus('Order Sampai', 'Order Selesai', 'Siap Diambil Pelanggan');
 });
 
+test.skip('Verify order list connected to Tiktok account ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Choose single filter by marketplace
+    await myOrderPage.chooseOnlineShopFilter('Tiktok');
+    // Apply filter
+    await myOrderPage.applyFilter();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', '576985968839723294999');
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate online shop after apply single online shop filter in the order list
+    await myOrderPage.validateOnlineShopeFilterInTheOrderList('Tiktok');
+});
+
+test.skip('Verify order list connected to Tiktok and Shopee account ( tags: @melaka-my-order @melaka-my-order-tiktok @melaka-my-order-shopee )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Choose single filter by marketplace
+    await myOrderPage.chooseOnlineShopFilter('Tiktok');
+    // Apply filter
+    await myOrderPage.applyFilter();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', '576985968839723298999');
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate online shop after apply single online shop filter in the order list
+    await myOrderPage.validateOnlineShopeFilterInTheOrderList('Tiktok');
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Choose single filter by marketplace
+    await myOrderPage.chooseOnlineShopFilter('Shopee');
+    // Apply filter
+    await myOrderPage.applyFilter();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', '230223R0GD0QN4999');
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate online shop after apply single online shop filter in the order list
+    await myOrderPage.validateOnlineShopeFilterInTheOrderList('Shopee');
+});
+
+test.skip('Verify order list connected to Tiktok and Tokopedia account ( tags: @melaka-my-order @melaka-my-order-tiktok @melaka-my-order-tokopedia)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Choose single filter by marketplace
+    await myOrderPage.chooseOnlineShopFilter('Tiktok');
+    // Apply filter
+    await myOrderPage.applyFilter();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', '576985968839723294999');
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate online shop after apply single online shop filter in the order list
+    await myOrderPage.validateOnlineShopeFilterInTheOrderList('Tiktok');
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Choose single filter by marketplace
+    await myOrderPage.chooseOnlineShopFilter('Tokopedia');
+    // Apply filter
+    await myOrderPage.applyFilter();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', 'INV/20230221/MPL/3061809082');
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate online shop after apply single online shop filter in the order list
+    await myOrderPage.validateOnlineShopeFilterInTheOrderList('Tokopedia');
+});
+
+test.skip('Verify order list connected to Tiktok, Tokopedia and Shopee account ( tags: @melaka-my-order @melaka-my-order-tiktok @melaka-my-order-tokopedia @melaka-my-order-shopee)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Choose single filter by marketplace
+    await myOrderPage.chooseOnlineShopFilter('Tiktok');
+    // Apply filter
+    await myOrderPage.applyFilter();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', '576985968839723291999');
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate online shop after apply single online shop filter in the order list
+    await myOrderPage.validateOnlineShopeFilterInTheOrderList('Tiktok');
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Choose single filter by marketplace
+    await myOrderPage.chooseOnlineShopFilter('Tokopedia');
+    // Apply filter
+    await myOrderPage.applyFilter();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', 'INV/20230217/MPL/3053013498');
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate online shop after apply single online shop filter in the order list
+    await myOrderPage.validateOnlineShopeFilterInTheOrderList('Tokopedia');
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Choose single filter by marketplace
+    await myOrderPage.chooseOnlineShopFilter('Shopee');
+    // Apply filter
+    await myOrderPage.applyFilter();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', '230223R0GD0QN4999');
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate online shop after apply single online shop filter in the order list
+    await myOrderPage.validateOnlineShopeFilterInTheOrderList('Shopee');
+});
+
 test.skip('Verify order list that connected to Shopee and Tokopedia account ( tags: @melaka-my-order )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
@@ -278,6 +414,24 @@ test.skip('Verify order list that connected to Shopee and Tokopedia account ( ta
     await myOrderPage.selectSpesificTab('Selesai');
     // Validate order list display sent only
     await myOrderPage.verifyOrderListOnlyParticularStatus('Order Sampai', 'Order Selesai', 'Siap Diambil Pelanggan');
+});
+
+test.skip('Verify the order card that consist of 1 product and 1 variant from Tiktok ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Ayu Soraya'};
+    const product1 = {name:'Kupon Timezone'};
+    const variant1 = {name:'Kupon Timezone', sku:'-', price:'Rp 100', total:'x1'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search by order id
+    await myOrderPage.searchOrder('Order Id', '576985968839723291999');
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
 });
 
 test('Verify the order card that consist of 1 product and 1 variant from Shopee ( tags: @melaka-my-order @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel )', async ({page})=>
@@ -1759,7 +1913,7 @@ test('Validate cancel validation for melaka catalog promotion order ( tags: @mel
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const order_id_mcp_unpaid = '1543646'
-    
+
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to my order page
@@ -1769,4 +1923,540 @@ test('Validate cancel validation for melaka catalog promotion order ( tags: @mel
     await myOrderPage.searchOrder('Order Id', order_id_mcp_unpaid);
     // Validate cancel validation for melaka catalog promotion order
     await myOrderPage.validateCancelValidationForMelakaCatalogPromotion(order_id_mcp_unpaid);
+});
+
+test.skip('Validate Tiktok 3 products and 5 variants, order card status and courier on completed status  ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
+    const tiktok_order_id = '577473350973163803'
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Hypetest36'};
+    const product = {product1:'Case Android Smartphone CCC Condition', product2:'Case Android Smartphone BBB Condition', product3:'Case Android Smartphone AAA Condition'};
+    const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 1.500', total:'x2'};
+    const variant2 = {name:'Hitam', sku:'CASE-BBB-HITAM', price:'Rp 2.850', total:'x1'};
+    const variant3 = {name:'Merah', sku:'CAS-M-50868', price:'Rp 1.900', total:'x2'};
+    const variant4 = {name:'Hitam', sku:'CASE-AAA-HITAM-111', price:'Rp 3.600', total:'x2'};
+    const variant5 = {name:'Merah', sku:'CAS-M-85180', price:'Rp 3.000', total:'x2'};
+    const delivery = {provider:'J&T Express'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', '577473350973163803');
+    // Select tab Semua
+    await myOrderPage.selectSpesificTab('Semua')
+    // Validate status after apply single status filter in the order list
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Order Selesai');
+    // Validate status after apply single status filter in the order list
+    await myOrderPage.validateDeliveryProviderFilterInTheOrderList('J&T Express');
+    // Select tab Selesai
+    await myOrderPage.selectSpesificTab('Selesai')
+    // Validate status after apply single status filter in the order list
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Order Selesai');
+    // Validate status after apply single status filter in the order list
+    await myOrderPage.validateDeliveryProviderFilterInTheOrderList(delivery.provider);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1, product.product2, product.product3);
+    await myOrderPage.verifyProductVariantData(variant1, variant2, variant3, variant4, variant5);
+
+});
+
+test.skip('Validate Tiktok filter function on order card ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=> {
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Choose single filter by marketplace
+    await myOrderPage.chooseOnlineShopFilter('Tiktok');
+    // Choose single filter by status
+    await myOrderPage.chooseStatusFilter('Order Selesai');
+    // Apply filter
+    await myOrderPage.applyFilter();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', '577473350973163803');
+    // Validate status after apply single status filter in the order list
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Order Selesai');
+    // Validate status after apply single status filter in the order list
+    await myOrderPage.validateDeliveryProviderFilterInTheOrderList('J&T Express');
+});
+
+test.skip('Validate Tiktok order detail for 1 product 1 variant ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=> {
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
+    const tiktok_order_id = '577473350973163803'
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Hypetest36'};
+    const product = {product1:'Case Android Smartphone CCC Condition'};
+    const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 1.500', total:'x2'};
+    const delivery = {provider:'J&T Express'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', '577473350973163803');
+    // Validate status after apply single status filter in the order list
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Order Selesai');
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateDataOrderDetail(tiktok_order_id, marketplace_data, delivery, variant1.price, variant1);
+});
+
+test.skip('Validate Tiktok order cancel maximum reason ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=> {
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    const tiktok_order_id = ''
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Dummy Order'};
+    const product = {product1:''};
+    const variant1 = {name:'', sku:'', price:'', total:''};
+    const delivery = {provider:''};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Click cancel button
+    await myOrderPage.clickCancelButton();
+    // Validate cancel pop up
+    await myOrderPage.validateDefaultCancelOptionPopup(tiktok_order_id);
+    // Validate maximum cancel reason
+    await myOrderPage.verifyMaximumLengthCancelReason();
+});
+
+test.skip('Validate Tiktok order cancel able to batalkan order ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=> {
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    const tiktok_order_id = ''
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Dummy Order'};
+    const product = {product1:''};
+    const variant1 = {name:'', sku:'', price:'', total:''};
+    const delivery = {provider:''};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Click cancel button
+    await myOrderPage.clickCancelButton();
+    // Validate cancel pop up
+    await myOrderPage.validateDefaultCancelOptionPopup(tiktok_order_id);
+    // Validate order cancel able to batalkan order
+    await myOrderPage.validateEnableToCancelOrderDueToEmptyStock();
+});
+
+test.skip('Validate Tiktok order Atur Pengiriman ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=> {
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    const tiktok_order_id = ''
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Dummy Order'};
+    const product = {product1:''};
+    const variant1 = {name:'', sku:'', price:'', total:''};
+    const delivery = {provider:''};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate status order is on Sudah Dibayar
+    await myOrderPage.verifyOrderListOnlyParticularStatus('Sudah Dibayar');
+    // Validate Atur Pengiriman
+    await myOrderPage.validateAturPengirimanButton(true);
+});
+
+test.skip('Validate tiktok order detail on semua tab ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const tiktok_order_id = ''
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Dummy Order'};
+    const product1 = {name:''};
+    const variant1 = {name:'', sku:'', price:'', total:''};
+    const delivery = {provider:'', fee: ''}
+    const price = {paid:'', order:''}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate data order in the order detail
+    await myOrderPage.validateDataOrderDetail(tiktok_order_id, marketplace_data, delivery, price, variant1);
+});
+
+test.skip('Validate tiktok order detail on waiting payment with voucher and buyer note ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const tiktok_order_id = ''
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Dummy Order'};
+    const product1 = {name:''};
+    const variant1 = {name:'', sku:'', price:'', total:''};
+    const variant2 = {name:'', sku:'', price:'', total:''};
+    const variantDetail1 = {name:'', sku:'', price:'', total:''};
+    const variantDetail2 = {name:'', sku:'', price:'', total:''};
+    const delivery = {courier:''};
+    const price = {paid:'', order:''};
+    const voucher = {name:'', amount:''};
+    const buyer_notes = 'catatan pembeli';
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Melaka Market order based on order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 2 variants
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1, variant2);
+    // Validate Order Baru - Menunggu Pembayaran
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Menunggu Pembayaran');
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 2 variants
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1, variant2);
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate data order in the order detail
+    await myOrderPage.validateDataOrderDetail(tiktok_order_id, marketplace_data, delivery, price, variant1);
+    await myOrderPage.validateDataOrderVoucher(voucher);
+    await myOrderPage.validateDataOrderBuyerNotes(buyer_notes);
+});
+
+test.skip('Validate tiktok order detail on paid without voucher and without buyer note ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const tiktok_order_id = '';
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Dummy Order'};
+    const product1 = {name:''};
+    const variant1 = {name:'', sku:'', price:'', total:''};
+    const delivery = {courier: ''};
+    const price = {paid:'', order:''};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Melaka Market order based on order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate Order Baru - Menunggu Pembayaran tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateDataOrderDetail(tiktok_order_id, marketplace_data, delivery, price, variant1);
+});
+
+test.skip('Validate tiktok order detail on dikirim tab ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const tiktok_order_id = ''
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Dummy Order'};
+    const product1 = {name:''};
+    const variant1 = {name:'', sku:'', price:'', total:''};
+    const delivery = {provider:'', fee: ''}
+    const price = {paid:'', order:''}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate Dikirim
+    await myOrderPage.selectSpesificTab('Dikirim');
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate can open seller center
+    await myOrderPage.openSellerCentreFromOrderCard(marketplace_data.marketplace_name);
+    // Validate functionality of print shipping is enabled
+    await myOrderPage.validatePrintShippingLabelEnable()
+    // Validate order card that have 1 product and 2 variants
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate data order in the order detail
+    await myOrderPage.validateDataOrderDetail(tiktok_order_id, marketplace_data, delivery, price, variant1);
+});
+
+test.skip('Validate tiktok order detail on dibatalkan tab ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
+    const tiktok_order_id = '577497960360085647'
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Hypetest36'};
+    const product = {product1:'Case Android Smartphone CCC Condition', product2:'Case Android Smartphone BBB Condition', product3:'Case Android Smartphone AAA Condition'};
+    const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 1.500', total:'x2'};
+    const variant2 = {name:'Hitam', sku:'CASE-BBB-HITAM', price:'Rp 2.850', total:'x1'};
+    const variant3 = {name:'Merah', sku:'CAS-M-50868', price:'Rp 1.900', total:'x2'};
+    const variant4 = {name:'Hitam', sku:'CASE-AAA-HITAM-111', price:'Rp 3.600', total:'x2'};
+    const variant5 = {name:'Merah', sku:'CAS-M-85180', price:'Rp 3.000', total:'x2'};
+    const delivery = {provider:'J&T Express'};
+    const price = {paid:'Rp 29.226', order:'Rp 19.850'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate Dikirim
+    await myOrderPage.selectSpesificTab('Batal');
+    await myOrderPage.selectSpesificChildTab('Dibatalkan');
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 2 variants
+    await myOrderPage.verifyProductName(marketplace_data, product.product1, product.product2, product.product3);
+    await myOrderPage.verifyProductVariantData(variant1, variant2, variant3, variant4, variant5);
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate data order in the order detail
+    await myOrderPage.validateDataOrderDetail(tiktok_order_id, marketplace_data, delivery, price, variant1, variant2, variant3, variant4, variant5);
+});
+
+test.skip('Validate tiktok order detail on bermasalah tab ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
+    const tiktok_order_id = '577494250444327295'
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Hypetest36'};
+    const product = {product1:'Case Android Smartphone AAA Condition'};
+    const variant1 = {name:'Case Android Smartphone AAA Condition', sku:'CAS-M-85180', price:'Rp 100', total:'x1'};
+    const delivery = {provider:'J&T Express'};
+    const price = {paid:'Rp 100', order:'Rp 100'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate Dikirim
+    await myOrderPage.selectSpesificTab('Batal');
+    await myOrderPage.selectSpesificChildTab('Bermasalah');
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate can open seller center
+    await myOrderPage.openSellerCentreFromOrderCard(marketplace_data.marketplace_name);
+    // Validate order card that have 1 product and 2 variants
+    await myOrderPage.verifyProductName(marketplace_data, product.product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    // Validate data order in the order detail
+    await myOrderPage.validateDataOrderDetail(tiktok_order_id, marketplace_data, delivery, price, variant1);
+});
+
+test.skip('Validate Tiktok order history from waiting payment until completed ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
+    const tiktok_order_id = '577473350973163803'
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Hypetest36'};
+    const product = {product1:'Case Android Smartphone CCC Condition', product2:'Case Android Smartphone BBB Condition', product3:'Case Android Smartphone AAA Condition'};
+    const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 1.500', total:'x2'};
+    const variant2 = {name:'Hitam', sku:'CASE-BBB-HITAM', price:'Rp 2.850', total:'x1'};
+    const variant3 = {name:'Merah', sku:'CAS-M-50868', price:'Rp 1.900', total:'x2'};
+    const variant4 = {name:'Hitam', sku:'CASE-AAA-HITAM-111', price:'Rp 3.600', total:'x2'};
+    const variant5 = {name:'Merah', sku:'CAS-M-85180', price:'Rp 3.000', total:'x2'};
+    const delivery = {provider:'J&T Express'};
+    const price = {paid:'Rp 29.226', order:'Rp 22.000'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 3 product and 5 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1, product.product2, product.product3);
+    await myOrderPage.verifyProductVariantData(variant1, variant2, variant3, variant4, variant5);
+    // Validate Order Selesai
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 3 product and 5 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1, product.product2, product.product3);
+    await myOrderPage.verifyProductVariantData(variant1, variant2, variant3, variant4, variant5);
+    // Validate order history card
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateSpecificOrderHistory('Menunggu Pembayaran');
+    await myOrderPage.validateSpecificOrderHistory('Sudah Dibayar');
+    await myOrderPage.validateSpecificOrderHistory('Menunggu Dikirim');
+    await myOrderPage.validateSpecificOrderHistory('Dikirim');
+    await myOrderPage.validateSpecificOrderHistory('Order Sampai');
+    await myOrderPage.validateSpecificOrderHistory('Order Selesai');
+});
+
+test.skip('Validate Tiktok order history from waiting payment until shipping dispute ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
+    const tiktok_order_id = '577494250444327295'
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Hypetest36'};
+    const product = {product1:'Case Android Smartphone AAA Condition'};
+    const variant1 = {name:'Case Android Smartphone AAA Condition Merah', sku:'CAS-M-85180', price:'Rp 100', total:'x1'};
+    const delivery = {provider:'J&T Express'};
+    const price = {paid:'Rp 100', order:'Rp 100'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate Order Selesai
+    await myOrderPage.selectSpesificTab('Batal');
+    await myOrderPage.selectSpesificTab('Bermasalah');
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate order history card
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateSpecificOrderHistory('Menunggu Pembayaran');
+    await myOrderPage.validateSpecificOrderHistory('Sudah Dibayar');
+    await myOrderPage.validateSpecificOrderHistory('Menunggu Dikirim');
+    await myOrderPage.validateSpecificOrderHistory('Order Bermasalah');
+});
+
+test.skip('Validate Tiktok submit drop off shipping ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
+    const tiktok_order_id = '577508974261078159'
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Hypetest36'};
+    const product = {product1:'Case Android Smartphone CCC Condition'};
+    const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 2.670', total:'x2'};
+    const delivery = {provider:'J&T Express'};
+    const price = {paid:'Rp 12.046', order:'Rp 2.670'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate Order Selesai
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificTab('Belum Diproses');
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Process submit shipping drop off
+    await myOrderPage.clickAturPengirimanButton();
+    await myOrderPage.selectAturPengiriman('drop off');
+    await myOrderPage.validateAturPengirimanButton(true);
+    await myOrderPage.clickAturPengirimanSimpanOrBatalkan(true);
+});
+
+test.skip('Validate Tiktok submit pick up shipping ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
+    const tiktok_order_id = '577508974261078159'
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Hypetest36'};
+    const product = {product1:'Case Android Smartphone CCC Condition'};
+    const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 2.670', total:'x2'};
+    const delivery = {provider:'J&T Express'};
+    const price = {paid:'Rp 12.046', order:'Rp 2.670'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate Order Selesai
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificTab('Belum Diproses');
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Process submit shipping drop off
+    await myOrderPage.clickAturPengirimanButton();
+    await myOrderPage.selectAturPengiriman('pick up');
+    await myOrderPage.validateAturPengirimanButton(false);
+    await myOrderPage.selectAturPengirimanPickupDate('1');
+    await myOrderPage.validateAturPengirimanButton(false);
+    await myOrderPage.selectAturPengirimanPickupTime('1');
+    await myOrderPage.validateAturPengirimanButton(true);
+    await myOrderPage.clickAturPengirimanSimpanOrBatalkan(true);
+});
+
+test.skip('Validate Tiktok bulk shipping drop off ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
+    const tiktok_order_id = '577508974261078159'
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'Hypetest36'};
+    const product = {product1:'Case Android Smartphone CCC Condition'};
+    const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 2.670', total:'x2'};
+    const delivery = {provider:'J&T Express'};
+    const price = {paid:'Rp 12.046', order:'Rp 2.670'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate Order Selesai
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificTab('Belum Diproses');
+    await myOrderPage.searchOrder('Order Id', tiktok_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product.product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Process bulk shipping drop off
+    await myOrderPage.selectCheckboxOrderCard(1);
+    await myOrderPage.validatePopupAturPengirmanDropoffValue(tiktok_order_id, marketplace_data.store_name, product.product1, variant1.name, variant1.sku, 'Drop off');
+    await myOrderPage.clickAturPengirimanDropoffButton('Konfirmasi');
 });
