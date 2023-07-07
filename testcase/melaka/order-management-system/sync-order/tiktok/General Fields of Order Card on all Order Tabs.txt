@@ -37,3 +37,90 @@ And user see order card having these general | Fields | with | Example Values |
 | Batalkan Button               | (Mandatory on Semua and Order Baru Tabs, if orders can be cancelled)  |
 | Atur Pengiriman Button        | (Mandatory on Semua and Order Baru Tabs, if don't have AWB)           |
 | Lacak Button                  | (Mandatory on Semua and Dikirim Tabs, if have AWB)                    |
+When user have order waiting payment status
+Then validate order list elements for Waiting Payment
+ - Order Status value
+ - Icon Marketplace
+ - Tooltip created order : text, icon
+ - Order Number : title, value
+ - Created Time Order : title, tooltip
+ - Jasa Pengiriman : title, value, tooltip
+ - Product : image, title, variant, sku, quantity, price (product price - product discount)
+ - Detail Pesanan button
+ - Particular order sync : value, button
+ - Total Pendapatan : title, value (product price - product discount) x quantity - voucher
+When user have order paid status
+Then validate order list elements for Belum Diproses
+ - Order Status value
+ - Icon Marketplace
+ - Tooltip created order : text, icon
+ - Order Number : title, value
+ - Created Time Order : title, tooltip
+ - Jasa Pengiriman : title, value, tooltip
+ - Product : image, title, variant, sku, quantity, price (product price - product discount)
+ - Detail Pesanan button
+ - Particular order sync : value, button
+ - Total Pendapatan : title, value (product price - product discount) x quantity - voucher
+ - Batalkan button
+ - Atur Pengiriman button
+ When user have order waiting shipment status
+ Then validate order list elements for Menunggu Dikirim
+  - Order Status value
+  - Icon Marketplace
+  - Tooltip created order : text, icon
+  - Order Number : title, value
+  - Created Time Order : title, tooltip
+  - Jasa Pengiriman : title, value, tooltip
+  - Product : image, title, variant, sku, quantity, price (product price - product discount)
+  - Detail Pesanan button
+  - Particular order sync : value, button
+  - Total Pendapatan : title, value (product price - product discount) x quantity - voucher
+  - Batalkan button
+  - Cetak Label Pengiriman button
+When user have order shipping status
+Then validate order list elements for Dikirim
+   - Order Status value
+   - Icon Marketplace
+   - Tooltip created order : text, icon
+   - Order Number : title, value
+   - AWB : title, value, copy button
+   - Jasa Pengiriman : title, value, tooltip
+   - Product : image, title, variant, sku, quantity, price (product price - product discount)
+   - Detail Pesanan button
+   - Particular order sync : value, button
+   - Total Pendapatan : title, value (product price - product discount) x quantity - voucher
+When user have order completed status
+Then validate order list elements for Selesai
+   - Order Status value
+   - Icon Marketplace
+   - Tooltip created order : text, icon
+   - Order Number : title, value
+   - AWB : title, value, copy button
+   - Jasa Pengiriman : title, value, tooltip
+   - Product : image, title, variant, sku, quantity, price (product price - product discount)
+   - Detail Pesanan button
+   - Particular order sync : value, button
+   - Total Pendapatan : title, value (product price - product discount) x quantity - voucher
+When user have order cancel status
+Then validate order list elements for Dibatalkan
+   - Order Status value
+   - Icon Marketplace
+   - Tooltip created order : text, icon
+   - Order Number : title, value
+   - Jasa Pengiriman : title, value, tooltip
+   - Product : image, title, variant, sku, quantity, price (product price - product discount)
+   - Detail Pesanan button
+   - Particular order sync : value, button
+   - Total Pendapatan : title, value (product price - product discount) x quantity - voucher
+When user have shipping dispute status
+Then validate order list elements for Bermasalah
+    - Order Status value
+    - Icon Marketplace
+    - Tooltip created order : text, icon
+    - Order Number : title, value
+    - Jasa Pengiriman : title, value, tooltip
+    - Product : image, title, variant, sku, quantity, price (product price - product discount)
+    - Detail Pesanan button
+    - Particular order sync : value, button
+    - Total Pendapatan : title, value (product price - product discount) x quantity - voucher
+    - Buka Seller Center Button

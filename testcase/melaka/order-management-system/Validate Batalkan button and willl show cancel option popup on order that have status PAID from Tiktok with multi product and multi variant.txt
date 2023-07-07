@@ -1,0 +1,30 @@
+Validate Batalkan button and will show cancel option popup on order that have status PAID from Tiktok with multi product and multi variant
+
+    // SAAS-4109
+    Precondition :
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 2 product 2 variant from Tiktok marketplace.txt
+
+    GIVEN User paid the order
+    WHEN user go to Melaka landing page
+    AND user go to the login page
+    AND User click Login button from landing page and will be redirected to login form
+    AND User login to Melaka dashboard
+    AND User successfully logged in using verified account and will be redirected to main dashboard page
+    AND User click My Order menu from Melaka dashboard
+    AND User click "Semua" tab in the order list
+    AND User choose order from Tiktok that have status "Sudah Dibayar"
+    AND User click "Batalkan" button
+    AND User see title "Batalkan Order" in the cancel popup
+    WHEN User see Order Number on pop up Batalkan Order
+    THEN should be match with Order Number on order card
+    WHEN cancelled order have multi product with multi variant
+    THEN user see multi product with multi variant on pop up of Batalkan Order
+    AND each multi variant item is under each product
+    WHEN user click Pilih Semua checkbox on pop up Batalkan Order
+    THEN user should see all products become selected (checked)
+    WHEN user click certain checkbox product on pop up Batalkan Order
+    THEN user should see that product only become selected (checked)
+    WHEN user input reason less or same with 200 characters with alphanumeric and special characters on Berikan alasan singkat field
+    THEN user should see those characters inputted
+    AND User see "Kembali" button is enable
+

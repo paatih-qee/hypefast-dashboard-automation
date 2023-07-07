@@ -1,12 +1,15 @@
 User open "Batal" tab and open the default "Bermasalah" child tab accordingly
 
-    // SAAS-1601
+    // SAAS-1601 // SAAS-6473
     Precondition :
     GIVEN User login using verified account that have shopee connection
     hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
 
     GIVEN User login using verified account that have tokopedia connection
     hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    GIVEN User login using verified account that have shopee connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
 
     Scenario :
     AND User click my order menu and will be redirected to the my order page

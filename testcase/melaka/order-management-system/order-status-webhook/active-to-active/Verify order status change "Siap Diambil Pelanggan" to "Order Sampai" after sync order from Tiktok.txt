@@ -1,6 +1,6 @@
 Scenario : Verify order status change "Siap Diambil Pelanggan" to "Order Sampai" after sync order from Tiktok
 
-// SAAS-2025
+// SAAS-2024 // SAAS-2025
 Precondition :
 GIVEN User order from Tiktok marketplace
 hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Tiktok marketplace.txt

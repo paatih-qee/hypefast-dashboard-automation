@@ -1,0 +1,25 @@
+Success submit the cancel order Tiktok of multi product to be empty stock and revert stock
+
+    // SAAS-4113
+    Precondition :
+    /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 2 product from Tiktok marketplace.txt
+
+    Given User paid the order and the delivery service available for 1 type only pickup shipping that available in Shopee
+    And user go to Melaka landing page
+    And user go to the login page
+    And User click Login button from landing page and will be redirected to login form
+    And User login to Melaka dashboard
+    And User successfully logged in using verified account and will be redirected to main dashboard page
+    And User click My Order menu from Melaka dashboard
+    And User click "Semua" tab in the order list
+    And User choose order from Shopee that have status "Sudah Dibayar"
+    When there are product A and product B (multi product) and user select certain products (product A only)
+    And user input reason cancellation and user success click Batalkan Order
+    Then order status change to be cancelled
+    And stock product A become 0 on Tiktok Seller Center
+    And product A become deactivated on Tiktok Seller Center
+    And stock product A become 0 on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock product A become 0 on Melaka Toko Offline Stock
+    And stock product B become reverted on Tiktok Seller Center
+    And stock product B become reverted on Melaka Marketplace Stock (Tokopedia, Shopee, Tiktok)
+    And stock product B become reverted on Melaka Toko Offline Stock

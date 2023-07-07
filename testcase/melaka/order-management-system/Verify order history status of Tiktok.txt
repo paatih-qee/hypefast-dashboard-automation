@@ -1,0 +1,74 @@
+Verify order history status of Tiktok
+
+// SAAS-4010
+Precondition :
+User login using verified account that have tiktok connection
+hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tiktok conection.txt
+
+Given User paid the order and the delivery service available for 1 type only dropoff shipping that available in Tiktok
+When user go to Melaka landing page
+And user go to the login page
+And User click Login button from landing page and will be redirected to login form
+And User login to Melaka dashboard
+And User successfully logged in using verified account and will be redirected to main dashboard page
+And User click My Order menu from Melaka dashboard
+And User click "Semua" tab in the order list
+Then user see all orders in the order list
+When user click Detail Pesanan button on any order status
+Then user see pop up order detail that show order history
+When order status is waiting payment
+Then user see order history title of Menunggu Pembayaran
+And order history content of Order telah dibuat dan sedang menunggu pembayaran.
+And status update : Diupdate dari Tiktok
+And creation date time of order status waiting payment
+When order status is paid Then user see order history title of Sudah Dibayar
+And order history content of Order siap dibuat dan sedang menunggu pembayaran.
+And status update : Diupdate dari Tiktok
+And creation date time of order status waiting payment
+When user do submit shipping from Melaka, so order status is waiting shipment
+Then user see order history title of Menunggu Dikirim
+And order history content of Tunggu! Kurir segera datang.
+And status update : Diupdate dari Melaka
+And creation date time of order status waiting shipment
+And there is logo logistic
+When user do submit shipping from Tiktok, so order status is waiting shipment
+Then user see order history title of Menunggu Dikirim
+And order history content of Tunggu! Kurir segera datang.
+And status update : Diupdate dari Tiktok
+And creation date time of order status waiting shipment
+And there is logo logisticWhen order status is shipping
+Then user see order history title of Dikirim
+And order history content of Order sedang dikirim kurir. Segera sampai di tangan pelanggan.
+And status update : Diupdate dari Jasa Pengiriman
+And creation date time of order status shipping
+And there is logo logistic
+When order status is shipping arrived
+Then user see order history title of Order Sampai
+And order history content of Order telah diterima oleh pelanggan dan menunggu konfirmasi.
+And status update : Diupdate dari Tiktok
+And creation date time of order status shipping arrived
+And there is logo logistic
+When order status is complete
+Then user see order history title of Order Selesai
+And order history content of Pelanggan telah mengkonfirmasi order, selamat!
+And status update : Diupdate dari Tiktok
+And creation date time of order status complete
+When user do submit order cancel from Melaka, so order status is cancel
+Then user see order history title of Batal
+And order history content of Pembatalan order berhasil. Jangan patah semangat!
+And status update : Diupdate dari Melaka
+And creation date time of order status cancel
+When user do submit order cancel from Tiktok, so order status is cancel
+Then user see order history title of Batal
+And order history content of Pembatalan order berhasil. Jangan patah semangat!
+And status update : Diupdate dari Tiktok
+And creation date time of order status cancel
+When order status is shipping dispute
+Then user see order history title of Order Bermasalah
+And order history content of Aduh, ada masalah dari orderan Kamu. Ayo cek di seller center!
+And status update : Diupdate dari Tiktok
+And creation date time of order status shipping dispute
+When order status is return Then user see order history title of Order Telah Diretur
+And order history content of Barang berhasil diretur. Jangan patah semangat!
+And status update : Diupdate dari Tiktok
+And creation date time of order status return

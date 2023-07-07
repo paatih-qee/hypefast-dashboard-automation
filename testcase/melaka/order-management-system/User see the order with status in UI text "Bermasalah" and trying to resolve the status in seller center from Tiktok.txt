@@ -1,6 +1,6 @@
 User see the order with status in UI text "Bermasalah" and trying to resolve the status in seller center from Tiktok
 
-// SAAS-2030
+// SAAS-2030 // SAAS-6473
 Precondition :
 /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Tiktok marketplace.txt
 

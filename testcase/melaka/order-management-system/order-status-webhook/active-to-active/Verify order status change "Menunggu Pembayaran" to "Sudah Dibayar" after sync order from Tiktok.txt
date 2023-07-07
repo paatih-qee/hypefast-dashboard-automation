@@ -1,6 +1,6 @@
 Scenario : Verify order status change "Menunggu Pembayaran" to "Sudah Dibayar" after sync order from Tiktok
 
-// SAAS-2025
+// SAAS-2024 // SAAS-2025
 Precondition :
 GIVEN User order from Tiktok marketplace
 hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Tiktok marketplace.txt

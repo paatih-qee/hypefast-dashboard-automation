@@ -1,12 +1,15 @@
 User see the other numeric Metrics on the top Section
 
-    // SAAS-1499
+    // SAAS-1499 // SAAS-4133
     Precondition :
     GIVEN User login using verified account that have shopee connection
     hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
 
     AND User login using verified account that have tokopedia connection
     hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+    AND User login using verified account that have tiktok connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tiktok conection.txt
 
     Scenario: 
     WHEN User click on the "Order Saya" menu and will be redirected to the "Order Saya" page

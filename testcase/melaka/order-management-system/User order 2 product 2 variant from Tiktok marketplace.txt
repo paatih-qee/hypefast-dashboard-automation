@@ -1,0 +1,5 @@
+User order 2 product 2 variant from Tiktok marketplace
+    GIVEN user login to Tiktok marketplace account
+    WHEN user order 2 product 2 variant from Tiktok marketplace
+    THEN user successfully order from Tiktok marketplace
+    

@@ -1,0 +1,30 @@
+User select all order from  that available to set pickup courier only and available to set pickup and dropoff do set pickup order bulky
+
+    //SAAS-4118 //SAAS-4131
+    Precondition :
+    GIVEN User login using verified account that have Tiktok connection
+    hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with Tiktok conection.txt
+
+    Scenario :
+    WHEN User click my order menu and will be redirected to the my order page
+    AND User will see 1 order that available to cancel from Tiktok
+    AND User will see 1 order that have delivery service dropoff available from Tiktok
+    AND User will see 1 order that have delivery service pickup available from Tiktok
+    AND User will see 1 order that have delivery service pickup and dropoff available from Tiktok
+    AND User choose all order in the order list first page
+    THEN User will see "Order Dipilih : 4" in the bulk action popup
+    AND User will see "Batalkan (1)" button in the bulk action popup
+    AND User will see "Atur Pengiriman Dropoff (1)" button in the bulk action popup
+    AND User will see "Atur Pengiriman Pickup (2)" button in the bulk action popup
+    WHEN User click "Atur Pengiriman Pickup (2)" button and will be redirected to "Atur Pengiriman Dropoff" popup
+    AND User will see 2 product list in the "Atur Pengiriman Pickup" popup
+    THEN User will see first product with 1 variant from Tiktok in the "Daftar Produk yang akan diatur pengirimannya" section
+    AND User will see first product with 1 variant from Tiktok in the "Daftar Produk yang akan diatur pengirimannya" section
+    AND User will see "Konfirmasi" button is disable
+    WHEN User choose pickup date and pickup time that available in the "Atur Pengiriman Pickup" popup
+    THEN User will see "Konfirmasi" button is enable
+    WHEN User click "Konfirmasi" button and the popup will be dismiss then order list will be displayed
+    THEN User will see "Pengaturan pick up 1 dari 2 order berhasil, order telah masuk ke menu Dikirim!"
+    AND User validate to the Tiktok marketplace those order already set shipping using pickup courier
+    AND User validate that order already success to pickup by courier will be on "Dikirim" tab
+    AND User validate that order already failed to pickup by courier will be on "Menunggu Dikirim" tab

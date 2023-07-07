@@ -7,7 +7,7 @@ Precondition :
 Given user don't have connection to other marketplaces then connect to tiktok
 ../melaka/marketplace-connection/add-tiktok-connection/Verified User add new Tiktok Shop connection when user has no connection to any marketplace.txt
 
-// SAAS-2024
+// SAAS-2024 // SAAS-6473
 Scenario :
 Given verified user login to Melaka
 And user have marketplace TikTok | Inactive Order Status |
@@ -23,7 +23,5 @@ When user click child Bermasalah
 Then user should see orders SHIPPING_DISPUTE | REJECTED_RESI_INPUT | FRAUD_REVIEW from Tiktok from Melaka : Order Bermasalah / Order Diretur and sort by newest order from last 90 days
 | Inactive Order Status                     |
 | SHIPPING_DISPUTE                          |
-| REJECTED_RESI_INPUT                       |
-| FRAUD_REVIEW                              |
 | RETURN                                    |
 | Sort by newest order (include CANCELLED)  |

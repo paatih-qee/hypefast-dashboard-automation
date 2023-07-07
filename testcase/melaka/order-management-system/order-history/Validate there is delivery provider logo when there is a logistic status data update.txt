@@ -1,6 +1,6 @@
 Scenario : Validate there is delivery provider logo when there is a logistic status data update
 
-    //SAAS-5096
+    //SAAS-5096 //SAAS-4010
     Precondition :
     GIVEN User login using verified account that have shopee connection
     hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt

@@ -1,6 +1,6 @@
 Scenario : User open tab UI text "Batal" and child tab UI text "Bermasalah" and see all the status related
 
-    //SAAS-1598
+    //SAAS-1598 //SAAS-6473
     Precondition :
     GIVEN User login using verified account that have shopee connection
     hypefast-dashboard-automation/testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
@@ -16,4 +16,6 @@ Scenario : User open tab UI text "Batal" and child tab UI text "Bermasalah" and 
     AND show all order tokopedia that has status 550 and Melaka will maaping the status to RETURN
     AND show all order shopee that has status TO_RETURN and Melaka will maaping the status to SHIPPING_DISPUTE
     AND show all order shopee that has status INVOICE_PENDING and Melaka will maaping the status to FRAUD_REVIEW
+    AND show all order tiktok that has status SHIPPING_DISPUTE and Melaka will maaping the status to Order Bermasalah
+    AND show all order tiktok that has status RETURN and Melaka will maaping the status to Order Bermasalah
     AND show all order tshopeeokopedia that has status COMPLETED which previously is TO_RETURN and Melaka will maaping the status to RETURN

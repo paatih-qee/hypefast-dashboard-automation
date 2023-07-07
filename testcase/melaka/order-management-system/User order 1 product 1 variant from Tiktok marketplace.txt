@@ -1,5 +1,5 @@
 User order 1 product 1 variant from Tiktok marketplace
-    GIVEN user login to Shopee marketplace account
+    GIVEN user login to Tiktok marketplace account
     WHEN user order 1 product 1 variant from Tiktok marketplace
     THEN user successfully order from Tiktok marketplace
     

@@ -1,10 +1,10 @@
 User trying to print out the shipping label that available for order 2 product and 2 variant from Tiktok
 
-    // SAAS-1651
+    // SAAS-2039
     Precondition :
     /hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 2 product 2 variant from Tiktok marketplace.txt
 
-    GIVEN User paid the order and the delivery service available for 1 type only pickup shipping that available in Tiktok
+    GIVEN User paid the order and the delivery service available for drop off or pick up that available in Tiktok
     WHEN user go to Melaka landing page
     AND user go to the login page
     AND User click Login button from landing page and will be redirected to login form
@@ -14,7 +14,8 @@ User trying to print out the shipping label that available for order 2 product a
     AND User click "Semua" tab in the order list
     AND User choose order from Tiktok that have status "Menunggu Pengiriman"
     AND User click "Cetak Label Pengiriman" button
-    AND System will open new tab in the browser
+    THEN System will open new tab in the browser
+    AND should increment the total printed number
     AND User see shiping label using pdf format
     AND User see marketplace logo in the shipping label
     AND User see shiping type in the shipping label
@@ -40,4 +41,5 @@ User trying to print out the shipping label that available for order 2 product a
     AND User see SKU if any in the shipping label
     AND User see Variant if any in the shipping label
     THEN User see Quantity of items in the shipping label
-    
+    WHEN User compare result of shipping label from Melaka with shipping label from TikTok Seller Center
+    THEN result of shipping label from Melaka and shipping label from TikTok Seller Center should be same

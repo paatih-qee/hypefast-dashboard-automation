@@ -1,6 +1,6 @@
-Validate if buyer still not paid yet untill expired time
+Validate if buyer still not paid yet until expired time
 
-    //SAAS-1492
+    // SAAS-1492 // SAAS-2023
     Precondition :
     hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 2 variant from Tokopedia marketplace.txt
     hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 2 variant from Shopee marketplace.txt

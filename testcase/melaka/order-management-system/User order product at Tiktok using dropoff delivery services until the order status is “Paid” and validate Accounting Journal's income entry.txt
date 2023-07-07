@@ -1,0 +1,30 @@
+Scenario : User order product at Tiktok using dropoff delivery services until the order status is “Paid” and validate Accounting Journal's income entry
+
+    //SAAS-2025 //SAAS-6617
+    Precondition :
+    GIVEN User order from Tiktok marketplace
+    hypefast-dashboard-automation/testcase/melaka/order-management-system/User order 1 product 1 variant from Tiktok marketplace.txt
+
+    WHEN User click "Order Baru" menu in the desktop
+    AND User will see the order with status "WAITING_PAYMENT_BUYER" from Tiktok in the Melaka order list
+    AND Buyer pay the order from Tiktok marketplace
+    AND User will see the order with status "PAID" from Tiktok in the Melaka order list
+    AND User choose dropoff delivery services from Melaka
+    WHEN User access "Catatan Keuangan" menu
+    THEN User should see list of "catatan keuangan" based on order data
+    AND User should see default period is current month
+    WHEN User click an accounting journal data from manual on the list
+    THEN show popup details of particular data
+    AND popup details title is "Rincian Catatan"
+    AND icon category based on entries is shown
+    AND "Kategori Catatan" should contains "Penjualan" based on order data
+    AND marketplace info based on entries is shown
+    AND label with green color and value should be "Pemasukan"
+    AND should not increasing info of "Tanggal" should contains date (DD/MM/YYYY) based on order data
+    AND should not increasing info of "Keterangan" should contains order ID and Invoice ID based on order data
+    AND should not increasing info of "Total Pemasukan" should contains value Rp.XX based on order data
+    AND should not increasing info of "Potongan Penjualan (VOUCHERCODE) & Biaya lainnya" (if any) should be Rp.XX based on order data
+    AND should not increasing info of "Info Tambahan" should contains "Stok" value "-X Produk" based on order data
+    AND should show information : "Kamu tidak dapat mengubah catatan yang berasal dari Impor Dokumen Toko Online."
+    AND icon delete button is shown
+    AND "Tutup" button is shown
