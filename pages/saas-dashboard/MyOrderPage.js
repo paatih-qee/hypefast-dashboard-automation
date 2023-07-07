@@ -2280,7 +2280,7 @@ async validateOrderDetailMelakacatalog(channel, shipping_data, status_order, tot
     // Validate recipient address
     await expect(this.page.locator(this.my_order_detail_page_recipient_address)).toHaveText(await recepient_data.address);
     // Validate recipient city
-    await expect(this.page.locator(this.my_order_detail_page_recipient_city)).toHaveText(await recepient_data.city);
+    await expect(this.page.locator(this.my_order_detail_page_recipient_city)).toHaveText(await recepient_data.city.toUpperCase());
     // Validate recipient zip code
     await expect(this.page.locator(this.my_order_detail_page_recipient_zip_code)).toHaveText(await recepient_data.zip_code);
     // Assert product variant on order detail

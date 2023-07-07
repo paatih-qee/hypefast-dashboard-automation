@@ -492,3 +492,285 @@ test('Validate all discount field validation ( tags: @melaka-regression-mcp-seri
     // Validate all discount field validation  
     await melakaCatalogPromotionCreatePage.validateAllDiscountFieldValidation();
 });
+
+test('Create catalog product no variant with single discount by percentage ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
+    const product_1 = {product_name:'Kompor', product_variant:'Kompor', product_sku:'', product_price:'', quantity:'1'};
+    const product_2 = {product_name:'Hp Xiaomi', product_variant:'Hp Xiaomi', product_sku:'', product_price:'', quantity:'2'};
+    const discount_by_percentage_1 = {percentage:'10', max_discount_value:'10000', minimum_purchase:'100'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.setDiscountByPercentage(discount_by_percentage_1)
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Validate catalog detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Create catalog product no variant with single discount by fixed amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
+    const product_1 = {product_name:'Kompor', product_variant:'Kompor', product_sku:'', product_price:'', quantity:'1'};
+    const product_2 = {product_name:'Hp Xiaomi', product_variant:'Hp Xiaomi', product_sku:'', product_price:'', quantity:'2'};
+    const discount_by_fixed_amount_1 = {nominal:'1000', minimum_purchase:'10'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.setDiscountByFixedAmount(discount_by_fixed_amount_1)
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Validate catalog detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Create catalog product no variant with multiple discount by percentage ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
+    const product_1 = {product_name:'Kompor', product_variant:'Kompor', product_sku:'', product_price:'', quantity:'1'};
+    const product_2 = {product_name:'Hp Xiaomi', product_variant:'Hp Xiaomi', product_sku:'', product_price:'', quantity:'2'};
+    const discount_by_percentage_1 = {percentage:'10', max_discount_value:'10000', minimum_purchase:'100'}
+    const discount_by_percentage_2 = {percentage:'20', max_discount_value:'20000', minimum_purchase:'200'}
+    const discount_by_percentage_3 = {percentage:'30', max_discount_value:'30000', minimum_purchase:'300'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.setDiscountByPercentage(discount_by_percentage_1, discount_by_percentage_2, discount_by_percentage_3)
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Validate catalog detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Create catalog product no variant with multiple discount by fixed amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
+    const product_1 = {product_name:'Kompor', product_variant:'Kompor', product_sku:'', product_price:'', quantity:'1'};
+    const product_2 = {product_name:'Hp Xiaomi', product_variant:'Hp Xiaomi', product_sku:'', product_price:'', quantity:'2'};
+    const discount_by_fixed_amount_1 = {nominal:'1000', minimum_purchase:'10'}
+    const discount_by_fixed_amount_2 = {nominal:'2000', minimum_purchase:'20'}
+    const discount_by_fixed_amount_3 = {nominal:'3000', minimum_purchase:'30'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.setDiscountByFixedAmount(discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3)
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Validate catalog detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Create catalog product with variant with single discount by percentage ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
+    const store_name = 'Account B'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const discount_by_percentage_1 = {percentage:'10', max_discount_value:'10000', minimum_purchase:'100'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.setDiscountByPercentage(discount_by_percentage_1)
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductNameWithVariantFromChooseMasterSKUPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Validate catalog detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Create catalog product with variant with single discount by fixed amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
+    const store_name = 'Account B'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const discount_by_fixed_amount_1 = {nominal:'1000', minimum_purchase:'10'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.setDiscountByFixedAmount(discount_by_fixed_amount_1)
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductNameWithVariantFromChooseMasterSKUPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Validate catalog detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Create catalog product with variant with multiple discount by percentage ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const discount_by_percentage_1 = {percentage:'10', max_discount_value:'10000', minimum_purchase:'100'}
+    const discount_by_percentage_2 = {percentage:'20', max_discount_value:'20000', minimum_purchase:'200'}
+    const discount_by_percentage_3 = {percentage:'30', max_discount_value:'30000', minimum_purchase:'300'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.setDiscountByPercentage(discount_by_percentage_1, discount_by_percentage_2, discount_by_percentage_3)
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductNameWithVariantFromChooseMasterSKUPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Validate catalog detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Create catalog product with variant with multiple discount by fixed amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const discount_by_fixed_amount_1 = {nominal:'1000', minimum_purchase:'10'}
+    const discount_by_fixed_amount_2 = {nominal:'2000', minimum_purchase:'20'}
+    const discount_by_fixed_amount_3 = {nominal:'3000', minimum_purchase:'30'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.setDiscountByFixedAmount(discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3)
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductNameWithVariantFromChooseMasterSKUPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Validate catalog detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});

@@ -245,7 +245,7 @@ test('Validate filter catalog promotion when user open oms from see order button
     await myOrderPage.validateMelakaCatalogFilterInTheOrderList('Katalog Melaka')
 });
 
-test('Validate order list and order detail( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+test('Validate order list and order detail ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};

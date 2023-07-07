@@ -598,6 +598,8 @@ async validateDisclaimerPopupCreatecatalog() {
     await this.page.click(this.promotion_melaka_catalog_tnc_popup_checkbox);
     // Validate continue button is enable when checkbox already checked
     await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_continue_button)).toBeEnabled();
+    // Click back button
+    await this.page.click(this.promotion_melaka_catalog_tnc_popup_back_button);
     // Validate popup will be dismiss after click back button
     await expect(this.page.locator(this.promotion_melaka_catalog_tnc_popup_title)).not.toBeVisible();
     // Click add catalog
