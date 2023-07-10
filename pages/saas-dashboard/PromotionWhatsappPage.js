@@ -115,9 +115,9 @@ async validatePromosiWhatsappHeader() {
 
     // Validate if showing quota exist or empty
     if (await this.page.locator(this.whatsapp_kuota_nomor).isVisible()) {
-        await expect(this.page.locator(this.whatsapp_kuota_nomor)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_kuota_nomor)).toBeVisible({timeout:5000});
     } else {
-        await expect(this.page.locator(this.whatsapp_kuota_kamu_habis_desc)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_kuota_kamu_habis_desc)).toBeVisible({timeout:5000});
     }
 }
 

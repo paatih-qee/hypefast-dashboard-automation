@@ -97,7 +97,7 @@ test('Validate Promosi Whatsapp on Non Empty State ( tags: @melaka-pw @melaka-re
     await whatsappHistoryPage.validatePromotionHistoryExpanded();
 });
 
-test('Verified account can add new recipient with different label, different name and different phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
+test('Defect SAAS-7002 - Verified account can add new recipient with different label, different name and different phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -115,7 +115,7 @@ test('Verified account can add new recipient with different label, different nam
     await whatsappRecipientProductPage.validateAddRecipientNotif(true)
 });
 
-test('Verified account can add new recipient with different label, same name and different phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
+test('Defect SAAS-7002 - Verified account can add new recipient with different label, same name and different phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
