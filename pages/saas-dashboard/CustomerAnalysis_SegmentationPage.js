@@ -567,9 +567,8 @@ async validateNoCustomerData(){
     await this.page.waitForSelector(this.add_marketplace_button);
     await expect(this.page.locator(this.no_data_image)).toBeVisible();
     await expect(this.page.locator(this.no_data_text)).toHaveText('Belum ada data order, mulai berjualan atau impor data order dari toko online Kamu.');
-    await expect(this.page.locator(this.add_marketplace_button)).toHaveText('Koneksi Toko Online');
     await expect(this.page.locator(this.import_order_data_button + ' span')).toHaveText('Impor Data Order')
-    await expect(this.page.locator(this.add_marketplace_button)).toBeEnabled();
+    await expect(this.page.locator(this.add_marketplace_button)).not.toBeVisible();
     await expect(this.page.locator(this.import_order_data_button)).toBeEnabled();
 }
 

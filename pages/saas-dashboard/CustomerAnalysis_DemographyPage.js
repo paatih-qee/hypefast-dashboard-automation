@@ -212,10 +212,10 @@ async verifyCustomerInfographicPageWhenNoMarketplaceConnection() {
     var flag = process.env[this.env+'_CUST_ANALYSIS_FLAG'];
     if (flag === 'TRUE'){
         await this.page.waitForSelector(this.add_marketplace_button);
-        await this.validateNoFilterByMarketplaceWhenNoConnection();
+        await this.validateNoFilterByMarketplaceWhenNoData();
         await this.validateNoFilterPeriodWhenNoConnection();
         await expect(this.page.locator(this.no_data_image)).toBeVisible();
-        await expect(this.page.locator(this.no_data_text)).toHaveText('Belum ada data order, mulai berjualan atau impor data order dari toko online Kamu.');
+        await expect(this.page.locator(this.no_data_text)).toHaveText('Belum ada toko online terkoneksi, sambungkan toko online atau impor data order dari toko online Kamu.');
         await expect(this.page.locator(this.add_marketplace_button)).toHaveText('Koneksi Toko Online');
         await expect(this.page.locator(this.import_order_data_button + ' span')).toHaveText('Impor Data Order')
         await expect(this.page.locator(this.add_marketplace_button)).toBeEnabled();
@@ -732,7 +732,8 @@ async clickImportButton(){
     await this.page.click(this.import_order_data_button);
 }
 
-async validateNoFilterByMarketplaceWhenNoConnection(){
+async validateNoFilterByMarketplaceWhenNoData(){
+    await this.validateNoFilterPeriodWhenNoConnection();
     await expect(this.page.locator(this.shopee_checkbox)).not.toBeVisible();
     await expect(this.page.locator(this.tokopedia_checkbox)).not.toBeVisible();
     await expect(this.page.locator(this.tiktok_checkbox)).not.toBeVisible();
@@ -754,6 +755,15 @@ async validateNoFilterPeriodWhenNoConnection() {
     await expect(this.page.locator(this.waktu_mulai_datepicker)).not.toBeVisible();
     await expect(this.page.locator(this.waktu_berakhir_datepicker)).not.toBeVisible();
     await expect(this.page.locator(this.terapkan_filter_button)).not.toBeVisible();
+}
+
+async validateNoCustomerData(){
+    await this.page.waitForSelector(this.import_order_data_button);
+    await expect(this.page.locator(this.no_data_image)).toBeVisible();
+    await expect(this.page.locator(this.no_data_text)).toHaveText('Belum ada data order, mulai berjualan atau impor data order dari toko online Kamu.');
+    await expect(this.page.locator(this.import_order_data_button + ' span')).toHaveText('Impor Data Order')
+    await expect(this.page.locator(this.add_marketplace_button)).not.toBeVisible();
+    await expect(this.page.locator(this.import_order_data_button)).toBeEnabled();
 }
 }
 

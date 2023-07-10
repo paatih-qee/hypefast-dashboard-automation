@@ -191,12 +191,13 @@ test('Customer Demography - Verify customer demography with user that only conne
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify default filter
-    await customerDemographyPage.validateDefaultFilterByMarketplaceWhenHasConnection();
-    // Verify customer infography visibility have no data
-    await customerDemographyPage.verifyAllsectionNoOrderData();
-    // Filter by Marketplace Tiktok to be checked
-    await customerDemographyPage.filterByMarketplace('Tiktok');
-    await customerDemographyPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.validateNoFilterByMarketplaceWhenNoData();
+    await customerDemographyPage. verifyCustomerInfographicPageWhenNoMarketplaceConnection();
+    // // Verify customer infography visibility have no data
+    // await customerDemographyPage.verifyAllsectionNoOrderData();
+    // // Filter by Marketplace Tiktok to be checked
+    // await customerDemographyPage.filterByMarketplace('Tiktok');
+    // await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
 test('Customer Demography - Verify customer demography with user that only connected to Tiktok and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -211,9 +212,10 @@ test('Customer Demography - Verify customer demography with user that only conne
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify default filter
-    await customerDemographyPage.validateDefaultFilterByMarketplaceWhenHasConnection()
-    // Verify customer infography visibility have no data
-    await customerDemographyPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.validateNoFilterByMarketplaceWhenNoData();
+    // // Verify customer infography visibility have no data
+    // await customerDemographyPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.validateNoCustomerData();
 });
 
 test('Customer Demography - Verify customer demography with user only connected to Shopee Tokopedia and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -228,9 +230,10 @@ test('Customer Demography - Verify customer demography with user only connected 
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify default filter
-    await customerDemographyPage.validateDefaultFilterByMarketplaceWhenHasConnection();
-    // Verify customer infography visibility have no data
-    await customerDemographyPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.validateNoFilterByMarketplaceWhenNoData();
+    // // Verify customer infography visibility have no data
+    // await customerDemographyPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.validateNoCustomerData();
 });
 
 test('Customer Demography - Verify customer demography with user only connected to Shopee Tiktok and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -245,9 +248,10 @@ test('Customer Demography - Verify customer demography with user only connected 
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify default filter
-    await customerDemographyPage.validateDefaultFilterByMarketplaceWhenHasConnection()
-    // Verify customer infography visibility have no data
-    await customerDemographyPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.validateNoFilterByMarketplaceWhenNoData();
+    // // Verify customer infography visibility have no data
+    // await customerDemographyPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.validateNoCustomerData();
 });
 
 test('Customer Demography - Verify customer demography with user only connected to Tokopedia Tiktok and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
@@ -262,9 +266,10 @@ test('Customer Demography - Verify customer demography with user only connected 
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify default filter
-    await customerDemographyPage.validateDefaultFilterByMarketplaceWhenHasConnection()
-    // Verify customer infography visibility have no data
-    await customerDemographyPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.validateNoFilterByMarketplaceWhenNoData();
+    // // Verify customer infography visibility have no data
+    // await customerDemographyPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.validateNoCustomerData();
 });
 
 test('Customer Demography - Filter data by all connected marketplaces ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
