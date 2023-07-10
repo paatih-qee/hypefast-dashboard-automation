@@ -165,7 +165,7 @@ constructor(page) {
     this.popup_cancel_request_from_buyer_radio_button = '[data-testid="my-order-popup-cancel__radio-button__request-from-buyer"]';
     this.popup_cancel_request_reason_cancel_field = '[data-testid="my-order-popup-cancel__field__reason_cancel"]';
     this.popup_cancel_back_button = '[data-testid="my-order-popup-cancel__button__back"]';
-    this.popup_cancel_cancel_order_button = '[data-testid="my-order-popup-cancel__button__cancel"]';
+    this.popup_cancel_order_button = '[data-testid="my-order-popup-cancel__button__cancel"]';
     this.popup_cancel_all_checkbox = '[data-testid="my-order-popup-cancel__checkbox__select-all"]';
     this.popup_cancel_checkbox = '[data-testid="my-order-popup-cancel__checkbox__product"]';
     this.popup_cancel_product_name = '[data-testid="my-order-popup-cancel__text__product-name__value"]';
@@ -2421,7 +2421,7 @@ async cancelOrderForMelakaCatalogPromotion() {
     // Input cancel reason field
     await this.page.fill(this.popup_cancel_request_reason_cancel_field, 'Stok habis')
     // Click cancel order button
-    await this.page.click(this.popup_cancel_cancel_order_button);
+    await this.page.click(this.popup_cancel_order_button);
 }
 
 async validateStatusOrderOnOrderCard(status) {
