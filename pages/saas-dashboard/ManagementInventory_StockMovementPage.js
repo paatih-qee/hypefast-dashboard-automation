@@ -57,6 +57,9 @@ constructor(page){
     this.stock_movement_popup_stock_out_subcontent = '[data-testid="stock-movement-popup__text__stock-out-subcontent"]';
     this.stock_movement_popup_cancel = '[data-testid="stock-movement-popup__button__cancel"]';
     this.stock_movement_popup_continue = '[data-testid="stock-movement-popup__button__continue"]';
+    // search and filter
+    this.stock_movement_search_keyword = '[data-testid="inventory-stock-movementfield__keyword-search"]';
+    this.not_found_data = '[data-testid="inventory-stock-movementtext__search-not-found"]';
 }
 
 async stockMovementPageStaticText(){
@@ -352,9 +355,52 @@ async validateMMProductStockInPembelianVariant(product, ...product_variant){
         product_variant[y].total_cost_price = await this.page.textContent(this.total_purchasing_price_movement_list+">> nth="+index);
         console.log(product_variant[y].variant_name+" "+product_variant[y].variant_sku+" "+product_variant[y].initial_cost_price);
     }
-    
-    
-    
+     
+}
+
+async searchMovementNameAndValidate(...product){
+    await expect(this.page.locator(this.stock_movement_search_keyword)).toBeVisible();
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.stock_movement_search_keyword,await product[x].product_name);
+        await this.page.keyboard.press('Enter');
+        try {
+            await expect(this.page.locator(this.product_name_movement_list).nth(0)).toHaveText(await product[x].product_name);
+            console.log("one time search");
+        } catch (error) {
+            await this.page.fill(this.stock_movement_search_keyword,await product[x].product_name);
+            await this.page.keyboard.press('Enter');
+            console.log("re-search");
+        }
+        await this.page.waitForTimeout(2000);
+        await expect(this.page.locator(this.product_name_movement_list).nth(0)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_sku_movement_list).nth(0)).toHaveText('SKU: ' +await product[x].product_sku);
+    }
+}
+
+async searchMovementSkuAndValidate(...product){
+    await expect(this.page.locator(this.stock_movement_search_keyword)).toBeVisible();
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.stock_movement_search_keyword,await product[x].product_sku);
+        await this.page.keyboard.press('Enter');
+        try {
+            await expect(this.page.locator(this.product_sku_movement_list).nth(0)).toHaveText(await product[x].product_sku);
+            console.log("one time search");
+        } catch (error) {
+            await this.page.fill(this.stock_movement_search_keyword,await product[x].product_sku);
+            await this.page.keyboard.press('Enter');
+            console.log("re-search");
+        }
+        await this.page.waitForTimeout(2000);
+        await expect(this.page.locator(this.product_name_movement_list).nth(0)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_sku_movement_list).nth(0)).toHaveText('SKU: ' +await product[x].product_sku);
+    }
+}
+
+async searchMovementNotFound(){
+    await expect(this.page.locator(this.stock_movement_search_keyword)).toBeVisible();
+    await this.page.fill(this.stock_movement_search_keyword,'rrrr');
+    await this.page.keyboard.press('Enter');
+    await expect(this.page.locator(this.not_found_data)).toHaveText('Maaf, tidak ada hasil sesuai filter.Ubah filtermu untuk menampilkan data.');
 }
 
 }

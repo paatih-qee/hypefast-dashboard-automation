@@ -2,6 +2,8 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -18,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryProductListPage = saasDashboard.getManagementInventoryProductListPage();
     managementInventoryStockMapping = saasDashboard.getManagementInventoryStockMapping();
     managementInventoryChannelAndStockAllocationPage = saasDashboard.getManagementInventoryChannelAndStockAllocation();
-
+    env = process.env.ENV;
 });
 
 test('verified user not have any connection and have no product, and click add connection placeholder ( tags: @melaka-product-list @melaka-parallel @melaka-regression-product-list-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
@@ -161,4 +163,250 @@ test.skip('verified user only connect to tiktok access product list (tags: @mela
     await managementInventoryProductListPage.productListClickChannelAndStock();
     await managementInventoryChannelAndStockAllocationPage.channelAndAllocationTiktokOnly();
     // access to stock movement
+});
+
+test('User validate sort popup product and close sort popup (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate sort popup
+    await managementInventoryProductListPage.validateSortPopUp();
+    // validate close sort popup
+    await managementInventoryProductListPage.validateCloseSortPopUp();
+});
+
+test('User sort product using penjualan-paling laku (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const sort_category = 'Penjualan';
+    const sort_option = 'penjualan paling laku';
+    const product = {product_name:'auto baju kaos 190601', product_sku:'AUT-Z-20998', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // sort product penjualan paling laku
+    await managementInventoryProductListPage.productSortBy(sort_category,sort_option);
+    // validate first list product
+    await managementInventoryProductListPage.productValidateSortBy(sort_option,product);
+});
+
+test('User sort product using penjualan - Paling kurang laku (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const sort_category = 'Penjualan';
+    const sort_option = 'penjualan paling kurang laku';
+    const product = {product_name:'auto rantang 0507002', product_sku:'AUT-Z-42546', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // sort product penjualan paling kurang laku
+    await managementInventoryProductListPage.productSortBy(sort_category,sort_option);
+    // validate first list product
+    await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
+});
+
+test('User sort product using jumlah stok - Paling banyak (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const sort_category = 'jumlah stok';
+    const sort_option = 'jumlah stok paling banyak';
+    const product = {product_name:'auto rantang 0507002', product_sku:'AUT-Z-42546', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // sort product jumlah stok paling banyak 
+    await managementInventoryProductListPage.productSortBy(sort_category, sort_option);
+    // validate first list product
+    await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
+});
+
+test('User sort product using jumlah stok - Paling sedikit (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const sort_category = 'jumlah stok';
+    const sort_option = 'jumlah stok paling sedikit';
+    const product = {product_name:'auto baju kaos 190601', product_sku:'AUT-Z-20998', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // sort product jumlah stok paling sedikit
+    await managementInventoryProductListPage.productSortBy(sort_category, sort_option);
+    // validate first list product
+    await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
+});
+
+test('User sort product using umur stok - terbaru (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const sort_category = 'umur stok';
+    const sort_option = 'umur stok terbaru';
+    const product = {product_name:'auto baju kaos 190601', product_sku:'AUT-Z-20998', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // sort product jumlah stok paling sedikit
+    await managementInventoryProductListPage.productSortBy(sort_category, sort_option);
+    // validate first list product
+    await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
+});
+
+test('User sort product using umur stok - terlama (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const sort_category = 'umur stok';
+    const sort_option = 'umur stok terlama';
+    const product = {product_name:'auto poster 0507001', product_sku:'AUT-Z-13791', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // sort product jumlah stok paling banyak 
+    await managementInventoryProductListPage.productSortBy(sort_category, sort_option);
+    // validate first list product
+    await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
+});
+
+test('User sort product using waktu penjualan - terbaru (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const sort_category = 'waktu penjualan';
+    const sort_option = 'waktu penjualan terbaru';
+    const product = {product_name:'auto baju kaos 190601', product_sku:'AUT-Z-20998', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // sort product waktu penjualan terbaru
+    await managementInventoryProductListPage.productSortBy(sort_category, sort_option);
+    // validate first list product
+    await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
+});
+
+test('User sort product using waktu penjualan - terlama (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const sort_category = 'waktu penjualan';
+    const sort_option = 'waktu penjualan terlama';
+    const product = {product_name:'auto poster 0507001', product_sku:'AUT-Z-13791', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // sort product waktu penjualan terlama 
+    await managementInventoryProductListPage.productSortBy(sort_category, sort_option);
+    // validate first list product
+    await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
+});
+
+test('User sort product and validate atur ulang(tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const sort_category = 'waktu penjualan';
+    const sort_option = 'waktu penjualan terlama';
+    const product = {product_name:'auto baju kaos 190601', product_sku:'AUT-Z-20998', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // sort product waktu penjualan terlama 
+    await managementInventoryProductListPage.productSortBy(sort_category, sort_option);
+    // validate first list product
+    await managementInventoryProductListPage.resetSortAndValidate(product);
+});
+
+test('User validate search product by product name (tags:@search-test @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
+    const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+    const product1 = {product_name:'Auto shopee 231001', product_sku:'SP2301', product_available_stock:'99',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto shopee 221001', product_sku:'SP2201', product_available_stock:'99',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate search by product name
+    await managementInventoryProductListPage.searchProductNameAndValidate(product1, product2);
+});
+
+test('User validate search product by product SKU (tags:@search-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
+    const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+    const product1 = {product_name:'Auto shopee 231001', product_sku:'SP2301', product_available_stock:'99',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto shopee 221001', product_sku:'SP2201', product_available_stock:'99',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate search by product sku
+    await managementInventoryProductListPage.searchProductSkuAndValidate(product1, product2);
+});
+
+test('User validate search product not found (tags:@search-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
+    const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // validate search by product sku
+    await managementInventoryProductListPage.searchProductNotFound();
 });

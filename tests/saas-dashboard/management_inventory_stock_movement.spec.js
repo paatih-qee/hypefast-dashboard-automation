@@ -3,6 +3,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 const { ManagementInventoryStockMovementDetailsPage } = require('../../pages/saas-dashboard/ManagementInventory_StockMovementDetailsPage');
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -201,4 +203,59 @@ test('Verified user melaka market Validate stock movement for stock out barang r
     // validate click lihat detail
     await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
     // validate lihat detail
+});
+
+test('User validate search product by product name (tags:@search-movement @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
+    const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+    const product1 = {product_name:'Auto shopee 231001', product_sku:'SP2301', product_available_stock:'99',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto shopee 221001', product_sku:'SP2201', product_available_stock:'99',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to stock movement page
+    await managementInventoryProductListPage.productListClickPergerakanStock();
+    // validate search by product name
+    await managementInventoryStockMovementPage.searchMovementNameAndValidate(product1, product2);
+});
+
+test('User validate search product by product SKU (tags:@search-movement @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
+    const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+    const product1 = {product_name:'Auto shopee 231001', product_sku:'SP2301', product_available_stock:'99',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product2 = {product_name:'Auto shopee 221001', product_sku:'SP2201', product_available_stock:'99',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to stock movement page
+    await managementInventoryProductListPage.productListClickPergerakanStock();
+    // validate search by product sku
+    await managementInventoryStockMovementPage.searchMovementSkuAndValidate(product1, product2);
+});
+
+test('User validate search product not found (tags:@search-movement @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
+    const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to stock movement page
+    await managementInventoryProductListPage.productListClickPergerakanStock();
+    // validate search by product sku
+    await managementInventoryStockMovementPage.searchMovementNotFound();
 });

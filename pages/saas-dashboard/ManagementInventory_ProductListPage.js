@@ -33,8 +33,11 @@ constructor(page) {
     this.total_stock_value = '[data-testid="inventory-product-list__text__total-stock-value"]';
     this.stock_movement_button = '[data-testid="inventory-product-list__button__stock-movement"]';
     this.filter_button = '[data-testid="inventory-product-list__button__filter"]';
-    this.sort_by_button = '[data-testid="inventory-product-list__button__sort-by"]';
-    this.keyword_search_field = '[data-testid="inventory-product-list__field__keywoard-search"]';
+    this.sort_by_button = '[data-testid="product-sort__button__open-modal"]';
+    this.sort_count = '[data-testid="product-sort__sort-count"]';
+    //this.keyword_search_field = '[data-testid="inventory-product-list__field__keywoard-search"]';
+    this.keyword_search_field = '[type="search"]';
+    this.not_found_data = '[data-testid="inventory-product-list__text__product-not-found__title"]';
     // filter popup
     this.filter_popup_title = '[data-testid="filter-popup__text__title"]';
     this.filter_popup_stock_in_title = '[data-testid="filter-popup__text__stock-in-title"]';
@@ -46,21 +49,29 @@ constructor(page) {
     this.filter_popup_total_stock_title = '[data-testid="filter-popup__text__total-stock-title"]';
     this.filter_popup_total_stock_min = '[data-testid="filter-popup__field__total-stock-min"]';
     this.filter_popup_total_stock_max = '[data-testid="filter-popup__field__total-stock-max"]';
-    this.filter_popup_close_icon = '[data-testid="filter-popup__icon__close"]';
-    this.filter_popup_reset_filter_button = '[data-testid="filter-popup__button__reset-filter"]';
-    this.filter_popup_apply_button = '[data-testid="filter-popup__button__apply"]';
+    this.filter_popup_close_icon = '[data-testid="__close"]';
+    this.filter_popup_reset_filter_button = '[data-testid="product-sort__button__secondary"]';
+    this.filter_popup_apply_button = '[data-testid="product-sort__button__primary"]';
     // sort by popup
-    this.sort_by_popup_title = '[data-testid="sort-by-popup__text__title"]';
-    this.sort_by_popup_sort_by_dropdown = '[data-testid="sort-by-popup__dropdown__title"]';
-    this.sort_by_popup_sort_by_sales = '[data-testid="sort-by-popup__text__sales"]';
-    this.sort_by_popup_sort_by_total_stock = '[data-testid="sort-by-popup__text__total-stock"]';
-    this.sort_by_popup_sort_by_stock_duration = '[data-testid="sort-by-popup__text__stock-duration"]';
-    this.sort_by_popup_sort_by_selling_time = '[data-testid="sort-by-popup__text__selling-time"]';
-    this.sort_by_popup_most_radio_button = '[data-testid="sort-by-popup__radio-button__most"]';
-    this.sort_by_popup_less_radio_button = '[data-testid="sort-by-popup__radio-button__less"]';
-    this.sort_by_popup_reset_button = '[data-testid="sort-by-popup__button__reset"]';
-    this.sort_by_popup_close_icon = '[data-testid="sort-by-popup__icon__close"]';
-    this.sort_by_popup_apply_button = '[data-testid="sort-by-popup__button__apply"]';
+    this.sort_by_popup_title = '[data-testid="product-sort__text__title"]';
+    this.sort_by_popup_sort_by_dropdown = '[data-testid="product-sort__dropdown"]';
+    this.sort_by_popup_sort_by_sales = '[data-testid="product-sort__dropdownlist__sales"]';
+    this.sort_by_popup_sort_by_sales_most = '[data-testid="product-sort__sort-by__best_selling"]';
+    this.sort_by_popup_sort_by_sales_less = '[data-testid="product-sort__sort-by__least_selling"]';
+    this.sort_by_popup_sort_by_total_stock = '[data-testid="product-sort__dropdownlist__stock_count"]';
+    this.sort_by_popup_sort_by_total_stock_biggest = '[data-testid="product-sort__sort-by__biggest_stock"]';
+    this.sort_by_popup_sort_by_total_stock_less = '[data-testid="product-sort__sort-by__smallest_stock"]';
+    this.sort_by_popup_sort_by_stock_age = '[data-testid="product-sort__dropdownlist__stock_age"]';
+    this.sort_by_popup_sort_by_stock_age_newest = '[data-testid="product-sort__sort-by__newest_stock"]';
+    this.sort_by_popup_sort_by_stock_age_oldest = '[data-testid="product-sort__sort-by__oldest_stock"]';
+    this.sort_by_popup_sort_by_selling_time = '[data-testid="product-sort__dropdownlist__sales_time"]';
+    this.sort_by_popup_sort_by_selling_time_newest = '[data-testid="product-sort__sort-by__newest_sold"]';
+    this.sort_by_popup_sort_by_selling_time_oldest = '[data-testid="product-sort__sort-by__oldest_sold"]';
+    this.sort_by_popup_sort_by_created_date = '[data-testid="product-sort__dropdownlist__created_date"]';
+    this.sort_by_popup_sort_by_created_date_oldest = '[data-testid="product-sort__sort-by__oldest_created"]';
+    this.sort_by_popup_reset_button = '[data-testid="product-sort__button__secondary"]';
+    this.sort_by_popup_close_icon = '[data-testid="__close"]';
+    this.sort_by_popup_apply_button = '[data-testid="product-sort__button__primary"]';
     // product list product level
     this.error_stock_snackbar_title = '[data-testid="inventory-product-list__text__error-stock-snackbar"]';
     this.error_stock_snackbar_stock_mapping_button = '[data-testid="inventory-product-list__button__error-stock-snackbar-stock-mapping"]';
@@ -71,8 +82,8 @@ constructor(page) {
     this.product_list_available_stock = '[data-testid="inventory-product-list__text__product-available-stock"]';
     this.product_list_error_stock = '[data-testid="inventory-product-list__text__error-stock"]';
     this.product_list_latest_capital_price = '[data-testid="inventory-product-list__text__latest-capital-price"]';
-    this.product_list_latest_stock_in_date = '[data-testid="inventory-product-list__text__latest-stock-in-date"]';
-    this.product_list_latest_stock_out_date = '[data-testid="inventory-product-list__text__latest-stock-out-date"]';
+    this.product_list_latest_stock_in_date = '[data-testid="inventory-product-list__text__product-latest-stock-in-date"]';
+    this.product_list_latest_stock_out_date = '[data-testid="inventory-product-list__text__product-latest-stock-out-date"]';
     this.product_list_product_action_button = '[data-testid="inventory-product-list__button__action"]';
     // product action button dropdown menu
     this.product_list_action_stock_movement = '[data-testid="inventory-product-list__button__action-stock-movement"]';
@@ -366,6 +377,223 @@ async getProductStock(product){
     product.initial_stock = await this.page.textContent(this.product_list_available_stock+">> nth=1");
     const to_low_stock = parseInt(await product.initial_stock) -1;
     product.using_stock = to_low_stock.toString();
+}
+
+async validateSortPopUp(){
+    await this.page.waitForSelector(this.sort_by_button,{timeout:10000});
+    await this.page.click(this.sort_by_button);
+    await this.page.waitForSelector(this.sort_by_popup_title,{timeout:10000});
+    await expect(this.page.locator(this.sort_by_popup_title)).toHaveText('Urutkan Berdasarkan');
+    await expect(this.page.locator(this.filter_popup_reset_filter_button)).toBeDisabled();
+    await expect(this.page.locator(this.filter_popup_apply_button)).toBeEnabled();
+}
+
+async validateCloseSortPopUp(){
+    await this.page.waitForSelector(this.filter_popup_close_icon,{timeout:10000});
+    await this.page.click(this.filter_popup_close_icon);
+    await expect(this.page.locator(this.sort_by_popup_title)).not.toBeVisible({timeout:10000});
+}
+
+async categorySortBy(sort_category){
+    await this.page.click(this.sort_by_button);
+    await this.page.click(this.sort_by_popup_sort_by_dropdown);
+    await expect(this.page.locator(this.sort_by_popup_sort_by_sales)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.sort_by_popup_sort_by_total_stock)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.sort_by_popup_sort_by_stock_age)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.sort_by_popup_sort_by_selling_time)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.sort_by_popup_sort_by_created_date)).toBeVisible({timeout:10000});
+    switch (sort_category.toLowerCase()) {
+        case 'waktu pembuatan produk':
+            await this.page.click(this.sort_by_popup_sort_by_created_date);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_created_date_oldest)).toBeVisible({timeout:10000});
+            break;
+        case 'penjualan':
+            await this.page.click(this.sort_by_popup_sort_by_sales);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_sales_most)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.sort_by_popup_sort_by_sales_less)).toBeVisible({timeout:10000});
+            break;
+        case 'jumlah stok':
+            await this.page.click(this.sort_by_popup_sort_by_total_stock);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_total_stock_biggest)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.sort_by_popup_sort_by_total_stock_less)).toBeVisible({timeout:10000});
+            break;
+        case 'umur stok':
+            await this.page.click(this.sort_by_popup_sort_by_stock_age);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_stock_age_newest)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.sort_by_popup_sort_by_stock_age_oldest)).toBeVisible({timeout:10000});
+            break;
+        case 'waktu penjualan':
+            await this.page.click(this.sort_by_popup_sort_by_selling_time);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_selling_time_newest)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.sort_by_popup_sort_by_selling_time_oldest)).toBeVisible({timeout:10000});
+            break;
+    }
+}
+
+async optionSortBy(sort_option){
+    switch (sort_option.toLowerCase()) {
+        case 'penjualan paling laku':
+            await this.page.click(this.sort_by_popup_sort_by_sales_most);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_sales_most)).toBeChecked({timeout:10000});
+            break;
+        case 'penjualan paling kurang laku':
+            await this.page.click(this.sort_by_popup_sort_by_sales_less);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_sales_less)).toBeChecked({timeout:10000});
+            break;
+        case 'jumlah stok paling banyak':
+            await this.page.click(this.sort_by_popup_sort_by_total_stock_biggest);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_total_stock_biggest)).toBeChecked({timeout:10000});
+            break;
+        case 'jumlah stok paling sedikit':
+            await this.page.click(this.sort_by_popup_sort_by_total_stock_less);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_total_stock_less)).toBeChecked({timeout:10000});
+            break;    
+        case 'umur stok terbaru':
+            await this.page.click(this.sort_by_popup_sort_by_stock_age_newest);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_stock_age_newest)).toBeChecked({timeout:10000});
+            break;
+        case 'umur stok terlama':
+            await this.page.click(this.sort_by_popup_sort_by_stock_age_oldest);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_stock_age_oldest)).toBeChecked({timeout:10000});
+            break;
+        case 'waktu penjualan terbaru':
+            await this.page.click(this.sort_by_popup_sort_by_selling_time_newest);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_selling_time_newest)).toBeChecked({timeout:10000});
+            break;
+        case 'waktu penjualan terlama':
+            await this.page.click(this.sort_by_popup_sort_by_selling_time_oldest);
+            await expect(this.page.locator(this.sort_by_popup_sort_by_selling_time_oldest)).toBeChecked({timeout:10000});
+            break;
+    }
+}
+
+async productSortBy (sort_category, sort_option){
+    await this.categorySortBy(sort_category);
+    await this.optionSortBy(sort_option);
+    await this.page.click(this.sort_by_popup_apply_button);
+    await this.page.waitForTimeout(3000);
+}
+
+async productValidateSortBy(sort_option,product){
+    switch (sort_option.toLowerCase()) {
+        case 'penjualan paling laku':
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(await product.product_name);
+            await expect(this.page.locator(this.product_list_product_sku).nth(0)).toHaveText('SKU: ' +await product.product_sku);
+            product.product_latest_stock_in_date = await this.page.textContent(this.product_list_latest_stock_in_date);
+            product.product_latest_stock_out_date = await this.page.textContent(this.product_list_latest_stock_out_date);
+            break;
+        case 'penjualan paling kurang laku':
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(await product.product_name);
+            await expect(this.page.locator(this.product_list_product_sku).nth(0)).toHaveText('SKU: ' +await product.product_sku);
+            product.product_latest_stock_in_date = await this.page.textContent(this.product_list_latest_stock_in_date);
+            product.product_latest_stock_out_date = await this.page.textContent(this.product_list_latest_stock_out_date);
+            break;
+        case 'jumlah stok paling banyak':
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(await product.product_name);
+            await expect(this.page.locator(this.product_list_product_sku).nth(0)).toHaveText('SKU: ' +await product.product_sku);
+            product.product_available_stock = await this.page.textContent(this.product_list_available_stock);
+            break;
+        case 'jumlah stok paling sedikit':
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(await product.product_name);
+            await expect(this.page.locator(this.product_list_product_sku).nth(0)).toHaveText('SKU: ' +await product.product_sku);
+            product.product_available_stock = await this.page.textContent(this.product_list_available_stock);
+            break;    
+        case 'umur stok terbaru':
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(await product.product_name);
+            await expect(this.page.locator(this.product_list_product_sku).nth(0)).toHaveText('SKU: ' +await product.product_sku);
+            product.product_latest_stock_in_date = await this.page.textContent(this.product_list_latest_stock_in_date);
+            product.product_latest_stock_out_date = await this.page.textContent(this.product_list_latest_stock_out_date);
+            break;
+        case 'umur stok terlama':
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(await product.product_name);
+            await expect(this.page.locator(this.product_list_product_sku).nth(0)).toHaveText('SKU: ' +await product.product_sku);
+            product.product_latest_stock_in_date = await this.page.textContent(this.product_list_latest_stock_in_date);
+            product.product_latest_stock_out_date = await this.page.textContent(this.product_list_latest_stock_out_date);
+            break;
+        case 'waktu penjualan terbaru':
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(await product.product_name);
+            await expect(this.page.locator(this.product_list_product_sku).nth(0)).toHaveText('SKU: ' +await product.product_sku);
+            product.product_latest_stock_in_date = await this.page.textContent(this.product_list_latest_stock_in_date);
+            product.product_latest_stock_out_date = await this.page.textContent(this.product_list_latest_stock_out_date);
+            break;
+        case 'waktu penjualan terlama':
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(await product.product_name);
+            await expect(this.page.locator(this.product_list_product_sku).nth(0)).toHaveText('SKU: ' +await product.product_sku);
+            product.product_latest_stock_in_date = await this.page.textContent(this.product_list_latest_stock_in_date);
+            product.product_latest_stock_out_date = await this.page.textContent(this.product_list_latest_stock_out_date);
+            break;
+    }
+}
+
+async resetSortAndValidate(product){
+    await expect(this.page.locator(this.sort_count)).toBeVisible();
+    await this.page.click(this.sort_by_button);
+    await expect(this.page.locator(this.sort_by_popup_reset_button)).toBeEnabled();
+    await this.page.click(this.sort_by_popup_reset_button);
+    await expect(this.page.locator(this.sort_by_popup_reset_button)).toBeDisabled({timeout:10000});
+    await expect(this.page.locator(this.sort_by_popup_sort_by_dropdown)).toContainText('Waktu Pembuatan Produk');
+    await expect(this.page.locator(this.sort_by_popup_sort_by_created_date_oldest)).toBeChecked();
+    await this.page.click(this.sort_by_popup_apply_button);
+    await this.page.waitForTimeout(3000);
+    await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(await product.product_name);
+    await expect(this.page.locator(this.product_list_product_sku).nth(0)).toHaveText('SKU: ' +await product.product_sku);
+}
+
+async searchProductNameAndValidate(...product){
+    await expect(this.page.locator(this.keyword_search_field)).toBeVisible();
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_name);
+        await this.page.keyboard.press('Enter');
+        try {
+            await expect(this.page.locator(this.product_list_product_name).nth(1)).not.toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+            console.log("one time search");
+        } catch (error) {
+            await this.page.fill(this.keyword_search_field,await product[x].product_name);
+            await this.page.keyboard.press('Enter');
+            console.log("re-search");
+        }
+        await this.page.waitForTimeout(2000);
+        await expect(this.page.locator(this.product_list_product_name).nth(1)).not.toBeVisible({timeout:10000});
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText('SKU: ' +await product[x].product_sku);
+    }
+}
+
+async searchProductSkuAndValidate(...product){
+    await expect(this.page.locator(this.keyword_search_field)).toBeVisible();
+    for (let x = 0; x < product.length; x++)  {
+        await this.page.fill(this.keyword_search_field,await product[x].product_sku);
+        await this.page.keyboard.press('Enter');
+        try {
+            await expect(this.page.locator(this.product_list_product_name).nth(1)).not.toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+            console.log("one time search");
+        } catch (error) {
+            await this.page.fill(this.keyword_search_field,await product[x].product_sku);
+            await this.page.keyboard.press('Enter');
+            console.log("re-search");
+        }
+        await this.page.waitForTimeout(2000);
+        await expect(this.page.locator(this.product_list_product_name).nth(1)).not.toBeVisible({timeout:10000});
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText('SKU: ' +await product[x].product_sku);
+    }
+}
+
+async searchProductNotFound(){
+    await expect(this.page.locator(this.keyword_search_field)).toBeVisible();
+    await this.page.fill(this.keyword_search_field,'rrrr');
+    await this.page.keyboard.press('Enter');
+    await expect(this.page.locator(this.not_found_data)).toHaveText('Maaf, tidak ada hasil sesuai filter.');
 }
 
 }
