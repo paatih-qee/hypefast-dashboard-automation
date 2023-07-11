@@ -14,6 +14,8 @@ test.beforeEach(async({page}, testInfo)=>
     editProfilePage = saaSDashboard.getEditProfilePage();
     registerPage = saaSDashboard.getRegisterPage();
     mailtrapPage = saaSDashboard.getMailtrapPage();
+    mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
+    editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
     env = process.env.ENV;
 });
 
@@ -205,11 +207,11 @@ test('Validate salin link will be disable after user turn off toggle catalog ( t
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Turn off the toggle catalog
-    await melakaCatalogPromotionPage.settingToggleCatalog('Off');
+    await melakaCatalogPromotionPage.settingToggleCatalog('Off', catalog_data);
     // Assert copy link button after status catalog is inactive
     await melakaCatalogPromotionPage.assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive('Inactive');
     // Turn on the toggle catalog
-    await melakaCatalogPromotionPage.settingToggleCatalog('On');
+    await melakaCatalogPromotionPage.settingToggleCatalog('On', catalog_data);
     // Assert copy link button after status catalog is inactive
     await melakaCatalogPromotionPage.assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive('Active');
 });
@@ -419,8 +421,67 @@ test('Create catalog product no variant without discount ( tags: @melaka-regress
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('User open the melaka catalog page with unverified user ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    update_email_data = {email:randomizer.RandomEmail()}
+
+    test.slow();
+    // Go to register page
+    await registerPage.goToRegisterPage();
+    // Register using new data
+    await registerPage.registerNewUserToSAASDashboard(new_user);
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Verify unverified icon email on edit profile page
+    await editProfilePage.verifyUnverifiedAccount(new_user);
+    // Verify email on mailtrap
+    await mailtrapPage.verifyEmail(await new_user.email);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Verify unverified icon email on edit profile page
+    await editProfilePage.verifyVerifiedAccount(new_user);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    await melakaCatalogPromotionPage.validatePopupDisclaimerAndDismissThePopup();
+    // Validate melaka catalog promotion create opage
+    await melakaCatalogPromotionCreatePage.validateDefaultCatalogCreatePage();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Click ubah email button
+    await editProfilePage.clickUbahEmailButton();
+    // Update email using random email and verify email success updated
+    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
+    // Update email using random email and verify email success updated in edit profile page
+    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.seeUnverifiedPopupNotification();
+    // Unverified user hit direct catalog melaka page url
+    await homePage.hitCatalogMelakaPageUrl();
+    await homePage.seeUnverifiedPopupNotification();
+    // Unverified user hit direct create catalog melaka page url
+    await homePage.hitCreateCatalogMelakaPageUrl();
+    await homePage.seeUnverifiedPopupNotification();
 });

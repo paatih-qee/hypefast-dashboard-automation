@@ -106,7 +106,7 @@ async validateDetailProductDataOrderWithVariant(...products) {
     }
 }
 
-async validateTotalProductPriceOrder(...products) {
+async validateTotalProductPriceOrder(catalog_data, ...products) {
     var total_product_prices_x_qty = 0
     var product_prices_x_qty = [];
 
@@ -124,26 +124,25 @@ async validateTotalProductPriceOrder(...products) {
     for(var z = 0; z < product_prices_x_qty.length; z++){
         total_product_prices_x_qty += parseInt(product_prices_x_qty[z]);
     }
+    var sub_total_product_price_expected = total_product_prices_x_qty.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
 
     // Get subtotal product price
-    var get_subtotal_order_str = await this.page.textContent(this.promotion_melaka_catalog_buyer_checkout_subtotal_product_price_text);
-    var get_subtotal_order_str = get_subtotal_order_str.replace('Rp', '')
-    // Convert subtotal product price from string to integer
-    var get_subtotal_order_int = get_subtotal_order_str.replace(/[^\w\s]/gi, '');
-    // Compare the subtotal of product price after multiplying the quantity and price per product
-    if (total_product_prices_x_qty != get_subtotal_order_int) {
-        throw "Total calculation product price and quantity ("+total_product_prices_x_qty+") not match with subtotal product price ("+get_subtotal_order_int+") on buyer catalog checkout page";
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_checkout_subtotal_product_price_text)).toHaveText('Rp '+sub_total_product_price_expected);
+
+    const discountPrice = await this.page.locator(this.promotion_melaka_catalog_buyer_checkout_discount_price_text).isVisible();
+    if (discountPrice) {
+        // Assert total discount on checkout page
+        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_checkout_discount_price_text)).toHaveText('-Rp '+await catalog_data.total_discount);
+        var get_subtotal_order_int = total_product_prices_x_qty - await catalog_data.total_discount.replace(/[^\w\s]/gi, '');
+        var sub_total_product_price_expected = get_subtotal_order_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     }
 
-    // Get total product price
-    var get_total_price_order_str = await this.page.textContent(this.promotion_melaka_catalog_buyer_checkout_total_price_text);
-    var get_total_price_order_str = get_total_price_order_str.replace('Rp', '')
-    // Convert total product price from string to integer
-    var get_total_price_order_int = get_total_price_order_str.replace(/[^\w\s]/gi, '');
     // Compare the total of product price after multiplying the quantity and price per product
-    if (get_subtotal_order_int != get_total_price_order_int) {
-        throw "Subtotal product price ("+get_subtotal_order_int+") not match with total product price ("+get_total_price_order_int+") on buyer catalog checkout page";
-    }
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_checkout_total_price_text)).toHaveText('Rp '+sub_total_product_price_expected);
+
+    // Save total price
+    catalog_data.total_payment = await this.page.textContent(this.promotion_melaka_catalog_buyer_checkout_total_price_text);
 }
 
 async getProductsVariantNameInList() {

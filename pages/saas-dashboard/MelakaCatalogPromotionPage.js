@@ -81,6 +81,12 @@ constructor(page) {
     this.promotion_melaka_catalog_tnc_popup_continue_button = '[data-testid="catalog-melaka-promotion__popup__disclaimer__button__primary"]';
     this.promotion_melaka_catalog_tnc_hyperlink = '[data-testid="catalog-melaka-promotion__popup__disclaimer-link-terms-condition"]';
     this.promotion_melaka_catalog_privacy_policy_hyperlink = '[data-testid="catalog-melaka-promotion__popup__disclaimer-link-privacy-policy"]';
+    this.promotion_melaka_discount_method_percentage_radio_button = '[data-testid="create-catalog-melaka-promotion__radio-button__discount-method-percentage"]';
+    this.promotion_melaka_discount_method_fixed_amount_radio_button = '[data-testid="create-catalog-melaka-promotion__radio-button__discount-method-fixed-amount"]';
+    this.promotion_melaka_percentage_field = '[data-testid="create-catalog-melaka-promotion__field__percentage"]';
+    this.promotion_melaka_maximum_discount_amount_field = '[data-testid="create-catalog-melaka-promotion__field__maximum-discount-amount"]';
+    this.promotion_melaka_minimum_purchase_field = '[data-testid="create-catalog-melaka-promotion__field__minimum-purchase"]';
+    this.promotion_melaka_fixed_amount_field = '[data-testid="create-catalog-melaka-promotion__field__fixed-amount"]';
 }
 
 async clickAddCatalogButton() {
@@ -336,20 +342,28 @@ async assertAllSalinkLinkIsEnableOrDisable(status) {
     }
 }
 
-async settingToggleCatalog(toggle_status) {
-    await this.page.waitForSelector(this.promotion_melaka_catalog_card_catalog_toggle_active,{timeout:20000});
-    await this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0).click();
-    switch (toggle_status){
-        case ('On'):
-            // Assert toggle status after turn on the toggle
-            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','true');
-            break;
-        case ('Off'):
-            // Assert toggle status after turn off the toggle
-            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','false');
-            break;
-        default:
-            throw Error('Please input : On or Off');
+async settingToggleCatalog(toggle_status, ...catalog_data) {
+    // get catalog name in list
+    let catalog_names = await this.getCatalogsNameInList(await catalog_data[0].catalog_name);
+
+    for (let x = 0; x < catalog_data.length; x++)  {
+        let index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
+        // Assert catalog name
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
+        // Click toggle catalog
+        await this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(index_catalog).click();
+        switch (toggle_status){
+            case ('On'):
+                // Assert toggle status after turn on the toggle
+                await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','true');
+                break;
+            case ('Off'):
+                // Assert toggle status after turn off the toggle
+                await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(0)).toHaveAttribute('aria-checked','false');
+                break;
+            default:
+                throw Error('Please input : On or Off');
+        }
     }
 }
 
@@ -372,10 +386,13 @@ async assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive(status_catalog) {
     }    
 }
 
-async validateCatalogDetailWithVariant(catalog_data, ...products) {
+async clickSeeDetailButton() {
     // Click see detail button
     await this.page.waitForSelector(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button,{timeout:25000});
     await this.page.click(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button);
+}
+
+async validateCatalogDetailWithVariant(catalog_data, ...products) {
     // Validate catalog name on the catalog detail
     await this.page.waitForSelector(this.promotion_melaka_catalog_detail_catalog_name_field,{timeout:25000});
     const get_catalog_name = await this.page.inputValue(this.promotion_melaka_catalog_detail_catalog_name_field);
@@ -396,6 +413,46 @@ async validateCatalogDetailWithVariant(catalog_data, ...products) {
     }
     // Click back button
     await this.page.click(this.promotion_melaka_catalog_detail_back_button);
+}
+
+async validateCatalogDetailWithDiscount(discount_method, ...discount_data) {
+    switch (discount_method){
+        case ('Percentage'):
+            for (let y = 0; y < discount_data.length; y++)  {
+                // Assert discount method selected is percentage
+                await this.page.waitForSelector(this.promotion_melaka_discount_method_percentage_radio_button,{timeout:25000});
+                await expect(this.page.locator(this.promotion_melaka_discount_method_percentage_radio_button)).toBeChecked();
+                // Assert value percentage field
+                const get_percentage_value = await this.page.inputValue(this.promotion_melaka_percentage_field+`>> nth=${y}`);
+                await expect(get_percentage_value).toBe(await discount_data[y].percentage);
+                // Assert value maximum discount field
+                const get_maximum_discount_amount_value_str = await this.page.inputValue(this.promotion_melaka_maximum_discount_amount_field+`>> nth=${y}`);
+                const get_maximum_discount_amount_value_int = get_maximum_discount_amount_value_str.replace(/\D/g, "")
+                await expect(get_maximum_discount_amount_value_int).toBe(await discount_data[y].max_discount_value);
+                // Assert value minimum purchase field
+                const get_minimum_purchase_value_str = await this.page.inputValue(this.promotion_melaka_minimum_purchase_field+`>> nth=${y}`);
+                const get_minimum_purchase_value_int = get_minimum_purchase_value_str.replace(/\D/g, "")
+                await expect(get_minimum_purchase_value_int).toBe(await discount_data[y].minimum_purchase);
+            }
+            break;
+        case ('Fixed Amount'):
+            for (let y = 0; y < discount_data.length; y++)  {
+                // Assert discount method selected is fixed amount
+                await this.page.waitForSelector(this.promotion_melaka_discount_method_fixed_amount_radio_button,{timeout:25000});
+                await expect(this.page.locator(this.promotion_melaka_discount_method_fixed_amount_radio_button)).toBeChecked();
+                // Assert value fixed amount discount field
+                const get_fixed_amount_value_str = await this.page.inputValue(this.promotion_melaka_fixed_amount_field+`>> nth=${y}`);
+                const get_fixed_amount_value_int = get_fixed_amount_value_str.replace(/\D/g, "")
+                await expect(get_fixed_amount_value_int).toBe(await discount_data[y].nominal);
+                // Assert value minimum purchase field
+                const get_minimum_purchase_value_str = await this.page.inputValue(this.promotion_melaka_minimum_purchase_field+`>> nth=${y}`);
+                const get_minimum_purchase_value_int = get_minimum_purchase_value_str.replace(/\D/g, "")
+                await expect(get_minimum_purchase_value_int).toBe(await discount_data[y].minimum_purchase);
+            }
+            break;
+        default:
+            throw Error('Please input : Percentage or Fixed Amount');
+    }
 }
 
 async getProductNameInDetailList() {

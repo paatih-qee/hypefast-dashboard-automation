@@ -72,7 +72,7 @@ test('Checkout catalog product with no variant without discount ( tags: @melaka-
     // Validate detail order product name on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.validateDetailProductDataOrderWithVariant(product_1, product_2)
     // Validate detail order product price on checkout catalog buyer page
-    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(product_1, product_2)
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product_1, product_2)
     // Validate counter product selected order on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.validateCounterProductSelected(product_1, product_2)
     // Click order now button on checkout catalog buyer page
@@ -80,7 +80,7 @@ test('Checkout catalog product with no variant without discount ( tags: @melaka-
     // Validate success order and get order id
     await melakaCatalogPromotionBuyerPaymentPage.getOrderId(catalog_data)
     // Validate total payment
-    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(total_payment, product_1, product_2)
+    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
 });
 
 test('Checkout catalog product with variant without discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
@@ -137,13 +137,13 @@ test('Checkout catalog product with variant without discount ( tags: @melaka-reg
     // Validate detail order product name on checkout caatalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.validateDetailProductDataOrderWithVariant(product_variant_1, product_variant_2, product_variant_3, product_variant_4)
     // Validate detail order product price on checkout caatalog buyer page
-    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(product_variant_1, product_variant_2, product_variant_3, product_variant_4)
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4)
     // Click order now button on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
     // Validate success order and get order id
     await melakaCatalogPromotionBuyerPaymentPage.getOrderId(catalog_data)
     // Validate total payment
-    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(total_payment, product_variant_1, product_variant_2, product_variant_3, product_variant_4)
+    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
 });
 
 test('Check catalog checkout buyer recepient data validation ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
@@ -229,9 +229,10 @@ test('Validate whatsapp link on catalog checkout payment buyer page ( tags: @mel
 
 test('Validate filter catalog promotion when user open oms from see order button ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
-    const account = {email:'promotion_catalog1@mail.com', password:'Testingdev123!'};
-    const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
-    
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
+    const product = {product_name:'Testing Product for Stock less than 5', product_variant:'Testing Product for Stock less than 5', product_sku:'TES-Z-73653', quantity:'4'}
+
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -239,10 +240,25 @@ test('Validate filter catalog promotion when user open oms from see order button
     // access to melaka catalog promotion menu
     await homePage.goToMyPromotionMenu();
     await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see order from catalog card
     await melakaCatalogPromotionPage.clickSeeOrder(catalog_data);
     // Filter order list based on melaka catalog promotion
     await myOrderPage.validateMelakaCatalogFilterInTheOrderList('Katalog Melaka')
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
 test('Validate order list and order detail ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
@@ -274,29 +290,28 @@ test('Validate order list and order detail ( tags: @melaka-regression-mcp-serial
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
     // Input recipient data on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.inputCatalogPromotionRecepientData(await recepient_data.name, await recepient_data.phone_number, await recepient_data.address, await recepient_data.city, await recepient_data.zip_code, await recepient_data.notes);
+    // Validate detail order product price on checkout caatalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product_1, product_2, product_3, product_4)
     // Click order now button on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
     // Validate success order and get order id
     await melakaCatalogPromotionBuyerPaymentPage.getOrderId(catalog_data)
     // Validate total payment
-    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(total_payment, product_1, product_2, product_3, product_4)
+    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click see order from catalog card
-    await melakaCatalogPromotionPage.clickSeeOrder(catalog_data);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
     // Search order id
     await myOrderPage.searchOrder('Order Id', await catalog_data.order_id);
     // Validate order card
-    await myOrderPage.validateOrderCardMelakacatalog(total_payment, catalog_data, recepient_data,  product_1, product_2, product_3, product_4)
+    await myOrderPage.validateOrderCardMelakacatalog(catalog_data, recepient_data,  product_1, product_2, product_3, product_4)
     // Click order detail
     await myOrderPage.clickSeeOrderDetailButton();
     // Validate order detail
-    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, total_payment, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
 });
 
 test('Validate order status will change from unpaid to cancelled ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
@@ -324,21 +339,20 @@ test('Validate order status will change from unpaid to cancelled ( tags: @melaka
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
     // Input recipient data on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.inputCatalogPromotionRecepientData(await recepient_data.name, await recepient_data.phone_number, await recepient_data.address, await recepient_data.city, await recepient_data.zip_code, await recepient_data.notes);
+    // Validate detail order product price on checkout caatalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product_1, product_2, product_3, product_4)
     // Click order now button on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
     // Validate success order and get order id
     await melakaCatalogPromotionBuyerPaymentPage.getOrderId(catalog_data)
     // Validate total payment
-    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(total_payment, product_1, product_2, product_3, product_4)
+    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click see order from catalog card
-    await melakaCatalogPromotionPage.clickSeeOrder(catalog_data);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
     // Search order by order id
     await myOrderPage.searchOrder('Order Id', await catalog_data.order_id);
     // Validate status order on order card
@@ -431,6 +445,8 @@ test('Validate user can input and edit shipping feee and validate on order detai
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
     // Input recipient data on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.inputCatalogPromotionRecepientData(await recepient_data.name, await recepient_data.phone_number, await recepient_data.address, await recepient_data.city, await recepient_data.zip_code, await recepient_data.notes);
+    // Validate detail order product price on checkout caatalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product_1, product_2, product_3, product_4)
     // Click order now button on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
     // Validate success order and get order id
@@ -439,25 +455,22 @@ test('Validate user can input and edit shipping feee and validate on order detai
     await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click see order from catalog card
-    await melakaCatalogPromotionPage.clickSeeOrder(catalog_data);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
     // Search order id
     await myOrderPage.searchOrder('Order Id', await catalog_data.order_id);
     // Click order detail
     await myOrderPage.clickSeeOrderDetailButton();
     // Validate order detail
-    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, total_payment, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
     // Input shipping fee value
     await myOrderPage.inputShippingFeeOnOrderDetail(shipping_fee)
     // Validate order detail after input shipping fee
-    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, total_payment, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
     // Edit shipping fee value
     await myOrderPage.editShippingFeeOnOrderDetail(new_shipping_fee)
     // Validate order detail after input shipping fee
-    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, total_payment, catalog_data, recepient_data, new_shipping_fee, product_1, product_2, product_3, product_4)
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
 });
 
 test('Validate user can change order from unpaid to completed ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
@@ -490,6 +503,8 @@ test('Validate user can change order from unpaid to completed ( tags: @melaka-re
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
     // Input recipient data on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.inputCatalogPromotionRecepientData(await recepient_data.name, await recepient_data.phone_number, await recepient_data.address, await recepient_data.city, await recepient_data.zip_code, await recepient_data.notes);
+    // Validate detail order product price on checkout caatalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product_1, product_2, product_3, product_4)
     // Click order now button on checkout catalog buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
     // Validate success order and get order id
@@ -498,11 +513,8 @@ test('Validate user can change order from unpaid to completed ( tags: @melaka-re
     await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click see order from catalog card
-    await melakaCatalogPromotionPage.clickSeeOrder(catalog_data);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
     // Search order id
     await myOrderPage.searchOrder('Order Id', await catalog_data.order_id);
     // Click order detail
@@ -510,9 +522,339 @@ test('Validate user can change order from unpaid to completed ( tags: @melaka-re
     // Input shipping fee value
     await myOrderPage.inputShippingFeeOnOrderDetail(shipping_fee)
     // Validate order detail after input shipping fee
-    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, total_payment, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
     // Input payment method and shipping info
     await myOrderPage.inputPaymentMethodAndShippingDataOnOrderDetail(shipping_data);
     // // Validate order detail
-    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_complete, total_payment, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_complete, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
+});
+
+test('Checkout catalog with discount by percentage and total discount more than maximum discount amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{   
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const catalog_data = {catalog_name: 'Multi discount by percentage', total_sku:'2' ,url:'https://staging.melaka.io/catalog/800-multi-discount-by-percentage',total_payment:'', total_discount:'', order_id: ''};
+    const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
+    const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'2'};
+    const discount_method = 'Percentage'
+    const discount_percentage = {percentage:'2', maximum_discount_amount:'200', minimum_purchase:'2'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const channel = 'Katalog Melaka';
+    const status_order_unpaid = 'Menunggu Pembayaran'
+    const shipping_fee = '15000'
+    const shipping_data = {delivery_courier:'Anteraja Reguler', awb_number: await randomizer.RandomName()};
+
+    test.slow();
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Validate product variant list
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    // Validate total price on buyer catalog
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discount_percentage, product);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.inputCatalogPromotionRecepientData(await recepient_data.name, await recepient_data.phone_number, await recepient_data.address, await recepient_data.city, await recepient_data.zip_code, await recepient_data.notes);
+    // Validate detail order product name on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateDetailProductDataOrderWithVariant(product)
+    // Validate detail order product price on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product)
+    // Click order now button on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
+    // Validate success order and get order id
+    await melakaCatalogPromotionBuyerPaymentPage.getOrderId(catalog_data)
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
+     // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order id
+    await myOrderPage.searchOrder('Order Id', await catalog_data.order_id);
+    // Validate order card
+    await myOrderPage.validateOrderCardMelakacatalog(catalog_data, recepient_data, product)
+    // Click order detail
+    await myOrderPage.clickSeeOrderDetailButton();
+    // Validate order detail
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
+});
+
+test('Checkout catalog with discount by percentage and total discount less than maximum discount amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{   
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const catalog_data = {catalog_name: 'Discount 2% min purchase 2 & max Rp 1000', total_sku:'2' ,url:'https://staging.melaka.io/catalog/796-discount-2-min-purchase-2-max-rp-1000',total_payment:'', total_discount:'', order_id: ''};
+    const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
+    const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'2'};
+    const discount_method = 'Percentage'
+    const discount_percentage = {percentage:'2', maximum_discount_amount:'1000', minimum_purchase:'2'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const channel = 'Katalog Melaka';
+    const status_order_unpaid = 'Menunggu Pembayaran'
+    const shipping_fee = '15000'
+    const shipping_data = {delivery_courier:'Anteraja Reguler', awb_number: await randomizer.RandomName()};
+
+    test.slow();
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Validate product variant list
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    // Validate total price on buyer catalog
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discount_percentage, product);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.inputCatalogPromotionRecepientData(await recepient_data.name, await recepient_data.phone_number, await recepient_data.address, await recepient_data.city, await recepient_data.zip_code, await recepient_data.notes);
+    // Validate detail order product name on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateDetailProductDataOrderWithVariant(product)
+    // Validate detail order product price on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product)
+    // Click order now button on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
+    // Validate success order and get order id
+    await melakaCatalogPromotionBuyerPaymentPage.getOrderId(catalog_data)
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
+     // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order id
+    await myOrderPage.searchOrder('Order Id', await catalog_data.order_id);
+    // Validate order card
+    await myOrderPage.validateOrderCardMelakacatalog(catalog_data, recepient_data, product)
+    // Click order detail
+    await myOrderPage.clickSeeOrderDetailButton();
+    // Validate order detail
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
+});
+
+test('Checkout catalog that has discount by percentage and not eligible to get discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{   
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const catalog_data = {catalog_name: 'Discount 2% min purchase 2 & max Rp 1000', total_sku:'2' ,url:'https://staging.melaka.io/catalog/796-discount-2-min-purchase-2-max-rp-1000',total_payment:'', total_discount:'', order_id: ''};
+    const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
+    const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'1'};
+    const discount_method = 'Percentage'
+    const discount_percentage = {percentage:'2', maximum_discount_amount:'1000', minimum_purchase:'2'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const channel = 'Katalog Melaka';
+    const status_order_unpaid = 'Menunggu Pembayaran'
+    const shipping_fee = '15000'
+    const shipping_data = {delivery_courier:'Anteraja Reguler', awb_number: await randomizer.RandomName()};
+
+    test.slow();
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Validate product variant list
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    // Validate total price on buyer catalog
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discount_percentage, product);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.inputCatalogPromotionRecepientData(await recepient_data.name, await recepient_data.phone_number, await recepient_data.address, await recepient_data.city, await recepient_data.zip_code, await recepient_data.notes);
+    // Validate detail order product name on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateDetailProductDataOrderWithVariant(product)
+    // Validate detail order product price on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product)
+    // Click order now button on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
+    // Validate success order and get order id
+    await melakaCatalogPromotionBuyerPaymentPage.getOrderId(catalog_data)
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
+     // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order id
+    await myOrderPage.searchOrder('Order Id', await catalog_data.order_id);
+    // Validate order card
+    await myOrderPage.validateOrderCardMelakacatalog(catalog_data, recepient_data, product)
+    // Click order detail
+    await myOrderPage.clickSeeOrderDetailButton();
+    // Validate order detail
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
+});
+
+test('Checkout catalog with discount by fixed amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{   
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const catalog_data = {catalog_name: 'Fix Am Disc Rp 2000 min purchase 2', total_sku:'2' ,url:'https://staging.melaka.io/catalog/798-fix-am-disc-rp-2000-min-purchase-2',total_payment:'', order_id: ''};
+    const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
+    const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'2'};
+    const discount_method = 'Fixed Amount'
+    const discount_by_fixed_amount_1 = {nominal:'2000', minimum_purchase:'2'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const channel = 'Katalog Melaka';
+    const status_order_unpaid = 'Menunggu Pembayaran'
+    const shipping_fee = '15000'
+    const shipping_data = {delivery_courier:'Anteraja Reguler', awb_number: await randomizer.RandomName()};
+
+    test.slow();
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Validate product variant list
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    // Validate total price on buyer catalog
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discount_by_fixed_amount_1, product);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.inputCatalogPromotionRecepientData(await recepient_data.name, await recepient_data.phone_number, await recepient_data.address, await recepient_data.city, await recepient_data.zip_code, await recepient_data.notes);
+    // Validate detail order product name on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateDetailProductDataOrderWithVariant(product)
+    // Validate detail order product price on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product)
+    // Click order now button on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
+    // Validate success order and get order id
+    await melakaCatalogPromotionBuyerPaymentPage.getOrderId(catalog_data)
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
+     // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order id
+    await myOrderPage.searchOrder('Order Id', await catalog_data.order_id);
+    // Validate order card
+    await myOrderPage.validateOrderCardMelakacatalog(catalog_data, recepient_data, product)
+    // Click order detail
+    await myOrderPage.clickSeeOrderDetailButton();
+    // Validate order detail
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
+});
+
+test('Checkout catalog that has discount by fixed amount and not eligible to get discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{   
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const catalog_data = {catalog_name: 'Fix Am Disc Rp 2000 min purchase 2', total_sku:'2' ,url:'https://staging.melaka.io/catalog/798-fix-am-disc-rp-2000-min-purchase-2',total_payment:'', order_id: ''};
+    const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
+    const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'1'};
+    const discount_method = 'Fixed Amount'
+    const discount_by_fixed_amount_1 = {nominal:'2000', minimum_purchase:'2'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const channel = 'Katalog Melaka';
+    const status_order_unpaid = 'Menunggu Pembayaran'
+    const shipping_fee = '15000'
+    const shipping_data = {delivery_courier:'Anteraja Reguler', awb_number: await randomizer.RandomName()};
+
+    test.slow();
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Validate product variant list
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    // Validate total price on buyer catalog
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discount_by_fixed_amount_1, product);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.inputCatalogPromotionRecepientData(await recepient_data.name, await recepient_data.phone_number, await recepient_data.address, await recepient_data.city, await recepient_data.zip_code, await recepient_data.notes);
+    // Validate detail order product name on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateDetailProductDataOrderWithVariant(product)
+    // Validate detail order product price on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product)
+    // Click order now button on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
+    // Validate success order and get order id
+    await melakaCatalogPromotionBuyerPaymentPage.getOrderId(catalog_data)
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
+     // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order id
+    await myOrderPage.searchOrder('Order Id', await catalog_data.order_id);
+    // Validate order card
+    await myOrderPage.validateOrderCardMelakacatalog(catalog_data, recepient_data, product)
+    // Click order detail
+    await myOrderPage.clickSeeOrderDetailButton();
+    // Validate order detail
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
+});
+
+test('[Defect SAAS-6946] [Defect SAAS-6982] Checkout catalog with discount by percentage 100 % ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{   
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const catalog_data = {catalog_name: 'Discount by percentage 100%', total_sku:'2' ,url:'https://staging.melaka.io/catalog/804-discount-by-percentage-100',total_payment:'', total_discount:'', order_id: ''};
+    const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
+    const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'1'};
+    const discount_method = 'Percentage'
+    const discount_percentage = {percentage:'100', maximum_discount_amount:'100000', minimum_purchase:'1'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const channel = 'Katalog Melaka';
+    const status_order_unpaid = 'Menunggu Pembayaran'
+    const shipping_fee = '15000'
+    const shipping_data = {delivery_courier:'Anteraja Reguler', awb_number: await randomizer.RandomName()};
+
+    test.slow();
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Validate product variant list
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    // Validate total price on buyer catalog
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discount_percentage, product);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.inputCatalogPromotionRecepientData(await recepient_data.name, await recepient_data.phone_number, await recepient_data.address, await recepient_data.city, await recepient_data.zip_code, await recepient_data.notes);
+    // Validate detail order product name on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateDetailProductDataOrderWithVariant(product)
+    // Validate detail order product price on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.validateTotalProductPriceOrder(catalog_data, product)
+    // Click order now button on checkout catalog buyer page
+    await melakaCatalogPromotionBuyerCheckoutPage.clickOrderNowButton()
+    // Validate success order and get order id
+    await melakaCatalogPromotionBuyerPaymentPage.getOrderId(catalog_data)
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
+     // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order id
+    await myOrderPage.searchOrder('Order Id', await catalog_data.order_id);
+    // Validate order card
+    await myOrderPage.validateOrderCardMelakacatalog(catalog_data, recepient_data, product)
+    // Click order detail
+    await myOrderPage.clickSeeOrderDetailButton();
+    // Validate order detail
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
 });

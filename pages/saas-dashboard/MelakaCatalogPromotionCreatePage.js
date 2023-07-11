@@ -200,22 +200,6 @@ async expandProductVariantList() {
     }
 }
 
-async verifyProductNameWithVariantInCatalogProductList(...products) {
-    // get product name in list
-    let product_names = await this.getProductNameInList();
-    let product_sku = await this.getProductSkuInList();
-    // verify products
-    for (let x = 0; x < products.length; x++)  {
-        let index_product = product_names.indexOf(await products[x].product_name+' - '+products[x].product_variant);
-        let index_sku = product_sku.indexOf(await products[x].product_sku);
-        // Assert data product
-        await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_name_text).nth(index_product)).toHaveText(await products[x].product_name+' - '+products[x].product_variant);
-        await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_sku_text).nth(index_sku)).toHaveText(await products[x].product_sku);
-        // Get product price
-        products[x].product_price = await this.page.textContent(this.promotion_melaka_catalog_sku_product_list_variant_price_text+">> nth="+x);
-    }
-}
-
 async expandProductVariantList() {
     for (let x = 0; x < 10 ; x++)  {
         try {
@@ -337,7 +321,7 @@ async validateAllDiscountFieldValidation() {
     expect(get_default_value_percentage_field).toBe('');
     // Validate default maximum discount value
     const get_default_value_max_discount_value_field = await this.page.inputValue(this.promotion_melaka_maximum_discount_amount_field);
-    // expect(get_default_value_max_discount_value_field).toBe(''); // https://hypefast-it.atlassian.net/browse/SAAS-6922
+    expect(get_default_value_max_discount_value_field).toBe('');
     // Validate default minimum purchase value
     const get_default_value_min_purchase_value_field = await this.page.inputValue(this.promotion_melaka_minimum_purchase_field);
     expect(get_default_value_min_purchase_value_field).toBe('1');
@@ -370,7 +354,7 @@ async validateAllDiscountFieldValidation() {
     await this.page.click(this.promotion_melaka_discount_method_fixed_amount_radio_button);
     // Validate default percentage default
     const get_default_value_fixed_amount_field = await this.page.inputValue(this.promotion_melaka_fixed_amount_field);
-    // expect(get_default_value_fixed_amount_field).toBe(''); // https://hypefast-it.atlassian.net/browse/SAAS-6922
+    expect(get_default_value_fixed_amount_field).toBe('');
     // Validate default minimum purchase value
     const get_default_value_fixed_amount_min_purchase_value_field = await this.page.inputValue(this.promotion_melaka_minimum_purchase_field);
     expect(get_default_value_fixed_amount_min_purchase_value_field).toBe('1');

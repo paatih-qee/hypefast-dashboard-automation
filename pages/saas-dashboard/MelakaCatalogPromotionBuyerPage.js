@@ -25,6 +25,12 @@ constructor(page) {
     this.promotion_melaka_catalog_buyer_strike_price_text= '[data-testid="buyer-catalog-melaka-promotion__text__strike-price"]';
     this.promotion_melaka_catalog_buyer_image= '[data-testid="buyer-catalog-melaka-promotion__image__image-product"]';
     this.promotion_melaka_catalog_buyer_page_not_found ='text="This page could not be found.';
+    this.promotion_melaka_catalog_buyer_discount_popup_title = '[data-testid="catalog-melaka-promotion_buyer_checkout__text__discount-title"]';
+    this.promotion_melaka_catalog_buyer_discount_popup_list_title = '[data-testid="catalog-melaka-promotion_buyer_checkout__text__discount-list-title"]';
+    this.promotion_melaka_catalog_buyer_discount_popup_list_description = '[data-testid="catalog-melaka-promotion_buyer_checkout__text__discount-list-description"]';
+    this.promotion_melaka_catalog_buyer_discount_popup_close_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__button__discount-close"]';
+    this.promotion_melaka_catalog_buyer_page_not_found_title = '[data-testid="landing__text__404-title"]';
+    this.promotion_melaka_catalog_buyer_page_not_found_description = '[data-testid="landing__text__404-description"]';
 }
 
 async openCatalogPromotionBuyer(catalog_url) {
@@ -204,6 +210,128 @@ async verifyProductNameWithVariantInProductListCatalogBuyerPage(...products) {
 async validatePageNotFound() {
     // Assert catalog buyer page not found
     await this.page.locator(this.promotion_melaka_catalog_buyer_page_not_found).isVisible();
+}
+
+async validateDicountPopupOnCatalogBuyer(discount_method, discount_data) {
+    // Validate discount info on catalog buyer header page
+    await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_discount_info_text,{timeout:25000});
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_discount_info_text)).toHaveText('Wah, ada diskon nih untukmu!');
+    // Click see discount button on catalog buyer header page
+    await this.page.click(this.promotion_melaka_catalog_buyer_see_discount_button);
+    // Assert title discount popup
+    await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_discount_popup_title,{timeout:25000});
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_discount_popup_title)).toHaveText('Diskon');
+
+    switch (discount_method){
+        case ('Percentage'):
+            for (let y = 0; y < discount_data.length; y++)  {
+                // Assert info discount percentage
+                await expect(this.page.locator(this.promotion_melaka_catalog_buyer_discount_popup_list_title+`>> nth=${y}`)).toHaveText('Diskon '+await discount_data[y].percentage+'%');
+                // Assert info minimum purchase and maximum discount amount
+                const minimum_purchase_value_int = await discount_data[y].max_discount_value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                await expect(this.page.locator(this.promotion_melaka_catalog_buyer_discount_popup_list_description+`>> nth=${y}`)).toHaveText('Min. Belanja '+await discount_data[y].minimum_purchase+'Produk,maks. diskon Rp '+minimum_purchase_value_int);
+            }
+            break;
+        case ('Fixed Amount'):
+            for (let y = 0; y < discount_data.length; y++)  {
+                // Assert info discount fix amount
+                const minimum_fixed_amount_value_int = await discount_data[y].nominal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                await expect(this.page.locator(this.promotion_melaka_catalog_buyer_discount_popup_list_title+`>> nth=${y}`)).toHaveText('Dikon Rp '+minimum_fixed_amount_value_int);
+                // Assert info minimum purchase
+                await expect(this.page.locator(this.promotion_melaka_catalog_buyer_discount_popup_list_description+`>> nth=${y}`)).toHaveText('Min. Belanja '+await discount_data[y].minimum_purchase+'Produk');
+            }
+            break;
+        default:
+            throw Error('Please input : Percentage or Fixed Amount');
+    }
+}
+
+async validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discount_set, ...products) {
+    var qty = 0
+    var total_product_qty = [];
+    var total_product_prices_before_discount = 0
+    var product_price_x_quantity = []
+    // Calculate total quantity (product selected)
+    for (let i = 0; i < products.length; i++)  {
+        total_product_qty.push(products[i].quantity);
+        qty += parseInt(total_product_qty[i]);
+    }
+
+    for (let i = 0; i < products.length; i++)  {
+        // Get product price
+        var product_price_str = products[i].product_price.replace('Rp', '');
+        var product_price_int = product_price_str.replace(/[^\w\s]/gi, '');
+        // Get product quantity
+        var qty_int = products[i].quantity
+        // Get the total of product price after multiplying the quantity
+        product_price_x_quantity.push(parseInt(product_price_int * qty_int));
+    }
+
+    // Get total order price before discount
+    for(var j = 0; j < product_price_x_quantity.length; j++){
+        total_product_prices_before_discount += parseInt(product_price_x_quantity[j]);
+    }
+    console.log('Total price before discount :'+total_product_prices_before_discount);
+    
+    if (qty == await discount_set.minimum_purchase) {
+        switch (discount_method){
+            case ('Percentage'):
+                // Get total discount
+                var get_total_discount =  (total_product_prices_before_discount * await discount_set.percentage / 100)
+                if (get_total_discount >= await discount_set.maximum_discount_amount) {
+                    // Get total discount and more than with maximum discount amount
+                    var get_total_discount = get_total_discount - await discount_set.maximum_discount_amount
+                } else {
+                    // Get total discount and less than with maximum discount amount
+                    var get_total_discount = get_total_discount
+                }
+                console.log('Discount price :'+get_total_discount);
+
+                // Get total discounted price
+                if (get_total_discount >= await discount_set.maximum_discount_amount) {
+                    var get_total_price_after_discount = total_product_prices_before_discount - await discount_set.maximum_discount_amount
+                } else {
+                    var get_total_price_after_discount = total_product_prices_before_discount - get_total_discount
+                }
+                console.log('Total price after discount :'+get_total_price_after_discount);
+                
+                // validate strike price
+                var strike_price_expected_expected = total_product_prices_before_discount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                await expect(this.page.locator(this.promotion_melaka_catalog_buyer_strike_price_text)).toHaveText('Rp '+strike_price_expected_expected);
+                break;
+            case ('Fixed Amount'):
+                // Get total discount
+                var get_total_discount =  await discount_set.nominal
+                
+                // Get total discounted price
+                var get_total_price_after_discount = total_product_prices_before_discount - get_total_discount
+                console.log('Total price after discount :'+get_total_price_after_discount);
+                break;
+            default:
+                throw Error('Please input : Percentage or Fixed Amount');
+            }
+            // Validate total order price
+            var total_order_price_expected_expected = get_total_price_after_discount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            await expect(this.page.locator(this.promotion_melaka_catalog_buyer_total_price_text)).toHaveText('Rp '+total_order_price_expected_expected);
+
+            // Save total discount
+            catalog_data.total_discount = get_total_discount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    } else {
+        // Assert strike price not showing (not eligible get discount) due to not met with criteria discount
+        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_strike_price_text)).not.toBeVisible();
+
+        // Validate total order price
+        var total_order_price_expected_expected = total_product_prices_before_discount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_total_price_text)).toHaveText('Rp '+total_order_price_expected_expected);
+    }
+}
+
+async validateCatalogPageNotFound() {
+    // Assert page not found title on catalog buyer header
+    await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_page_not_found_title,{timeout:10000});
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_page_not_found_title)).toHaveText('Halaman tidak ditemukan.');
+    // Assert page not found description on catalog buyer header
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_page_not_found_description)).toHaveText('Maaf, sepertinya halaman yang kamu cari sudah dihapus atau tidak tersedia.');
 }
     
 }

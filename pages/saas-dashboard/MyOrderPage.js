@@ -365,6 +365,7 @@ constructor(page) {
     this.my_order_detail_page_delivery_provider_awb = '[data-testid="my-order-detail-page-detail-popup__text__delivery-provider-awb"]';
     this.my_order_detail_page_recipient_city = '[data-testid="my-order-detail-page-detail-popup__text__receiver-city__value"]';
     this.my_order_detail_page_recipient_zip_code = '[data-testid="my-order-detail-page-detail-popup__text__receiver-zip-code__value"]';
+    this.my_order_detail_page_discount_value = '[data-testid="my-order-detail-page-detail-popup__text__catalog-discount__value"]';
 }
 
 async verifyNoMPConnected() {
@@ -2221,7 +2222,7 @@ async validateMelakaCatalogFilterInTheOrderList(channel) {
     }
 }
 
-async validateOrderCardMelakacatalog(total_payment, catalog_data, recepient_data, ...products) {
+async validateOrderCardMelakacatalog(catalog_data, recepient_data, ...products) {
     // verify products on order card
     let order_ids = await this.getOrderIdInList(await catalog_data.order_id);
     for (let x = 0; x < catalog_data.length; x++)  {
@@ -2233,7 +2234,7 @@ async validateOrderCardMelakacatalog(total_payment, catalog_data, recepient_data
         // Assert recipient order
         await expect(this.page.locator(this.order_list_recipient_order).nth(index_order_id)).toHaveText(await recepient_data[x].name);
         // Assert total price
-        await expect(this.page.locator(this.order_list_product_order_price_value).nth(index_order_id)).toHaveText(total_payment);
+        await expect(this.page.locator(this.order_list_product_order_price_value).nth(index_order_id)).toHaveText(catalog_data[x].total_payment);
     }
 
     // Assert product variant on order card
@@ -2288,7 +2289,7 @@ async getCatalogsProductVariantNameInOrderDetail() {
     return product_variant_list_on_order_detail
 }
 
-async validateOrderDetailMelakacatalog(channel, shipping_data, status_order, total_payment, catalog_data, recepient_data, shipping_fee, ...products) {
+async validateOrderDetailMelakacatalog(channel, shipping_data, status_order, catalog_data, recepient_data, shipping_fee, ...products) {
     // Validate channel
     await this.page.waitForSelector(this.my_order_detail_page_channel_name,{timeout:10000});
     await expect(this.page.locator(this.my_order_detail_page_channel_name)).toHaveText(channel);
@@ -2317,9 +2318,7 @@ async validateOrderDetailMelakacatalog(channel, shipping_data, status_order, tot
     // Assert product variant on order detail
     await this.validateProductVariantOnOrderDetail(...products)
     // Validate paid price on order detail
-    await this.validatePaidPriceOnOrderDetail(shipping_fee, ...products);
-    // Validate total income on order detail
-    await this.validateTotalIncomeOnOrderDetail(shipping_fee, ...products);
+    await this.validatePaidPriceAndTotalIncomeOnOrderDetail(shipping_fee, catalog_data, ...products);
 }
 
 async validateProductVariantOnOrderDetail(...products) {
@@ -2328,11 +2327,16 @@ async validateProductVariantOnOrderDetail(...products) {
     for (let x = 0; x < products.length; x++)  {
         let index_product_variant_order_detail = product_variants.indexOf(await products[x].product_name+' '+await products[x].product_variant);
         // Assert product variant name
-        await expect(this.page.locator(this.my_order_detail_page_product_variant_name).nth(index_product_variant_order_detail)).toHaveText(await products[x].product_name+' '+await products[x].product_variant);
+        if (await products[x].product_name == await products[x].product_variant) {
+            await expect(this.page.locator(this.my_order_detail_page_product_variant_name).nth(index_product_variant_order_detail)).toHaveText(await products[x].product_name);
+        } else {
+            await expect(this.page.locator(this.my_order_detail_page_product_variant_name).nth(index_product_variant_order_detail)).toHaveText(await products[x].product_name+' '+await products[x].product_variant);
+        }
+        
     }
 }
 
-async validatePaidPriceOnOrderDetail(shipping_fee, ...products) {
+async validatePaidPriceAndTotalIncomeOnOrderDetail(shipping_fee, catalog_data, ...products) {
     let product_variants = await this.getCatalogsProductVariantNameInOrderDetail();
     let total_product_prices = 0
     let get_total_product_prices = [];
@@ -2347,52 +2351,34 @@ async validatePaidPriceOnOrderDetail(shipping_fee, ...products) {
 
     // Validate paid price
     const shippingFee = await this.page.locator(this.my_order_detail_page_delivery_fee).isVisible();
-        if (shippingFee) {
-            for (var z = 0; z < get_total_product_prices.length; z++){
+    const discountValue = await this.page.locator(this.my_order_detail_page_discount_value).isVisible();
+
+    for (var z = 0; z < get_total_product_prices.length; z++){
                 var paid_price_int = total_product_prices += parseInt(get_total_product_prices[z]);
-            }
+        }
+
+        if (shippingFee && discountValue) {
+            var discount_value_int = await catalog_data.total_discount.replace(/\D/g, "");
+            var paid_price_int = paid_price_int + parseInt(shipping_fee) - parseInt(discount_value_int);
+            var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+        else if (shippingFee) {
             var paid_price_int = paid_price_int + parseInt(shipping_fee);
             var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
-        else {
-            for (var z = 0; z < get_total_product_prices.length; z++){
-                var paid_price_int = total_product_prices += parseInt(get_total_product_prices[z]);
-            }
+        else if (discountValue) {
+            var discount_value_int = await catalog_data.total_discount.replace(/\D/g, "");
+            var paid_price_int = paid_price_int - parseInt(discount_value_int);
             var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
-    await expect(this.page.locator(this.my_order_detail_page_total_paid_price)).toHaveText('Rp '+paid_price_str);
-}
-
-async validateTotalIncomeOnOrderDetail(shipping_fee, ...products) {
-    let product_variants = await this.getCatalogsProductVariantNameInOrderDetail();
-    let total_paid_prices = 0
-    let get_total_product_prices1 = [];
-    // Validate total price of variant
-    for (let i = 0; i < products.length; i++)  {
-        let index_product_variant_order_detail1 = product_variants.indexOf(await products[i].product_name+' '+await products[i].product_variant);
-        products[i].price = parseInt(products[i].product_price.replace(/\D/g, "")) * parseInt(products[i].quantity);
-        get_total_product_prices1.push(products[i].price);
-        products[i].price = products[i].price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-        await expect(this.page.locator(this.my_order_detail_page_product_variant_price).nth(index_product_variant_order_detail1)).toHaveText('Rp '+products[i].price);
-    }
-
-    // Validate total income
-    const shippingFee = await this.page.locator(this.my_order_detail_page_delivery_fee).isVisible();
-        if (shippingFee) {
-            for (var z = 0; z < get_total_product_prices1.length; z++){
-                var total_product_price_int = total_paid_prices += parseInt(get_total_product_prices1[z]);
-            }
-            var total_product_price_int = total_product_price_int + parseInt(shipping_fee);
-            var total_product_pricess_str = total_product_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-        }
         else {
-            for (var z = 0; z < get_total_product_prices1.length; z++){
-                var total_product_price_int = total_paid_prices += parseInt(get_total_product_prices1[z]);
-            }
-            var total_product_pricess_str = total_product_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            console.log('masuk tanpa shipping fee dan discount')
+            var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
-
-    await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+total_product_pricess_str);
+    // Validate paid price
+    await expect(this.page.locator(this.my_order_detail_page_total_paid_price)).toHaveText('Rp '+paid_price_str);
+    // Validate total income
+    await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+paid_price_str);
 }
 
 async clickDetailOrder() {

@@ -120,6 +120,8 @@ test('Create catalog product no variant without discount ( tags: @melaka-regress
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
     // Delete catalog
@@ -154,6 +156,8 @@ test('Create catalog product with variant without discount ( tags: @melaka-regre
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -493,13 +497,14 @@ test('Validate all discount field validation ( tags: @melaka-regression-mcp-seri
     await melakaCatalogPromotionCreatePage.validateAllDiscountFieldValidation();
 });
 
-test('Create catalog product no variant with single discount by percentage ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+test('[Defect SAAS-7059] Create catalog product no variant with single discount by percentage ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
     const product_1 = {product_name:'Kompor', product_variant:'Kompor', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'Hp Xiaomi', product_variant:'Hp Xiaomi', product_sku:'', product_price:'', quantity:'2'};
-    const discount_by_percentage_1 = {percentage:'10', max_discount_value:'10000', minimum_purchase:'100'}
+    const discount_method = 'Percentage'
+    const discount_by_percentage_1 = {percentage:'10', max_discount_value:'10000000000', minimum_purchase:'100'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -520,8 +525,27 @@ test('Create catalog product no variant with single discount by percentage ( tag
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    // Validate catalog with discount detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithDiscount(discount_method, discount_by_percentage_1);
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate discount popup on catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_percentage_1)
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
@@ -532,6 +556,7 @@ test('Create catalog product no variant with single discount by fixed amount ( t
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
     const product_1 = {product_name:'Kompor', product_variant:'Kompor', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'Hp Xiaomi', product_variant:'Hp Xiaomi', product_sku:'', product_price:'', quantity:'2'};
+    const discount_method = 'Fixed Amount'
     const discount_by_fixed_amount_1 = {nominal:'1000', minimum_purchase:'10'}
 
     // Go to login page
@@ -553,8 +578,27 @@ test('Create catalog product no variant with single discount by fixed amount ( t
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    // Validate catalog with discount detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithDiscount(discount_method, discount_by_fixed_amount_1);
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate discount popup on catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_fixed_amount_1)
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
@@ -565,6 +609,7 @@ test('Create catalog product no variant with multiple discount by percentage ( t
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
     const product_1 = {product_name:'Kompor', product_variant:'Kompor', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'Hp Xiaomi', product_variant:'Hp Xiaomi', product_sku:'', product_price:'', quantity:'2'};
+    const discount_method = 'Percentage'
     const discount_by_percentage_1 = {percentage:'10', max_discount_value:'10000', minimum_purchase:'100'}
     const discount_by_percentage_2 = {percentage:'20', max_discount_value:'20000', minimum_purchase:'200'}
     const discount_by_percentage_3 = {percentage:'30', max_discount_value:'30000', minimum_purchase:'300'}
@@ -580,7 +625,7 @@ test('Create catalog product no variant with multiple discount by percentage ( t
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
-    await melakaCatalogPromotionCreatePage.setDiscountByPercentage(discount_by_percentage_1, discount_by_percentage_2, discount_by_percentage_3)
+    await melakaCatalogPromotionCreatePage.setDiscountByPercentage(discount_by_percentage_1, discount_by_percentage_2, discount_by_percentage_3);
     await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
@@ -588,8 +633,27 @@ test('Create catalog product no variant with multiple discount by percentage ( t
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    // Validate catalog with discount detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithDiscount(discount_method, discount_by_percentage_1, discount_by_percentage_2, discount_by_percentage_3);
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate discount popup on catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_percentage_1, discount_by_percentage_2, discount_by_percentage_3)
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
@@ -600,6 +664,7 @@ test('Create catalog product no variant with multiple discount by fixed amount (
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
     const product_1 = {product_name:'Kompor', product_variant:'Kompor', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'Hp Xiaomi', product_variant:'Hp Xiaomi', product_sku:'', product_price:'', quantity:'2'};
+    const discount_method = 'Fixed Amount'
     const discount_by_fixed_amount_1 = {nominal:'1000', minimum_purchase:'10'}
     const discount_by_fixed_amount_2 = {nominal:'2000', minimum_purchase:'20'}
     const discount_by_fixed_amount_3 = {nominal:'3000', minimum_purchase:'30'}
@@ -615,7 +680,7 @@ test('Create catalog product no variant with multiple discount by fixed amount (
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
-    await melakaCatalogPromotionCreatePage.setDiscountByFixedAmount(discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3)
+    await melakaCatalogPromotionCreatePage.setDiscountByFixedAmount(discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3);
     await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
@@ -623,8 +688,27 @@ test('Create catalog product no variant with multiple discount by fixed amount (
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    // Validate catalog with discount detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithDiscount(discount_method, discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3);
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate discount popup on catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
@@ -633,11 +717,11 @@ test('Create catalog product with variant with single discount by percentage ( t
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const discount_method = 'Percentage'
     const discount_by_percentage_1 = {percentage:'10', max_discount_value:'10000', minimum_purchase:'100'}
 
     // Go to login page
@@ -659,8 +743,27 @@ test('Create catalog product with variant with single discount by percentage ( t
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    // Validate catalog with discount detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithDiscount(discount_method, discount_by_percentage_1);
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate discount popup on catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_percentage_1);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
@@ -669,11 +772,11 @@ test('Create catalog product with variant with single discount by fixed amount (
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const discount_method = 'Fixed Amount'
     const discount_by_fixed_amount_1 = {nominal:'1000', minimum_purchase:'10'}
 
     // Go to login page
@@ -695,8 +798,27 @@ test('Create catalog product with variant with single discount by fixed amount (
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    // Validate catalog with discount detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithDiscount(discount_method, discount_by_fixed_amount_1);
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate discount popup on catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_fixed_amount_1);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
@@ -709,6 +831,7 @@ test('Create catalog product with variant with multiple discount by percentage (
     const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const discount_method = 'Percentage'
     const discount_by_percentage_1 = {percentage:'10', max_discount_value:'10000', minimum_purchase:'100'}
     const discount_by_percentage_2 = {percentage:'20', max_discount_value:'20000', minimum_purchase:'200'}
     const discount_by_percentage_3 = {percentage:'30', max_discount_value:'30000', minimum_purchase:'300'}
@@ -732,8 +855,27 @@ test('Create catalog product with variant with multiple discount by percentage (
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    // Validate catalog with discount detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithDiscount(discount_method, discount_by_percentage_1, discount_by_percentage_2, discount_by_percentage_3);
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate discount popup on catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_percentage_1, discount_by_percentage_2, discount_by_percentage_3);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
@@ -746,6 +888,7 @@ test('Create catalog product with variant with multiple discount by fixed amount
     const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const discount_method = 'Fixed Amount'
     const discount_by_fixed_amount_1 = {nominal:'1000', minimum_purchase:'10'}
     const discount_by_fixed_amount_2 = {nominal:'2000', minimum_purchase:'20'}
     const discount_by_fixed_amount_3 = {nominal:'3000', minimum_purchase:'30'}
@@ -769,8 +912,101 @@ test('Create catalog product with variant with multiple discount by fixed amount
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    // Validate catalog with discount detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithDiscount(discount_method, discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3);
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate discount popup on catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Validate user can not open catalog buyer when catalog is inactive and deleted ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' ,url:''}
+    const store_name = 'Account B'
+    const product = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Copy catalog link via api
+    apiContext2 = await request.newContext();
+    login2 = new SaasAPIBase(apiContext2);
+    catalog = new CatalogAPI(apiContext2);
+    const cookies = await login2.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate default catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Turn off the toggle catalog
+    await melakaCatalogPromotionPage.settingToggleCatalog('Off', catalog_data);
+    // Assert copy link button after status catalog is inactive
+    await melakaCatalogPromotionPage.assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive('Inactive');
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Assert catalog page is 404 when the catalog status is inactive
+    await melakaCatalogPromotionBuyerPage.validateCatalogPageNotFound();
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Turn off the toggle catalog
+    await melakaCatalogPromotionPage.settingToggleCatalog('On', catalog_data);
+    // Assert copy link button after status catalog is inactive
+    await melakaCatalogPromotionPage.assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive('Active');
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate default catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Assert catalog page is 404 when the catalog status is inactive
+    await melakaCatalogPromotionBuyerPage.validateCatalogPageNotFound();
 });

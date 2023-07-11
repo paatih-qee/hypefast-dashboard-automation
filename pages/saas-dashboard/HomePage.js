@@ -1065,6 +1065,16 @@ async hitDirectMyOrderUrl() {
     await this.page.goto(orderUrl);
 }
 
+async hitCatalogMelakaPageUrl() {
+    const melakaCatalogPageUrl = this.url + '/promotion/catalog';
+    await this.page.goto(melakaCatalogPageUrl);
+}
+
+async hitCreateCatalogMelakaPageUrl() {
+    const createMelakaCatalogPageUrl = this.url + '/promotion/catalog/create';
+    await this.page.goto(createMelakaCatalogPageUrl);
+}
+
 async #validateExpiredMarketplaceNotificationBar(marketplace) { // Using # as mark for private method
     await expect(this.page.locator(this.notification_expired_marketplace_icon)).toBeVisible({timeout:5000});
     await expect(this.page.locator(this.notification_expired_marketplace_content)).toHaveText('Harap periksa koneksi toko online dan lakukan koneksi ulang.');

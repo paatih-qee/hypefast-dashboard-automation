@@ -44,33 +44,8 @@ async getOrderId(OrderId) {
     OrderId.order_id = await this.page.textContent(this.promotion_melaka_catalog_buyer_payment_order_id_value);
 }
 
-async validateTotalPayment(get_total_payment_int, ...products) {
-    var total_product_prices_x_qty = 0
-    var product_prices_x_qty = [];
-
-    for (let i = 0; i < products.length; i++)  {
-        // Get product price
-        var product_price_str = products[i].product_price.replace('Rp', '');
-        var product_price_int = product_price_str.replace(/[^\w\s]/gi, '');
-        // Get product quantity
-        var product_total_int = products[i].quantity
-        // Get the total of product price after multiplying the quantity
-        product_prices_x_qty.push(parseInt(product_price_int * product_total_int));
-    }
-
-    // Get total order price
-    for(var z = 0; z < product_prices_x_qty.length; z++){
-        total_product_prices_x_qty += parseInt(product_prices_x_qty[z]);
-    }
-
-    var get_total_payment_str = await this.page.textContent(this.promotion_melaka_catalog_buyer_payment_total_payment_value);
-    var get_total_payment_str = get_total_payment_str.replace('Rp', '')
-    // Convert subtotal product price from string to integer
-    var get_total_payment_int = get_total_payment_str.replace(/[^\w\s]/gi, '');
-    // Compare the subtotal of product price after multiplying the quantity and price per product
-    if (total_product_prices_x_qty != get_total_payment_int) {
-        throw "Total payment on checkout page ("+total_product_prices_x_qty+") not match with total payment ("+get_total_payment_int+") on buyer catalog payment page";
-    }
+async validateTotalPayment(catalog_data) {
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_payment_total_payment_value)).toHaveText(await catalog_data.total_payment);
 }
 
 async clickContactSellerWhatsappLink(){
