@@ -1325,6 +1325,29 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-smoke-test-inapp-multi-worker
+      name: 'Basic Stock Multi Worker - Smoke Test - E2E Test Melaka Basic Stock Inventory'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @inapp-smoke-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-promotion-whatsapp
       name: 'E2E Test Melaka Dashboard - Promotion Whatsapp'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -1537,6 +1560,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
+        - step: *e2e-test-saas-smoke-test-inapp-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1626,6 +1650,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
+        - step: *e2e-test-saas-smoke-test-inapp-multi-worker
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:

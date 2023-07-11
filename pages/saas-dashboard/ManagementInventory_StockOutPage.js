@@ -575,21 +575,38 @@ async stockOutToLow(product){
     await this.stockOutCategorySelectBarangRusak();
     await this.singleUpdateToLowStockOut(product);
     await this.saveStockOut(); 
+    await this.page.waitForTimeout(3000);
 }
 
 async singleUpdateToLowStockOut(product){    
     await this.page.click(this.add_sku_master);
     await this.page.waitForTimeout(1000);
     await this.page.fill(this.popup_add_product_keyword_search,await product.product_name);
-    await this.page.waitForTimeout(1000);
+    await this.page.keyboard.press('Enter');
+        try {
+            await expect(this.page.locator(this.popup_add_product_product_name).nth(1)).not.toBeVisible({timeout:10000});
+            await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product.product_name);
+            console.log("one time search");
+        } catch (error) {
+            await this.page.fill(this.popup_add_product_keyword_search,await product.product_name);
+            await this.page.keyboard.press('Enter');
+            console.log("re-search");
+        }
+    await expect(this.page.locator(this.popup_add_product_product_name).nth(1)).not.toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product.product_name);    
     await this.page.click(this.popup_add_product_select_all);
-    await expect(this.page.locator(this.popup_add_product_product_name)).toHaveText(await product[x].product_name);    
-    await this.page.fill(this.popup_add_product_keyword_search,'');
+    await this.page.waitForTimeout(2000);
     // click pilih SKU
+    product.product_sku = await product.product_sku.replace("SKU: ",'');
     await this.page.click(this.popup_add_product_add_sku);
     await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product.product_name);
     await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product.product_sku);
-    await this.page.fill(this.product_list_total_stock_out, await product.using_stock);
+    const stok = await product.using_stock
+    await this.page.click(this.product_list_total_stock_out);
+    await this.page.fill(this.product_list_total_stock_out, stok);
+    await expect(this.page.locator(this.product_list_total_stock_out)).toHaveValue(await product.using_stock);
+    console.log('stok ='+stok)
+    await this.page.waitForTimeout(2000);
 }
 
 }

@@ -358,7 +358,7 @@ async validateHeaderAsLogin(){
     if (mobileview) {
         await this.page.locator(this.hamburger_menu).isVisible();
     } else {
-        await expect(this.page.locator(this.home_txt_link).nth(0)).toBeVisible();
+        await expect(this.page.locator(this.melaka_logo).nth(0)).toBeVisible();
         await expect(this.page.locator(this.edukasi_drop_list).nth(0)).toBeVisible();
         await expect(this.page.locator(this.masuk_btn).nth(0)).not.toBeVisible();
         await expect(this.page.locator(this.daftar_sekarang_btn).nth(0)).not.toBeVisible();

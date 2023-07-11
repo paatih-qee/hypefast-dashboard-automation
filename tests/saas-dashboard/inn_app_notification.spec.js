@@ -2,6 +2,8 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -18,35 +20,38 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockInPage = saasDashboard.getManagementInventoryStockInPage();
     managementInventoryStockOutPage = saasDashboard.getManagementInventoryStockOutPage();
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
-    managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
+    detailEventPage = saasDashboard.getDetailEventPage();
     env = process.env.ENV;
 });
 
-test('Verified User validate no unread notification( tags: inapp-parallel)', async ({page})=>
+test('Verified User validate no unread notification( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-parallel )', async ({page})=>
 {   
+    const email = process.env[env+'_EMTPY_NOTIF_USERNAME'];
+    const password = process.env[env+'_EMPTY_NOTIF_PASSWORD'];
+
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login with account no notif
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     // validate no notification
     await homePage.validateNoUnreadBellNotif();
     // click bell validate no notif
     await homePage.clickBellNoNotification();
 });
 
-test('Verified User validate counter unread notification is increased when there are new notification( tags: inapp-parallel)', async ({page})=>
+test('Verified User validate counter unread notification is increased when there are new notification( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-parallel )', async ({page})=>
 {   
+    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
+    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
     const unread = {initial:'', curr_unread:''}
     const product = {product_name:'', product_sku:'', initial_stock:'', using_stock:''}
     // low stock notif
-    const notification = {title:'', body:''}
+    const notification = {title:'Stok Menipis', body:'Segera tambahkan Stok Masuk untuk menghindari stok habis!'}
 
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using account with notification more than 1 but less than 99
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     // validate first notif before login
     await homePage.validateIniatalTotalUnreadBellNotif(unread);
     // access to product page and validate current stock
@@ -56,21 +61,21 @@ test('Verified User validate counter unread notification is increased when there
     await managementInventoryProductListPage.accessNewStockMovementStockOut();
     // access stock out using current stock -1
     await managementInventoryStockOutPage.stockOutToLow(product);
+    await managementInventoryStockMovementPage.stockMovementPageStaticText();
     // validate new notif +1
+    await homePage.goToProductListSubmenu();
     await homePage.validateTotalUnreadBellAfterNewNotif(unread)
     // click bell notif
     await homePage.clickBellNotification();
     // validate low stock notification
     await homePage.validateContentNotification(notification);
     await homePage.clickFirstNotification();
-    // access to stock in 
-    await homePage.goToProductListSubmenu();
-    await managementInventoryProductListPage.accessNewStockMovementStockIn();
     // input stock in using using stock
+    await managementInventoryStockMovementPage.stockMovementClickStockIn();
     await managementInventoryStockInPage.stockInToLow(product);
 });
 
-test('Verified User validate notification for low stock and redirection to stock movemement page( tags: inapp-parallel)', async ({page})=>
+test('Verified User validate notification for low stock and redirection to stock movemement page( tags:@inapp-parallel)', async ({page})=>
 {   
     const unread = {initial:'', curr_unread:''}
     const product = {product_name:'', product_sku:'', initial_stock:'', using_stock:''}
@@ -78,8 +83,7 @@ test('Verified User validate notification for low stock and redirection to stock
     const notification = {title:'', body:''}
 
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using user with 0 unread notif
     await loginPage.loginWithPromotionAccount();
     // validate no notification
@@ -106,18 +110,19 @@ test('Verified User validate notification for low stock and redirection to stock
     await homePage.validateNoUnreadBellNotif();
 });
 
-test('Verified User validate max notification counter on bell is 99( tags: inapp-parallel)', async ({page})=>
+test('Verified User validate max notification counter on bell is 99( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-parallel)', async ({page})=>
 {   
+    const email = process.env[env+'_MAX_NOTIF_USERNAME'];
+    const password = process.env[env+'_MAX_NOTIF_PASSWORD'];
     const unread = {initial:'', curr_unread:''}
     const product = {product_name:'', product_sku:'', initial_stock:'', using_stock:''}
     // low stock notif
-    const notification = {title:'', body:''}
+    const notification = {title:'Stok Menipis', body:'Segera tambahkan Stok Masuk untuk menghindari stok habis!'}
 
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
-    // login using user with max unread notif (more than 99 notif)
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.goToLoginPage();
+    // login using account with notification more than 1 but less than 99
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     // validate no notification
     await homePage.validateMaxUnreadBellNotif();
     // access to product page and validate current stock
@@ -127,17 +132,39 @@ test('Verified User validate max notification counter on bell is 99( tags: inapp
     await managementInventoryProductListPage.accessNewStockMovementStockOut();
     // access stock out using current stock -1
     await managementInventoryStockOutPage.stockOutToLow(product);
+    await managementInventoryStockMovementPage.stockMovementPageStaticText();
     // validate new notif not change
     await homePage.validateMaxUnreadBellAfterNewNotif();
     await homePage.clickBellNotification();
     // validate low stock notification
     await homePage.validateContentNotification(notification);
     await homePage.clickFirstNotification();
-    // access to stock in 
-    await homePage.goToProductListSubmenu();
-    await managementInventoryProductListPage.accessNewStockMovementStockIn();
+    await managementInventoryStockMovementPage.stockMovementPageStaticText();
     // input stock in using using stock
+    await managementInventoryStockMovementPage.stockMovementClickStockIn();
     await managementInventoryStockInPage.stockInToLow(product);
     // validate no notification
     await homePage.validateMaxUnreadBellNotif();
+});
+
+test('Verified User validate notification for webinar( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-parallel )', async ({page})=>
+{   
+    const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
+    const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+    const unread = {initial:'', curr_unread:''}
+    const product = {product_name:'', product_sku:'', initial_stock:'', using_stock:''}
+    // low stock notif
+    const notification = {title:'Webinar Baru', body:'Segera daftar untuk ikutan Webinar Baru di Melaka!'}
+
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using account with notification more than 1 but less than 99
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // validate no notification
+    await homePage.clickBellNotification();
+    // validate content webinar
+    await homePage.validateContentNotification(notification);
+    await homePage.clickFirstNotification();
+    // validate redirect to webinar page as login user
+    await landingPage.validateHeaderAsLogin();
 });

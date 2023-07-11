@@ -372,9 +372,9 @@ async productMMVariantClickStockMapping(product1){
 }
 
 async getProductStock(product){
-    product.product_name = await this.page.textContent(this.product_list_product_name+">> nth=1");
-    product.product_sku = await this.page.textContent(this.product_list_product_sku+">> nth=1");
-    product.initial_stock = await this.page.textContent(this.product_list_available_stock+">> nth=1");
+    product.product_name = await this.page.textContent(this.product_list_product_name+">> nth=0");
+    product.product_sku = await this.page.textContent(this.product_list_product_sku+">> nth=0");
+    product.initial_stock = await this.page.textContent(this.product_list_available_stock+">> nth=0");
     const to_low_stock = parseInt(await product.initial_stock) -1;
     product.using_stock = to_low_stock.toString();
 }

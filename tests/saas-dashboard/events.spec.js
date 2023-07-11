@@ -31,7 +31,7 @@ test.beforeEach(async({page}, testInfo)=>
     loginPopupPage = saasDashboard.getLoginPopupPage();
 });
 
-test('Delete all existing events ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async({page})=>
+test('Delete all existing events ( tags:@test-event-notif @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async({page})=>
 {
     await api.deactiveAllEvents(auth);
 });
@@ -62,7 +62,7 @@ test('View no event in list as an Unverified User ( tags: @melaka-events @melaka
     await eventListPage.validateNoOngoingEventsList(newPage);
 });
 
-test('Create scheduled events ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async({page})=>
+test('Create scheduled events ( tags:@test-event-notif @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async({page})=>
 {
     // prepare data for next scenarios
     const random_title = await randomizer.RandomName();

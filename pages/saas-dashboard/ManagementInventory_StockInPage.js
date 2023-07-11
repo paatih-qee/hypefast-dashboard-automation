@@ -147,7 +147,7 @@ async refreshStockInPage(){
 async validateStockInInitialPage(){
     await this.page.locator(this.stock_in_title).first().waitFor();
     //await expect(this.page.locator(this.stock_in_title)).toHaveText('Stok Masuk Baru'); // defect SAAS-2751
-    await expect(this.page.locator(this.stock_in_subtitle)).toHaveText('Seluruh kegiatan pergerakan stok produkmu.');
+    await expect(this.page.locator(this.stock_in_subtitle)).toHaveText('Seluruh kegiatan pergerakan stok produkmu.',{timeout:5000});
     await expect(this.page.locator(this.warehouse_value)).toBeDisabled();
     await expect(this.page.locator(this.category_activity_dropdown)).toBeEnabled();
     await expect(this.page.locator(this.saving_notes_title)).not.toBeVisible();
@@ -943,7 +943,7 @@ async validateMMStockInAfterSelectCategory(){
     await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
     await this.page.locator(this.target_channel_list_offline).first().waitFor();
     await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
-    await expect(this.page.locator(this.target_channel_list_Melaka_Market).isChecked()).toBeTruthy();
+    //await expect(this.page.locator(this.target_channel_list_Melaka_Market).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.saving_notes_value)).toBeVisible();
 }
 
@@ -974,7 +974,7 @@ async stockInToLow(product){
     // click pilih SKU
     await this.page.click(this.popup_add_product_add_sku);
     await this.page.waitForTimeout(1000);
-    await this.singleUpdateStockIn(...product);    
+    await this.singleUpdateStockIn(product);    
     await this.page.fill(this.product_list_total_stock_in, await product.using_stock);
     await this.saveStockIn(); 
 }

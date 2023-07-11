@@ -186,15 +186,15 @@ constructor(page) {
     this.breadcrumb_manajemen_inventori_link = '//*[@data-testid="breadcrumbs" and text()="Manajemen Inventori"]';
     this.breadcrumb_daftar_produk_link = '//*[@data-testid="breadcrumbs" and text()="Daftar Produk"]';
     // inn app notification
-    this.bell_notification_icon = '[data-testid="innapp-notification__icon__bell"]';
-    this.bell_unread_counter = '[data-testid="innapp-notification__icon__bell-unread"]';
-    this.notification_list_header = '[data-testid="innapp-notification-list__text__header"]';
-    this.notification_list_unread_togle = '[data-testid="innapp-notification-list__togle__unread"]';
-    this.notification_list_message = '[data-testid="innapp-notification-list__text__message"]';
-    this.notification_message_title = '[data-testid="innapp-notification-list__text__message-title"]';
-    this.notification_message_body = '[data-testid="innapp-notification-list__text__message-body"]';
-    this.notification_message_time = '[data-testid="innapp-notification-list__text__message-time"]';
-    this.notification_list_empty = '[data-testid="innapp-notification-list__text__empty-notification"]';
+    this.bell_notification_icon = '[data-testid="inapp-notification__icon__bell"]';
+    this.bell_unread_counter = '[data-testid="inapp-notification__icon__bell-unread"]';
+    this.notification_list_header = '[data-testid="inapp-notification-list__text__header"]:visible';
+    this.notification_list_unread_togle = '[data-testid="inapp-notification-list__togle__unread"]';
+    this.notification_list_message = '[data-testid="inapp-notification-list__text__message"]';
+    this.notification_message_title = '[data-testid="inapp-notification-list__text__message-title"]';
+    this.notification_message_body = '[data-testid="inapp-notification-list__text__message-body"]';
+    this.notification_message_time = '[data-testid="inapp-notification-list__text__message-time"]';
+    this.notification_list_empty = '[data-testid="inapp-notification-list__text__empty-notification"]';
     // push notification
     this.one_signal_cancel = '[id="onesignal-slidedown-cancel-button"]';
     // financing banner
@@ -1324,7 +1324,16 @@ async validateMaxUnreadBellNotif(){
     await expect(this.page.locator(this.bell_notification_icon)).toBeVisible();
     await expect(this.page.locator(this.bell_unread_counter)).toBeVisible();
     // if user have max unread notif it will show 99
-    await expect(this.page.locator(this.bell_unread_counter)).toHaveText('99');
+    await expect(this.page.locator(this.bell_unread_counter)).toHaveText('99+');
+}
+
+async validateMaxUnreadBellAfterNewNotif(){
+    await expect(this.page.locator(this.bell_notification_icon)).toBeVisible();
+    await expect(this.page.locator(this.bell_unread_counter)).toBeVisible();
+    await this.page.reload();
+    await this.page.waitForTimeout(2000);
+    // if user have max unread notif it will show 99
+    await expect(this.page.locator(this.bell_unread_counter)).toHaveText('99+');
 }
 
 async validateIniatalTotalUnreadBellNotif(unread){
@@ -1339,6 +1348,8 @@ async validateTotalUnreadBellAfterNewNotif(unread){
     await expect(this.page.locator(this.bell_unread_counter)).toBeVisible();
     // get total unread after new notif
     const curr_unread = parseInt(await unread.initial_value) + 1;
+    await this.page.reload();
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.bell_unread_counter)).toHaveText(curr_unread.toString());
 }
 
@@ -1361,18 +1372,18 @@ async clickBellNotification(){
     await this.page.click(this.bell_notification_icon);
     await this.page.locator(this.notification_list_header).first().waitFor();
     await expect(this.page.locator(this.notification_list_header)).toHaveText('Notifikasi');
-    await expect(this.page.locator(this.notification_list_message)).toBeVisible();
+    await expect(this.page.locator(this.notification_list_message).nth(0)).toBeVisible();
 }
 
 async validateContentNotification(notification){
-    await expect(this.page.locator(this.notification_message_title)).toHaveText(await notification.title);
-    await expect(this.page.locator(this.notification_message_body)).toHaveText(await notification.body);
+    await expect(this.page.locator(this.notification_message_title).nth(0)).toHaveText(await notification.title);
+    await expect(this.page.locator(this.notification_message_body).nth(0)).toHaveText(await notification.body);
 }
 
 async clickFirstNotification(){
     await this.page.click(this.notification_list_message);
     // validate notification list is closed
-    await expect(this.page.locator(this.notification_list_message)).not.toBeVisible();
+    await expect(this.page.locator(this.notification_list_message).nth(0)).not.toBeVisible({timeout:10000});
 }
 
 async checkNotificationReminder() {
