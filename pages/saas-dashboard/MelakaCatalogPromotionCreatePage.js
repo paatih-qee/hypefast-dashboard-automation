@@ -385,29 +385,24 @@ async validateAllDiscountFieldValidation() {
     for (var z = 0; z < 2; z++){
         await this.page.click(this.promotion_melaka_delete_discount_scheme_button);
     }
-    // await expect(this.page.locator(this.promotion_melaka_delete_discount_scheme_button)).not.toBeVisible(); // https://hypefast-it.atlassian.net/browse/SAAS-6919
-}
-
-async addDiscountScheme(...discount_percentage) {
-    // Add discount scheme
-    for (var x = 0; x < discount_percentage.length - 1; x++){
-        await this.page.click(this.promotion_melaka_add_discount_scheme_button);
-    }
+    await expect(this.page.locator(this.promotion_melaka_delete_discount_scheme_button)).not.toBeVisible();
 }
 
 async setDiscountByPercentage(...discount_percentage) {
     // Click setting discount toggle
     await this.clickSetDiscountToggle();
-    // Add discount scheme
-    await this.addDiscountScheme(...discount_percentage)
-    // Input all mandatory data on percentage discount method field
-    for (let y = 0; y < discount_percentage.length; y++)  {
-        // Input percentage value
-        await this.page.fill(this.promotion_melaka_percentage_field+`>> nth=${y}`, await discount_percentage[y].percentage);
-        // Input maximum discount amount value
-        await this.page.fill(this.promotion_melaka_maximum_discount_amount_field+`>> nth=${y}`, await discount_percentage[y].max_discount_value);
-        // Input minimum purchase value
-        await this.page.fill(this.promotion_melaka_minimum_purchase_field+`>> nth=${y}`, await discount_percentage[y].minimum_purchase);
+        // Input all mandatory data on percentage discount method field
+        for (let y = 0; y < discount_percentage.length; y++)  {
+            if (y > 0) {
+                // Add discount scheme
+                await this.page.click(this.promotion_melaka_add_discount_scheme_button);
+            }
+            // Input percentage value
+            await this.page.fill(this.promotion_melaka_percentage_field+`>> nth=${y}`, await discount_percentage[y].percentage);
+            // Input maximum discount amount value
+            await this.page.fill(this.promotion_melaka_maximum_discount_amount_field+`>> nth=${y}`, await discount_percentage[y].max_discount_value);
+            // Input minimum purchase value
+            await this.page.fill(this.promotion_melaka_minimum_purchase_field+`>> nth=${y}`, await discount_percentage[y].minimum_purchase);
     }
 }
 
@@ -416,10 +411,12 @@ async setDiscountByFixedAmount(...discount_fixed_amount) {
     await this.clickSetDiscountToggle();
     // Click fixed amount discount method
     await this.page.click(this.promotion_melaka_discount_method_fixed_amount_radio_button);
-    // Add discount scheme
-    await this.addDiscountScheme(...discount_fixed_amount)
     // Input all mandatory data on fixed amount discount method field
     for (let y = 0; y < discount_fixed_amount.length; y++)  {
+        if (y > 0) {
+            // Add discount scheme
+            await this.page.click(this.promotion_melaka_add_discount_scheme_button);
+        }
         // Input fixed amount value
         await this.page.fill(this.promotion_melaka_fixed_amount_field+`>> nth=${y}`, await discount_fixed_amount[y].nominal);
         // Input minimum purchase value
