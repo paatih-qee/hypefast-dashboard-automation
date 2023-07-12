@@ -145,6 +145,7 @@ constructor(page) {
     this.popup_dropoff_url_tiki_dropdown = '[data-testid="my-order-popup__dropdown__tiki-url-tracking"]';
     this.popup_dropoff_url_pandu_logistik_dropdown = '[data-testid="my-order-popup__dropdown__pandu logistik-url-tracking"]';
     this.popup_dropoff_url_ged_dropdown = '[data-testid="my-order-popup__dropdown__ged-url-tracking"]';
+    this.popup_action_cancel = '[data-testid="__bulk-action__cancel"]';
     this.popup_action_dropoff = '[data-testid="__bulk-action__drop-off"]';
     this.popup_action_pickup = '[data-testid="__bulk-action__pickup"]';
     this.popup_action_dropoff_order_no = '[data-testid="my-order__text__order-no__value"]';
@@ -217,7 +218,7 @@ constructor(page) {
     this.my_order_sku= '[data-testid="my-order__text__sku"]';
     this.my_order_pickup_date_dropdown= '[data-testid="my-order__dropdown__pickup-date"]';
     this.my_order_pickup_available_date= '[data-testid="my-order__text__pickup-available-date"]';
-    this.my_order_pickup_date_dropdown= '[data-testid="my-order__dropdown__pickup-time"]';
+    this.my_order_pickup_time_dropdown= '[data-testid="my-order__dropdown__pickup-time"]';
     this.my_order_pickup_available_date= '[data-testid="my-order__text__pickup-available-time"]';
     this.my_order_tokopedia_pickup_notification= '[data-testid="my-order__notification__tokopedia-pickup"]';
     this.my_order_confirmation_button= '[data-testid="my-order__button__confirmation"]';
@@ -2569,21 +2570,21 @@ async validateAturPengirimanPickupAddress() {
 }
 
 async selectAturPengirimanPickupDate(option) {
-    await this.page.click(this.popup_pickup_date_dynamic + {option});
+    await this.page.click(this.popup_pickup_date_dynamic + '['+option+']');
 }
 
 async selectAturPengirimanPickupTime(option) {
-    await this.page.click(this.popup_pickup_time_dynamic + {option});
+    await this.page.click(this.popup_pickup_time_dynamic + '['+option+']');
 }
 
 async selectCheckboxOrderCard(option) {
     while (option > 0) {
-        await this.page.click(this.order_list_checkbox_dynamic + {option});
+        await this.page.click(this.order_list_checkbox_dynamic + '['+option+']');
     }
     option--;
 }
 
-async validatePopupAturPengirmanDropoffValue(order_no, store_name, product_name, variant, sku, action) {
+async validatePopupAturPengirimanDropoffSingleOrder(order_no, store_name, product_name, variant, sku, action) {
     await expect(this.page.locator(this.popup_action_dropoff_order_no)).toHaveText(order_no, {timeout:5000});
     await expect(this.page.locator(this.popup_action_dropoff_nama_toko)).toHaveText(store_name);
     await expect(this.page.locator(this.popup_action_dropoff_nama_produk)).toHaveText(product_name);
@@ -2592,12 +2593,116 @@ async validatePopupAturPengirmanDropoffValue(order_no, store_name, product_name,
     await expect(this.page.locator(this.popup_action_dropoff_action)).toHaveText(action);
 }
 
+async validatePopupAturPengirimanDropoffDoubleOrder(order_no1, order_no2, store_name1, store_name2, product_name1, product_name2, variant1, variant2, sku1, sku2, action1, action2) {
+    await expect(this.page.locator(this.popup_action_dropoff_order_no.nth(1))).toHaveText(order_no1, {timeout:5000});
+    await expect(this.page.locator(this.popup_action_dropoff_order_no.nth(2))).toHaveText(order_no2, {timeout:5000});
+    await expect(this.page.locator(this.popup_action_dropoff_nama_toko.nth(1))).toHaveText(store_name1);
+    await expect(this.page.locator(this.popup_action_dropoff_nama_toko.nth(2))).toHaveText(store_name2);
+    await expect(this.page.locator(this.popup_action_dropoff_nama_produk.nth(1))).toHaveText(product_name1);
+    await expect(this.page.locator(this.popup_action_dropoff_nama_produk.nth(2))).toHaveText(product_name2);
+    await expect(this.page.locator(this.popup_action_dropoff_varian.nth(1))).toHaveText(variant1);
+    await expect(this.page.locator(this.popup_action_dropoff_varian.nth(2))).toHaveText(variant2);
+    await expect(this.page.locator(this.popup_action_dropoff_varian_sku.nth(1))).toHaveText(sku1);
+    await expect(this.page.locator(this.popup_action_dropoff_varian_sku.nth(2))).toHaveText(sku2);
+    await expect(this.page.locator(this.popup_action_dropoff_action.nth(1))).toHaveText(action1);
+    await expect(this.page.locator(this.popup_action_dropoff_action.nth(2))).toHaveText(action2);
+}
+
 async clickAturPengirimanDropoffButton(button) {
     if (button.toLowerCase() === 'konfirmasi') {
         await this.page.click(this.my_order_confirmation_button);
     } else {
         await this.page.click(this.my_order_back_button);
     }
+}
+
+async validatePickupConfirmBackEnabled() {
+    await expect(this.page.locator(this.my_order_confirmation_button)).toBeVisible();
+    await expect(this.page.locator(this.my_order_back_button)).toBeVisible();
+}
+
+async clickAturPengirimanPickupButton(button) {
+    if (button.toLowerCase() === 'konfirmasi') {
+        await this.page.click(this.my_order_confirmation_button);
+    } else {
+        await this.page.click(this.my_order_back_button);
+    }
+}
+
+async clickOrderSyncButton() {
+    await this.page.click(this.sync_order_button, {timeout:5000});
+}
+
+async selectBulkFloatingAction(action) {
+    switch (action.toLowerCase()) {
+        case 'cancel':
+            await this.page.click(this.popup_action_cancel);
+            break;
+        case 'dropoff':
+            await this.page.click(this.popup_action_dropoff);
+            break;
+        case 'pickup':
+            await this.page.click(this.popup_action_pickup);
+            break;
+    }
+}
+
+async validateBulkFloatingActionStatus(action, status) {
+    switch (action.toLowerCase()) {
+        case 'cancel':
+            await expect(this.page.locator(this.popup_action_cancel + ' span')).toHaveText(status);
+            break;
+        case 'dropoff':
+            await expect(this.page.locator(this.popup_action_dropoff + ' span')).toHaveText(status);
+            break;
+        case 'pickup':
+            await expect(this.page.locator(this.popup_action_pickup + ' span')).toHaveText(status);
+            break;
+    }
+}
+
+async validateBulkPickupSingleOrderPopup(courier, marketplace, order, product, variant, sku) {
+    await expect(this.page.locator(this.my_order_store_address_label)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.my_order_store_address_value));
+    await expect(this.page.locator(this.my_order_delivery_courier_name)).toHaveText(courier);
+    await expect(this.page.locator(this.my_order_marketplace_name)).toHaveText(marketplace);
+    await expect(this.page.locator(this.my_order_order_id_value)).toHaveText(order);
+    await expect(this.page.locator(this.my_order_product_value)).toHaveText(product);
+    await expect(this.page.locator(this.my_order_variant_value)).toHaveText(variant);
+    await expect(this.page.locator(this.my_order_sku)).toHaveText(sku);
+    await expect(this.page.locator(this.my_order_pickup_date_dropdown)).toBeVisible();
+    await expect(this.page.locator(this.my_order_pickup_date_dropdown)).toBeVisible();
+    await expect(this.page.locator(this.my_order_pickup_time_dropdown)).toBeVisible();
+    await expect(this.page.locator(this.my_order_pickup_time_dropdown)).toBeVisible();
+}
+
+async validateBulkPickupDoubleOrderPopup(courier1, courier2, marketplace1, marketplace2, order1, order2, product1, product2, variant1, variant2, sku1, sku2) {
+    await expect(this.page.locator(this.my_order_store_address_label)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.my_order_store_address_value));
+    await expect(this.page.locator(this.my_order_delivery_courier_name.nth(1))).toHaveText(courier1);
+    await expect(this.page.locator(this.my_order_delivery_courier_name.nth(2))).toHaveText(courier2);
+    await expect(this.page.locator(this.my_order_marketplace_name.nth(1))).toHaveText(marketplace1);
+    await expect(this.page.locator(this.my_order_marketplace_name.nth(2))).toHaveText(marketplace2);
+    await expect(this.page.locator(this.my_order_order_id_value.nth(1))).toHaveText(order1);
+    await expect(this.page.locator(this.my_order_order_id_value.nth(2))).toHaveText(order2);
+    await expect(this.page.locator(this.my_order_product_value.nth(1))).toHaveText(product1);
+    await expect(this.page.locator(this.my_order_product_value.nth(2))).toHaveText(product2);
+    await expect(this.page.locator(this.my_order_variant_value.nth(1))).toHaveText(variant1);
+    await expect(this.page.locator(this.my_order_variant_value.nth(2))).toHaveText(variant2);
+    await expect(this.page.locator(this.my_order_sku.nth(1))).toHaveText(sku1);
+    await expect(this.page.locator(this.my_order_sku.nth(2))).toHaveText(sku2);
+    await expect(this.page.locator(this.my_order_pickup_date_dropdown.nth(1))).toBeVisible();
+    await expect(this.page.locator(this.my_order_pickup_date_dropdown.nth(2))).toBeVisible();
+    await expect(this.page.locator(this.my_order_pickup_time_dropdown.nth(1))).toBeVisible();
+    await expect(this.page.locator(this.my_order_pickup_time_dropdown.nth(2))).toBeVisible();
+}
+
+async validateBulkShippingSuccess(notif) {
+    await expect(this.page.locator(this.my_order_successfully_bulk_shipping_snackbar)).toHaveText(notif);
+}
+
+async validateBulkShippingFailed(notif) {
+    await expect(this.page.locator(this.my_order_failed_bulk_shipping_snackbar)).toHaveText(notif);
 }
 
 }
