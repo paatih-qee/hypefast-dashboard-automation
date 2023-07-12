@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas')
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -14,6 +15,8 @@ test.beforeEach(async({page}, testInfo)=>
     editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
     mailtrapPage = saaSDashboard.getMailtrapPage();
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
+    melakaCatalogPromotionPage = saaSDashboard.getMelakaCatalogPromotionPage();
+    melakaCatalogPromotionCreatePage = saaSDashboard.getMelakaCatalogPromotionCreatePage();
     env = process.env.ENV;
     await loginPage.goToLoginPage();
 });
@@ -27,6 +30,7 @@ test('View onboarding mission when user is unverified and has no marketplace con
     // View onboarding mission when user is unverified and has no marketplace connection
     await homePage.validateVerificationMission('incomplete');
     await homePage.validateConnectionMission('all incomplete');
+    await homePage.validateCatalogMission('all incomplete')
     await homePage.validateUnfinishMission();
     // Validate notification bar verification not displayed on beranda
     await homePage.verifyNotificationBarEmailVerificationNotDisplayed();
@@ -69,6 +73,7 @@ test('Complete account verification mission after change email from existing use
     await homePage.goToHomepage();
     await homePage.validateVerificationMission('incomplete');
     await homePage.validateConnectionMission('complete');
+    await homePage.validateCatalogMission('complete')
     await homePage.clickSendLinkVerification();
     await homePage.validateSnackbarEmailVerificationSent();
     // Recomplete account verification misson after change email
@@ -80,6 +85,7 @@ test('Complete account verification mission after change email from existing use
     // Complete account verification mission
     await homePage.validateVerificationMission('complete');
     await homePage.validateConnectionMission('complete');
+    await homePage.validateCatalogMission('complete')
     // Close mission after user already completed onboarding mission
     await homePage.validateFinishMission();
     await homePage.closeMission();
@@ -98,4 +104,42 @@ test('Go to marketplace connection from onboarding mission ( tags: @melaka-missi
     await homePage.validateUnfinishMission();
     await homePage.clickConnectionMarketplaceNow();
     await mpConnectionPage.verifyNoMarketplaceConnected();
+});
+
+test('Go to melaka promotion catalog from onboarding mission ( tags: @melaka-mission @smoke-test-melaka-accounts-parallel @melaka-regression-mission-parallel @melaka-parallel-production)', async ({page})=>
+{
+    const email = process.env[env+'_EMAIL_NO_CATALOG'];
+    const password = process.env[env+'_PASSWORD_NO_CATALOG'];
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' ,url:''}
+    const product = {product_name:'Kompor', product_variant:'Kompor', product_sku:'', product_price:'', quantity:'1'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password)
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    await melakaCatalogPromotionPage.deleteAllcatalog();
+    // Go to home page
+    await homePage.goToHomepage();
+    // Go to marketplace connection from onboarding mission
+    await homePage.validateVerificationMission('complete');
+    await homePage.validateConnectionMission('complete');
+    await homePage.validateCatalogMission('incomplete')
+    await homePage.validateUnfinishMission();
+    await homePage.clickCreateCatalogNow();
+    await melakaCatalogPromotionPage.validateEmptyStateOnCatalogList();
+    // Create catalog
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    await homePage.goToHomepage();
+    await homePage.validateCatalogMission('complete')
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });

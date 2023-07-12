@@ -54,8 +54,10 @@ constructor(page) {
     this.mission_title = '[data-testid="mission__text__title"]';
     this.icon_mission_verification = '[data-testid="mission__icon__verification-incomplete"]';
     this.icon_mission_connection = '[data-testid="mission__icon__connection-incomplete"]';
+    this.icon_mission_catalog = '[data-testid="mission__icon__catalog-incomplete"]';
     this.icon_complete_verification = '[data-testid="mission__icon__verification-complete"]';
     this.icon_complete_connection = '[data-testid="mission__icon__connection-complete"]';
+    this.icon_complete_catalog = '[data-testid="mission__icon__catalog-complete"]';
     this.mission_verification_title = '[data-testid="mission__verification__title"]';
     this.mission_verification_desc = '[data-testid="mission__verification__desc"]';
     this.mission_verification_button = '[data-testid="mission__button__verification"]';
@@ -65,6 +67,9 @@ constructor(page) {
     this.finish_mission_text = '[data-testid="mission__text__finish-mission"]';
     this.finish_mission_button= '[data-testid="mission__button__finish-mission"]';
     this.success_sent_verification_link_snackbar = '[data-testid="home__snackbar__link-sent"]';
+    this.mission_catalog_button = '[data-testid="mission__button__catalog"]';
+    this.mission_catalog_title = '[data-testid="mission__catalog__title"]';
+    this.mission_catalog_desc = '[data-testid="mission__catalog__desc"]';
     // filter
     this.filter_button_mobile = '[data-testid="main-dashboard__button__filter"]';
     this.toko_online_dropdown = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span';
@@ -1222,6 +1227,34 @@ async validateConnectionMission(status){
     }
 }
 
+async validateCatalogMission(status) {
+    if (status === 'complete'){
+        await expect(this.page.locator(this.icon_complete_catalog)).toBeVisible();
+        await expect(this.page.locator(this.icon_mission_catalog)).not.toBeVisible();
+        await expect(this.page.locator(this.mission_catalog_title)).toHaveText('Buat Promosi Katalog');
+        await expect(this.page.locator(this.mission_catalog_desc)).toHaveText('Kamu sudah berhasil membuat promosi katalog pertama!');
+        await expect(this.page.locator(this.mission_catalog_button)).toHaveText('Misi Selesai');
+        await expect(this.page.locator(this.mission_catalog_button)).toBeDisabled();
+    } else if (status === 'incomplete'){
+        await expect(this.page.locator(this.icon_complete_catalog)).not.toBeVisible();
+        await expect(this.page.locator(this.icon_mission_catalog)).toBeVisible();
+        await expect(this.page.locator(this.mission_catalog_title)).toHaveText('Buat Promosi Katalog');
+        await expect(this.page.locator(this.mission_catalog_desc)).toHaveText('Buat katalog berisi produk-produkmu yang dapat kamu promosikan sekaligus.');
+        await expect(this.page.locator(this.mission_catalog_button)).toHaveText('Buat Sekarang');
+        await expect(this.page.locator(this.mission_catalog_button)).toBeEnabled();
+    } else if (status === 'all incomplete'){
+        await expect(this.page.locator(this.icon_complete_catalog)).not.toBeVisible();
+        await expect(this.page.locator(this.icon_mission_catalog)).toBeVisible();
+        await expect(this.page.locator(this.mission_catalog_title)).toHaveText('Buat Promosi Katalog');
+        await expect(this.page.locator(this.mission_catalog_desc)).toHaveText('Buat katalog berisi produk-produkmu yang dapat kamu promosikan sekaligus.');
+        await expect(this.page.locator(this.mission_catalog_button)).toHaveText('Perlu Verifikasi Akun');
+        await expect(this.page.locator(this.mission_catalog_button)).toBeDisabled();
+    }
+    else {
+        console.error('only 3 option for verification status. complete, incomplete or all incomplete');
+    }
+}
+
 async clickSendLinkVerification(){
     await this.page.click(this.mission_verification_button);
 }
@@ -1241,6 +1274,10 @@ async validateFinishMission(){
 async validateUnfinishMission(){
     await expect(this.page.locator(this.finish_mission_text)).not.toBeVisible();
     await expect(this.page.locator(this.finish_mission_button)).not.toBeVisible();
+}
+
+async clickCreateCatalogNow(){
+    await this.page.click(this.mission_catalog_button);
 }
 
 async closeMission(){

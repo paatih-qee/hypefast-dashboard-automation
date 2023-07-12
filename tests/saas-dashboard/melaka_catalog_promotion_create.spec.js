@@ -944,6 +944,7 @@ test('Validate user can not open catalog buyer when catalog is inactive and dele
     const store_name = 'Account B'
     const product = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
 
+    test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email

@@ -804,7 +804,7 @@ test('Checkout catalog that has discount by fixed amount and not eligible to get
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
 });
 
-test('[Defect SAAS-6946] [Defect SAAS-6982] Checkout catalog with discount by percentage 100 % ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+test('[Defect SAAS-6982] Checkout catalog with discount by percentage 100 % ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {   
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Discount by percentage 100%', total_sku:'2' ,url:'https://staging.melaka.io/catalog/804-discount-by-percentage-100',total_payment:'', total_discount:'', order_id: ''};

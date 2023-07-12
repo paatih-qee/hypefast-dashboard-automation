@@ -278,9 +278,29 @@ async deleteCatalog(...catalog_data) {
             await this.page.click(this.promotion_melaka_catalog_card_catalog_see_more_button);
             await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).click();
         }
+
         // Validate catalog already removed fro catalog list
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).not.toHaveText(await catalog_data[x].catalog_name);
+        try {
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).not.toHaveText(await catalog_data[x].catalog_name);
+        } catch (error) {
+            console.log('Catalog list no data')
+            await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_empty_state_title)).toBeVisible();            
+        }
     }
+}
+
+async deleteAllcatalog() {
+    let total_catalog = await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).count();
+    if (total_catalog > 0) {
+        for (let i = 0; i < total_catalog; i++)  {
+            // Click see more detail
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).nth(i).click();
+            // Click delete catalog button
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).click();
+        }
+    }
+    // Assert catalog already empty
+    await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_empty_state_title)).toBeVisible();            
 }
 
 async assertToggleAndstatusCatalogAndCopyLinkButton() {
