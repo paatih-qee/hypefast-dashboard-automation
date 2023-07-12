@@ -1,0 +1,456 @@
+SAAS-4258
+Test Cases
+- When user click Pengaturan button Then user open Pengaturan Broadcast page
+- When user input phone number on Nomor Yang Dapat Dihubungi field Then user should see that phone number inputted on Nomor Yang Dapat Dihubungi field
+- When user see Template Pesan region
+    Then user should see several Template Pesan list
+    And default selected is the first template pesan
+- When user select one of template pesan
+    Then user see that template pesan is selected
+- When user see one of template pesan
+    Then user see that template pesan have these elements
+    - Template Pesan
+    - Recipient Name (Nama Pembeli)
+    - Word contents of template
+    - Link Product
+    - User's Full Name
+    - User's Phone Number
+- When user input all values on all fields of Pengaturan Broadcast page
+    And user click Batal button
+    Then user redirected back to tab Promosi page
+    When user see click Pengaturan button again
+    Then user shouldn't see previous inputted values on all fields of Pengaturan Broadcast page
+
+Questions
+- When user input +628xxx format Then user able to input on Nomor Yang Dapat Dihubungi field ?
+- When user input 628xxx format Then user able to input on Nomor Yang Dapat Dihubungi field ?
+- How many maximum Template Pesan list ?
+- Need * mark for mandatory fields on Pengaturan Broadcast region ?
+- Di pop up pengaturan broadcast, default Simpan button seharusnya selalu enabled ?
+
+SAAS-4261
+Test Cases
+- When user doesn't input value on Nomor Yang Dapat Dihubungi field
+    And user select Bersahabat option on Template Pesan
+    And user click Simpan button
+    Then user see success notif of Pengaturan promosi berhasil disimpan!
+    And user redirected back to tab Promosi page
+    When user see click Pengaturan button again
+    Then user see empty value on Nomor Yang Dapat Dihubungi field
+    And user see Template of Bersahabat is selected
+- When user input 08123456789 on Nomor Yang Dapat Dihubungi field
+    And user select Bersahabat option on Template Pesan
+    And user click Simpan button
+    Then user see success notif of Pengaturan promosi berhasil disimpan!
+    And user redirected back to tab Promosi page
+    When user see click Pengaturan button again
+    Then user see 08123456789 on Nomor Yang Dapat Dihubungi field
+    And user see Template of Bersahabat is selected
+
+Questions
+- Tidak ada fail notif setelah gagal klik Simpan ?
+
+Notes
+- Bagaimana supaya mendapatkan gagal simpan di skenario simpan pengaturan broadcast
+
+SAAS-4268
+Test Cases
+- When user still have zero data of broadcast history
+    Then user still see Insight blue region
+    And user see empty sentences on Insight blue region
+- When user only have 1 Riwayat Broadcast
+    And Jumlah Penerima is 50
+    And Jumlah Pesan Terkirim is 80% (example, from 40 sent / 50 recipient * 100%)
+    And Jumlah Link Dibuka is 2.5% (1 recipient open link / 40 sent recipient * 100%)
+    Then user see Insight Metric of 2.5% penerima pesan mengakses produk kamu setelah terkirim ke 80% dari 50 penerima pesan.
+    Performa campaign bagus!
+- When user have Riwayat Broadcast A
+    And Jumlah Penerima is 50
+    And Jumlah Pesan Terkirim is 80% (example, from 40 sent / 50 recipient * 100%)
+    And Jumlah Link Dibuka is 2.5% (1 recipient open link / 40 sent recipient * 100%)
+    And user have Riwayat Broadcast B
+    And Jumlah Penerima is 50
+    And Jumlah Pesan Terkirim is 20% (example, from 10 sent / 50 recipient * 100%)
+    And Jumlah Link Dibuka is 0% (0 recipient open link / 40 sent recipient * 100%)
+    Then user see Insight Metric of 1.25% penerima pesan mengakses produk kamu setelah terkirim ke 50% dari 100 penerima pesan.
+    Cukup baik! tingkatkan
+- When user have Riwayat Broadcast A
+    And Jumlah Penerima is 50
+    And Jumlah Pesan Terkirim is 80% (example, from 40 sent / 50 recipient * 100%)
+    And Jumlah Link Dibuka is 0% (0 recipient open link / 40 sent recipient * 100%)
+    And user have Riwayat Broadcast B
+    And Jumlah Penerima is 50
+    And Jumlah Pesan Terkirim is 20% (example, from 10 sent / 50 recipient * 100%)
+    And Jumlah Link Dibuka is 0% (0 recipient open link / 40 sent recipient * 100%)
+    Then user see Insight Metric of 0% penerima pesan mengakses produk kamu setelah terkirim ke 50% dari 100 penerima pesan.
+    Masih bisa diimprove!
+
+Questions
+- There is no empty state design for Insight ?
+- Wording yang dipakai itu 0.3% penerima pesan atau 0.3% audience ?
+- Riwayat Broadcast yang masih Dalam Proses tidak termasuk dalam perhitungan Insight Metric ?
+- Insight Metric itu dari total akumulasi Riwayat Broadcast yang selesai, sejak awal Riwayat Broadcast?
+    Atau total akumulasi Riwayat Broadcast yang selesai, per bulan ?
+
+SAAS-4414 SAAS-4415
+Test Cases
+- When user have {x} daftar penerima on recipient label Customer Loyal And user click Lihat button
+    Then user see Daftar Penerima page
+    And user see Customer Loyal label
+    And user see Daftar Penerima title
+    And user see Total: {x}
+    And user see {first name recipient} on below Daftar Penerima title
+    And user see {first phone number recipient} on below {first name recipient}
+    And user see {second name recipient} on below {first name phone number}
+    And user see {second phone number recipient} on below {second name recipient}
+- When user click X (close) button Then user back to tab Penerima page
+- When user have {10} daftar penerima on recipient label Customer Loyal
+    And user see Promosi Whatsapp page on mobile view
+    And user click Lihat button
+    Then user see Daftar Penerima first page
+    And user see 10 recipent list on first page
+    And user see 1-10 on the left side of left arrow icon
+    And user see disabled left arrow icon
+    And user see disabled right arrow icon
+- When user have {15} daftar penerima on recipient label Customer Loyal
+    And user see Promosi Whatsapp page
+    And user click Lihat button
+    Then user see Daftar Penerima first page
+    And user see 10 recipient list on first page
+    And user see 1-10 on the left side of left arrow icon
+    And user see disabled left arrow icon
+    And user see enabled right arrow icon
+    When user click right arrow icon
+    Then user see Daftar Penerima second page
+    And user see 5 recipient list on second page
+    And user see 11-15 on the left side of left arrow icon
+    And user see enabled left arrow icon
+    And user see disabled right arrow icon
+    When user click left arrow icon
+    Then user see see Daftar Penerima first page
+    And user see 10 recipient list on first page
+
+Questions
+- Recipient list sort ascending by name or sort by number ?
+
+SAAS-4222
+Test Cases
+- When user on Label Customer Loyal Daftar Penerima page
+    And user see 8 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
+    And user see 2 numbers that have Nomor ini digunakan oleh pengguna lainnya
+    And user click bulk delete button
+    Then user see Hapus Daftar Penerima pop up
+    And user still not select Digunakan oleh pengguna lain (2 nomor)
+    And user see default Hapus Sekarang button is disabled
+    And user see default Batal button is enabled
+    When user click Batal button
+    Then user back to Label Customer Loyal Daftar Penerima page
+- When user on Label Customer Loyal Daftar Penerima page
+    And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
+    And user see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya
+    And user click bulk delete button
+    And user select Digunakan oleh pengguna lain (3 nomor)
+    And user see default Hapus Sekarang button is enabled
+    And user see default Batal button is enabled
+    When user click Hapus Sekarang button
+    Then user see success notif of Hapus daftar penerima berhasil!
+    And user back to Label Customer Loyal Daftar Penerima page
+    And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
+    And user shouldn't see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya
+- When user on Label Customer Loyal Daftar Penerima page
+    And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
+    And user see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya
+    And user click bulk delete button
+    And user select Digunakan oleh pengguna lain (3 nomor)
+    And user see default Hapus Sekarang button is enabled
+    And user see default Batal button is enabled
+    When user click Hapus Sekarang button
+    Then user see fail notif of Hapus daftar penerima gagal. Silakan coba lagi.
+    And user back to Label Customer Loyal Daftar Penerima page
+    And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
+    And user still see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya
+
+Questions
+- Cara mengetahui Nomor ini digunakan oleh pengguna lainnya itu darimana ?
+- Apabila di Daftar Penerima, tidak ada nomor yang Nomor ini digunakan oleh pengguna lainnya,
+    button Bulk Delete-nya menjadi disabled atau menjadi tidak terlihat ?
+- Confirm untuk alasan Hapus Daftar Penerima karena opsi Digunakan oleh pengguna lain saja ?
+- Kalau hanya pakai opsi Digunakan oleh pengguna lain, apa tetap perlu pakai checkbox ?
+
+SAAS-4259
+Test Cases
+- When user click Pengaturan
+    Then user see Pengaturan Broadcast pop up page
+    And user see default field of Nomor Yang Dapat Dihubungi is empty
+    And user see default selected radio button of Waktu Broadcast is Instan
+    And user see selected radio button of default Template Pesan
+    And user see default Simpan button is disabled
+    And user see default Batal button is enabled
+- Pilih jam broadcast valid to input is XX:XX (example 21:00) not 9 p.m.
+- When user select Waktu Broadcast's Instan
+    Then user see Simpan button is enabled
+- When user select Pilih jam broadcast
+    And user input 07:00 on Pilih jam broadcast
+    Then user should see 07.00 inputted and user still see black color of box and black color of text Hanya bisa diisi dari jam 7 - 21
+    And Simpan button is enabled
+- When user select Pilih jam broadcast
+    And user input 21:00 on Pilih jam broadcast
+    Then user should see 21.00 inputted and user still see black color of box and black color of text Hanya bisa diisi dari jam 7 - 21
+    And Simpan button is enabled
+- When user select Pilih jam broadcast
+    And user input 06:59 on Pilih jam broadcast
+    Then user should see 06.59 inputted and user see red color of box and red color of text Hanya bisa diisi dari jam 7 - 21
+    And Simpan button is disabled
+- When user select Pilih jam broadcast
+    And user input 21:01 on Pilih jam broadcast
+    Then user should see 21.00 inputted and user see red color of box and red color of text Hanya bisa diisi dari jam 7 - 21
+    And Simpan button is disabled
+- When user input Nomor Yang Dapat Dihubungi 081234567890
+    And user select Waktu Broadcast's Instan
+    And user see selected Template Pesan
+    And user click Simpan button
+    Then user see pop up Pengaturan Broadcast disappeared
+    And user back to Promosi tab page
+    When user click Pengaturan button
+    Then user see Nomor Yang Dapat Dihubungi 081234567890
+    And user see Waktu Broadcast's Instan selected
+    And user see selected Template Pesan
+- When user input Nomor Yang Dapat Dihubungi 081234567890
+    And user select Waktu Broadcast's Pilih jam broadcast
+    And user input 08:00 on Pilih jam broadcast field
+    And user see selected Template Pesan
+    And user click Simpan button
+    Then user see pop up Pengaturan Broadcast disappeared
+    And user back to Promosi tab page
+    When user click Pengaturan button
+    Then user see Nomor Yang Dapat Dihubungi 081234567890
+    And user see Waktu Broadcast's Pilih jam broadcast selected
+    And user see 08:00 on Pilih jam broadcast field
+    And user see selected Template Pesan
+- When user input Nomor Yang Dapat Dihubungi 081234567890
+    And user select Waktu Broadcast's Pilih jam broadcast
+    And user input 08:00 on Pilih jam broadcast field
+    And user see selected Template Pesan
+    And user click Batal button
+    Then user see pop up Pengaturan Broadcast disappeared
+    And user back to Promosi tab page
+    When user click Pengaturan button
+    Then user see Nomor Yang Dapat Dihubungi field is still empty
+    And user see Waktu Broadcast's Instan is selected
+    And user see selected Template Pesan
+
+Questions
+- When user select Instan option Then user unable input {XX.XX} hour minute on Pilih jam broadcast field ?
+
+SAAS-4368
+Test Cases
+- When user select certain marketplace
+    And user search specific product name (example, Freshly Bread A)
+    Then user see that result 1 specific product name (example, Freshly Bread A)
+- When user select certain marketplace
+    And user search similar product name (example, Freshly Bread)
+    Then user see that results of similar product name (example, Freshly Bread A and Freshly Bread B)
+- When user select certain marketplace
+    And user search non-existing product name (example, Freshly Snack)
+    Then user see zero result
+- When user select certain marketplace
+    And user click icon x on search result
+    Then user see all 1 - 10 product list of that marketplace
+- When user select certain marketplace
+    And user clear query on search result
+    Then user see all 1 - 10 product list of that marketplace
+
+SAAS-4369
+Test Cases
+- When user is now on 18:00 WIB
+    And user previously select waktu broadcast on 18:05 WIB
+    And user do broadcast promosi whatsapp
+    Then melaka system don't directly send broadcast promosi whatsapp
+    And melaka system will send broadcast promosi whatsapp on 19:00
+    And user see newly created riwayat broadcast as Dalam Proses
+- When user already broadcast the promosi whatsapp to 2 recipient
+    And 2 recipient read the promosi whatsapp
+    And recipient A haven't click the promosi whatsapp
+    And recipient B haven't click the promosi whatsapp
+    Then user see its riwayat broadcast jumlah link dibuka as 0%
+- When user already broadcast the promosi whatsapp to 2 recipient
+    And 2 recipient read the promosi whatsapp
+    And recipient A click the promosi whatsapp
+    And recipient B haven't click the promosi whatsapp
+    Then user see its riwayat broadcast jumlah pesan dibaca as 50%
+- When user already broadcast the promosi whatsapp to 2 recipient
+    And 2 recipient read the promosi whatsapp
+    And recipient A click the promosi whatsapp
+    And recipient B click the promosi whatsapp
+    Then user see its riwayat broadcast jumlah pesan dibaca as 100%
+- When user already broadcast the promosi whatsapp to 2 recipient
+    And 2 recipient receive the promosi whatsapp
+    And recipient A haven't read the promosi whatsapp
+    And recipient B haven't read the promosi whatsapp
+    Then user see its riwayat broadcast jumlah pesan dibaca as 0%
+- When user already broadcast the promosi whatsapp to 2 recipient
+    And 2 recipient receive the promosi whatsapp
+    And recipient A haven't read the promosi whatsapp
+    And recipient B read the promosi whatsapp
+    Then user see its riwayat broadcast jumlah pesan dibaca as 50%
+- When user already broadcast the promosi whatsapp to 2 recipient
+    And 2 recipient receive the promosi whatsapp
+    And recipient A read the promosi whatsapp
+    And recipient B read the promosi whatsapp
+    Then user see its riwayat broadcast jumlah pesan dibaca as 100%
+- When user already broadcast the promosi whatsapp to 2 recipient
+    And 2 recipient receive the promosi whatsapp
+    And recipient A haven't click the promosi whatsapp
+    And recipient B haven't click the promosi whatsapp
+    Then user see its riwayat broadcast rasio keberhasilan promosi as 0%
+- When user already broadcast the promosi whatsapp to 2 recipient
+    And 2 recipient receive the promosi whatsapp
+    And recipient A haven't click the promosi whatsapp
+    And recipient B click the promosi whatsapp
+    Then user see its riwayat broadcast rasio keberhasilan promosi as 50%
+- When user already broadcast the promosi whatsapp to 2 recipient
+    And 2 recipient receive the promosi whatsapp
+    And recipient A click the promosi whatsapp
+    And recipient B click the promosi whatsapp
+    Then user see its riwayat broadcast rasio keberhasilan promosi as 100%
+
+Questions
+- Riwayat Broadcast pending yang dari time scheduler, dilihatnya sebagai Dalam Proses ?
+- Calculation open rate itu number of opened messages & (number of opened message/number of messages sent) *100%
+    atau (number of opened message/number of messages sent) *100% ?
+
+SAAS-4371
+Test Cases
+- When user is now on 18:00 GMT+7
+    And user previously select waktu broadcast on 18:05
+    And user do broadcast promosi whatsapp
+    Then melaka system don't directly send broadcast promosi whatsapp
+    And melaka system will send broadcast promosi whatsapp on 18:05
+    Then melaka system only send broadcast promosi whatsapp to recipient A
+- When recipient A haven't receive promosi whatsapp today
+    And user do broadcast promosi whatsapp to recipient A only
+    Then recipient A receive the promosi whatsapp
+    And user whatsapp quota is reduced by 1
+    And user see riwayat broadcast's jumlah penerima 1 nomor
+    And user see riwayat broadcast's jumlah pesan terkirim 100%
+- When recipient A already receive promosi whatsapp today
+    And user do broadcast promosi whatsapp to recipient A only
+    Then recipient A won't receive the promosi whatsapp
+    And user whatsapp quota is not reduced by 1
+    And user see riwayat broadcast's jumlah penerima 1 nomor
+    And user see riwayat broadcast's jumlah pesan terkirim 0%
+- When recipient A haven't receive promosi whatsapp today
+    And recipient B already receive promosi whatsapp today
+    And user do broadcast promosi whatsapp to recipient A & B
+    Then recipient A receive the promosi whatsapp
+    And recipient B shouldn't receive the promosi whatsapp
+    And user whatsapp quota is reduced by 1
+    And user see riwayat broadcast's jumlah penerima 2 nomor
+    And user see riwayat broadcast's jumlah pesan terkirim 50%
+
+Questions
+- Campaign promosi whatsapp today itu current time atau hingga jam 23:59
+- Ketika user melakukan promosi whatsapp ke nomor yang sudah menerima promosi whatsapp hari ini, seharusnya riwayat broadcast tidak ter-create ?
+
+
+SAAS-4469
+Test Cases
+- When user on Pengaturan Broadcast pop up page
+    And user input 08xxx format on nomor yang dapat dihubungi field
+    And user click Simpan
+    And user see success notif of Pengaturan promosi berhasil disimpan!
+    And user open Pengaturan Broadcast pop up page again
+    Then user see +628xxx format on nomor yang dapat dihubungi field
+- When user on Pengaturan Broadcast pop up page
+    And user input 8xxx format on nomor yang dapat dihubungi field
+    And user click Simpan
+    And user see success notif of Pengaturan promosi berhasil disimpan!
+    And user open Pengaturan Broadcast pop up page again
+    Then user see +628xxx format on nomor yang dapat dihubungi field
+- When user on Pengaturan Broadcast pop up page
+    And user input 628xxx format on nomor yang dapat dihubungi field
+    And user click Simpan
+    And user see success notif of Pengaturan promosi berhasil disimpan!
+    And user open Pengaturan Broadcast pop up page again
+    Then user see +628xxx format on nomor yang dapat dihubungi field
+- When user on Pengaturan Broadcast pop up page
+    And user input +628xxx format on nomor yang dapat dihubungi field
+    And user click Simpan
+    And user see success notif of Pengaturan promosi berhasil disimpan!
+    And user open Pengaturan Broadcast pop up page again
+    Then user see +628xxx format on nomor yang dapat dihubungi field
+- When user on Pengaturan Broadcast pop up page
+    And user doesn't input anything on nomor yang dapat dihubungi field
+    And user click Simpan
+    And user see success notif of Pengaturan promosi berhasil disimpan!
+    And user open Pengaturan Broadcast pop up page again
+    Then user see +6281953392661 as default Melaka number on nomor yang dapat dihubungi field
+
+SAAS-5643
+Test Cases
+- When user is now on 18:00 GMT+7
+    And user previously select waktu broadcast on 18:05
+    And user do broadcast promosi whatsapp
+    Then melaka system don't directly send broadcast promosi whatsapp
+    And melaka system will send broadcast promosi whatsapp on 18:05
+    And user see newly created riwayat broadcast as Dalam Proses
+    When user click three dots icon
+    And user see Aksi pop up
+    And user see Batalkan Broadcast button is enabled
+    When user click Batalkan Broadcast button
+    Then user see Batalkan Broadcast pop up
+    And user see Yakin button is enabled
+    And user see Kembali button is enabled
+    When user click Kembali button
+    Then user back to Riwayat Broadcast page
+    And related riwayat broadcast status is still Dalam Prosess
+- When user is now on 18:00 GMT+7
+    And user previously select waktu broadcast on 18:05
+    And user do broadcast promosi whatsapp
+    Then melaka system don't directly send broadcast promosi whatsapp
+    And melaka system will send broadcast promosi whatsapp on 18:05
+    And user see newly created riwayat broadcast as Dalam Proses
+    When user click three dots icon
+    And user see Aksi pop up
+    And user see Batalkan Broadcast button is enabled
+    When user click Batalkan Broadcast button
+    Then user see Batalkan Broadcast pop up
+    And user see Yakin button is enabled
+    And user see Kembali button is enabled
+    When user click Yakin button
+    Then user see success notif Broadcast berhasil dibatalkan!
+    And user back to Riwayat Broadcast page
+    And user see related riwayat broadcast status as Dibatalkan
+- When user is sending broadcast to recipients
+    And melaka system still send broadcast to 2 recipient
+    And user see newly created riwayat broadcast as Dalam Proses
+    When user click three dots icon
+    And user see Aksi pop up
+    And user see Batalkan Broadcast button is enabled
+    When user click Batalkan Broadcast button
+    Then user see Batalkan Broadcast pop up
+    And user see Yakin button is enabled
+    And user see Kembali button is enabled
+    When user click Yakin button
+    Then user see success notif Broadcast berhasil dibatalkan!
+    And user back to Riwayat Broadcast page
+    And user see related riwayat broadcast status as Dibatalkan
+- When user is sending broadcast to recipients
+    And melaka system finish sending broadcast to 2 recipient
+    And user see newly created riwayat broadcast as Selesai
+    When user click three dots icon
+    And user see Aksi pop up
+    And user see Batalkan Broadcast button is disabled
+
+Questions
+- Berhasil batalkan Broadcast, status riwayat broadcastnya sebagai Dibatalkan atau Selesai ?
+- Ketika berhasil batalkan Broadcast yang sedang in progress, penambahan metrics di riwayat broadcast akan stop atau lanjut ?
+
+SAAS-5359
+Test Cases
+- When Melaka user A input recipient name Septian and recipient phone 08xxx in Daftar Penerima
+    And other Melaka user haven't input recipient name Septian and recipient phone 08xxx in Daftar Penerima
+    Then Melaka user A don't see Nomor ini digunakan oleh pengguna Melaka lainnya under 08xxx of Septian
+- When Melaka user A input recipient name Septian and recipient phone 08xxx in Daftar Penerima
+    And other Melaka user already input recipient name Septian and recipient phone 08xxx in Daftar Penerima
+    Then Melaka user A see Nomor ini digunakan oleh pengguna Melaka lainnya under 08xxx of Septian

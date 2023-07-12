@@ -1,0 +1,34 @@
+Click Batal after previously do Saving Input Phone and Template on Pengaturan Broadcast page
+
+Precondition:
+    User melaka as verified and have connection to marketplace
+    ../testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+    ../testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+// SAAS-4258
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page and Tab Promosi page
+    When user click Tab Promosi page
+    Then user see Insight region
+    When user click Pengaturan button
+    Then user see Pengaturan Broadcast page
+    When user input valid phone number format on Nomor Yang Dapat Dihubungi field (081234567890)
+    Then user should see that phone number inputted on Nomor Yang Dapat Dihubungi field
+    And user select one of Template Pesan (Template Bersahabat)
+    When user click Simpan button
+    Then user back to Tab Promosi page
+    When user click Pengaturan button
+    Then user see Pengaturan Broadcast page
+    And user should see 081234567890 on Nomor Yang Dapat Dihubungi field
+    And user should see Template Bersahabat is selected on Template list
+    And user input other phone number 081234568888 on Nomor Yang Dapat Dihubungi field
+    And user select other Template (Template Fomo)
+    When user click Batal button
+    Then user back to Tab Promosi page
+    And user see Insight region
+    When user click Pengaturan button
+    Then user see Pengaturan Broadcast page
+    And user should still see 081234567890 on Nomor Yang Dapat Dihubungi field
+    And user should see Template Bersahabat is selected on Template list

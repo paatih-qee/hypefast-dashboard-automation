@@ -1,0 +1,16 @@
+Save the broadcast setting after input phone number and select template pesan
+
+Precondition:
+    User melaka already input phone number and select template pesan
+    ../testcase/melaka/chat-based-marketing/Release2/Open pengaturan broadcast to input phone number and select template pesan.txt
+
+// SAAS-4261
+Scenario:
+    Given user melaka already input phone number (example 08123456789)
+    And user melaka already select template (example Template of Bersahabat)
+    When user click Simpan button
+    Then user see success notif of Pengaturan promosi berhasil disimpan!
+    And user redirected back to tab Promosi page
+    When user see click Pengaturan button again
+    Then user see 08123456789 on Nomor Yang Dapat Dihubungi field
+    And user see Template of Bersahabat is selected

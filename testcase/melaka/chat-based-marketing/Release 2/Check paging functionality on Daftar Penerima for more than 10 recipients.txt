@@ -1,0 +1,32 @@
+Check paging functionality on Daftar Penerima for more than 10 recipients
+
+Precondition:
+    User melaka already insert recipients on recipient label
+    ../testcase/melaka/chat-based-marketing/Release 1/Add Recipient by inputting various phone number format.txt
+
+// SAAS-4415
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page and Tab Promosi page
+    When user click Tab Penerima page
+    Then user see list of recipient labels (example, Customer Loyal label)
+    When user click Lihat button
+    Then user see Daftar Penerima page
+    When user have more than 10 daftar penerima on recipient label Customer Loyal (for example, 15)
+    And user see Promosi Whatsapp page
+    And user click Lihat button
+    Then user see Daftar Penerima first page
+    And user see 10 recipient list on first page
+    And user see 1-10 on the left side of left arrow icon
+    And user see disabled left arrow icon
+    And user see enabled right arrow icon
+    When user click right arrow icon
+    Then user see Daftar Penerima second page
+    And user see 5 recipient list on second page
+    And user see 11-15 on the left side of left arrow icon
+    And user see enabled left arrow icon
+    And user see disabled right arrow icon
+    When user click left arrow icon
+    Then user see see Daftar Penerima first page
+    And user see 10 recipient list on first page

@@ -1,0 +1,47 @@
+Click Kembali on Batalkan Broadcast
+
+Precondition:
+    User already have list of recipient, list of product from connected marketplace and quota whatsapp > total recipient
+
+// SAAS-5643
+Scenario:
+    Given verified user login to Melaka at 07:30
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page and Tab Promosi page
+    When user click Tab Promosi page
+    Then user see Insight region
+    When user click Pengaturan button
+    Then user see Pengaturan Broadcast page
+    When user input Nomor Yang Dapat Dihubungi (example, 081234567890)
+    And user select Waktu Broadcast's Pilih jam broadcast
+    And user input 08:00 on Pilih jam broadcast field
+    And user see selected Template Pesan
+    And user click Simpan button
+    When user back to Tab Penerima page
+    And user see Kuota Whatsapp is several amount (for example, 100)
+    And user see list of recipient broadcast
+    And user select some recipient on current page by click per card recipient (example: 2 recipient A & B)
+    Then user see Pilih Penerima Untuk Dibroadcast button is enabled
+    When user click Pilih Penerima Untuk Dibroadcast button
+    Then inventory list page should be displayed
+    And user see default state of dropdown selection store is unselected
+    When user select store (example: Shopee)
+    Then user see list of product card from Shopee only
+    When user select 3 product cards
+    When user click Broadcast sekarang button
+    Then user see Kirim Broadcast Sekarang button
+    And user get success notif
+    And created related riwayat broadcast is still Dalam Proses status
+    When user open Promosi tab
+    And user see related riwayat broadcast that still in Dalam Proses status
+    And user see three dots icon
+    When user click three dots icon
+    And user see Aksi pop up
+    And user see Batalkan Broadcast button is enabled
+    When user click Batalkan Broadcast button
+    Then user see Batalkan Broadcast pop up
+    And user see Yakin button is enabled
+    And user see Kembali button is enabled
+    When user click Kembali button
+    Then user back to Riwayat Broadcast page
+    And related riwayat broadcast status is still Dalam Prosess

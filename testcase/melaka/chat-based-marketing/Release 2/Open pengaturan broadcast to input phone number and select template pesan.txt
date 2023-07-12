@@ -1,0 +1,30 @@
+Open pengaturan broadcast to input phone number and select template pesan
+
+Precondition:
+    User melaka as verified and have connection to marketplace
+
+// SAAS-4258
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page and Tab Promosi page
+    When user click Tab Promosi page
+    Then user see Insight region
+    When user click Pengaturan button
+    Then user see Pengaturan Broadcast page
+    And user see empty field on Nomor Yang Dapat Dihubungi
+    And user see top of template is radio button selected on Template Pesan
+    And user see several template pesan have these elements
+        - Template Pesan
+        - Recipient Name (Nama Pembeli)
+        - Word contents of template
+        - Link Product
+        - User's Full Name
+        - User's Phone Number
+    And user see Simpan button is disabled
+    And user see Batal button is enabled
+    When user input valid phone number format on Nomor Yang Dapat Dihubungi field (example 08123456789)
+    Then user should see that phone number inputted on Nomor Yang Dapat Dihubungi field
+    And user select one of Template Pesan (example Template of Bersahabat)
+    Then user see Simpan button is enabled
+    And user see Batal button is still enabled

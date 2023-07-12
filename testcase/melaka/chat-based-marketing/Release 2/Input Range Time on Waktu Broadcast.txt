@@ -1,0 +1,31 @@
+Input Range Time on Waktu Broadcast
+
+Precondition:
+    User melaka as verified and have connection to marketplace
+    ../testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
+    ../testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
+
+// SAAS-4259
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page and Tab Promosi page
+    When user click Tab Promosi page
+    Then user see Insight region
+    When user click Pengaturan button
+    Then user see Pengaturan Broadcast page
+    When user select Waktu Broadcast's Instan
+    Then user see Simpan button is enabled
+    When user select Pilih jam broadcast
+    And user input 07:00 on Pilih jam broadcast
+    Then user should see 07.00 inputted and user still see black color of box and black color of text Hanya bisa diisi dari jam 7 - 21
+    And user see Simpan button is enabled
+    When user input 21:00 on Pilih jam broadcast
+    Then user should see 21.00 inputted and user still see black color of box and black color of text Hanya bisa diisi dari jam 7 - 21
+    And user see Simpan button is enabled
+    When user input 06:59 on Pilih jam broadcast
+    Then user should see 06.59 inputted and user see red color of box and red color of text Hanya bisa diisi dari jam 7 - 21
+    And user see Simpan button is disabled
+    When user input 21:01 on Pilih jam broadcast
+    Then user should see 21.00 inputted and user see red color of box and red color of text Hanya bisa diisi dari jam 7 - 21
+    And user see Simpan button is disabled

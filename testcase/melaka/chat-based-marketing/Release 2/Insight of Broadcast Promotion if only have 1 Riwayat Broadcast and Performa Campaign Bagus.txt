@@ -1,0 +1,19 @@
+Insight of Broadcast Promotion if only have 1 Riwayat Broadcast and Performa Campaign Bagus
+
+Precondition:
+    User melaka only have 1 Riwayat Broadcast
+    ../testcase/melaka/chat-based-marketing/Release 1/Broadcast metric data should be updated if sending broadcast is success.txt
+
+// SAAS-4268
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page and Tab Promosi page
+    When user click Tab Promosi page
+    Then user see Insight region
+    When user only have 1 Riwayat Broadcast
+    And user see on Riwayat Broadcast certain number of Jumlah Penerima (example, 50 nomor)
+    And user see on Riwayat Broadcast certain number of Jumlah Pesan Terkirim (example, 80%, from 40 sent / 50 recipient * 100%)
+    And user see on Riwayat Broadcast certain number of Jumlah Link Dibuka (example, 2.5%, from 1 recipient open link / 40 sent recipient * 100%)
+    Then user see Insight Metric of 2.5% penerima pesan mengakses produk kamu setelah terkirim ke 80% dari 50 penerima pesan.
+    And user see text of Performa campaign bagus! (from rule if above 1.5%)

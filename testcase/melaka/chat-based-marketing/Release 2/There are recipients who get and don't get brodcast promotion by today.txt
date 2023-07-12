@@ -1,0 +1,28 @@
+There are recipients who get and don't get brodcast promotion by today
+
+Precondition:
+    Recipient A already get broadcast promotion by today
+    Recipient B haven't get broadcast promotion by today
+
+// SAAS-4371
+Scenario:
+    Given verified user login to Melaka
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page and Tab Promosi page
+    When user click Tab Penerima page
+    And user see list of recipient broadcast
+    And user select 2 recipient on current page by click per card recipient (example: recipient A & B)
+    Then user see Pilih Penerima Untuk Dibroadcast button is enabled
+    When user click Pilih Penerima Untuk Dibroadcast button
+    Then inventory list page should be displayed
+    And user see default state of dropdown selection store is unselected
+    When user select store (example: Shopee)
+    Then user see list of product card from Shopee only
+    When user select 3 product cards
+    And user click Broadcast sekarang button
+    Then recipient A don't receive the promosi whatsapp
+    And recipient B receive the promosi whatsapp
+    And user whatsapp quota is reduced by 1
+    And melaka created related riwayat broadcast
+    And user see related riwayat broadcast jumlah penerima is 2 nomor
+    And user see related riwayat broadcast jumlah pesan terkirim is 50%

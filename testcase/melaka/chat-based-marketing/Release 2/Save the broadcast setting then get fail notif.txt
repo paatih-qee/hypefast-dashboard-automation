@@ -1,0 +1,17 @@
+Save the broadcast setting then get fail notif
+
+Precondition:
+    User melaka already input phone number and select template pesan
+    ../testcase/melaka/chat-based-marketing/Release2/Open pengaturan broadcast to input phone number and select template pesan.txt
+
+// SAAS-4261
+Scenario:
+    Given user melaka already input phone number (example 08123456789)
+    And user melaka already select template (example Template of Bersahabat)
+    When user click Simpan button
+    And melaka system get error condition
+    Then user see fail notif of Pengaturan promosi gagal disimpan, silakan coba lagi!
+    And user redirected back to tab Promosi page
+    When user see click Pengaturan button again
+    Then user see empty value on Nomor Yang Dapat Dihubungi field
+    And user see top of the template is selected (not Template of Bersahabat)
