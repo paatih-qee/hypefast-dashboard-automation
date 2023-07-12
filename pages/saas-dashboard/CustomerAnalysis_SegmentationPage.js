@@ -6,16 +6,18 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
+    // button import
+    this.import_button = '[data-testid="customer-analysis__import__button"]:visible'
     // no data
-    this.no_data_image = '[data-testid="segmentations__no-data__image"]';
-    this.no_data_text = '[data-testid="segmentations__no-data__text"]';
-    this.import_order_data_button = '[data-testid="segmentations__no-data__import__button"]';
-    this.add_marketplace_button = '[data-testid="segmentations__button__add-marketplace-connection"]';
+    this.no_data_image = '[data-testid="customer-analysis__no-order-data__image"]:visible';
+    this.no_data_text = '[data-testid="customer-analysis__no-order-data__description"]:visible';
+    this.import_order_data_button = '[data-testid="customer-analysis__no-order-data__import-order__button"]:visible';
+    this.add_marketplace_button = '[data-testid="customer-analysis__no-order-data__connect-marketplace__button"]:visible';
     // notification bar
-    this.notification_seller_academy_text = '[data-testid="segmentations__text__notification-message"]';
-    this.notification_seller_academy_text_link = '[data-testid="segmentations__text-link__to-seller-academy"]';
+    this.notification_seller_academy_text = '[data-testid="customer-analysis__text__notification-message"]';
+    this.notification_seller_academy_text_link = '[data-testid="customer-analysis__text__notification-message"]';
     // segmentation section
-    this.segmentation_section_title = '[data-testid="segmentations__title"]';
+    this.segmentation_section_title = '[data-testid="customer-analysis__title"]';
     // segmentation card BRAVE
     // -- header
     this.brave_segmentation_icon = '[data-testid="segmentations__highest_paying_customers__icon"]';
@@ -36,7 +38,7 @@ constructor(page) {
     this.brave_segmentation_tips = '[data-testid="segmentations__highest_paying_customers__tips"]';
     this.brave_segmentation_tips_icon = '[data-testid="segmentations__highest_paying_customers__tips__icon"]';
     this.brave_segmentation_tips_title = '[data-testid="segmentations__highest_paying_customers__tips__title"]';
-    this.brave_segmentation_tips_content = '[data-testid="segmentations__highest_paying_customers__tips__content"]';
+    this.brave_segmentation_tips_content = '[data-testid="segmentations__highest_paying_customers__tips__content"] > li';
     // link
     this.brave_segmentation_create_promotion_link = '[data-testid="segmentations__highest_paying_customers__create-promotion-link"]';
     // segmentation card LOYAL
@@ -59,7 +61,7 @@ constructor(page) {
     this.loyal_segmentation_tips = '[data-testid="segmentations__loyal_customers__tips"]';
     this.loyal_segmentation_tips_icon = '[data-testid="segmentations__loyal_customers__tips__icon"]';
     this.loyal_segmentation_tips_title = '[data-testid="segmentations__loyal_customers__tips__title"]';
-    this.loyal_segmentation_tips_content = '[data-testid="segmentations__loyal_customers__tips__content"]';
+    this.loyal_segmentation_tips_content = '[data-testid="segmentations__loyal_customers__tips__content"] > li';
     // link
     this.loyal_segmentation_create_promotion_link = '[data-testid="segmentations__loyal_customers__create-promotion-link"]';
     // segmentation card STALE
@@ -82,7 +84,7 @@ constructor(page) {
     this.stale_segmentation_tips = '[data-testid="segmentations__great_past_customers__tips"]';
     this.stale_segmentation_tips_icon = '[data-testid="segmentations__great_past_customers__tips__icon"]';
     this.stale_segmentation_tips_title = '[data-testid="segmentations__great_past_customers__tips__title"]';
-    this.stale_segmentation_tips_content = '[data-testid="segmentations__great_past_customers__tips__content"]';
+    this.stale_segmentation_tips_content = '[data-testid="segmentations__great_past_customers__tips__content"] > li';
     // link
     this.stale_segmentation_create_promotion_link = '[data-testid="segmentations__great_past_customers__create-promotion-link"]';
     // segmentation card NEW
@@ -105,7 +107,7 @@ constructor(page) {
     this.new_segmentation_tips = '[data-testid="segmentations__new_customers__tips"]';
     this.new_segmentation_tips_icon = '[data-testid="segmentations__new_customers__tips__icon"]';
     this.new_segmentation_tips_title = '[data-testid="segmentations__new_customers__tips__title"]';
-    this.new_segmentation_tips_content = '[data-testid="segmentations__new_customers__tips__content"]';
+    this.new_segmentation_tips_content = '[data-testid="segmentations__new_customers__tips__content"] > li';
     // link
     this.new_segmentation_create_promotion_link = '[data-testid="segmentations__new_customers__create-promotion-link"]';
     // segmentation card ROUTINE
@@ -128,7 +130,7 @@ constructor(page) {
     this.routine_segmentation_tips = '[data-testid="segmentations__routine_customers__tips"]';
     this.routine_segmentation_tips_icon = '[data-testid="segmentations__routine_customers__tips__icon"]';
     this.routine_segmentation_tips_title = '[data-testid="segmentations__routine_customers__tips__title"]';
-    this.routine_segmentation_tips_content = '[data-testid="segmentations__routine_customers__tips__content"]';
+    this.routine_segmentation_tips_content = '[data-testid="segmentations__routine_customers__tips__content"] > li';
     // link
     this.routine_segmentation_create_promotion_link = '[data-testid="segmentations__routine_customers__create-promotion-link"]';
     // segmentation card BEST
@@ -151,7 +153,7 @@ constructor(page) {
     this.best_segmentation_tips = '[data-testid="segmentations__best_customers__tips"]';
     this.best_segmentation_tips_icon = '[data-testid="segmentations__best_customers__tips__icon"]';
     this.best_segmentation_tips_title = '[data-testid="segmentations__best_customers__tips__title"]';
-    this.best_segmentation_tips_content = '[data-testid="segmentations__best_customers__tips__content"]';
+    this.best_segmentation_tips_content = '[data-testid="segmentations__best_customers__tips__content"] > li';
     // link
     this.best_segmentation_create_promotion_link = '[data-testid="segmentations__best_customers__create-promotion-link"]';
     // segmentation card ORDINARY
@@ -174,7 +176,7 @@ constructor(page) {
     this.regular_segmentation_tips = '[data-testid="segmentations__regular_customers__tips"]';
     this.regular_segmentation_tips_icon = '[data-testid="segmentations__regular_customers__tips__icon"]';
     this.regular_segmentation_tips_title = '[data-testid="segmentations__regular_customers__tips__title"]';
-    this.regular_segmentation_tips_content = '[data-testid="segmentations__regular_customers__tips__content"]';
+    this.regular_segmentation_tips_content = '[data-testid="segmentations__regular_customers__tips__content"] > li';
     // link
     this.regular_segmentation_create_promotion_link = '[data-testid="segmentations__regular_customers__create-promotion-link"]';
     //  segmentation footer
@@ -272,9 +274,9 @@ async validateBestCustomerSegmentationData(data){
     // -- content
     await this.page.waitForSelector(this.best_segmentation_content_total_customer_label);
     await expect(this.page.locator(this.best_segmentation_content_total_customer_label)).toHaveText('Jumlah Pelanggan');
-    await expect(this.page.locator(this.best_segmentation_content_total_customer_value)).toHaveText(data.total_order);
-    await expect(this.page.locator(this.best_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per bulan');
-    await expect(this.page.locator(this.best_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx);
+    await expect(this.page.locator(this.best_segmentation_content_total_customer_value)).toHaveText(data.total_customer);
+    await expect(this.page.locator(this.best_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per user');
+    await expect(this.page.locator(this.best_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx + ' kali');
     await expect(this.page.locator(this.best_segmentation_content_avg_spending_label)).toHaveText('Rata-rata Uang Dikeluarkan');
     await expect(this.page.locator(this.best_segmentation_content_avg_spending_value)).toHaveText(data.avg_spending);
     // -- tips box
@@ -291,9 +293,9 @@ async validateLoyalCustomerSegmentationData(data){
     // -- content
     await this.page.waitForSelector(this.loyal_segmentation_content_total_customer_label);
     await expect(this.page.locator(this.loyal_segmentation_content_total_customer_label)).toHaveText('Jumlah Pelanggan');
-    await expect(this.page.locator(this.loyal_segmentation_content_total_customer_value)).toHaveText(data.total_order);
-    await expect(this.page.locator(this.loyal_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per bulan');
-    await expect(this.page.locator(this.loyal_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx);
+    await expect(this.page.locator(this.loyal_segmentation_content_total_customer_value)).toHaveText(data.total_customer);
+    await expect(this.page.locator(this.loyal_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per user');
+    await expect(this.page.locator(this.loyal_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx + ' kali');
     await expect(this.page.locator(this.loyal_segmentation_content_avg_spending_label)).toHaveText('Rata-rata Uang Dikeluarkan');
     await expect(this.page.locator(this.loyal_segmentation_content_avg_spending_value)).toHaveText(data.avg_spending);
     // -- tips box
@@ -310,9 +312,9 @@ async validateBraveCustomerSegmentationData(data){
     // -- content
     await this.page.waitForSelector(this.brave_segmentation_content_total_customer_label);
     await expect(this.page.locator(this.brave_segmentation_content_total_customer_label)).toHaveText('Jumlah Pelanggan');
-    await expect(this.page.locator(this.brave_segmentation_content_total_customer_value)).toHaveText(data.total_order);
-    await expect(this.page.locator(this.brave_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per bulan');
-    await expect(this.page.locator(this.brave_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx);
+    await expect(this.page.locator(this.brave_segmentation_content_total_customer_value)).toHaveText(data.total_customer);
+    await expect(this.page.locator(this.brave_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per user');
+    await expect(this.page.locator(this.brave_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx + ' kali');
     await expect(this.page.locator(this.brave_segmentation_content_avg_spending_label)).toHaveText('Rata-rata Uang Dikeluarkan');
     await expect(this.page.locator(this.brave_segmentation_content_avg_spending_value)).toHaveText(data.avg_spending);
     // -- tips box
@@ -329,9 +331,9 @@ async validateRoutineCustomerSegmentationData(data){
     // -- content
     await this.page.waitForSelector(this.routine_segmentation_content_total_customer_label);
     await expect(this.page.locator(this.routine_segmentation_content_total_customer_label)).toHaveText('Jumlah Pelanggan');
-    await expect(this.page.locator(this.routine_segmentation_content_total_customer_value)).toHaveText(data.total_order);
-    await expect(this.page.locator(this.routine_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per bulan');
-    await expect(this.page.locator(this.routine_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx);
+    await expect(this.page.locator(this.routine_segmentation_content_total_customer_value)).toHaveText(data.total_customer);
+    await expect(this.page.locator(this.routine_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per user');
+    await expect(this.page.locator(this.routine_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx + ' kali');
     await expect(this.page.locator(this.routine_segmentation_content_avg_spending_label)).toHaveText('Rata-rata Uang Dikeluarkan');
     await expect(this.page.locator(this.routine_segmentation_content_avg_spending_value)).toHaveText(data.avg_spending);
     // -- tips box
@@ -348,9 +350,9 @@ async validateNewCustomerSegmentationData(data){
     // -- content
     await this.page.waitForSelector(this.new_segmentation_content_total_customer_label);
     await expect(this.page.locator(this.new_segmentation_content_total_customer_label)).toHaveText('Jumlah Pelanggan');
-    await expect(this.page.locator(this.new_segmentation_content_total_customer_value)).toHaveText(data.total_order);
-    await expect(this.page.locator(this.new_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per bulan');
-    await expect(this.page.locator(this.new_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx);
+    await expect(this.page.locator(this.new_segmentation_content_total_customer_value)).toHaveText(data.total_customer);
+    await expect(this.page.locator(this.new_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per user');
+    await expect(this.page.locator(this.new_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx + ' kali');
     await expect(this.page.locator(this.new_segmentation_content_avg_spending_label)).toHaveText('Rata-rata Uang Dikeluarkan');
     await expect(this.page.locator(this.new_segmentation_content_avg_spending_value)).toHaveText(data.avg_spending);
     // -- tips box
@@ -367,9 +369,9 @@ async validateStaleCustomerSegmentationData(data){
     // -- content
     await this.page.waitForSelector(this.stale_segmentation_content_total_customer_label);
     await expect(this.page.locator(this.stale_segmentation_content_total_customer_label)).toHaveText('Jumlah Pelanggan');
-    await expect(this.page.locator(this.stale_segmentation_content_total_customer_value)).toHaveText(data.total_order);
-    await expect(this.page.locator(this.stale_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per bulan');
-    await expect(this.page.locator(this.stale_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx);
+    await expect(this.page.locator(this.stale_segmentation_content_total_customer_value)).toHaveText(data.total_customer);
+    await expect(this.page.locator(this.stale_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per user');
+    await expect(this.page.locator(this.stale_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx + ' kali');
     await expect(this.page.locator(this.stale_segmentation_content_avg_spending_label)).toHaveText('Rata-rata Uang Dikeluarkan');
     await expect(this.page.locator(this.stale_segmentation_content_avg_spending_value)).toHaveText(data.avg_spending);
     // -- tips box
@@ -386,9 +388,9 @@ async validateRegularSegmentationData(data){
     // -- content
     await this.page.waitForSelector(this.regular_segmentation_content_total_customer_label);
     await expect(this.page.locator(this.regular_segmentation_content_total_customer_label)).toHaveText('Jumlah Pelanggan');
-    await expect(this.page.locator(this.regular_segmentation_content_total_customer_value)).toHaveText(data.total_order);
-    await expect(this.page.locator(this.regular_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per bulan');
-    await expect(this.page.locator(this.regular_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx);
+    await expect(this.page.locator(this.regular_segmentation_content_total_customer_value)).toHaveText(data.total_customer);
+    await expect(this.page.locator(this.regular_segmentation_content_avg_trx_label)).toHaveText('Rata-rata Transaksi per user');
+    await expect(this.page.locator(this.regular_segmentation_content_avg_trx_value)).toHaveText(data.avg_trx + ' kali');
     await expect(this.page.locator(this.regular_segmentation_content_avg_spending_label)).toHaveText('Rata-rata Uang Dikeluarkan');
     await expect(this.page.locator(this.regular_segmentation_content_avg_spending_value)).toHaveText(data.avg_spending);
     // -- tips box
@@ -399,72 +401,111 @@ async validateRegularSegmentationData(data){
 
 // Tips pelanggan terbaik
 async validateBestCustomerTipsSegmentationData(){
-    const content = ''
+    const tips1 = 'Berikan program loyalty (contohnya Beli 10 gratis 1, Poin setiap transaksi yang bisa ditukar)';
+    const tips2 = 'Setiap ada produk baru, beritahu mereka terlebih dahulu';
+    const tips3 = 'Pelanggan ini berani membayar untuk produkmu, jadi tak perlu sering memberi diskon untuk mereka';
+    const tips4 = 'Berikan nilai tambah untuk setiap transaksi';
+    const tips5 = 'Beri rekomendasi produk berdasarkan riwayat pembelian terakhir';
+    const tips6 = 'Lakukan interaksi dengan mereka (misal interview) untuk mencari tahu kebutuhan, masukan dan kesulitan yang dialami';
+
     // -- tips box
     await this.page.waitForSelector(this.best_segmentation_tips);
     await expect(this.page.locator(this.best_segmentation_tips_icon)).toBeVisible();
     await expect(this.page.locator(this.best_segmentation_tips_title)).toHaveText('Info tambahan:');
-    await expect(this.page.locator(this.best_segmentation_tips_content)).toHaveText(content);
+    await expect(this.page.locator(this.best_segmentation_tips_content).nth(0)).toHaveText(tips1);
+    await expect(this.page.locator(this.best_segmentation_tips_content).nth(1)).toHaveText(tips2);
+    await expect(this.page.locator(this.best_segmentation_tips_content).nth(2)).toHaveText(tips3);
+    await expect(this.page.locator(this.best_segmentation_tips_content).nth(3)).toHaveText(tips4);
+    await expect(this.page.locator(this.best_segmentation_tips_content).nth(4)).toHaveText(tips5);
+    await expect(this.page.locator(this.best_segmentation_tips_content).nth(5)).toHaveText(tips6);
 }
 
 // Tips pelanggan setia
 async validateLoyalCustomerTipsSegmentationData(){
-    const content = ''
+    const tips1 = 'Berikan program loyalty (contohnya Beli 10 gratis 1, Poin setiap transaksi yang bisa ditukar)';
+    const tips2 = 'Buat program referral dengan memberi mereka bonus setiap kali orang lain berbelanja';
+    const tips3 = 'Beri bonus yang bermanfaat untuk setiap transaksi, seperti ongkos kirim gratis';
+    const tips4 = 'Lakukan interaksi dengan mereka (misal interview) untuk mencari tahu kebutuhan, masukan dan kesulitan yang dialami';
     // -- tips box
     await this.page.waitForSelector(this.loyal_segmentation_tips);
     await expect(this.page.locator(this.loyal_segmentation_tips_icon)).toBeVisible();
     await expect(this.page.locator(this.loyal_segmentation_tips_title)).toHaveText('Info tambahan:');
-    await expect(this.page.locator(this.loyal_segmentation_tips_content)).toHaveText(content);
+    await expect(this.page.locator(this.loyal_segmentation_tips_content).nth(0)).toHaveText(tips1);
+    await expect(this.page.locator(this.loyal_segmentation_tips_content).nth(1)).toHaveText(tips2);
+    await expect(this.page.locator(this.loyal_segmentation_tips_content).nth(2)).toHaveText(tips3);
+    await expect(this.page.locator(this.loyal_segmentation_tips_content).nth(3)).toHaveText(tips4);
+
 }
 
 // Tips pelanggan berani bayar mahal
 async validateBraveCustomerTipsSegmentationData(){
-    const content = ''
+    const tips1 = 'Berikan hal-hal yang premium untuk mereka. Misalnya layanan prioritas, jual produk yang lebih mahal dan lebih berkualitas';
+    const tips2 = 'Lakukan upselling, tawarkan produk lain setiap kali mereka bertransaksi';
+    const tips3 = 'Pelanggan ini berani membayar untuk produkmu, jadi tak perlu sering memberi diskon untuk mereka';
+    const tips4 = 'Lakukan interaksi dengan mereka (misal interview) untuk mencari tahu kebutuhan, masukan dan kesulitan yang dialami';
+
     // -- tips box
     await this.page.waitForSelector(this.brave_segmentation_tips);
     await expect(this.page.locator(this.brave_segmentation_tips_icon)).toBeVisible();
     await expect(this.page.locator(this.brave_segmentation_tips_title)).toHaveText('Info tambahan:');
-    await expect(this.page.locator(this.brave_segmentation_tips_content)).toHaveText(content);
+    await expect(this.page.locator(this.brave_segmentation_tips_content).nth(0)).toHaveText(tips1);
+    await expect(this.page.locator(this.brave_segmentation_tips_content).nth(1)).toHaveText(tips2);
+    await expect(this.page.locator(this.brave_segmentation_tips_content).nth(2)).toHaveText(tips3);
+    await expect(this.page.locator(this.brave_segmentation_tips_content).nth(3)).toHaveText(tips4);
 }
 
 // Tips pelanggan rutin transaksi
 async validateRoutineCustomerTipsSegmentationData(){
-    const content = ''
+    const tips1 = 'Berikan program loyalty (contohnya Beli 10 gratis 1, Poin setiap transaksi yang bisa ditukar)';
+    const tips2 = 'Buat mereka untuk mau membayar lebih misalnya dengan memberikan diskon lebih setiap belanja minimum sekian rupiah';
+
     // -- tips box
     await this.page.waitForSelector(this.routine_segmentation_tips);
     await expect(this.page.locator(this.routine_segmentation_tips_icon)).toBeVisible();
     await expect(this.page.locator(this.routine_segmentation_tips_title)).toHaveText('Info tambahan:');
-    await expect(this.page.locator(this.routine_segmentation_tips_content)).toHaveText(content);
+    await expect(this.page.locator(this.routine_segmentation_tips_content).nth(0)).toHaveText(tips1);
+    await expect(this.page.locator(this.routine_segmentation_tips_content).nth(1)).toHaveText(tips2);
 }
 
 // Tips pelanggan baru
 async validateNewCustomerTipsSegmentationData(){
-    const content = ''
+    const tips1 = 'Berikan promo yang mendorong mereka untuk melakukan transaksi lebih lanjut. Misalnya diskon untuk pembelian selanjutnya';
+    const tips2 = 'Lakukan interaksi dengan mereka (misal interview) untuk mencari tahu kebutuhan, masukan dan kesulitan yang dialami';
+
     // -- tips box
     await this.page.waitForSelector(this.new_segmentation_tips);
     await expect(this.page.locator(this.new_segmentation_tips_icon)).toBeVisible();
     await expect(this.page.locator(this.new_segmentation_tips_title)).toHaveText('Info tambahan:');
-    await expect(this.page.locator(this.new_segmentation_tips_content)).toHaveText(content);
+    await expect(this.page.locator(this.new_segmentation_tips_content).nth(0)).toHaveText(tips1);
+    await expect(this.page.locator(this.new_segmentation_tips_content).nth(1)).toHaveText(tips2);
 }
 
 // Tips pelanggan lama tidak transaksi
 async validateStaleCustomerTipsSegmentationData(){
-    const content = ''
+    const tips1 = 'Jika kamu memiliki pelanggan di segmen lain, kamu bisa fokus pada pelanggan di segmen yang lain';
+    const tips2 = 'Lakukan promosi untuk mendorong mereka mencoba bertransaksi kembali';
+    const tips3 = 'Lakukan interaksi dengan mereka (misal interview) untuk mencari tahu kebutuhan, masukan dan kesulitan yang dialami';
+
     // -- tips box
     await this.page.waitForSelector(this.stale_segmentation_tips);
     await expect(this.page.locator(this.stale_segmentation_tips_icon)).toBeVisible();
     await expect(this.page.locator(this.stale_segmentation_tips_title)).toHaveText('Info tambahan:');
-    await expect(this.page.locator(this.stale_segmentation_tips_content)).toHaveText(content);
+    await expect(this.page.locator(this.stale_segmentation_tips_content).nth(0)).toHaveText(tips1);
+    await expect(this.page.locator(this.stale_segmentation_tips_content).nth(1)).toHaveText(tips2);
+    await expect(this.page.locator(this.stale_segmentation_tips_content).nth(2)).toHaveText(tips3);
 }
 
 // Tips pelanggan biasa
 async validateRegularCustomerTipsSegmentationData(){
-    const content = ''
+    const tips1 = 'Pembeli ini tidak memiliki karakteristik yang khusus.';
+    const tips2 = 'Coba lakukan strategi yang ada di grup lainnya untuk mengurangi jumlah pembeli yang masuk kategori biasa.';
+
     // -- tips box
     await this.page.waitForSelector(this.regular_segmentation_tips);
     await expect(this.page.locator(this.regular_segmentation_tips_icon)).toBeVisible();
     await expect(this.page.locator(this.regular_segmentation_tips_title)).toHaveText('Info tambahan:');
-    await expect(this.page.locator(this.regular_segmentation_tips_content)).toHaveText(content);
+    await expect(this.page.locator(this.regular_segmentation_tips_content).nth(0)).toHaveText(tips1);
+    await expect(this.page.locator(this.regular_segmentation_tips_content).nth(1)).toHaveText(tips2);
 }
 
 // pelanggan terbaik
@@ -564,11 +605,23 @@ async validateNoDataForRegularCustomerSegmentation(){
 }
 
 async validateNoCustomerData(){
-    await this.page.waitForSelector(this.add_marketplace_button);
+    await this.page.waitForSelector(this.import_order_data_button);
+    await expect(this.page.locator(this.import_button)).toBeVisible();
     await expect(this.page.locator(this.no_data_image)).toBeVisible();
     await expect(this.page.locator(this.no_data_text)).toHaveText('Belum ada data order, mulai berjualan atau impor data order dari toko online Kamu.');
     await expect(this.page.locator(this.import_order_data_button + ' span')).toHaveText('Impor Data Order')
     await expect(this.page.locator(this.add_marketplace_button)).not.toBeVisible();
+    await expect(this.page.locator(this.import_order_data_button)).toBeEnabled();
+}
+
+async validateNoMarketplaceConnection(){
+    await this.page.waitForSelector(this.add_marketplace_button);
+    await expect(this.page.locator(this.import_button)).toBeVisible();
+    await expect(this.page.locator(this.no_data_image)).toBeVisible();
+    await expect(this.page.locator(this.no_data_text)).toHaveText('Belum ada toko online terkoneksi, sambungkan toko online atau impor data order dari toko online Kamu.');
+    await expect(this.page.locator(this.add_marketplace_button)).toHaveText('Koneksi Toko Online');
+    await expect(this.page.locator(this.import_order_data_button + ' span')).toHaveText('Impor Data Order')
+    await expect(this.page.locator(this.add_marketplace_button)).toBeEnabled();
     await expect(this.page.locator(this.import_order_data_button)).toBeEnabled();
 }
 

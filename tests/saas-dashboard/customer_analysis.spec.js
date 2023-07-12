@@ -23,7 +23,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('[Defect-6882] Customer Demography - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
+test('Customer Demography - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -105,7 +105,7 @@ test('Customer Demography - Check title of Customer Demographic ( tags: @melaka-
 
 });
 
-test('[Defect-6882] Customer Demography - User have no marketplace connection can access to marketplace connection from customer demography ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Demography - User have no marketplace connection can access to marketplace connection from customer demography ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'}
@@ -370,11 +370,11 @@ test('Customer Demography - Verify DKI Jakarta detail infographic for all market
     await customerDemographyPage.validateDKIData(jakartaData);
 });
 
-test.skip('Customer Segmentation - Verify customer segmentations default page (no customer data) ( tags: @x-melaka-cust-analysis )', async ({page})=>
+test('Customer Segmentation - Verify customer segmentations when no connection( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
 {
     // Test data
     // Need to fill the data
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
+    const account = {email:process.env[env+'_EMAIL_NO_CONNECTION'], password:process.env[env+'_PASSWORD_NO_CONNECTION']};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -383,18 +383,42 @@ test.skip('Customer Segmentation - Verify customer segmentations default page (n
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify customer demography pages
-    await customerDemographyPage.clickCustomerSegmentationTab();
+    await customerAnalysisPage.clickCustomerSegmentationTab();
+    // Validate customer segmentation when has data
+    await customerSegmentationPage.validateNoMarketplaceConnection();
+});
+
+test('Customer Segmentation - Verify customer segmentations when has connection but no customer data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
+{
+    // Test data
+    // Need to fill the data
+    const account = {email:process.env[env+'_AJ_EMPTY_DATA_USERNAME'], password:process.env[env+'_AJ_EMPTY_DATA_PASSWORD']};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // Verify customer demography pages
+    await customerAnalysisPage.clickCustomerSegmentationTab();
     // Validate customer segmentation when has data
     await customerSegmentationPage.validateNoCustomerData();
 });
 
-test.skip('Customer Segmentation - Verify customer segmentations when customer segmentation data already generated( tags: @x-melaka-cust-analysis )', async ({page})=>
+test('Customer Segmentation - Verify customer segmentations when customer segmentation data already generated( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
-    const data = {best:'',loyal:'',brave:'',routine:'',new:'',stale:'',regular:''};
-
+    const best_data = {percentage:'30%', total_customer:'67', avg_trx:'5', avg_spending:'Rp 2.000.000'}
+    const loyal_data = {percentage:'12%', total_customer:'13', avg_trx:'1', avg_spending:'Rp 100.000'}
+    const brave_data = {percentage:'15%', total_customer:'2', avg_trx:'3', avg_spending:'Rp 900.000'}
+    const routine_data = {percentage:'13%', total_customer:'2', avg_trx:'2', avg_spending:'Rp 400.000'}
+    const new_data = {percentage:'6%', total_customer:'1', avg_trx:'1', avg_spending:'Rp 50.000'}
+    const stale_data = {percentage:'19%', total_customer:'1', avg_trx:'4', avg_spending:'Rp 1.000.000'}
+    const regular_data = {percentage:'5%', total_customer:'2', avg_trx:'1', avg_spending:'Rp 500.000'}
+    const data = {best:best_data,loyal:loyal_data,brave:brave_data,routine:routine_data,new:new_data,stale:stale_data,regular:regular_data};
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -402,7 +426,7 @@ test.skip('Customer Segmentation - Verify customer segmentations when customer s
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify customer demography pages
-    await customerDemographyPage.clickCustomerSegmentationTab();
+    await customerAnalysisPage.clickCustomerSegmentationTab();;
     // Validate customer segmentation when has data
     await customerSegmentationPage.validateCustomerSegmentation(data);
 });
@@ -420,7 +444,7 @@ test.skip('Customer Segmentation - Verify customer segmentations when return no 
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify customer demography pages
-    await customerDemographyPage.clickCustomerSegmentationTab();
+    await customerAnalysisPage.clickCustomerSegmentationTab();;
     // Validate customer segmentation when has data
     await customerSegmentationPage.validateNoCustomerSegmentationData();
 });
