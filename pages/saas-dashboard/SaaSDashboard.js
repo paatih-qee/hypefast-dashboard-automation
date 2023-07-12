@@ -47,6 +47,7 @@ const {PriceMonitoring_KeywordDetailsPage} = require('./PriceMonitoring_KeywordD
 const {PromotionWhatsappPage} = require("./PromotionWhatsappPage");
 const {PromotionWhatsapp_PromotionPage} = require("./PromotionWhatsapp_PromotionPage");
 const {PromotionWhatsapp_RecipientProductPage} = require("./PromotionWhatsapp_RecipientProductPage");
+const {PromotionWhatsapp_BroadcastSettingPage} = require("./PromotionWhatsapp_BroadcastSettingPage");
 const {MelakaCatalogPromotionPage} = require('./MelakaCatalogPromotionPage');
 const {MelakaCatalogPromotionCreatePage} = require('./MelakaCatalogPromotionCreatePage');
 const {MelakaCatalogPromotionBuyerPage} = require('./MelakaCatalogPromotionBuyerPage');
@@ -105,6 +106,7 @@ constructor(page) {
     this.promotionWhatsappPage = new PromotionWhatsappPage(this.page);
     this.promotionWhatsappPromotionPage = new PromotionWhatsapp_PromotionPage(this.page);
     this.promotionWhatsappRecipientProductPage = new PromotionWhatsapp_RecipientProductPage(this.page);
+    this.promotionWhatsappBroadcastSettingPage = new PromotionWhatsapp_BroadcastSettingPage(this.page);
     this.melakaCatalogPromotionPage = new MelakaCatalogPromotionPage(this.page);
     this.melakaCatalogPromotionCreatePage = new MelakaCatalogPromotionCreatePage(this.page);
     this.melakaCatalogPromotionBuyerPage = new MelakaCatalogPromotionBuyerPage(this.page);
@@ -305,6 +307,10 @@ getPromotionWhatsappRecipientProductPage(){
 
 getPromotionWhatsappPromotionPage(){
     return this.promotionWhatsappPromotionPage;
+}
+
+getPromotionWhatsappBroadcastSettingPage(){
+    return this.promotionWhatsappBroadcastSettingPage;
 }
 
 getMelakaCatalogPromotionPage(){

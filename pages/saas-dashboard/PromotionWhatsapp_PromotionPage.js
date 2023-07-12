@@ -15,6 +15,7 @@ constructor(page) {
     this.whatsapp_laporan_pengaturan = '[data-testid="whatsapp-report__button__setting"]';
     this.whatsapp_laporan_desc_icon = '[data-testid="whatsapp-report__icon__desc"]';
     this.whatsapp_laporan_desc_text = '[data-testid="whatsapp-report__text__desc"]';
+    this.whatsapp_laporan_status_text = '[data-testid="whatsapp-report__text__insights-status"]';
     // Riwayat Broadcast (SAAS-4267)
     this.whatsapp_riwayat_broadcast_icon = '[data-testid="whatsapp-history__icon__icon"]';
     this.whatsapp_riwayat_broadcast_title = '[data-testid="whatsapp-history__text__title"]';
@@ -47,11 +48,15 @@ constructor(page) {
 }
 
 async validatePromotionInsight() {
-    await expect(this.page.locator(this.whatsapp_laporan_icon)).toBeVisible({timeout:3000});
+    await expect(this.page.locator(this.whatsapp_laporan_icon)).toBeVisible({timeout:5000});
     await expect(this.page.locator(this.whatsapp_laporan_title)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_laporan_pengaturan)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_laporan_desc_icon)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_laporan_desc_text)).toBeVisible();
+}
+
+async clickPengaturanBroadcast() {
+    await this.page.click(this.whatsapp_laporan_pengaturan, {timeout:3000});
 }
 
 async validatePromotionHistoryEmptyState() {
@@ -83,6 +88,96 @@ async validatePromotionHistoryExpanded() {
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_terkirim_value)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_title)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_value)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_value)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_dibaca_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_dibaca_value)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_rasio_keberhasilan_title)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_rasio_keberhasilan_value)).toBeVisible();
+}
+
+async validateRiwayatBroadcastEmptyOrNot(state) {
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_icon)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_title)).toBeVisible();
+
+    if (state) {
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_title)).toBeVisible({timeout:5000});
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_datetime)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_status)).toBeVisible();
+
+        // Validate Riwayat Broadcast's Metrics
+        await this.page.click(this.whatsapp_riwayat_broadcast_card_detail_button, {timeout:3000});
+
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_penerima_title)).toBeVisible({timeout:5000});
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_penerima_value)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_terkirim_title)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_terkirim_value)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_title)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_value)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_title)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_value)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_dibaca_title)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_dibaca_value)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_rasio_keberhasilan_title)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_rasio_keberhasilan_value)).toBeVisible();
+    } else {
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_riwayat_empty_image)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_riwayat_broadcast_riwayat_empty_title)).toBeVisible();
+    }
+}
+
+async validateInsightEmptyOrNot(state) {
+    await expect(this.page.locator(this.whatsapp_laporan_desc_icon)).toBeVisible({timeout:5000});
+
+    if (state) {
+        await expect(this.page.locator(this.whatsapp_laporan_desc_text)).toBeVisible();
+        await expect(this.page.locator(this.whatsapp_laporan_status_text)).toBeVisible();
+    } else {
+        await expect(this.page.locator(this.whatsapp_laporan_desc_text)).not.toBeVisible();
+        await expect(this.page.locator(this.whatsapp_laporan_status_text)).not.toBeVisible();
+    }
+}
+
+async checkInsightDescriptionText(description) {
+    await expect(this.page.locator(this.whatsapp_laporan_desc_text)).toHaveText(description);
+}
+
+async checkInsightDescriptionStatus(status) {
+    switch (status.toLowerCase()) {
+        case 'masih bisa diimprove' :
+            await expect(this.page.locator(this.whatsapp_laporan_status_text)).toHaveText('Masih bisa diimprove!');
+            break;
+        case 'cukup baik tingkatkan' :
+            await expect(this.page.locator(this.whatsapp_laporan_status_text)).toHaveText('Cukup baik! tingkatkan');
+            break;
+        case 'performa campaign bagus' :
+            await expect(this.page.locator(this.whatsapp_laporan_status_text)).toHaveText('Performa campaign bagus!');
+            break;
+    }
+}
+
+async checkJumlahPenerimaNumber(number) {
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_penerima_value)).toHaveText(number);
+}
+
+async checkJumlahPesanTerkirim(percentage) {
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_terkirim_value)).toHaveText(percentage);
+}
+
+async checkJumlahPesanDiterima(percentage) {
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_value)).toHaveText(percentage);
+}
+
+async checkJumlahLinkDibuka(percentage) {
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_value)).toHaveText(percentage);
+}
+
+async checkJumlahPesanDibaca(percentage) {
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_dibaca_value)).toHaveText(percentage);
+}
+
+async checkJumlahRasioKeberhasilan(percentage) {
+    await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_rasio_keberhasilan_value)).toHaveText(percentage);
 }
 
 }

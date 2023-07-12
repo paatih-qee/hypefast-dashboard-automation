@@ -77,8 +77,10 @@ constructor(page) {
     this.whatsapp_kirim_broadcast_ya_kirim_sekarang_button = '[data-testid="whatsapp-send-broadcast__button__send"]';
     this.whatsapp_kirim_broadcast_batal_button = '[data-testid="whatsapp-send-broadcast__button__cancel"]';
     // Notification Snackbar
-    this.whatsapp_success_notif = '[data-testid="broadcast__snackbar__success__message"]';
-    this.whatsapp_failed_notif = '[data-testid="broadcast__snackbar__failed__message"]';
+    this.whatsapp_success_notif = '[data-testid="broadcast__snackbar__success"]';
+    this.whatsapp_failed_notif = '[data-testid="broadcast__snackbar__failed"]';
+    this.whatsapp_success_notif_message = '[data-testid="broadcast__snackbar__success__message"]';
+    this.whatsapp_failed_notif_message = '[data-testid="broadcast__snackbar__failed__message"]';
     this.whatsapp_download_template_success_notif = '[data-testid="whatsapp-import-recipient__text__download-snackbar__message"]';
 
 }
@@ -244,6 +246,7 @@ async uploadRecipientCSV(file) {
 }
 
 async validateUploadRecipientNotif(state) {
+    await this.page.waitForTimeout(1000);
     if (state) {
         await expect(this.page.locator(this.whatsapp_success_notif)).toHaveText('Upload daftar penerima berhasil!');
     } else {

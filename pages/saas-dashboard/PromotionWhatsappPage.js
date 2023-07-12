@@ -38,6 +38,7 @@ constructor(page) {
     this.whatsapp_penerima_card_checkbox_dynamic = '(//*[@data-testid="whatsapp-recipient____recipient-checkbox"])';
     this.whatsapp_penerima_card_title = '(//*[@data-testid="whatsapp-recipient____recipient-label"])[1]/preceding-sibling::*';
     this.whatsapp_penerima_card_value = '(//*[@data-testid="whatsapp-recipient____recipient-label"])[1]';
+    this.whatsapp_penerima_card_value_dynamic = '(//*[@data-testid="whatsapp-recipient____recipient-label"])';
     this.whatsapp_penerima_card_lihat = '[data-testid="whatsapp-recipient__button__recipient-card"]';
     this.whatsapp_penerima_label_terpilih_text = '[data-testid="whatsapp-recipient__text__recipient-selected-label"]';
     this.whatsapp_penerima_label_terpilih_value = '[data-testid="whatsapp-recipient__text__recipient-selected-value"]';
@@ -46,11 +47,13 @@ constructor(page) {
     this.whatsapp_penerima_broadcast_button = '[data-testid="whatsapp-recipient__button__recipient-selected-broadcast"]';
     this.whatsapp_penerima_belum_ada_penerima_icon = '[data-testid="whatsapp-recipient____image__empty-state"]';
     this.whatsapp_penerima_belum_ada_penerima_desc = '[data-testid="whatsapp-recipient____description__empty-state"]';
+    this.whatsapp_penerima_label_lihat_button = '(//*[@data-testid="whatsapp-recipient____button__recipient-card"])';
+    this.whatsapp_daftar_penerima_label_value = '(//*[@data-testid="whatsapp-recipient____recipient-checkbox__text"])';
     // Promosi tab
     this.whatsapp_promosi_tab = '[data-testid="whatsapp-broadcast__text__tab"]:nth-child(2)';
     // Notification Snackbar
-    this.whatsapp_success_notif = '[data-testid="broadcast__snackbar__success]';
-    this.whatsapp_failed_notif = '[data-testid="broadcast__snackbar__failed]';
+    this.whatsapp_success_notif = '[data-testid="broadcast__snackbar__success__message"]';
+    this.whatsapp_failed_notif = '[data-testid="broadcast__snackbar__failed__message"]';
     // Daftar Penerima (SAAS-4414)
     this.whatsapp_daftar_penerima_title = '[data-testid="whatsapp-recipient-list-popup__text__title"]';
     this.whatsapp_daftar_penerima_close_icon = '[data-testid="whatsapp-recipient-list-popup__icon__close"]';
@@ -58,9 +61,12 @@ constructor(page) {
     this.whatsapp_daftar_penerima_delete_button = '[data-testid="whatsapp-recipient-list-popup__button__delete"]';
     this.whatsapp_daftar_penerima_header = '[data-testid="whatsapp-recipient-list-popup__text__recipient-list-header"]';
     this.whatsapp_daftar_penerima_total = '[data-testid="whatsapp-recipient-list-popup__text__recipient-list-total"]';
-    this.whatsapp_daftar_penerima_name = '[data-testid="whatsapp-recipient-list-popup__text__recipient-name"]';
-    this.whatsapp_daftar_penerima_number = '[data-testid="whatsapp-recipient-list-popup__text__recipient-number"]';
-    this.whatsapp_daftar_penerima_close_button = '[data-testid="whatsapp-recipient-list-popup__button__close"]';
+    this.whatsapp_daftar_penerima_name = '(//*[@data-testid="whatsapp-recipient-list-popup__text__recipient-name"])';
+    this.whatsapp_daftar_penerima_number = '(//*[data-testid="whatsapp-recipient-list-popup__text__recipient-number"])';
+    // Pagination Daftar Penerima (SAAS-4415)
+    this.whatsapp_penerima_page_current = '[data-testid="whatsapp-recipient-list-popup__index"]';
+    this.whatsapp_penerima_page_arrow_left = '[data-testid="whatsapp-recipient-list-popup__arrow__previous"]';
+    this.whatsapp_penerima_page_arrow_right = '[data-testid="whatsapp-recipient-list-popup__arrow__next"]';
 }
 
 async validateDisclaimerPromosiWhatsapp(visibility='visible') {
@@ -119,6 +125,17 @@ async validatePromosiWhatsappHeader() {
     } else {
         await expect(this.page.locator(this.whatsapp_kuota_kamu_habis_desc)).toBeVisible({timeout:5000});
     }
+}
+
+async expectReducedWhatsappQuota(expect_reduce) {
+    let wa_quota = await this.page.textContent(this.whatsapp_kuota_nomor, {timeout:5000});
+    wa_quota =  wa_quota.replace(/\D+/g, '');
+    return wa_quota - expect_reduce;
+}
+
+async validateReducedWhatsappQuota(after_reduced) {
+    await this.page.waitForTimeout(5000);
+    await expect(this.page.locator(this.whatsapp_kuota_nomor)).toHaveText('Kuota ' + after_reduced + ' nomor', {timeout:1000});
 }
 
 async validatePromosiWhatsappPage() {
@@ -194,7 +211,7 @@ async validateWhatsappQuotaState(state) {
     if (state) {
         await expect(this.page.locator(this.whatsapp_kuota_nomor)).toContainText(/Kuota\s\d{1,4}\snomor/);
     } else {
-        await expect(this.page.locator(this.whatsapp_kuota_kamu_habis_desc)).toHaveText('Kuota Habis');
+        await expect(this.page.locator(this.whatsapp_kuota_kamu_habis_desc)).toHaveText('Kuota Habis', {timeout:5000});
     }
 }
 
@@ -226,6 +243,68 @@ async validateSendBroadcastToRecipient(state) {
         await expect(this.page.locator(this.whatsapp_success_notif)).toHaveText('Broadcast berhasil dibuat!', {timeout:5000});
     } else {
         await expect(this.page.locator(this.whatsapp_failed_notif)).toHaveText('Broadcast gagal dibuat. Silakan coba lagi!', {timeout:5000});
+    }
+}
+
+async clickLihatLabel(index) {
+    await this.page.locator(this.whatsapp_penerima_label_lihat_button + '['+index+']', {timeout:5000}).click();
+}
+
+async getNamaLabel(index) {
+    return await this.page.textContent(this.whatsapp_daftar_penerima_label_value + '['+index+']', {timeout: 5000});
+}
+
+async getNumberDaftarPenerima(index) {
+    let stringValue = await this.page.textContent(this.whatsapp_penerima_card_value_dynamic + '['+index+']', {timeout:5000});
+    return stringValue.replace(/\D+/g, '');
+}
+
+async getTotalPenerima() {
+    let stringValue = await this.page.textContent(this.whatsapp_daftar_penerima_total, {timeout:5000});
+    return stringValue.replace(/\D+/g, '');
+}
+
+async validateRecipientListElements(label, amount) {
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_title)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_close_icon)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_label)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_delete_button)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_header)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_total)).toBeVisible();
+    await expect(await this.page.textContent(this.whatsapp_daftar_penerima_label + ' span')).toEqual(label);
+    await expect(await this.getTotalPenerima()).toEqual(amount);
+
+    for (let a = 0; amount > a; amount--) {
+        await expect(this.page.locator(this.whatsapp_daftar_penerima_name + '['+amount+']')).toBeVisible({timeout:1000});
+        await expect(this.page.locator(this.whatsapp_daftar_penerima_number + '['+amount+']')).toBeVisible;
+    }
+}
+
+async validateListRecipientCurrentPage(currentPage) {
+    await expect(this.page.locator(this.whatsapp_penerima_page_current + ' span:visible')).toHaveText(currentPage);
+}
+
+async validateListRecipientArrowState(direction, state) {
+    if (state.toLowerCase() === 'enabled') {
+        if (direction.toLowerCase() === 'left') {
+            await expect(this.page.locator(this.whatsapp_penerima_page_arrow_left)).toBeEnabled();
+        } else {
+            await expect(this.page.locator(this.whatsapp_penerima_page_arrow_right)).toBeEnabled();
+        }
+    } else {
+        if (direction.toLowerCase() === 'left') {
+            await expect(this.page.locator(this.whatsapp_penerima_page_arrow_left)).toBeDisabled();
+        } else {
+            await expect(this.page.locator(this.whatsapp_penerima_page_arrow_right)).toBeDisabled();
+        }
+    }
+}
+
+async listRecipientClickArrow(direction) {
+    if (direction.toLowerCase() === 'left') {
+        await this.page.click(this.whatsapp_penerima_page_arrow_left, {timeout:1000});
+    } else {
+        await this.page.click(this.whatsapp_penerima_page_arrow_right, {timeout:1000});
     }
 }
 
