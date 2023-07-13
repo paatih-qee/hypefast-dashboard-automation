@@ -148,7 +148,7 @@ async checkInsightDescriptionStatus(status) {
             await expect(this.page.locator(this.whatsapp_laporan_status_text)).toHaveText('Masih bisa diimprove!');
             break;
         case 'cukup baik tingkatkan' :
-            await expect(this.page.locator(this.whatsapp_laporan_status_text)).toHaveText('Cukup baik! tingkatkan');
+            await expect(this.page.locator(this.whatsapp_laporan_status_text)).toHaveText('Cukup baik! Tingkatkan!');
             break;
         case 'performa campaign bagus' :
             await expect(this.page.locator(this.whatsapp_laporan_status_text)).toHaveText('Performa campaign bagus!');

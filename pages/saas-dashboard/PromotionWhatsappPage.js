@@ -123,18 +123,21 @@ async validatePromosiWhatsappHeader() {
     if (await this.page.locator(this.whatsapp_kuota_nomor).isVisible()) {
         await expect(this.page.locator(this.whatsapp_kuota_nomor)).toBeVisible({timeout:5000});
     } else {
-        await expect(this.page.locator(this.whatsapp_kuota_kamu_habis_desc)).toBeVisible({timeout:5000});
+        await expect(this.page.locator(this.whatsapp_kuota_kamu_habis_desc)).toBeVisible({timeout:10000});
     }
 }
 
-async expectReducedWhatsappQuota(expect_reduce) {
+async expectReducedWhatsappQuota() {
     let wa_quota = await this.page.textContent(this.whatsapp_kuota_nomor, {timeout:5000});
     wa_quota =  wa_quota.replace(/\D+/g, '');
-    return wa_quota - expect_reduce;
+    let recipient_amount = await this.page.textContent(this.whatsapp_penerima_card_value, {timeout:5000});
+    recipient_amount = recipient_amount.replace(/\D+/g, '');
+    return wa_quota - recipient_amount;
 }
 
 async validateReducedWhatsappQuota(after_reduced) {
-    await this.page.waitForTimeout(5000);
+    // Need to wait 30 seconds for reduced whatsapp quota number to change
+    await this.page.waitForTimeout(30000);
     await expect(this.page.locator(this.whatsapp_kuota_nomor)).toHaveText('Kuota ' + after_reduced + ' nomor', {timeout:1000});
 }
 

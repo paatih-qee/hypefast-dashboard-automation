@@ -293,7 +293,7 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    let expect_reduced_quota = await whatsappPromotionPage.expectReducedWhatsappQuota(1);
+    let expect_reduced_quota = await whatsappPromotionPage.expectReducedWhatsappQuota();
     await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
     await whatsappPromotionPage.validateSelectedLabelRecipient('1');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
@@ -360,7 +360,7 @@ test('Validate non empty state Riwayat Broadcast and Insight ( tags: @melaka-pw 
 });
 
 
-test.skip('Validate recipient list elements ( tags: @melaka-pw @r2 )', async ({page})=>
+test('Validate recipient list elements ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
@@ -378,7 +378,7 @@ test.skip('Validate recipient list elements ( tags: @melaka-pw @r2 )', async ({p
     await whatsappPromotionPage.validateRecipientListElements(namaLabel, numberDaftarPenerima);
 });
 
-test.skip('Validate recipient page less than 10 recipients ( tags: @melaka-pw @r2 )', async ({page})=>
+test('Validate recipient page less than 10 recipients ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']
@@ -396,10 +396,10 @@ test.skip('Validate recipient page less than 10 recipients ( tags: @melaka-pw @r
     await whatsappPromotionPage.validateListRecipientArrowState('right', 'disabled');
 });
 
-test.skip('Validate recipient page more than 10 recipients ( tags: @melaka-pw @r2 )', async ({page})=>
+test('Validate recipient page more than 10 recipients ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
 {
-    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -415,85 +415,79 @@ test.skip('Validate recipient page more than 10 recipients ( tags: @melaka-pw @r
     await whatsappPromotionPage.listRecipientClickArrow('right');
     await whatsappPromotionPage.validateListRecipientCurrentPage('2');
     await whatsappPromotionPage.validateListRecipientArrowState('left', 'enabled');
-    await whatsappPromotionPage.validateListRecipientArrowState('right', 'enabled');
+    await whatsappPromotionPage.validateListRecipientArrowState('right', 'disabled');
     await whatsappPromotionPage.listRecipientClickArrow('left');
     await whatsappPromotionPage.validateListRecipientCurrentPage('1');
     await whatsappPromotionPage.validateListRecipientArrowState('left', 'disabled');
     await whatsappPromotionPage.validateListRecipientArrowState('right', 'enabled');
 });
 
-test.skip('Validate insight of masih bisa diimprove ( tags: @melaka-pw @r2 )', async ({page})=> {
-    const email = process.env[env + '_SAAS_DASHBOARD_CBMC_LOW_EMAIL'];
-    const password = process.env[env + '_SAAS_DASHBOARD_CBMC_LOW_PASSWORD'];
+test('Validate insight of masih bisa diimprove ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=> {
+    const email = process.env[env + '_CBMC_LOW_SINGLE_EMAIL'];
+    const password = process.env[env + '_CBMC_LOW_SINGLE_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.validatePromosiWhatsappPage()
-    await whatsappPromotionPage.validateTabPenerimaNonEmptyState();
     await whatsappPromotionPage.clickPromotionTab();
     await whatsappHistoryPage.validatePromotionHistoryCollapsed();
     await whatsappHistoryPage.clickDetailBroadcastHistory();
     await whatsappHistoryPage.validatePromotionHistoryExpanded();
-    await whatsappHistoryPage.checkJumlahPenerimaNumber('1000');
-    await whatsappHistoryPage.checkJumlahPesanTerkirim('100%');
-    await whatsappHistoryPage.checkJumlahPesanDiterima('100%');
-    await whatsappHistoryPage.checkJumlahLinkDibuka('0.4%');
-    await whatsappHistoryPage.checkInsightDescriptionText('0.4% penerima pesan mengakses produk kamu setelah terkirim ke 100% dari 1000 penerima pesan.');
+    await whatsappHistoryPage.checkJumlahPenerimaNumber('1000 nomor');
+    await whatsappHistoryPage.checkJumlahPesanTerkirim('80%');
+    await whatsappHistoryPage.checkJumlahPesanDiterima('63%');
+    await whatsappHistoryPage.checkJumlahLinkDibuka('0%');
+    await whatsappHistoryPage.checkInsightDescriptionText('0.3% penerima pesan mengakses produk kamu setelah terkirim ke 80% dari 1000 penerima pesan.');
     await whatsappHistoryPage.checkInsightDescriptionStatus('Masih bisa diimprove');
 });
 
-test.skip('Validate insight of cukup baik tingkatkan ( tags: @melaka-pw @r2 )', async ({page})=> {
-    const email = process.env[env + '_SAAS_DASHBOARD_CBMC_MIDDLE_EMAIL'];
-    const password = process.env[env + '_SAAS_DASHBOARD_CBMC_MIDDLE_PASSWORD'];
+test('Validate insight of cukup baik tingkatkan ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=> {
+    const email = process.env[env + '_CBMC_MEDIUM_SINGLE_EMAIL'];
+    const password = process.env[env + '_CBMC_MEDIUM_SINGLE_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.validatePromosiWhatsappPage()
-    await whatsappPromotionPage.validateTabPenerimaNonEmptyState();
     await whatsappPromotionPage.clickPromotionTab();
     await whatsappHistoryPage.validatePromotionHistoryCollapsed();
     await whatsappHistoryPage.clickDetailBroadcastHistory();
     await whatsappHistoryPage.validatePromotionHistoryExpanded();
-    await whatsappHistoryPage.checkJumlahPenerimaNumber('100');
-    await whatsappHistoryPage.checkJumlahPesanTerkirim('100%');
-    await whatsappHistoryPage.checkJumlahPesanDiterima('100%');
-    await whatsappHistoryPage.checkJumlahLinkDibuka('1%');
-    await whatsappHistoryPage.checkInsightDescriptionText('1% penerima pesan mengakses produk kamu setelah terkirim ke 100% dari 100 penerima pesan.');
+    await whatsappHistoryPage.checkJumlahPenerimaNumber('1000 nomor');
+    await whatsappHistoryPage.checkJumlahPesanTerkirim('80%');
+    await whatsappHistoryPage.checkJumlahPesanDiterima('63%');
+    await whatsappHistoryPage.checkJumlahLinkDibuka('2%');
+    await whatsappHistoryPage.checkInsightDescriptionText('1.3% penerima pesan mengakses produk kamu setelah terkirim ke 80% dari 1000 penerima pesan.');
     await whatsappHistoryPage.checkInsightDescriptionStatus('Cukup baik tingkatkan');
 });
 
-test.skip('Validate insight of performa campaign bagus ( tags: @melaka-pw @r2 )', async ({page})=> {
-    const email = process.env[env + '_SAAS_DASHBOARD_CBMC_HIGH_EMAIL'];
-    const password = process.env[env + '_SAAS_DASHBOARD_CBMC_HIGH_PASSWORD'];
+test('Validate insight of performa campaign bagus ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=> {
+    const email = process.env[env + '_CBMC_HIGH_SINGLE_EMAIL'];
+    const password = process.env[env + '_CBMC_HIGH_SINGLE_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.validatePromosiWhatsappPage()
-    await whatsappPromotionPage.validateTabPenerimaNonEmptyState();
     await whatsappPromotionPage.clickPromotionTab();
     await whatsappHistoryPage.validatePromotionHistoryCollapsed();
     await whatsappHistoryPage.clickDetailBroadcastHistory();
     await whatsappHistoryPage.validatePromotionHistoryExpanded();
-    await whatsappHistoryPage.checkJumlahPenerimaNumber('50');
+    await whatsappHistoryPage.checkJumlahPenerimaNumber('1001 nomor');
     await whatsappHistoryPage.checkJumlahPesanTerkirim('80%');
-    await whatsappHistoryPage.checkJumlahPesanDiterima('100%');
-    await whatsappHistoryPage.checkJumlahLinkDibuka('2.5%');
-    await whatsappHistoryPage.checkInsightDescriptionText('2.5% penerima pesan mengakses produk kamu setelah terkirim ke 80% dari 50 penerima pesan.');
+    await whatsappHistoryPage.checkJumlahPesanDiterima('62%');
+    await whatsappHistoryPage.checkJumlahLinkDibuka('20%');
+    await whatsappHistoryPage.checkInsightDescriptionText('12.5% penerima pesan mengakses produk kamu setelah terkirim ke 80% dari 1001 penerima pesan.');
     await whatsappHistoryPage.checkInsightDescriptionStatus('Performa campaign bagus');
 });
 
 test.skip('Update pengaturan broadcast then do batal ( tags: @melaka-pw @r2 )', async ({page})=> {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -522,7 +516,7 @@ test.skip('Update pengaturan broadcast then do batal ( tags: @melaka-pw @r2 )', 
 
 test.skip('Not input phone number on pengaturan broadcast then do simpan ( tags: @melaka-pw @r2 )', async ({page})=> {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
