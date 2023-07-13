@@ -39,7 +39,7 @@ constructor(page) {
     this.marketplace_connection_list_delete = '//*[@data-testid="marketplace-connection-list__text__delete"]/descendant::*[text()="Hapus"]';
     this.marketplace_connection_list_reconnect = '//*[@data-testid="marketplace-connection-list__text__reconnect"]/descendant::*[text()="Koneksi Ulang"]';
     this.marketplace_connection_list_warning_icon = '[data-testid="marketplace-connection-list__icon__warning-icon"]:visible';
-    this.marketplace_connection_list_expired = '//*[contains(@data-testid,"marketplace-connection")]/following::*[text()="Koneksi Kedaluwarsa"]'
+    this.marketplace_connection_list_expired = '//*[contains(@data-testid,"marketplace-connection")]/following::*[text()="Kedaluwarsa"]'
     // popup koneksikan toko online
     this.popup_marketplace_connection_title = '[data-testid="marketplace-connection-popup__text__title"]';
     this.popup_marketplace_connection_subtitle = '[data-testid="marketplace-connection-popup__text__subtitle"]';

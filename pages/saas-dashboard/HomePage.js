@@ -1082,11 +1082,11 @@ async hitCreateCatalogMelakaPageUrl() {
 
 async #validateExpiredMarketplaceNotificationBar(marketplace) { // Using # as mark for private method
     await expect(this.page.locator(this.notification_expired_marketplace_icon)).toBeVisible({timeout:5000});
-    await expect(this.page.locator(this.notification_expired_marketplace_content)).toHaveText('Harap periksa koneksi toko online dan lakukan koneksi ulang.');
+    await expect(this.page.locator(this.notification_expired_marketplace_content)).toHaveText('Koneksi Hypetest013 kedaluwarsa! Mohon periksa kembali toko online-mu.');
     await expect(this.page.locator(this.notification_expired_marketplace_link)).toHaveText('LIHAT KONEKSI TOKO ONLINE');
 
     if (marketplace.toLowerCase() === 'tiktok') {
-        await expect(this.page.locator(this.notification_expired_marketplace_title)).toHaveText('Koneksi TikTok Shop-mu kedaluwarsa!');
+        await expect(this.page.locator(this.notification_expired_marketplace_title)).toHaveText('Koneksi Toko Kedaluwarsa');
     }
 }
 
