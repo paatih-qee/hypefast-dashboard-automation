@@ -10,7 +10,7 @@ constructor(apiContext)
 
 async getAllCatalogList(cookies){
     let endpoint = '/catalogs';
-    let response = await this.apiContext.get(process.env.CATALOG_API_BASE_URL + endpoint, {
+    let response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint, {
         headers: {
             'Content-type':'application/json',
             'Accept':'application/json',

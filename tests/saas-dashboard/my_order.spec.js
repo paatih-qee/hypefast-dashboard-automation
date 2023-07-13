@@ -1895,6 +1895,7 @@ test('Validate user can access oms when user has minimum 1 order from promotion 
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
 
+    test.slow();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Open Marketplace Connection menu

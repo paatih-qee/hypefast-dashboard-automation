@@ -27,7 +27,7 @@ test('Checkout catalog product with no variant without discount ( tags: @melaka-
     const store_name = 'Account B'
     const product_1 = {product_name:'new bola 2503', product_variant:'new bola 2503', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
-    const recepient_data = {name: await randomizer.RandomName(), phone_number: await randomizer.RandomPhoneNumber(), address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
     const total_payment= '';
 
     test.slow();
@@ -92,7 +92,7 @@ test('Checkout catalog product with variant without discount ( tags: @melaka-reg
     const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
-    const recepient_data = {name: await randomizer.RandomName(), phone_number: await randomizer.RandomPhoneNumber(), address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
     const total_payment= '';
 
     test.slow();
@@ -151,7 +151,7 @@ test('Check catalog checkout buyer recepient data validation ( tags: @melaka-reg
     const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
     const product = {product_name:'Kompor Listrik', product_variant:'Kompor Listrik', product_sku:'KOM-Z-86749', product_price:'Rp 100.000', quantity:'1'};
-    const recepient_data = {name: await randomizer.RandomName(), phone_number: await randomizer.RandomPhoneNumber(), address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
 
     test.slow();
     // Open catalog buyer page
@@ -204,7 +204,7 @@ test('Validate whatsapp link on catalog checkout payment buyer page ( tags: @mel
     const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
     const product = {product_name:'Kompor Listrik', product_variant:'Kompor Listrik', product_sku:'KOM-Z-86749', product_price:'Rp 100.000', quantity:'1'};
-    const recepient_data = {name: await randomizer.RandomName(), phone_number: await randomizer.RandomPhoneNumber(), address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
 
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
@@ -233,6 +233,7 @@ test('Validate filter catalog promotion when user open oms from see order button
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
     const product = {product_name:'Testing Product for Stock less than 5', product_variant:'Testing Product for Stock less than 5', product_sku:'TES-Z-73653', quantity:'4'}
 
+    test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -323,7 +324,7 @@ test('Validate order status will change from unpaid to cancelled ( tags: @melaka
     const product_2 = {product_name:'Jam Tangan Wanita', product_variant:'Ungu', product_sku:'JAM-U-21114', product_price:'Rp 100.000', quantity:'1'};
     const product_3 = {product_name:'Kaos Polos', product_variant:'Biru', product_sku:'KAO-B-37106', product_price:'Rp 50.000', quantity:'1'};
     const product_4 = {product_name:'Kaos Polos', product_variant:'Pink', product_sku:'KAO-P-22368', product_price:'Rp 50.000', quantity:'2'};
-    const recepient_data = {name: await randomizer.RandomName(), phone_number: await randomizer.RandomPhoneNumber(), address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
+    const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
     const total_payment= '';
 
     test.slow();

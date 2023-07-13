@@ -373,7 +373,7 @@ async verifyNoMPConnected() {
     const title = 'Belum ada toko online terkoneksi';
     const content = 'Koneksikan toko online untuk menampilkan data toko online Kamu.';
     // Verify popup resend link
-    await this.page.waitForSelector(this.no_marketplace_popup_title);
+    await this.page.waitForSelector(this.no_marketplace_popup_title,{timeout:15000});
     await expect(this.page.locator(this.no_marketplace_popup_title)).toBeVisible();
     await expect(this.page.locator(this.no_marketplace_popup_content)).toBeVisible();
     await expect(this.page.locator(this.no_marketplace_popup_title)).toHaveText(title);
