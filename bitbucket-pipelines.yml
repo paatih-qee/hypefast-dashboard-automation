@@ -1326,7 +1326,7 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &e2e-test-saas-smoke-test-inapp-multi-worker
-      name: 'Basic Stock Multi Worker - Smoke Test - E2E Test Melaka Basic Stock Inventory'
+      name: 'InApp Notif Multi Worker - Smoke Test - E2E Test Melaka InApp Notif'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright

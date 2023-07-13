@@ -60,6 +60,15 @@ constructor(page){
     // search and filter
     this.stock_movement_search_keyword = '[data-testid="inventory-stock-movementfield__keyword-search"]';
     this.not_found_data = '[data-testid="inventory-stock-movementtext__search-not-found"]';
+    this.stock_movement_filter = '[data-testid="stock-movement-filter-modal__button__open-modal"]';
+    // filter popup
+    this.popup_filter_title = '[data-testid="stock-movement-filter-modal__text__title"]';
+    this.popup_filter_reset = '[data-testid="stock-movement-filter-modal__button__secondary"]';
+    this.popup_filter_apply = '[data-testid="stock-movement-filter-modal__button__primary"]';
+    this.popup_end_date_error = '[data-testid="undefined__error"]';
+    this.popup_close_icon = '[data-testid="__close"]';
+    this.popup_start_date = '[data-testid="stock-movement-filter-modal__start_date-input"]';
+    this.popup_end_date = '[data-testid="stock-movement-filter-modal__end_date-input"]';
 }
 
 async stockMovementPageStaticText(){
@@ -401,6 +410,34 @@ async searchMovementNotFound(){
     await this.page.fill(this.stock_movement_search_keyword,'rrrr');
     await this.page.keyboard.press('Enter');
     await expect(this.page.locator(this.not_found_data)).toHaveText('Maaf, tidak ada hasil sesuai filter.Ubah filtermu untuk menampilkan data.');
+}
+/*
+    
+    
+    
+    popup_end_date_error 
+    popup_close_icon 
+    popup_start_date
+    popup_start_date
+ */
+
+async validateFilterMovement(){
+    await expect(this.page.locator(this.stock_movement_filter)).toBeVisible();
+    await this.page.click(this.stock_movement_filter);
+    await expect(this.page.locator(this.popup_filter_title)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.popup_filter_apply)).toBeDisabled();
+    await expect(this.page.locator(this.popup_filter_reset)).toBeEnabled();
+    await expect(this.page.locator(this.popup_filter_reset)).toBeVisible();
+    await expect(this.page.locator(this.popup_end_date)).toBeVisible();
+    await expect(this.page.locator(this.popup_start_date)).toBeVisible();
+    await this.page.click(this.popup_close_icon);
+    await expect(this.page.locator(this.popup_filter_title)).not.toBeVisible({timeout:10000});
+}
+
+async validateFilterEmptyEnd(){
+    await this.page.click(this.stock_movement_filter);
+    await expect(this.page.locator(this.popup_filter_title)).toBeVisible({timeout:10000});
+    await this.page.fill(this.stock_movement_search_keyword,await product[x].product_name);
 }
 
 }

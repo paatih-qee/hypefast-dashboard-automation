@@ -205,7 +205,7 @@ test('Verified user melaka market Validate stock movement for stock out barang r
     // validate lihat detail
 });
 
-test('User validate search product by product name (tags:@search-movement @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User validate search product by product name (tags:@search-movement @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
     const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
@@ -224,7 +224,7 @@ test('User validate search product by product name (tags:@search-movement @inven
     await managementInventoryStockMovementPage.searchMovementNameAndValidate(product1, product2);
 });
 
-test('User validate search product by product SKU (tags:@search-movement @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User validate search product by product SKU (tags:@search-movement @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
     const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
@@ -243,7 +243,7 @@ test('User validate search product by product SKU (tags:@search-movement @invent
     await managementInventoryStockMovementPage.searchMovementSkuAndValidate(product1, product2);
 });
 
-test('User validate search product not found (tags:@search-movement @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User validate search product not found (tags:@search-movement @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
     const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
@@ -258,4 +258,21 @@ test('User validate search product not found (tags:@search-movement @inventori-s
     await managementInventoryProductListPage.productListClickPergerakanStock();
     // validate search by product sku
     await managementInventoryStockMovementPage.searchMovementNotFound();
+});
+
+test('User validate filter on stock movement page (tags:@movement-filter)', async ({page})=>
+{
+    const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
+    const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+
+    // SAAS-222
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to stock movement page
+    await managementInventoryProductListPage.productListClickPergerakanStock();
+    // validate search by product sku
+    await managementInventoryStockMovementPage.validateFilterMovement();
 });

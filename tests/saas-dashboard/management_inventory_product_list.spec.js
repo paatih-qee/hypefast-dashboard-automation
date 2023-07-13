@@ -165,7 +165,7 @@ test.skip('verified user only connect to tiktok access product list (tags: @mela
     // access to stock movement
 });
 
-test('User validate sort popup product and close sort popup (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User validate sort popup product and close sort popup (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -182,7 +182,7 @@ test('User validate sort popup product and close sort popup (tags:@sort-done @in
     await managementInventoryProductListPage.validateCloseSortPopUp();
 });
 
-test('User sort product using penjualan-paling laku (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User sort product using penjualan-paling laku (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -202,7 +202,7 @@ test('User sort product using penjualan-paling laku (tags:@sort-done @inventori-
     await managementInventoryProductListPage.productValidateSortBy(sort_option,product);
 });
 
-test('User sort product using penjualan - Paling kurang laku (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User sort product using penjualan - Paling kurang laku (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -222,7 +222,7 @@ test('User sort product using penjualan - Paling kurang laku (tags:@sort-done @i
     await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
 });
 
-test('User sort product using jumlah stok - Paling banyak (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User sort product using jumlah stok - Paling banyak (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -242,7 +242,7 @@ test('User sort product using jumlah stok - Paling banyak (tags:@sort-done @inve
     await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
 });
 
-test('User sort product using jumlah stok - Paling sedikit (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User sort product using jumlah stok - Paling sedikit (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -262,7 +262,7 @@ test('User sort product using jumlah stok - Paling sedikit (tags:@sort-done @inv
     await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
 });
 
-test('User sort product using umur stok - terbaru (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User sort product using umur stok - terbaru (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -282,7 +282,7 @@ test('User sort product using umur stok - terbaru (tags:@sort-done @inventori-st
     await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
 });
 
-test('User sort product using umur stok - terlama (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User sort product using umur stok - terlama (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -302,7 +302,7 @@ test('User sort product using umur stok - terlama (tags:@sort-done @inventori-st
     await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
 });
 
-test('User sort product using waktu penjualan - terbaru (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User sort product using waktu penjualan - terbaru (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -322,7 +322,7 @@ test('User sort product using waktu penjualan - terbaru (tags:@sort-done @invent
     await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
 });
 
-test('User sort product using waktu penjualan - terlama (tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User sort product using waktu penjualan - terlama (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -342,7 +342,7 @@ test('User sort product using waktu penjualan - terlama (tags:@sort-done @invent
     await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
 });
 
-test('User sort product and validate atur ulang(tags:@sort-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User sort product and validate atur ulang(tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -362,7 +362,7 @@ test('User sort product and validate atur ulang(tags:@sort-done @inventori-stok-
     await managementInventoryProductListPage.resetSortAndValidate(product);
 });
 
-test('User validate search product by product name (tags:@search-test @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User validate search product by product name (tags:@search-test @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
     const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
@@ -379,7 +379,7 @@ test('User validate search product by product name (tags:@search-test @inventori
     await managementInventoryProductListPage.searchProductNameAndValidate(product1, product2);
 });
 
-test('User validate search product by product SKU (tags:@search-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User validate search product by product SKU (tags:@search-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
     const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
@@ -396,7 +396,7 @@ test('User validate search product by product SKU (tags:@search-done @inventori-
     await managementInventoryProductListPage.searchProductSkuAndValidate(product1, product2);
 });
 
-test('User validate search product not found (tags:@search-done @inventori-stok-r3 @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('User validate search product not found (tags:@search-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
     const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
