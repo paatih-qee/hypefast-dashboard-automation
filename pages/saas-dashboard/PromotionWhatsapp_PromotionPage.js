@@ -127,12 +127,12 @@ async validateRiwayatBroadcastEmptyOrNot(state) {
 }
 
 async validateInsightEmptyOrNot(state) {
-    await expect(this.page.locator(this.whatsapp_laporan_desc_icon)).toBeVisible({timeout:5000});
-
     if (state) {
+        await expect(this.page.locator(this.whatsapp_laporan_desc_icon)).toBeVisible({timeout:5000});
         await expect(this.page.locator(this.whatsapp_laporan_desc_text)).toBeVisible();
         await expect(this.page.locator(this.whatsapp_laporan_status_text)).toBeVisible();
     } else {
+        await expect(this.page.locator(this.whatsapp_laporan_desc_icon)).not.toBeVisible({timeout:5000});
         await expect(this.page.locator(this.whatsapp_laporan_desc_text)).not.toBeVisible();
         await expect(this.page.locator(this.whatsapp_laporan_status_text)).not.toBeVisible();
     }

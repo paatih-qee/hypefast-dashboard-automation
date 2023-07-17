@@ -62,7 +62,8 @@ constructor(page) {
     this.whatsapp_daftar_penerima_header = '[data-testid="whatsapp-recipient-list-popup__text__recipient-list-header"]';
     this.whatsapp_daftar_penerima_total = '[data-testid="whatsapp-recipient-list-popup__text__recipient-list-total"]';
     this.whatsapp_daftar_penerima_name = '(//*[@data-testid="whatsapp-recipient-list-popup__text__recipient-name"])';
-    this.whatsapp_daftar_penerima_number = '(//*[data-testid="whatsapp-recipient-list-popup__text__recipient-number"])';
+    this.whatsapp_daftar_penerima_number = '(//*[@data-testid="whatsapp-recipient-list-popup__text__recipient-number"])';
+    this.whatsapp_daftar_penerima_shared = '(//*[@data-testid="whatsapp-recipient-list-popup__text__recipient-shared"])';
     // Pagination Daftar Penerima (SAAS-4415)
     this.whatsapp_penerima_page_current = '[data-testid="whatsapp-recipient-list-popup__index"]';
     this.whatsapp_penerima_page_arrow_left = '[data-testid="whatsapp-recipient-list-popup__arrow__previous"]';
@@ -93,8 +94,19 @@ async validateDisclaimerPromosiWhatsapp(visibility='visible') {
     }
 }
 
+async validateRecipientSharedWithOtherState(state, phone) {
+    if (state) {
+        await expect(this.page.locator(this.whatsapp_daftar_penerima_number)).toHaveText(phone);
+        await expect(this.page.locator(this.whatsapp_daftar_penerima_shared)).toHaveText('Nomor ini digunakan oleh pengguna lainnya');
+    } else {
+        await expect(this.page.locator(this.whatsapp_daftar_penerima_shared)).not.toBeVisible();
+    }
+}
+
 async clickAgreeDisclaimerPromosiWhatsapp() {
-    await this.page.click(this.whatsapp_tnc_button, {timeout:3000});
+    if (this.page.locator(this.whatsapp_tnc_button).isVisible({timeout:3000})) {
+        await this.page.click(this.whatsapp_tnc_button, {timeout:3000});
+    }
 }
 
 async validateMarketplaceConnection() {
@@ -249,8 +261,31 @@ async validateSendBroadcastToRecipient(state) {
     }
 }
 
+async validateSaveBroadcastSetting(state) {
+    if (state) {
+        await expect(this.page.locator(this.whatsapp_success_notif)).toHaveText('Pengaturan promosi berhasil disimpan!', {timeout:5000});
+    } else {
+        await expect(this.page.locator(this.whatsapp_failed_notif)).toHaveText('Pengaturan gagal disimpan, silakan coba lagi!', {timeout:5000});
+    }
+}
+
+async getTotalLabel() {
+    let stringValue = await this.page.textContent(this.whatsapp_total_label_value, {timeout:5000});
+    return stringValue.replace(/\D+/g, '');
+}
+
 async clickLihatLabel(index) {
     await this.page.locator(this.whatsapp_penerima_label_lihat_button + '['+index+']', {timeout:5000}).click();
+}
+
+async clickCertainLabel(label) {
+    let certain_label = "//*[text()='"+label+"']/ancestor::*[contains(@class,'border')]/descendant::*[contains(@data-testid,'button__recipient')]";
+
+    for (let a = await this.getTotalLabel(); a > 0 && !await this.page.locator(certain_label).isVisible(); a--) {
+        await this.listRecipientClickArrow('right', {timeout:3000});
+    }
+
+    await this.page.locator(certain_label, {timeout:5000}).click();
 }
 
 async getNamaLabel(index) {
@@ -271,7 +306,7 @@ async validateRecipientListElements(label, amount) {
     await expect(this.page.locator(this.whatsapp_daftar_penerima_title)).toBeVisible({timeout:5000});
     await expect(this.page.locator(this.whatsapp_daftar_penerima_close_icon)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_daftar_penerima_label)).toBeVisible();
-    await expect(this.page.locator(this.whatsapp_daftar_penerima_delete_button)).toBeVisible();
+    // await expect(this.page.locator(this.whatsapp_daftar_penerima_delete_button)).toBeVisible(); for release 3
     await expect(this.page.locator(this.whatsapp_daftar_penerima_header)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_daftar_penerima_total)).toBeVisible();
     await expect(await this.page.textContent(this.whatsapp_daftar_penerima_label + ' span')).toEqual(label);

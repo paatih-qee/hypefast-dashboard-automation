@@ -30,9 +30,9 @@ constructor(page) {
 
 async validatePengaturanBroadcastPage() {
     await expect(this.page.locator(this.whatsapp_broadcast_setting_pengaturan)).toHaveText('Pengaturan Broadcast', {timeout:5000});
-    await expect(this.page.locator(this.whatsapp_broadcast_setting_nomor_title)).toHaveText('Nomor Yang Dapat Dihubungi');
-    await expect(this.page.locator(this.whatsapp_broadcast_setting_nomor_value)).toBeVisible();
-    await expect(this.page.locator(this.whatsapp_broadcast_setting_nomor_desc)).toBeVisible();
+    // await expect(this.page.locator(this.whatsapp_broadcast_setting_nomor_title)).toHaveText('Nomor Yang Dapat Dihubungi'); release 3
+    // await expect(this.page.locator(this.whatsapp_broadcast_setting_nomor_value)).toBeVisible(); release 3
+    // await expect(this.page.locator(this.whatsapp_broadcast_setting_nomor_desc)).toBeVisible(); release 3
     await expect(this.page.locator(this.whatsapp_broadcast_setting_template_title)).toHaveText('Template Pesan');
     await expect(this.page.locator(this.whatsapp_broadcast_setting_template_option + '[1]')).toBeVisible();
     await expect(this.page.locator(this.whatsapp_broadcast_setting_template_desc + '[1]')).toBeVisible();

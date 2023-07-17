@@ -112,7 +112,7 @@ test('Verified account can add new recipient with different label, different nam
     await whatsappRecipientProductPage.addRecipientViaForm(await recipient.label, await recipient.name, await recipient.phone);
     await whatsappRecipientProductPage.validateSaveAndAddNewButton(true);
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
-    await whatsappRecipientProductPage.validateAddRecipientNotif(true)
+    await whatsappRecipientProductPage.validateAddRecipientNotif(true);
 });
 
 test('Verified account can add new recipient with different label, same name and different phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
@@ -327,7 +327,7 @@ test('Validate unable sending broadcast due to Whatsapp quota is 0 ( tags: @mela
     await whatsappPromotionPage.validatePerCardRecipientCheckbox(false, 3);
 });
 
-test('Defect SAAS-6990 - Validate empty state Riwayat Broadcast and Insight ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate empty state Riwayat Broadcast and Insight ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
 {
     const email = process.env[env+'_AJ_EMPTY_DATA_USERNAME'];
     const password = process.env[env+'_AJ_EMPTY_DATA_PASSWORD'];
@@ -340,7 +340,7 @@ test('Defect SAAS-6990 - Validate empty state Riwayat Broadcast and Insight ( ta
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickPromotionTab();
     await whatsappHistoryPage.validateRiwayatBroadcastEmptyOrNot(false);
-    await whatsappHistoryPage.validateInsightEmptyOrNot(false); // Defect SAAS-6990
+    await whatsappHistoryPage.validateInsightEmptyOrNot(false);
 });
 
 test('Validate non empty state Riwayat Broadcast and Insight ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
@@ -485,7 +485,7 @@ test('Validate insight of performa campaign bagus ( tags: @melaka-pw @melaka-reg
     await whatsappHistoryPage.checkInsightDescriptionStatus('Performa campaign bagus');
 });
 
-test.skip('Update pengaturan broadcast then do batal ( tags: @melaka-pw @r2 )', async ({page})=> {
+test('Update pengaturan broadcast then do batal ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=> {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
 
@@ -500,21 +500,21 @@ test.skip('Update pengaturan broadcast then do batal ( tags: @melaka-pw @r2 )', 
     await whatsappHistoryPage.validatePromotionInsight();
     await whatsappHistoryPage.clickPengaturanBroadcast();
     await whatsappBroadcastSettingPage.validatePengaturanBroadcastPage();
-    await whatsappBroadcastSettingPage.validateBroadcastNumberEmpty();
-    await whatsappBroadcastSettingPage.validateSelectedPengaturanBrodcastTemplate('Hi We Are wibu');
+    // await whatsappBroadcastSettingPage.validateBroadcastNumberEmpty(); release 3
+    await whatsappBroadcastSettingPage.validateSelectedPengaturanBrodcastTemplate('Nona ID');
     await whatsappBroadcastSettingPage.validatePengaturanBroadcastSimpanBatalState();
-    await whatsappBroadcastSettingPage.inputNomorBroadcast('081234567890');
-    await whatsappBroadcastSettingPage.selectPengaturanBroadcastTemplate('Bersahabat');
+    // await whatsappBroadcastSettingPage.inputNomorBroadcast('081234567890'); release 3
+    await whatsappBroadcastSettingPage.selectPengaturanBroadcastTemplate('NonaRara Batik');
     await whatsappBroadcastSettingPage.selectPengaturanBroadcastBatal();
     await whatsappHistoryPage.validatePromotionInsight();
     await whatsappHistoryPage.clickPengaturanBroadcast();
     await whatsappBroadcastSettingPage.validatePengaturanBroadcastPage();
-    await whatsappBroadcastSettingPage.validateBroadcastNumberEmpty();
-    await whatsappBroadcastSettingPage.validateSelectedPengaturanBrodcastTemplate('Hi We Are wibu');
+    // await whatsappBroadcastSettingPage.validateBroadcastNumberEmpty(); release 3
+    await whatsappBroadcastSettingPage.validateSelectedPengaturanBrodcastTemplate('Nona ID');
     await whatsappBroadcastSettingPage.validatePengaturanBroadcastSimpanBatalState();
 });
 
-test.skip('Not input phone number on pengaturan broadcast then do simpan ( tags: @melaka-pw @r2 )', async ({page})=> {
+test('Not input phone number on pengaturan broadcast then do simpan ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=> {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
 
@@ -529,16 +529,192 @@ test.skip('Not input phone number on pengaturan broadcast then do simpan ( tags:
     await whatsappHistoryPage.validatePromotionInsight();
     await whatsappHistoryPage.clickPengaturanBroadcast();
     await whatsappBroadcastSettingPage.validatePengaturanBroadcastPage();
-    await whatsappBroadcastSettingPage.validateBroadcastNumberEmpty();
-    await whatsappBroadcastSettingPage.validateSelectedPengaturanBrodcastTemplate('Hi We Are wibu');
+    // await whatsappBroadcastSettingPage.validateBroadcastNumberEmpty(); release 3
+    await whatsappBroadcastSettingPage.validateSelectedPengaturanBrodcastTemplate('Nona ID');
     await whatsappBroadcastSettingPage.validatePengaturanBroadcastSimpanBatalState();
-    await whatsappBroadcastSettingPage.selectPengaturanBroadcastTemplate('Bersahabat');
+    await whatsappBroadcastSettingPage.selectPengaturanBroadcastTemplate('NonaRara Batik');
     await whatsappBroadcastSettingPage.selectPengaturanBroadcastSimpan();
+    await whatsappPromotionPage.validateSaveBroadcastSetting(true);
     await whatsappHistoryPage.validatePromotionInsight();
     await whatsappHistoryPage.clickPengaturanBroadcast();
     await whatsappBroadcastSettingPage.validatePengaturanBroadcastPage();
-    await whatsappBroadcastSettingPage.validateBroadcastNumberEmpty();
-    await whatsappBroadcastSettingPage.validateSelectedPengaturanBrodcastTemplate('Bersahabat');
+    // await whatsappBroadcastSettingPage.validateBroadcastNumberEmpty(); release 3
+    await whatsappBroadcastSettingPage.validateSelectedPengaturanBrodcastTemplate('NonaRara Batik');
     await whatsappBroadcastSettingPage.validatePengaturanBroadcastSimpanBatalState();
+    await whatsappBroadcastSettingPage.selectPengaturanBroadcastTemplate('Nona ID');
+    await whatsappBroadcastSettingPage.selectPengaturanBroadcastSimpan();
+    await whatsappPromotionPage.validateSaveBroadcastSetting(true);
 });
 
+test('Validate recipients are shared with other Melaka accounts ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+{
+    const email_recipient_1 = process.env[env+'_CBMC_MEDIUM_SINGLE_EMAIL'];
+    const password_recipient_1 = process.env[env+'_CBMC_MEDIUM_SINGLE_PASSWORD'];
+    const email_recipient_2 = process.env[env + '_CBMC_HIGH_SINGLE_EMAIL'];
+    const password_recipient_2 = process.env[env + '_CBMC_HIGH_SINGLE_PASSWORD'];
+    const recipient_label = {label:randomizer.RandomChar()};
+    const recipient_name_1 = {name:randomizer.RandomName()};
+    const recipient_name_2 = {name:randomizer.RandomName()};
+    const recipient_phone = {phone:randomizer.RandomPhoneNumber()}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email_recipient_1, password_recipient_1);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickTambahPenerimaButton();
+    await whatsappRecipientProductPage.addRecipientViaForm(await recipient_label.label, await recipient_name_1.name, await recipient_phone.phone);
+    await whatsappRecipientProductPage.validateSaveAndAddNewButton(true);
+    await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
+    await whatsappRecipientProductPage.validateAddRecipientNotif(true);
+    await homePage.clickKeluarMenu();
+    await loginPage.verifySucessLogout();
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email_recipient_2, password_recipient_2);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickTambahPenerimaButton();
+    await whatsappRecipientProductPage.addRecipientViaForm(await recipient_label.label, await recipient_name_2.name, await recipient_phone.phone);
+    await whatsappRecipientProductPage.validateSaveAndAddNewButton(true);
+    await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
+    await whatsappRecipientProductPage.validateAddRecipientNotif(true);
+    await whatsappRecipientProductPage.clickSaveAndAddNewButton(false);
+    await whatsappPromotionPage.validateTabPenerimaNonEmptyState();
+    await whatsappPromotionPage.clickCertainLabel(await recipient_label.label);
+    await whatsappPromotionPage.validateRecipientSharedWithOtherState(true, await recipient_phone.phone);
+});
+
+test('Validate recipients are not shared with other Melaka accounts ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.validateTabPenerimaNonEmptyState();
+    await whatsappPromotionPage.clickLihatLabel(1);
+    await whatsappPromotionPage.validateRecipientSharedWithOtherState(false);
+});
+
+test('Validate search exact name product broadcast from shopee ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    await whatsappRecipientProductPage.searchProductBroadcast('auto multi ended 03');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'auto multi ended 03');
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(1);
+    await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 1);
+});
+
+test('Validate search exact name product broadcast from tokopedia ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    await whatsappRecipientProductPage.searchProductBroadcast('auto tokped 231001');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'auto tokped 231001');
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(1);
+    await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 1);
+});
+
+test('Validate search similar name product broadcast from shopee ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    await whatsappRecipientProductPage.searchProductBroadcast('auto multi');
+    await whatsappRecipientProductPage.validateProductBroadcastName(3, 'auto multi');
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(3);
+    await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 3);
+});
+
+test('Validate search similar name product broadcast from tokopedia ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    await whatsappRecipientProductPage.searchProductBroadcast('auto tokped 22');
+    await whatsappRecipientProductPage.validateProductBroadcastName(2, 'auto tokped 22');
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(2);
+    await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 2);
+});
+
+test('Validate search some text word inside full text word product ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    await whatsappRecipientProductPage.searchProductBroadcast('oped');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'tempat sampah terpilah tokopedia');
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(1);
+    await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 1);
+});
+
+test('Validate product broadcast name not found ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    await whatsappRecipientProductPage.searchProductBroadcast('zenix mahal sekali');
+    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
+});

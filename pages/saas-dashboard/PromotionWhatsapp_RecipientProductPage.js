@@ -48,7 +48,8 @@ constructor(page) {
     this.whatsapp_pilih_product_product_image = '[data-testid="whatsapp-select-product_image__product"]';
     this.whatsapp_pilih_product_store_icon = '[data-testid="whatsapp-select-product__icon__store"]';
     this.whatsapp_pilih_product_store_text = '(//*[@data-testid="whatsapp-select-product-store__text__store"])';
-    this.whatsapp_pilih_product_product_text = '[data-testid="whatsapp-select-product__text__product"]';
+    // this.whatsapp_pilih_product_product_text = '[data-testid="whatsapp-select-product__text__product"]';
+    this.whatsapp_pilih_product_product_text = '(//*[@data-testid="whatsapp-select-product__text__product"])';
     this.whatsapp_pilih_product_product_sku_title = '[data-testid="whatsapp-select-product__text__sku-title]';
     this.whatsapp_pilih_product_product_sku_value = '[data-testid="whatsapp-select-product__text__sku-value"]';
     this.whatsapp_pilih_product_product_harga_title = '[data-testid="whatsapp-select-product__text__price-title"]';
@@ -60,6 +61,7 @@ constructor(page) {
     this.whatsapp_pilih_product_pilih_maksimum_text = '[data-testid="whatsapp-select-product__text__maximum-product]';
     this.whatsapp_pilih_product_broadcast_sekarang_button = '[data-testid="whatsapp-select-product__button__broadcast"]';
     this.whatsapp_pilih_product_kembali_button = '[data-testid="whatsapp-select-product__button__back"]';
+    this.whatsapp_pilih_product_search_field = '[type="search"]';
     // Empty state product (SAAS-4264)
     this.whatsapp_pilih_product_empty_image = '[data-testid="whatsapp-select-product__image__empty-product"]';
     this.whatsapp_pilih_product_empty_text = '[data-testid="whatsapp-select-product__text__empty-product"]';
@@ -162,8 +164,16 @@ async selectTotalProductToBroadcast(amount) {
     await this.page.waitForTimeout(1000);
 
     while (amount > 0) {
-        await this.page.click(this.whatsapp_pilih_product_product_checkbox + '['+amount+']', {timeout:1000});
+        await this.page.click(this.whatsapp_pilih_product_product_checkbox + '['+amount+']', {timeout:3000});
         amount--;
+    }
+}
+
+async validateProductBroadcastSelectedState(state, index) {
+    if (state) {
+        await expect(this.page.locator(this.whatsapp_pilih_product_product_checkbox + '['+index+']')).toBeChecked({timeout:3000});
+    } else {
+        await expect(this.page.locator(this.whatsapp_pilih_product_product_checkbox + '['+index+']')).not.toBeChecked({timeout:3000});
     }
 }
 
@@ -265,5 +275,25 @@ async validateUploadRecipientWarning(wrong_upload) {
     }
 }
 
+async searchProductBroadcast(product){
+    await this.page.fill(this.whatsapp_pilih_product_search_field, product, {timeout:5000});
+    await this.page.locator(this.whatsapp_pilih_product_search_field).press('Enter');
+}
+
+async cleanProductBroadcastSearchField(){
+    await this.page.fill(this.whatsapp_pilih_product_search_field, '', {timeout:5000});
+    await this.page.locator(this.whatsapp_pilih_product_search_field).press('Enter');
+}
+
+async validateProductBroadcastName(index, product) {
+    await this.page.waitForTimeout(3000);
+    let product_name = await this.page.textContent(this.whatsapp_pilih_product_product_text + '['+index+']', {timeout:5000});
+    await expect(product_name.toLowerCase()).toContain(product);
+}
+
+async validateProductBroadcastNameNotFound() {
+    await this.page.waitForTimeout(3000);
+    await expect(this.page.locator(this.whatsapp_pilih_product_product_text)).not.toBeVisible({timeout:3000});
+}
 }
 module.exports = {PromotionWhatsapp_RecipientProductPage};
