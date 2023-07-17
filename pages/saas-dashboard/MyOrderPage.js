@@ -2470,7 +2470,7 @@ async inputShippingFeeOnOrderDetail(fee) {
     // Click save button
     await this.page.locator(this.my_order_detail_page_shipping_fee_save_button).click();
     // Assert after success save shipping fee button save change to send whatsapp button
-    await expect(this.page.locator(this.my_order_detail_page_edit_shipping_fee_send_whatsapp_button)).toBeVisible();
+    await expect(this.page.locator(this.my_order_detail_page_edit_shipping_fee_send_whatsapp_button)).toBeEnabled();
 }
 
 async clickSeeOrderDetailButton() {

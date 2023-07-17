@@ -310,7 +310,7 @@ async clickSetDiscountToggle() {
     await this.page.click(this.promotion_melaka_setting_discount_toggle);
 }
 
-async validateAllDiscountFieldValidation() {
+async validateAllDiscountFieldValidation(...discount_fixed_amount) {
     // Click setting discount toggle
     await this.clickSetDiscountToggle();
     // Validate default percentage discount section
@@ -375,10 +375,18 @@ async validateAllDiscountFieldValidation() {
     await this.page.fill(this.promotion_melaka_minimum_purchase_field, '1')
     await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).not.toBeVisible();
 
-    // Validate add until met max scheme discount tier is 3
-    for (var z = 0; z < 2; z++){
-        await this.page.click(this.promotion_melaka_add_discount_scheme_button);
+    // Input all mandatory data on percentage discount method field
+    for (let y = 0; y < discount_fixed_amount.length; y++)  {
+        if (y > 0) {
+            // Add discount scheme
+            await this.page.click(this.promotion_melaka_add_discount_scheme_button);
+        }
+        // Input fixed amount value
+        await this.page.fill(this.promotion_melaka_fixed_amount_field+`>> nth=${y}`, await discount_fixed_amount[y].nominal);
+        // Input minimum purchase value
+        await this.page.fill(this.promotion_melaka_minimum_purchase_field+`>> nth=${y}`, await discount_fixed_amount[y].minimum_purchase);
     }
+
     await expect(this.page.locator(this.promotion_melaka_add_discount_scheme_button)).not.toBeVisible();
 
     // Validate delete discount scheme

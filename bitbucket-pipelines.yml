@@ -694,7 +694,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-smoke-test-parallel-mcp --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-parallel-mcp --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**

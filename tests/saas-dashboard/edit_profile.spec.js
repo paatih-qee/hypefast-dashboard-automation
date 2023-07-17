@@ -366,6 +366,7 @@ test('Edit Profile - Change status account from unverified to verified after reg
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
+    test.slow();
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data

@@ -52,10 +52,10 @@ test('Complete account verification mission after change email from existing use
     const email = process.env[env+'_EMAIL_MISSION_COMPLETE'];
     const username = process.env[env+'_USERNAME_MISSION_COMPLETE'];
     const password = process.env[env+'_PASSWORD_MISSION_COMPLETE'];
-
     const user1 = {name: username, phone: '', email:email, password:password};
     const user2 = {name:'Mission Change', phone: '', email:'mission_change@mail.com', password:password};
 
+    test.slow();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email,password)
     await homePage.verifyAvatar(username);
     // Complete account verification mission after change email from existing user

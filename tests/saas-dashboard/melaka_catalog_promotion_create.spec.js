@@ -483,6 +483,9 @@ test('Validate open catalog link using invalid url ( tags: @melaka-regression-mc
 test('Validate all discount field validation ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const discount_by_fixed_amount_1 = {nominal:'1000', minimum_purchase:'10'}
+    const discount_by_fixed_amount_2 = {nominal:'2000', minimum_purchase:'20'}
+    const discount_by_fixed_amount_3 = {nominal:'3000', minimum_purchase:'30'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -494,7 +497,7 @@ test('Validate all discount field validation ( tags: @melaka-regression-mcp-seri
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Validate all discount field validation  
-    await melakaCatalogPromotionCreatePage.validateAllDiscountFieldValidation();
+    await melakaCatalogPromotionCreatePage.validateAllDiscountFieldValidation(discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3);
 });
 
 test('[Defect SAAS-7059] Create catalog product no variant with single discount by percentage ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
