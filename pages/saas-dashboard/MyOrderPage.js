@@ -1343,6 +1343,7 @@ async validateDefaultFilterOnAlltab() {
     // Validate created order date field
     await this.page.click(this.my_order_popup_filter_datepicker);
     await this.page.click(this.my_order_popup_filter_created_order_field);
+    await this.page.waitForSelector(this.my_order_popup_filter_created_order_field,{timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dibuat');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
@@ -1350,6 +1351,7 @@ async validateDefaultFilterOnAlltab() {
     // Validate sent order date field
     await this.page.click(this.my_order_popup_filter_datepicker);
     await this.page.click(this.my_order_popup_filter_sent_order_field);
+    await this.page.waitForSelector(this.my_order_popup_filter_sent_order_field,{timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dikirim');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
@@ -1357,6 +1359,7 @@ async validateDefaultFilterOnAlltab() {
     // Validate arrived order date field
     await this.page.click(this.my_order_popup_filter_datepicker);
     await this.page.click(this.my_order_popup_filter_arrived_order_field);
+    await this.page.waitForSelector(this.my_order_popup_filter_arrived_order_field,{timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Tiba');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
@@ -1364,6 +1367,7 @@ async validateDefaultFilterOnAlltab() {
     // Validate shipping dispute order date field
     await this.page.click(this.my_order_popup_filter_datepicker);
     await this.page.click(this.my_order_popup_filter_shipping_dispute_order_field);
+    await this.page.waitForSelector(this.my_order_popup_filter_shipping_dispute_order_field,{timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Bermasalah');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();

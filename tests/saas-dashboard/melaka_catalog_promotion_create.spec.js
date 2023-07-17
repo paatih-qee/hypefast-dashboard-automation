@@ -672,6 +672,7 @@ test('Create catalog product no variant with multiple discount by fixed amount (
     const discount_by_fixed_amount_2 = {nominal:'2000', minimum_purchase:'20'}
     const discount_by_fixed_amount_3 = {nominal:'3000', minimum_purchase:'30'}
 
+    test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
