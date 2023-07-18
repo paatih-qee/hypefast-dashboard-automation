@@ -1,0 +1,36 @@
+User download report current stock after stock-out
+
+Status : #Manual
+
+    Precondition:
+    - User already download report before stock-in
+    - Product A current stock before stock-out is X
+    - User doing stock-out to Product A, so current stock after stock-in is X-5
+    - User download report before and after stock-out in same day
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Daftar Laporan" submenu
+        AND User should see "Persediaan" category
+        AND User should see "Laporan Persediaan" label
+        AND User should see "Persediaan barang di Melaka." label
+        AND User should see "Laporan Persediaan" download icon
+        AND User click link "Laporan Persediaan" download icon
+        AND User should see "Download Laporan" period popup
+        AND "Download Laporan" button should be disabled
+        AND User should see info "Kamu akan men-download laporan berikut ini:"
+        AND User should see "Laporan Persediaan" label
+        AND User should see "Persediaan barang di Melaka." label
+        AND User should see "Tanggal laporan: " is current date
+        AND User choose .csv radio button
+        AND "Download Laporan" button should be enabled
+        AND User click "Download Laporan" button
+        THEN "Laporan Persediaan" report file is successfully downloaded
+        AND User should see success snackbar "Berhasil download laporan!"
+        AND User should see report name in list report history
+        AND filename should be "Laporan Persediaan DD-MM-YYYY-hh-mm-dd.csv"
+        WHEN user open the report file
+        THEN data is available
+        AND data should be valid
+        AND Product A current stock should be X-5

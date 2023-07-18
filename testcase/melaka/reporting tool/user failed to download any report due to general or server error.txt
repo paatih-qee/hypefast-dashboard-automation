@@ -1,0 +1,14 @@
+user failed to download any report due to general or server error
+
+Status : #ToAutomate
+
+    Precondition: Data "Umur Stok" is not available
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Daftar Laporan" submenu
+        WHEN User wants to download any report
+        AND click download button
+        AND there is server error or general error
+        THEN User should see failed snackbar "Gagal download laporan!"

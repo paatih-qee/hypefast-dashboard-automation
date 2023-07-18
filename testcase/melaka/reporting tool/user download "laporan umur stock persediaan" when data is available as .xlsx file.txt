@@ -1,0 +1,31 @@
+User download "laporan umur stock persediaan" when data is available
+
+Status : #ToAutomate
+
+    Precondition: Data "Umur Stok" is available
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Daftar Laporan" submenu
+        AND User should see "Persediaan" category
+        AND User should see "Umur Stok" label
+        AND User should see "Laporan umur stok." label
+        AND User should see "Umur Stok" download icon
+        AND User click link "Umur Stok" download icon
+        AND User should see "Download Laporan" period popup
+        AND "Download Laporan" button should be disabled
+        AND User should see info "Kamu akan men-download laporan berikut ini:"
+        AND User should see "Umur Stok" label
+        AND User should see "Laporan umur stok." label
+        AND User should see "Tanggal laporan: " is current date
+        AND User choose .xlsx radio button
+        AND "Download Laporan" button should be enabled
+        AND User click "Download Laporan" button
+        THEN "Umur Stok" report file is successfully downloaded
+        AND User should see success snackbar "Berhasil download laporan!"
+        AND User should see report name in list report history
+        AND filename should be "Umur Stok DD-MM-YYYY-hh-mm-dd.xlsx"
+        WHEN user open the report file
+        THEN data is available
+        AND data should be valid

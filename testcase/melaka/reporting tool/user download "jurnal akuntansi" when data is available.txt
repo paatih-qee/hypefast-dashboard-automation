@@ -1,0 +1,24 @@
+User download "jurnal akuntansi" when data is available
+
+Status : #ToAutomate
+
+    Precondition: Data accounting journal is available
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Daftar Laporan" submenu
+        AND User should see "Keuangan" category
+        AND User should see "Jurnal Akuntansi" label
+        AND User should see "Daftar transaksi finansial." label
+        AND User should see "Jurnal Akuntansi" download icon
+        AND User click link "Jurnal Akuntansi" download icon
+        THEN Redirected to accounting journal page
+        AND User filter by period
+        AND Result accounting journal changed based on period
+        WHEN User click export
+        THEN "Jurnal Akuntansi" report file is successfully downloaded
+        AND filename should be "Jurnal Akuntansi DD-MM-YYYY-hh-mm-dd.xlsx"
+        WHEN user open the report file
+        THEN data is available
+        AND data should be valid

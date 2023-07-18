@@ -1,0 +1,18 @@
+Validate download report history when empty from daftar laporan page
+
+Status : #ToAutomate
+
+    Precondition: No download report history
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Daftar Laporan" submenu
+        AND User click "Lihat Riwayat Download" button
+        THEN Redirected to download report history page
+        AND User should see "Riwayat Download Laporan" as page title
+        AND User should see information that download history data only available for last 3 month
+        AND User should see table report history with "Kategori Laporan", "Nama Laporan" and "Waktu Export/Download" as header column
+        AND User should see image no data
+        AND User should see "Belum ada laporan di-download" title
+        AND User should see "Laporan yang kamu download akan ditampilkan disini." subtitle

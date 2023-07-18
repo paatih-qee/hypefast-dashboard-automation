@@ -1,0 +1,13 @@
+Validate unverified user access laporan page
+
+Status : #ToAutomate
+
+    Precondition:
+
+    Scenario:
+        GIVEN Unverified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Daftar Laporan" submenu
+        THEN User should see popup to verify account
+        WHEN User open "Riwayat Download" submenu
+        THEN User should see popup to verify account

@@ -1,0 +1,14 @@
+Validate download report history when not empty from sidebar submenu
+
+Status : #ToAutomate
+
+    Precondition: download report history is available
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Riwayat Download" submenu
+        THEN Showing download report history page
+        AND User should see "Riwayat Download Laporan" as page title
+        AND User should see information that download history data only available for last 3 month
+        AAND User should see list report history

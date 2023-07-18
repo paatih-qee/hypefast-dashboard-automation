@@ -1,0 +1,21 @@
+User download report after add new marketplace connection
+
+Status : #Manual
+
+    Precondition:
+    - User already download report before add new marketplace
+    - New marketplace already has product and order data
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Daftar Laporan" submenu
+        AND User choose a category to be download
+        AND User should see "Download Laporan" popup
+        AND User choose .xlsx or .csv radio button
+        AND "Download Laporan" button should be enabled
+        AND User click "Download Laporan" button
+        THEN User should see success snackbar "Berhasil download laporan!"
+        WHEN user open the report file
+        THEN data is available with additional data from new marketplace
+        AND data should be valid

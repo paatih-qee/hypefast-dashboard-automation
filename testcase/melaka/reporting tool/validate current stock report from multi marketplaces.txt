@@ -1,0 +1,23 @@
+Validate current stock report from multi marketplaces
+
+Status : #Manual
+
+    Precondition: Contains data from multiple marketplaces
+
+    Scenario:
+        GIVEN Download current stock report
+        WHEN Open current stock report
+        THEN User should see headers column Nama,SKU,Variasi,Berat (Gram),COGS,Harga Jual,QTY (SOH),Dipesan (Allocate),Tersedia,Reserved,Nilai Persediaan
+        AND User should see rows value following the header
+        AND User should see Nama value with Name of the Product
+        AND User should see SKU value with the SKU ID of the product
+        AND User should see Variasi value with Variant of the product
+        AND User should see Berat (Gram) value with Weight of the product in Gram
+        AND User should see COGS value with COGS
+        AND User should see Harga Jual value with Cost of Goods Sold
+        AND User should see QTY (SOH) value with  Number of Stock available of the product when the report generated
+        AND User should see Dipesan (Allocate) value with Number of stock of the product that already shipped to the customer
+        AND User should see Tersedia value with Number of available stock (Kuantitas - Dipesan)
+        AND User should see Reserved value with Number of stock that has already been reserved but not yet delivered to the user
+        AND User should see Nilai Persediaan value with (Kuantitas * COGS)
+        AND User should see products from multi marketplaces

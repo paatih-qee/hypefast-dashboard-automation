@@ -1,0 +1,35 @@
+Validate default daftar laporan page
+
+Status : #ToAutomate
+
+    Precondition:
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Daftar Laporan" submenu
+        THEN User should see "Daftar Laporan" as page title
+        AND User should see "Kategori dan Jenis Laporan" as section title
+        AND User should see "Pilih dan download laporan yang kamu perlukan." as section subtitle
+        AND User should see "Lihat Riwayat Download" button
+        AND User should see "Keuangan" category
+        AND User should see "Laporan Laba Rugi" label
+        AND User should see "Laporan pendapatan dan pengeluaran." label
+        AND User should see "Laporan Laba Rugi" download icon
+        AND User should see "Jurnal Akuntansi" label
+        AND User should see "Daftar transaksi finansial." label
+        AND User should see "Jurnal Akuntansi" download icon
+        AND User should see "Penjualan" category
+        AND User should see "Laporan Penjualan" label
+        AND User should see "Daftar penjualan dari semua marketplace." label
+        AND User should see "Laporan Penjualan" download icon
+        AND User should see "Laporan Penjualan per Barang" label
+        AND User should see "Daftar penjualan per barang dari semua marketplace." label
+        AND User should see "Laporan Penjualan per Barang" download icon
+        AND User should see "Persediaan" category
+        AND User should see "Laporan Persediaan" label
+        AND User should see "Persediaan barang di Melaka." label
+        AND User should see "Laporan Persediaan" download icon
+        AND User should see "Umur Stok" label
+        AND User should see "Laporan umur stok." label
+        AND User should see "Umur Stok" download icon

@@ -1,0 +1,17 @@
+User download "jurnal akuntansi" when data is not available
+
+Status : #ToAutomate
+
+    Precondition: No accounting journal data
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Daftar Laporan" submenu
+        AND User should see "Keuangan" category
+        AND User should see "Jurnal Akuntansi" label
+        AND User should see "Daftar transaksi finansial." label
+        AND User should see "Jurnal Akuntansi" download icon
+        AND User click link "Jurnal Akuntansi" download icon
+        THEN Redirected to accounting journal page
+        AND Should showing add data popup
