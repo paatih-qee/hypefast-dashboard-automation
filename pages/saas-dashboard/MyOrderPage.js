@@ -345,7 +345,7 @@ constructor(page) {
     this.my_order_detail_page_awb_number_field = '[data-testid="my-order-detail-page__field__catalog-promotion-awb-number"]';
     this.my_order_detail_page_payment_method_save_button = '[data-testid="my-order-detail-page__button__catalog-promotion-payment-save"]';
     this.my_order_detail_page_shipping_delivery_search_field = '[data-testid="my-order-detail-page__dropdown__catalog-promotion-delivery-provider__search-input"]';
-    this.my_order_detail_page_shipping_delivery_search_list = '[data-testid="my-order-detail-page__dropdown__catalog-promotion-delivery-provider__option"]';
+    this.my_order_detail_page_shipping_delivery_search_list = '[data-testid="my-order-detail-page__dropdown__catalog-promotion-delivery-provider__option"]:nth-child(1)';
     this.my_order_detail_page_channel_name = '[data-testid="my-order-detail-page-detail-popup__text__channel"]';
     this.my_order_detail_page_order_number = '[data-testid="my-order-detail-page-detail-popup__text__order-number"]';
     this.my_order_detail_page_order_status = '[data-testid="my-order-detail-page-detail-popup__text__status__value"]';

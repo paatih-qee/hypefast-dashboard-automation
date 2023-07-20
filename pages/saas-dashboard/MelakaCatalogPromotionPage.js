@@ -135,6 +135,7 @@ async validateBankAccount(bank_name, bank_account_name, bank_account_number) {
         } catch (error) {
             console.log('Need to reload')
             await this.page.reload();
+            await this.page.waitForTimeout(2000);
             await expect(this.page.locator(this.promotion_melaka_catalog_bank_name)).toHaveText(bank_name);
         }
     }
