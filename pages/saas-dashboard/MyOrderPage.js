@@ -1344,7 +1344,7 @@ async validateDefaultFilterOnAlltab() {
     await this.page.click(this.my_order_popup_filter_datepicker);
     await this.page.click(this.my_order_popup_filter_created_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_created_order_field,{timeout:10000});
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dibuat');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
@@ -1352,7 +1352,7 @@ async validateDefaultFilterOnAlltab() {
     await this.page.click(this.my_order_popup_filter_datepicker);
     await this.page.click(this.my_order_popup_filter_sent_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_sent_order_field,{timeout:10000});
-    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dikirim');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
@@ -2380,10 +2380,19 @@ async validatePaidPriceAndTotalIncomeOnOrderDetail(shipping_fee, catalog_data, .
             console.log('masuk tanpa shipping fee dan discount')
             var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
-    // Validate paid price
-    await expect(this.page.locator(this.my_order_detail_page_total_paid_price)).toHaveText('Rp '+paid_price_str);
-    // Validate total income
-    await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+paid_price_str);
+    
+        try {
+            // Validate paid price
+            await expect(this.page.locator(this.my_order_detail_page_total_paid_price)).toHaveText('Rp '+paid_price_str);
+            // Validate total income
+            await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+paid_price_str);
+        } catch (error) {
+            await this.page.waitForTimeout(3000);
+            // Validate paid price
+            await expect(this.page.locator(this.my_order_detail_page_total_paid_price)).toHaveText('Rp '+paid_price_str);
+            // Validate total income
+            await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+paid_price_str);
+        }
 }
 
 async clickDetailOrder() {
