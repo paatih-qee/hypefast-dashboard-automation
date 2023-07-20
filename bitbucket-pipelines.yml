@@ -1651,6 +1651,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
         - step: *e2e-test-saas-smoke-test-inapp-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:
