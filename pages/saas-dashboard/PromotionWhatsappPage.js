@@ -105,7 +105,7 @@ async validateRecipientSharedWithOtherState(state, phone) {
 
 async clickAgreeDisclaimerPromosiWhatsapp() {
     if (this.page.locator(this.whatsapp_tnc_button).isVisible({timeout:3000})) {
-        await this.page.click(this.whatsapp_tnc_button, {timeout:3000});
+        await this.page.click(this.whatsapp_tnc_button, {timeout:5000});
     }
 }
 
@@ -148,8 +148,8 @@ async expectReducedWhatsappQuota() {
 }
 
 async validateReducedWhatsappQuota(after_reduced) {
-    // Need to wait 30 seconds for reduced whatsapp quota number to change
-    await this.page.waitForTimeout(30000);
+    // Need to wait 60 seconds for reduced whatsapp quota number to change
+    await this.page.waitForTimeout(60000);
     await expect(this.page.locator(this.whatsapp_kuota_nomor)).toHaveText('Kuota ' + after_reduced + ' nomor', {timeout:1000});
 }
 

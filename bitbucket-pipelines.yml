@@ -504,7 +504,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-pw-serial --workers=1 --retries=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-regression-pw-parallel --retries=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1085,7 +1085,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-smoke-test-pw-serial --workers=1 --retries=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-pw-parallel --retries=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**

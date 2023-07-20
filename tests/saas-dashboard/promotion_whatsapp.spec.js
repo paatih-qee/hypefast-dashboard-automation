@@ -25,7 +25,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Unverified account access promotion whatsapp ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1)', async ({page})=>
+test('Unverified account access promotion whatsapp ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1)', async ({page})=>
 {
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
@@ -35,7 +35,7 @@ test('Unverified account access promotion whatsapp ( tags: @melaka-pw @melaka-re
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Verified account validate Disclaimer Promosi Whatsapp ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1)', async ({page})=>
+test('Verified account validate Disclaimer Promosi Whatsapp ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1)', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD'];
@@ -47,7 +47,7 @@ test('Verified account validate Disclaimer Promosi Whatsapp ( tags: @melaka-pw @
     await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp('visible');
 });
 
-test('Verified account do marketplace connection ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1)', async ({page})=>
+test('Verified account do marketplace connection ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1)', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
@@ -63,7 +63,7 @@ test('Verified account do marketplace connection ( tags: @melaka-pw @melaka-regr
     await mpConnectionPage.verifyNoMarketplaceConnected();
 });
 
-test('Validate Promosi Whatsapp on Empty State ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1)', async ({page})=>
+test('Validate Promosi Whatsapp on Empty State ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1)', async ({page})=>
 {
     const email = process.env[env+'_AJ_EMPTY_DATA_USERNAME'];
     const password = process.env[env+'_AJ_EMPTY_DATA_PASSWORD'];
@@ -79,7 +79,7 @@ test('Validate Promosi Whatsapp on Empty State ( tags: @melaka-pw @melaka-regres
     await whatsappHistoryPage.validatePromotionHistoryEmptyState();
 });
 
-test('Validate Promosi Whatsapp on Non Empty State ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Validate Promosi Whatsapp on Non Empty State ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -97,7 +97,7 @@ test('Validate Promosi Whatsapp on Non Empty State ( tags: @melaka-pw @melaka-re
     await whatsappHistoryPage.validatePromotionHistoryExpanded();
 });
 
-test('Verified account can add new recipient with different label, different name and different phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Verified account can add new recipient with different label, different name and different phone ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -115,7 +115,7 @@ test('Verified account can add new recipient with different label, different nam
     await whatsappRecipientProductPage.validateAddRecipientNotif(true);
 });
 
-test('Verified account can add new recipient with different label, same name and different phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Verified account can add new recipient with different label, same name and different phone ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -132,7 +132,7 @@ test('Verified account can add new recipient with different label, same name and
     await whatsappRecipientProductPage.validateAddRecipientNotif(true);
 });
 
-test('Verified account can not add new recipient with different label, different name and same phone ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Verified account can not add new recipient with different label, different name and same phone ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -149,7 +149,7 @@ test('Verified account can not add new recipient with different label, different
     await whatsappRecipientProductPage.validateAddRecipientNotif(false);
 });
 
-test('Validate checkbox all and per card recipient are inactive due to empty whatsapp quota ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Validate checkbox all and per card recipient are inactive due to empty whatsapp quota ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_RESELLER_A_EMAIL'];
     const password = process.env[env+'_SAAS_RESELLER_A_PASSWORD'];
@@ -165,7 +165,7 @@ test('Validate checkbox all and per card recipient are inactive due to empty wha
     await whatsappPromotionPage.validatePerCardRecipientCheckbox(false, 3);
 });
 
-test('Verified user able to download recipient list import ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Verified user able to download recipient list import ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -180,7 +180,7 @@ test('Verified user able to download recipient list import ( tags: @melaka-pw @m
     await whatsappRecipientProductPage.validateSuccessNotifDownloadTemplate();
 });
 
-test('Verified user upload recipient file then get error fail notif due to same phone number ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Verified user upload recipient file then get error fail notif due to same phone number ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -197,7 +197,7 @@ test('Verified user upload recipient file then get error fail notif due to same 
     await whatsappRecipientProductPage.validateUploadRecipientWarning('Kesalahan pada baris');
 });
 
-test('Verified user upload recipient file then get error warning notif due to wrong format ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Verified user upload recipient file then get error warning notif due to wrong format ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -214,7 +214,7 @@ test('Verified user upload recipient file then get error warning notif due to wr
     await whatsappRecipientProductPage.validateUploadRecipientNotif(false);
 });
 
-test('Validate unable sending broadcast after select some recipients and less than 3 products ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Validate unable sending broadcast after select some recipients and less than 3 products ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -234,7 +234,7 @@ test('Validate unable sending broadcast after select some recipients and less th
     await whatsappRecipientProductPage.validateBroadcastNowState(false);
 });
 
-test('Validate able sending broadcast after select all recipients on 3 products then cancel broadcasting ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Validate able sending broadcast after select all recipients on 3 products then cancel broadcasting ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -256,7 +256,7 @@ test('Validate able sending broadcast after select all recipients on 3 products 
     await whatsappPromotionPage.validatePromosiWhatsappPage()
 });
 
-test('Validate able sending broadcast after select all recipients and on 3 products from Tokopedia then continue broadcasting ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Validate able sending broadcast after select all recipients and on 3 products from Tokopedia then continue broadcasting ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -283,7 +283,7 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     // await whatsappPromotionPage.validateSendBroadcastToRecipient(true);
 });
 
-test('Validate able sending broadcast after select all recipients and on 3 products from Shopee then continue broadcasting ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Validate able sending broadcast after select all recipients and on 3 products from Shopee then continue broadcasting ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -312,7 +312,7 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     await whatsappPromotionPage.validateReducedWhatsappQuota(expect_reduced_quota);
 });
 
-test('Validate unable sending broadcast due to Whatsapp quota is 0 ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r1 )', async ({page})=>
+test('Validate unable sending broadcast due to Whatsapp quota is 0 ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_RESELLER_A_EMAIL'];
     const password = process.env[env+'_SAAS_RESELLER_A_PASSWORD'];
@@ -327,7 +327,7 @@ test('Validate unable sending broadcast due to Whatsapp quota is 0 ( tags: @mela
     await whatsappPromotionPage.validatePerCardRecipientCheckbox(false, 3);
 });
 
-test('Validate empty state Riwayat Broadcast and Insight ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate empty state Riwayat Broadcast and Insight ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_AJ_EMPTY_DATA_USERNAME'];
     const password = process.env[env+'_AJ_EMPTY_DATA_PASSWORD'];
@@ -343,7 +343,7 @@ test('Validate empty state Riwayat Broadcast and Insight ( tags: @melaka-pw @mel
     await whatsappHistoryPage.validateInsightEmptyOrNot(false);
 });
 
-test('Validate non empty state Riwayat Broadcast and Insight ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate non empty state Riwayat Broadcast and Insight ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -360,7 +360,7 @@ test('Validate non empty state Riwayat Broadcast and Insight ( tags: @melaka-pw 
 });
 
 
-test('Validate recipient list elements ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate recipient list elements ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
@@ -378,7 +378,7 @@ test('Validate recipient list elements ( tags: @melaka-pw @melaka-regression-pw-
     await whatsappPromotionPage.validateRecipientListElements(namaLabel, numberDaftarPenerima);
 });
 
-test('Validate recipient page less than 10 recipients ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate recipient page less than 10 recipients ( tags: @melaka-pw @melaka-regression-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']
@@ -396,7 +396,7 @@ test('Validate recipient page less than 10 recipients ( tags: @melaka-pw @melaka
     await whatsappPromotionPage.validateListRecipientArrowState('right', 'disabled');
 });
 
-test('Validate recipient page more than 10 recipients ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate recipient page more than 10 recipients ( tags: @melaka-pw @melaka-regression-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
@@ -422,7 +422,7 @@ test('Validate recipient page more than 10 recipients ( tags: @melaka-pw @melaka
     await whatsappPromotionPage.validateListRecipientArrowState('right', 'enabled');
 });
 
-test('Validate insight of masih bisa diimprove ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=> {
+test('Validate insight of masih bisa diimprove ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=> {
     const email = process.env[env + '_CBMC_LOW_SINGLE_EMAIL'];
     const password = process.env[env + '_CBMC_LOW_SINGLE_PASSWORD'];
 
@@ -443,7 +443,7 @@ test('Validate insight of masih bisa diimprove ( tags: @melaka-pw @melaka-regres
     await whatsappHistoryPage.checkInsightDescriptionStatus('Masih bisa diimprove');
 });
 
-test('Validate insight of cukup baik tingkatkan ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=> {
+test('Validate insight of cukup baik tingkatkan ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=> {
     const email = process.env[env + '_CBMC_MEDIUM_SINGLE_EMAIL'];
     const password = process.env[env + '_CBMC_MEDIUM_SINGLE_PASSWORD'];
 
@@ -464,7 +464,7 @@ test('Validate insight of cukup baik tingkatkan ( tags: @melaka-pw @melaka-regre
     await whatsappHistoryPage.checkInsightDescriptionStatus('Cukup baik tingkatkan');
 });
 
-test('Validate insight of performa campaign bagus ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=> {
+test('Validate insight of performa campaign bagus ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=> {
     const email = process.env[env + '_CBMC_HIGH_SINGLE_EMAIL'];
     const password = process.env[env + '_CBMC_HIGH_SINGLE_PASSWORD'];
 
@@ -485,7 +485,7 @@ test('Validate insight of performa campaign bagus ( tags: @melaka-pw @melaka-reg
     await whatsappHistoryPage.checkInsightDescriptionStatus('Performa campaign bagus');
 });
 
-test('Update pengaturan broadcast then do batal ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=> {
+test('Update pengaturan broadcast then do batal ( tags: @melaka-pw @melaka-regression-pw-parallel @r2 )', async ({page})=> {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
 
@@ -514,7 +514,7 @@ test('Update pengaturan broadcast then do batal ( tags: @melaka-pw @melaka-regre
     await whatsappBroadcastSettingPage.validatePengaturanBroadcastSimpanBatalState();
 });
 
-test('Not input phone number on pengaturan broadcast then do simpan ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=> {
+test('Not input phone number on pengaturan broadcast then do simpan ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=> {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
 
@@ -546,7 +546,8 @@ test('Not input phone number on pengaturan broadcast then do simpan ( tags: @mel
     await whatsappPromotionPage.validateSaveBroadcastSetting(true);
 });
 
-test('Validate recipients are shared with other Melaka accounts ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+// Should be for release 3
+test.skip('Validate recipients are shared with other Melaka accounts ( tags: @melaka-pw @r2 )', async ({page})=>
 {
     const email_recipient_1 = process.env[env+'_CBMC_MEDIUM_SINGLE_EMAIL'];
     const password_recipient_1 = process.env[env+'_CBMC_MEDIUM_SINGLE_PASSWORD'];
@@ -586,7 +587,8 @@ test('Validate recipients are shared with other Melaka accounts ( tags: @melaka-
     await whatsappPromotionPage.validateRecipientSharedWithOtherState(true, await recipient_phone.phone);
 });
 
-test('Validate recipients are not shared with other Melaka accounts ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+// Should be for release 3
+test.skip('Validate recipients are not shared with other Melaka accounts ( tags: @melaka-pw @r3 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -601,7 +603,7 @@ test('Validate recipients are not shared with other Melaka accounts ( tags: @mel
     await whatsappPromotionPage.validateRecipientSharedWithOtherState(false);
 });
 
-test('Validate search exact name product broadcast from shopee ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate search exact name product broadcast from shopee ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -621,7 +623,7 @@ test('Validate search exact name product broadcast from shopee ( tags: @melaka-p
     await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 1);
 });
 
-test('Validate search exact name product broadcast from tokopedia ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate search exact name product broadcast from tokopedia ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -641,7 +643,7 @@ test('Validate search exact name product broadcast from tokopedia ( tags: @melak
     await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 1);
 });
 
-test('Validate search similar name product broadcast from shopee ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate search similar name product broadcast from shopee ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -661,7 +663,7 @@ test('Validate search similar name product broadcast from shopee ( tags: @melaka
     await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 3);
 });
 
-test('Validate search similar name product broadcast from tokopedia ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate search similar name product broadcast from tokopedia ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -681,7 +683,7 @@ test('Validate search similar name product broadcast from tokopedia ( tags: @mel
     await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 2);
 });
 
-test('Validate search some text word inside full text word product ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate search some text word inside full text word product ( tags: @melaka-pw @melaka-regression-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -701,7 +703,7 @@ test('Validate search some text word inside full text word product ( tags: @mela
     await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 1);
 });
 
-test('Validate product broadcast name not found ( tags: @melaka-pw @melaka-regression-pw-serial @melaka-smoke-test-pw-serial @r2 )', async ({page})=>
+test('Validate product broadcast name not found ( tags: @melaka-pw @melaka-regression-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];

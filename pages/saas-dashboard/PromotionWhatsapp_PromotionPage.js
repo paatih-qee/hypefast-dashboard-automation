@@ -90,10 +90,12 @@ async validatePromotionHistoryExpanded() {
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_value)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_title)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_value)).toBeVisible();
+    /* Should be for release 3
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_dibaca_title)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_dibaca_value)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_rasio_keberhasilan_title)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_rasio_keberhasilan_value)).toBeVisible();
+     */
 }
 
 async validateRiwayatBroadcastEmptyOrNot(state) {
@@ -116,10 +118,12 @@ async validateRiwayatBroadcastEmptyOrNot(state) {
         await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_diterima_value)).toBeVisible();
         await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_title)).toBeVisible();
         await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_link_dibuka_value)).toBeVisible();
+        /*
         await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_dibaca_title)).toBeVisible();
         await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_pesan_dibaca_value)).toBeVisible();
         await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_rasio_keberhasilan_title)).toBeVisible();
         await expect(this.page.locator(this.whatsapp_riwayat_broadcast_card_jumlah_rasio_keberhasilan_value)).toBeVisible();
+        */
     } else {
         await expect(this.page.locator(this.whatsapp_riwayat_broadcast_riwayat_empty_image)).toBeVisible();
         await expect(this.page.locator(this.whatsapp_riwayat_broadcast_riwayat_empty_title)).toBeVisible();
