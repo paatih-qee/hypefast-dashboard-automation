@@ -1,4 +1,4 @@
-Broadcast by selecting template ( Template Fomo)
+Broadcast by selecting template (Template Click Bait)
 
 Precondition:
     User already have list of recipient, list of product from connected marketplace and quota whatsapp > total recipient
@@ -12,20 +12,20 @@ Scenario:
     Then user see Insight region
     When user click Pengaturan button
     Then user see Pengaturan Broadcast page
-    When user input Nomor Yang Dapat Dihubungi (, 081234567890)
+    When user input Nomor Yang Dapat Dihubungi (081234567890)
     And user select Waktu Broadcast's Pilih jam broadcast
     And user input 18:05 on Pilih jam broadcast field
-    And user see selected Template Pesan (: Template Fomo)
+    And user see selected Template Pesan (Template Click Bait)
     And user click Simpan button
     When user back to Tab Penerima page
-    And user see Kuota Whatsapp is several amount (for , 100)
+    And user see Kuota Whatsapp is several amount (100)
     And user see list of recipient broadcast
-    And user select some recipient on current page by click per card recipient (: 2 recipient A & B)
+    And user select some recipient on current page by click per card recipient (2 recipient A & B)
     Then user see Pilih Penerima Untuk Dibroadcast button is enabled
     When user click Pilih Penerima Untuk Dibroadcast button
     Then inventory list page should be displayed
     And user see default state of dropdown selection store is unselected
-    When user select store (: Shopee)
+    When user select store (Shopee)
     Then user see list of product card from Shopee only
     When user select 3 product cards
     When user click Broadcast sekarang button
@@ -52,8 +52,8 @@ Scenario:
     And user see related riwayat broadcast jumlah pesan dibaca is 100%
     And user see related riwayat broadcast rasio keberhasilan promosi is 100%
     And as recipient check received whatsapp promotion with this template elements
-        - Title ( title of Template Fomo)
-        - Description ( description of Template Fomo)
+        - Title (title of Template Click Bait)
+        - Description (description of Template Click Bait)
         - Link of products to be clicked (in bit.ly format)
         - Melaka account
         - Link of Whatsapp phone number Melaka account

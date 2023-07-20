@@ -1,4 +1,4 @@
-Calculate Rasio Keberhasilan Promosi for success rate 0%
+Calculate Jumlah Link Dibuka for success rate 0%
 
 Precondition:
     User already send broadcast to some recipients (example, 2 recipients)
@@ -7,7 +7,8 @@ Precondition:
 // SAAS-4369
 Scenario:
     Given user already send broadcast to some recipients (example, 2 recipients)
-    When 2 recipient receive the promosi whatsapp
+    When 2 recipient get the promosi whatsapp
+    And not activate read receipts on whatsapp
     And recipient A haven't click the promosi whatsapp
     And recipient B haven't click the promosi whatsapp
-    Then user see its riwayat broadcast rasio keberhasilan promosi as 0%
+    Then user see its riwayat broadcast jumlah link dibuka as 0%

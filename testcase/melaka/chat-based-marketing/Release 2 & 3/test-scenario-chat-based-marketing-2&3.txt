@@ -152,7 +152,8 @@ Test Cases
     And user select Digunakan oleh pengguna lain (3 nomor)
     And user see default Hapus Sekarang button is enabled
     And user see default Batal button is enabled
-    When user click Hapus Sekarang button
+    When user select Digunakan oleh pengguna lain
+    And user click Hapus Sekarang button
     Then user see success notif of Hapus daftar penerima berhasil!
     And user back to Label Customer Loyal Daftar Penerima page
     And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
@@ -161,28 +162,54 @@ Test Cases
     And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
     And user see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya
     And user click bulk delete button
+    And user select Hapus semua daftar penerima
+    And user see Digunakan oleh pengguna lain option is selected
+    And user see default Hapus Sekarang button is enabled
+    And user see default Batal button is enabled
+    When user select Hapus semua daftar penerima
+    And user see Digunakan oleh pengguna lain is also selected
+    And click Hapus Sekarang button
+    Then user see success notif of Hapus daftar penerima berhasil!
+    And user back to Label Customer Loyal Daftar Penerima page
+    And user shouldn't see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
+    And user shouldn't see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya
+- When user on Label Customer Loyal Daftar Penerima page
+    And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
+    And user see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya
+    And user click bulk delete button
     And user select Digunakan oleh pengguna lain (3 nomor)
     And user see default Hapus Sekarang button is enabled
     And user see default Batal button is enabled
-    When user click Hapus Sekarang button
+    When user select Digunakan oleh pengguna lain
+    And user click Hapus Sekarang button
+    Then user see fail notif of Hapus daftar penerima gagal. Silakan coba lagi.
+    And user back to Label Customer Loyal Daftar Penerima page
+    And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
+    And user still see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya
+- When user on Label Customer Loyal Daftar Penerima page
+    And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
+    And user see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya
+    And user click bulk delete button
+    And user select Digunakan oleh pengguna lain (3 nomor)
+    And user see default Hapus Sekarang button is enabled
+    And user see default Batal button is enabled
+    When user select Digunakan oleh pengguna lain
+    And user click Hapus semua daftar penerima
+    And user see Digunakan oleh pengguna lain is selected
     Then user see fail notif of Hapus daftar penerima gagal. Silakan coba lagi.
     And user back to Label Customer Loyal Daftar Penerima page
     And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
     And user still see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya
 
 Questions
-- Cara mengetahui Nomor ini digunakan oleh pengguna lainnya itu darimana ?
-- Apabila di Daftar Penerima, tidak ada nomor yang Nomor ini digunakan oleh pengguna lainnya,
-    button Bulk Delete-nya menjadi disabled atau menjadi tidak terlihat ?
-- Confirm untuk alasan Hapus Daftar Penerima karena opsi Digunakan oleh pengguna lain saja ?
-- Kalau hanya pakai opsi Digunakan oleh pengguna lain, apa tetap perlu pakai checkbox ?
+- Ketika tidak ada penerima yang mendapatkan Nomor ini digunakan oleh pengguna lainnya, pilihan Digunakan oleh pengguna lain apa masih muncul ?
 
 SAAS-4259
 Test Cases
 - When user click Pengaturan
-    Then user see Pengaturan Broadcast pop up page
+    Then user see Pengaturan Broadcast pop up pagehttps://bitbucket.org/hypefast-tech/hypefast-dashboard-automation/src/a0359fd504340205ca805409f1c2c2ac3c7c3b32/testcase/melaka/chat-based-marketing/Release%202/Update%20to%20remove%20phone%20number%20then%20click%20simpan%20on%20Pengaturan%20Broadcast%20page.txt?at=master#Update%20to%20remove%20phone%20number%20then%20click%20simpan%20on%20Pengaturan%20Broadcast%20page.txt-8
     And user see default field of Nomor Yang Dapat Dihubungi is empty
-    And user see default selected radio button of Waktu Broadcast is Instan
+    And user see default selected radio button of Waktu Broadcast is InstanF
     And user see selected radio button of default Template Pesan
     And user see default Simpan button is disabled
     And user see default Batal button is enabled
@@ -240,7 +267,8 @@ Test Cases
     And user see selected Template Pesan
 
 Questions
-- When user select Instan option Then user unable input {XX.XX} hour minute on Pilih jam broadcast field ?
+- When user select Instan option Then user should unable input hour minute on Pilih jam broadcast ?
+- Ketika user input invalid range time, button Simpan seharusnya disable ?
 
 SAAS-4368
 Test Cases
@@ -259,6 +287,9 @@ Test Cases
 - When user select certain marketplace
     And user clear query on search result
     Then user see all 1 - 10 product list of that marketplace
+Questions
+- Kalau user search nama product yang similar, apa hasil yang keluar juga similar ? atau seharusnya hasilnya berbeda ?
+- Kalau user search nama product dengan huruf yang merupakan bagian dari kata, seperti du didalam dadu, apa expectasi hasilnya akan keluar seperti itu ?
 
 SAAS-4369
 Test Cases
@@ -316,8 +347,6 @@ Test Cases
 
 Questions
 - Riwayat Broadcast pending yang dari time scheduler, dilihatnya sebagai Dalam Proses ?
-- Calculation open rate itu number of opened messages & (number of opened message/number of messages sent) *100%
-    atau (number of opened message/number of messages sent) *100% ?
 
 SAAS-4371
 Test Cases
@@ -385,6 +414,10 @@ Test Cases
     And user see success notif of Pengaturan promosi berhasil disimpan!
     And user open Pengaturan Broadcast pop up page again
     Then user see +6281953392661 as default Melaka number on nomor yang dapat dihubungi field
+
+Question
+- Ketika user input empty value on Nomor Yang Dapat dihubungi kemudian klik Simpan
+    ketika user membuka Pengaturan Broadcast, apa user melihat +6281953392661 terisi atau seharusnya tetap empty value ?
 
 SAAS-5643
 Test Cases
@@ -454,3 +487,10 @@ Test Cases
 - When Melaka user A input recipient name Septian and recipient phone 08xxx in Daftar Penerima
     And other Melaka user already input recipient name Septian and recipient phone 08xxx in Daftar Penerima
     Then Melaka user A see Nomor ini digunakan oleh pengguna Melaka lainnya under 08xxx of Septian
+
+Question
+- Ketika recipient ABC ada di seller A dan B sehingga terdetect sebagai Nomor ini digunakan oleh pengguna Melaka lainnya
+    keudian seller A menghapus recipient ABC, apa seller B ketika membuka list recipient masih mendapatkan recipient ABC sebagai Nomor ini digunakan oleh pengguna Melaka lainnya ?
+- Kalau seller mengganti email Melaka-nya,
+    apakah list recipient-nya akan tetap ada ?
+    apakah nomer telepon yang sama akan terdetect sebagai Nomor ini sudah digunakan oleh pengguna lainnya ?

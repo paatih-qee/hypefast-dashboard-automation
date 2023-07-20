@@ -1,4 +1,4 @@
-Failed hapus daftar penerima on bulk delete recipients
+Failed hapus daftar penerima for Digunakan oleh pengguna lain on bulk delete recipients
 
 Precondition:
     User melaka already insert recipients on recipient label
@@ -21,7 +21,7 @@ Scenario:
     And user see default Hapus Sekarang button is enabled
     And user see default Batal button is enabled
     When user click Hapus Sekarang button
-    Then user see fail notif of Hapus daftar penerima gagal. Silakan coba lagi.
+    Then user see fail notif of Hapus 7 daftar penerima di label Customer Loyal gagal. Silakan coba lagi.
     And user back to Label Customer Loyal Daftar Penerima page
     And user see 7 numbers that don't have Nomor ini digunakan oleh pengguna lainnya
     And user still see 3 numbers that have Nomor ini digunakan oleh pengguna lainnya

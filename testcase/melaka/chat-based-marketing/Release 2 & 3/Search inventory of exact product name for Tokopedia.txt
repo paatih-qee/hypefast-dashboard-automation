@@ -1,0 +1,27 @@
+Search inventory of exact product name for Tokopedia
+
+Precondition:
+    User melaka already insert recipients on recipient label
+    ../testcase/melaka/chat-based-marketing/Release 1/Add Recipient by inputting various phone number format.txt
+
+// SAAS-4368
+Scenario:
+    Given verified user login to Melaka
+    And related connected Tokopedia has product Freshly Bread A, Freshly Bread B and Freshly Bread C
+    When user open menu of Promosi Whatsapp
+    And user see Tab Penerima page
+    And user see list of recipient broadcast
+    When user select all recipient on current page by click Pilih Semua
+    Then user see Pilih Penerima Untuk Dibroadcast button is enabled
+    When user click Pilih Penerima Untuk Dibroadcast button
+    Then inventory list page should be displayed
+    And user see default state of dropdown selection store is unselected
+    When user select store of Tokopedia
+    Then user see list of product card from Tokopedia only
+    When user click on Cari nama produk field
+    And user user search exact product name Freshly Bread A that exist on Tokopedia
+    Then user see result of Freshly Bread A
+    When user user search exact product name Freshly Bread B that exist on Tokopedia
+    Then user see result of Freshly Bread B
+    When user user search exact product name Freshly Bread C that exist on Tokopedia
+    Then user see result of Freshly Bread C

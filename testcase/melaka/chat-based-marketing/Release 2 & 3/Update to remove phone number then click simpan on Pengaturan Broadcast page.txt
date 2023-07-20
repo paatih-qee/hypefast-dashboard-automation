@@ -5,7 +5,7 @@ Precondition:
     ../testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with shopee conection.txt
     ../testcase/melaka/marketplace-connection/list-of-marketplace-connection/verify page with tokopedia conection.txt
 
-// SAAS-4261
+// SAAS-4261 (should be for release 3)
 Scenario:
     Given verified user login to Melaka
     When user open menu of Promosi Whatsapp

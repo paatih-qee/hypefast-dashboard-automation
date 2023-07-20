@@ -256,6 +256,8 @@ Questions
 - Need error case with error notif if broadcast fail to send ?
 - If remaining quota < penerima pesan, how to decide which penerima pesan not receive broacast promotion ?
 - If remaing quote is 0, Kirim Sekarang button should be disabled ?
+- If user already select some products from certain marketplace then on the same time that user remove that marketplace, what happens to selected products ?
+- If the marketplace is having expired connection (for example, Shopee). What happens when user want to select that marketplace to get the products to be selected and broadcasted?
 
 // SAAS-4267
 Test Cases

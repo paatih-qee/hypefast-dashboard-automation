@@ -1,4 +1,4 @@
-Search inventory of product broadcast for Shopee
+Searching invalid product name on Shopee list
 
 Precondition:
     User melaka already insert recipients on recipient label
@@ -18,13 +18,5 @@ Scenario:
     When user select store of Shopee
     Then user see list of product card from Shopee only
     When user click on Cari nama produk field
-    And user user search specific product name (example, Freshly Bread A)
-    Then user see that result 1 specific product name (example, Freshly Bread A)
-    When user search similar product name (example, Freshly Bread)
-    Then user see that results of similar product name (example, Freshly Bread A and Freshly Bread B)
-    When user search non-existing product name (example, Freshly Snack)
+    And user search non existing product name
     Then user see zero result
-    When user click icon x on search result
-    Then user see all 1 - 10 product list of Shopee
-    When user clear query on search result
-    Then user see all 1 - 10 product list of Shopee
