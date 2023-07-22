@@ -101,7 +101,7 @@ test('Verified account can add new recipient with different label, different nam
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
-    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()}
+    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:randomizer.RandomRecipientPhone()}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -119,7 +119,7 @@ test('Verified account can add new recipient with different label, same name and
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
-    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()}
+    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:randomizer.RandomRecipientPhone()}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -136,15 +136,16 @@ test('Verified account can not add new recipient with different label, different
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
-    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()}
+    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName()}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickTambahPenerimaButton();
-    await whatsappRecipientProductPage.addRecipientViaForm(await recipient.label, await recipient.name, '08123456789');
+    await whatsappRecipientProductPage.addRecipientViaForm(await recipient.label, await recipient.name, '0866123456');
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
     await whatsappRecipientProductPage.validateAddRecipientNotif(false);
 });
@@ -285,8 +286,8 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
 
 test('Validate able sending broadcast after select all recipients and on 3 products from Shopee then continue broadcasting ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
-    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -309,6 +310,16 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     await whatsappRecipientProductPage.clickSureSendNowButton(true);
     await whatsappPromotionPage.validatePromosiWhatsappPage();
     await whatsappPromotionPage.validateSendBroadcastToRecipient(true);
+    await homePage.clickKeluarMenu();
+    await loginPage.verifySucessLogout();
+
+    // Validate reduced Whatsapp quota
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.validateReducedWhatsappQuota(expect_reduced_quota);
 });
 
@@ -362,8 +373,8 @@ test('Validate non empty state Riwayat Broadcast and Insight ( tags: @melaka-pw 
 
 test('Validate recipient list elements ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
-    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
+    const email = process.env[env + '_CBMC_HIGH_SINGLE_EMAIL'];
+    const password = process.env[env + '_CBMC_HIGH_SINGLE_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -556,7 +567,7 @@ test.skip('Validate recipients are shared with other Melaka accounts ( tags: @me
     const recipient_label = {label:randomizer.RandomChar()};
     const recipient_name_1 = {name:randomizer.RandomName()};
     const recipient_name_2 = {name:randomizer.RandomName()};
-    const recipient_phone = {phone:randomizer.RandomPhoneNumber()}
+    const recipient_phone = {phone:randomizer.RandomRecipientPhone()}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email_recipient_1, password_recipient_1);
@@ -612,6 +623,7 @@ test('Validate search exact name product broadcast from shopee ( tags: @melaka-p
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
@@ -632,6 +644,7 @@ test('Validate search exact name product broadcast from tokopedia ( tags: @melak
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();

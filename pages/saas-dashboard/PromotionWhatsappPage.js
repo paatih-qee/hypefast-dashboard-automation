@@ -135,6 +135,7 @@ async validatePromosiWhatsappHeader() {
     if (await this.page.locator(this.whatsapp_kuota_nomor).isVisible()) {
         await expect(this.page.locator(this.whatsapp_kuota_nomor)).toBeVisible({timeout:5000});
     } else {
+        await this.page.waitForTimeout(1000);
         await expect(this.page.locator(this.whatsapp_kuota_kamu_habis_desc)).toBeVisible({timeout:10000});
     }
 }
@@ -148,8 +149,8 @@ async expectReducedWhatsappQuota() {
 }
 
 async validateReducedWhatsappQuota(after_reduced) {
-    // Need to wait 60 seconds for reduced whatsapp quota number to change
-    await this.page.waitForTimeout(60000);
+    // Need to wait 10 seconds for reduced whatsapp quota number to change
+    await this.page.waitForTimeout(10000);
     await expect(this.page.locator(this.whatsapp_kuota_nomor)).toHaveText('Kuota ' + after_reduced + ' nomor', {timeout:1000});
 }
 
@@ -208,7 +209,7 @@ async selectTotalLabelRecipientToBroadcast(amount) {
     await this.page.waitForTimeout(1000);
 
     while (amount > 0) {
-        await this.page.click(this.whatsapp_penerima_card_checkbox_dynamic + '['+amount+']', {timeout:1000});
+        await this.page.click(this.whatsapp_penerima_card_checkbox_dynamic + '['+amount+']', {timeout:3000});
         amount--;
     }
 }

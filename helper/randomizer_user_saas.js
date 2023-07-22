@@ -36,6 +36,10 @@ const RandomPhoneNumber = async ()  => {
     return phone_number;
 }
 
+const RandomRecipientPhone = async ()  => {
+    return "+62866" + Math.floor(10000000 + Math.random() * 999999) +""
+}
+
 const RandomEmail = async ()  => {
     var randomEmail = '';
     var characters       = 'abcdefghijklmnopqrstuvwxyz';
@@ -99,4 +103,4 @@ const RandomCatalogName = async ()  => {
     return catalog_name;
 }
 
-module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName};
+module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone};
