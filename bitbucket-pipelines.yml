@@ -687,6 +687,29 @@ steps:
             ISSUE: "$JIRA_ISSUE_KEY"
             TRANSITION: "$JIRA_TRANSITION_NAME"
             #DEBUG: false
+  - step: &non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
+      name: 'Melaka Catalog Promotion - Smoke Test - Non E2E Test Melaka Catalog Promotion'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-smoke-test-parallel-mcp-non-e2e --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
       name: 'Melaka Catalog Promotion - Smoke Test - E2E Test Melaka Catalog Promotion'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -694,7 +717,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-smoke-test-parallel-mcp --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-parallel-mcp-e2e --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -779,14 +802,37 @@ steps:
             ISSUE: "$JIRA_ISSUE_KEY"
             TRANSITION: "$JIRA_TRANSITION_NAME"
             #DEBUG: false
-  - step: &e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel
-      name: 'Melaka My Order - Smoke Test - E2E Test Melaka My Order'
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
+      name: 'Melaka My Order - Smoke Test - E2E Test Melaka My Order 1'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @smoke-test-melaka-my-order-list-parallel --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @smoke-test-melaka-my-order-list-parallel-1 --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
+      name: 'Melaka My Order - Smoke Test - E2E Test Melaka My Order 2'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-test-melaka-my-order-list-parallel-2 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1544,7 +1590,8 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
-        - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
@@ -1559,6 +1606,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
+        - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-smoke-test-inapp-multi-worker
     melaka-mobile-smoke-test-automation-test:
@@ -1635,7 +1683,8 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
-        - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
@@ -1651,6 +1700,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
         - step: *e2e-test-saas-smoke-test-inapp-multi-worker
+        - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
       # must be final step
       - step: *end-check
