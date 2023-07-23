@@ -59,7 +59,7 @@ async loginWithValidCredentials(email, password) {
     await expect(this.page).toHaveURL(/.*\//);
 }
 
-async failedLoginWithInvalidCredentials() {
+async failedLoginWithInvalidCredentials(){
     await this.validateLoginPopup();
     // assert invalid email and password
     await this.page.fill(this.popup_login_email_text_field, "invalid@mail.com");

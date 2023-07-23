@@ -39,9 +39,9 @@ test('Delete all existing events ( tags:@test-event-notif @melaka-events @melaka
 test('View no event in list as a Guest User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
 {
     await landingPage.goToLandingpage();
-    await landingPage.goToEventPageFromEdukasiDroplist();
-    await eventListPage.validateEventListPageAsGuest();
-    await eventListPage.validateNoOngoingEventsList('Guest');
+    const newTab = await landingPage.goToEventPageFromEdukasiDroplist();
+    await eventListPage.validateEventListPageAsGuest(newTab);
+    await eventListPage.validateNoOngoingEventsList(newTab);
 });
 
 test('View no event in list as a Verified User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -49,8 +49,8 @@ test('View no event in list as a Verified User ( tags: @melaka-events @melaka-sm
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    const newPage = await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateNoOngoingEventsList(newPage);
+    const newTab = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateNoOngoingEventsList(newTab);
 });
 
 test('View no event in list as an Unverified User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -58,8 +58,8 @@ test('View no event in list as an Unverified User ( tags: @melaka-events @melaka
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    const newPage = await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateNoOngoingEventsList(newPage);
+    const newTab = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateNoOngoingEventsList(newTab);
 });
 
 test('Create scheduled events ( tags:@test-event-notif @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async({page})=>
@@ -97,12 +97,12 @@ test('View ongoing event details as a Guest User ( tags: @melaka-events @melaka-
 {
     const data_events = await api.getEventsLists(auth);
     await landingPage.goToLandingpage();
-    await landingPage.goToEventPage();
-    await eventListPage.validateEventListPageAsGuest();
-    await eventListPage.validateOngoingEventsList('Guest', data_events);
-    await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
+    const newTab = await landingPage.goToEventPage();
+    await eventListPage.validateEventListPageAsGuest(newTab);
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
-    await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
+    await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
 });
 
 test('View ongoing event details as an Non-Participant from Dashboard ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -111,11 +111,11 @@ test('View ongoing event details as an Non-Participant from Dashboard ( tags: @m
     const data_events = await api.getEventsLists(auth);
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    const newPage = await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateOngoingEventsList(newPage, data_events);
-    await eventListPage.clickLihatWebinar(newPage, data_events.data[0].title);
+    const newTab = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
     const data_events_details = await api.getEventsDetailsLists(auth, data_events.data[0].id,cookies);
-    await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newPage,data_events_details.data);
+    await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newTab,data_events_details.data);
     await loginPage.goToLoginPage();
     await homePage.clickKeluarMenu();
 });
@@ -124,12 +124,12 @@ test('View ongoing event details as a Guest from Landing Page ( tags: @melaka-ev
 {
     const data_events = await api.getEventsLists(auth);
     await landingPage.goToLandingpage();
-    await landingPage.goToEventPage();
-    await eventListPage.validateEventListPageAsGuest();
-    await eventListPage.validateOngoingEventsList('Guest', data_events);
-    await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
+    const newTab = await landingPage.goToEventPage();
+    await eventListPage.validateEventListPageAsGuest(newTab);
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
-    await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
+    await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
 });
 
 test('Participate to an Events as a Non Logged-in User( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -140,16 +140,16 @@ test('Participate to an Events as a Non Logged-in User( tags: @melaka-events @me
 
     // access from LandingPage
     await landingPage.goToLandingpage();
-    await landingPage.goToEventPage();
-    await eventListPage.validateEventListPageAsGuest();
-    await eventListPage.validateOngoingEventsList('Guest', data_events);
-    await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsLoginUserNonParticipant('Guest', data_events_details.data);
-    await detailEventPage.clickDaftarWebinar('Guest');
+    const newTab = await landingPage.goToEventPage();
+    await eventListPage.validateEventListPageAsGuest(newTab);
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newTab, data_events_details.data);
+    await detailEventPage.clickDaftarWebinar(newTab);
     await loginPopupPage.loginWithValidCredentials(account.email, account.password);
-    await detailEventPage.validateSuccessParticipatePopupAndSeeDetails('Guest');
+    await detailEventPage.validateSuccessParticipatePopupAndSeeDetails(newTab);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,cookies);
-    await detailEventPage.validateEventDetailsAsParticipant('Guest', data_events_details.data);
+    await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
     await loginPage.goToLoginPage();
     await homePage.checkNotificationReminder();
     await homePage.checkFinancingBannerAndClose();
@@ -167,14 +167,14 @@ test('Participate to an Events as a Unverified Logged-in User ( tags: @melaka-ev
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    const newPage = await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateOngoingEventsList(newPage, data_events);
-    await eventListPage.clickLihatWebinar(newPage, data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newPage, data_events_details.data);
-    await detailEventPage.clickDaftarWebinar(newPage);
-    await detailEventPage.validateSnackbarSuccessParticipating(newPage);
+    const newTab = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newTab, data_events_details.data);
+    await detailEventPage.clickDaftarWebinar(newTab);
+    await detailEventPage.validateSnackbarSuccessParticipating(newTab);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,cookies_b);
-    await detailEventPage.validateEventDetailsAsParticipant(newPage, data_events_details.data);
+    await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
 });
 
 test('View ongoing event details as a Participant from Dashboard ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -185,10 +185,10 @@ test('View ongoing event details as a Participant from Dashboard ( tags: @melaka
     // access from as Logged-in User
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    const newPage = await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateOngoingEventsList(newPage, data_events);
-    await eventListPage.clickLihatWebinar(newPage, data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsParticipant(newPage, data_events_details.data);
+    const newTab = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
     await loginPage.goToLoginPage();
     await homePage.clickKeluarMenu();
 });
@@ -199,12 +199,12 @@ test('Share via WhatsApp as a Guest User ( tags: @melaka-events @melaka-smoke-te
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
 
     await landingPage.goToLandingpage();
-    await landingPage.goToEventPage();
-    await eventListPage.validateEventListPageAsGuest();
-    await eventListPage.validateOngoingEventsList('Guest', data_events);
-    await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
-    await detailEventPage.clickShareViaWhatsapp('Guest');
+    const newTab = await landingPage.goToEventPage();
+    await eventListPage.validateEventListPageAsGuest(newTab);
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
+    await detailEventPage.clickShareViaWhatsapp(newTab);
 });
 
 test('Share via WhatsApp as a Logged-in User Non Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -215,11 +215,11 @@ test('Share via WhatsApp as a Logged-in User Non Participant ( tags: @melaka-eve
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    const newPage = await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateOngoingEventsList(newPage, data_events);
-    await eventListPage.clickLihatWebinar(newPage,data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newPage, data_events_details.data);
-    await detailEventPage.clickShareViaWhatsapp(newPage);
+    const newTab = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab,data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newTab, data_events_details.data);
+    await detailEventPage.clickShareViaWhatsapp(newTab);
 });
 
 test('Share via WhatsApp as a Logged-in User Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -230,11 +230,11 @@ test('Share via WhatsApp as a Logged-in User Participant ( tags: @melaka-events 
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    const newPage = await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateOngoingEventsList(newPage, data_events);
-    await eventListPage.clickLihatWebinar(newPage, data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsParticipant(newPage, data_events_details.data);
-    await detailEventPage.clickShareViaWhatsapp(newPage);
+    const newTab = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
+    await detailEventPage.clickShareViaWhatsapp(newTab);
 });
 
 test('Share via Email as a Guest User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -243,12 +243,12 @@ test('Share via Email as a Guest User ( tags: @melaka-events @melaka-smoke-test-
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
 
     await landingPage.goToLandingpage();
-    await landingPage.goToEventPage();
-    await eventListPage.validateEventListPageAsGuest();
-    await eventListPage.validateOngoingEventsList('Guest', data_events);
-    await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
-    await detailEventPage.clickShareViaEmail('Guest');
+    const newTab = await landingPage.goToEventPage();
+    await eventListPage.validateEventListPageAsGuest(newTab);
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
+    await detailEventPage.clickShareViaEmail(newTab);
 });
 
 test('Share via Email as a Logged-in User Non Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -259,11 +259,11 @@ test('Share via Email as a Logged-in User Non Participant ( tags: @melaka-events
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    const newPage = await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateOngoingEventsList(newPage, data_events);
-    await eventListPage.clickLihatWebinar(newPage, data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newPage, data_events_details.data);
-    await detailEventPage.clickShareViaEmail(newPage);
+    const newTab = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newTab, data_events_details.data);
+    await detailEventPage.clickShareViaEmail(newTab);
 });
 
 test('Share via Email as a Logged-in User Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -273,11 +273,11 @@ test('Share via Email as a Logged-in User Participant ( tags: @melaka-events @me
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,cookies);
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    const newPage = await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateOngoingEventsList(newPage, data_events);
-    await eventListPage.clickLihatWebinar(newPage, data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsParticipant(newPage, data_events_details.data);
-    await detailEventPage.clickShareViaEmail(newPage);
+    const newTab = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
+    await detailEventPage.clickShareViaEmail(newTab);
 });
 
 test('Add Events Agenda to Google Calendar ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -287,11 +287,11 @@ test('Add Events Agenda to Google Calendar ( tags: @melaka-events @melaka-smoke-
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,cookies);
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    const newPage = await homePage.clickDaftarWebinarMenu();
-    await eventListPage.validateOngoingEventsList(newPage, data_events);
-    await eventListPage.clickLihatWebinar(newPage, data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsParticipant(newPage, data_events_details.data);
-    await detailEventPage.clickAddToCalendar(newPage);
+    const newTab = await homePage.clickDaftarWebinarMenu();
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
+    await detailEventPage.clickAddToCalendar(newTab);
 });
 
 test('Failed to participate to an Events as a Non Logged-in User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -299,12 +299,12 @@ test('Failed to participate to an Events as a Non Logged-in User ( tags: @melaka
     const data_events = await api.getEventsLists(auth);
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
     await landingPage.goToLandingpage();
-    await landingPage.goToEventPage();
-    await eventListPage.validateEventListPageAsGuest();
-    await eventListPage.validateOngoingEventsList('Guest', data_events);
-    await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
-    await detailEventPage.clickDaftarWebinar('Guest');
+    const newTab = await landingPage.goToEventPage();
+    await eventListPage.validateEventListPageAsGuest(newTab);
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
+    await detailEventPage.clickDaftarWebinar(newTab);
     await loginPopupPage.failedLoginWithInvalidCredentials();
 });
 
@@ -314,12 +314,12 @@ test('Failed to participate to an Events as a Unregistered User ( tags: @melaka-
     const data_events = await api.getEventsLists(auth);
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
     await landingPage.goToLandingpage();
-    await landingPage.goToEventPage();
-    await eventListPage.validateEventListPageAsGuest();
-    await eventListPage.validateOngoingEventsList('Guest', data_events);
-    await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
-    await detailEventPage.clickDaftarWebinar('Guest');
+    const newTab = await landingPage.goToEventPage();
+    await eventListPage.validateEventListPageAsGuest(newTab);
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
+    await detailEventPage.clickDaftarWebinar(newTab);
     await loginPopupPage.failedregisterToParticipatingEvents(user);
 });
 
@@ -332,17 +332,17 @@ test('[Defect SAAS-5687] Participate to an Events as an Unregistered User ( tags
     var data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
 
     await landingPage.goToLandingpage();
-    await landingPage.goToEventPage();
-    await eventListPage.validateEventListPageAsGuest();
-    await eventListPage.validateOngoingEventsList('Guest', data_events);
-    await eventListPage.clickLihatWebinar('Guest', data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
-    await detailEventPage.clickDaftarWebinar('Guest');
+    const newTab = await landingPage.goToEventPage();
+    await eventListPage.validateEventListPageAsGuest(newTab);
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
+    await detailEventPage.clickDaftarWebinar(newTab);
     await loginPopupPage.registerToMelakaWithValidData(user);
-    await detailEventPage.validateSnackbarSuccessParticipating('Guest');
+    await detailEventPage.validateSnackbarSuccessParticipating(newTab);
     const user_cookies = await loginc.loginViaAPI(user.email, user.password);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,user_cookies);
-    await detailEventPage.validateEventDetailsAsParticipant('Guest', data_events_details.data);
+    await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
     await landingPage.validateHeaderAsLogin();
 });
 
@@ -429,7 +429,7 @@ test.skip('User Login to Melaka (email X) and change to new email (email Y) then
     await eventListPage.validateEventListPageAsGuest();
     await eventListPage.validateOngoingEventsList(data_events);
     await eventListPage.clickLihatWebinar(data_events.data[0].title);
-    await detailEventPage.validateEventDetailsAsGuest(data_events_details.data);
+    await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
     await detailEventPage.clickDaftarWebinar();
     await loginPopupPage.loginWithValidCredentials(updated_account.email, updated_account.password);
     await detailEventPage.validateSnackbarSuccessParticipating();

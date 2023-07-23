@@ -267,7 +267,8 @@ async verifyAvatar(name) {
     await expect(avatar).toEqual(initials);
 }
 
-async goToMyPromotionMenu() {
+async goToMyPromotionMenu(newTab = 'No New Tab') {
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     // Check mobile view
     await this.checkMobileView();
     // Go to promosi saya

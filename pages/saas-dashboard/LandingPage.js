@@ -47,13 +47,13 @@ constructor(page) {
     this.pusat_bantuan_txt_link = '[data-testid="landing-footer__text-link__help-centre"]';
     this.privasi_dan_keamanan_data_txt_link = '[data-testid="landing__text-link__privacy"]';
     this.syarat_dan_ketentuan_txt_link = '[data-testid="landing__text-link__term-and-condition"]';
-    this.privasi_dan_keamanan_data_title = '.prose';
-    this.syarat_dan_ketentuan_txt_title = '.prose>h1';
-    this.melaka_help_center_title_page = '//div[@spellcheck= "true" and (text()= "Melaka Help Center")]';
+    this.privasi_dan_keamanan_data_title = 'div.divblocktitle > h1';
+    this.syarat_dan_ketentuan_txt_title = 'div.divblocktitle > h1';
+    this.melaka_help_center_title_page = '//h1[@spellcheck= "true" and (text()= "Melaka Help Center")]';
     this.kembali_ke_dashboard_button = 'text="Kembali Ke Dashboard"';
     this.kembali_ke_dashboard_mobile_button = 'text="Ke Dashboard"';
     this.melaka_market_txt_link = '[data-testid="landing-footer__text-link__reseller-platform"]';
-    this.solusi_section_txt = 'text="Solusi Kami"';
+    this.solusi_section_txt = '//*[contains(text(),"Solusi Kami")]';
     this.schedule_demo_button = '[data-testid="landing__button__schedule-demo"]:visible';
     this.contact_us_via_whatsapp_button = '[data-testid="landing__button__contact-us-via-whatsapp"]';
     // improvement landing page dropdown solusi kami
@@ -138,7 +138,7 @@ constructor(page) {
     this.melaka_youtube = '[data-testid="landing__text__youtube"]';
     this.melaka_facebook = '[data-testid="landing__text__facebook"]';
     // improvement video section
-    this.video_start_now_btn = '[data-testid="landing-video__button__sign-up"]';   
+    this.video_start_now_btn = '[data-testid="landing-video__button__sign-up"]';
 }
 
 async goToLandingpage() {
@@ -146,7 +146,9 @@ async goToLandingpage() {
     await this.page.waitForTimeout(2000);
 }
 
-async goToDashboardPage() {
+async goToDashboardPage(newTab = 'No New Tab') {
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+
     await this.page.waitForTimeout(1000);
     const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
     if (mobileview) {
@@ -194,17 +196,24 @@ async validateRedirectToLandingpageWIthLoginSession() {
 }
 
 async goToEventPageFromEdukasiDroplist() {
+    let page = this.page
     await this.checkMobileView();
     await this.page.click(this.edukasi_drop_list);
-    await this.page.click(this.daftar_webinar_from_edukasi_drop_list);
-    await expect(this.page).toHaveURL(/.*\/events/);
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.click(this.daftar_webinar_from_edukasi_drop_list)
+    ]);
+    await expect(newPage).toHaveURL(/.*\/events/);
+    page = newPage
+    return page;
 }
 
 async goToSellerAcademyPageFromEdukasiDroplist() {
     await this.checkMobileView();
     await this.page.click(this.edukasi_drop_list);
     await this.page.click(this.seller_academy_from_edukasi_drop_list);
-    await expect(this.page).toHaveURL(/.*\/academy.melaka.app/);
+    const newPage = await this.page.context().waitForEvent('page');
+    await expect(newPage).toHaveURL(/.*\/academy.melaka.app/);
 }
 
 async goToLoginPage() {
@@ -291,13 +300,21 @@ async goToHubungiKamiPage() {
 }
 
 async goToEventPage() {
-    await this.page.click(this.daftar_webinar_txt_link);
-    await expect(this.page).toHaveURL(/.*\/events/);
+    let page = this.page
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.daftar_webinar_txt_link)
+    ]);
+    await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(/.*\/events/,{timeout:10000});
+    page = newPage
+    return page;
 }
 
 async goToSellerAcademyPage() {
     await this.page.click(this.seller_academy_txt_link);
-    await expect(this.page).toHaveURL(/.*\/academy.melaka.app/);
+    const newPage = await this.page.context().waitForEvent('page');
+    await expect(newPage).toHaveURL(/.*\/academy.melaka.app/);
 }
 
 async goToPrivasiPage() {
@@ -316,10 +333,12 @@ async goToSyaratDanKetentuanPage() {
 
 async goToHelpCenterPage() {
     await this.page.click(this.pusat_bantuan_txt_link);
-    await expect(this.page).toHaveURL(/.*\/help.melaka.app/);
-    await this.page.locator(this.melaka_help_center_title_page).isVisible();
-    await this.page.locator(this.melaka_help_center_title_page).first().waitFor();
-    await expect(this.page.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
+    const newPage = await this.page.context().waitForEvent('page');
+    await expect(newPage).toHaveURL(/.*\/help.melaka.app/);
+    await newPage.waitForTimeout(3000);
+    await newPage.waitForSelector(this.melaka_help_center_title_page)
+    await newPage.locator(this.melaka_help_center_title_page).isVisible()
+    await expect(newPage.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
 }
 
 async checkMobileView() {
@@ -369,7 +388,9 @@ async validateHeaderAsLogin(){
 
 async goToSellingIdeasPageFromHeader() {
     await this.checkMobileView();
+    await this.page.waitForSelector(this.selling_ideas_btn);
     await this.page.click(this.selling_ideas_btn);
+    return await this.page.context().waitForEvent('page');
 }
 
 async goToSellingIdeasPageFromBanner() {
@@ -389,7 +410,7 @@ async goToSellingIdeasPageFromBanner() {
 
 async goToMelakaMarket() {
     await this.page.waitForSelector(this.solusi_section_txt);
-    await expect(this.page.locator(this.solusi_section_txt).nth(1)).toHaveText('Solusi Kami');
+    await expect(this.page.locator(this.solusi_section_txt)).toHaveText('Solusi Kami');
     await expect(this.page.locator(this.melaka_market_txt_link)).toHaveText('Melaka Market'); // Defect SAAS-5056
     const [newPage] = await Promise.all([
         this.page.waitForEvent('popup'),
@@ -607,7 +628,7 @@ async accessFeatureSellingIdea(){
 
 async validateFeatureMelakaAcademyContent(){
     await this.page.waitForSelector(this.feature_title_melaka_academy);
-    await expect(this.page.locator(this.feature_title_melaka_academy)).toHaveText("Melaka Academy");
+    await expect(this.page.locator(this.feature_title_melaka_academy)).toHaveText("WEBINAR");
     await expect(this.page.locator(this.feature_content_melaka_academy)).toHaveText("Ikut webinar ekslusif untuk menambah ilmu berbisnis");
     await expect(this.page.locator(this.feature_subcontent_melaka_academy)).toHaveText("Sebagai pengguna Melaka, kamu dapat mengikuti webinar-webinar keren yang diadakan oleh Melaka, lho!");
     await expect(this.page.locator(this.feature_redirection_melaka_academy)).toHaveText("Pelajari Lebih Lanjut ");
@@ -616,7 +637,13 @@ async validateFeatureMelakaAcademyContent(){
 
 async accessFeatureMelakaAcademy(){
     await this.page.waitForSelector(this.feature_redirection_melaka_academy);
-    await this.page.click(this.feature_redirection_melaka_academy);
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.click(this.feature_redirection_melaka_academy)
+    ]);
+    await expect(newPage).toHaveURL(/.*\/events/);
+    page = newPage
+    return page;
 }
 
 async validateTestimonialContent(){
@@ -692,7 +719,8 @@ async clickFooterMPPromotion() {
 async clickFooterSellingIdea() {
     await this.page.waitForSelector(this.selling_idea_txt_link);
     await this.page.click(this.selling_idea_txt_link);
-    await expect(this.page).toHaveURL(/.*\/selling-ideas/);
+    const newPage = await this.page.context().waitForEvent('page');
+    await expect(newPage).toHaveURL(/.*\/selling-ideas/);
 }
 
 async clickFooterTiktok() {

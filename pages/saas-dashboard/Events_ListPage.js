@@ -7,7 +7,7 @@ class EventsListPage {
 constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
-    this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
+    this.url = process.env[this.env+'_SAAS_DISCOVER_URL'];
     this.header = new LandingPage(this.page);
     // page title and tab
     this.event_list_page_title = '[data-testid="event-list__text__title"]';
@@ -38,7 +38,8 @@ async validateEventListPageAsLoginUser(){
     await expect(this.page.locator(this.new_event_tab)).toHaveText('Baru');
 }
 
-async validateEventListPageAsGuest(){
+async validateEventListPageAsGuest(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     await expect(this.page.locator(this.event_list_page_title).nth(0)).toHaveText('Webinar Kami');
     await expect(this.page.locator(this.new_event_tab)).toHaveText('Baru');
     await this.header.validateHeaderAsGuest();
@@ -61,8 +62,9 @@ async validateOngoingEventsList(newPage, data_events){
     }
 }
 
-async validateNoOngoingEventsList(newPage){
-    this.page = newPage === 'Guest' ? this.page : newPage
+async validateNoOngoingEventsList(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    // this.page = newPage === 'Guest' ? this.page : newPage
     await expect(this.page.locator(this.no_event_list_title)).toHaveText('Tidak ada event');
     await expect(this.page.locator(this.no_event_list_subtitle)).toHaveText('Silakan kembali lagi nanti.');
 }

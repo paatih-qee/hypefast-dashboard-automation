@@ -28,28 +28,28 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
 
     await landingPage.goToLandingpage();
     // https://hypefast-it.atlassian.net/browse/QB-1393 https://hypefast-it.atlassian.net/browse/QB-1397
-    await landingPage.goToSellingIdeasPageFromHeader();
+    let newTab = await landingPage.goToSellingIdeasPageFromHeader();
     // https://hypefast-it.atlassian.net/browse/QB-1446
-    await sellingIdeaPage.validateShowingTopicPopup();
-    await sellingIdeaPage.selectTopic(topic);
-    await sellingIdeaPage.validateTopicSelected(topic, category);
-    await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled');
+    await sellingIdeaPage.validateShowingTopicPopup(newTab);
+    await sellingIdeaPage.selectTopic(topic,newTab);
+    await sellingIdeaPage.validateTopicSelected(topic, category,newTab);
+    await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled',newTab);
     // https://hypefast-it.atlassian.net/browse/QB-1448
-    await sellingIdeaPage.validateTooltipAdditionalInfo();
-    await sellingIdeaPage.validateSearchIdeasButton(inquiry_0);
-    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_9);
-    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_10);
-    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_241);
-    await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest', topic, '1');
-    await sellingIdeaPage.changeTone('Cerdas');
-    await sellingIdeaPage.validateToneSelected('Cerdas', 'enabled');
-    await sellingIdeaPage.validateChangeTopicLink('enabled');
-    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_240);
-    await sellingIdeaPage.clickSearchIdea();
+    await sellingIdeaPage.validateTooltipAdditionalInfo(newTab);
+    await sellingIdeaPage.validateSearchIdeasButton(inquiry_0,newTab);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_9,newTab);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_10,newTab);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_241,newTab);
+    await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest', topic, '1',newTab);
+    await sellingIdeaPage.changeTone('Cerdas',newTab);
+    await sellingIdeaPage.validateToneSelected('Cerdas', 'enabled',newTab);
+    await sellingIdeaPage.validateChangeTopicLink('enabled',newTab);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_240,newTab);
+    await sellingIdeaPage.clickSearchIdea(newTab);
     // https://hypefast-it.atlassian.net/browse/QB-1435
-    await sellingIdeaPage.validateTNCPopup();
-    await sellingIdeaPage.openTNCLink();
-    await sellingIdeaPage.openPolicyLink();
+    await sellingIdeaPage.validateTNCPopup(newTab);
+    await sellingIdeaPage.openTNCLink(newTab);
+    await sellingIdeaPage.openPolicyLink(newTab);
 });
 
 test('Selling Idea placeholder validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production )', async ({page})=>
@@ -58,11 +58,11 @@ test('Selling Idea placeholder validation as a Guest User ( tags: @melaka-sellin
     test.slow();
     await landingPage.goToLandingpage();
     // https://hypefast-it.atlassian.net/browse/QB-1393 https://hypefast-it.atlassian.net/browse/QB-1397
-    await landingPage.goToSellingIdeasPageFromHeader();
+    let newTab = await landingPage.goToSellingIdeasPageFromHeader();
     // https://hypefast-it.atlassian.net/browse/QB-1446
-    await sellingIdeaPage.validateShowingTopicPopup();
-    await sellingIdeaPage.selectTopic(topic);
-    await sellingIdeaPage.validateAllPlaceholder();
+    await sellingIdeaPage.validateShowingTopicPopup(newTab);
+    await sellingIdeaPage.selectTopic(topic, newTab);
+    await sellingIdeaPage.validateAllPlaceholder(newTab);
 });
 
 test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-regression-selling-ideas-parallel @melaka-parallel-production)', async ({page})=>
@@ -85,15 +85,15 @@ test('Selling Idea from validation as a Logged-in User( tags: @melaka-selling-id
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.clickGoToLandingPage();
-    await landingPage.goToSellingIdeasPageFromHeader();
+    let newTab = await landingPage.goToSellingIdeasPageFromHeader();
     // https://hypefast-it.atlassian.net/browse/QB-1447
-    await sellingIdeaPage.validateShowingTopicPopup();
-    await sellingIdeaPage.selectTopic(topic);
-    await sellingIdeaPage.validateTopicSelected(topic, category);
-    await landingPage.goToDashboardPage();
+    await sellingIdeaPage.validateShowingTopicPopup(newTab);
+    await sellingIdeaPage.selectTopic(topic, newTab);
+    await sellingIdeaPage.validateTopicSelected(topic, category, newTab);
+    await landingPage.goToDashboardPage(newTab);
     // https://hypefast-it.atlassian.net/browse/QB-1445
-    await homePage.goToMyPromotionMenu();
-    const newTab = await homePage.goToSellingIdeasMenu();
+    await homePage.goToMyPromotionMenu(newTab);
+    newTab = await homePage.goToSellingIdeasMenu();
     await sellingIdeaPage.validateShowingTopicPopup(newTab);
     // // https://hypefast-it.atlassian.net/browse/QB-1425
     await sellingIdeaPage.selectTopic(topic3, newTab);
@@ -123,11 +123,11 @@ test('Selling Idea placeholder validation as a Logged-in User( tags: @melaka-sel
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.clickGoToLandingPage();
-    await landingPage.goToSellingIdeasPageFromHeader();
+    let newTab = await landingPage.goToSellingIdeasPageFromHeader();
     // https://hypefast-it.atlassian.net/browse/QB-1447
-    await sellingIdeaPage.validateShowingTopicPopup();
-    await sellingIdeaPage.selectTopic(topic);
-    await sellingIdeaPage.validateAllPlaceholder();
+    await sellingIdeaPage.validateShowingTopicPopup(newTab);
+    await sellingIdeaPage.selectTopic(topic, newTab);
+    await sellingIdeaPage.validateAllPlaceholder(newTab);
 });
 
 test('As a Guest User access Selling Idea from header and submit inquiry for the first time until result validation ( tags: @melaka-selling-idea )', async ({page})=>
@@ -137,25 +137,25 @@ test('As a Guest User access Selling Idea from header and submit inquiry for the
     const category = 'Copywriting'
     // https://hypefast-it.atlassian.net/browse/QB-1393
     await landingPage.goToLandingpage();
-    await landingPage.goToSellingIdeasPageFromHeader();
-    await sellingIdeaPage.validateShowingTopicPopup();
-    await sellingIdeaPage.selectTopic(topic);
-    await sellingIdeaPage.validateTopicSelected(topic, category);
-    await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled');
-    await sellingIdeaPage.validateRandomPlaceholder(topic);
-    await sellingIdeaPage.validateLoadingProcess('invisible');
-    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_240);
-    await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest', topic, '1');
-    await sellingIdeaPage.clickSearchIdea();
-    await sellingIdeaPage.validateTNCPopup();
-    await sellingIdeaPage.agreeTNCAndContinueInquiry();
-    await sellingIdeaPage.validateNewLoadingProcess('visible');
+    let newTab = await landingPage.goToSellingIdeasPageFromHeader();
+    await sellingIdeaPage.validateShowingTopicPopup(newTab);
+    await sellingIdeaPage.selectTopic(topic,newTab);
+    await sellingIdeaPage.validateTopicSelected(topic, category, newTab);
+    await sellingIdeaPage.validateToneSelected('Bersahabat', 'enabled',newTab);
+    await sellingIdeaPage.validateRandomPlaceholder(topic, newTab);
+    await sellingIdeaPage.validateLoadingProcess('invisible', newTab);
+    await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_240,newTab);
+    await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest', topic, '1',newTab);
+    await sellingIdeaPage.clickSearchIdea(newTab);
+    await sellingIdeaPage.validateTNCPopup(newTab);
+    await sellingIdeaPage.agreeTNCAndContinueInquiry(newTab);
+    await sellingIdeaPage.validateNewLoadingProcess('visible',newTab);
     // https://hypefast-it.atlassian.net/browse/QB-1459
-    await sellingIdeaPage.validateResultAfterSubmitInquiry('Guest', topic, '0');
+    await sellingIdeaPage.validateResultAfterSubmitInquiry('Guest', topic, '0',newTab);
     // https://hypefast-it.atlassian.net/browse/QB-1453
-    await sellingIdeaPage.validateAndCloseDisclaimerPopup();
+    await sellingIdeaPage.validateAndCloseDisclaimerPopup(newTab);
     // https://hypefast-it.atlassian.net/browse/QB-1455
-    await sellingIdeaPage.validateCopyAnswer();
+    await sellingIdeaPage.validateCopyAnswer(newTab);
 });
 
 test('As a Logged-in User access Selling Idea from sidebar submit inquiry until result validation when quota is sufficient ( tags: @melaka-selling-idea )', async ({page})=>
