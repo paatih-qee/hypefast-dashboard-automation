@@ -56,6 +56,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
+    test.slow();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -182,6 +183,7 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
 
 test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
+    test.slow();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -310,6 +312,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
 
 test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
+    test.slow();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu

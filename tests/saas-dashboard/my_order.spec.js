@@ -1891,7 +1891,7 @@ test('Validate tooltip description for all status on order card ( tags: @melaka-
     await myOrderPage.validateTooltipDescription('REJECTED_AWB_INPUT');
 });
 
-test('Validate user can access oms when user has minimum 1 order from promotion catalog melaka and not connected yet with marketplace account ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+test('Validate user can access oms when user has minimum 1 order from promotion catalog melaka and not connected yet with marketplace account ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
 
@@ -1910,7 +1910,7 @@ test('Validate user can access oms when user has minimum 1 order from promotion 
     await myOrderPage.validateMelakaCatalogFilterInTheOrderList('Katalog Melaka')
 });
 
-test('Validate cancel validation for melaka catalog promotion order ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp )', async ({page})=>
+test('Validate cancel validation for melaka catalog promotion order ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const order_id_mcp_unpaid = '1543646'
