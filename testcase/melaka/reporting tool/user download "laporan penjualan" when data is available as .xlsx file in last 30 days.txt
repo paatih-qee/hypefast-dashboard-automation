@@ -1,6 +1,6 @@
-User download "laporan penjualan" when data is available
+User download "laporan penjualan" when data is available as .xlsx file in last 30 days
 
-Status : #ToAutomate
+Status : #Automated
 
     Precondition: Data "Laporan Penjualan" is available
 
@@ -19,6 +19,7 @@ Status : #ToAutomate
         AND User should see "Laporan Penjualan" label
         AND User should see "Daftar penjualan dari semua marketplace." label
         AND User should see "Pilih periode tanggal laporan:"
+        AND User choose "30 hari" radio button
         AND User input start date on "Mulai Dari" date picker
         AND User input end date on "Hingga" date picker
         AND User choose .xlsx radio button

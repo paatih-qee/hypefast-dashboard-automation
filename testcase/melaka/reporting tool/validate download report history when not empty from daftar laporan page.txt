@@ -1,6 +1,6 @@
 Validate download report history when not empty from daftar laporan page
 
-Status : #ToAutomate
+Status : #Automated
 
     Precondition: download report history is available
 

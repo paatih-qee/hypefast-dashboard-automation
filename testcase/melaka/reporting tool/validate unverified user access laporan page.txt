@@ -1,6 +1,6 @@
 Validate unverified user access laporan page
 
-Status : #ToAutomate
+Status : #Automated
 
     Precondition:
 

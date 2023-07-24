@@ -1,6 +1,6 @@
 User download "laporan persediaan" when data is not available
 
-Status : #ToAutomate
+Status : #Automated
 
     Precondition: Data "Laporan Persediaan" is not available
 

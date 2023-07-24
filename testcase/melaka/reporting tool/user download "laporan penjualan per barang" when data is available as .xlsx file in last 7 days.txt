@@ -1,0 +1,33 @@
+User download "laporan penjualan per barang" when data is available as .xlsx file in last 7 days
+
+Status : #Automated
+
+    Precondition: Data "Laporan Penjualan per Barang" is available
+
+    Scenario:
+        GIVEN Verified user login to Melaka dashboard
+        WHEN User open "Laporan" menu
+        AND User open "Daftar Laporan" submenu
+        AND User should see "Penjualan" category
+        AND User should see "Laporan Penjualan per Barang" label
+        AND User should see "Daftar penjualan per barang dari semua marketplace." label
+        AND User should see "Laporan Penjualan per Barang" download icon
+        AND User click link "Laporan Penjualan per Barang" download icon
+        AND User should see "Download Laporan" period popup
+        AND "Download Laporan" button should be disabled
+        AND User should see info "Kamu akan men-download laporan berikut ini:"
+        AND User should see "Laporan Penjualan per Barang" label
+        AND User should see "Daftar penjualan per barang dari semua marketplace." label
+        AND User should see "Pilih periode tanggal laporan:"
+        AND User choose "7 hari" radio button
+        AND User choose .xlsx radio button
+        AND "Download Laporan" button should be enabled
+        AND User click "Download Laporan" button
+        THEN "Laporan Penjualan per Barang" report file is successfully downloaded
+        AND User should see success snackbar "Berhasil download laporan!"
+        AND User should see report name in list report history
+        AND filename should be "Laporan Penjualan per Barang DD-MM-YYYY-hh-mm-dd.xlsx"
+        WHEN user open the report file
+        THEN data is available
+        AND data should be valid
+

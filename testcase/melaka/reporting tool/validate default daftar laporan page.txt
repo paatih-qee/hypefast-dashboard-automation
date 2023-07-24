@@ -1,6 +1,6 @@
 Validate default daftar laporan page
 
-Status : #ToAutomate
+Status : #Automated
 
     Precondition:
 

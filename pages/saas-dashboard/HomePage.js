@@ -40,6 +40,10 @@ constructor(page) {
     this.promotion_whatsapp_menu = '[data-testid="home__menu__promotion-whatsapp"]:visible'
     this.promotion_whatsapp_menu_baru = '//*[@data-testid="home__menu__promotion-whatsapp"]/descendant::*[text()="Baru"]'
     this.melaka_catalog_promotion_menu = '[data-testid="home__menu__promotion-catalog"]:visible';
+    this.laporan_menu = '[data-testid="home__menu__report"]:visible';
+    this.report_list_submenu = '[data-testid="home__submenu__report_list"]:visible';
+    this.download_history_submenu = '[data-testid="home__submenu__download-history"]:visible';
+
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -1468,6 +1472,22 @@ async checkFinancingBannerAndClose(){
     } catch (error) {
         console.log("no finance promotion banner");
     }
+}
+
+async goToListReportMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to List Report Menu
+    await this.page.click(this.laporan_menu);
+    await this.page.click(this.report_list_submenu);
+}
+
+async goToDownloadHistoryMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to List Report Menu
+    await this.page.click(this.laporan_menu);
+    await this.page.click(this.download_history_submenu);
 }
 
 }

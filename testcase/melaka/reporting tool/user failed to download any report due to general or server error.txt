@@ -1,6 +1,6 @@
 user failed to download any report due to general or server error
 
-Status : #ToAutomate
+Status : #Manual
 
     Precondition: Data "Umur Stok" is not available
 

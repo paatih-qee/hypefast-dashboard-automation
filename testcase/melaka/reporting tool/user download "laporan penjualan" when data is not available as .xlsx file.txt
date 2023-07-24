@@ -1,6 +1,6 @@
 User download "laporan penjualan" when data is not available
 
-Status : #ToAutomate
+Status : #Automated
 
     Precondition: Data "Laporan Penjualan" based on filter period is not available
 
