@@ -27,7 +27,7 @@ async filterCatalogByCatalogName(cookies, catalog_name, catalog_url) {
     let response = await this.getAllCatalogList(cookies);
     let get_spesific_catalog = response.data.catalogs.filter((catalog_list) => catalog_list.name === catalog_name);
     let url_slug = get_spesific_catalog[0].url_slug
-    catalog_url.url = (process.env[env+'_SAAS_LANDINGPAGE_URL'])+'/catalog/'+url_slug;
+    catalog_url.url = (process.env[env+'_SAAS_DISCOVER_URL'])+'/catalog/'+url_slug;
 }
 
 }
