@@ -127,6 +127,28 @@ async searchPromotion(promotion_data) {
 
 async verifySinglePromotionData(promotion_data) {
     await this.page.waitForSelector(this.promotion_list_marketplace_name_text,{timeout:20000});
+    try {
+        console.log('validate if the promotion is on process')
+        await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (1)',{timeout:10000});
+        await this.page.click(this.semua_status_chips);
+        await this.page.click(this.dijadwalkan_status_chips);
+        await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (0)');
+    } catch (error) {
+        console.log('need to wait until 3 second')
+        await this.page.waitForTimeout(3000);
+        await this.page.click(this.semua_status_chips);
+        await this.page.click(this.dijadwalkan_status_chips);
+        await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (0)');
+    }
+    await expect(this.page.locator(this.promotion_list_marketplace_name_text).nth(0)).toHaveText(await promotion_data.marketplace_name);
+    await expect(this.page.locator(this.promotion_list_tipe_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_type);
+    await expect(this.page.locator(this.promotion_list_nama_promosi_text).nth(0)).toContainText(await promotion_data.promotion_name);
+    await expect(this.page.locator(this.promotion_list_start_time_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_list_start_time+' - ');
+    await expect(this.page.locator(this.promotion_list_end_time_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_list_end_time);
+}
+
+async verifySinglePromotionDataDraft(promotion_data) {
+    await this.page.waitForSelector(this.promotion_list_marketplace_name_text,{timeout:20000});
     await expect(this.page.locator(this.promotion_list_marketplace_name_text).nth(0)).toHaveText(await promotion_data.marketplace_name);
     await expect(this.page.locator(this.promotion_list_tipe_promosi_text).nth(0)).toHaveText(await promotion_data.promotion_type);
     await expect(this.page.locator(this.promotion_list_nama_promosi_text).nth(0)).toContainText(await promotion_data.promotion_name);
@@ -271,7 +293,19 @@ async verifyPromotionDateUpdatedToCurrentDate() {
 }
 
 async verifyMultiplePromotionData(promotion_data) {
-    await this.page.waitForTimeout(3000);
+    try {
+        console.log('validate if the promotion is on process')
+        await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (1)',{timeout:10000});
+        await this.page.click(this.semua_status_chips);
+        await this.page.click(this.dijadwalkan_status_chips);
+        await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (0)');
+    } catch (error) {
+        console.log('need to wait until 3 second')
+        await this.page.waitForTimeout(3000);
+        await this.page.click(this.semua_status_chips);
+        await this.page.click(this.dijadwalkan_status_chips);
+        await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (0)');
+    }
     // Verify total marketplace
     await this.page.locator(this.jumlah_toko_online_expand+">> nth=0").first().waitFor();
     await expect(this.page.locator(this.jumlah_toko_online_text+">> nth=0")).toHaveText('2 toko online');

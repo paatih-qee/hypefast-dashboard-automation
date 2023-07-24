@@ -42,7 +42,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await discountBasicInfoPage.createTokpedThenDraft(promotion_data);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan Draft from list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info page tokopedia discount
@@ -53,7 +53,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await discountAddProductPage.completeAddProductTokpedThenDraft(product1,product2);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info page tokopedia discount
@@ -70,7 +70,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await discountPreviewPage.previewClickDraft();
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info page tokopedia discount
@@ -113,7 +113,7 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await discountBasicInfoPage.createShopeeThenDraft(promotion_data);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan Draft from list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info page Shopee discount
@@ -124,7 +124,7 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await discountAddProductPage.completeAddProductShopeeThenDraft(product1,product2);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info page Shopee discount
@@ -141,7 +141,7 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await discountPreviewPage.previewClickDraft();
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info page Shopee discount
@@ -185,7 +185,7 @@ test('//Defect SAAS-6052 Discount - Create Multi discount - Continue draft step 
     await discountBasicInfoPage.createMultiThenDraft(promotion_data);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan Draft from list
     await promotionPage.clickLanjutkanDraft();
     // Click Lanjutkan Button from basic info page
@@ -194,7 +194,7 @@ test('//Defect SAAS-6052 Discount - Create Multi discount - Continue draft step 
     await discountAddProductPage.completeAddProductMultiThenDraft(product1_tokped,product1_shopee,product2_tokped,product2_shopee); //Error Saas-1390
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info multi marketplace
@@ -211,7 +211,7 @@ test('//Defect SAAS-6052 Discount - Create Multi discount - Continue draft step 
     await discountPreviewPage.previewClickDraft();
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
     // validate basic info multi marketplace
