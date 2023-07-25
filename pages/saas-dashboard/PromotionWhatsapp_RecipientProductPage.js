@@ -127,7 +127,6 @@ async validateSaveAndAddNewButton(state) {
         await expect(this.page.locator(this.whatsapp_simpan_tambah_button)).toBeDisabled({timeout:3000});
     }
 }
-
 async clickSaveAndAddNewButton(state) {
     if (state) {
         await this.page.click(this.whatsapp_simpan_tambah_button, {timeout:5000});
@@ -135,7 +134,6 @@ async clickSaveAndAddNewButton(state) {
         await this.page.click(this.whatsapp_batal_button, {timeout:5000});
     }
 }
-
 async validateAddRecipientNotif(state) {
     if (state) {
         await expect(this.page.locator(this.whatsapp_success_notif)).toContainText('berhasil ditambahkan sebagai penerima.', {timeout:3000});

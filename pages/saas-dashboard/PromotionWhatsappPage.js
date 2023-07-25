@@ -39,7 +39,7 @@ constructor(page) {
     this.whatsapp_penerima_card_title = '(//*[@data-testid="whatsapp-recipient____recipient-label"])[1]/preceding-sibling::*';
     this.whatsapp_penerima_card_value = '(//*[@data-testid="whatsapp-recipient____recipient-label"])[1]';
     this.whatsapp_penerima_card_value_dynamic = '(//*[@data-testid="whatsapp-recipient____recipient-label"])';
-    this.whatsapp_penerima_card_lihat = '[data-testid="whatsapp-recipient__button__recipient-card"]';
+    this.whatsapp_penerima_card_lihat = '(//*[data-testid="whatsapp-recipient__button__recipient-card"])[1]';
     this.whatsapp_penerima_label_terpilih_text = '[data-testid="whatsapp-recipient__text__recipient-selected-label"]';
     this.whatsapp_penerima_label_terpilih_value = '[data-testid="whatsapp-recipient__text__recipient-selected-value"]';
     this.whatsapp_penerima_total_penerima_text = '[data-testid="whatsapp-recipient__text__recipient-total-label"]';
@@ -53,6 +53,7 @@ constructor(page) {
     this.whatsapp_promosi_tab = '[data-testid="whatsapp-broadcast__text__tab"]:nth-child(2)';
     // Notification Snackbar
     this.whatsapp_success_notif = '[data-testid="broadcast__snackbar__success__message"]';
+    this.whatsapp_success_notif_dynamic = '(//*[data-testid="broadcast__snackbar__success__message"])';
     this.whatsapp_failed_notif = '[data-testid="broadcast__snackbar__failed__message"]';
     // Daftar Penerima (SAAS-4414)
     this.whatsapp_daftar_penerima_title = '[data-testid="whatsapp-recipient-list-popup__text__title"]';
@@ -64,6 +65,14 @@ constructor(page) {
     this.whatsapp_daftar_penerima_name = '(//*[@data-testid="whatsapp-recipient-list-popup__text__recipient-name"])';
     this.whatsapp_daftar_penerima_number = '(//*[@data-testid="whatsapp-recipient-list-popup__text__recipient-number"])';
     this.whatsapp_daftar_penerima_shared = '(//*[@data-testid="whatsapp-recipient-list-popup__text__recipient-shared"])';
+    this.whatsapp_daftar_penerima_hapus_title = '[data-testid="whatsapp-bulk-delete__text__title"]';
+    this.whatsapp_daftar_penerima_pilih_kategori = '[data-testid="whatsapp-bulk-delete__text__select-option-header"]';
+    this.whatsapp_daftar_penerima_used_checkbox = '[data-testid="whatsapp-bulk-delete__checkbox__select-used-by-other"]';
+    this.whatsapp_daftar_penerima_used_text = '[data-testid="whatsapp-bulk-delete__checkbox__select-used-by-other__text"]';
+    this.whatsapp_daftar_penerima_delete_checkbox = '[data-testid="whatsapp-bulk-delete__checkbox__select-all"]';
+    this.whatsapp_daftar_penerima_delete_text = '[data-testid="whatsapp-bulk-delete__checkbox__select-all__text"]';
+    this.whatsapp_daftar_penerima_delete_now = '[data-testid="whatsapp-bulk-delete__button__delete-now"]';
+    this.whatsapp_daftar_penerima_delete_cancel = '[data-testid="whatsapp-bulk-delete__button__cancel"]';
     // Pagination Daftar Penerima (SAAS-4415)
     this.whatsapp_penerima_page_current = '[data-testid="whatsapp-recipient-list-popup__index"]';
     this.whatsapp_penerima_page_arrow_left = '[data-testid="whatsapp-recipient-list-popup__arrow__previous"]';
@@ -103,10 +112,65 @@ async validateRecipientSharedWithOtherState(state, phone) {
     }
 }
 
+async validateRecipientListPage(label, total, name, phone) {
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_title)).toHaveText('Daftar Penerima');
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_close_icon)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_label)).toHaveText(label);
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_delete_button)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_header)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_total)).toHaveText('Total: ' + total);
+
+    for (let amount = 1; amount <= total; amount++) {
+        await expect(this.page.locator(this.whatsapp_daftar_penerima_name + '['+amount+']')).toHaveText(name);
+        await expect(this.page.locator(this.whatsapp_daftar_penerima_number + '['+amount+']')).toHaveText(phone);
+    }
+}
+
 async clickAgreeDisclaimerPromosiWhatsapp() {
     if (this.page.locator(this.whatsapp_tnc_button).isVisible({timeout:3000})) {
         await this.page.click(this.whatsapp_tnc_button, {timeout:5000});
     }
+}
+
+async clickDeleteOnDaftarPenerima() {
+    await this.page.click(this.whatsapp_daftar_penerima_delete_button, {timeout:5000});
+}
+
+async clickCloseOnDaftarPenerima() {
+    await this.page.click(this.whatsapp_daftar_penerima_close_icon, {timeout:5000});
+}
+
+async validateDeleteRecipientPopup() {
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_hapus_title)).toHaveText('Hapus Daftar Penerima', {timeout:5000});
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_pilih_kategori)).toHaveText('Pilih kategori nomor untuk dihapus.');
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_used_checkbox)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_used_text)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_delete_checkbox)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_delete_text)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_delete_now)).toBeVisible();
+    await expect(this.page.locator(this.whatsapp_daftar_penerima_delete_cancel)).toBeVisible();
+}
+
+async deleteNowAllRecipient() {
+    await this.page.click(this.whatsapp_daftar_penerima_delete_checkbox, {timeout:3000});
+    await this.page.click(this.whatsapp_daftar_penerima_delete_now, {timeout:3000});
+}
+
+async deleteButCancelAllRecipient() {
+    await this.page.click(this.whatsapp_daftar_penerima_delete_checkbox, {timeout:3000});
+    await this.page.click(this.whatsapp_daftar_penerima_delete_cancel, {timeout:3000});
+}
+
+async validateSuccessDeleteRecipientNotif(label) {
+    await expect(this.page.locator(this.whatsapp_success_notif)).toHaveText('Hapus seluruh daftar penerima & label ' + label +  ' berhasil!', {timeout:5000});
+}
+
+async validateRecipientLabelNotExist(label) {
+    await expect(this.page.locator(this.whatsapp_penerima_card_value_dynamic + "/preceding-sibling::*/span[text()='"+label+"']")).not.toBeVisible();
+}
+
+async validateRecipientLabelExist(label) {
+    await expect(this.page.locator(this.whatsapp_penerima_card_value_dynamic + "/preceding-sibling::*/span[text()='"+label+"']")).toBeVisible({timeout:5000});
 }
 
 async validateMarketplaceConnection() {
@@ -148,6 +212,12 @@ async expectReducedWhatsappQuota() {
     return wa_quota - recipient_amount;
 }
 
+async amountRecipient(label) {
+    let amount_recipient = "//*[text()='"+label+"']/ancestor::*[contains(@class,'border')]/descendant::*[contains(@data-testid,'recipient-label')]";
+    let stringValue = await this.page.textContent(amount_recipient, {timeout:5000});
+    return stringValue.replace(/\D+/g, '');
+}
+
 async validateReducedWhatsappQuota(after_reduced) {
     // Need to wait 10 seconds for reduced whatsapp quota number to change
     await this.page.waitForTimeout(10000);
@@ -183,7 +253,6 @@ async validateTabPenerimaNonEmptyState() {
     await expect(this.page.locator(this.whatsapp_penerima_card_checkbox)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_penerima_card_title)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_penerima_card_value)).toBeVisible();
-    // await expect(this.page.locator(this.whatsapp_penerima_card_lihat)).toBeVisible(); for release 2
 }
 
 async clickPromotionTab() {
@@ -280,8 +349,13 @@ async clickLihatLabel(index) {
 }
 
 async clickCertainLabel(label) {
-    let certain_label = "//*[text()='"+label+"']/ancestor::*[contains(@class,'border')]/descendant::*[contains(@data-testid,'button__recipient')]";
+    await this.page.waitForTimeout(5000);
 
+    if (this.page.locator(this.whatsapp_tnc_button).isVisible({timeout:5000})) {
+        await this.page.click(this.whatsapp_tnc_button, {timeout:1000});
+    }
+
+    let certain_label = "//*[text()='"+label+"']/ancestor::*[contains(@class,'border')]/descendant::*[contains(@data-testid,'button__recipient')]";
     for (let a = await this.getTotalLabel(); a > 0 && !await this.page.locator(certain_label).isVisible(); a--) {
         await this.listRecipientClickArrow('right', {timeout:3000});
     }

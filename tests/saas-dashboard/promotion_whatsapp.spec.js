@@ -97,29 +97,39 @@ test('Validate Promosi Whatsapp on Non Empty State ( tags: @melaka-pw @melaka-re
     await whatsappHistoryPage.validatePromotionHistoryExpanded();
 });
 
-test('Verified account can add new recipient with different label, different name and different phone ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
+test('Verified account can add new recipient with different label, different name and different phone then remove added recipient until removed ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
-    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:randomizer.RandomRecipientPhone()}
+    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:'+628817572162'}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validatePromosiWhatsappPage();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickTambahPenerimaButton();
-    await whatsappRecipientProductPage.addRecipientViaForm(await recipient.label, await recipient.name, await recipient.phone);
+    await whatsappRecipientProductPage.addRecipientViaForm(await recipient.label, await recipient.name, recipient.phone);
     await whatsappRecipientProductPage.validateSaveAndAddNewButton(true);
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
     await whatsappRecipientProductPage.validateAddRecipientNotif(true);
+    await whatsappRecipientProductPage.clickSaveAndAddNewButton(false);
+    let amount_recipient = await whatsappPromotionPage.amountRecipient(await recipient.label);
+    await whatsappPromotionPage.clickCertainLabel(await recipient.label);
+    await whatsappPromotionPage.validateRecipientListPage(await recipient.label, amount_recipient, await recipient.name, recipient.phone);
+    await whatsappPromotionPage.clickDeleteOnDaftarPenerima();
+    await whatsappPromotionPage.validateDeleteRecipientPopup();
+    await whatsappPromotionPage.deleteNowAllRecipient();
+    await whatsappPromotionPage.validateSuccessDeleteRecipientNotif(await recipient.label);
+    await whatsappPromotionPage.validateRecipientLabelNotExist();
 });
 
-test('Verified account can add new recipient with different label, same name and different phone ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
+test('Verified account can add new recipient with different label, same name and different phone then remove added recipient but cancelled then removed ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
-    const recipient = {label:randomizer.RandomChar(), name:randomizer.RandomName(), phone:randomizer.RandomRecipientPhone()}
+    const recipient = {label:randomizer.RandomChar(), name:'Andi Budi', phone:randomizer.RandomRecipientPhone()}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -127,9 +137,20 @@ test('Verified account can add new recipient with different label, same name and
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickTambahPenerimaButton();
-    await whatsappRecipientProductPage.addRecipientViaForm(await recipient.label, 'Andi Budi', await recipient.phone);
+    await whatsappRecipientProductPage.addRecipientViaForm(await recipient.label, recipient.name, await recipient.phone);
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(true);
     await whatsappRecipientProductPage.validateAddRecipientNotif(true);
+    await whatsappRecipientProductPage.clickSaveAndAddNewButton(false);
+    let amount_recipient = await whatsappPromotionPage.amountRecipient(await recipient.label);
+    await whatsappPromotionPage.clickCertainLabel(await recipient.label);
+    await whatsappPromotionPage.validateRecipientListPage(await recipient.label, amount_recipient, recipient.name, await recipient.phone);
+    await whatsappPromotionPage.clickDeleteOnDaftarPenerima();
+    await whatsappPromotionPage.validateDeleteRecipientPopup();
+    await whatsappPromotionPage.deleteButCancelAllRecipient();
+    await whatsappPromotionPage.validateRecipientListPage(await recipient.label, amount_recipient, recipient.name, await recipient.phone);
+    await whatsappPromotionPage.clickDeleteOnDaftarPenerima();
+    await whatsappPromotionPage.deleteNowAllRecipient();
+    await whatsappPromotionPage.validateSuccessDeleteRecipientNotif(await recipient.label);
 });
 
 test('Verified account can not add new recipient with different label, different name and same phone ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
@@ -650,8 +671,8 @@ test('Validate search exact name product broadcast from tokopedia ( tags: @melak
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
-    await whatsappRecipientProductPage.searchProductBroadcast('auto tokped 231001');
-    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'auto tokped 231001');
+    await whatsappRecipientProductPage.searchProductBroadcast('tokped auto 231001');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'tokped auto 231001');
     await whatsappRecipientProductPage.selectTotalProductToBroadcast(1);
     await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 1);
 });
@@ -690,8 +711,8 @@ test('Validate search similar name product broadcast from tokopedia ( tags: @mel
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
-    await whatsappRecipientProductPage.searchProductBroadcast('auto tokped 22');
-    await whatsappRecipientProductPage.validateProductBroadcastName(2, 'auto tokped 22');
+    await whatsappRecipientProductPage.searchProductBroadcast('tokped auto 22');
+    await whatsappRecipientProductPage.validateProductBroadcastName(2, 'tokped auto 22');
     await whatsappRecipientProductPage.selectTotalProductToBroadcast(2);
     await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 2);
 });
