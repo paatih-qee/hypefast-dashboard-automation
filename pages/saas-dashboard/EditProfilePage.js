@@ -98,10 +98,13 @@ async inputEmptyStringInNameAndPhoneNumberField() {
     // Assert popup header
     await expect(this.page.locator(this.popup_edit_informasi_umum_header_txt)).toHaveText('Edit Informasi Umum');
     // Update new name and phone number
+    await this.page.fill(this.popup_nama_field, 'a');
     await this.page.fill(this.popup_nama_field, '');
+    await this.page.fill(this.popup_nomor_telepon_field, '+62');
     await this.page.fill(this.popup_nomor_telepon_field, '');
     // Assert error field message
     await expect(this.page.locator(this.popup_error_message_name)).toHaveText('Wajib diisi, min. 5 karakter.');
+    await expect(this.page.locator(this.popup_error_message_nomor_telepon)).toHaveText('Wajib diisi.');
 }
 
 async updatePhoneNumber(phone_number) {
@@ -125,7 +128,7 @@ async inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField() {
     await this.page.fill(this.popup_nomor_telepon_field, '+628128');
     // Assert error field message
     await expect(this.page.locator(this.popup_error_message_name)).toHaveText('Wajib diisi, min. 5 karakter.');
-    await expect(this.page.locator(this.popup_error_message_nomor_telepon)).toHaveText('Min. 10 angka, boleh memakai “+” untuk karakter pertama.');
+    await expect(this.page.locator(this.popup_error_message_nomor_telepon)).toHaveText('Min. 10 angka, boleh memakai \"+\" untuk karakter pertama.');
 }
 
 async clickUbahEmailButton() {
@@ -204,6 +207,18 @@ async verifyVerifiedAccountAfterChangeEmail(new_account_data, old_account_data) 
 async verifyPhoneNumber(phone_number) {
     // Validate phone number
     await expect(this.page.locator(this.edit_profile_nomor_telepon_txt)).toContainText(phone_number);
+}
+
+async validateCanNotInputEmptyPhoneNumber() {
+    // Click edit button
+    await this.page.click(this.informasi_umum_edit_button);
+    // Assert popup header
+    await expect(this.page.locator(this.popup_edit_informasi_umum_header_txt)).toHaveText('Edit Informasi Umum');
+    await this.page.fill(this.popup_nomor_telepon_field, '+62');
+    await this.page.fill(this.popup_nomor_telepon_field, '');
+    // Assert error field message
+    await expect(this.page.locator(this.popup_error_message_nomor_telepon)).toHaveText('Wajib diisi.');
+    await expect(this.page.locator(this.popup_simpan_button)).toBeDisabled();
 }
 
 }

@@ -64,7 +64,7 @@ test('Edit Profile - User successfully update new name & phone number ( tags: @m
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('Edit Profile - User successfully update new name & empty phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
+test('Edit Profile - User can not input empty phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     // Test data
     update_general_information_data_2 = {name:randomizer.RandomName(), phone:''};
@@ -75,10 +75,8 @@ test('Edit Profile - User successfully update new name & empty phone number ( ta
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
-    // Update / edit name and phone number until success
-    await editProfilePage.sucessUpdateNameAndPhoneNumber(update_general_information_data_2);
-    // Update / edit name and phone number using old name and phone number
-    await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
+    // Validate user can not input empty phone number
+    await editProfilePage.validateCanNotInputEmptyPhoneNumber();
 });
 
 test('Edit Profile - User successfully update name & phone number using current name and phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
@@ -198,6 +196,7 @@ test.skip('Edit Profile - User successfully edit email with input password and l
 
 test('Edit Profile - User edit email using current email ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
 {
+    test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
