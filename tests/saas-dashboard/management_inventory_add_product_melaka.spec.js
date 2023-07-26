@@ -25,7 +25,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 });
 
-test('[Defect SAAS-4450 , SAAS-4443 , SAAS-4444] Verified user validate add product form - wrong input (tags: @sku-done @melaka-basic-sku @basic-sku-non-create @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified user validate add product form - wrong input (tags: @sku-done @melaka-basic-sku @basic-sku-non-create @basic-stock-smoke-parallel)', async ({page})=>
 {
     const add_product = {name:'', description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
 
@@ -42,6 +42,25 @@ test('[Defect SAAS-4450 , SAAS-4443 , SAAS-4444] Verified user validate add prod
     await managementInventoryProductListPage.accessAddProduct();
     // validate add melaka product form
     await managementInventoryAddMelakaProductPage.validateProductWrongInput(add_product);
+});
+
+test('[Defect SAAS-4450 , SAAS-4443 , SAAS-4444] Verified user validate add product form - wrong input (tags: @sku-done @melaka-basic-sku @basic-sku-non-create @melaka-regression-basic-stock-parallel )', async ({page})=>
+{
+    const add_product = {name:'', description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+
+    // saas-224
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await managementInventoryProductListPage.accessAddProduct();
+    // validate add melaka product form
+    await managementInventoryAddMelakaProductPage.validateProductWrongInputWithDefect(add_product);
 });
 
 test('Verified user validate add product with variant form - wrong input(tags: @melaka-basic-sku @basic-sku-non-create)', async ({page})=>
@@ -64,7 +83,26 @@ test('Verified user validate add product with variant form - wrong input(tags: @
     await managementInventoryAddMelakaProductPage.validateVariantWrongInput(product,variant);
 });
 
-test('defect [SAAS-4447] Verified user validate add product and move to another page // Defect SAAS-4447 (tags: @sku-done @melaka-basic-sku @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified user validate add product and move to another page (tags: @sku-done @melaka-basic-sku @basic-stock-smoke-parallel)', async ({page})=>
+{
+    const add_product = {name:'valid product test', description:'valid description for product testing', price:'500', stock:'10', weight:'200', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await managementInventoryProductListPage.accessAddProduct();
+    // validate product in sku mapping
+    await managementInventoryAddMelakaProductPage.validateAddProductClickOtherWithoutPopup(add_product);
+});
+
+test('[Defect SAAS-4447] Verified user validate add product and move to another page (tags: @sku-done @melaka-basic-sku @melaka-regression-basic-stock-parallel )', async ({page})=>
 {
     const add_product = {name:'valid product test', description:'valid description for product testing', price:'500', stock:'10', weight:'200', product_sku:''}
 
@@ -83,7 +121,7 @@ test('defect [SAAS-4447] Verified user validate add product and move to another 
     await managementInventoryAddMelakaProductPage.validateAddProductClickOther(add_product);
 });
 
-test('[Defect SAAS-4449] Verified user validate add product and click cancel (tags:@sku-done @melaka-basic-sku @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified user validate add product and click cancel (tags:@sku-done @melaka-basic-sku @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel )', async ({page})=>
 {
     const add_product = {name:'valid product test', description:'valid description for product testing', price:'500', stock:'10', weight:'200', product_sku:''}
 

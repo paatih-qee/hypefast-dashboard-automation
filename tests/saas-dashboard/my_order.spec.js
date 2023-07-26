@@ -39,7 +39,7 @@ test('User open the order list page without marketplace connection and verify in
     await homePage.goToMyOrderMenu();
     // Validate no marketplace connected popup in the order page
     await myOrderPage.verifyNoMPConnected();
-    // Validate redirected to mp connection page after click goto 
+    // Validate redirected to mp connection page after click goto
     await mpConnectionPage.verifyMarketplaceConnectionPage();
 });
 
@@ -612,7 +612,7 @@ test.skip('Validate cancel popup content on order status that available can be c
     const shopee_order_id_for_waiting_for_shipment_order = '123456789'
     const tokopedia_order_id_for_paid_order = '123456789'
     const tokopedia_order_id_for_waiting_for_shipment_order = '123456789'
-    
+
     // SAAS-1589
     // SAAS-1644
     // Login to Melaka dashboard
@@ -641,7 +641,7 @@ test('Input reason text more than 200 char ( tags: @melaka-my-order @melaka-regr
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id_for_paid_order = '230223R0GD0QN4999'
-    
+
     // SAAS-1589
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -657,7 +657,7 @@ test.skip('Validate user can cancel due to empty stock after select product and 
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id_for_paid_order = '123456789'
-    
+
     // SAAS-1589
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -673,7 +673,7 @@ test.skip('User select all order that able to take an action then validate total
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const shopee_order_id_for_paid_order = '123456789'
-    
+
     // SAAS-1589
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -696,7 +696,7 @@ test.skip('User select all order from shopee that available to set pickup courie
     const product1 = {order_id:'2716263', store_name :'avengers_store1', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds s', variant_name:'WMPlus Kuning', sku:'SUM-DRS-000001' };
     const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002' };
     const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003' };
-    
+
     // SAAS-1754
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -719,7 +719,7 @@ test.skip('User select all order from shopee and tokopedia that available to set
     const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'Drop off' };
     const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
     const product4 = {order_id:'2716266', store_name :'avengers_store4', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds xl', variant_name:'WMPlus Orange', sku:'SUM-DRS-000003', action:'' };
-    
+
     // SAAS-1755
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -743,7 +743,7 @@ test.skip('User select all order from shopee that available to set dropoff couri
     const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'' };
     const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
     const product4 = {order_id:'2716266', store_name :'avengers_store4', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds xl', variant_name:'WMPlus Orange', sku:'SUM-DRS-000003', action:'' };
-    
+
     // SAAS-1755
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -767,7 +767,7 @@ test.skip('User select all order from tokopedia that available to set dropoff co
     const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'' };
     const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
     const product4 = {order_id:'2716266', store_name :'avengers_store4', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds xl', variant_name:'WMPlus Orange', sku:'SUM-DRS-000003', action:'' };
-    
+
     // SAAS-1755
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -791,7 +791,7 @@ test.skip('User select all order from shopee and tokopedia that available to bul
     const product2 = {order_id:'2716264', store_name :'avengers_store2', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds m', variant_name:'WMPlus Merah', sku:'SUM-DRS-000002', action:'' };
     const product3 = {order_id:'2716265', store_name :'avengers_store3', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds l', variant_name:'WMPlus Merah Muda', sku:'SUM-DRS-000003', action:'' };
     const product4 = {order_id:'2716266', store_name :'avengers_store4', product_name:'Baseus Encok WM01 True Wireless Bluetooth Earphone Mini Earbuds xl', variant_name:'WMPlus Orange', sku:'SUM-DRS-000003', action:'' };
-    
+
     // SAAS-1756
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -973,7 +973,7 @@ test('Validate default selecting after click my Order menu is in all tab ( tags:
     await myOrderPage.validateDefaultTab();
 });
 
-test('Defect SAAS-5223 - Validate total order on all tab after click other tab ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-1 @melaka-regression-serial )', async ({page})=>
+test('Validate total order on all tab after click other tab ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-1 @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 

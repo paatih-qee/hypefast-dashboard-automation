@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('[SAAS-6601] Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial @melaka-parallel-production )', async ({page})=>
+test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial @melaka-parallel-production )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD'];
@@ -36,7 +36,7 @@ test('[SAAS-6601] Unverified access accounting journal ( tags: @melaka-journal @
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('[Defect SAAS-5962] Validate marketplace connection popup ( tags: @check @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial @melaka-parallel-production )', async ({page})=>
+test('Validate marketplace connection popup ( tags: @check @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial @melaka-parallel-production )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
@@ -50,7 +50,7 @@ test('[Defect SAAS-5962] Validate marketplace connection popup ( tags: @check @m
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddMarketplaceConnectionButton();
     await homePage.goToAccountingJournalMenu();
-    await journalPage.confirmDisclaimerIfExist(); // Issue [Defect SAAS-5962]
+    await journalPage.confirmDisclaimerIfExist(); // Handle issue [Defect SAAS-5962]
     await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddNotesButton();
@@ -265,7 +265,7 @@ test('Validate form submission accounting journal ( tags: @melaka-journal @melak
     // await journalPage.clickConfirmDeleteEntryButton();
 });
 
-test('[Defect SAAS-5962] Validate submit edit and delete manual notes entry ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_AJ_SUBMISSION_USERNAME'];
     const password = process.env[env+'_AJ_SUBMISSION__PASSWORD'];
@@ -292,7 +292,7 @@ test('[Defect SAAS-5962] Validate submit edit and delete manual notes entry ( ta
     await journalPage.validatePreviousCategoryStillExist(entry_data.category);
     await journalPage.backToCatatanKeuanganViaBreadcrum();
     await journalPage.accJournalCheckFinancingBannerAndClose();
-    await journalPage.confirmDisclaimerIfExist(); // Issue [Defect SAAS-5962]
+    await journalPage.confirmDisclaimerIfExist(); // Handle issue [Defect SAAS-5962]
     await journalPage.accJournalCheckFinancingBannerAndClose();
     // validate details entry
     await journalPage.validateManualEntryDetails(entry_data);
@@ -831,7 +831,7 @@ test('Validate details manual notes entry ( tags: @melaka-journal @melaka-regres
     await journalPage.validateManualEntryDetails(entry_data);
 });
 
-test('[Defect SAAS-5690] Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+test('Validate new feature accounting journal indicator ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_AJ_NEW_USERNAME'];
     const password = process.env[env+'_AJ_NEW_PASSWORD'];
@@ -841,7 +841,39 @@ test('[Defect SAAS-5690] Validate new feature accounting journal indicator ( tag
     await homePage.verifyNewMenuIndicator();
 });
 
-test('[Defect SAAS-5962] Validate disclaimer for new user ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-smoke-test-accjur-serial )', async ({page})=>
+{
+    // Test data
+    new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+
+    // Go to register page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToRegisterPage();
+    // Register using new data
+    await registerPage.registerNewUserToSAASDashboard(await new_user);
+    await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
+    // Verified user
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.verifyUnverifiedAccount(new_user);
+    await mailtrapPage.verifyEmail(await new_user.email);
+    // Go to accounting journal
+    await loginPage.goToLoginPage();
+    await homePage.goToAccountingJournalMenu();
+    // see disclaimer popup
+    await journalPage.validateDisclaimerPopup();
+    await journalPage.clickAgreeAndContinueDisclaimer();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
+    await journalPage.validateConnectionPopup();
+    await journalPage.clickAddMarketplaceConnectionButton();
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist(); //Handle issue [Defect SAAS-5962]
+    await journalPage.accJournalCheckFinancingBannerAndClose();
+    // not see disclaimer popup
+    await journalPage.validateConnectionPopup();
+});
+
+test('[Defect SAAS-5962] Validate disclaimer for new user ( tags: @melaka-journal @melaka-regression-accjur-serial )', async ({page})=>
 {
     // Test data
     new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -871,7 +903,7 @@ test('[Defect SAAS-5962] Validate disclaimer for new user ( tags: @melaka-journa
     await journalPage.validateConnectionPopup();
 });
 
-test('[Defect SAAS-5736] Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
+test('Validate accounting journal summaries details when no ops expense ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
@@ -892,8 +924,6 @@ test('[Defect SAAS-5736] Validate accounting journal summaries details when no o
     await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.validatePeriodValue();
     //await journalPage.filterPeriodByMonth(period)
-
-
     // SAAS-2623
     await journalPage.filterPeriodByWeek(period_week,hint);
     // await journalPage.validatePeriodValue(period_week);

@@ -515,7 +515,7 @@ async inputValidVariantStock(variant){
     await this.page.fill(this.variant_list_stock_value, await variant.stock);
 }
 
-async validateProductWrongInput(add_product){
+async validateProductWrongInputWithDefect(add_product){
     await this.validateAddProductInitialState();
     await this.validateName(add_product);
     await this.validateDescription(add_product);
@@ -526,6 +526,23 @@ async validateProductWrongInput(add_product){
     await this.validateProductMinPurchase(add_product);
     // await this.validateVariantInitialState(); not implemented yet
     await this.validateProductWeight(add_product);
+    await this.validatePreOrderInitialState();
+    // validate pre order yes
+    await this.selectPreOrderYes();
+    await this.validatePreOrderTime(add_product);
+}
+
+async validateProductWrongInput(add_product){
+    await this.validateAddProductInitialState();
+    await this.validateName(add_product);
+    await this.validateDescription(add_product);
+    // [-]validate SKU
+    // await this.validateProductStock(add_product);
+    await this.validateProductPrice(add_product);
+    // [-]validate minimum order
+    // await this.validateProductMinPurchase(add_product);
+    // await this.validateVariantInitialState(); not implemented yet
+    // await this.validateProductWeight(add_product);
     await this.validatePreOrderInitialState();
     // validate pre order yes
     await this.selectPreOrderYes();
@@ -573,6 +590,16 @@ async validatePopUpCancel(){
     await expect(this.page.locator(this.popup_cancel_add_product_cancel)).toHaveText('Kembali');
     await expect(this.page.locator(this.popup_cancel_add_product_save)).toHaveText('Tetap Batalkan');
     await this.page.click(this.popup_cancel_add_product_save);
+}
+
+async validateAddProductClickOtherWithoutPopup(add_product){
+    await this.validateAddProductInitialState();
+    await this.inputValidName(add_product);
+    await this.inputValidDescription(add_product);
+    await this.inputValidStock(add_product);
+    await this.inputValidProductPrice(add_product);
+    await this.inputValidWeight(add_product);
+    await this.page.click(this.sub_menu_product);
 }
 
 async validateAddProductClickOther(add_product){

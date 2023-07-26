@@ -92,7 +92,7 @@ test('Search and view detail on grouped product shopee and tokopedia with varian
 });
 
 // SAAS-3704 - Scenario 1
-test('Defect SAAS-5114 - Search and view detail on grouped product tiktok same name no sku, tokopedia same name have same sku and shopee same name have same sku ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('Search and view detail on grouped product tiktok same name no sku, tokopedia same name have same sku and shopee same name have same sku ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'One Auto Grouped Single Smartphone Case', sku:'ONE-AUTO-GROUP-SINGLE-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 100.000',min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};
@@ -114,7 +114,7 @@ test('Defect SAAS-5114 - Search and view detail on grouped product tiktok same n
 });
 
 // SAAS-3704 - Scenario 7
-test('Defect SAAS-5114 - Search and view detail on grouped product tiktok same name no sku, tokopedia different name have same sku and shopee same name have same sku ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('Search and view detail on grouped product tiktok same name no sku, tokopedia different name have same sku and shopee same name have same sku ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const shopee_product = {name:'Seventh Auto Grouped Single Smartphone Case', sku:'SEVENTH-AUTO-GROUP-SINGLE-CASE', marketplace:'shopee', category:'Handphone & Aksesoris/Aksesoris/Casing & Skin/Casing & Skin Handphone', desc:'Auto Grouped Single Smartphone Case Desc', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 50.000',min_order:'0', stock:'45', total_variant:'0', wholesale_price:[]};
@@ -197,7 +197,7 @@ test('Search and view detail on product shopee only with no variant ( tags: @mel
 });
 
 // Defect SAAS-4400 that become Story
-test('Defect SAAS-4400 Search and view detail on product tiktok only with no variant and connected connection ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
+test('[Defect SAAS-4400] Search and view detail on product tiktok only with no variant and connected connection ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {name:'Auto Case Smartphone Grouped Best Condition', sku:'AUTO-CASE-BEST-CONDITION', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Case Smartphone Grouped Best Condition description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 1.000.000', min_order:'0', stock:'100', total_variant:'0', wholesale_price:[]};

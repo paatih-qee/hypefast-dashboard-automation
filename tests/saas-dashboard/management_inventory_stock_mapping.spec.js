@@ -254,7 +254,7 @@ test('Verified User upload product stock cancelled and User upload product stock
     await managementInventoryStockMapping.stockMappingClickOtherMenu(product1);
 });
 
-test('[Defect SAAS-3611] - Verified User upload stock mapping using stock more than melaka value using single update ( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
+test('[Defect SAAS-3611] - Verified User upload stock mapping using stock more than melaka value using single update ( tags: @done-adjust @melaka-product-list @melaka-serial @melaka-regression-basic-stock-serial )', async ({page})=>
 {
     const product1 = { product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const stock ={ offline:'100', tokopedia:'100', shopee:'100', melaka:'' }

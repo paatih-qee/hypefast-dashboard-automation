@@ -31,12 +31,12 @@ test.beforeEach(async({page}, testInfo)=>
     loginPopupPage = saasDashboard.getLoginPopupPage();
 });
 
-test('Delete all existing events ( tags:@test-event-notif @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async({page})=>
+test('Delete all existing events ( tags:@test-event-notif @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async({page})=>
 {
     await api.deactiveAllEvents(auth);
 });
 
-test('View no event in list as a Guest User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('View no event in list as a Guest User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     await landingPage.goToLandingpage();
     const newTab = await landingPage.goToEventPageFromEdukasiDroplist();
@@ -44,7 +44,7 @@ test('View no event in list as a Guest User ( tags: @melaka-events @melaka-smoke
     await eventListPage.validateNoOngoingEventsList(newTab);
 });
 
-test('View no event in list as a Verified User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('View no event in list as a Verified User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     await loginPage.goToLoginPage();
@@ -53,7 +53,7 @@ test('View no event in list as a Verified User ( tags: @melaka-events @melaka-sm
     await eventListPage.validateNoOngoingEventsList(newTab);
 });
 
-test('View no event in list as an Unverified User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('View no event in list as an Unverified User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     await loginPage.goToLoginPage();
@@ -62,7 +62,7 @@ test('View no event in list as an Unverified User ( tags: @melaka-events @melaka
     await eventListPage.validateNoOngoingEventsList(newTab);
 });
 
-test('Create scheduled events ( tags:@test-event-notif @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async({page})=>
+test('Create scheduled events ( tags:@test-event-notif @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async({page})=>
 {
     // prepare data for next scenarios
     const random_title = await randomizer.RandomName();
@@ -93,7 +93,7 @@ test('Create scheduled events ( tags:@test-event-notif @melaka-events @melaka-sm
     await api.createNewEvents(auth, events2);
 });
 
-test('View ongoing event details as a Guest User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('View ongoing event details as a Guest User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const data_events = await api.getEventsLists(auth);
     await landingPage.goToLandingpage();
@@ -105,7 +105,7 @@ test('View ongoing event details as a Guest User ( tags: @melaka-events @melaka-
     await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
 });
 
-test('View ongoing event details as an Non-Participant from Dashboard ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('View ongoing event details as an Non-Participant from Dashboard ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     const data_events = await api.getEventsLists(auth);
@@ -120,7 +120,7 @@ test('View ongoing event details as an Non-Participant from Dashboard ( tags: @m
     await homePage.clickKeluarMenu();
 });
 
-test('View ongoing event details as a Guest from Landing Page ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('View ongoing event details as a Guest from Landing Page ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const data_events = await api.getEventsLists(auth);
     await landingPage.goToLandingpage();
@@ -132,7 +132,7 @@ test('View ongoing event details as a Guest from Landing Page ( tags: @melaka-ev
     await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
 });
 
-test('Participate to an Events as a Non Logged-in User( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Participate to an Events as a Non Logged-in User( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     const data_events = await api.getEventsLists(auth);
@@ -156,7 +156,7 @@ test('Participate to an Events as a Non Logged-in User( tags: @melaka-events @me
     await homePage.clickKeluarMenu();
 });
 
-test('Participate to an Events as a Unverified Logged-in User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Participate to an Events as a Unverified Logged-in User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     var apiContext2 = await request.newContext();
     var loginb = new SaasAPIBase(apiContext2);
@@ -177,7 +177,7 @@ test('Participate to an Events as a Unverified Logged-in User ( tags: @melaka-ev
     await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
 });
 
-test('View ongoing event details as a Participant from Dashboard ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('View ongoing event details as a Participant from Dashboard ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     const data_events = await api.getEventsLists(auth);
@@ -193,7 +193,7 @@ test('View ongoing event details as a Participant from Dashboard ( tags: @melaka
     await homePage.clickKeluarMenu();
 });
 
-test('Share via WhatsApp as a Guest User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Share via WhatsApp as a Guest User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const data_events = await api.getEventsLists(auth);
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
@@ -207,7 +207,7 @@ test('Share via WhatsApp as a Guest User ( tags: @melaka-events @melaka-smoke-te
     await detailEventPage.clickShareViaWhatsapp(newTab);
 });
 
-test('Share via WhatsApp as a Logged-in User Non Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Share via WhatsApp as a Logged-in User Non Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const account = {email:'saprul@mail.com', password:'Testingdev123!'};
     const data_events = await api.getEventsLists(auth);
@@ -222,7 +222,7 @@ test('Share via WhatsApp as a Logged-in User Non Participant ( tags: @melaka-eve
     await detailEventPage.clickShareViaWhatsapp(newTab);
 });
 
-test('Share via WhatsApp as a Logged-in User Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Share via WhatsApp as a Logged-in User Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     const data_events = await api.getEventsLists(auth);
@@ -237,7 +237,7 @@ test('Share via WhatsApp as a Logged-in User Participant ( tags: @melaka-events 
     await detailEventPage.clickShareViaWhatsapp(newTab);
 });
 
-test('Share via Email as a Guest User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Share via Email as a Guest User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const data_events = await api.getEventsLists(auth);
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
@@ -251,7 +251,7 @@ test('Share via Email as a Guest User ( tags: @melaka-events @melaka-smoke-test-
     await detailEventPage.clickShareViaEmail(newTab);
 });
 
-test('Share via Email as a Logged-in User Non Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Share via Email as a Logged-in User Non Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const account = {email:'saprul@mail.com', password:'Testingdev123!'};
     const data_events = await api.getEventsLists(auth);
@@ -266,7 +266,7 @@ test('Share via Email as a Logged-in User Non Participant ( tags: @melaka-events
     await detailEventPage.clickShareViaEmail(newTab);
 });
 
-test('Share via Email as a Logged-in User Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Share via Email as a Logged-in User Participant ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     const data_events = await api.getEventsLists(auth);
@@ -280,7 +280,7 @@ test('Share via Email as a Logged-in User Participant ( tags: @melaka-events @me
     await detailEventPage.clickShareViaEmail(newTab);
 });
 
-test('Add Events Agenda to Google Calendar ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Add Events Agenda to Google Calendar ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const account = {email:'verparticipate@mail.com', password:'Testingdev123!'};
     const data_events = await api.getEventsLists(auth);
@@ -294,7 +294,7 @@ test('Add Events Agenda to Google Calendar ( tags: @melaka-events @melaka-smoke-
     await detailEventPage.clickAddToCalendar(newTab);
 });
 
-test('Failed to participate to an Events as a Non Logged-in User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Failed to participate to an Events as a Non Logged-in User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const data_events = await api.getEventsLists(auth);
     const data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
@@ -308,7 +308,7 @@ test('Failed to participate to an Events as a Non Logged-in User ( tags: @melaka
     await loginPopupPage.failedLoginWithInvalidCredentials();
 });
 
-test('Failed to participate to an Events as a Unregistered User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Failed to participate to an Events as a Unregistered User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     const user = {name: await randomizer.RandomName(), email: await randomizer.RandomEmail(), phone: await randomizer.RandomPhoneNumber(), password: await randomizer.RandomPassword()};
     const data_events = await api.getEventsLists(auth);
@@ -323,7 +323,29 @@ test('Failed to participate to an Events as a Unregistered User ( tags: @melaka-
     await loginPopupPage.failedregisterToParticipatingEvents(user);
 });
 
-test('[Defect SAAS-5687] Participate to an Events as an Unregistered User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+test('Participate to an Events as an Unregistered User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
+{
+    var apiContext3 = await request.newContext();
+    var loginc = new SaasAPIBase(apiContext3);
+    const user = {name: await randomizer.RandomName(), email: await randomizer.RandomEmail(), phone: await randomizer.RandomPhoneNumber(), password: await randomizer.RandomPassword()}
+    const data_events = await api.getEventsLists(auth);
+    var data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id);
+
+    await landingPage.goToLandingpage();
+    const newTab = await landingPage.goToEventPage();
+    await eventListPage.validateEventListPageAsGuest(newTab);
+    await eventListPage.validateOngoingEventsList(newTab, data_events);
+    await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
+    await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
+    await detailEventPage.clickDaftarWebinar(newTab);
+    await loginPopupPage.registerToMelakaWithValidData(user);
+    await detailEventPage.validateSnackbarSuccessParticipating(newTab);
+    const user_cookies = await loginc.loginViaAPI(user.email, user.password);
+    data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,user_cookies);
+    await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
+});
+
+test('[Defect SAAS-5687] Participate to an Events as an Unregistered User and validate header ( tags: @melaka-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
 {
     var apiContext3 = await request.newContext();
     var loginc = new SaasAPIBase(apiContext3);

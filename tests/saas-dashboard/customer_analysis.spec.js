@@ -99,7 +99,7 @@ test('Customer Demography - Check title of Customer Demographic ( tags: @melaka-
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify customer infography visibility
-    await customerDemographyPage.verifyHeaderCustomerDemographicPage(); // Defect SAAS-4610
+    await customerDemographyPage.verifyHeaderCustomerDemographicPage();
     // Verify default filter
     await customerDemographyPage.validateDefaultFilterByMarketplaceWhenHasConnection();
 
@@ -146,7 +146,6 @@ test('Customer Demography - Verify customer demography with user that only conne
     // Verify default filter
     await customerDemographyPage.validateDefaultFilterByMarketplaceWhenHasConnection();
     // Verify customer infography visibility
-    // await customerDemographyPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
     await customerDemographyPage.verifySellerAcademyTextLink();
     await customerDemographyPage.verifyDefaultTransactionPeriodFilter();
     await customerDemographyPage.verifyCustomerLocationProvincesDataVisible();
@@ -328,7 +327,7 @@ test('Customer Demography - Filter data by date range for all marketplaces ( tag
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify customer demography pages
-    // await customerDemographyPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
+    await customerDemographyPage.verifyHeaderCustomerInfographicPage();
     await customerDemographyPage.verifySellerAcademyTextLink();
     // Filter by Date
     await customerDemographyPage.filterByDate(startDate, endDate1);
@@ -364,7 +363,7 @@ test('Customer Demography - Verify DKI Jakarta detail infographic for all market
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify customer demography pages
-    // await customerDemographyPage.verifyHeaderCustomerInfographicPage(); Defect SAAS-4610
+    await customerDemographyPage.verifyHeaderCustomerInfographicPage();
     // Filter by Date
     await customerDemographyPage.filterByDate(startDate, endDate);
     await customerDemographyPage.validateDKIData(jakartaData);
