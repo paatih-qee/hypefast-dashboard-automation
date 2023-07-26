@@ -15,7 +15,7 @@ constructor(page) {
     this.add_marketplace_button = '[data-testid="customer-analysis__no-order-data__connect-marketplace__button"]:visible';
     // notification bar
     this.notification_seller_academy_text = '[data-testid="customer-analysis__text__notification-message"]';
-    this.notification_seller_academy_text_link = '[data-testid="customer-analysis__text__notification-message"]';
+    this.notification_seller_academy_text_link = '[data-testid="customer-analysis__text-link__to-seller-academy"]';
     // segmentation section
     this.segmentation_section_title = '[data-testid="customer-analysis__title"]';
     // segmentation card BRAVE

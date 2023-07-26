@@ -26,6 +26,8 @@ constructor(page) {
     this.melaka_market_checkbox = '[data-testid="demographics__checkbox____dropdownlist__market"]';
     this.shopify_checkbox = '[data-testid="demographics__checkbox____dropdownlist__shopify"]';
     this.offline_checkbox = '[data-testid="demographics__checkbox____dropdownlist__offline"]';
+    // import_button
+    this.import_button = '[data-testid="customer-analysis__import__button"]'
     // placeholder text when have no marketplace connection
     this.no_mp_placeholder_heading_text = '[data-testid="demographics__text__no-mp-placeholder-heading-text"]';
     this.no_mp_placeholder_normal_text = '[data-testid="demographics__text__no-mp-placeholder-normal-text"]';
@@ -43,8 +45,9 @@ constructor(page) {
     this.provinces_number_of_order_text = '[data-testid="demographics__text__province-number-of-order"]';
     this.cities_list_text = '[data-testid="demographics__text__city-name"]';
     this.cities_number_of_order_text = '[data-testid="demographics__text__city-number-of-order"]';
-    this.lokasi_list_empty_data_placeholder_title = '[data-testid="demographics__text__customer-location-empty-data__title"]';
-    this.lokasi_list_empty_data_placeholder_desc ='[data-testid="demographics__text__customer-location-empty-data__description"]';
+    this.lokasi_list_empty_data_placeholder_icon = '[data-testid="demographics__text__customer-location-empty-data__no-data__icon"]';
+    this.lokasi_list_empty_data_placeholder_title = '[data-testid="demographics__text__customer-location-empty-data__no-data__title"]';
+    this.lokasi_list_empty_data_placeholder_desc ='[data-testid="demographics__text__customer-location-empty-data__no-data__description"]';
     this.back_to_province_button = '[data-testid="demographics__button__back-to-province"]';
     // customer location maps area (Indonesia)
     this.aceh_maps_area = '[data-testid="demographics-map-aceh"]';
@@ -131,23 +134,26 @@ constructor(page) {
     this.aov_subtitle = '[data-testid="demographics__text__aov__subtitle"]';
     this.aov_amount_text = '[data-testid="demographics__text__aov__value"]';
     this.aov_per_trx_text = '[data-testid="demographics__text__aov__rate"]';
-    this.aov_empty_data_placeholder_title = '[data-testid="demographics__text__aov-empty-data__title"]';
-    this.aov_empty_data_placeholder_desc ='[data-testid="demographics__text__aov-empty-data__description"]';
+    this.aov_empty_data_placeholder_icon = '[data-testid="demographics__text__aov-empty-data__no-data__icon"]';
+    this.aov_empty_data_placeholder_title = '[data-testid="demographics__text__aov-empty-data__no-data__title"]';
+    this.aov_empty_data_placeholder_desc ='[data-testid="demographics__text__aov-empty-data__no-data__description"]';
     // customer gender section
     this.gender_title = '[data-testid="demographics__text__gender__title"]';
     this.gender_subtitle = '[data-testid="demographics__text__gender__subtitle"]';
     this.gender_pie_chart = '.apexcharts-pie-series';
     this.gender_pie_chart_value = 'g.apexcharts-datalabels';
     this.gender_pie_chart_label = '[data-testid="demographics__pie-chart__pie-legend"]> div > span > span';
-    this.gender_empty_data_placeholder_title = '[data-testid="demographics__text__gender-empty-data__title"]';
-    this.gender_empty_data_placeholder_desc ='[data-testid="demographics__text__gender-empty-data__description"]';
+    this.gender_empty_data_placeholder_icon = '[data-testid="demographics__text__gender-empty-data__no-data__icon"]';
+    this.gender_empty_data_placeholder_title = '[data-testid="demographics__text__gender-empty-data__no-data__title"]';
+    this.gender_empty_data_placeholder_desc ='[data-testid="demographics__text__gender-empty-data__no-data__description"]';
     // customer order frequency section
     this.order_frequency_title = '[data-testid="demographics__text__order-frequency__title"]';
     this.order_frequency_subtitle = '[data-testid="demographics__text__order-frequency__subtitle"]';
     this.order_frequency_bar_chart = '.apexcharts-bar-area';
     this.order_frequency_x_axis = '.apexcharts-xaxis-label > title';
-    this.order_frequency_empty_data_placeholder_title = '[data-testid="demographics__text__order-frequency-empty-data__title"]';
-    this.order_frequency_empty_data_placeholder_desc ='[data-testid="demographics__text__order-frequency-empty-data__description"]';
+    this.order_frequency_empty_data_placeholder_icon = '[data-testid="demographics__text__order-frequency-empty-data__no-data__icon"]';
+    this.order_frequency_empty_data_placeholder_title = '[data-testid="demographics__text__order-frequency-empty-data__no-data__title"]';
+    this.order_frequency_empty_data_placeholder_desc ='[data-testid="demographics__text__order-frequency-empty-data__no-data__description"]';
     // fotter information note section
     this.notes_total_transaction_text = '[data-testid="demographics__text__notes-total-transaction"]';
     this.notes_updated_date_text = '[data-testid="demographics__text__notes-updated-date"]';
@@ -279,32 +285,36 @@ async assertCustomerLocationSectionHaveNoData() {
     // Assert Customer Location section
     await expect(this.page.locator(this.lokasi_pelanggan_title)).toHaveText("Lokasi Pelanggan");
     await expect(this.page.locator(this.lokasi_pelanggan_subtitle)).toHaveText("Persebaran lokasi dari pembeli yang bertransaksi di tokomu.");
+    await expect(this.page.locator(this.lokasi_list_empty_data_placeholder_icon)).toBeVisible();
     await expect(this.page.locator(this.lokasi_list_empty_data_placeholder_title)).toHaveText("Tidak ada data");
-    //await expect(this.page.locator(this.lokasi_list_empty_data_placeholder_desc)).toHaveText("Kamu belum memiliki data transaksi untuk melihat lokasi pelanggan.");
+    await expect(this.page.locator(this.lokasi_list_empty_data_placeholder_desc)).toHaveText("Ubah filtermu untuk menampilkan data.");
 }
 
 async assertNominalTransactionValueSectionHaveNoData() {
     // Assert Nominal Transaction Value section
     await expect(this.page.locator(this.aov_title)).toHaveText("Nominal Transaksi");
     await expect(this.page.locator(this.aov_subtitle)).toHaveText("Jumlah rata - rata nominal pertransaksi yang ada di tokomu.");
+    await expect(this.page.locator(this.aov_empty_data_placeholder_icon)).toBeVisible();
     await expect(this.page.locator(this.aov_empty_data_placeholder_title)).toHaveText("Tidak ada data");
-    //await expect(this.page.locator(this.aov_empty_data_placeholder_desc)).toHaveText("Kamu belum memiliki data transaksi untuk rata - rata nominal pertransaksi.");
+    await expect(this.page.locator(this.aov_empty_data_placeholder_desc)).toHaveText("Ubah filtermu untuk menampilkan data.");
 }
 
 async assertOrderFrequenciesSectionHaveNoData() {
     // Assert Order Frequencies section
     await expect(this.page.locator(this.order_frequency_title)).toHaveText("Frekuensi Pembelian");
     await expect(this.page.locator(this.order_frequency_subtitle)).toHaveText("Jumlah pembelian dari transaksi yang telah dilakukan pelanggan.");
+    await expect(this.page.locator(this.order_frequency_empty_data_placeholder_icon)).toBeVisible();
     await expect(this.page.locator(this.order_frequency_empty_data_placeholder_title)).toHaveText("Tidak ada data");
-    //await expect(this.page.locator(this.order_frequency_empty_data_placeholder_desc)).toHaveText("Kamu belum memiliki data transaksi untuk frekuensi pembelian.");
+    await expect(this.page.locator(this.order_frequency_empty_data_placeholder_desc)).toHaveText("Ubah filtermu untuk menampilkan data.");
 }
 
 async assertGenderSectionHaveNoData() {
     // Assert Gender section
     await expect(this.page.locator(this.gender_title)).toHaveText("Jenis Kelamin");
     await expect(this.page.locator(this.gender_subtitle)).toHaveText("Persentase informasi jenis kelamin pelanggan yang bertransaksi di tokomu.");
+    await expect(this.page.locator(this.gender_empty_data_placeholder_icon)).toBeVisible();
     await expect(this.page.locator(this.gender_empty_data_placeholder_title)).toHaveText("Tidak ada data");
-    //await expect(this.page.locator(this.gender_empty_data_placeholder_desc)).toHaveText("Kamu belum memiliki data transaksi untuk jenis kelamin.");
+    await expect(this.page.locator(this.gender_empty_data_placeholder_desc)).toHaveText("Ubah filtermu untuk menampilkan data.");
 }
 
 async assertFooterSectionWhenHaveNoData() {
@@ -729,7 +739,7 @@ async validateIndonesiaMapsVisible(){
 }
 
 async clickImportButton(){
-    await this.page.click(this.import_order_data_button);
+    await this.page.click(this.import_button);
 }
 
 async validateNoFilterByMarketplaceWhenNoData(){

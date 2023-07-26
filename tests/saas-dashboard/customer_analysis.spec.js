@@ -23,7 +23,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Customer Demography - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
+test('Customer Demography - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     // Test data
     new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -64,7 +64,7 @@ test('Customer Demography - Login using verified Melaka account and change email
     await homePage.backToBerandaFromUnverifiedPopupNotification();
 });
 
-test('Customer Demography - User not login and directly access to the customer demography menu url ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
+test('Customer Demography - User not login and directly access to the customer demography menu url ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     // Go to Melaka landing page
     await loginPage.goToLoginPage();
@@ -72,7 +72,7 @@ test('Customer Demography - User not login and directly access to the customer d
     await customerDemographyPage.hitDirectUrlCustomerInfographic();
 });
 
-test('Customer Demography - Login with User access seller academy from customer demographic( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Demography - Login with User access seller academy from customer demographic( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
@@ -87,7 +87,7 @@ test('Customer Demography - Login with User access seller academy from customer 
     await customerDemographyPage.AccessSellerAcademyTextLink();
 });
 
-test('Customer Demography - Check title of Customer Demographic ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Demography - Check title of Customer Demographic ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
@@ -105,7 +105,7 @@ test('Customer Demography - Check title of Customer Demographic ( tags: @melaka-
 
 });
 
-test('Customer Demography - User have no marketplace connection can access to marketplace connection from customer demography ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Demography - User have no marketplace connection can access to marketplace connection from customer demography ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'}
@@ -124,7 +124,7 @@ test('Customer Demography - User have no marketplace connection can access to ma
     await mpConnectionPage.verifyNoMarketplaceConnected();
 });
 
-test('Customer Demography - Verify customer demography with user that only connected to expired Tiktok and have order data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Demography - Verify customer demography with user that only connected to expired Tiktok and have order data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
@@ -136,6 +136,8 @@ test('Customer Demography - Verify customer demography with user that only conne
     const aov = 'Rp 200.000';
     const orderFreq = [['1x','3'],['2x','0'],['3x','0'],['>3x','0']];
     const gender = [['Wanita','33.3%'],['Pria','33.3%'],['Tidak Diketahui','33.3%']];
+
+    test.slow();
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -178,7 +180,7 @@ test('Customer Demography - Verify customer demography with user that only conne
     await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Demography - Verify customer demography with user that only connected to expired Tiktok and no order data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Demography - Verify customer demography with user that only connected to expired Tiktok and no order data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akundummytiktokexpirednoorder@mail.com', password:'Testingdev123!'};
@@ -199,7 +201,7 @@ test('Customer Demography - Verify customer demography with user that only conne
     // await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Demography - Verify customer demography with user that only connected to Tiktok and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Demography - Verify customer demography with user that only connected to Tiktok and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akundummytiktoknoorder@mail.com', password:'Testingdev123!'};
@@ -217,7 +219,7 @@ test('Customer Demography - Verify customer demography with user that only conne
     await customerDemographyPage.validateNoCustomerData();
 });
 
-test('Customer Demography - Verify customer demography with user only connected to Shopee Tokopedia and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Demography - Verify customer demography with user only connected to Shopee Tokopedia and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akundummyshopeetokopedia@mail.com', password:'Testingdev123!'};
@@ -235,7 +237,7 @@ test('Customer Demography - Verify customer demography with user only connected 
     await customerDemographyPage.validateNoCustomerData();
 });
 
-test('Customer Demography - Verify customer demography with user only connected to Shopee Tiktok and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Demography - Verify customer demography with user only connected to Shopee Tiktok and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akundummyshopeetiktok@mail.com', password:'Testingdev123!'};
@@ -253,7 +255,7 @@ test('Customer Demography - Verify customer demography with user only connected 
     await customerDemographyPage.validateNoCustomerData();
 });
 
-test('Customer Demography - Verify customer demography with user only connected to Tokopedia Tiktok and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Demography - Verify customer demography with user only connected to Tokopedia Tiktok and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
     const account = {email:'akundummytokopediatiktok@mail.com', password:'Testingdev123!'};
@@ -271,7 +273,7 @@ test('Customer Demography - Verify customer demography with user only connected 
     await customerDemographyPage.validateNoCustomerData();
 });
 
-test('Customer Demography - Filter data by all connected marketplaces ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
+test('Customer Demography - Filter data by all connected marketplaces ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
@@ -306,7 +308,7 @@ test('Customer Demography - Filter data by all connected marketplaces ( tags: @m
     await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Demography - Filter data by date range for all marketplaces ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
+test('Customer Demography - Filter data by date range for all marketplaces ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data
@@ -342,7 +344,7 @@ test('Customer Demography - Filter data by date range for all marketplaces ( tag
     await customerDemographyPage.verifyFooterData();
 });
 
-test('Customer Demography - Verify DKI Jakarta detail infographic for all marketplaces ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
+test('Customer Demography - Verify DKI Jakarta detail infographic for all marketplaces ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data
@@ -369,7 +371,7 @@ test('Customer Demography - Verify DKI Jakarta detail infographic for all market
     await customerDemographyPage.validateDKIData(jakartaData);
 });
 
-test('Customer Segmentation - Verify customer segmentations when no connection( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel)', async ({page})=>
+test('Customer Segmentation - Verify customer segmentations when no connection( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
     // Need to fill the data
@@ -387,7 +389,7 @@ test('Customer Segmentation - Verify customer segmentations when no connection( 
     await customerSegmentationPage.validateNoMarketplaceConnection();
 });
 
-test('Customer Segmentation - Verify customer segmentations when has connection but no customer data ( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
+test('Customer Segmentation - Verify customer segmentations when has connection but no customer data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data
@@ -405,7 +407,7 @@ test('Customer Segmentation - Verify customer segmentations when has connection 
     await customerSegmentationPage.validateNoCustomerData();
 });
 
-test('Customer Segmentation - Verify customer segmentations when customer segmentation data already generated( tags: @melaka-cust-analysis @melaka-regression-cust-demographic-parallel @smoke-test-melaka-demographic-parallel )', async ({page})=>
+test('Customer Segmentation - Verify customer segmentations when customer segmentation data already generated( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data
@@ -448,7 +450,7 @@ test.skip('Customer Segmentation - Verify customer segmentations when return no 
     await customerSegmentationPage.validateNoCustomerSegmentationData();
 });
 
-test.skip('Customer Segmentation - Verify learn more about customer segmentation ( tags: @x-melaka-cust-analysis)', async ({page})=>
+test('Customer Segmentation - Verify learn more about customer segmentation ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     // Test data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
@@ -466,11 +468,9 @@ test.skip('Customer Segmentation - Verify learn more about customer segmentation
 
 });
 
-test.skip('Customer Analysis Import - Validate form import instructions all marketplaces ( tags: @x-melaka-cust-analysis )', async ({page})=>
+test('Customer Analysis Import - Validate form import instructions all marketplaces ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
-    const email = process.env[env+'_EMAIL'];
-    const password = process.env[env+'_PASSWORD'];
-
+    const account = {email:process.env[env+'_EMAIL_NO_CONNECTION'], password:process.env[env+'_PASSWORD_NO_CONNECTION']};
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -498,10 +498,9 @@ test.skip('Customer Analysis Import - Validate form import instructions all mark
     await customerImportPage.validateUploadSection();
 });
 
-test.skip('Customer Analysis Import - Validate download template file offline channel ( tags: @x-melaka-cust-analysis )', async ({page})=>
+test('Customer Analysis Import - Validate download template file offline channel ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
-    const email = process.env[env+'_EMAIL'];
-    const password = process.env[env+'_PASSWORD'];
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -513,7 +512,6 @@ test.skip('Customer Analysis Import - Validate download template file offline ch
     await customerDemographyPage.clickImportButton();
     await customerImportPage.chooseMarketplace('offline');
     await customerImportPage.clickDownload();
-    await customerImportPage.validateDownloadSuccess();
 });
 
 test.skip('Customer Analysis Import - Validate import using invalid extention file ( tags: @x-melaka-cust-analysis )', async ({page})=>

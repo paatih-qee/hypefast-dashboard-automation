@@ -420,14 +420,14 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-nightly-desktop-customer-demographics-multi-worker
+  - step: &saas-nightly-desktop-customer-analysis-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Customer Analysis Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-cust-demographic-parallel --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-cust-analysis-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -630,14 +630,14 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-nightly-mobile-phone-customer-demographics-multi-worker
+  - step: &saas-nightly-mobile-phone-customer-analysis-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Customer Analysis Multi Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-cust-demographic-parallel --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-regression-cust-analysis-parallel --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -733,14 +733,14 @@ steps:
             ISSUE: "$JIRA_ISSUE_KEY"
             TRANSITION: "$JIRA_TRANSITION_NAME"
             #DEBUG: false
-  - step: &e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
+  - step: &e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
       name: 'Customer Analysis - Smoke Test - E2E Test Melaka Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @smoke-test-melaka-demographic-parallel --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @smoke-test-cust-analysis-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1294,7 +1294,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-test-saas-dashboard-customer-demographics
+  - step: &e2e-test-saas-dashboard-customer-analysis
       name: 'E2E Test Melaka Dashboard - Customer Analysis'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
@@ -1547,7 +1547,7 @@ pipelines:
         - step: *saas-nightly-desktop-resetpassword-multi-worker
         - step: *saas-nightly-desktop-edit-profile-multi-worker
         - step: *saas-nightly-desktop-main-dashboard-multi-worker
-        - step: *saas-nightly-desktop-customer-demographics-multi-worker
+        - step: *saas-nightly-desktop-customer-analysis-multi-worker
         - step: *saas-nightly-desktop-inventory-multi-worker
         - step: *saas-nightly-desktop-selling-ideas-multi-worker
         - step: *saas-nightly-desktop-mission-onboarding-multi-worker
@@ -1578,7 +1578,7 @@ pipelines:
         - step: *saas-nightly-mobile-phone-resetpassword-multi-worker
         - step: *saas-nightly-mobile-phone-edit-profile-multi-worker
         - step: *saas-nightly-mobile-phone-main-dashboard-multi-worker
-        - step: *saas-nightly-mobile-phone-customer-demographics-multi-worker
+        - step: *saas-nightly-mobile-phone-customer-analysis-multi-worker
         - step: *saas-nightly-mobile-phone-inventory-multi-worker
     # this melaka-smoke-test-automation-test for manual start,
     # during deployment, will use for-deployment-melaka-smoke-test
@@ -1587,7 +1587,7 @@ pipelines:
       - parallel:
         - step: *e2e-test-saas-landing-page-desktop
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
@@ -1633,9 +1633,9 @@ pipelines:
     melaka-feature-edit-profile:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-edit-profile
-    melaka-feature-customer-demographics:
+    melaka-feature-customer-analysis:
       - step: *install-dependencies
-      - step: *e2e-test-saas-dashboard-customer-demographics
+      - step: *e2e-test-saas-dashboard-customer-analysis
     melaka-feature-main-dashboard:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-main-dashboard
@@ -1680,7 +1680,7 @@ pipelines:
       - parallel:
         - step: *e2e-test-saas-landing-page-desktop
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-customer-demographic-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1

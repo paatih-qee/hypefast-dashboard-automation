@@ -28,7 +28,7 @@ constructor(page) {
     this.download_template_offline = '[data-testid="customer-analysis_import__download__button"]';
     // import order data section
     this.import_section_title = '[data-testid="customer-analysis_import__import-order__title"]';
-    this.import_section_content = '[data-testid="customer-analysis_import__import-order__content"]';
+    this.import_section_content = '[data-testid="customer-analysis_import__import-order__title"] ~ span > ul > li';
     this.upload_button = '[data-testid="customer-analysis_import__upload__button"]';
     this.filename_text = '[data-testid="customer-analysis_import__filename__text"]';
     // --- warning notification bar
@@ -103,7 +103,7 @@ async validateSelectedMarketplace(marketplace){
             break;
         case ('offline'):
             await this.page.waitForSelector(this.chips_offline)
-            await expect(this.page.locator(this.chips_offline)).toHaveText('Melaka (Offline)');
+            await expect(this.page.locator(this.chips_offline)).toHaveText('Offline');
             await expect(this.page.locator(this.chips_offline)).toHaveAttribute('aria-current','true');
             break;
         default:
@@ -135,81 +135,86 @@ async validateInstruction(marketplace){
 }
 
 async validateShopeeInstruction(){
-    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online shopee';
+    const instructions_title = 'Langkah - langkah mendownload laporan transaksi dari toko online Shopee';
     const instructions_1 = 'Ke Shopee Seller Center.';
     const instructions_2 = 'Pilih menu Pesanan Saya.';
     const instructions_3 = 'Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
-    const instructions_4 = 'Lalu pilih Download.';
+    const instructions_4 = 'Lalu plih Download.';
 
-    await expect(this.page.locator(this.get_template_instructions_shopee)).toContainText(instructions_title);
-    await expect(this.page.locator(this.get_template_instructions_shopee).nth(0)).toContainText(instructions_1);
-    await expect(this.page.locator(this.get_template_instructions_shopee).nth(1)).toContainText(instructions_2);
-    await expect(this.page.locator(this.get_template_instructions_shopee).nth(2)).toContainText(instructions_3);
-    await expect(this.page.locator(this.get_template_instructions_shopee).nth(3)).toContainText(instructions_4);
+    await expect(this.page.locator(this.get_template_instructions_shopee + ' > span')).toContainText(instructions_title);
+    await expect(this.page.locator(this.get_template_instructions_shopee + ' > ol > li').nth(0)).toContainText(instructions_1);
+    await expect(this.page.locator(this.get_template_instructions_shopee + ' > ol > li').nth(1)).toContainText(instructions_2);
+    await expect(this.page.locator(this.get_template_instructions_shopee + ' > ol > li').nth(2)).toContainText(instructions_3);
+    await expect(this.page.locator(this.get_template_instructions_shopee + ' > ol > li').nth(3)).toContainText(instructions_4);
 }
 
 async validateTokopediaInstruction(){
-    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online Tokopedia';
+    const instructions_title = 'Langkah - langkah mendownload laporan transaksi dari toko online Tokopedia';
     const instructions_1 = 'Ke Tokopedia Seller Center.';
     const instructions_2 = 'Pilih menu Pesanan Saya.';
     const instructions_3 = 'Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
-    const instructions_4 = 'Lalu pilih Download.';
+    const instructions_4 = 'Lalu plih Download.';
 
-    await expect(this.page.locator(this.get_template_instructions_tokopedia)).toContainText(instructions_title);
-    await expect(this.page.locator(this.get_template_instructions_tokopedia).nth(0)).toContainText(instructions_1);
-    await expect(this.page.locator(this.get_template_instructions_tokopedia).nth(1)).toContainText(instructions_2);
-    await expect(this.page.locator(this.get_template_instructions_tokopedia).nth(2)).toContainText(instructions_3);
-    await expect(this.page.locator(this.get_template_instructions_tokopedia).nth(3)).toContainText(instructions_4);
+    await expect(this.page.locator(this.get_template_instructions_tokopedia + ' > span')).toContainText(instructions_title);
+    await expect(this.page.locator(this.get_template_instructions_tokopedia + ' > ol > li').nth(0)).toContainText(instructions_1);
+    await expect(this.page.locator(this.get_template_instructions_tokopedia + ' > ol > li').nth(1)).toContainText(instructions_2);
+    await expect(this.page.locator(this.get_template_instructions_tokopedia + ' > ol > li').nth(2)).toContainText(instructions_3);
+    await expect(this.page.locator(this.get_template_instructions_tokopedia + ' > ol > li').nth(3)).toContainText(instructions_4);
 }
 
 async validateTikTokInstruction(){
-    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online tiktok';
+    const instructions_title = 'Langkah - langkah mendownload laporan dari TikTok Seller Center:';
     const instructions_1 = 'Ke TikTok Seller Center.';
     const instructions_2 = 'Pilih menu Pesanan Saya.';
     const instructions_3 = 'Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
-    const instructions_4 = 'Lalu pilih Download.';
+    const instructions_4 = 'Lalu Pilih Download.';
 
-    await expect(this.page.locator(this.get_template_instructions_tiktok)).toContainText(instructions_title);
-    await expect(this.page.locator(this.get_template_instructions_tiktok).nth(0)).toContainText(instructions_1);
-    await expect(this.page.locator(this.get_template_instructions_tiktok).nth(1)).toContainText(instructions_2);
-    await expect(this.page.locator(this.get_template_instructions_tiktok).nth(2)).toContainText(instructions_3);
-    await expect(this.page.locator(this.get_template_instructions_tiktok).nth(3)).toContainText(instructions_4);
+    await expect(this.page.locator(this.get_template_instructions_tiktok + ' > span')).toContainText(instructions_title);
+    await expect(this.page.locator(this.get_template_instructions_tiktok + ' > ol > li').nth(0)).toContainText(instructions_1);
+    await expect(this.page.locator(this.get_template_instructions_tiktok + ' > ol > li').nth(1)).toContainText(instructions_2);
+    await expect(this.page.locator(this.get_template_instructions_tiktok + ' > ol > li').nth(2)).toContainText(instructions_3);
+    await expect(this.page.locator(this.get_template_instructions_tiktok + ' > ol > li').nth(3)).toContainText(instructions_4);
 }
 
 async validateShopifyInstruction(){
-    const instructions_title = 'Langkah - langkah mendownload laporan dari toko online tiktok';
-    const instructions_1 = 'Ke TikTok Seller Center.';
-    const instructions_2 = 'Pilih menu Pesanan Saya.';
-    const instructions_3 = 'Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
-    const instructions_4 = 'Lalu pilih Download.';
+    const instructions_title = 'Langkah - langkah mendownload laporan transaksi dari Shopify.';
+    const instructions_1 = 'Masuk ke Shopify Dashboard';
+    const instructions_2 = 'Pilih menu Order, lalu export.';
+    const instructions_3 = 'Sebelum diexport, perhatikan batas Waktu Pesanan. ';
+    const instructions_4 = 'Lalu Pilih Download.';
 
-    await expect(this.page.locator(this.get_template_instructions_shopify)).toContainText(instructions_title);
-    await expect(this.page.locator(this.get_template_instructions_shopify).nth(0)).toContainText(instructions_1);
-    await expect(this.page.locator(this.get_template_instructions_shopify).nth(1)).toContainText(instructions_2);
-    await expect(this.page.locator(this.get_template_instructions_shopify).nth(2)).toContainText(instructions_3);
-    await expect(this.page.locator(this.get_template_instructions_shopify).nth(3)).toContainText(instructions_4);
+    await expect(this.page.locator(this.get_template_instructions_shopify + ' > span')).toContainText(instructions_title);
+    await expect(this.page.locator(this.get_template_instructions_shopify + ' > ol > li').nth(0)).toContainText(instructions_1);
+    await expect(this.page.locator(this.get_template_instructions_shopify + ' > ol > li').nth(1)).toContainText(instructions_2);
+    await expect(this.page.locator(this.get_template_instructions_shopify + ' > ol > li').nth(2)).toContainText(instructions_3);
+    await expect(this.page.locator(this.get_template_instructions_shopify + ' > ol > li').nth(3)).toContainText(instructions_4);
 }
 
 async validateOfflineInstruction(){
+    const instructions_title = 'Langkah - langkah mendownload laporan dari Melaka';
     const instructions_1 = 'Download template yang kami sediakan dalam bentuk dokumen CSV.';
     const instructions_2 = 'Sesuaikan isi dokumen CSV dengan kebutuhanmu.';
     const instructions_3 = 'Pilih kategori yang sesuai dari daftar yang ada di lembar ke-2 dokumen CSV.';
     const instructions_4 = 'Upload dokumen CSV yang sudah disesuaikan melalui tombol upload dokumen.';
 
-    await expect(this.page.locator(this.get_template_instructions_offline).nth(0)).toContainText(instructions_1);
-    await expect(this.page.locator(this.get_template_instructions_offline).nth(1)).toContainText(instructions_2);
-    await expect(this.page.locator(this.get_template_instructions_offline).nth(2)).toContainText(instructions_3);
-    await expect(this.page.locator(this.get_template_instructions_offline).nth(3)).toContainText(instructions_4);
-    await expect(this.page.locator(this.download_template_offline)).toHaveText('Download template');
+    await expect(this.page.locator(this.get_template_instructions_offline + ' > span')).toContainText(instructions_title);
+    await expect(this.page.locator(this.get_template_instructions_offline + ' > ol > li').nth(0)).toContainText(instructions_1);
+    await expect(this.page.locator(this.get_template_instructions_offline + ' > ol > li').nth(1)).toContainText(instructions_2);
+    await expect(this.page.locator(this.get_template_instructions_offline + ' > ol > li').nth(2)).toContainText(instructions_3);
+    await expect(this.page.locator(this.get_template_instructions_offline + ' > ol > li').nth(3)).toContainText(instructions_4);
+    await expect(this.page.locator(this.download_template_offline)).toHaveText('Download Template');
     await expect(this.page.locator(this.download_template_offline)).toBeEnabled();
 }
 
 async validateUploadSection(){
-    const content = '';
+    const content1 = 'Pilih salah satu laporan pesanan toko online Kamu untuk melihat Analisa Pelanggan.';
+    const content2 = 'Pastikan kamu memilih data milik tokomu sendiri';
     // import order data section
     await this.page.waitForSelector(this.import_section_title);
     await expect(this.page.locator(this.import_section_title)).toHaveText('Impor Data Order');
-    await expect(this.page.locator(this.import_section_content)).toHaveText(content);
+    await expect(this.page.locator(this.import_section_content).nth(0)).toHaveText(content1);
+    await expect(this.page.locator(this.import_section_content).nth(1)).toHaveText(content2);
+    await expect(this.page.locator('//*[contains(text(),"Hanya dapat impor dokumen .xlsx dengan 100 data pertama dan status pesanan selesai.")]')).toBeVisible();
     await expect(this.page.locator(this.upload_button)).toBeEnabled();
 }
 
@@ -293,7 +298,11 @@ async validateUploadSuccess(){
 }
 
 async clickDownload(){
+    const downloadPromise = this.page.waitForEvent('download');
     await this.page.click(this.download_template_offline);
+    const download = await downloadPromise;
+    console.log(download.url());
+    expect(download.url()).toBe('https://dashboard.staging.melaka.io/files/templates/import-order-melaka-template.csv')
 }
 
 async clickSimpan(){
