@@ -38,17 +38,20 @@ constructor(page) {
     this.register_tnc_checkbox= '[data-testid="register__checkbox__tnc"]';
 }
 
-async validateLoginPopup(){
+async validateLoginPopup(newPage = 'No New Tab'){
+    this.page = newPage === 'No New Tab' ? this.page : newPage
     await this.page.waitForSelector(this.popup_login_title_text);
     await expect(this.page.locator(this.popup_login_title_text)).toHaveText('Login');
 }
 
-async validateRegisterPopup(){
+async validateRegisterPopup(newPage = 'No New Tab'){
+    this.page = newPage === 'No New Tab' ? this.page : newPage
     await this.page.waitForSelector(this.popup_register_title_text);
     await expect(this.page.locator(this.popup_register_title_text)).toHaveText('Daftar Akun');
 }
 
-async loginWithValidCredentials(email, password) {
+async loginWithValidCredentials(newPage = 'No New Tab', email, password) {
+    this.page = newPage === 'No New Tab' ? this.page : newPage
     await this.validateLoginPopup();
     await this.page.click(this.popup_login_email_text_field);
     await this.page.fill(this.popup_login_email_text_field, await email);
@@ -59,8 +62,9 @@ async loginWithValidCredentials(email, password) {
     await expect(this.page).toHaveURL(/.*\//);
 }
 
-async failedLoginWithInvalidCredentials(){
-    await this.validateLoginPopup();
+async failedLoginWithInvalidCredentials(newPage = 'No New Tab'){
+    this.page = newPage === 'No New Tab' ? this.page : newPage
+    await this.validateLoginPopup(newPage);
     // assert invalid email and password
     await this.page.fill(this.popup_login_email_text_field, "invalid@mail.com");
     await this.page.fill(this.popup_login_kata_sandi_text_field, "inva");
@@ -71,11 +75,13 @@ async failedLoginWithInvalidCredentials(){
     await expect(this.page.locator(this.popup_login_kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 
-async goToRegisterFromLoginPage() {
+async goToRegisterFromLoginPage(newPage = 'No New Tab') {
+    this.page = newPage === 'No New Tab' ? this.page : newPage
     await this.page.click(this.popup_login_register_text_link);
 }
 
-async registerToMelakaWithValidData(user) {
+async registerToMelakaWithValidData(newPage = 'No New Tab',user) {
+    this.page = newPage === 'No New Tab' ? this.page : newPage
     await this.validateLoginPopup();
     await this.goToRegisterFromLoginPage();
     await this.validateRegisterPopup();
@@ -97,10 +103,11 @@ async registerToMelakaWithValidData(user) {
     await this.page.click(this.popup_register_daftar_sekarang_button);
 }
 
-async failedregisterToParticipatingEvents(user) {
-    await this.validateLoginPopup();
-    await this.goToRegisterFromLoginPage();
-    await this.validateRegisterPopup();
+async failedregisterToParticipatingEvents(newPage = 'No New Tab',user) {
+    this.page = newPage === 'No New Tab' ? this.page : newPage
+    await this.validateLoginPopup(newPage);
+    await this.goToRegisterFromLoginPage(newPage);
+    await this.validateRegisterPopup(newPage);
     // fill registration form
     await this.page.click(this.popup_register_nama_text_field);
     console.log(await user.name);

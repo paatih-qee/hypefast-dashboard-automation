@@ -146,7 +146,7 @@ test('Participate to an Events as a Non Logged-in User( tags: @melaka-events @me
     await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newTab, data_events_details.data);
     await detailEventPage.clickDaftarWebinar(newTab);
-    await loginPopupPage.loginWithValidCredentials(account.email, account.password);
+    await loginPopupPage.loginWithValidCredentials(newTab,account.email, account.password);
     await detailEventPage.validateSuccessParticipatePopupAndSeeDetails(newTab);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,cookies);
     await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
@@ -305,7 +305,7 @@ test('Failed to participate to an Events as a Non Logged-in User ( tags: @melaka
     await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
     await detailEventPage.clickDaftarWebinar(newTab);
-    await loginPopupPage.failedLoginWithInvalidCredentials();
+    await loginPopupPage.failedLoginWithInvalidCredentials(newTab);
 });
 
 test('Failed to participate to an Events as a Unregistered User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async ({page})=>
@@ -320,7 +320,7 @@ test('Failed to participate to an Events as a Unregistered User ( tags: @melaka-
     await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
     await detailEventPage.clickDaftarWebinar(newTab);
-    await loginPopupPage.failedregisterToParticipatingEvents(user);
+    await loginPopupPage.failedregisterToParticipatingEvents(newTab,user);
 });
 
 test('Participate to an Events as an Unregistered User ( tags: @melaka-events @melaka-smoke-test-serial-events @melaka-jobs)', async ({page})=>
@@ -338,7 +338,7 @@ test('Participate to an Events as an Unregistered User ( tags: @melaka-events @m
     await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
     await detailEventPage.clickDaftarWebinar(newTab);
-    await loginPopupPage.registerToMelakaWithValidData(user);
+    await loginPopupPage.registerToMelakaWithValidData(newTab,user);
     await detailEventPage.validateSnackbarSuccessParticipating(newTab);
     const user_cookies = await loginc.loginViaAPI(user.email, user.password);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,user_cookies);
@@ -360,12 +360,12 @@ test('[Defect SAAS-5687] Participate to an Events as an Unregistered User and va
     await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
     await detailEventPage.clickDaftarWebinar(newTab);
-    await loginPopupPage.registerToMelakaWithValidData(user);
+    await loginPopupPage.registerToMelakaWithValidData(newTab, user);
     await detailEventPage.validateSnackbarSuccessParticipating(newTab);
     const user_cookies = await loginc.loginViaAPI(user.email, user.password);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,user_cookies);
     await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
-    await landingPage.validateHeaderAsLogin();
+    await landingPage.validateHeaderAsLogin(newTab);
 });
 
 test.skip('Receive email notification when success participate an events( tags: @melaka-events @melaka-jobs)', async ({page})=>

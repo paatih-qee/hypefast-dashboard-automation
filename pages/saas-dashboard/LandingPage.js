@@ -372,7 +372,9 @@ async validateHeaderAsGuest() {
     }
 }
 
-async validateHeaderAsLogin(){
+async validateHeaderAsLogin(newPage = 'No New Tab') {
+    this.page = newPage === 'No New Tab' ? this.page : newPage
+
     const mobileview = await this.page.locator(this.hamburger_menu).isVisible();
     if (mobileview) {
         await this.page.locator(this.hamburger_menu).isVisible();

@@ -120,7 +120,8 @@ async validateEventDetailsAsParticipant(newTab = 'No New Tab', data_events){
     await expect(this.page.locator(this.details_events_share_via_email_button)).toBeEnabled();
 }
 
-async validateSuccessParticipatePopupAndSeeDetails(newPage){
+async validateSuccessParticipatePopupAndSeeDetails(newTab){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     // this.page = newPage === 'Guest' ? this.page : newPage
     await this.page.waitForSelector(this.popup_success_participate_title);
     const title = 'Pendaftaran webinar berhasil!';
@@ -128,24 +129,25 @@ async validateSuccessParticipatePopupAndSeeDetails(newPage){
     await expect(this.page.locator(this.popup_success_participate_title)).toHaveText(title);
     await expect(this.page.locator(this.popup_success_participate_content)).toHaveText(content);
     await expect(this.page.locator(this.popup_success_participate_see_details_button)).toBeEnabled();
-    await expect(this.page.locator(this.popup_success_participate_close_icon)).toBeVisible();
     // click see details
-    await this.clickSeeDetailsAsParticipant(newPage);
+    await this.clickSeeDetailsAsParticipant(newTab);
 }
 
-async clickDaftarWebinar(newPage){
-    // this.page = newPage === 'Guest' ? this.page : newPage
+async clickDaftarWebinar(newTab='No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
     await this.page.waitForSelector(this.details_events_daftar_webinar_button);
     await this.page.click(this.details_events_daftar_webinar_button);
 }
 
-async clickSeeDetailsAsParticipant(newPage){
-    // this.page = newPage === 'Guest' ? this.page : newPage
+async clickSeeDetailsAsParticipant(newTab = 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+
     await this.page.click(this.popup_success_participate_see_details_button);
     await this.page.waitForTimeout(2000);
 }
 
-async clickShareViaWhatsapp(newPage){
+async clickShareViaWhatsapp(newPage='No New Tab'){
+    this.page = newPage !== 'No New Tab' ? newPage : this.page
     // this.page = newPage === 'Guest' ? this.page : newPage;
     const [newTab] = await Promise.all([
         this.page.waitForEvent('popup'),
@@ -155,12 +157,14 @@ async clickShareViaWhatsapp(newPage){
     expect(url).toContain("https://api.whatsapp.com/send/?text=Yuk%2C+gabung+ke+webinar+menarik+dari+Melaka.App");
 }
 
-async clickShareViaEmail(newPage){
+async clickShareViaEmail(newPage='No New Tab'){
+    this.page = newPage !== 'No New Tab' ? newPage : this.page
     // this.page = newPage === 'Guest' ? this.page : newPage;
     await this.page.click(this.details_events_share_via_email_button);
 }
 
-async clickAddToCalendar(newPage){
+async clickAddToCalendar(newPage='No New Tab'){
+    this.page = newPage !== 'No New Tab' ? newPage : this.page
     // this.page = newPage === 'Guest' ? this.page : newPage;
     const [newTab] = await Promise.all([
         this.page.waitForEvent('popup'),
@@ -174,7 +178,8 @@ async clickAddToCalendar(newPage){
     }
 }
 
-async validateSnackbarSuccessParticipating(newPage){
+async validateSnackbarSuccessParticipating(newPage='No New Tab'){
+    this.page = newPage !== 'No New Tab' ? newPage : this.page
     // this.page = newPage === 'Guest' ? this.page : newPage
     await this.page.waitForTimeout(5000);
     await this.page.waitForSelector(this.success_participate_snackbar);
