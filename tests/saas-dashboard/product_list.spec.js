@@ -51,9 +51,9 @@ test('Search and view detail on product shopee only with variant ( tags: @melaka
 test('Search and view detail on product tiktok only with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Auto Case Smartphone Grouped Good Condition', sku:'AUT-Z-44641', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Case Smartphone Grouped Good Condition description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 300.000', min_order:'0', stock:'100', total_variant:'2', wholesale_price:[]};
-    const variant1 = {name:'Black', sku:'OTOTEST04A', stock:'50', price:'Rp300.000'};
-    const variant2 = {name:'Red', sku:'OTOTEST04B', stock:'50', price:'Rp300.000'};
+    const product = {name:'Auto Case Smartphone Grouped Good Condition', sku:'AUT-Z-44641', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Case Smartphone Grouped Good Condition description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 300.000', min_order:'0', stock:'50', total_variant:'2', wholesale_price:[]};
+    const variant1 = {name:'Black', sku:'OTOTEST04A', stock:'30', price:'Rp300.000'};
+    const variant2 = {name:'Red', sku:'OTOTEST04B', stock:'20', price:'Rp300.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();

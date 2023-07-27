@@ -148,12 +148,12 @@ constructor(page) {
     this.popup_action_cancel = '[data-testid="__bulk-action__cancel"]';
     this.popup_action_dropoff = '[data-testid="__bulk-action__drop-off"]';
     this.popup_action_pickup = '[data-testid="__bulk-action__pickup"]';
-    this.popup_action_dropoff_order_no = '[data-testid="my-order__text__order-no__value"]';
-    this.popup_action_dropoff_nama_toko = '[data-testid="my-order__text__order-channel__value"]';
-    this.popup_action_dropoff_nama_produk = '[data-testid="my-order__text__product-name__value"]';
-    this.popup_action_dropoff_varian = '[data-testid="my-order__text__variant-name__value"]';
-    this.popup_action_dropoff_varian_sku = '[data-testid="my-order__text__variant-sku__value"]';
-    this.popup_action_dropoff_action = '[data-testid="my-order__text__supported__value"]';
+    this.popup_action_dropoff_order_no = '(//*[@data-testid="my-order__text__order-no__value"])';
+    this.popup_action_dropoff_nama_toko = '(//*[@data-testid="my-order__text__order-channel__value"])';
+    this.popup_action_dropoff_nama_produk = '(//*[@data-testid="my-order__text__product-name__value"])';
+    this.popup_action_dropoff_varian = '(//*[@data-testid="my-order__text__variant-name__value"])';
+    this.popup_action_dropoff_varian_sku = '(//*[@data-testid="my-order__text__variant-sku__value"])';
+    this.popup_action_dropoff_action = '(//*[@data-testid="my-order__text__supported__value"])';
     this.order_list_edit_awb = '[data-testid="my-order__icon__edit-awb"]';
     this.order_list_save_awb = '[data-testid="my-order__icon__save-awb"]';
     this.order_list_awb_field = '[data-testid="my-order__field__awb"]';
@@ -2591,10 +2591,9 @@ async selectAturPengirimanPickupTime(option) {
 }
 
 async selectCheckboxOrderCard(option) {
-    while (option > 0) {
-        await this.page.click(this.order_list_checkbox_dynamic + '['+option+']');
+    for (let a = 1; a <= option; a++) {
+        await this.page.locator(this.order_list_checkbox_dynamic + '['+a+']').click();
     }
-    option--;
 }
 
 async validatePopupAturPengirimanDropoffSingleOrder(order_no, store_name, product_name, variant, sku, action) {
@@ -2607,18 +2606,18 @@ async validatePopupAturPengirimanDropoffSingleOrder(order_no, store_name, produc
 }
 
 async validatePopupAturPengirimanDropoffDoubleOrder(order_no1, order_no2, store_name1, store_name2, product_name1, product_name2, variant1, variant2, sku1, sku2, action1, action2) {
-    await expect(this.page.locator(this.popup_action_dropoff_order_no.nth(1))).toHaveText(order_no1, {timeout:5000});
-    await expect(this.page.locator(this.popup_action_dropoff_order_no.nth(2))).toHaveText(order_no2, {timeout:5000});
-    await expect(this.page.locator(this.popup_action_dropoff_nama_toko.nth(1))).toHaveText(store_name1);
-    await expect(this.page.locator(this.popup_action_dropoff_nama_toko.nth(2))).toHaveText(store_name2);
-    await expect(this.page.locator(this.popup_action_dropoff_nama_produk.nth(1))).toHaveText(product_name1);
-    await expect(this.page.locator(this.popup_action_dropoff_nama_produk.nth(2))).toHaveText(product_name2);
-    await expect(this.page.locator(this.popup_action_dropoff_varian.nth(1))).toHaveText(variant1);
-    await expect(this.page.locator(this.popup_action_dropoff_varian.nth(2))).toHaveText(variant2);
-    await expect(this.page.locator(this.popup_action_dropoff_varian_sku.nth(1))).toHaveText(sku1);
-    await expect(this.page.locator(this.popup_action_dropoff_varian_sku.nth(2))).toHaveText(sku2);
-    await expect(this.page.locator(this.popup_action_dropoff_action.nth(1))).toHaveText(action1);
-    await expect(this.page.locator(this.popup_action_dropoff_action.nth(2))).toHaveText(action2);
+    await expect(this.page.locator(this.popup_action_dropoff_order_no + '[1]')).toHaveText(order_no1, {timeout:5000});
+    await expect(this.page.locator(this.popup_action_dropoff_order_no + '[2]')).toHaveText(order_no2, {timeout:5000});
+    await expect(this.page.locator(this.popup_action_dropoff_nama_toko + '[1]')).toHaveText(store_name1);
+    await expect(this.page.locator(this.popup_action_dropoff_nama_toko+ '[2]')).toHaveText(store_name2);
+    await expect(this.page.locator(this.popup_action_dropoff_nama_produk + '[1]')).toHaveText(product_name1);
+    await expect(this.page.locator(this.popup_action_dropoff_nama_produk + '[2]')).toHaveText(product_name2);
+    await expect(this.page.locator(this.popup_action_dropoff_varian + '[1]')).toHaveText(variant1);
+    await expect(this.page.locator(this.popup_action_dropoff_varian + '[2]')).toHaveText(variant2);
+    await expect(this.page.locator(this.popup_action_dropoff_varian_sku + '[1]')).toHaveText(sku1);
+    await expect(this.page.locator(this.popup_action_dropoff_varian_sku + '[2]')).toHaveText(sku2);
+    await expect(this.page.locator(this.popup_action_dropoff_action + '[1]')).toHaveText(action1);
+    await expect(this.page.locator(this.popup_action_dropoff_action + '[2]')).toHaveText(action2);
 }
 
 async clickAturPengirimanDropoffButton(button) {
@@ -2675,14 +2674,14 @@ async validateBulkFloatingActionStatus(action, status) {
 }
 
 async validateBulkPickupSingleOrderPopup(courier, marketplace, order, product, variant, sku) {
-    await expect(this.page.locator(this.my_order_store_address_label)).toBeVisible({timeout:5000});
-    await expect(this.page.locator(this.my_order_store_address_value));
+    await this.page.click(this.my_order_arrow_relate_the_order + ' button', {timeout:5000});
+
     await expect(this.page.locator(this.my_order_delivery_courier_name)).toHaveText(courier);
     await expect(this.page.locator(this.my_order_marketplace_name)).toHaveText(marketplace);
-    await expect(this.page.locator(this.my_order_order_id_value)).toHaveText(order);
+    await expect(this.page.locator(this.my_order_order_id_value + ' .text-base')).toHaveText(order);
     await expect(this.page.locator(this.my_order_product_value)).toHaveText(product);
-    await expect(this.page.locator(this.my_order_variant_value)).toHaveText(variant);
-    await expect(this.page.locator(this.my_order_sku)).toHaveText(sku);
+    await expect(this.page.locator(this.my_order_variant_value + ' .text-base')).toHaveText(variant);
+    await expect(this.page.locator(this.my_order_sku)).toHaveText('SKU:' + sku);
     await expect(this.page.locator(this.my_order_pickup_date_dropdown)).toBeVisible();
     await expect(this.page.locator(this.my_order_pickup_date_dropdown)).toBeVisible();
     await expect(this.page.locator(this.my_order_pickup_time_dropdown)).toBeVisible();

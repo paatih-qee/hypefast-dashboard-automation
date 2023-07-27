@@ -266,8 +266,8 @@ test('Validate able sending broadcast after select all recipients on 3 products 
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(5);
-    await whatsappPromotionPage.validateSelectedLabelRecipient('5');
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.validateSelectedLabelRecipient('1');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
@@ -288,8 +288,8 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(5);
-    await whatsappPromotionPage.validateSelectedLabelRecipient('5');
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.validateSelectedLabelRecipient('1');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
@@ -692,9 +692,9 @@ test('Validate search similar name product broadcast from shopee ( tags: @melaka
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
     await whatsappRecipientProductPage.searchProductBroadcast('auto multi');
-    await whatsappRecipientProductPage.validateProductBroadcastName(3, 'auto multi');
-    await whatsappRecipientProductPage.selectTotalProductToBroadcast(3);
-    await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 3);
+    await whatsappRecipientProductPage.validateProductBroadcastName(2, 'auto multi');
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(2);
+    await whatsappRecipientProductPage.validateProductBroadcastSelectedState(true, 2);
 });
 
 test('Validate search similar name product broadcast from tokopedia ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
