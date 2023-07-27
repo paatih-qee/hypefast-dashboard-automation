@@ -8,7 +8,8 @@ constructor(page) {
     this.url = process.env[this.env+'_MELAKA_MARKET_URL'];
     // register form
     this.login_button = '#my_button'
-    this.add_to_cart_button = '.product-form__buttons > button'
+    this.notif_dialog = '.notification-subscription-dialog--footer--no'
+    this.add_to_cart_button = 'button.product-form__submit'
     this.checkout_button = '#cart-notification-form > button'
 }
 
@@ -41,10 +42,31 @@ async goToProductUrl(){
 
 async checkoutProductOnMelakaMarket(){
     this.goToProductUrl();
+    await this.clearDialog();
     await this.page.click(this.add_to_cart_button);
-    await this.page.waitForSelector(this.checkout_button);
-    await this.page.click(this.checkout_button);
-    await this.page.waitForTimeout(3000);
+    await this.page.click(this.add_to_cart_button);
+    await this.page.waitForTimeout(1000);
+    try {
+        await this.page.waitForSelector(this.checkout_button);
+        await this.page.click(this.checkout_button);
+        await this.page.waitForTimeout(3000);
+    } catch (error) {
+        await this.page.click(this.add_to_cart_button);
+        await this.page.waitForTimeout(3000);
+        await this.page.waitForSelector(this.checkout_button);
+        await this.page.click(this.checkout_button);
+        await this.page.waitForTimeout(3000);
+    }
+}
+
+async clearDialog(){
+    try {
+        await this.page.waitForSelector(this.notif_dialog);
+        await this.page.click(this.notif_dialog);
+        await this.page.waitForTimeout(1000);
+    } catch (error) {
+        console.log('no notif dialog')
+    }
 }
 
 async openLoginPageFromMelakaMarketCheckout(){

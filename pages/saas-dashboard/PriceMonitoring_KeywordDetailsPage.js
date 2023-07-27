@@ -165,7 +165,8 @@ async clickAlertedProductName(channel, url){
     console.log(this.alerted_product_name + '>> nth='+index)
     await this.page.click(this.alerted_product_name + '>> nth='+index);
     // expected redirection
-    await expect(this.page).toHaveURL(url);
+    const newPage = await this.page.context().waitForEvent('page');
+    await expect(newPage).toHaveURL(url);
 }
 
 async clickKunjungiToko(channel, url){
@@ -173,7 +174,8 @@ async clickKunjungiToko(channel, url){
     let index = channel === 'tokopedia' ? 0 : 1
     await this.page.click(this.visit_channel_alerted_product + '>> nth='+index);
     // expected redirection
-    await expect(this.page).toHaveURL(url);
+    const newPage = await this.page.context().waitForEvent('page');
+    await expect(newPage).toHaveURL(url);
 }
 
 async filterPeriod(start_date, end_date, range){

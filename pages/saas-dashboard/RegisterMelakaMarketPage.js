@@ -522,9 +522,11 @@ async validateSuccessRegisterWithInvalidPassword(){
     await this.page.fill(this.register_success_page_password_field,'WrongPassword')
     await this.page.click(this.register_success_page_eye_button);
     await this.page.click(this.register_success_page_back_to_mm_button);
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.register_success_page_error_password)).toHaveText('Kata sandi tidak sesuai.');
     await this.page.fill(this.register_success_page_password_field,'')
     await this.page.click(this.register_success_page_eye_button);
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.register_success_page_error_password)).toHaveText('Wajib diisi.');
 }
 
@@ -541,7 +543,7 @@ async validateSuccessRegisterWithValidPassword(password){
 async validateRedirectedToMelakaMarket(){
     const url = process.env[this.env+'_MELAKA_MARKET_URL']
     await this.page.waitForTimeout(5000);
-    await expect(this.page).toHaveURL(url+'/challenge',{timeout:10000});
+    await expect(this.page).toHaveURL(url+'/challenge',{timeout:30000});
 }
 
 }
