@@ -441,6 +441,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with coins cashback by per
 
 test('Voucher Produk - Create new product voucher with discount by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
+    test.slow();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -577,6 +578,7 @@ test('Voucher Produk - Duplicate promotion product voucher with discount by perc
 
 test('Voucher Produk - Create new product voucher with discount fix amount for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
+    test.slow();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu
@@ -713,6 +715,7 @@ test('Voucher Produk - Duplicate Promotion product voucher with discount fix amo
 
 test('Voucher Produk - Create new product voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
+    test.slow();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu

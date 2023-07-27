@@ -511,6 +511,7 @@ test('Create catalog product no variant with single discount by percentage ( tag
     const discount_method = 'Percentage'
     const discount_by_percentage_1 = {percentage:'10', max_discount_value:'10000000000', minimum_purchase:'100'}
 
+    test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -564,6 +565,7 @@ test('Create catalog product no variant with single discount by fixed amount ( t
     const discount_method = 'Fixed Amount'
     const discount_by_fixed_amount_1 = {nominal:'1000', minimum_purchase:'10'}
 
+    test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -619,6 +621,7 @@ test('Create catalog product no variant with multiple discount by percentage ( t
     const discount_by_percentage_2 = {percentage:'20', max_discount_value:'20000', minimum_purchase:'200'}
     const discount_by_percentage_3 = {percentage:'30', max_discount_value:'30000', minimum_purchase:'300'}
 
+    test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email

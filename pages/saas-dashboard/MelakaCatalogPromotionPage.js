@@ -12,8 +12,10 @@ constructor(page) {
     this.promotion_melaka_catalog_bank_account_name = '[data-testid="catalog-melaka-promotion__text__bank—account-name"]';
     this.promotion_melaka_catalog_bank_account_number = '[data-testid="catalog-melaka-promotion__text__bank—account-number"]';
     this.promotion_melaka_catalog_phone_number = '[data-testid="catalog-melaka-promotion__text__phone-number"]';
-    this.promotion_melaka_catalog_sales_revenue_label = '[data-testid="catalog-melaka-promotion__text__sales-revenue-label"]';
-    this.promotion_melaka_catalog_sales_revenue_value = '[data-testid="catalog-melaka-promotion__text__sales-revenue-value"]';
+    this.promotion_melaka_catalog_gross_income_label = '[data-testid="catalog-melaka-promotion__text__gross-income-label"]';
+    this.promotion_melaka_catalog_gross_income_value = '[data-testid="catalog-melaka-promotion__text__gross-income-value"]';
+    this.promotion_melaka_catalog_net_income_label = '[data-testid="catalog-melaka-promotion__text__net-income-label"]';
+    this.promotion_melaka_catalog_net_income_value = '[data-testid="catalog-melaka-promotion__text__net-income-value"]';
     this.promotion_melaka_catalog_sku_product_list_counter = '[data-testid="create-catalog-melaka-promotion__text__sku-product-list-counter"]';
     this.promotion_melaka_catalog_sku_product_list_add_sku_product_button = '[data-testid="create-catalog-melaka-promotion__button__sku-product-list-add-sku-product"]';
     this.promotion_melaka_catalog_sku_product_list_delete_sku_product_button = '[data-testid="create-catalog-melaka-promotion__button__sku-product-list-delete-sku-product"]';
@@ -101,7 +103,7 @@ async clickAddCatalogButtonAndDismissTncPopup() {
     await this.validatePopupDisclaimerAndDismissThePopup();
 }
 
-async validateDefaultCatalogPage(bank_name, bank_account_name, bank_account_number, phone, revenue) {
+async validateDefaultCatalogPage(bank_name, bank_account_name, bank_account_number, phone, gross_income, net_income) {
     // Assert title page
     await this.page.waitForSelector(this.promotion_melaka_catalog_header,{timeout:10000});
     await expect(this.page.locator(this.promotion_melaka_catalog_header)).toHaveText('Promosi Katalog Melaka');
@@ -112,7 +114,7 @@ async validateDefaultCatalogPage(bank_name, bank_account_name, bank_account_numb
     // Assert phone number
     await this.validatePhoneNumber(phone);
     // Assert sales revenue
-    await this.validateSalesRevenue(revenue);
+    await this.validateSalesRevenue(gross_income, net_income);
 }
 
 async validateBankAccount(bank_name, bank_account_name, bank_account_number) {
@@ -151,15 +153,19 @@ async validatePhoneNumber(phone_number) {
     }
 }
 
-async validateSalesRevenue(revenue) {
+async validateSalesRevenue(gross_income, net_income) {
     try {
-        await expect(this.page.locator(this.promotion_melaka_catalog_sales_revenue_label)).toHaveText('Pendapatan Penjualan');
-        await expect(this.page.locator(this.promotion_melaka_catalog_sales_revenue_value)).toHaveText(revenue);
+        await expect(this.page.locator(this.promotion_melaka_catalog_gross_income_label)).toHaveText('Pendapatan Kotor Penjualan');
+        await expect(this.page.locator(this.promotion_melaka_catalog_gross_income_value)).toHaveText(gross_income);
+        await expect(this.page.locator(this.promotion_melaka_catalog_net_income_label)).toHaveText('Pendapatan Bersih Penjualan');
+        await expect(this.page.locator(this.promotion_melaka_catalog_net_income_value)).toHaveText(net_income);
     } catch (error) {
         console.log('Need to reload')
         await this.page.reload();
-        await expect(this.page.locator(this.promotion_melaka_catalog_sales_revenue_label)).toHaveText('Pendapatan Penjualan');
-        await expect(this.page.locator(this.promotion_melaka_catalog_sales_revenue_value)).toHaveText(revenue);
+        await expect(this.page.locator(this.promotion_melaka_catalog_gross_income_label)).toHaveText('Pendapatan Kotor Penjualan');
+        await expect(this.page.locator(this.promotion_melaka_catalog_gross_income_value)).toHaveText(gross_income);
+        await expect(this.page.locator(this.promotion_melaka_catalog_net_income_label)).toHaveText('Pendapatan Bersih Penjualan');
+        await expect(this.page.locator(this.promotion_melaka_catalog_net_income_value)).toHaveText(net_income);
     }
 }
 
