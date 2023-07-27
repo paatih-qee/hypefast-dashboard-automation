@@ -1341,7 +1341,7 @@ async validateDefaultFilterOnAlltab() {
     // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();  // this feature still on development
     // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field_text)).toHaveText('Catatan Pembeli');  // this feature still on development
     // Validate created order date field
-    await this.page.click(this.my_order_popup_filter_datepicker);
+    await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_created_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_created_order_field,{timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
@@ -1349,7 +1349,7 @@ async validateDefaultFilterOnAlltab() {
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate sent order date field
-    await this.page.click(this.my_order_popup_filter_datepicker);
+    await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_sent_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_sent_order_field,{timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled();
@@ -1357,7 +1357,7 @@ async validateDefaultFilterOnAlltab() {
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate arrived order date field
-    await this.page.click(this.my_order_popup_filter_datepicker);
+    await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_arrived_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_arrived_order_field,{timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled();
@@ -1365,7 +1365,7 @@ async validateDefaultFilterOnAlltab() {
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate shipping dispute order date field
-    await this.page.click(this.my_order_popup_filter_datepicker);
+    await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_shipping_dispute_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_shipping_dispute_order_field,{timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled();
@@ -2337,7 +2337,6 @@ async validateProductVariantOnOrderDetail(...products) {
         } else {
             await expect(this.page.locator(this.my_order_detail_page_product_variant_name).nth(index_product_variant_order_detail)).toHaveText(await products[x].product_name+' '+await products[x].product_variant);
         }
-        
     }
 }
 
@@ -2377,7 +2376,6 @@ async validatePaidPriceAndTotalIncomeOnOrderDetail(shipping_fee, catalog_data, .
             var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
         else {
-            console.log('masuk tanpa shipping fee dan discount')
             var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
     
@@ -2500,6 +2498,8 @@ async editShippingFeeOnOrderDetail(update_fee) {
     await this.page.fill(this.my_order_detail_page_shipping_fee_field, update_fee)
     // Click save button
     await this.page.locator(this.my_order_detail_page_shipping_fee_save_button).click();
+    // Assert after success save shipping fee button save change to send whatsapp button
+    await expect(this.page.locator(this.my_order_detail_page_edit_shipping_fee_send_whatsapp_button)).toBeEnabled();
 }
 
 async clickSendShippingFeeWhatsapp() {

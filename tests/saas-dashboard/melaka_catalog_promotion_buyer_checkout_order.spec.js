@@ -473,7 +473,7 @@ test('Validate user can input and edit shipping feee and validate on order detai
     // Edit shipping fee value
     await myOrderPage.editShippingFeeOnOrderDetail(new_shipping_fee)
     // Validate order detail after input shipping fee
-    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
+    await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, new_shipping_fee, product_1, product_2, product_3, product_4)
 });
 
 test('Validate user can change order from unpaid to completed ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
