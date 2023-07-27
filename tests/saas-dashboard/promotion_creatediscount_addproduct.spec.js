@@ -44,7 +44,7 @@ test('Discount - Create tokopedia discount and save to draft from add product th
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -70,7 +70,7 @@ test('Discount - Create shopee discount and save to draft from add product then 
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -107,7 +107,7 @@ test('Discount - Create tokped & shopee discount and save to draft from add prod
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -144,7 +144,7 @@ test('Discount - Create tokopedia discount and save to draft from preview page t
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -182,7 +182,7 @@ test('Discount - Create shopee discount and save to draft from preview page then
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -223,7 +223,7 @@ test('Discount - Create tokped & shopee discount and save to draft from preview 
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // delete the promotion from multi promotion
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -258,7 +258,7 @@ test('Discount - Complete create tokopedia discount until add product and then v
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -293,7 +293,7 @@ test('Discount - Complete create shopee discount until add product and then veri
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -330,7 +330,7 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -368,7 +368,7 @@ test('Discount - Complete create tokopedia discount until add product and then c
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -406,7 +406,7 @@ test('Discount - Complete create shopee discount until add product and then chan
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -445,7 +445,7 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -483,7 +483,7 @@ test('Discount - Complete create tokopedia discount until add product and then c
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -521,7 +521,7 @@ test('Discount - Complete create shopee discount until add product and then chan
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -561,7 +561,7 @@ test('Discount - Complete create tokped & shopee discount until add product and 
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -599,7 +599,7 @@ test('Discount - Create tokopedia discount and verify add and remove product ( t
     await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -638,7 +638,7 @@ test('Discount - Create shopee discount and verify add and remove product ( tags
     await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -680,7 +680,7 @@ test('Discount - Create tokped & shopee discount and verify add and remove produ
     await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -769,7 +769,7 @@ test('Discount - Create tokopedia discount and verify bulk setting ( tags: @mela
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -799,7 +799,7 @@ test('Discount - Create shopee discount and verify bulk setting ( tags: @melaka-
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -831,7 +831,7 @@ test('Discount - Create tokped & shopee discount and verify bulk setting ( tags:
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // delete shopee
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -861,7 +861,7 @@ test('Discount - Create tokopedia discount and verify bulk setting negative ( ta
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -891,7 +891,7 @@ test('Discount - Create shopee discount and verify bulk setting negative ( tags:
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -923,7 +923,7 @@ test('Discount - Create tokped & shopee discount and verify bulk setting negativ
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // delete shopee
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -953,7 +953,7 @@ test('Discount - Create tokopedia discount and verify single setting ( tags: @me
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -983,7 +983,7 @@ test('Discount - Create shopee discount and verify single setting ( tags: @melak
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -1015,7 +1015,7 @@ test('Discount - Create tokped & shopee discount and verify single setting ( tag
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // delete shopee
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -1045,7 +1045,7 @@ test('Discount - Create tokopedia discount and verify single setting negative va
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -1075,7 +1075,7 @@ test('Discount - Create shopee discount and verify single setting negative value
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // search selected promotion, click delete
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
@@ -1108,7 +1108,7 @@ test('Discount - Create tokped & shopee discount and verify single setting negat
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
     // Verify the data
-    await promotionPage.verifySinglePromotionData(promotion_data);
+    await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // delete draft multi
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
