@@ -116,7 +116,7 @@ test('Verified account can add new recipient with different label, different nam
     await whatsappRecipientProductPage.validateAddRecipientNotif(true);
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(false);
     let amount_recipient = await whatsappPromotionPage.amountRecipient(await recipient.label);
-    await whatsappPromotionPage.clickCertainLabel(await recipient.label);
+    await whatsappPromotionPage.lihatCertainLabel(await recipient.label);
     await whatsappPromotionPage.validateRecipientListPage(await recipient.label, amount_recipient, await recipient.name, recipient.phone);
     await whatsappPromotionPage.clickDeleteOnDaftarPenerima();
     await whatsappPromotionPage.validateDeleteRecipientPopup();
@@ -142,7 +142,7 @@ test('Verified account can add new recipient with different label, same name and
     await whatsappRecipientProductPage.validateAddRecipientNotif(true);
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(false);
     let amount_recipient = await whatsappPromotionPage.amountRecipient(await recipient.label);
-    await whatsappPromotionPage.clickCertainLabel(await recipient.label);
+    await whatsappPromotionPage.lihatCertainLabel(await recipient.label);
     await whatsappPromotionPage.validateRecipientListPage(await recipient.label, amount_recipient, recipient.name, await recipient.phone);
     await whatsappPromotionPage.clickDeleteOnDaftarPenerima();
     await whatsappPromotionPage.validateDeleteRecipientPopup();
@@ -615,7 +615,7 @@ test.skip('Validate recipients are shared with other Melaka accounts ( tags: @me
     await whatsappRecipientProductPage.validateAddRecipientNotif(true);
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(false);
     await whatsappPromotionPage.validateTabPenerimaNonEmptyState();
-    await whatsappPromotionPage.clickCertainLabel(await recipient_label.label);
+    await whatsappPromotionPage.lihatCertainLabel(await recipient_label.label);
     await whatsappPromotionPage.validateRecipientSharedWithOtherState(true, await recipient_phone.phone);
 });
 
@@ -753,4 +753,47 @@ test('Validate product broadcast name not found ( tags: @melaka-pw @melaka-regre
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
     await whatsappRecipientProductPage.searchProductBroadcast('zenix mahal sekali');
     await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
+});
+
+test.skip('Validate broadcast to valid and invalid recipient ( tags: @melaka-pw @r1 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectCertainLabel('Label Banten 1');
+    await whatsappPromotionPage.selectCertainLabel('Label Failed');
+    await whatsappPromotionPage.validateSelectedLabelRecipient('2');
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    await whatsappRecipientProductPage.validateMarketplaceProduct(10, 'shopee');
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(3);
+    await whatsappRecipientProductPage.validateBroadcastNowState(true);
+    await whatsappRecipientProductPage.clickBroadcastNowButton(true);
+    await whatsappRecipientProductPage.validateSendBroadcastNowPage();
+    await whatsappRecipientProductPage.validateSureSendNowButtonState(true);
+    // These steps below do real sending Whatsapp and reduce Whatsapp Melaka quota
+    await whatsappRecipientProductPage.clickSureSendNowButton(true);
+    await whatsappPromotionPage.validatePromosiWhatsappPage();
+    await whatsappPromotionPage.validateSendBroadcastToRecipient(true);
+    await homePage.clickKeluarMenu();
+    await loginPage.verifySucessLogout();
+    // Validate jumlah pesan terkirim should be 50% (for 1 valid recipient and 1 invalid recipient)
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickPromotionTab();
+    await whatsappHistoryPage.validatePromotionHistoryCollapsed();
+    await whatsappHistoryPage.clickDetailBroadcastHistory();
+    await whatsappHistoryPage.validatePromotionHistoryExpanded();
+    await whatsappHistoryPage.checkJumlahPenerimaNumber('2 nomor');
+    await whatsappHistoryPage.checkJumlahPesanTerkirim('50%');
 });

@@ -49,6 +49,7 @@ constructor(page) {
     this.whatsapp_penerima_belum_ada_penerima_desc = '[data-testid="whatsapp-recipient____description__empty-state"]';
     this.whatsapp_penerima_label_lihat_button = '(//*[@data-testid="whatsapp-recipient____button__recipient-card"])';
     this.whatsapp_daftar_penerima_label_value = '(//*[@data-testid="whatsapp-recipient____recipient-checkbox__text"])';
+    this.whatsapp_penerima_label_selected_dyanmic = '/parent::label/preceding-sibling::*[contains(@data-testid,"recipient-checkbox")]';
     // Promosi tab
     this.whatsapp_promosi_tab = '[data-testid="whatsapp-broadcast__text__tab"]:nth-child(2)';
     // Notification Snackbar
@@ -348,7 +349,7 @@ async clickLihatLabel(index) {
     await this.page.locator(this.whatsapp_penerima_label_lihat_button + '['+index+']', {timeout:5000}).click();
 }
 
-async clickCertainLabel(label) {
+async lihatCertainLabel(label) {
     await this.page.waitForTimeout(5000);
 
     if (this.page.locator(this.whatsapp_tnc_button).isVisible({timeout:5000})) {
@@ -361,6 +362,10 @@ async clickCertainLabel(label) {
     }
 
     await this.page.locator(certain_label, {timeout:5000}).click();
+}
+
+async selectCertainLabel(label) {
+    await this.page.locator('//*[contains(text(), "'+label+'")]' + this.whatsapp_penerima_label_selected_dyanmic, {timeout:5000}).click();
 }
 
 async getNamaLabel(index) {
