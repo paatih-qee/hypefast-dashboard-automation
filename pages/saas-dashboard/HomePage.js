@@ -40,8 +40,8 @@ constructor(page) {
     this.promotion_whatsapp_menu = '[data-testid="home__menu__promotion-whatsapp"]:visible'
     this.promotion_whatsapp_menu_baru = '//*[@data-testid="home__menu__promotion-whatsapp"]/descendant::*[text()="Baru"]'
     this.melaka_catalog_promotion_menu = '[data-testid="home__menu__promotion-catalog"]:visible';
-    this.laporan_menu = '[data-testid="home__menu__report"]:visible';
-    this.report_list_submenu = '[data-testid="home__submenu__report_list"]:visible';
+    this.laporan_menu = '[data-testid="home__menu__reports"]:visible';
+    this.report_list_submenu = '[data-testid="home__submenu__reports_list"]:visible';
     this.download_history_submenu = '[data-testid="home__submenu__download-history"]:visible';
 
     // -- akunku menu -- //
@@ -1478,7 +1478,11 @@ async goToListReportMenu() {
     // Check mobile view
     await this.checkMobileView();
     // Go to List Report Menu
-    await this.page.click(this.laporan_menu);
+    let collapse = this.page.locator('[data-testid="home__menu__reports"] .rotate-0').isVisible();
+    console.log(await collapse)
+    if (await collapse) {
+        await this.page.click(this.laporan_menu);
+    }
     await this.page.click(this.report_list_submenu);
 }
 
@@ -1486,7 +1490,11 @@ async goToDownloadHistoryMenu() {
     // Check mobile view
     await this.checkMobileView();
     // Go to List Report Menu
-    await this.page.click(this.laporan_menu);
+    let collapse = this.page.locator('[data-testid="home__menu__reports"] .rotate-0').isVisible();
+    console.log(await collapse)
+    if (await collapse) {
+        await this.page.click(this.laporan_menu);
+    }
     await this.page.click(this.download_history_submenu);
 }
 

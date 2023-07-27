@@ -14,36 +14,39 @@ class ReportListPage {
         this.report_list_icon_tooltip = '[data-testid="report-list__tooltip__icon"]';
         this.report_list_tooltip_message = '[data-testid="report-list__tooltip__message"]';
         // report categories section
-        this.report_categories_title = '[data-testid="report-list__category-section__title"]';
-        this.download_history_button = '[data-testid="report-list__download-history__button"]';
+        this.report_categories_title = '[data-testid="reports-list__category-section__title"]';
+        this.download_history_button = '[data-testid="reports-list__download-history__button"]';
         // -- category label
-        this.keuangan_category_label = '[data-testid="report-list__keuangan__label"]';
-        this.penjualan_category_label = '[data-testid="report-list__penjualan__label"]';
-        this.persediaan_category_label = '[data-testid="report-list__persediaan__label"]';
+        this.keuangan_category_icon = '[data-testid="reports-list__finance__icon"]';
+        this.penjualan_category_icon = '[data-testid="reports-list__sales__icon"]';
+        this.persediaan_category_icon = '[data-testid="reports-list__stock__icon"]';
+        this.keuangan_category_label = '[data-testid="reports-list__finance__label"]';
+        this.penjualan_category_label = '[data-testid="reports-list__sales__label"]';
+        this.persediaan_category_label = '[data-testid="reports-list__stock__label"]';
         // -- download report pnl
-        this.pnl_report_title = '[data-testid="report-list__report-pnl__title"]';
-        this.download_pnl_report_button = '[data-testid="report-list__report-pnl__button"]';
-        this.pnl_report_subtitle = '[data-testid="report-list__report-pnl__desc""]';
+        this.pnl_report_title = '[data-testid="reports-list__report-income_statement__title"]';
+        this.download_pnl_report_button = '[data-testid="reports-list__report-income_statement__button"]';
+        this.pnl_report_subtitle = '[data-testid="reports-list__report-income_statement__desc"]';
         // -- download report journal
-        this.journal_report_title = '[data-testid="report-list__report-journal__title"]';
-        this.download_journal_report_button = '[data-testid="report-list__report-journal__button"]';
-        this.journal_report_subtitle = '[data-testid="report-list__report-journal__desc""]';
+        this.journal_report_title = '[data-testid="reports-list__report-accounting_journal__title"]';
+        this.download_journal_report_button = '[data-testid="reports-list__report-accounting_journal__button"]';
+        this.journal_report_subtitle = '[data-testid="reports-list__report-accounting_journal__desc"]';
         // -- download report sales
-        this.sales_report_title = '[data-testid="report-list__report-sales__title"]';
-        this.download_sales_report_button = '[data-testid="report-list__report-sales__button"]';
-        this.sales_report_subtitle = '[data-testid="report-list__report-sales__desc""]';
+        this.sales_report_title = '[data-testid="reports-list__report-sales_report__title"]';
+        this.download_sales_report_button = '[data-testid="reports-list__report-sales_report__button"]';
+        this.sales_report_subtitle = '[data-testid="reports-list__report-sales_report__desc"]';
         // -- download report sales per item
-        this.sales_per_item_report_title = '[data-testid="report-list__report-sales-per-item__title"]';
-        this.download_sales_per_item_report_button = '[data-testid="report-list__report-sales-per-item__button"]';
-        this.sales_per_item_report_subtitle = '[data-testid="report-list__report-sales-per-item__desc""]';
+        this.sales_per_item_report_title = '[data-testid="reports-list__report-sales_report_per_item__title"]';
+        this.download_sales_per_item_report_button = '[data-testid="reports-list__report-sales_report_per_item__button"]';
+        this.sales_per_item_report_subtitle = '[data-testid="reports-list__report-sales_report_per_item__desc"]';
         // -- download report stock
-        this.stock_report_title = '[data-testid="report-list__report-stock__title"]';
-        this.download_stock_report_button = '[data-testid="report-list__report-stock__button"]';
-        this.stock_report_subtitle = '[data-testid="report-list__report-stock__desc""]';
+        this.stock_report_title = '[data-testid="reports-list__report-inventory_report__title"]';
+        this.download_stock_report_button = '[data-testid="reports-list__report-inventory_report__button"]';
+        this.stock_report_subtitle = '[data-testid="reports-list__report-inventory_report__desc"]';
         // -- download report stock age
-        this.stock_age_report_title = '[data-testid="report-list__report-stock-age__title"]';
-        this.download_stock_age_report_button = '[data-testid="report-list__report-stock-age__button"]';
-        this.stock_age_report_subtitle = '[data-testid="report-list__report-stock-age__desc""]';
+        this.stock_age_report_title = '[data-testid="reports-list__report-stock_age__title"]';
+        this.download_stock_age_report_button = '[data-testid="reports-list__report-stock_age__button"]';
+        this.stock_age_report_subtitle = '[data-testid="reports-list__report-stock_age__desc"]';
         // Popup
         // -- popup download report
         this.popup_download_report_title= '[data-testid="popup-download-report__title"]';
@@ -115,7 +118,7 @@ class ReportListPage {
         // -- download report stock age
         await expect(this.page.locator(this.stock_age_report_title)).toHaveText('Umur Stok');
         await expect(this.page.locator(this.download_stock_age_report_button)).toBeVisible();
-        await expect(this.page.locator(this.stock_age_report_subtitle)).toHaveText('Laporan umur stok');
+        await expect(this.page.locator(this.stock_age_report_subtitle)).toHaveText('Laporan umur stok.');
     }
 
     async clickLihatRiwayatDownloadButton(){

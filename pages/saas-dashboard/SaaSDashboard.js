@@ -341,7 +341,7 @@ getReportListPage(){
     return this.reportListPage;
 }
 
-getReportDownloadHistroy(){
+getReportDownloadHistoryPage(){
     return this.reportDownloadHistory;
 }
 
