@@ -32,8 +32,8 @@ constructor(page) {
     this.brave_segmentation_content_avg_spending_label = '[data-testid="segmentations__highest_paying_customers__avg-spending__label"]';
     this.brave_segmentation_content_avg_spending_value = '[data-testid="segmentations__highest_paying_customers__avg-spending__value"]';
     // -- no data
-    this.brave_segmentation_content_no_data_title = '[data-testid="segmentations__highest_paying_customers__no-data__tittle"]';
-    this.brave_segmentation_content_no_data_subtitle = '[data-testid="segmentations__highest_paying_customers__no-data__subtitle"]';
+    this.brave_segmentation_content_no_data_title = '[data-testid="segmentations__highest_paying_customers__no-data__title"]';
+    this.brave_segmentation_content_no_data_subtitle = '[data-testid="segmentations__highest_paying_customers__no-data__description"]';
     // -- tips box
     this.brave_segmentation_tips = '[data-testid="segmentations__highest_paying_customers__tips"]';
     this.brave_segmentation_tips_icon = '[data-testid="segmentations__highest_paying_customers__tips__icon"]';
@@ -55,8 +55,8 @@ constructor(page) {
     this.loyal_segmentation_content_avg_spending_label = '[data-testid="segmentations__loyal_customers__avg-spending__label"]';
     this.loyal_segmentation_content_avg_spending_value = '[data-testid="segmentations__loyal_customers__avg-spending__value"]';
     // -- no data
-    this.loyal_segmentation_content_no_data_title = '[data-testid="segmentations__loyal_customers__no-data__tittle"]';
-    this.loyal_segmentation_content_no_data_subtitle = '[data-testid="segmentations__loyal_customers__no-data__subtitle"]';
+    this.loyal_segmentation_content_no_data_title = '[data-testid="segmentations__loyal_customers__no-data__title"]';
+    this.loyal_segmentation_content_no_data_subtitle = '[data-testid="segmentations__loyal_customers__no-data__description"]';
     // -- tips box
     this.loyal_segmentation_tips = '[data-testid="segmentations__loyal_customers__tips"]';
     this.loyal_segmentation_tips_icon = '[data-testid="segmentations__loyal_customers__tips__icon"]';
@@ -78,8 +78,8 @@ constructor(page) {
     this.stale_segmentation_content_avg_spending_label = '[data-testid="segmentations__great_past_customers__avg-spending__label"]';
     this.stale_segmentation_content_avg_spending_value = '[data-testid="segmentations__great_past_customers__avg-spending__value"]';
     // -- no data
-    this.stale_segmentation_content_no_data_title = '[data-testid="segmentations__great_past_customers__no-data__tittle"]';
-    this.stale_segmentation_content_no_data_subtitle = '[data-testid="segmentations__great_past_customers__no-data__subtitle"]';
+    this.stale_segmentation_content_no_data_title = '[data-testid="segmentations__great_past_customers__no-data__title"]';
+    this.stale_segmentation_content_no_data_subtitle = '[data-testid="segmentations__great_past_customers__no-data__description"]';
     // -- tips box
     this.stale_segmentation_tips = '[data-testid="segmentations__great_past_customers__tips"]';
     this.stale_segmentation_tips_icon = '[data-testid="segmentations__great_past_customers__tips__icon"]';
@@ -101,8 +101,8 @@ constructor(page) {
     this.new_segmentation_content_avg_spending_label = '[data-testid="segmentations__new_customers__avg-spending__label"]';
     this.new_segmentation_content_avg_spending_value = '[data-testid="segmentations__new_customers__avg-spending__value"]';
     // -- no data
-    this.new_segmentation_content_no_data_title = '[data-testid="segmentations__new_customers__no-data__tittle"]';
-    this.new_segmentation_content_no_data_subtitle = '[data-testid="segmentations__new_customers__no-data__subtitle"]';
+    this.new_segmentation_content_no_data_title = '[data-testid="segmentations__new_customers__no-data__title"]';
+    this.new_segmentation_content_no_data_subtitle = '[data-testid="segmentations__new_customers__no-data__description"]';
     // -- tips box
     this.new_segmentation_tips = '[data-testid="segmentations__new_customers__tips"]';
     this.new_segmentation_tips_icon = '[data-testid="segmentations__new_customers__tips__icon"]';
@@ -124,8 +124,8 @@ constructor(page) {
     this.routine_segmentation_content_avg_spending_label = '[data-testid="segmentations__routine_customers__avg-spending__label"]';
     this.routine_segmentation_content_avg_spending_value = '[data-testid="segmentations__routine_customers__avg-spending__value"]';
     // -- no data
-    this.routine_segmentation_content_no_data_title = '[data-testid="segmentations__routine_customers__no-data__tittle"]';
-    this.routine_segmentation_content_no_data_subtitle = '[data-testid="segmentations__routine_customers__no-data__subtitle"]';
+    this.routine_segmentation_content_no_data_title = '[data-testid="segmentations__routine_customers__no-data__title"]';
+    this.routine_segmentation_content_no_data_subtitle = '[data-testid="segmentations__routine_customers__no-data__description"]';
     // -- tips box
     this.routine_segmentation_tips = '[data-testid="segmentations__routine_customers__tips"]';
     this.routine_segmentation_tips_icon = '[data-testid="segmentations__routine_customers__tips__icon"]';
@@ -147,8 +147,8 @@ constructor(page) {
     this.best_segmentation_content_avg_spending_label = '[data-testid="segmentations__best_customers__avg-spending__label"]';
     this.best_segmentation_content_avg_spending_value = '[data-testid="segmentations__best_customers__avg-spending__value"]';
     // -- no data
-    this.best_segmentation_content_no_data_title = '[data-testid="segmentations__best_customers__no-data__tittle"]';
-    this.best_segmentation_content_no_data_subtitle = '[data-testid="segmentations__best_customers__no-data__subtitle"]';
+    this.best_segmentation_content_no_data_title = '[data-testid="segmentations__best_customers__no-data__title"]';
+    this.best_segmentation_content_no_data_subtitle = '[data-testid="segmentations__best_customers__no-data__description"]';
     // -- tips box
     this.best_segmentation_tips = '[data-testid="segmentations__best_customers__tips"]';
     this.best_segmentation_tips_icon = '[data-testid="segmentations__best_customers__tips__icon"]';
@@ -170,8 +170,8 @@ constructor(page) {
     this.regular_segmentation_content_avg_spending_label = '[data-testid="segmentations__regular_customers__avg-spending__label"]';
     this.regular_segmentation_content_avg_spending_value = '[data-testid="segmentations__regular_customers__avg-spending__value"]';
     // -- no data
-    this.regular_segmentation_content_no_data_title = '[data-testid="segmentations__regular_customers__no-data__tittle"]';
-    this.regular_segmentation_content_no_data_subtitle = '[data-testid="segmentations__regular_customers__no-data__subtitle"]';
+    this.regular_segmentation_content_no_data_title = '[data-testid="segmentations__regular_customers__no-data__title"]';
+    this.regular_segmentation_content_no_data_subtitle = '[data-testid="segmentations__regular_customers__no-data__description"]';
     // -- tips box
     this.regular_segmentation_tips = '[data-testid="segmentations__regular_customers__tips"]';
     this.regular_segmentation_tips_icon = '[data-testid="segmentations__regular_customers__tips__icon"]';
@@ -200,7 +200,7 @@ async validateNoCustomerSegmentationData(){
     await this.validateNoDataForRoutineCustomerSegmentation();
     await this.validateNoDataForNewCustomerSegmentation();
     await this.validateNoDataForStaleCustomerSegmentation();
-    await this.validateNoDataForRegularSegmentation();
+    await this.validateNoDataForRegularCustomerSegmentation();
 }
 
 async validateBestCustomerSegmentationHeader(){
@@ -512,7 +512,7 @@ async validateRegularCustomerTipsSegmentationData(){
 async validateNoDataForBestCustomerSegmentation(){
     // -- header
     await this.validateBestCustomerSegmentationHeader();
-    await expect(this.page.locator(this.best_segmentation_percentage_value)).toHaveText('0');
+    await expect(this.page.locator(this.best_segmentation_percentage_value)).toHaveText('0%');
     // -- content
     await this.page.waitForSelector(this.best_segmentation_content_no_data_title);
     // -- no data
@@ -524,7 +524,7 @@ async validateNoDataForBestCustomerSegmentation(){
 async validateNoDataForBestCustomerSegmentation(){
     // -- header
     await this.validateBestCustomerSegmentationHeader();
-    await expect(this.page.locator(this.best_segmentation_percentage_value)).toHaveText('0');
+    await expect(this.page.locator(this.best_segmentation_percentage_value)).toHaveText('0%');
     // -- content
     await this.page.waitForSelector(this.best_segmentation_content_no_data_title);
     // -- no data
@@ -536,7 +536,7 @@ async validateNoDataForBestCustomerSegmentation(){
 async validateNoDataForLoyalCustomerSegmentation(){
     // -- header
     await this.validateLoyalCustomerSegmentationHeader();
-    await expect(this.page.locator(this.loyal_segmentation_percentage_value)).toHaveText('0');
+    await expect(this.page.locator(this.loyal_segmentation_percentage_value)).toHaveText('0%');
     // -- content
     await this.page.waitForSelector(this.loyal_segmentation_content_no_data_title);
     // -- no data
@@ -548,7 +548,7 @@ async validateNoDataForLoyalCustomerSegmentation(){
 async validateNoDataForBraveCustomerSegmentation(){
     // -- header
     await this.validateBraveCustomerSegmentationHeader();
-    await expect(this.page.locator(this.brave_segmentation_percentage_value)).toHaveText('0');
+    await expect(this.page.locator(this.brave_segmentation_percentage_value)).toHaveText('0%');
     // -- content
     await this.page.waitForSelector(this.brave_segmentation_content_no_data_title);
     // -- no data
@@ -560,7 +560,7 @@ async validateNoDataForBraveCustomerSegmentation(){
 async validateNoDataForRoutineCustomerSegmentation(){
     // -- header
     await this.validateRoutineCustomerSegmentationHeader();
-    await expect(this.page.locator(this.routine_segmentation_percentage_value)).toHaveText('0');
+    await expect(this.page.locator(this.routine_segmentation_percentage_value)).toHaveText('0%');
     // -- content
     await this.page.waitForSelector(this.routine_segmentation_content_no_data_title);
     // -- no data
@@ -572,7 +572,7 @@ async validateNoDataForRoutineCustomerSegmentation(){
 async validateNoDataForNewCustomerSegmentation(){
     // -- header
     await this.validateNewCustomerSegmentationHeader();
-    await expect(this.page.locator(this.new_segmentation_percentage_value)).toHaveText('0');
+    await expect(this.page.locator(this.new_segmentation_percentage_value)).toHaveText('0%');
     // -- content
     await this.page.waitForSelector(this.new_segmentation_content_no_data_title);
     // -- no data
@@ -580,11 +580,11 @@ async validateNoDataForNewCustomerSegmentation(){
     await expect(this.page.locator(this.new_segmentation_content_no_data_subtitle )).toHaveText('Belum ada pelangganmu yang masuk kategori ini.');
 }
 
-// NO DATA pelanggan baru
+// NO DATA lama tak bertransaksi
 async validateNoDataForStaleCustomerSegmentation(){
     // -- header
     await this.validateStaleCustomerSegmentationHeader();
-    await expect(this.page.locator(this.stale_segmentation_percentage_value)).toHaveText('0');
+    await expect(this.page.locator(this.stale_segmentation_percentage_value)).toHaveText('0%');
     // -- content
     await this.page.waitForSelector(this.stale_segmentation_content_no_data_title);
     // -- no data
@@ -596,7 +596,7 @@ async validateNoDataForStaleCustomerSegmentation(){
 async validateNoDataForRegularCustomerSegmentation(){
     // -- header
     await this.validateRegularCustomerSegmentationHeader();
-    await expect(this.page.locator(this.regular_segmentation_percentage_value)).toHaveText('0');
+    await expect(this.page.locator(this.regular_segmentation_percentage_value)).toHaveText('0%');
     // -- content
     await this.page.waitForSelector(this.regular_segmentation_content_no_data_title);
     // -- no data

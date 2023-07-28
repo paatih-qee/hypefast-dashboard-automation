@@ -258,9 +258,24 @@ async uploadFile(path){
 
 async validateUploadWithInvalidValue(path,filename){
     let title = 'Ada kesalahan impor dokumen';
-    let content = 'Kesalahan pada baris ke 2 kolom Kategori. Silakan periksa kembali dokumen Kamu.';
+    let content = 'Kesalahan pada baris ke 1 kolom Kategori. Silakan periksa kembali dokumen Kamu.';
     await this.uploadFile(path);
+
     await expect(this.page.locator(this.filename_text)).toHaveText(filename);
+    await this.clickSimpan();
+    // --- warning notification bar
+    await this.page.waitForSelector(this.import_keywords_warning__notification_bar);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_title)).toHaveText(title);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_content)).toHaveText(content);
+}
+
+async validateUploadWithInvalidFormat(path,filename){
+    let title = 'Ups, format isi dokumen salah!';
+    let content = 'Dapatkan template dengan mengikuti langkah - langkah dalam mendownload laporan. Jika masalah masih berlanjut, mohon hubungi admin untuk mendapatkan bantuan.';
+    await this.uploadFile(path);
+
+    await expect(this.page.locator(this.filename_text)).toHaveText(filename);
+    await this.clickSimpan();
     // --- warning notification bar
     await this.page.waitForSelector(this.import_keywords_warning__notification_bar);
     await expect(this.page.locator(this.import_keywords_warning__notification_bar_title)).toHaveText(title);
@@ -279,10 +294,9 @@ async validateUploadWithInvalidFileExtention(path){
     await expect(this.page.locator(this.import_keywords_warning__notification_bar_content)).toHaveText(content);
 }
 
-async validateUploadWithInvalidFileSize(path){
-    let filename = 'CSV more than 5MB - Sheet1.csv';
+async validateUploadWithInvalidFileSize(path,filename){
     let title = 'Ukuran file terlalu besar!';
-    let content = 'File yang diupload melebihi 5MB, gunakan file berukuran maksimal 5MB.';
+    let content = 'File yang diupload melebihi 5mb, gunakan file berukuran maksimal 5MB.';
     await this.uploadFile(path);
     await expect(this.page.locator(this.filename_text)).toHaveText(filename);
     // --- warning notification bar
