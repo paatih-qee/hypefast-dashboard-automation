@@ -310,6 +310,17 @@ steps:
             TRANSITION: "$JIRA_TRANSITION_NAME"
             #DEBUG: false
   # SAAS / Melaka Dashboard - Nightly - Desktop
+  - step: &saas-nightly-api-inventory-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Single Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @api-inventory-nightly --workers=1 --retries=1 --project=api --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &saas-nightly-desktop-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -664,6 +675,29 @@ steps:
         - playwright-report/**
         - test-results/**
   # SAAS / Melaka Dashboard - Smoke Test
+  - step: &e2e-test-saas-dashboard-smoke-test-api-inventory
+      name: 'Melaka Inventory - Smoke Test - E2E Test API Melaka Inventory'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @api-inventory-smoke --retries=1 --workers=1 --project=api --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker
       name: 'Single Worker Mix Feature - Smoke Test - E2E Test Melaka Dashboard'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -1250,6 +1284,17 @@ steps:
         - playwright-report/**
         - test-results/**
 # SAAS / Melaka Dashboard - Features
+  - step: &e2e-test-saas-api-inventory
+      name: 'E2E Test API Inventory'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @api-inventory --workers=1 --project=api --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &e2e-test-saas-dashboard-register
       name: 'E2E Test Melaka Dashboard - Register'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
@@ -1539,6 +1584,7 @@ pipelines:
     melaka-nightly-test-automation-test-non-promotion:
       - step: *install-dependencies
       - parallel:
+        - step: *saas-nightly-api-inventory-single-worker
         - step: *e2e-test-saas-landing-page-desktop
         - step: *saas-nightly-desktop-single-worker
         - step: *saas-nightly-desktop-events-single-worker
@@ -1585,6 +1631,7 @@ pipelines:
     melaka-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
+        - step: *e2e-test-saas-dashboard-smoke-test-api-inventory
         - step: *e2e-test-saas-landing-page-desktop
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel

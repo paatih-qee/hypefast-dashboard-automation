@@ -1205,7 +1205,7 @@ test('Validate order history from paid until retur ( tags: @melaka-my-order @smo
     await myOrderPage.validateSpecificOrderHistory('Order Telah Diretur');
 });
 
-test('Validate reseller order list check box and lihat di seller center ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-2 @melaka-regression-serial )', async ({page})=>
+test('Validate order history from paid until retur ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-2 @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
     const reseller_order_id = '4968180351160';
