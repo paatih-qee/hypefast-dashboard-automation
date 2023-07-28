@@ -1,0 +1,19 @@
+Feature : validate user is close the page by force when tiktok label popup is shown
+
+    Status : #Manual
+    // SAAS-6783
+
+    Precondition :
+    GIVEN user complete shopee connection from seller center
+    /Users/hypefast/Documents/Automation/hypefast-dashboard-automation/testcase/melaka/multi-connection-mp/add-connection/shopee/user complete shopee connection from seller center.txt
+
+    Scenario :
+    WHEN It user is closed the page by force
+    THEN Tiktok shop connection will be added to connection list using default label
+    WHEN user access to melaka marketplace connection page
+    AND User validate selected tiktok shop conenction
+    THEN User should be able to validate shop name
+    AND User should validate label using default label
+    AND Shopee shope conenction is "Terkoneksi"
+
+[Manual]

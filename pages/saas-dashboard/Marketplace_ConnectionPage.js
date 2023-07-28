@@ -105,6 +105,24 @@ constructor(page) {
     this.melaka_market_remove_connection_popup_desc = '[data-testid="melaka-market-remove-connection-popup__text__description"]';
     this.melaka_market_remove_connection_popup_ask_admin = '[data-testid="melaka-market-remove-connection-popup__button__primary"]';
     this.melaka_market_remove_connection_popup_cancel= '[data-testid="melaka-market-remove-connection-popup__button__secondary"]';
+
+    // placeholder for new automation schema
+    // revamp multi connection marketplace
+    // tokopedia connection section
+    this.tokopedia_main_shop = '[data-testid="marketplace-connection__text__tokopedia-main-shop"]';
+    this.tokopedia_second_shop = '[data-testid="marketplace-connection__text__tokopedia-second-shop"]';
+    this.tokopedia_third_shop = '[data-testid="marketplace-connection__text__tokopedia-third-shop"]';
+    // shopee connection marketplace
+    this.shopee_main_shop = '[data-testid="marketplace-connection__text__shopee-main-shop"]';
+    this.shopee_second_shop = '[data-testid="marketplace-connection__text__shopee-second-shop"]';
+    this.shopee_third_shop = '[data-testid="marketplace-connection__text__shopee-third-shop"]';
+    /**
+     * add test id from previous code (that still used)
+     * to make easier to cleanup
+     * 
+     * create new test cases and using new label for story that impacted by new changes
+     * 
+     */
 }
 
 async verifyMarketplaceConnectionPage(){

@@ -1,0 +1,303 @@
+###SAAS-6777 - Melaka do the first time sync in the background after successful connection###
+[]User success connect to 1st tokopedia account
+    - user validate order from last 7 days
+    - validate it will get product data that include in order within last 7 days
+[]User success connect to 2nd tokopedia account
+    - user validate order from last 7 days
+    - validate it will get product data that include in order within last 7 days
+    - validate it product mapping if there are same product name
+- already connect to other MP
+    []User success connect to 1st tokopedia account 
+        - user validate order from last 7 days
+        - validate it will get product data that include in order within last 7 days 
+        - if there area product with same name with melaka product it should be grouped
+    []User success connect to 2nd tokopedia account
+        - user validate order from last 7 days
+        - validate it will get product data that include in order within last 7 days
+        - validate product mapping if there are same product name, if previous product already grouped with product from tokopedia, this product will create a new melaka product [x]
+[]User success connect to 1st shopee
+    - user validate order from last 7 days
+    - validate it will get product data that include in order within last 7 days
+[]User success connect to 2nd shopee account
+    - user validate order from last 7 days
+    - validate it will get product data that include in order within last 7 days
+    - validate it product mapping if there are same product name
+- already connect to other MP
+    []User success connect to 1st shopee account 
+        - user validate order from last 7 days
+        - validate it will get product data that include in order within last 7 days 
+        - if there area product with same name with melaka product it should be grouped
+    []User success connect to 2nd shopee account
+        - user validate order from last 7 days
+        - validate it will get product data that include in order within last 7 days
+        - validate product mapping if there are same product name, if previous product already grouped with product from shopee, this product will create a new melaka product [x]
+
+- tetep valdiasi sync (manual) di beberapa page yang butuh sync walaupun uda ga ada auto first sync after konek MP
+
+
+###SAAS-6779###Verified user see a list of connected marketplaces###
+no connection
+[]unverified user access marketplace connection page
+[]validate total connected marketplace is 0 and place holder no connection
+[]Validate list tokopedia (0/5)
+[]Validate list shopee (0/5)
+[]validate list tiktok (0/5)
+
+[] verified user have connection, user change email to make the account unverified. Validate unverified user access melaka!
+        []unverified user validate existing connection
+        []unverified user access to verified the account, validate existing connection
+
+User have main shop connection for each shopee and tokopedia
+    - User change email, akun change to unverified
+    - after verified , user add new shop for tokopedia and shopee
+    [] validate main shop is still using first connected shop (from previous verified email)
+
+- have 1 marketplace connection
+    []validate page when user have connection to only 1 tokopedia 
+        - connected tokopedia will be main shop for tokopedia
+    []validate page when user have connection to only 1 shopee
+        - connected shopee will be main shop for shopee
+    []validate page when user have connection to only 1 tiktok
+        - connected tiktok will be main shop for shopee
+
+- connected at the same time
+    - user connect 5 tokopedia account at the same time
+        [] tokopedia account that approved first by admin will be the main shop for tokopedia
+            [] validate tokopedia main account can used on promotion
+            [] Chat based cc ; @adi 
+        [] validate other tokopedia shop is order by approved date
+        -if user disconnect main shop for tokopedia
+            [] validate 2nd shop in order will be changed to main shop for tokopedia
+                [] validate promotion should used product from tokopedia 2nd shop
+                [] chat based product 
+            [] if user re connect 1st shop to melaka, the order of shop should be (2, 3, 4, 5, 1)
+
+        [?] Validate add tokopedia (not power merchant) as main shop for tokopedia 
+        [?] validate secondary tokopedia shop is not power merchant, is the shop will be the main shop?
+        [?] validate tokopedia main shop no longer have power merchant status
+
+        - akun tokopedia is waiting for connect on aku melaka A
+            [?] validate user add same tokopedia akun on akun melaka B 
+    
+- connected at the same time
+    - user connect 5 shopee account at the same time
+        [?] if user connect to 
+        [] shopee account that connected first will be the main shop for shopee
+            [] validate shopee main account can used on promotion
+        [] validate other shopee shop is order by connected date (order by time user success add the connection)
+        -if user disconnect main shop for shopee
+            [] validate 2nd shop in order will be changed to main shop for shopee
+                [] validate promotion should used product from shopee 2nd shop
+                [] chat based
+            [] if user re connect shopee 1st shop to melaka, the order of shop should be (2, 3, 4, 5, 1)
+        -if shopee main shop connection is expired
+            [] validate shopee main shop have status expired
+                - user still can see shopee product, but action regarding shopee markatplace will be failed
+                -[?] chat based is it failed?
+            [] if user reconnect the expired shop, main shop for shopee will not be changed
+            [] if user delete expired connection, main shop for shopee will be automatically changed to 2nd order shopee shop
+        
+        [?] validate connect to banned shopee account
+    
+
+-connected at the same time
+    - user connect 5 tiktok account at the same time
+        [] shopee account that connected first will be the main shop for tiktok
+        [] validate other tiktok shop is order by connected date (order by time user success add the connection)
+        -if user disconnect main shop for shopee
+            [] validate 2nd shop in order will be changed to main shop for tiktok
+            [] if user re connect tiktok 1st shop to melaka, the order of shop should be (2, 3, 4, 5, 1)
+        -if tiktok main shop connection is expired
+            [] validate tiktok main shop have status expired
+                - user still can see shopee product, but action regarding shopee markatplace will be failed
+            [] if user reconnect the expired shop, main shop for tiktok will not be changed
+            [] if user delete expired connection, main shop for tiktok will be automatically changed to 2nd order shopee shop   
+        
+        [?] validate connect to banned tiktok account
+
+    - browser is logged in as tiktok A 
+        - user connect to tiktok B using same browser 
+        [?] is it open new login?
+
+    - expired tiktok by time
+        [?] is the flow same with shopee? 
+    - expired tiktok by admin action
+        [?] is the flow same with shopee?
+
+-max connection
+    [] validate have 5 tokopedia shop connected
+        -validate tokopedia selection disabled
+        -validate contact cs
+    [] validate have 5 shopee shop connected
+        -validate shopee selection disabled
+        -validate contact cs
+    [] validate have 5 tiktok shop connected
+        -validate tiktok selection disabled
+        -validate contact cs
+
+- validate connection table
+    - tokopedia 
+        [] validate main shop tag for tokopedia
+        [] validate tokopedia shop name
+        [] validate tokopedia url slug toko
+        [] validate shop connection order based first connected (approved by admin)
+        [] user validate status "menunggu koneksi" for tokopedia
+        [] user validate status "terkoneksi" for tokopedia
+        [] user validate status "menunggu dihapus" for tokopedia
+        [] user validate status "disconnect" for tokopedia , shop connection should be removed from the list
+    - shopee
+        [] validate main shop tag for shopee
+        [] validate shopee shop name
+        [] validate shopee url slug toko
+        [] validate shop connection order based first connected (user add connection success)
+        [] user validate status "terkoneksi" for shopee
+        [] user validate status "disconnect" for shopee , shop connection should be removed from the list
+        [] user validate status "expired" for shopee
+    - tiktok
+        [] validate main shop tag for tiktok
+        [] validate tiktok shop name
+        [] validate tiktok url slug toko
+        [] validate shop connection order based first connected (user add connection success)
+        [] user validate status "terkoneksi" for tiktok
+        [] user validate status "disconnect" for tiktok , shop connection should be removed from the list
+        [] user validate status "expired" for tiktok
+
+- checking connected
+ [](0/5) - (5-5)
+
+ - user 
+
+###SAAS - 6784 ### Verified user delete on particular store connections ###
+[] validate unverified user cannot remove marketplace connection
+-validate form
+    [] validate remove connection popup 
+    [] validate remove connection form for tokopedia
+    [] validate remove connection form for shopee
+
+- max connection
+    User remove tokopedia shop
+        [?] if status is "menunggu dihapus" total number connected is (5/5), validate tokopedia selection is disabled
+            [?] validate tokopedia main shop is not change if status is "menunggu dihapus"
+            [?] status "menunggu dihapus, user get synced promotion from tokopedia, 
+                [?] validate user can only see the promotion
+                [?] validate if the deleteion status approved by admin, tokopedia connection should be removed and promotion also should be removed
+        [] if admin already remove tokopedia connection and connection already removed , valdiate total number connected is (4/5)
+        [] user remove tokopedia main shop connection, validate 2nd tokopedia shop will be changed as tokopedia main shop
+        [] validate user cant remove main tokopedia shop if have active promotion
+        [] validate user should be able to remove other tokopedia shop connection(except main shop) when have active promotion 
+        [] validate user cant remove when have active order sync
+        [] validate user cant remove when have active product sync
+
+    User remove shopee shop connection
+        [] user remove shopee main shop connection, validate 2nd shopee shop will be changed as shopee main shop
+        [] user success remove shopee connection, validate total number connected is (4/5)
+        [] user remove shopee connection, validate shopee list connection is order by connected time (user success connect shopee)
+        [] user remove shopee failed, validate connection is not deleted and shopee shop order is not changed
+        [] validate user cant remove main shopee shop if have active promotion
+        [] validate user should be able to remove other shopee shop connection(except main shop) when have active promotion 
+        [] validate user cant remove when have active order sync
+            [?] not main shop - user should be able to delete not main shop
+        [] validate user cant remove when have active product sync
+            [?] not main shop - user should not be able to do remove shop
+        [] User validate remove shopee expired connection
+
+    User remove tiktok shop connection
+        [] user remove tiktok main shop connection, validate 2nd tiktok shop will be changed as tiktok main shop
+        [] user success remove shopee connection, validate total number connected is (4/5)
+        [] user remove shopee connection, validate tiktok list connection is order by connected time (user success connect tiktok)
+        [] user remove shopee failed, validate connection is not deleted and shopee shop order is not changed
+        [] validate user cant remove main shopee shop if have active promotion
+        [] validate user should be able to remove other shopee shop connection(except main shop) when have active promotion 
+        [] validate user cant remove when have active order sync
+            [?] not main shop
+        [] validate user cant remove when have active product sync
+            [?] not main shop
+        [] User validate remove shopee expired connection
+
+- user have 3 tokopedia account connected
+    - user delete first and second shop 
+    - first shop is deleted, second shop is waiting to delete , and 2nd shop have promotion
+    - [?] user triggered promotion sync
+    - [?] validate tokopedia deletion for 2nd shop
+
+- user have 3 shopee account 
+    - 1st is removed 2nd is expired
+    - 2nd shop have promotuin synced
+    - [?] validate sync process
+    - [?] validate shopee connection for 2nd
+
+
+###SAAS-6780###Verified user click add a new marketplace connection###
+[tc] validate button add connection disabled when user already connect to 15 shope (5 for each MP)
+[tc] validate button add new marketplace connection is enable if have available quota for connection marketplace
+[tc] user click add new marketplace connection, validate add connection popup
+[tc] validate user close popup add new marketplace connection popup
+[tc] validate user click kembali on popup add new marketplace connection popup
+[tc] validate user click dropdown marketplace selection
+[tc] user click contact cs on popup connection
+[tc] user click contact cs on popup connection, when user have installed whatsapp
+
+
+[] validate marketplace selection for available marketplace
+[] validate marketplace selection for unavailable marketplace
+
+-Tokopedia
+    [] validate add tokopedia that already used on other melaka
+    [] validate add tokopedia with no power merchant status
+-Shopee
+    [] validate add shopee that already used on other melaka
+
+###SAAS-6781###Verified user select the marketplaces on Add new connection Form###
+[tc] validate marketplace selection for available marketplace
+- validate marketplace selection for unavailable marketplace
+    [tc] no quota for tokopedia
+        [tc]user click label whatsapp on tokopedia disable connection selection
+    [tc] no quota for shopee
+        [tc]user click label whatsapp on shopee disable connection selection
+    [tc] no quota for tiktok
+        [tc]user click label whatsapp on tiktok disable connection selection
+[tc] validate add connection form, user select tokopedia
+[tc] validate add connection form, user select shopee
+[tc] validate add connection form, user select tiktok
+[tc] validate user select marketplace and click kembali
+[tc] validate user select marketplace and click close
+
+###SAAS-6781###Verified user select the marketplaces on Add new connection Form###
+[] Validate user success add new connection
+Tokopedia
+
+###SAAS-6783###Verified user set labels to specify the identity of each store###
+- validate input labels for tokopedia
+    [tc] validate it show labels after user select tokopedia as marketplace
+        - validate labels is empty
+        - validate buton save is empty
+    [tc] validate input labels
+        - validate input is max 50 characters
+        - if label is empty, button save is disabled
+        - if labels not empty it will enable button save
+    [tc] user input labels for tokopedia and then close the popup, validate add connection popup
+    [tc] user input valid url for tokopedia and save, validate tokopedia connection
+    [tc] verified user wait until tokopedia connection is approved by admin
+    [tc] verified user wait until tokopedia connection is rejected by admin
+    [tc] verified user wait until tokopedia connection is not respond by admin until 4 days
+
+- validate labels for shopee
+    [tc] user complete shopee connection from seller center
+    [tc] user validate tambah label toko popup for shopee
+    [tc] user validate input label for shopee
+    [tc] validate user is close the page by force when shopee label popup is shown
+    [tc] user validate input valid label for shopee and click simpan & tutup
+    [tc] user validate input valid label for shopee and click simpan & tambah koneksi
+
+- validate labels for tiktok
+    [tc] user complete tiktok connection from seller center
+    [tc] user validate tambah label toko popup for tiktok
+    [tc] user validate input label for tiktok
+    [tc] validate user is close the page by force when tiktok label popup is shown
+    [tc] user validate input valid label for tiktok and click simpan & tutup
+    [tc] user validate input valid label for tiktok and click simpan & tambah koneksi
+
+
+
+
+    

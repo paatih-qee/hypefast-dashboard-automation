@@ -1,0 +1,19 @@
+Feature : user validate input valid label for shopee and click simpan & tutup
+
+    Status : #Manual
+    // SAAS-6783
+
+    Precondition :
+    GIVEN user complete shopee connection from seller center
+    /Users/hypefast/Documents/Automation/hypefast-dashboard-automation/testcase/melaka/multi-connection-mp/add-connection/shopee/user complete shopee connection from seller center.txt
+
+    Scenario :
+    WHEN user input valid label for shopee shop
+    AND user click "simpan & tutup" button
+    THEN It should close "Tambahkan label toko" popup
+    AND It should show selected shopee shop is added to the shopee connection list
+    AND User should validate shopee shop url
+    AND User should validate the label
+    AND User should validate status is "Terkoneksi"
+
+[Manual]

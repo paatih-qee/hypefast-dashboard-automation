@@ -1,0 +1,19 @@
+Feature : user validate input valid label for tiktok and click simpan & tutup
+
+    Status : #Manual
+    // SAAS-6783
+
+    Precondition :
+    GIVEN user complete tiktok connection from seller center
+    /Users/hypefast/Documents/Automation/hypefast-dashboard-automation/testcase/melaka/multi-connection-mp/add-connection/tiktok/user complete tiktok connection from seller center.txt
+
+    Scenario :
+    WHEN user input valid label for tiktok shop
+    AND user click "simpan & tutup" button
+    THEN It should close "Tambahkan label toko" popup
+    AND It should show selected tiktok shop is added to the shopee connection list
+    AND User should validate shopee shop url
+    AND User should validate the label
+    AND User should validate status is "Terkoneksi"
+
+[Manual]

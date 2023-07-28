@@ -1,0 +1,15 @@
+Feature : user validate click tutorial add tokopedia connection
+
+Status : #ToAutomate
+
+    // SAAS-6781
+    Precondition :
+    GIVEN user validate add connection form, user select tokopedia
+    /Users/hypefast/Documents/Automation/hypefast-dashboard-automation/testcase/melaka/multi-connection-mp/add-connection/validate add connection form, user select tokopedia.txt
+
+    Scenario :
+    WHEN User click to expand "instruksi koneksi tokopedia"
+    THEN It will expand field "Instruksi koneksi tokopedia"
+    AND It will show information about how to connect tokopedia
+    
+[toAutomate]

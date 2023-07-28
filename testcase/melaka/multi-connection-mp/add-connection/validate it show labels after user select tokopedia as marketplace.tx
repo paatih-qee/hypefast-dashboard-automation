@@ -1,0 +1,19 @@
+Feature : validate it show labels after user select tokopedia as marketplace
+
+Status : #ToAutomate
+
+    // SAAS-6783
+    Precondition :
+    GIVEN user validate add connection form, user select tokopedia
+    /Users/hypefast/Documents/Automation/hypefast-dashboard-automation/testcase/melaka/multi-connection-mp/add-connection/validate add connection form, user select tokopedia.txt
+
+    Scenario :
+    WHEN It show pop up add connection
+    AND It should have title text "Koneksikan Toko Online"
+    AND User click dropdown "Toko Online"
+    AND It should show list of marketplace (Shopee, Tokopedia,Tiktok Shop)
+    AND User select tokopedia on dropdown list
+    THEN It will expand the popup add connection field
+    AND It will show "label" field
+    
+[toAutomate]

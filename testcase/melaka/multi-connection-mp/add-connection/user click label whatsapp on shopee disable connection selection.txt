@@ -1,0 +1,15 @@
+Feature : user click label whatsapp on shopee disable connection selection
+
+    // SAAS-6781
+    Precondition :
+    GIVEN validate marketplace selection for unavailable marketplace - no quota for shopee
+    testcase/melaka/multi-connection-mp/add-connection/validate marketplace selection for unavailable marketplace - no quota for shopee.txt
+
+    Scenario :
+    WHEN It show pop marketplace selection
+    AND User click text textlink "+687777760336"
+    THEN It should open new tab on browser and redirect open whatsapp
+    AND It should have template to send whatsapp message to "687777760336"
+    AND It should have prefilled message "Halo Melaka, aku di halaman koneksi marketplace. Tolong bantu gimana cara koneksiin toko online aku dong!"
+    
+[toAutomate]

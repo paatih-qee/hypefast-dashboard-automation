@@ -1,0 +1,15 @@
+Feature : validate button add connection disabled when user already connect to 15 shope (5 for each MP)
+
+    // SAAS-6780
+    Precondition :
+    GIVEN Access marketplace connection from sidebar
+    testcase/melaka/marketplace-connection/access marketplace connection/Access marketplace connection from sidebar.txt
+
+    Scenario :
+    WHEN User already connect to 15 shop
+    THEN User should be able to validate button "Tambahkan toko pnline should be disabled"
+    AND Tokopedia connection should have 5 out of 5 shop connected
+    AND Shopee connection should have 5 out of 5 shop connected
+    AND Tiktok connection should have 5 out of 5 shop connected
+    
+[toAutomate]

@@ -1,0 +1,16 @@
+Feature : validate add connection form, user select tokopedia
+
+    // SAAS-6781
+    Precondition :
+    GIVEN user click dropdown marketplace selection
+    testcase/melaka/multi-connection-mp/add-connection/validate user click dropdown marketplace selection.txt
+
+    Scenario :
+    WHEN It show list of marketplace (Shopee, Tokopedia,Tiktok Shop)
+    AND User select tokopedia on dropdown list
+    THEN It will expand the popup add connection field
+    AND it will show "Instruksi koneksi tokopedia"
+    AND It will show tokopedia url field
+    AND It will show "label" field
+    
+[toAutomate]

@@ -1,0 +1,20 @@
+Feature : user complete tiktok connection from seller center
+
+    Status : #Manual
+    // SAAS-6781
+
+    Precondition :
+    GIVEN user validate add connection form, user select tiktok
+    testcase/melaka/multi-connection-mp/add-connection/validate add connection form, user select tiktok.txt
+
+    Scenario :
+    WHEN It user click "Lanjutkan Proses Koneksi"
+    THEN It will redirect to tiktok seller center
+    AND It will require user to login as tiktok shop seller
+    WHEN User success login using selected tiktok shop seller account
+    AND User click button Koneksikan tiktok from tiktok seller page
+    THEN It will redirect to melaka marketplace connection page
+    AND It will show snackbar "Tiktok berhasil terkoneksi"
+    AND It will show popup Tambah label toko
+
+[Manual]

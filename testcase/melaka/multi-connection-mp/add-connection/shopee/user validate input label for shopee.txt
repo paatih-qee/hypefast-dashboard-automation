@@ -1,0 +1,19 @@
+Feature : user validate input label for shopee
+
+    Status : #Manual
+    // SAAS-6783
+
+    Precondition :
+    GIVEN user complete shopee connection from seller center
+    /Users/hypefast/Documents/Automation/hypefast-dashboard-automation/testcase/melaka/multi-connection-mp/add-connection/shopee/user complete shopee connection from seller center.txt
+
+    Scenario :
+    WHEN label field is empty
+    THEN button "simpan & tutup" is disabled
+    AND button "simpan & tambah baru" is disabled
+    WHEN User input more than 50 characters on labels field
+    THEN Only 50 characters will be added to the list
+    AND button button "simpan & tutup" is enable
+    AND button "simpan & tambah baru" is enabled
+
+[Manual]

@@ -1,0 +1,15 @@
+Feature : validate marketplace selection for available marketplace
+
+    // SAAS-6781
+    Precondition :
+    GIVEN user click add new marketplace connection, validate add connection popup
+    testcase/melaka/multi-connection-mp/add-connection/user click add new marketplace connection, validate add connection popup.txt
+    AND User dont have connection to any marketolace
+
+    Scenario :
+    WHEN It show pop up add connection
+    AND It should have title text "Koneksikan Toko Online"
+    AND User click dropdown "Toko Online"
+    THEN It should show list of marketplace (Shopee, Tokopedia,Tiktok Shop)
+    
+[toAutomate]
