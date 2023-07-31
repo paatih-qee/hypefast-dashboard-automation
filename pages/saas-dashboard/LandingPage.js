@@ -747,9 +747,10 @@ async clickFooterInstagram() {
             this.page.waitForEvent('popup'),
             this.page.click(this.melaka_instagram)
           ]);
-          const url=await newPage.url();//get the url of the current page
-          expect(url).toContain("melaka_app");
-          expect(url).toContain("www.instagram.com");
+        //get the url of the current page
+        const url=await page2.url();
+        expect(url).toContain("melaka_app");
+        expect(url).toContain("www.instagram.com");
         await page2.close();
     }
 }
