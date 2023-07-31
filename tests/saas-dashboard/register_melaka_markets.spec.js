@@ -159,7 +159,7 @@ test('User not yet login to Melaka Omni and wants register to Melaka Market with
     await registerMMPage.validateRedirectedToRegisterPage();
 });
 
-test('User not yet login chekcout in Melaka Market ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
+test('User not yet login chekcout in Melaka Market ( tags: @register-melaka-market @melaka-market-account-nightly-parallel )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.checkoutProductOnMelakaMarket();

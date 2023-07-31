@@ -34,7 +34,7 @@ async openLoginPageFromMelakaMarketAccount(){
 }
 
 async goToProductUrl(){
-    const products = 'auto-celana-150504'
+    const products = '130723002-baju-kaos'
     const products_url = this.url + '/products/'+products
     await this.page.goto(products_url);
     await this.page.waitForSelector(this.add_to_cart_button);

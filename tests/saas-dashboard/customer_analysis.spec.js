@@ -278,6 +278,7 @@ test('Customer Demography - Filter data by all connected marketplaces ( tags: @m
     // Test data
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
+    test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
