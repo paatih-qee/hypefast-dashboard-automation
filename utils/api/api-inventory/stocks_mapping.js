@@ -175,5 +175,150 @@ class StocksMappingAPI {
             }
         }
     }
+
+    async updateStockMappingOneProductAllChannels(cookies, map, update_stock){
+        let endpoint = '/inventory/master-products/stocks/mapping';
+        let response = await this.apiContext.put(process.env.MARKETING_API_BASE_URL + endpoint, {
+            headers: {
+                'Content-type':'application/json',
+                'Accept':'application/json',
+                'Cookie':cookies
+            },
+            data:[{
+                "channel": map[0].channel,
+                "variant_id": map[0].variant_id,
+                "stock": update_stock
+            },
+            {
+                "channel": map[1].channel,
+                "variant_id": map[1].variant_id,
+                "stock": update_stock
+            },
+            {
+                "channel": map[2].channel,
+                "variant_id": map[2].variant_id,
+                "stock": update_stock
+            }]
+        });
+
+        expect(response.status()).toEqual(200);
+
+        const apiResponse = await response.json();
+        const jsonData = JSON.stringify(apiResponse);
+        const dataObject = JSON.parse(jsonData);
+
+        console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint);
+        console.log('response: '+ JSON.stringify(apiResponse));
+        console.log('Update stock for all channels : ' +
+            map[0].channel + ' ' + update_stock + ', ' +
+            map[1].channel + ' ' + update_stock + ', ' +
+            map[2].channel + ' ' + update_stock)
+    }
+
+    async updateStockMappingSekaligusProductAllChannels(cookies, map1, map2, update_stock){
+        let endpoint = '/inventory/master-products/stocks/mapping';
+        let response = await this.apiContext.put(process.env.MARKETING_API_BASE_URL + endpoint, {
+            headers: {
+                'Content-type':'application/json',
+                'Accept':'application/json',
+                'Cookie':cookies
+            },
+            data:[{
+                "channel": map1[0].channel,
+                "variant_id": map1[0].variant_id,
+                "stock": update_stock
+            },
+            {
+                "channel": map1[1].channel,
+                "variant_id": map1[1].variant_id,
+                "stock": update_stock
+            },
+            {
+                "channel": map1[2].channel,
+                "variant_id": map1[2].variant_id,
+                "stock": update_stock
+            },
+            {
+                "channel": map2[0].channel,
+                "variant_id": map2[0].variant_id,
+                "stock": update_stock
+            },
+            {
+                "channel": map2[1].channel,
+                "variant_id": map2[1].variant_id,
+                "stock": update_stock
+            },
+            {
+                "channel": map2[2].channel,
+                "variant_id": map2[2].variant_id,
+                "stock": update_stock
+            },
+            ]
+        });
+
+        expect(response.status()).toEqual(200);
+
+        const apiResponse = await response.json();
+        console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint);
+        console.log('response: '+ JSON.stringify(apiResponse));
+        console.log('Update stock for all channels : ' +
+            map1[0].channel + ' ' + update_stock + ', ' +
+            map1[1].channel + ' ' + update_stock + ', ' +
+            map1[2].channel + ' ' + update_stock + ', ' +
+            map2[0].channel + ' ' + update_stock + ', ' +
+            map2[1].channel + ' ' + update_stock + ', ' +
+            map2[2].channel + ' ' + update_stock)
+    }
+
+    async getVariantChannelStockAndProblematicStock(cookies, master_product_id) {
+        const response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint + 'master_product_id=' + master_product_id, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            }
+        });
+        const apiResponse = await response.json();
+        const jsonData = JSON.stringify(apiResponse);
+        const dataObject = JSON.parse(jsonData);
+        const channelStock = dataObject.data[0].variant[0].channel_stock;
+
+        map = channelStock.map(entry => ({
+            variant_id: entry.variant_id,
+            channel: entry.channel,
+            stock: entry.stock,
+            is_problematic_stock: entry.is_problematic_stock
+        }));
+
+        console.log('Current stock from product ' + dataObject.data[0].product_name + ' of all channels : ' +
+            map[0].channel + ' ' + map[0].stock + ', ' +
+            map[1].channel + ' ' + map[1].stock + ', ' +
+            map[2].channel + ' ' + map[2].stock)
+        return map;
+    }
+
+    async assertSpecificStockAfterUpdated(cookies, master_product_id, map) {
+        let response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint + 'master_product_id=' + master_product_id, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            }
+        });
+        response = await response.json();
+
+        const total_product = response.data.length;
+        for (let a = 0; a < total_product; a++)  {
+            const total_variant = response.data[a].variant.length
+            for (let b = 0; b < total_variant; b++) {
+                const total_channel_stock = response.data[a].variant[b].channel_stock.length
+                for (let c = 0; c < total_channel_stock; c++) {
+                    expect(response.data[a].variant[b].channel_stock[c].variant_id).toEqual(map[c].variant_id);
+                    expect(response.data[a].variant[b].channel_stock[c].channel).toEqual(map[c].channel);
+                    expect(response.data[a].variant[b].channel_stock[c].stock).toEqual(map[c].stock);
+                }
+            }
+        }
+    }
 }
 module.exports = {StocksMappingAPI}

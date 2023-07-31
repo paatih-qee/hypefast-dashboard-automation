@@ -311,7 +311,7 @@ steps:
             #DEBUG: false
   # SAAS / Melaka Dashboard - Nightly - Desktop
   - step: &saas-nightly-api-inventory-single-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Single Worker'
+      name: 'E2E Test Melaka Dashboard - Nightly API Inventory Single Worker'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
