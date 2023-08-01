@@ -320,5 +320,23 @@ class StocksMappingAPI {
             }
         }
     }
+
+    async assertAfterStockInTiktokConnectionOnlyButExpiredConnection(cookies, master_product_id, map, quantity) {
+        let response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint + 'master_product_id=' + master_product_id, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            }
+        });
+        response = await response.json();
+
+        expect(response.data[0].variant[0].channel_stock[0].channel).toEqual('offline');
+        expect(response.data[0].variant[0].channel_stock[0].stock).toEqual(map.get('total_stock') + quantity);
+        expect(response.data[0].variant[0].channel_stock[1].channel).toEqual('tiktok');
+        expect(response.data[0].variant[0].channel_stock[1].stock).toEqual(map.get('total_stock') + 0);
+
+        console.log(response);
+    }
 }
 module.exports = {StocksMappingAPI}
