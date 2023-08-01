@@ -598,13 +598,15 @@ test('Customer Analysis Import - Validate import using file with invalid format 
     await customerImportPage.validateUploadWithInvalidFormat(csv_path,csv_filename);
 });
 
-test.skip('Customer Analysis Import - Validate import using file with invalid value ( tags: @x-melaka-cust-analysis )', async ({page})=>
+test('Customer Analysis Import - Validate import using file with invalid value ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
-    const xlsx_path = './utils/source-files/invalid-cust-analysis-data.xlsx';
-    const xlsx_filename = 'invalid-cust-analysis-data.xlsx';
-    const csv_path = './utils/source-files/invalid-keyword.csv';
-    const csv_filename = 'invalid-keyword.csv';
+    const tiktok_path = './utils/source-files/tiktok-invalid.csv';
+    const tiktok_filename = 'tiktok-invalid.csv';
+    const shopify_path = './utils/source-files/shopify-invalid.csv';
+    const shopify_filename = 'shopify-invalid.csv';
+    const offline_path = './utils/source-files/offline-invalid.csv';
+    const offline_filename = 'offline-invalid.csv';
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -614,22 +616,21 @@ test.skip('Customer Analysis Import - Validate import using file with invalid va
     await homePage.clickCustomerAnalysisMenu();
     // click import
     await customerDemographyPage.clickImportButton();
-    await customerImportPage.chooseMarketplace('shopee');
-    await customerImportPage.validateUploadWithInvalidValue(xlsx_path,xlsx_filename);
-    await customerImportPage.chooseMarketplace('tokopedia');
-    await customerImportPage.validateUploadWithInvalidValue(xlsx_path,xlsx_filename);
+    // await customerImportPage.chooseMarketplace('shopee');
+    // await customerImportPage.validateUploadWithInvalidValue(xlsx_path,xlsx_filename);
+    // await customerImportPage.chooseMarketplace('tokopedia');
+    // await customerImportPage.validateUploadWithInvalidValue(xlsx_path,xlsx_filename);
     await customerImportPage.chooseMarketplace('tiktok');
-    await customerImportPage.validateUploadWithInvalidValue(xlsx_path,xlsx_filename);
+    await customerImportPage.validateUploadWithInvalidValue(tiktok_path,tiktok_filename);
     await customerImportPage.chooseMarketplace('shopify');
-    await customerImportPage.validateUploadWithInvalidValue(xlsx_path,xlsx_filename);
+    await customerImportPage.validateUploadWithInvalidValue(shopify_path,shopify_filename);
     await customerImportPage.chooseMarketplace('offline');
-    await customerImportPage.validateUploadWithInvalidValue(xlsx_path,xlsx_filename);
+    await customerImportPage.validateUploadWithInvalidValue(offline_path,offline_filename);
 });
 
 test.skip('Customer Analysis Import - Validate success import Shopee customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
 {
-    const email = process.env[env+'_EMAIL'];
-    const password = process.env[env+'_PASSWORD'];
+    const account = {email:process.env[env+'_NO_SEGMENT_EMAIL'], password:process.env[env+'_NO_SEGMENT_PASSWORD']};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -642,13 +643,12 @@ test.skip('Customer Analysis Import - Validate success import Shopee customer or
     await customerImportPage.chooseMarketplace('shopee');
     await customerImportPage.uploadOrderEntriesFile('shopee');
     await customerImportPage.clickSimpan();
-    await customerImportPage.validateUploadSuccess();
+    await customerDemographyPage.validateUploadSuccess();
 });
 
 test.skip('Customer Analysis Import - Validate success import Tokopedia customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
 {
-    const email = process.env[env+'_EMAIL'];
-    const password = process.env[env+'_PASSWORD'];
+    const account = {email:process.env[env+'_NO_SEGMENT_EMAIL'], password:process.env[env+'_NO_SEGMENT_PASSWORD']};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -661,13 +661,12 @@ test.skip('Customer Analysis Import - Validate success import Tokopedia customer
     await customerImportPage.chooseMarketplace('tokopedia');
     await customerImportPage.uploadOrderEntriesFile('tokopedia');
     await customerImportPage.clickSimpan();
-    await customerImportPage.validateUploadSuccess();
+    await customerDemographyPage.validateUploadSuccess();
 });
 
-test.skip('Customer Analysis Import - Validate success import TikTok customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
+test('Customer Analysis Import - Validate success import TikTok customer order data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
-    const email = process.env[env+'_EMAIL'];
-    const password = process.env[env+'_PASSWORD'];
+    const account = {email:process.env[env+'_NO_SEGMENT_EMAIL'], password:process.env[env+'_NO_SEGMENT_PASSWORD']};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -680,13 +679,12 @@ test.skip('Customer Analysis Import - Validate success import TikTok customer or
     await customerImportPage.chooseMarketplace('tiktok');
     await customerImportPage.uploadOrderEntriesFile('tiktok');
     await customerImportPage.clickSimpan();
-    await customerImportPage.validateUploadSuccess();
+    await customerDemographyPage.validateUploadSuccess();
 });
 
-test.skip('Customer Analysis Import - Validate success import Shopify customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
+test('Customer Analysis Import - Validate success import Shopify customer order data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
-    const email = process.env[env+'_EMAIL'];
-    const password = process.env[env+'_PASSWORD'];
+    const account = {email:process.env[env+'_NO_SEGMENT_EMAIL'], password:process.env[env+'_NO_SEGMENT_PASSWORD']};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -699,13 +697,12 @@ test.skip('Customer Analysis Import - Validate success import Shopify customer o
     await customerImportPage.chooseMarketplace('shopify');
     await customerImportPage.uploadOrderEntriesFile('shopify');
     await customerImportPage.clickSimpan();
-    await customerImportPage.validateUploadSuccess();
+    await customerDemographyPage.validateUploadSuccess();
 });
 
-test.skip('Customer Analysis Import - Validate success import Offline Channel customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
+test('Customer Analysis Import - Validate success import Offline Channel customer order data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
-    const email = process.env[env+'_EMAIL'];
-    const password = process.env[env+'_PASSWORD'];
+    const account = {email:process.env[env+'_NO_SEGMENT_EMAIL'], password:process.env[env+'_NO_SEGMENT_PASSWORD']};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -718,5 +715,5 @@ test.skip('Customer Analysis Import - Validate success import Offline Channel cu
     await customerImportPage.chooseMarketplace('offline');
     await customerImportPage.uploadOrderEntriesFile('offline');
     await customerImportPage.clickSimpan();
-    await customerImportPage.validateUploadSuccess();
+    await customerDemographyPage.validateUploadSuccess();
 });

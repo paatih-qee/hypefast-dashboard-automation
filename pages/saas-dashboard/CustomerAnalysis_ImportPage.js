@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const fileGenerator = require('../../helper/fileGenerator')
 
 class CustomerAnalysis_ImportPage {
 
@@ -38,9 +39,6 @@ constructor(page) {
     // Buttons
     this.submit_button = '[data-testid="customer-analysis_import__button__submit"]';
     this.cancel_button = '[data-testid="customer-analysis_import__button__cancel"]';
-    // Snackbars
-    this.success_snackbar = '[data-testid="customer-analysis_import__snackbar__success"]';
-    this.failed_snackbar = '[data-testid="customer-analysis_import__snackbar__failed"]';
 }
 
 async validateImportPage(){
@@ -139,7 +137,7 @@ async validateShopeeInstruction(){
     const instructions_1 = 'Ke Shopee Seller Center.';
     const instructions_2 = 'Pilih menu Pesanan Saya.';
     const instructions_3 = 'Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
-    const instructions_4 = 'Lalu plih Download.';
+    const instructions_4 = 'Lalu Pilih Download.';
 
     await expect(this.page.locator(this.get_template_instructions_shopee + ' > span')).toContainText(instructions_title);
     await expect(this.page.locator(this.get_template_instructions_shopee + ' > ol > li').nth(0)).toContainText(instructions_1);
@@ -153,7 +151,7 @@ async validateTokopediaInstruction(){
     const instructions_1 = 'Ke Tokopedia Seller Center.';
     const instructions_2 = 'Pilih menu Pesanan Saya.';
     const instructions_3 = 'Sebelum diexport, perhatikan batas Waktu Pesanan Dibuat.';
-    const instructions_4 = 'Lalu plih Download.';
+    const instructions_4 = 'Lalu Pilih Download.';
 
     await expect(this.page.locator(this.get_template_instructions_tokopedia + ' > span')).toContainText(instructions_title);
     await expect(this.page.locator(this.get_template_instructions_tokopedia + ' > ol > li').nth(0)).toContainText(instructions_1);
@@ -218,6 +216,84 @@ async validateUploadSection(){
     await expect(this.page.locator(this.upload_button)).toBeEnabled();
 }
 
+async generateTikTokFile(filePath){
+    const characters = '0123456789';
+    let orderID = '';
+    const charactersLength = characters.length;
+
+    for (let i = 0; i < 18; i++) {
+    const randomIndex = Math.floor(Math.random() * charactersLength);
+    orderID += characters.charAt(randomIndex);
+    }
+
+    const headers = ['Order ID','Order Status','Order Substatus','Cancelation/Return Type',
+    'Normal or Pre-order','SKU ID','Seller SKU','Product Name','Variation','Quantity','Sku Quantity of return',
+    'SKU Unit Original Price','SKU Subtotal Before Discount','SKU Platform Discount','SKU Seller Discount',
+    'SKU Subtotal After Discount','Shipping Fee After Discount','Original Shipping Fee',
+    'Shipping Fee Seller Discount','Shipping Fee Platform Discount','Taxes','Order Amount',
+    'Order Refund Amount','Created Time','Paid Time','RTS Time','Shipped Time','Delivered Time',
+    'Cancelled Time','Cancel By','Cancel Reason','Fulfillment Type','Warehouse Name','Tracking ID',
+    'Delivery Option','Shipping Provider Name','Buyer Message','Buyer Username','Recipient','Phone #',
+    'Zipcode','Country','Province','Regency and City','Districts','Villages','Detail Address',
+    'Additional address information','Payment Method','Weight(kg)','Product Category','Package ID',
+    'Seller Note','Checked Status','Checked Marked by'];
+
+    const values = [orderID,'Completed','Completed','','Normal',
+    '1729603428883925547','PINSIL-ALIS-DISKON','Pinsil Alis Kondisi Bagus dan Berkualitas Discount',
+    'Default','1','0','IDR 3.000','IDR 3.000','IDR 0','IDR 1.000','IDR 2.000','IDR 8.438','IDR 8.438',
+    'IDR 0','IDR 0','IDR 0','IDR 10.438','','03/04/2023 12:20:51','03/04/2023 12:28:55',
+    '03/04/2023 12:49:10','03/04/2023 17:32:05','04/04/2023 09:28:51','	','','','Fulfillment by seller',
+    'Adi Warehouse','JX1695980323','Standard shipping','J&T Express','','user3270144800037','W***u M***ana',
+    '(+62)857******93','	','Indonesia','Jawa Barat','Bekasi','Be**********','Ar*******','Ja********************',
+    'Bl***************************','Bank Transfer','0.1','Eyebrow Pencils/Powder/Paste',
+    '1153186892118657742','','Unchecked',''];
+
+    fileGenerator.generateCSVFile(headers,values, filePath)
+}
+
+async generateShopifyFile(filePath){
+    const characters = '0123456789';
+    let orderID = '';
+    const charactersLength = characters.length;
+
+    for (let i = 0; i < 13; i++) {
+    const randomIndex = Math.floor(Math.random() * charactersLength);
+    orderID += characters.charAt(randomIndex);
+    }
+
+    const headers = ['Name','Email','Financial Status','Paid at','Fulfillment Status','Fulfilled at',
+    'Accepts Marketing','Currency','Subtotal','Shipping','Taxes','Total','Discount Code','Discount Amount','Shipping Method','Created at',
+    'Lineitem quantity','Lineitem name','Lineitem price','Lineitem compare at price','Lineitem sku','Lineitem requires shipping','Lineitem taxable','Lineitem fulfillment status',
+    'Billing Name','Billing Street','Billing Address1','Billing Address2','Billing Company','Billing City','Billing Zip','Billing Province','Billing Country','Billing Phone',
+    'Shipping Name','Shipping Street','Shipping Address1','Shipping Address2','Shipping Company','Shipping City','Shipping Zip','Shipping Province','Shipping Country','Shipping Phone',
+    'Notes','Note Attributes','Cancelled at','Payment Method','Payment Reference','Refunded Amount','Vendor','Id','Tags','Risk Level','Source',
+    'Lineitem discount','Tax 1 Name','Tax 1 Value','Tax 2 Name','Tax 2 Value','Tax 3 Name','Tax 3 Value','Tax 4 Name','Tax 4 Value','Tax 5 Name','Tax 5 Value',
+    'Phone','Receipt Number','Duties','Billing Province Name','Shipping Province Name','Payment ID','Payment Terms Name','Next Payment Due At','Payment References'];
+
+    const values = ['#1245','','paid','2023-05-05 11:29:19 +0700','fulfilled','2023-05-05 11:29:42 +0700','no','IDR','150','0','0','150','','0','','2023-05-05 11:29:18 +0700','A',
+    'test product team c - yellow','A','','sku testing team c-yellow','TRUE','TRUE','fulfilled','Bayu Eka Sari','Kota Bogor','Kota Bogor','','','ABCD','16158','AC','ID','628321321123',
+    '','','','','','','','','','','','','','manual','rVDhuBac9KEz5nlpGNd19lKhv','0','Hypefast Development Store',orderID,'','Low','shopify_draft_order','0','','','','','','','','','','','','','','','',
+    'rVDhuBac9KEz5nlpGNd19lKhv','','','rVDhuBac9KEz5nlpGNd19lKhv'];
+
+    fileGenerator.generateCSVFile(headers,values, filePath)
+}
+
+async generateOfflineFile(filePath){
+    const characters = '0123456789';
+    let orderID = '';
+    const charactersLength = characters.length;
+
+    for (let i = 0; i < 18; i++) {
+    const randomIndex = Math.floor(Math.random() * charactersLength);
+    orderID += characters.charAt(randomIndex);
+    }
+
+    const headers = ['Tanggal','Email','Nama','Produk','Jumlah Item','Harga Per Item','Harga Total','Alamat Pengiriman','Provinsi','Kota','Kode Pos','Nomor Hp'];
+    const values = ['22/05/2023','testbulk@gmail.com','test','Baju','10','44000','18','test','Jawa Barat','Bekasi','14341','6286669968990'];
+
+    fileGenerator.generateCSVFile(headers,values, filePath)
+}
+
 async uploadOrderEntriesFile(marketplace){
     let filePath = '';
     let filename = '';
@@ -231,16 +307,22 @@ async uploadOrderEntriesFile(marketplace){
             filename = '';
             break;
         case ('tiktok'):
-            filePath = '/path/to/tiktok.csv';
-            filename = '';
+            filePath = './utils/source-files/tiktok.csv';
+            filename = 'tiktok.csv';
+            this.generateTikTokFile(filePath);
+            await this.page.waitForTimeout(2000);
             break;
         case ('shopify'):
-            filePath = '/path/to/shopify.csv';
-            filename = '';
+            filePath = './utils/source-files/shopify.csv';
+            filename = 'shopify.csv';
+            this.generateShopifyFile(filePath);
+            await this.page.waitForTimeout(2000);
             break;
         case ('offline'):
-            filePath = '/path/to/offline.csv';
-            filename = '';
+            filePath = './utils/source-files/offline.csv';
+            filename = 'offline.csv';
+            this.generateOfflineFile(filePath);
+            await this.page.waitForTimeout(2000);
             break;
         default:
             throw Error('Please input : shopee, tokopedia, tiktok, shopify or offline');
@@ -248,7 +330,6 @@ async uploadOrderEntriesFile(marketplace){
     // Locate the file input element and set the file path to upload
     await this.page.locator(this.upload_button).setInputFiles(filePath);
     await expect(this.page.locator(this.filename_text)).toContainText(filename);
-    await this.page.click(this.upload_button);
 }
 
 async uploadFile(path){
@@ -258,7 +339,7 @@ async uploadFile(path){
 
 async validateUploadWithInvalidValue(path,filename){
     let title = 'Ada kesalahan impor dokumen';
-    let content = 'Kesalahan pada baris ke 1 kolom Kategori. Silakan periksa kembali dokumen Kamu.';
+    let content = 'Ada kesalahan pada baris ke 1, 1. Silakan periksa kembali dokumen Kamu.';
     await this.uploadFile(path);
 
     await expect(this.page.locator(this.filename_text)).toHaveText(filename);
@@ -303,12 +384,6 @@ async validateUploadWithInvalidFileSize(path,filename){
     await this.page.waitForSelector(this.import_keywords_warning__notification_bar);
     await expect(this.page.locator(this.import_keywords_warning__notification_bar_title)).toHaveText(title);
     await expect(this.page.locator(this.import_keywords_warning__notification_bar_content)).toHaveText(content);
-}
-
-async validateUploadSuccess(){
-    await this.page.waitForSelector(this.success_snackbar);
-    await expect(this.page.locator(this.success_snackbar)).toHaveText('Upload dokumen berhasil!');
-    await this.page.waitForTimeout(5000);
 }
 
 async clickDownload(){

@@ -157,6 +157,9 @@ constructor(page) {
     // fotter information note section
     this.notes_total_transaction_text = '[data-testid="demographics__text__notes-total-transaction"]';
     this.notes_updated_date_text = '[data-testid="demographics__text__notes-updated-date"]';
+    // Snackbars
+    this.success_snackbar = '[data-testid="customer-analysis_import_snackbar__success__message"]';
+    this.failed_snackbar = '[data-testid="customer-analysis_import__snackbar__failed"]';
 }
 
 async verifyHeaderCustomerInfographicPage() {
@@ -775,6 +778,13 @@ async validateNoCustomerData(){
     await expect(this.page.locator(this.add_marketplace_button)).not.toBeVisible();
     await expect(this.page.locator(this.import_order_data_button)).toBeEnabled();
 }
+
+async validateUploadSuccess(){
+    await this.page.waitForSelector(this.success_snackbar);
+    await expect(this.page.locator(this.success_snackbar)).toHaveText('Impor data order berhasil!');
+    await this.page.waitForTimeout(5000);
+}
+
 }
 
 module.exports = {CustomerAnalysis_DemographyPage};
