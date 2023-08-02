@@ -2801,3 +2801,42 @@ test.skip('User failed select all order from tiktok for bulk shipping when click
     // Validate bulk shipping pickup failed
     await myOrderPage.validateBulkShippingSuccess('Maaf, 2 Order gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya.');
 });
+
+// Skeleton automation of Usability Order Improvement
+test('User hover shop name and latest sync and validate the tooltip description ( tags: @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const creation_order_time = 'Waktu order dibuat 23 Feb 2023 11.19 WIB'
+    const tokopedia_order_id = 'INV/20230217/MPL/3054039626'
+    const tokopedia_shop_name = 'Tokopedia Dummy Order'
+    const tokopedia_latest_sync_date = 'Sinkronisasi Terakhir 21 Feb 2023 13.28 WIB'
+    const shopee_order_id = '230223R0GD0QN4999'
+    const shopee_shop_name = 'Shopee Dummy Order'
+    const shopee_latest_sync_date = 'Sinkronisasi Terakhir 7 Mar 2023 21.10 WIB'
+    const tiktok_order_id = '23456711'
+    const tiktok_shop_name = 'Tiktok Dummy Order'
+    const tiktok_latest_sync_date = 'Sinkronisasi Terakhir 5 Jul 2023 17.24 WIB'
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search tokopedia order
+    await myOrderPage.searchOrder('No. Order', tokopedia_order_id);
+    // Hover tokopedia marketplace logo and validate tooltip description
+    await myOrderPage.hoverMarketplaceLogoAndValidateTooltipDescription(tokopedia_shop_name);
+    // Hover tokopedia marketplace single sync icone and validate tooltip description
+    await myOrderPage.hoverSingleSycnIconAndValidateTooltipDescription(tokopedia_latest_sync_date);
+    // Search shopee order
+    await myOrderPage.searchOrder('No. Order', shopee_order_id);
+    // Hover shopee marketplace logo and validate tooltip description
+    await myOrderPage.hoverMarketplaceLogoAndValidateTooltipDescription(shopee_shop_name);
+    // Hover shopee marketplace single sync icone and validate tooltip description
+    await myOrderPage.hoverSingleSycnIconAndValidateTooltipDescription(shopee_latest_sync_date);
+    // Search tiktok order
+    await myOrderPage.searchOrder('No. Order', tiktok_order_id);
+    // Hover tiktok marketplace logo and validate tooltip description
+    await myOrderPage.hoverMarketplaceLogoAndValidateTooltipDescription(tiktok_shop_name);
+    // Hover tiktok marketplace single sync icone and validate tooltip description
+    await myOrderPage.hoverSingleSycnIconAndValidateTooltipDescription(tiktok_latest_sync_date);    
+});
