@@ -2363,33 +2363,46 @@ async validatePaidPriceAndTotalIncomeOnOrderDetail(shipping_fee, catalog_data, .
 
         if (shippingFee && discountValue) {
             var discount_value_int = await catalog_data.total_discount.replace(/\D/g, "");
-            var paid_price_int = paid_price_int + parseInt(shipping_fee) - parseInt(discount_value_int);
-            var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            // Validate paid price
+            var total_paid_price_int = paid_price_int + parseInt(shipping_fee) - parseInt(discount_value_int);
+            var paid_price_str = total_paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            // Validate total income
+            var total_income_int = paid_price_int - parseInt(discount_value_int);
+            var total_income_str = total_income_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
         else if (shippingFee) {
-            var paid_price_int = paid_price_int + parseInt(shipping_fee);
-            var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            // Validate paid price
+            var total_paid_price_int = paid_price_int + parseInt(shipping_fee);
+            var paid_price_str = total_paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            // Validate total income
+            var total_income_int = paid_price_int;
+            var total_income_str = total_income_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
         else if (discountValue) {
+            // Validate paid price
             var discount_value_int = await catalog_data.total_discount.replace(/\D/g, "");
-            var paid_price_int = paid_price_int - parseInt(discount_value_int);
-            var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            var total_paid_price_int = paid_price_int - parseInt(discount_value_int);
+            var paid_price_str = total_paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            // Validate total income
+            var total_income_int = paid_price_int - parseInt(discount_value_int);;
+            var total_income_str = total_income_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
         else {
             var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            var total_income_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
     
         try {
             // Validate paid price
             await expect(this.page.locator(this.my_order_detail_page_total_paid_price)).toHaveText('Rp '+paid_price_str);
             // Validate total income
-            await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+paid_price_str);
+            await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+total_income_str);
         } catch (error) {
             await this.page.waitForTimeout(3000);
             // Validate paid price
             await expect(this.page.locator(this.my_order_detail_page_total_paid_price)).toHaveText('Rp '+paid_price_str);
             // Validate total income
-            await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+paid_price_str);
+            await expect(this.page.locator(this.my_order_detail_page_total_income_price)).toHaveText('Rp '+total_income_str);
         }
 }
 
