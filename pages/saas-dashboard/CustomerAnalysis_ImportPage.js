@@ -294,17 +294,69 @@ async generateOfflineFile(filePath){
     fileGenerator.generateCSVFile(headers,values, filePath)
 }
 
+async generateShopeeFile(filePath){
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let no_pesanan = '';
+    const charactersLength = characters.length;
+
+    for (let i = 0; i < 15; i++) {
+        no_pesanan += characters.charAt(Math.floor(Math.random() * charactersLength));
+    }
+
+    const headers = ['No. Pesanan','Status Pesanan','Alasan Pembatalan','Status Pembatalan/ Pengembalian',
+    'No. Resi','Opsi Pengiriman','Antar ke counter/ pick-up','Pesanan Harus Dikirimkan Sebelum (Menghindari keterlambatan)',
+    'Waktu Pengiriman Diatur','Waktu Pesanan Dibuat','Waktu Pembayaran Dilakukan','SKU Induk','Nama Produk',
+    'Nomor Referensi SKU','Nama Variasi','Harga Awal','Harga Setelah Diskon','Jumlah','Total Harga Produk',
+    'Total Diskon','Diskon Dari Penjual','Diskon Dari Shopee','Berat Produk','Jumlah Produk di Pesan','Total Berat',
+    'Voucher Ditanggung Penjual','Cashback Koin','Voucher Ditanggung Shopee','Paket Diskon','Paket Diskon (Diskon dari Shopee)',
+    'Paket Diskon (Diskon dari Penjual)','Potongan Koin Shopee','Diskon Kartu Kredit','Ongkos Kirim Dibayar oleh Pembeli',
+    'Estimasi Potongan Biaya Pengiriman','Ongkos Kirim Pengembalian Barang','Total Pembayaran','Perkiraan Ongkos Kirim',
+    'Catatan dari Pembeli','Catatan','Username (Pembeli)','Nama Penerima','No. Telepon','Alamat Pengiriman','Kota/Kabupaten',
+    'Provinsi','Waktu Pesanan Selesai'];
+
+    const values = [no_pesanan,'Selesai','','','SD-2-0HY7CRH3H1ZBXP82IFX1','Same Day-GrabExpress Sameday','Pickup','2023-04-03 23:30','2023-04-01 16:19','2023-04-01 11:41','2023-04-01 11:42','samesku01','voucher shopee 2','samesku01','','5.000','5.000','1','5.000','0','0','0','100 gr','1','100 gr','3.000','0','0','N','0','0','0','0','15.000','0','0','18.000','15.000','','','riyuzenhomestuff','W******a','******93','Pe******','KOTA BEKASI','JAWA BARAT','2023-04-03 08:06'];
+    const sheetName = 'shopee';
+    fileGenerator.generateXLSX(headers, values, sheetName, filePath);
+}
+
+async generateTokopediaFile(filePath){
+    const characters = '0123456789';
+    let invoice = '';
+    const charactersLength = characters.length;
+
+    for (let i = 0; i < 10; i++) {
+        invoice += characters.charAt(Math.floor(Math.random() * charactersLength));
+    }
+
+    const additionalRows = [
+        ['Nama Toko:', 'Dummy'],
+        ['Tanggal:', 'Dari 28-07-2023 Hingga 04-08-2023'],
+        ['Tanggal Penarikan Laporan:', '31 Jul 2023 10:18:25'],
+        []
+      ];
+    const headers = ['Nomor','Nomor Invoice','Tanggal Pembayaran','Status Terakhir','Tanggal Pesanan Selesai','Waktu Pesanan Selesai','Tanggal Pesanan Dibatalkan','Waktu Pesanan Dibatalkan','Nama Produk','Tipe Produk','Nomor SKU','Catatan Produk Pembeli','Catatan Produk Penjual','Jumlah Produk Dibeli','Harga Awal (IDR)','Diskon Produk (IDR)','Harga Jual (IDR)','Jumlah Subsidi Tokopedia (IDR)','Nilai Voucher Toko Terpakai (IDR)','Jenis Voucher Toko Terpakai','Kode Voucher Toko Yang Digunakan','Biaya Pengiriman Tunai (IDR)','Biaya Asuransi Pengiriman (IDR)','Total Biaya Pengiriman (IDR)','Total Penjualan (IDR)','Nama Pembeli','No Telp Pembeli','Nama Penerima','No Telp Penerima','Alamat Pengiriman','Kota','Provinsi','Nama Kurir','Tipe Pengiriman (regular, same day, etc)','No Resi / Kode Booking','Tanggal Pengiriman Barang','Waktu Pengiriman Barang','Nama Campaign','Tipe Bebas Ongkir (Bebas Ongkir, Bebas Ongkir DT)','COD'];
+    const values = ['1','INV/20230602/MPL/'+invoice,'02-06-2023 02:21:16','Pesanan Selesai','04-06-2023','17:22:35','','','paint remover cat besi almu velg plat Sapporo 1/4 liter 250ml','Produk Reguler','ego-paint-remover-sapporo-250','','','1','28000','0','28000','0','0','','','Non Tunai','Non Tunai','Non Tunai','28000','Dib** Muri**** Afa***','*********5667','Dib** Muri**** Afa***','*********5667','Ga** H.J*** No.*** RT.0******* Lent*** Agu** Jaga********** Jaka*** Sela*** DK* Jaka*** (Pat**** Agu** Sepa************* 126**','Kota Administrasi Jakarta Selatan','DKI Jakarta','Kurir Rekomendasi(Reguler)','Regular','TKP01-GQED9D2','02-06-2023','10:57:59','','Bebas Ongkir','Tidak'];
+    let sheetName = 'tokopedia';
+    fileGenerator.generateXLSX(headers, values, sheetName, filePath, additionalRows);
+}
+
 async uploadOrderEntriesFile(marketplace){
     let filePath = '';
     let filename = '';
     switch (marketplace){
         case ('shopee'):
-            filePath = '/path/to/shopee.xlsx';
-            filename = '';
+            filePath = './utils/source-files';
+            filename = 'shopee.xlsx';
+            this.generateShopeeFile(filePath);
+            await this.page.waitForTimeout(2000);
+            filePath = './utils/source-files/shopee.xlsx';
             break;
         case ('tokopedia'):
-            filePath = '/path/to/tokopedia.xlsx';
-            filename = '';
+            filePath = './utils/source-files';
+            filename = 'tokopedia.xlsx';
+            this.generateTokopediaFile(filePath);
+            await this.page.waitForTimeout(2000);
+            filePath = './utils/source-files/tokopedia.xlsx';
             break;
         case ('tiktok'):
             filePath = './utils/source-files/tiktok.csv';

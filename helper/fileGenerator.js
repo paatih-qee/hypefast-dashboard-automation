@@ -1,4 +1,6 @@
 const fs = require('fs');
+const XLSX = require('xlsx');
+const path = require('path');
 
 function arraysToCSV(headers, values) {
     if (!Array.isArray(headers) || !Array.isArray(values)) {
@@ -33,4 +35,15 @@ function generateCSVFile(headers, values, filePath){
       });
 }
 
-module.exports = {arraysToCSV,generateCSVFile}
+function generateXLSX(header, values, sheetName, filePath, additionalRows = []) {
+  const workbook = XLSX.utils.book_new();
+  const worksheetData = [...additionalRows, header, values]; // Combine additionalRows, header, and values into a 2D array
+  const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
+  XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
+
+  const filename = path.join(filePath, `${sheetName}.xlsx`);
+  XLSX.writeFile(workbook, filename);
+  console.log('XLSX file saved successfully.');
+}
+
+module.exports = {arraysToCSV,generateCSVFile,generateXLSX}

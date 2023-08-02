@@ -1,6 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
+const fileGenerator = require('../../helper/fileGenerator')
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -628,7 +629,7 @@ test('Customer Analysis Import - Validate import using file with invalid value (
     await customerImportPage.validateUploadWithInvalidValue(offline_path,offline_filename);
 });
 
-test.skip('Customer Analysis Import - Validate success import Shopee customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
+test('Customer Analysis Import - Validate success import Shopee customer order data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_NO_SEGMENT_EMAIL'], password:process.env[env+'_NO_SEGMENT_PASSWORD']};
 
@@ -646,7 +647,7 @@ test.skip('Customer Analysis Import - Validate success import Shopee customer or
     await customerDemographyPage.validateUploadSuccess();
 });
 
-test.skip('Customer Analysis Import - Validate success import Tokopedia customer order data ( tags: @x-melaka-cust-analysis )', async ({page})=>
+test('Customer Analysis Import - Validate success import Tokopedia customer order data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_NO_SEGMENT_EMAIL'], password:process.env[env+'_NO_SEGMENT_PASSWORD']};
 
