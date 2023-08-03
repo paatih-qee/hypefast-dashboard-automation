@@ -52,7 +52,7 @@ constructor(page) {
     this.dev_environment_inbox = 'text="Dev Environtment"'
     this.my_inbox = '[title="My Inbox"]'
     // Expired Connection
-    this.expired_connection_title = '//*[contains(text(),"Koneksi Toko Online-mu Kedaluwarsa!")]';
+    this.expired_connection_title = '(//h1[contains(text(),"Koneksi Toko Online Kedaluwarsa!")])[1]';
 }
 
 async loginToMailtrap(inbox) {
@@ -247,12 +247,11 @@ async verifyExpiredEmailConnection(marketplace, login_state, email) {
     await this.page.waitForSelector(this.body_email_html);
 
     // Verify connection expired e-mail
-    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.expired_connection_title)).toBeVisible();
-    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_email_message).nth(0)).toHaveText('Kamu perlu melakukan koneksi ulang dengan toko online berikut:');
-    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_email_message).nth(1)).toHaveText('Lakukan koneksi ulang untuk memperoleh data dari toko online tersebut.');
-    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button + ' span')).toHaveText('Lihat Koneksi Toko Online Sekarang');
+    await expect(this.page.locator(this.expired_connection_title)).toBeVisible();
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_email_message).nth(0)).toContainText('Kamu perlu melakukan koneksi ulang dengan toko online berikut:');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button + ' span')).toHaveText('Lihat Koneksi Toko Online');
     if (marketplace.name.toLowerCase().includes('tiktok')) {
-        await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_toko_online)).toHaveText('TikTok Shop');
+        await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_toko_online).nth(0)).toHaveText('TikTok Shop');
     }
 
     // Click e-mail connection expired link

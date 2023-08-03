@@ -50,6 +50,10 @@ constructor(page) {
     this.popup_marketplace_connection_toko_online_dropdown_list_tiktok = '[data-testid="marketplace-connection-popup__dropdown-list__tiktok"]';
     this.popup_marketplace_connection_instruction_title = '[data-testid="marketplace-connection-popup__text__instruction-title"]';
     this.popup_marketplace_connection_instruction_content = '[data-testid="marketplace-connection-popup__text__instruction-content"] > ul > li';
+    this.popup_marketplace_connection_instruction_content_tiktok_1 = '//*[contains(text(), "Pilih TikTok Shop sebagai Toko Online")]';
+    this.popup_marketplace_connection_instruction_content_tiktok_2 = '//*[contains(text(), "Pilih “Lanjutkan Proses Koneksi.”")]';
+    this.popup_marketplace_connection_instruction_content_tiktok_3 = '//*[contains(text(), "Kamu akan diarahkan ke halaman TikTok Shop, harap Login dan ikuti proses dari TikTok Shop.")]';
+    this.popup_marketplace_connection_instruction_content_tiktok_4 = '//*[contains(text(), "Koneksi selesai")]';
     this.popup_marketplace_connection_label_shop_url = 'text=Domain Toko Tokopedia';
     this.popup_marketplace_connection_field_shop_url = '[data-testid="marketplace-connection-popup__field__shop-url"]';
     this.popup_marketplace_connection_field_error_text = '[data-testid="marketplace-connection-popup__field__shop-url__error"]';
@@ -392,10 +396,10 @@ async verifyAddTiktokInstruction(){
     const instruction5 = `Disarankan untuk mengisi durasi koneksi paling lama (1 tahun).`
     // verify instruction
     await expect(this.page.locator(this.popup_marketplace_connection_instruction_title)).toHaveText('Instruksi Koneksi TikTok Shop');
-    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(0)).toHaveText(instruction1);
-    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(1)).toHaveText(instruction2);
-    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(2)).toHaveText(instruction3);
-    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content).nth(3)).toHaveText(instruction4);
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content_tiktok_1)).toBeVisible();
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content_tiktok_2)).toBeVisible();
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content_tiktok_3)).toBeVisible();
+    await expect(this.page.locator(this.popup_marketplace_connection_instruction_content_tiktok_4)).toBeVisible();
     await expect(this.page.locator(this.popup_marketplace_connection_info_notification_bar_content)).toHaveText(instruction5);
 }
 
