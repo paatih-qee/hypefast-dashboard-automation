@@ -205,6 +205,12 @@ async validatePromosiWhatsappHeader() {
     }
 }
 
+async remainingQuota() {
+    let wa_quota = await this.page.textContent(this.whatsapp_kuota_nomor, {timeout:5000});
+    wa_quota =  wa_quota.replace(/\D+/g, '');
+    return wa_quota;
+}
+
 async expectReducedWhatsappQuota() {
     let wa_quota = await this.page.textContent(this.whatsapp_kuota_nomor, {timeout:5000});
     wa_quota =  wa_quota.replace(/\D+/g, '');

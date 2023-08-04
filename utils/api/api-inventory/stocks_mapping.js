@@ -6,6 +6,7 @@ let map = new Map();
 class StocksMappingAPI {
     channel_name;
     channel_stock;
+    master_product_id;
     constructor(apiContext) {
         this.apiContext = apiContext
     }
@@ -56,6 +57,20 @@ class StocksMappingAPI {
         console.log('status: '+ response.status());
 
         return apiResponse.data[0].master_product_id.toString();
+    }
+
+    async getFirstProductName(cookies) {
+        const response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            }
+        });
+        let apiResponse = await response.json();
+        console.log('status: '+ response.status());
+
+        return apiResponse.data[0].product_name.toString();
     }
 
     async validateAllChannelsFromStocks(cookies, master_product_id) {

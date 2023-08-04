@@ -278,6 +278,35 @@ test('Validate able sending broadcast after select all recipients on 3 products 
     await whatsappPromotionPage.validatePromosiWhatsappPage()
 });
 
+test('Validate warning remaining quota if user send broadcast with remaining quota below recipient numbers ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    let remaining_quota = await whatsappPromotionPage.remainingQuota();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(3);
+    await whatsappPromotionPage.validateSelectedLabelRecipient('3');
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    await whatsappRecipientProductPage.validateMarketplaceProduct(10, 'tokopedia');
+    await whatsappRecipientProductPage.selectTotalProductToBroadcast(3);
+    await whatsappRecipientProductPage.validateBroadcastNowState(true);
+    await whatsappRecipientProductPage.clickBroadcastNowButton(true);
+    await whatsappRecipientProductPage.validateRemainingQuotaOnBroadcastNowPage(remaining_quota);
+    await whatsappRecipientProductPage.validateSendBroadcastNowPage();
+    await whatsappRecipientProductPage.validateSureSendNowButtonState(true);
+    // These steps below do real sending Whatsapp and reduce Whatsapp Melaka quota
+    // await whatsappRecipientProductPage.clickSureSendNowButton(true);
+    // await whatsappPromotionPage.validatePromosiWhatsappPage();
+    // await whatsappPromotionPage.validateSendBroadcastToRecipient(true);
+});
+
 test('Validate able sending broadcast after select all recipients and on 3 products from Tokopedia then continue broadcasting ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];

@@ -229,6 +229,11 @@ async validateSendBroadcastNowPage() {
     await expect(this.page.locator(this.whatsapp_kirim_broadcast_batal_button)).toBeVisible();
 }
 
+async validateRemainingQuotaOnBroadcastNowPage(remaining_quota) {
+    await expect(this.page.locator('//*[contains(text(),"Ingat, kuota pengiriman ada batasnya! Broadcast hanya")]')).toBeVisible();
+    await expect(this.page.locator('//*[contains(text(), "dikirim ke '+remaining_quota+' nomor pertama")]')).toBeVisible();
+}
+
 async downloadTemplateButton() {
     await this.page.click(this.whatsapp_impor_penerima_download_template_button, {timeout:5000});
 }
