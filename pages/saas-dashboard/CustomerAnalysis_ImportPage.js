@@ -32,6 +32,7 @@ constructor(page) {
     this.import_section_content = '[data-testid="customer-analysis_import__import-order__title"] ~ span > ul > li';
     this.upload_button = '[data-testid="customer-analysis_import__upload__button"]';
     this.filename_text = '[data-testid="customer-analysis_import__filename__text"]';
+    this.upload_hint = 'div.items-start > svg ~ span';
     // --- warning notification bar
     this.import_keywords_warning__notification_bar='[data-testid="customer-analysis_import__warning-notification-bar"]';
     this.import_keywords_warning__notification_bar_title ='[data-testid="customer-analysis_import__warning-notification-bar__title"]';
@@ -204,7 +205,7 @@ async validateOfflineInstruction(){
     await expect(this.page.locator(this.download_template_offline)).toBeEnabled();
 }
 
-async validateUploadSection(){
+async validateUploadSection(marketplace){
     const content1 = 'Pilih salah satu laporan pesanan toko online Kamu untuk melihat Analisa Pelanggan.';
     const content2 = 'Pastikan kamu memilih data milik tokomu sendiri';
     // import order data section
@@ -212,7 +213,11 @@ async validateUploadSection(){
     await expect(this.page.locator(this.import_section_title)).toHaveText('Impor Data Order');
     await expect(this.page.locator(this.import_section_content).nth(0)).toHaveText(content1);
     await expect(this.page.locator(this.import_section_content).nth(1)).toHaveText(content2);
-    await expect(this.page.locator('//*[contains(text(),"Hanya dapat impor dokumen .xlsx dengan 100 data pertama dan status pesanan selesai.")]')).toBeVisible();
+    if (marketplace === 'tokopedia' || marketplace === 'shopee') {
+        await expect(this.page.locator(this.upload_hint)).toHaveText('Hanya dapat impor dokumen .xlsx dengan 100 data pertama dan status pesanan selesai.');
+    } else {
+        await expect(this.page.locator(this.upload_hint)).toHaveText('Hanya dapat impor dokumen .csv dengan 100 data pertama dan status pesanan selesai.');
+    }
     await expect(this.page.locator(this.upload_button)).toBeEnabled();
 }
 

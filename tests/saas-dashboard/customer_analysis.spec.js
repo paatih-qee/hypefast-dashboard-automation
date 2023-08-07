@@ -485,19 +485,19 @@ test('Customer Analysis Import - Validate form import instructions all marketpla
     await customerImportPage.validateImportPage();
     await customerImportPage.chooseMarketplace('shopee');
     await customerImportPage.validateInstruction('shopee');
-    await customerImportPage.validateUploadSection();
+    await customerImportPage.validateUploadSection('shopee');
     await customerImportPage.chooseMarketplace('tokopedia');
     await customerImportPage.validateInstruction('tokopedia');
-    await customerImportPage.validateUploadSection();
+    await customerImportPage.validateUploadSection('tokopedia');
     await customerImportPage.chooseMarketplace('tiktok');
     await customerImportPage.validateInstruction('tiktok');
-    await customerImportPage.validateUploadSection();
+    await customerImportPage.validateUploadSection('tiktok');
     await customerImportPage.chooseMarketplace('shopify');
     await customerImportPage.validateInstruction('shopify');
-    await customerImportPage.validateUploadSection();
+    await customerImportPage.validateUploadSection('shopify');
     await customerImportPage.chooseMarketplace('offline');
     await customerImportPage.validateInstruction('offline');
-    await customerImportPage.validateUploadSection();
+    await customerImportPage.validateUploadSection('offline');
 });
 
 test('Customer Analysis Import - Validate download template file offline channel ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
