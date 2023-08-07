@@ -2802,19 +2802,17 @@ test.skip('User failed select all order from tiktok for bulk shipping when click
     await myOrderPage.validateBulkShippingSuccess('Maaf, 2 Order gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya.');
 });
 
-// Skeleton automation of Usability Order Improvement
-test('User hover shop name and latest sync and validate the tooltip description ( tags: @melaka-usability-order-improvement )', async ({page})=>
+test('User hover shop name and latest sync and validate the tooltip description ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const creation_order_time = 'Waktu order dibuat 23 Feb 2023 11.19 WIB'
-    const tokopedia_order_id = 'INV/20230217/MPL/3054039626'
-    const tokopedia_shop_name = 'Tokopedia Dummy Order'
+    const tokopedia_order_id = 'INV/20230221/MPL/3061809082'
+    const tokopedia_shop_name = 'Dummy Order'
     const tokopedia_latest_sync_date = 'Sinkronisasi Terakhir 21 Feb 2023 13.28 WIB'
     const shopee_order_id = '230223R0GD0QN4999'
-    const shopee_shop_name = 'Shopee Dummy Order'
+    const shopee_shop_name = 'Dummy Order'
     const shopee_latest_sync_date = 'Sinkronisasi Terakhir 7 Mar 2023 21.10 WIB'
-    const tiktok_order_id = '23456711'
-    const tiktok_shop_name = 'Tiktok Dummy Order'
+    const tiktok_order_id = '576985968839723291999'
+    const tiktok_shop_name = 'Hypetest171'
     const tiktok_latest_sync_date = 'Sinkronisasi Terakhir 5 Jul 2023 17.24 WIB'
 
     // Login to Melaka dashboard

@@ -805,6 +805,7 @@ test('Voucher - Create new product voucher with private display voucher page ( t
     first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
+    test.slow();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu

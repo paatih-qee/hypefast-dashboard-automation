@@ -367,12 +367,10 @@ constructor(page) {
     this.my_order_detail_page_recipient_city = '[data-testid="my-order-detail-page-detail-popup__text__receiver-city__value"]';
     this.my_order_detail_page_recipient_zip_code = '[data-testid="my-order-detail-page-detail-popup__text__receiver-zip-code__value"]';
     this.my_order_detail_page_discount_value = '[data-testid="my-order-detail-page-detail-popup__text__catalog-discount__value"]';
-    this.order_card_marketplace_icon = '[data-testid="my-order-card__icon__marketplace-icon"]';
-    this.order_card_marketplace_shop_info = '[data-testid="my-order-card__text__marketplace-icon__tooltip__message"]'
-    this.order_card_single_sync_icon = '[data-testid="my-order__icon__single-sync-icon"]';
-    this.order_card_latest_sync_info = '[data-testid="my-order-card__text__single-sync-icon__tooltip__message"]'
-
-    
+    this.order_card_marketplace_icon = '[data-testid="my-order__text__order-list-marketplace-icon__tooltip"]';
+    this.order_card_marketplace_shop_info = '[data-testid="my-order__text__order-list-marketplace-icon__tooltip__message"]';
+    this.order_card_single_sync_icon = '[data-testid="my-order__sync-order-button"]';
+    this.order_card_latest_sync_info = '[data-testid="my-order-card__text__single-sync-icon__tooltip__message"]';
 }
 
 async verifyNoMPConnected() {
@@ -2738,7 +2736,7 @@ async validateBulkShippingFailed(notif) {
 
 async hoverMarketplaceLogoAndValidateTooltipDescription(shop_name) {
     // Hover marketplace logo
-    await this.page.hover(this.order_card_marketplace_logo);
+    await this.page.hover(this.order_card_marketplace_icon);
     // Validate shope name on tooltip description
     await this.page.waitForSelector(this.order_card_marketplace_shop_info,{timeout:10000});
     await expect(this.page.locator(this.order_card_marketplace_shop_info)).toHaveText(shop_name);
