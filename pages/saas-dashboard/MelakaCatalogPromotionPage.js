@@ -149,6 +149,7 @@ async validatePhoneNumber(phone_number) {
     } catch (error) {
         console.log('Need to reload')
         await this.page.reload();
+        await this.page.waitForTimeout(2000);
         await expect(this.page.locator(this.promotion_melaka_catalog_phone_number)).toHaveText(phone_number);
     }
 }
