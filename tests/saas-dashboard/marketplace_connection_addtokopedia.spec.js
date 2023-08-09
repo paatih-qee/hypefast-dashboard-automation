@@ -53,7 +53,7 @@ test('Cancel to Add Tokopedia Connection ( tags: @melaka-mp-connection @melaka-s
     await mpConnectionPage.cancelAddValidTokopediaConnection(shop_url);
 });
 
-test('Recheck Add Tokopedia Connection with Already Used Tokopedia Shop URL ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Recheck Add Tokopedia Connection with Already Used Tokopedia Shop URL ( tags @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
     const shop_url = 'sellerapi-saasstaging'

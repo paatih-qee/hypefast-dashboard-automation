@@ -54,7 +54,7 @@ constructor(page) {
     this.popup_marketplace_connection_instruction_content_tiktok_2 = '//*[contains(text(), "Pilih “Lanjutkan Proses Koneksi.”")]';
     this.popup_marketplace_connection_instruction_content_tiktok_3 = '//*[contains(text(), "Kamu akan diarahkan ke halaman TikTok Shop, harap Login dan ikuti proses dari TikTok Shop.")]';
     this.popup_marketplace_connection_instruction_content_tiktok_4 = '//*[contains(text(), "Koneksi selesai")]';
-    this.popup_marketplace_connection_label_shop_url = 'text=Domain Toko Tokopedia';
+    this.popup_marketplace_connection_label_shop_url = 'text=URL Toko Tokopedia';
     this.popup_marketplace_connection_field_shop_url = '[data-testid="marketplace-connection-popup__field__shop-url"]';
     this.popup_marketplace_connection_field_error_text = '[data-testid="marketplace-connection-popup__field__shop-url__error"]';
     this.popup_marketplace_connection_warning_notification_bar = '[data-testid="marketplace-connection-popup__notification-bar__warning"]';
@@ -486,7 +486,7 @@ async addIncorrectURLTokopediaConnection(){
     await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeDisabled();
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
     // add incorrect url
-    await expect(this.page.locator(this.popup_marketplace_connection_label_shop_url)).toHaveText('Domain Toko Tokopedia');
+    await expect(this.page.locator(this.popup_marketplace_connection_label_shop_url)).toHaveText('URL Toko Tokopedia');
     await expect(this.page.locator(this.popup_marketplace_connection_field_error_text)).toHaveText('Domain maks. 30 karakter, boleh terdiri dari a-z, 0-9, tanda minus (-), dan underscore (_).');
     await expect(this.page.locator(this.popup_marketplace_connection_field_error_text)).not.toHaveAttribute('class', /text-grey-R700/);
     // blank url
@@ -519,7 +519,7 @@ async addAndRecheckAlreadyUsedURLTokopediaConnection(shop_url){
     await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeDisabled();
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
     // add already used url
-    await expect(this.page.locator(this.popup_marketplace_connection_label_shop_url)).toHaveText('Domain Toko Tokopedia');
+    await expect(this.page.locator(this.popup_marketplace_connection_label_shop_url)).toHaveText('URL Toko Tokopedia');
     await this.page.fill(this.popup_marketplace_connection_field_shop_url, shop_url);
     await this.page.locator(this.popup_marketplace_connection_field_shop_url).press('Enter');
     await this.page.click(this.popup_marketplace_connection_title);
