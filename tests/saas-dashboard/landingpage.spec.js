@@ -170,6 +170,11 @@ test('Landingpage - Verify click help center text link on footer ( tags: @melaka
     await landingPage.goToHelpCenterPage();
 });
 
+test('Landingpage - Verify click help center text link on footer - split smoke ( tags: @melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+{
+    await landingPage.goToHelpCenterPageSplit();
+});
+
 test('Landingpage - Open landingpage from dashboard using verified account  ( tags:@new-landing @remove-landing )', async ({page})=>
 {
     const verified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME'], phone:'+6281281337720', email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']};

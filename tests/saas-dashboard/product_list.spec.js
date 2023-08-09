@@ -35,7 +35,7 @@ test('Search and view detail on product tokopedia only with variant ( tags: @mel
 test('Search and view detail on product shopee only with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Auto Shopee Single With Varian', sku:'OTOTEST06', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Auto Product Single With Variant', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 90.000',min_order:'0', stock:'100', total_variant:'2', wholesale_price:[['12','36','88.000'],['37','64','85.000']]};
+    const product = {name:'Auto Shopee Single With Varian', sku:'OTOTEST06', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Auto Product Single With Variant', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 90.000',min_order:'1', stock:'100', total_variant:'2', wholesale_price:[['12','36','88.000'],['37','64','85.000']]};
     const variant1 = {name:'POP',sku:'OTOTEST06A',stock:'0',price:'Rp90.000'};
     const variant2 = {name:'JAZZ',sku:'OTOTEST06B',stock:'100',price:'Rp90.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -68,7 +68,7 @@ test('Search and view detail on product tiktok only with variant ( tags: @melaka
 test('Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const shopee_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Test Product Auto Grouped', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 30.000',min_order:'0', stock:'342', total_variant:'3', wholesale_price:[]};
+    const shopee_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Test Product Auto Grouped', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 30.000',min_order:'1', stock:'342', total_variant:'3', wholesale_price:[]};
     const variant_shopee1 = {name:'POP',sku:'OTOTEST04A',stock:'114',price:'Rp30.000'};
     const variant_shopee2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'114',price:'Rp30.000'};
     const variant_shopee3 = {name:'ROCK',sku:'OTOTEST04C',stock:'114',price:'Rp30.000'};

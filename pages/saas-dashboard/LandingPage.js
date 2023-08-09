@@ -341,6 +341,12 @@ async goToHelpCenterPage() {
     await expect(newPage.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
 }
 
+async goToHelpCenterPageSplit() {
+    await this.page.click(this.pusat_bantuan_txt_link);
+    const newPage = await this.page.context().waitForEvent('page');
+    await expect(newPage).toHaveURL(/.*\/help.melaka.app/);
+}
+
 async checkMobileView() {
     await this.page.waitForTimeout(1000);
     const mobileview = await this.page.locator(this.hamburger_menu).isVisible();

@@ -24,7 +24,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Verified User validate no unread notification( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-parallel )', async ({page})=>
+test('Verified User validate no unread notification( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-serial )', async ({page})=>
 {   
     const email = process.env[env+'_EMTPY_NOTIF_USERNAME'];
     const password = process.env[env+'_EMPTY_NOTIF_PASSWORD'];
@@ -39,7 +39,7 @@ test('Verified User validate no unread notification( tags:@inapp-test @inapp-par
     await homePage.clickBellNoNotification();
 });
 
-test('Verified User validate counter unread notification is increased when there are new notification( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-parallel )', async ({page})=>
+test('Verified User validate counter unread notification is increased when there are new notification( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-serial )', async ({page})=>
 {   
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -110,7 +110,7 @@ test('Verified User validate notification for low stock and redirection to stock
     await homePage.validateNoUnreadBellNotif();
 });
 
-test('Verified User validate max notification counter on bell is 99( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-parallel)', async ({page})=>
+test('Verified User validate max notification counter on bell is 99( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-serial)', async ({page})=>
 {   
     const email = process.env[env+'_MAX_NOTIF_USERNAME'];
     const password = process.env[env+'_MAX_NOTIF_PASSWORD'];
@@ -147,7 +147,7 @@ test('Verified User validate max notification counter on bell is 99( tags:@inapp
     await homePage.validateMaxUnreadBellNotif();
 });
 
-test('Verified User validate notification for webinar( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-parallel )', async ({page})=>
+test('Verified User validate notification for webinar( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-serial )', async ({page})=>
 {   
     const email = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
     const password = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];

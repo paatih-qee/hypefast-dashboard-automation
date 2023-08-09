@@ -1416,14 +1416,14 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-test-saas-smoke-test-inapp-multi-worker
+  - step: &e2e-test-saas-smoke-test-inapp-single-worker
       name: 'InApp Notif Multi Worker - Smoke Test - E2E Test Melaka InApp Notif'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @inapp-smoke-parallel --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @inapp-smoke-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1655,7 +1655,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
         - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
-        - step: *e2e-test-saas-smoke-test-inapp-multi-worker
+        - step: *e2e-test-saas-smoke-test-inapp-single-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1746,7 +1746,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
-        - step: *e2e-test-saas-smoke-test-inapp-multi-worker
+        - step: *e2e-test-saas-smoke-test-inapp-single-worker
         - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
       # must be final step
