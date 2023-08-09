@@ -1201,7 +1201,7 @@ test('Validate order history from paid until retur ( tags: @melaka-my-order @smo
     // await myOrderPage.validateDataOrderDetail(reseller_order_id, marketplace_data, delivery, price, variant1);
     await myOrderPage.validateSpecificOrderHistory('Sudah Dibayar');
     await myOrderPage.validateSpecificOrderHistory('Order Selesai');
-    await myOrderPage.validateSpecificOrderHistory('Order Bermasalah');
+    await myOrderPage.validateSpecificOrderHistory('Butuh Resolusi');
     await myOrderPage.validateSpecificOrderHistory('Order Telah Diretur');
 });
 
@@ -2534,7 +2534,7 @@ test.skip('Validate order history until cancelled status ( tags: @melaka-my-orde
     await myOrderPage.validateSpecificOrderHistory('Menunggu Pembayaran');
     await myOrderPage.validateSpecificOrderHistory('Sudah Dibayar');
     await myOrderPage.validateSpecificOrderHistory('Menunggu Dikirim');
-    await myOrderPage.validateSpecificOrderHistory('Order Bermasalah');
+    await myOrderPage.validateSpecificOrderHistory('Butuh Resolusi');
     await myOrderPage.validateSpecificOrderHistory('Order Selesai');
     await myOrderPage.validateSpecificOrderHistory('Batal');
 });
@@ -2564,7 +2564,7 @@ test.skip('Validate order history until shipping dispute status ( tags: @melaka-
     await myOrderPage.validateSpecificOrderHistory('Menunggu Pembayaran');
     await myOrderPage.validateSpecificOrderHistory('Sudah Dibayar');
     await myOrderPage.validateSpecificOrderHistory('Menunggu Dikirim');
-    await myOrderPage.validateSpecificOrderHistory('Order Bermasalah');
+    await myOrderPage.validateSpecificOrderHistory('Butuh Resolusi');
 });
 
 test.skip('Receive order from tiktok and the delivery service available for 1 type only dropoff shipping bulk ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>

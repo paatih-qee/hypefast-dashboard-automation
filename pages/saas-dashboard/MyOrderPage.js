@@ -261,7 +261,7 @@ constructor(page) {
     this.my_order_detail_history_completed_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Pelanggan telah mengkonfirmasi order, selamat!"]';
     this.my_order_detail_history_cancelled = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Batal"]';
     this.my_order_detail_history_cancelled_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Ada pembatalan order nih. Silakan cek ya!"]';
-    this.my_order_detail_history_problem = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Bermasalah"]';
+    this.my_order_detail_history_problem = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Butuh Resolusi"]';
     this.my_order_detail_history_problem_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Aduh, ada masalah dari orderan kamu. Harap hubungi admin."]';
     this.my_order_detail_history_return = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Telah Diretur"]';
     this.my_order_detail_history_return_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Ada order yang diretur. Silakan cek ya!"]';
@@ -598,7 +598,7 @@ async validateSpecificOrderHistory(order_history){
             await expect(this.page.locator(this.my_order_detail_history_cancelled)).toBeVisible();
             await expect(this.page.locator(this.my_order_detail_history_cancelled_note)).toBeVisible();
             break;
-        case 'Order Bermasalah':
+        case 'Butuh Resolusi':
             await expect(this.page.locator(this.my_order_detail_history_problem)).toBeVisible();
             await expect(this.page.locator(this.my_order_detail_history_problem_note)).toBeVisible();
             break;
@@ -1373,7 +1373,7 @@ async validateDefaultFilterOnAlltab() {
     await this.page.click(this.my_order_popup_filter_shipping_dispute_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_shipping_dispute_order_field,{timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Bermasalah');
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Butuh Resolusi');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     await this.page.click(this.my_order_popup_filter_cancel_button);
@@ -1591,7 +1591,7 @@ async chooseStatusFilter(...status) {
             case ('Lewat Jatuh Tempo'):
                 await this.page.click(this.my_order_popup_filter_status_outstanding);
                 break;
-            case ('Order Bermasalah'):
+            case ('Butuh Resolusi'):
                 await this.page.click(this.my_order_popup_filter_status_shipping_dispute);
                 break;
             case ('Order Diretur'):
@@ -1979,7 +1979,7 @@ async validateExportDataPopupStatusOnSpesificChildTab(active_child_tab) {
             await expect(this.page.locator(this.my_order_export_popup_status_value)).toHaveText('Batal, Order Telah Diretur');
             break;
         case ('Bermasalah'):
-            await expect(this.page.locator(this.my_order_export_popup_status_value)).toHaveText('Order Bermasalah, Order Diretur');
+            await expect(this.page.locator(this.my_order_export_popup_status_value)).toHaveText('Butuh Resolusi, Order Diretur');
             break;
         default:
             throw Error('Please input valid tab name');
@@ -2066,7 +2066,7 @@ async validateExportDataWithFilter(filter_active, filter_value) {
             await expect(this.page.locator(this.my_order_export_popup_sent_order_date_label)).toHaveText(filter_active);
             await expect(this.page.locator(this.my_order_export_popup_sent_order_date_value)).toHaveText(filter_value);
             break;
-        case ('Order Bermasalah'):
+        case ('Butuh Resolusi'):
             await expect(this.page.locator(this.my_order_export_popup_sent_order_date_label)).toHaveText(filter_active);
             await expect(this.page.locator(this.my_order_export_popup_sent_order_date_value)).toHaveText(filter_value);
             break;
