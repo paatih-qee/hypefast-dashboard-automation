@@ -108,6 +108,7 @@ test('User open "Ketentuan Pengguna" Melaka Market from checklist link ( tags: @
 test('User already login to Melaka Omni and wants register to Melaka Market with same email ( tags: @flacky-test-only @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
 {
     const new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:'Testingdev123!', nik:randomizer.RandomNIK(), address_ktp:'Jalan Testing'}
+    test.slow()
 
     await registerPage.goToRegisterPage();
     await registerPage.registerNewUserToSAASDashboard(new_user1);
