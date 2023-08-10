@@ -398,11 +398,15 @@ async validateAndCloseDisclaimerPopup(newTab = 'No New Tab'){
 async validateResultSectionBeforeSubmitInquiry(user, topic, quota, newTab = 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     var max_quota = process.env.MAX_QUOTA_SELLING_IDEAS
+    console.log(user)
 
     await expect(this.page.locator(this.selling_idea_result_title)).toHaveText(topic);
     await expect(this.page.locator(this.selling_idea_result_placeholder)).toHaveText('Isi info produk diatas');
     if (user === 'Guest') {
         await expect(this.page.locator(this.selling_idea_result_login_suggestion_text)).toHaveText('Masuk ke akunmu untuk mencari ide terbaik lainnya.');
+    } else if (user === 'Guest-Defect') {
+        max_quota = 1
+        await expect(this.page.locator(this.selling_idea_result_remaining_quota_text)).toHaveText(`Sisa kuota cari ide jualan: ${quota} dari ${max_quota}`);
     } else {
         await expect(this.page.locator(this.selling_idea_result_remaining_quota_text)).toHaveText(`Sisa kuota cari ide jualan: ${quota} dari ${max_quota}`);
     }
