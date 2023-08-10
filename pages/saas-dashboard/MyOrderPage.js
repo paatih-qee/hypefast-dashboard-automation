@@ -371,6 +371,7 @@ constructor(page) {
     this.order_card_marketplace_shop_info = '[data-testid="my-order__text__order-list-marketplace-icon__tooltip__message"]';
     this.order_card_single_sync_icon = '[data-testid="my-order__sync-order-button"]';
     this.order_card_latest_sync_info = '[data-testid="my-order-card__text__single-sync-icon__tooltip__message"]';
+    this.order_card_kontak_cs_button = '[data-testid="my-order-card__button__cs_contact"]';
 }
 
 async verifyNoMPConnected() {
@@ -657,10 +658,9 @@ async verifyListResellerAwbAndTracking(delivery) {
 }
 
 async verifyDetailResellerAwbAndTracking(delivery) {
-    await expect(this.page.locator(this.order_detail_awb_tracking_label).nth(0)).toHaveText('No. Resi dan Link Pengiriman:');
+    await expect(this.page.locator(this.order_detail_awb_tracking_label).nth(0)).toHaveText('No Resi Pengiriman:');
     await expect(this.page.locator(this.order_detail_awb_copy_button).nth(0)).toBeEnabled();
     await expect(this.page.locator(this.order_detail_awb_value).nth(0)).toHaveText(delivery.awb);
-    await expect(this.page.locator(this.order_detail_tracking_value).nth(0)).toHaveText(delivery.tracking);
 }
 
 async getProductNameInList(){
@@ -1281,17 +1281,38 @@ async validateSetDeliveryPopupReseller(awb_number, courier) {
     await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
     // Input awb value
     await this.page.fill(this.popup_dropoff_awb_field, awb_number);
-    // Verify save button still disabled
-    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
-    // Select drop down courier then validate it
-    await this.selectResellerCourier(courier);
-    // Verify save button still enabled
+    // Verify save button change to be enabled
     await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
+    // Select drop down courier then validate it
+    // await this.selectResellerCourier(courier); new improvement, there should be no active dropdown
+    // await expect(this.page.locator(this.popup_dropoff_url_dropdown)).toBeDisabled(); replaced with static dropdown that directly show courier info
 
     // Click cancel button
     await this.page.click(this.popup_cancel_button);
     // Verify drop off radio button should not visible again
     await expect(this.page.locator(this.popup_dropoff_radio_button)).not.toBeVisible();
+}
+
+async validateResellerCourierAutoSelect(awb_number, courier) {
+    // click set delivery button
+    await this.page.click(this.order_list_atur_pengiriman_button);
+    // Verify drop off radio button is disabled and pickup radio button is visible
+    await expect(this.page.locator(this.popup_dropoff_radio_button)).toBeDisabled();
+    // Verify pickup radio button is disabled
+    await expect(this.page.locator(this.popup_pickup_radio_button)).toBeDisabled();
+    // Verify save button is disabled
+    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
+    // Verify cancel button is enabled
+    await expect(this.page.locator(this.popup_cancel_button)).toBeEnabled();
+
+    // Verify save button still disabled
+    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
+    // Input awb value
+    await this.page.fill(this.popup_dropoff_awb_field, awb_number);
+    // Select drop down courier then validate it
+    await this.selectResellerCourier(courier);
+    // Verify save button become enabled
+    await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
 }
 
 async clickFilterIcon() {
@@ -2752,7 +2773,20 @@ async hoverSingleSycnIconAndValidateTooltipDescription(latest_sync_date) {
         console.log('timezone :', err);
       }
 }
-    
+
+async validateLostProductInfoIsVisible() {
+    await expect(this.page.locator(this.my_order_problem_stock_notification)).toBeVisible();
+    await expect(this.page.locator(this.my_order_problem_stock_notification)).toHaveText('Produk ini hilang dari toko online');
+}
+
+async clickKontakCSbutton() {
+    await this.page.click(this.open_seller_centre_button, {timeout:5000});
+}
+
+async validateKontakCsWhatsappWeb() {
+    await expect(this.page).toHaveURL(/api\.whatsapp\.com\/send\/\?phone=6287777760336/, {timeout: 5000});
+}
+
 }
 
 module.exports = {MyOrderPage};

@@ -1134,6 +1134,43 @@ test('Validate reseller on paid without voucher and without buyer note then try 
     await myOrderPage.validateDataOrderDetailReseller(reseller_order_id, marketplace_data, delivery, price, variant1);
 });
 
+test.skip('Validate open Whatsapp web if brand open Melaka from web desktop and click Kontak CS button ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const reseller_order_id = '';
+    const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
+    const product1 = {name:''};
+    const variant1 = {name:'', sku:'', price:'', total:''};
+    const delivery = {fee: ''};
+    const price = {paid:'', order:''};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search Melaka Market order based on order id
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate Order Baru - Menunggu Pembayaran tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate order card that have info produk ini hilang
+    await myOrderPage.validateLostProductInfoIsVisible();
+    // Validate click Kontak CS to open Whatsapp Web
+    await myOrderPage.clickKontakCSbutton();
+    await myOrderPage.validateKontakCsWhatsappWeb();
+    await this.page.click(this.order_card_kontak_cs_button, {timeout:5000});
+
+});
+
 test('Validate reseller set up shipping ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-1 @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
@@ -1163,6 +1200,44 @@ test('Validate reseller set up shipping ( tags: @melaka-my-order @smoke-test-mel
     // Validate back to order list again
     await myOrderPage.verifyProductName(marketplace_data, product1);
     await myOrderPage.verifyProductVariantData(variant1);
+});
+
+test.skip('Validate AnterAja as courier auto selection, courier info order card and courier info order detail if reseller select AnterAja as courier method shipping ( tags: @melaka-my-order )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const reseller_order_id = '';
+    const marketplace_data = {marketplace_name:'Melaka Market', store_name:'Bohopanna'};
+    const product1 = {name:''};
+    const variant1 = {name:'', sku:'', price:'', total:''};
+    const delivery = {provider:'-', fee: ''};
+    const price = {paid:'', order:''};
+    const awb_number = '';
+    const courier = 'AnterAja';
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate Order Baru - Belum Diproses tab
+    await myOrderPage.selectSpesificTab('Order Baru');
+    await myOrderPage.selectSpesificChildTab('Belum Diproses');
+    // Search Melaka Market order based on order id
+    await myOrderPage.searchOrder('Order Id', reseller_order_id);
+    // Validate order card that have 1 product and 1 variant
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    // Validate set delivery for reseller
+    await myOrderPage.validateResellerCourierAutoSelect(awb_number, courier);
+    // Click Simpan to do Atur Pengiriman
+    await myOrderPage.clickAturPengirimanSimpanOrBatalkan(true);
+    // Validate back to order list again
+    await myOrderPage.verifyProductName(marketplace_data, product1);
+    await myOrderPage.verifyProductVariantData(variant1);
+    await myOrderPage.verifyListResellerAwbAndTracking(delivery);
+    // Click order detail from order list
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateDataOrderDetailReseller(reseller_order_id, marketplace_data, delivery, price, variant1);
+    await myOrderPage.validateDeliveryProvider(delivery);
 });
 
 test('Validate order history from paid until retur ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-1 @melaka-regression-serial )', async ({page})=>
