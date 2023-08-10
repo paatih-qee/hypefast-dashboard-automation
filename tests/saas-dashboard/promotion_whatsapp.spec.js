@@ -368,8 +368,6 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.validateReducedWhatsappQuota(expect_reduced_quota);
 });
 
