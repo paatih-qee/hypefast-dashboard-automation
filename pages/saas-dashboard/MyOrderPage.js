@@ -1281,8 +1281,8 @@ async validateSetDeliveryPopupReseller(awb_number, courier) {
     await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
     // Input awb value
     await this.page.fill(this.popup_dropoff_awb_field, awb_number);
-    // Verify save button change to be enabled
-    await expect(this.page.locator(this.popup_save_button)).toBeEnabled();
+    // Verify save button should still be disabled
+    await expect(this.page.locator(this.popup_save_button)).toBeDisabled();
     // Select drop down courier then validate it
     // await this.selectResellerCourier(courier); new improvement, there should be no active dropdown
     // await expect(this.page.locator(this.popup_dropoff_url_dropdown)).toBeDisabled(); replaced with static dropdown that directly show courier info
