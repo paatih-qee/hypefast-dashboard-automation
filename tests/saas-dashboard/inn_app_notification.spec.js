@@ -39,7 +39,7 @@ test('Verified User validate no unread notification( tags:@inapp-test @inapp-par
     await homePage.clickBellNoNotification();
 });
 
-test('Verified User validate counter unread notification is increased when there are new notification( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-serial )', async ({page})=>
+test('Verified User validate counter unread notification is increased when there are new notification( tags: @inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-serial )', async ({page})=>
 {   
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];

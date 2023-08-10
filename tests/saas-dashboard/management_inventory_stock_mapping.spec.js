@@ -432,7 +432,7 @@ test('Verified User Melaka market update specific stock for specific product( ta
     await managementInventoryStockMapping.stockMappingMMChangeback(stock, product1);
 });
 
-test('Verified User Melaka market update specific stock for specific product with variant( tags:@run-flaky @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User Melaka market update specific stock for specific product with variant( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_VENDOR_TIGA_EMAIL'], password:process.env[env+'_SAAS_VENDOR_TIGA_PASSWORD']}
     const product1 = { product_name:'auto poster variant 1505006', product_sku:'ak-150503-s', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
