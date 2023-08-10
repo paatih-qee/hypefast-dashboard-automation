@@ -46,7 +46,7 @@ test('Verified user click stock movement all and filter( tags:@stock-out-done-ad
 
 test('Verified user see stock movement specific product( tags: @stock-out-done-adjust @melaka-product-list @melaka-regression-basic-stock-serial @basic-stock-smoke-serial)', async ({page})=>
 {
-    const product1 = {product_name:'', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
+    const product1 = {product_name:'Auto tokped ended 03', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:''}
     const movement = {total_product:''}
 
     // saas-2126 saas-2083 saas-2816

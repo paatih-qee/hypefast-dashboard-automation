@@ -322,9 +322,11 @@ async seeProblemStockMappingButton() {
 }
 
 async accessSpecificStockMovement(product1){
-    product1.product_name = await this.page.textContent(this.product_list_product_name+">>nth=2");
-    product1.product_sku = await this.page.textContent(this.product_list_product_sku+">>nth=2");
-    await this.page.click(this.product_list_product_action_button+">>nth=2");
+    await this.page.fill(this.keyword_search_field,product1.product_name);
+    await this.page.keyboard.press('Enter');
+    product1.product_name = await this.page.textContent(this.product_list_product_name);
+    product1.product_sku = await this.page.textContent(this.product_list_product_sku);
+    await this.page.click(this.product_list_product_action_button);
     await this.page.locator(this.product_list_action_stock_movement).first().waitFor();
     await expect(this.page.locator(this.product_list_action_stock_movement)).toBeVisible();
     await expect(this.page.locator(this.product_list_action_stock_mapping)).toBeVisible();
