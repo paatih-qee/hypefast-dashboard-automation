@@ -100,14 +100,37 @@ steps:
         - playwright-report/**
         - test-results/**
 # SAAS / Melaka Dashboard Landing Page
-  - step: &e2e-test-saas-landing-page-desktop
+  - step: &e2e-test-saas-landing-page-desktop-smoke
       name: 'Melaka Landing Page E2E Test - Desktop'
       image: mcr.microsoft.com/playwright:v1.23.1-focal
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-landing-page --project=desktop --retries=1 --reporter=line,html
+        - npx playwright test --grep @smoke-melaka-landing-page --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+        - source .envs
+      after-script:
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
+  - step: &e2e-test-saas-landing-page-desktop-nightly
+      name: 'Melaka Landing Page E2E Test - Desktop'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-melaka-landing-page --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1544,7 +1567,7 @@ pipelines:
       - parallel:
         - step: *e2e-test-marketing-dashboard
         - step: *e2e-test-so-dashboard
-        - step: *e2e-test-saas-landing-page-desktop
+        - step: *e2e-test-saas-landing-page-desktop-nightly
     marketing-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1557,7 +1580,7 @@ pipelines:
     melaka-automation-test-desktop:
       - step: *install-dependencies
       - parallel:
-        - step: *e2e-test-saas-landing-page-desktop
+        - step: *e2e-test-saas-landing-page-desktop-nightly
         - step: *e2e-test-saas-dashboard-desktop-parallel
         - step: *e2e-test-saas-dashboard-desktop
     melaka-automation-test-mobile-phone:
@@ -1585,7 +1608,7 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *saas-nightly-api-inventory-single-worker
-        - step: *e2e-test-saas-landing-page-desktop
+        - step: *e2e-test-saas-landing-page-desktop-nightly
         - step: *saas-nightly-desktop-single-worker
         - step: *saas-nightly-desktop-events-single-worker
         - step: *saas-nightly-desktop-register-multi-worker
@@ -1632,7 +1655,7 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *e2e-test-saas-dashboard-smoke-test-api-inventory
-        - step: *e2e-test-saas-landing-page-desktop
+        - step: *e2e-test-saas-landing-page-desktop-smoke
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
@@ -1667,7 +1690,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker-mobile
     melaka-feature-landing-page:
       - step: *install-dependencies
-      - step: *e2e-test-saas-landing-page-desktop
+      - step: *e2e-test-saas-landing-page-desktop-nightly
     melaka-feature-register:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-register
@@ -1725,7 +1748,7 @@ pipelines:
       # add cleanup promotion
       - step: *cleanup-promotion
       - parallel:
-        - step: *e2e-test-saas-landing-page-desktop
+        - step: *e2e-test-saas-landing-page-desktop-smoke
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel

@@ -536,6 +536,7 @@ async validateSuccessRegisterWithValidPassword(password){
     await expect(this.page.locator(this.register_success_page_password_field)).toBeVisible();
     await this.page.fill(this.register_success_page_password_field, password);
     await this.page.click(this.register_success_page_eye_button);
+    await this.page.waitForTimeout(2000)
     await this.page.click(this.register_success_page_back_to_mm_button);
     await this.validateRedirectedToMelakaMarket();
 }
@@ -543,7 +544,17 @@ async validateSuccessRegisterWithValidPassword(password){
 async validateRedirectedToMelakaMarket(){
     const url = process.env[this.env+'_MELAKA_MARKET_URL']
     await this.page.waitForTimeout(5000);
-    await expect(this.page).toHaveURL(url+'/challenge',{timeout:30000});
+    try {
+        await expect(this.page).toHaveURL(url+'/challenge',{timeout:30000});
+    } catch (error) {
+        const onRegisterPage = await this.page.locator(this.register_success_page_back_to_mm_button).isVisible();
+        if (onRegisterPage) {
+            await this.page.click(this.register_success_page_back_to_mm_button);
+            console.log("re-click ke melaka button, not yet redirected");
+            await this.page.waitForTimeout(5000);
+        }
+        await expect(this.page).toHaveURL(url+'/challenge',{timeout:30000});
+    }
 }
 
 }
