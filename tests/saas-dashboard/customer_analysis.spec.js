@@ -202,24 +202,6 @@ test('Customer Demography - Verify customer demography with user that only conne
     // await customerDemographyPage.verifyAllsectionNoOrderData();
 });
 
-test('Customer Demography - Verify customer demography with user that only connected to Tiktok and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
-{
-    // Test data
-    const account = {email:'akundummytiktoknoorder@mail.com', password:'Testingdev123!'};
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Verify user can access customer demography menu
-    await homePage.clickCustomerAnalysisMenu();
-    // Verify default filter
-    await customerDemographyPage.validateNoFilterByMarketplaceWhenNoData();
-    // // Verify customer infography visibility have no data
-    // await customerDemographyPage.verifyAllsectionNoOrderData();
-    await customerDemographyPage.validateNoCustomerData();
-});
-
 test('Customer Demography - Verify customer demography with user only connected to Shopee Tokopedia and have no data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>
 {
     // Test data
@@ -604,10 +586,13 @@ test('Customer Analysis Import - Validate import using file with invalid value (
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
     const tiktok_path = './utils/source-files/tiktok-invalid.csv';
     const tiktok_filename = 'tiktok-invalid.csv';
+    const tiktok_invalid_column = 'Shipping Fee After Discount, Order Amount'
     const shopify_path = './utils/source-files/shopify-invalid.csv';
     const shopify_filename = 'shopify-invalid.csv';
+    const invalid_shopify_column = 'Total, Subtotal'
     const offline_path = './utils/source-files/offline-invalid.csv';
     const offline_filename = 'offline-invalid.csv';
+    const invalid_offline_column = 'Jumlah Item, Harga Total'
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -622,11 +607,11 @@ test('Customer Analysis Import - Validate import using file with invalid value (
     // await customerImportPage.chooseMarketplace('tokopedia');
     // await customerImportPage.validateUploadWithInvalidValue(xlsx_path,xlsx_filename);
     await customerImportPage.chooseMarketplace('tiktok');
-    await customerImportPage.validateUploadWithInvalidValue(tiktok_path,tiktok_filename);
+    await customerImportPage.validateUploadWithInvalidValue(tiktok_path,tiktok_filename,tiktok_invalid_column);
     await customerImportPage.chooseMarketplace('shopify');
-    await customerImportPage.validateUploadWithInvalidValue(shopify_path,shopify_filename);
+    await customerImportPage.validateUploadWithInvalidValue(shopify_path,shopify_filename,invalid_shopify_column);
     await customerImportPage.chooseMarketplace('offline');
-    await customerImportPage.validateUploadWithInvalidValue(offline_path,offline_filename);
+    await customerImportPage.validateUploadWithInvalidValue(offline_path,offline_filename,invalid_offline_column);
 });
 
 test('Customer Analysis Import - Validate success import Shopee customer order data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
@@ -717,4 +702,22 @@ test('Customer Analysis Import - Validate success import Offline Channel custome
     await customerImportPage.uploadOrderEntriesFile('offline');
     await customerImportPage.clickSimpan();
     await customerDemographyPage.validateUploadSuccess();
+});
+
+test.skip('[Deprecated] Customer Demography - Verify customer demography with user that only connected to Tiktok and have no data ( tags: )', async ({page})=>
+{
+    // Test data
+    const account = {email:'akundummytiktoknoorder@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Verify user can access customer demography menu
+    await homePage.clickCustomerAnalysisMenu();
+    // Verify default filter
+    await customerDemographyPage.validateNoFilterByMarketplaceWhenNoData();
+    // // Verify customer infography visibility have no data
+    // await customerDemographyPage.verifyAllsectionNoOrderData();
+    await customerDemographyPage.validateNoCustomerData();
 });

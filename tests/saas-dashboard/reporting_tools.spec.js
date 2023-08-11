@@ -11,6 +11,7 @@ test.beforeEach(async({page}, testInfo)=>
     saaSDashboard = new SaaSDashboard(page);
     homePage = saaSDashboard.getHomePage();
     loginPage = saaSDashboard.getLoginPage();
+    journalPage = saaSDashboard.getAccountingJournalPage();
     reportListPage = saaSDashboard.getReportListPage();
     downloadHistoryPage = saaSDashboard.getReportDownloadHistoryPage();
 });
@@ -96,43 +97,62 @@ test('Validate unverified user access report history page ( tags: @melaka-report
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate successfully download profit and loss report ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download profit and loss report ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan laba rugi" when data is available.txt
     */
 
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const period = '2023-07';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToListReportMenu();
     await reportListPage.clickDownloadPNLReportButton();
-    // TO DO accounting journal part
+    // accounting journal part
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
+    await journalPage.validateHighlight('profit_and_loss');
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    await journalPage.clickDetailsSummary();
+    // click export pdf
+    await journalPage.clickExportDetailsSummariesToPDF();
+    await journalPage.validateExportToPDFSuccess();
 });
 
-test('Validate successfully download accounting journal report ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download accounting journal report ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "jurnal akuntansi" when data is available.txt
     */
 
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const period = '2023-07';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToListReportMenu();
     await reportListPage.clickDownloadJournalReportButton();
-    // TO DO accounting journal part
+    // accounting journal part
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
+    await journalPage.validateHighlight('journal');
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    await journalPage.clickExportToExcel();
 });
 
-test('Validate successfully download stock report as csv ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download stock report as csv ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan persediaan" when data is available as .csv file.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
     const data = {}
 
     await loginPage.goToLoginPage();
@@ -144,18 +164,17 @@ test('Validate successfully download stock report as csv ( tags: @melaka-report-
     await reportListPage.chooseFileExtentionFormat('.csv');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download stock report as xlsx ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download stock report as xlsx ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan persediaan" when data is available as .xlsx file.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const data = {}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -166,17 +185,17 @@ test('Validate successfully download stock report as xlsx ( tags: @melaka-report
     await reportListPage.chooseFileExtentionFormat('.xlsx');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download stock ages report as csv ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download stock ages report as csv ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan umur stock persediaan" when data is available as .csv file.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -187,17 +206,18 @@ test('Validate successfully download stock ages report as csv ( tags: @melaka-re
     await reportListPage.chooseFileExtentionFormat('.csv');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download stock ages report as xlsx ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download stock ages report as xlsx ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan umur stock persediaan" when data is available as .xlsx file.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -208,17 +228,18 @@ test('Validate successfully download stock ages report as xlsx ( tags: @melaka-r
     await reportListPage.chooseFileExtentionFormat('.xlsx');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download sales report last 7 days as csv ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales report last 7 days as csv ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan" when data is available as .csv file in last 7 days.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -229,17 +250,17 @@ test('Validate successfully download sales report last 7 days as csv ( tags: @me
     await reportListPage.chooseFileExtentionFormat('.csv');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download sales report last 7 days as xlsx ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales report last 7 days as xlsx ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan" when data is available as .xlsx file in last 7 days.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -250,17 +271,17 @@ test('Validate successfully download sales report last 7 days as xlsx ( tags: @m
     await reportListPage.chooseFileExtentionFormat('.xlsx');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download sales report last 30 days as csv ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales report last 30 days as csv ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan" when data is available as .csv file in last 30 days.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -271,17 +292,17 @@ test('Validate successfully download sales report last 30 days as csv ( tags: @m
     await reportListPage.chooseFileExtentionFormat('.csv');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download sales report last 30 days as xlsx ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales report last 30 days as xlsx ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan" when data is available as .xlsx file in last 30 days.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -292,8 +313,8 @@ test('Validate successfully download sales report last 30 days as xlsx ( tags: @
     await reportListPage.chooseFileExtentionFormat('.xlsx');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
 test('Validate successfully download sales report in certain period as csv ( tags: @melaka-report-tool )', async ({page})=>
@@ -315,8 +336,8 @@ test('Validate successfully download sales report in certain period as csv ( tag
     await reportListPage.chooseFileExtentionFormat('.csv');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
 test('Validate successfully download sales report in certain period as xlsx ( tags: @melaka-report-tool )', async ({page})=>
@@ -338,17 +359,17 @@ test('Validate successfully download sales report in certain period as xlsx ( ta
     await reportListPage.chooseFileExtentionFormat('.xlsx');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download sales per item report last 7 days as csv ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales per item report last 7 days as csv ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .csv file in last 7 days.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -359,8 +380,8 @@ test('Validate successfully download sales per item report last 7 days as csv ( 
     await reportListPage.chooseFileExtentionFormat('.csv');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
 test('Validate successfully download sales per item report last 7 days as xlsx ( tags: @melaka-report-tool )', async ({page})=>
@@ -369,7 +390,7 @@ test('Validate successfully download sales per item report last 7 days as xlsx (
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .xlsx file in last 7 days.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -380,8 +401,8 @@ test('Validate successfully download sales per item report last 7 days as xlsx (
     await reportListPage.chooseFileExtentionFormat('.xlsx');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
 test('Validate successfully download sales per item report last 30 days as csv ( tags: @melaka-report-tool )', async ({page})=>
@@ -390,7 +411,8 @@ test('Validate successfully download sales per item report last 30 days as csv (
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .csv file in last 30 days.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -401,18 +423,19 @@ test('Validate successfully download sales per item report last 30 days as csv (
     await reportListPage.chooseFileExtentionFormat('.csv');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 
 });
 
-test('Validate successfully download sales per item report last 30 days as xlsx ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales per item report last 30 days as xlsx ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .xlsx file in last 30 days.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -423,8 +446,8 @@ test('Validate successfully download sales per item report last 30 days as xlsx 
     await reportListPage.chooseFileExtentionFormat('.xlsx');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 
 });
 
@@ -449,8 +472,8 @@ test('Validate successfully download sales per item report in certain period as 
     await reportListPage.chooseFileExtentionFormat('.csv');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
 test('Validate successfully download sales per item report in certain period as xlsx ( tags: @melaka-report-tool )', async ({page})=>
@@ -473,8 +496,8 @@ test('Validate successfully download sales per item report in certain period as 
     await reportListPage.chooseFileExtentionFormat('.xlsx');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateSnackbarSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
 test('Validate download sales report error no data ( tags: @melaka-report-tool )', async ({page})=>

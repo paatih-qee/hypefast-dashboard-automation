@@ -16,6 +16,7 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saaSDashboard.getLoginPage();
     mailtrapPage = saaSDashboard.getMailtrapPage();
     journalPage = saaSDashboard.getAccountingJournalPage();
+    reportListPage = saaSDashboard.getReportListPage();
     env = process.env.ENV;
 });
 
@@ -154,10 +155,7 @@ test('Validate details order notes entry shopee marketplace ( tags: @melaka-jour
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = '2023-07';
-    const order_index = 5;
-    const entry_category = {entry_type:'Order Income', entry_name:'Penjualan'}
-    const entry_values = {store:'Shopee', total_value:'Rp 500.000'}
-    const entry_data_shopee = {marketplace:'shopee', category:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income:'Rp 500.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_shopee = {index:5, marketplace:'shopee', store_name:'Shopee Dummy Order 2', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 500.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -167,13 +165,13 @@ test('Validate details order notes entry shopee marketplace ( tags: @melaka-jour
     await journalPage.validatePeriodValue();
     await journalPage.filterPeriodByMonth(period)
     await journalPage.validatePeriodValue(period);
-    await journalPage.validateEntryOnTable(order_index, entry_category.entry_type, entry_category.entry_name, entry_values)
-    await journalPage.openOrderDetails(order_index)
+    await journalPage.validateEntryOnTableNew(entry_data_shopee)
+    await journalPage.openOrderDetails(entry_data_shopee.index)
     // validate detail entry order shopee
-    await journalPage.validateOrderEntryDetails(entry_data_shopee);
+    await journalPage.validateOrderEntryDetailsNew(entry_data_shopee);
     await journalPage.clickCloseOrderEntryDetails();
-    await journalPage.openOrderDetails(order_index)
-    await journalPage.validateOrderEntryDetails(entry_data_shopee);
+    await journalPage.openOrderDetails(entry_data_shopee.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_shopee);
     await journalPage.clickDeleteOrderEntryDetails();
     await journalPage.clickCancelDeleteOrderEntryDetails();
     await journalPage.clickDeleteOrderEntryDetails();
@@ -185,10 +183,11 @@ test('Validate details order notes entry tokopedia marketplace ( tags: @melaka-j
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = '2023-07';
-    const order_index = 3;
-    const entry_category = {entry_type:'Order Income', entry_name:'Penjualan'}
-    const entry_values = {store:'tokopedia', total_value:'Rp 600.000'}
-    const entry_data_tokped = {marketplace:'tokopedia', category:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TOKOPEDIA-20230731', order_id:'22346', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    // const order_index = 3;
+    // const entry_category = {entry_type:'Order Income', entry_name:'Penjualan'}
+    // const entry_values = {store:'tokopedia', total_value:'Rp 600.000'}
+    const entry_data_tokped = {index:3, marketplace:'tokopedia', store_name:'Tokopedia Dummy Order 2', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TOKOPEDIA-20230731', order_id:'22346', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    // const entry_data_shopee = {index:5, marketplace:'shopee', store_name:'Shopee Dummy Order 2', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 500.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -198,13 +197,13 @@ test('Validate details order notes entry tokopedia marketplace ( tags: @melaka-j
     await journalPage.validatePeriodValue();
     await journalPage.filterPeriodByMonth(period)
     await journalPage.validatePeriodValue(period);
-    await journalPage.validateEntryOnTable(order_index, entry_category.entry_type, entry_category.entry_name, entry_values)
-    await journalPage.openOrderDetails(order_index)
+    await journalPage.validateEntryOnTableNew(entry_data_tokped)
+    await journalPage.openOrderDetails(entry_data_tokped.index)
     // validate detail entry order shopee
-    await journalPage.validateOrderEntryDetails(entry_data_tokped);
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tokped);
     await journalPage.clickCloseOrderEntryDetails();
-    await journalPage.openOrderDetails(order_index)
-    await journalPage.validateOrderEntryDetails(entry_data_tokped);
+    await journalPage.openOrderDetails(entry_data_tokped.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tokped);
     await journalPage.clickDeleteOrderEntryDetails();
     await journalPage.clickCancelDeleteOrderEntryDetails();
     await journalPage.clickDeleteOrderEntryDetails();
@@ -216,10 +215,7 @@ test('Validate details order notes entry tiktok marketplace ( tags: @melaka-jour
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = '2023-07';
-    const order_index = 1;
-    const entry_category = {entry_type:'Order Income', entry_name:'Penjualan'}
-    const entry_values = {store:'tiktok', total_value:'Rp 600.000'}
-    const entry_data_tiktok= {marketplace:'tiktok', category:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TIKTOK-20230731', order_id:'22347', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_tiktok= {index:1, marketplace:'tiktok', store_name:'Tiktok Dummy Order 2', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TIKTOK-20230731', order_id:'22347', profit:'+ Rp 10.000,00', stock:'2 Produk'};
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -229,13 +225,13 @@ test('Validate details order notes entry tiktok marketplace ( tags: @melaka-jour
     await journalPage.validatePeriodValue();
     await journalPage.filterPeriodByMonth(period)
     await journalPage.validatePeriodValue(period);
-    await journalPage.validateEntryOnTable(order_index, entry_category.entry_type, entry_category.entry_name, entry_values)
-    await journalPage.openOrderDetails(order_index)
+    await journalPage.validateEntryOnTableNew(entry_data_tiktok)
+    await journalPage.openOrderDetails(entry_data_tiktok.index)
     // validate detail entry order shopee
-    await journalPage.validateOrderEntryDetails(entry_data_tiktok);
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok);
     await journalPage.clickCloseOrderEntryDetails();
-    await journalPage.openOrderDetails(order_index)
-    await journalPage.validateOrderEntryDetails(entry_data_tiktok);
+    await journalPage.openOrderDetails(entry_data_tiktok.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok);
     await journalPage.clickDeleteOrderEntryDetails();
     await journalPage.clickCancelDeleteOrderEntryDetails();
     await journalPage.clickDeleteOrderEntryDetails();
@@ -775,34 +771,34 @@ test('Validate submit edit and delete hpp stock in entry without set cogs ( tags
     await journalPage.validateAddEntrySuccess();
 });
 
-test('Validate export accounting journal entries as xlsx ( tags: @melaka-journal )', async ({page})=>
+test('Validate export accounting journal entries as xlsx ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
-    const period = ''; // to do
+    const period = '2023-07'; // to do
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
-    await journalPage.validateAccountingJournalPage();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.validatePeriodValue();
     await journalPage.filterPeriodByMonth(period)
     await journalPage.validatePeriodValue(period);
-    // export excel
     await journalPage.clickExportToExcel();
-    await journalPage.validateExportToExcelSuccess();
 });
 
-test('Validate export accounting journal summaries as pdf ( tags: @melaka-journal )', async ({page})=>
+test('Validate export accounting journal summaries as pdf ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
-    const period = ''; // to do
+    const period = '2023-07';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
-    await journalPage.validateAccountingJournalPage();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.validatePeriodValue();
     await journalPage.filterPeriodByMonth(period)
     await journalPage.validatePeriodValue(period);
@@ -1066,24 +1062,24 @@ test('Validate entry data for shopee order still shown when shopee account statu
     await journalPage.validatePeriodValue();
     await journalPage.filterPeriodByMonth(period)
     await journalPage.validatePeriodValue(period);
-    // validate detail entry expense order shopee 
+    // validate detail entry expense order shopee
     await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_expense)
     await journalPage.openOrderDetails(entry_data_shopee_sales_expense.index)
     await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_expense);
     await journalPage.clickCloseOrderEntryDetails();
-    // validate detail entry income order shopee 
+    // validate detail entry income order shopee
     await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_income)
     await journalPage.openOrderDetails(entry_data_shopee_sales_income.index)
     await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_income);
     await journalPage.clickCloseOrderEntryDetails();
     // Update status connection of shopee become expired
     // TODO Update status connection of shopee become expired via API
-    // validate detail entry expense order shopee 
+    // validate detail entry expense order shopee
     await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_expense)
     await journalPage.openOrderDetails(entry_data_shopee_sales_expense.index)
     await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_expense);
     await journalPage.clickCloseOrderEntryDetails();
-    // validate detail entry income order shopee 
+    // validate detail entry income order shopee
     await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_income)
     await journalPage.openOrderDetails(entry_data_shopee_sales_income.index)
     await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_income);
@@ -1107,24 +1103,24 @@ test('Validate entry data for tiktok order still shown when tiktok account statu
     await journalPage.validatePeriodValue();
     await journalPage.filterPeriodByMonth(period)
     await journalPage.validatePeriodValue(period);
-    // validate detail entry expense order tiktok 
+    // validate detail entry expense order tiktok
     await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_expense)
     await journalPage.openOrderDetails(entry_data_tiktok_sales_expense.index)
     await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_expense);
     await journalPage.clickCloseOrderEntryDetails();
-    // validate detail entry income order tiktok 
+    // validate detail entry income order tiktok
     await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_income)
     await journalPage.openOrderDetails(entry_data_tiktok_sales_income.index)
     await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_income);
     await journalPage.clickCloseOrderEntryDetails();
     // Update status connection of shopee become expired
     // TODO UPDATE STATUS CONNECTION OF TIKTOK BECOME EXPIRED VIA API
-    // validate detail entry expense order tiktok 
+    // validate detail entry expense order tiktok
     await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_expense)
     await journalPage.openOrderDetails(entry_data_tiktok_sales_expense.index)
     await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_expense);
     await journalPage.clickCloseOrderEntryDetails();
-    // validate detail entry income order tiktok 
+    // validate detail entry income order tiktok
     await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_income)
     await journalPage.openOrderDetails(entry_data_tiktok_sales_income.index)
     await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_income);

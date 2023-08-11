@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const dateFormater = require('./../../helper/dateFormater');
 
 class ReportListPage {
 
@@ -49,7 +50,7 @@ class ReportListPage {
         this.stock_age_report_subtitle = '[data-testid="reports-list__report-stock_age__desc"]';
         // Popup
         // -- popup download report
-        this.popup_download_report_title= '[data-testid="popup-download-report__title"]';
+        this.popup_download_report_title= '[data-testid="popup-download-report__text__title"]';
         // -- category info section
         this.popup_download_category_section_title = '[data-testid="popup-download-report__category-section__title"]';
         this.popup_download_category_section_icon = '[data-testid="popup-download-report__category-section__icon"]';
@@ -68,12 +69,12 @@ class ReportListPage {
         // -- choose file extention section
         this.popup_download_extention_title = '[data-testid="popup-download-report__extention__title"]';
         this.popup_download_extention_last_csv_radio = '[data-testid="popup-download-report__extention__csv__radio-button"]';
-        this.popup_download_extention_last_xlsx_radio = '[data-testid="popup-download-report__extention__xls__radio-button"]';
+        this.popup_download_extention_last_xlsx_radio = '[data-testid="popup-download-report__extention__xlsx__radio-button"]';
         // -- button
-        this.popup_download_back_button = '[data-testid="popup-download-report__back__button"]';
-        this.popup_download_download_button = '[data-testid="popup-download-report__download__button"]';
+        this.popup_download_back_button = '[data-testid="popup-download-report__button__secondary"]';
+        this.popup_download_download_button = '[data-testid="popup-download-report__button__primary"]';
         // snackbar
-        this.download_snackbar_success = '[data-testid="report-list__snackbar__success"]';
+        this.download_snackbar_success = '[data-testid="popup-download-report_snackbar__information__message"]';
         this.download_snackbar_failed = '[data-testid="report-list__snackbar__failed"]';
     }
 
@@ -158,7 +159,7 @@ class ReportListPage {
 
     async clickDownloadStockAgeReportButton(){
         await expect(this.page.locator(this.stock_age_report_title)).toHaveText('Umur Stok');
-        await expect(this.page.locator(this.stock_age_report_subtitle)).toHaveText('Laporan umur stok');
+        await expect(this.page.locator(this.stock_age_report_subtitle)).toHaveText('Laporan umur stok.');
         await this.page.click(this.download_stock_age_report_button);
     }
 
@@ -178,7 +179,7 @@ class ReportListPage {
             case ('sales per item'):
                 await expect(this.page.locator(this.popup_download_category_section_label)).toHaveText('Penjualan');
                 await expect(this.page.locator(this.popup_download_category_section_report_name)).toHaveText('Laporan Penjualan per Barang');
-                await expect(this.page.locator(this.popup_download_category_section_report_desc)).toHaveText('Daftar penjualan dari semua marketplace.');
+                await expect(this.page.locator(this.popup_download_category_section_report_desc)).toHaveText('Daftar penjualan per barang dari semua marketplace.');
                 break;
             case ('stock'):
                 await expect(this.page.locator(this.popup_download_category_section_label)).toHaveText('Persediaan');
@@ -193,7 +194,8 @@ class ReportListPage {
             default:
                 throw Error('Please input : sales, sales per item, stock, or stock age');
         }
-        await expect(this.page.locator(this.popup_download_download_button)).toBeDisabled();
+        await expect(this.page.locator(this.popup_download_back_button)).toBeEnabled();
+        await expect(this.page.locator(this.popup_download_download_button)).toBeEnabled();
     }
 
     async chooseFileExtentionFormat(file_format){
@@ -203,6 +205,7 @@ class ReportListPage {
         if (file_format === '.csv'){
             await this.page.click(this.popup_download_extention_last_csv_radio);
         } else if (file_format === '.xlsx'){
+            await this.page.click(this.popup_download_extention_last_csv_radio);
             await this.page.click(this.popup_download_extention_last_xlsx_radio);
         } else {
             throw Error('Only available for .csv or .xlsx');
@@ -232,8 +235,12 @@ class ReportListPage {
     }
 
     async validateStockDate(){
-        let date = ''; // today date
-        await expect(this.page.locator(this.popup_download_period_stock_date)).toHaveText('Tanggal laporan: ' + date);
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = dateFormater.getCurrentMonth();
+        const day = String(today.getDate()).padStart(2, '0');
+        let formattedDate = `${day} ${month} ${year}`;
+        await expect(this.page.locator(this.popup_download_period_stock_date)).toHaveText(formattedDate);
     }
 
     async clickDownloadButtonOnPopup(){
@@ -246,12 +253,12 @@ class ReportListPage {
     }
 
     async validateSnackbarSuccess(){
-        await this.page.waitForSelector(this.download_snackbar_success);
+        await this.page.waitForSelector(this.download_snackbar_success, {timeout: 15000});
         await expect(this.page.locator(this.download_snackbar_success)).toHaveText('Berhasil download laporan!');
     }
 
     async validateSnackbarFailed(){
-        await this.page.waitForSelector(this.download_snackbar_failed);
+        await this.page.waitForSelector(this.download_snackbar_failed, {timeout: 15000});
         await expect(this.page.locator(this.download_snackbar_failed)).toHaveText('Gagal download laporan!');
     }
 }

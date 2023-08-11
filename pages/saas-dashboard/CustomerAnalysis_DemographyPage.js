@@ -9,7 +9,7 @@ constructor(page) {
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     this.parent = new CustomerAnalysisPage(this.page);
     // page title
-    this.infografis_pelanggan_page_title = '//div[3]//span[contains(text(),"Analisa Pelanggan")]';
+    this.infografis_pelanggan_page_title = '[data-testid="customer-analysis__title"]';
     // notification bar
     this.notification_seller_academy_text = '[data-testid="demographics__text__notification-message"]';
     this.notification_seller_academy_text_link = '[data-testid="demographics__text-link__to-seller-academy"]';

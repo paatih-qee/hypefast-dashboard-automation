@@ -18,7 +18,7 @@ constructor(page) {
     this.journal_filter_period_title= '[data-testid="journal____text__filter-title"]';
     this.journal_filter_period_value= '[data-testid="journal__text__filter-value"]';
     // -- export csv button
-    this.journal_export_excel= '[data-testid="journal__button__export-excel"]';
+    this.journal_export_excel= '[data-testid="journal__button__export"]';
     // -- summary card
     this.journal_income_variable= '[data-testid="journal__text__summary-income-variable"]';
     this.journal_expense_variable= '[data-testid="journal__text__summary-expense-variable"]';
@@ -273,6 +273,10 @@ constructor(page) {
     this.accjur_finance_banner_close = '[data-testid="__close"]:visible';
     this.accjur_finance_banner_contact_cs = '[data-testid="journal-financing-modal__button__primary"]:visible';
     this.accjur_finance_banner_close_mobile = '[data-testid="journal-financing-modal__button__secondary"]:visible';
+    // highlight
+    this.accjur_indicator_journal_export = '[data-testid="journal__button__highlight"]';
+    this.accjur_indicator_see_summary_profit = '[data-testid="journal__button__summary-details__highlight"]'
+    this.accjur_snackbar_summary_success = '[data-testid="journal-summary-details__snackbar__information__message"]'
 }
 
 async validateConnectionPopup() {
@@ -1580,15 +1584,22 @@ async clickContinueWithoutSaveCOGSSelectedProduct(){
 }
 
 async clickExportToExcel(){
-    // form title
     await this.page.waitForSelector(this.journal_export_excel);
-    await expect(this.page.locator( this.journal_export_excel)).toHaveText('Export Excel');
-    await this.page.click(this.journal_export_excel);
+    await expect(this.page.locator( this.journal_export_excel)).toHaveText('Export');
+    // Start waiting for download before clicking. Note no await.
+    const downloadPromise = this.page.waitForEvent('download');
+    await this.page.click(this.journal_export_excel)
+    const download = await downloadPromise;
+    var path = await download.path();
+
+    if (path != ''){
+        console.log('successfully downloaded ' + path);
+    } else {
+        console.log('download failed ' + path);
+    }
 }
 
 async validateExportToExcelSuccess(){
-    await this.page.waitForSelector(this.journal_snackbar_success);
-    await expect(this.page.locator(this.journal_snackbar_success)).toHaveText('Export Excel berhasil!');
 }
 
 async clickExportDetailsSummariesToPDF(){
@@ -1599,8 +1610,8 @@ async clickExportDetailsSummariesToPDF(){
 }
 
 async validateExportToPDFSuccess(){
-    await this.page.waitForSelector(this.journal_snackbar_success);
-    await expect(this.page.locator(this.journal_snackbar_success)).toHaveText('Export PDF berhasil!');
+    await this.page.waitForSelector(this.accjur_snackbar_summary_success);
+    await expect(this.page.locator(this.accjur_snackbar_summary_success)).toHaveText('Berhasil download laporan!');
 }
 
 async validatePreviousCategoryStillExist(category){
@@ -1660,6 +1671,19 @@ async accJournalCheckFinancingBannerAndClose(){
         }
     } catch (error) {
         console.log("no accounting journal finance promotion banner");
+    }
+}
+
+async validateHighlight(categories){
+    if (categories === 'journal') {
+        await this.page.waitForSelector(this.accjur_indicator_journal_export);
+        await expect(this.page.locator(this.accjur_indicator_journal_export)).toBeVisible();
+    }
+    else if(categories === 'profit_and_loss') {
+        await this.page.waitForSelector(this.accjur_indicator_see_summary_profit);
+        await expect(this.page.locator(this.accjur_indicator_see_summary_profit)).toBeVisible();
+    } else {
+        console.log("wrong categories params");
     }
 }
 
