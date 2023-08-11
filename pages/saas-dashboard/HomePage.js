@@ -42,7 +42,7 @@ constructor(page) {
     this.melaka_catalog_promotion_menu = '[data-testid="home__menu__promotion-catalog"]:visible';
     this.laporan_menu = '[data-testid="home__menu__reports"]:visible';
     this.report_list_submenu = '[data-testid="home__submenu__reports_list"]:visible';
-    this.download_history_submenu = '[data-testid="home__submenu__download-history"]:visible';
+    this.download_history_submenu = '[data-testid="home__submenu__reports_history"]:visible';
 
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
@@ -1483,6 +1483,7 @@ async goToListReportMenu() {
     if (await collapse) {
         await this.page.click(this.laporan_menu);
     }
+    await this.page.waitForSelector(this.report_list_submenu);
     await this.page.click(this.report_list_submenu);
 }
 
@@ -1491,10 +1492,10 @@ async goToDownloadHistoryMenu() {
     await this.checkMobileView();
     // Go to List Report Menu
     let collapse = this.page.locator('[data-testid="home__menu__reports"] .rotate-0').isVisible();
-    console.log(await collapse)
     if (await collapse) {
         await this.page.click(this.laporan_menu);
     }
+    await this.page.waitForSelector(this.download_history_submenu)
     await this.page.click(this.download_history_submenu);
 }
 

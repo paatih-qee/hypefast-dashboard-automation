@@ -12,19 +12,19 @@ class ReportDownloadHistoryPage {
         this.report_download_history_title= '[data-testid="report-download-history__title"]';
         this.report_download_history_subtile = '[data-testid="report-download-history__subtitle"]';
         // no data
-        this.image_no_data = '[data-testid="report-download-history__no-data__image"]';
-        this.no_data_section_title = '[data-testid="report-download-history__no-data__title"]';
-        this.no_data_section_description = '[data-testid="report-download-history__no-data__desc"]';
+        this.image_no_data = '[data-testid="report-download-history__image__empty-state"]';
+        this.no_data_section_title = '[data-testid="report-download-history__title__empty-state"]';
+        this.no_data_section_description = '[data-testid="report-download-history__description__empty-state"]';
         // table
         // -- header
         this.header_category = '[data-testid="report-download-history__category__header"]';
         this.header_report_name = '[data-testid="report-download-history__report-name__header"]';
         this.header_download_time = '[data-testid="report-download-history__download-time__header"]';
         // -- value
-        this.category_label = '[data-testid="report-download-history__category__label"]';
-        this.report_name = '[data-testid="report-download-history__report-name__text"]';
-        this.report_period = '[data-testid="report-download-history__report-period__text"]';
-        this.download_time = '[data-testid="report-download-history__download-time__text"]';
+        this.category_label = '[data-testid="report-download-history__category__label"]:visible';
+        this.report_name = '[data-testid="report-download-history__report-name__text"]:visible';
+        this.report_period = '[data-testid="report-download-history__report-period__text"]:visible';
+        this.download_time = '[data-testid="report-download-history__download-time__text"]:visible';
         // pagination
         this.data_per_page_filter = '[data-testid="report_download_history__dropdown__data-per-page-filter"]';
         // this.data_per_page_10 = '[data-testid="report_download_history__dropdown__data-per-page-filter"]>option[value="10"]';
@@ -39,7 +39,7 @@ class ReportDownloadHistoryPage {
         // top of page
         await this.page.waitForSelector(this.breadcrum_report_download_history);
         await expect(this.page.locator(this.report_download_history_title)).toHaveText('Riwayat Download Laporan');
-        await expect(this.page.locator(this.report_download_history_subtile)).toHaveText('Laporan mengenai bisnismu yang dapat kamu Informasi riwayat download dalam 3 bulan terakhir.');
+        await expect(this.page.locator(this.report_download_history_subtile)).toHaveText('Informasi riwayat download dalam 3 bulan terakhir.');
     }
 
     async validateEmptyDownloadHistory(){
@@ -55,10 +55,10 @@ class ReportDownloadHistoryPage {
         await expect(this.page.locator(this.header_report_name)).toHaveText('Nama Laporan');
         await expect(this.page.locator(this.header_download_time)).toHaveText('Waktu Export/Download');
         // row value
-        await expect(this.page.locator(this.category_label)).toBeVisible();
-        await expect(this.page.locator(this.report_name)).toBeVisible();
-        await expect(this.page.locator(this.report_period)).toBeVisible();
-        await expect(this.page.locator(this.download_time)).toBeVisible();
+        await expect(this.page.locator(this.category_label).nth(0)).toBeVisible();
+        await expect(this.page.locator(this.report_name).nth(0)).toBeVisible();
+        await expect(this.page.locator(this.report_period).nth(0)).toBeVisible();
+        await expect(this.page.locator(this.download_time).nth(0)).toBeVisible();
     }
 
     async validateLatestDownloadHistory(data){

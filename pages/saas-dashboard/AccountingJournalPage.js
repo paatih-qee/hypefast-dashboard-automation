@@ -195,14 +195,15 @@ constructor(page) {
     this.journal_entries_details_title = '[data-testid="journal-entries-details__text__title"]';
     this.journal_entries_details_category_title = '[data-testid="journal-entries-details__text__category-title"]';
     this.journal_entries_details_category_icon = '[data-testid="journal-entries-details__text__category-icon"]';
-    this.journal_entries_details_marketplace = '[data-testid="journal-entries-details__text__marketplace]';
+    this.journal_entries_details_marketplace = '[data-testid="journal-entries-details__text__marketplace"]';
     this.journal_entries_details_marketplace_icon = '[data-testid="journal-entries-details__text__marketplace-icon"]';
     this.journal_entries_details_category_value = '[data-testid="journal-entries-details__text__category-value"]';
     this.journal_entries_details_category_label = '[data-testid="journal-entries-details__text__category-label"]';
     this.journal_entries_details_date_title = '[data-testid="journal-entries-details__text__date-title"]';
     this.journal_entries_details_date_value = '[data-testid="journal-entries-details__text__date-value"]';
     this.journal_entries_details_notes_title = '[data-testid="journal-entries-details__text__notes-title"]';
-    this.journal_entries_details_notes_value = '[data-testid="journal-entries-details__text__notes-value"]';
+    this.journal_entries_details_notes_order_id = '[data-testid="journal-entries-details__text__notes-value-order-id"]';
+    this.journal_entries_details_notes_invoice_id = '[data-testid="journal-entries-details__text__notes-value-invoice-id"]';
     this.journal_entries_details_total_title = '[data-testid="journal-entries-details__text__total-title"]';
     this.journal_entries_details_total_value = '[data-testid="journal-entries-details__text__total-value"]';
     this.journal_entries_details_deduction_title = '[data-testid="journal-entries-details__text__deduction-title"]';
@@ -659,16 +660,30 @@ async validateTableEntries(){
     await expect(this.page.locator(this.journal_table_values_expense).nth(0)).toBeVisible();
 }
 
-async validateEntryOnTable(entryType, entryName, entryValues){
+async validateEntryOnTable(index=0, entry_type, entry_name, entry_values){
     await this.validateTableEntries();
-    if (entryType === 'Income') {
-        await expect(this.page.locator(this.journal_table_categories).nth(0)).toHaveText(entryName);
-        await expect(this.page.locator(this.journal_table_values_income).nth(0)).toHaveText(entryValues);
-    } else if (entryType === 'Expense') {
-        await expect(this.page.locator(this.journal_table_categories).nth(0)).toHaveText(entryName);
-        await expect(this.page.locator(this.journal_table_values_expense).nth(0)).toHaveText(entryValues);
-    } else {
-        console.error(`${entryType} is wrong entry type, only Income or Expense allowed`);
+    switch (entry_type) {
+        case 'Income':
+            await expect(this.page.locator(this.journal_table_categories).nth(index)).toHaveText(entry_name,{ignoreCase: true});
+            await expect(this.page.locator(this.journal_table_values_income).nth(index)).toHaveText(entry_values,{ignoreCase: true});
+            break;
+        case 'Expense':
+            await expect(this.page.locator(this.journal_table_categories).nth(index)).toHaveText(entry_name,{ignoreCase: true});
+            await expect(this.page.locator(this.journal_table_values_expense).nth(index)).toHaveText(entry_values,{ignoreCase: true});
+            break;
+        case 'Order Income':
+            await expect(this.page.locator(this.journal_table_categories).nth(index)).toHaveText(entry_name,{ignoreCase: true});
+            await expect(this.page.locator(this.journal_table_marketplace).nth(index)).toHaveText(entry_values.store,{ignoreCase: true});
+            await expect(this.page.locator(this.journal_table_values_income).nth(index)).toHaveText(entry_values.total_value,{ignoreCase: true});
+            break;
+        case 'Order Expense':
+            await expect(this.page.locator(this.journal_table_categories).nth(index)).toHaveText(entry_name,{ignoreCase: true});
+            await expect(this.page.locator(this.journal_table_marketplace).nth(index)).toHaveText(entry_values.store,{ignoreCase: true});
+            await expect(this.page.locator(this.journal_table_values_expense).nth(index)).toHaveText(entry_values.total_value,{ignoreCase: true});
+            break;
+        default:
+            console.error(`${entry_type} is wrong entry type, only Income or Expense allowed`);
+            break;
     }
 }
 
@@ -819,22 +834,27 @@ async EditFormManualEntry(entry_data){
     await this.validateEditSuccess();
 }
 
+async openOrderDetails(order_index){
+    await this.page.click(this.journal_table_categories + ">>nth="+order_index)
+}
+
 async validateOrderEntryDetails(entry_data){
+    await this.page.waitForSelector(this.journal_entries_details_total_value, {timeout:10000})
     // order notes details entry
     await expect(this.page.locator(this.journal_entries_details_title)).toHaveText('Rincian Catatan');
     await expect(this.page.locator(this.journal_entries_details_category_title)).toHaveText('Kategori Catatan');
     await expect(this.page.locator(this.journal_entries_details_category_value)).toHaveText(entry_data.category);
-    await expect(this.page.locator(this.journal_entries_details_marketplace_icon)).toBeVisible();
-    await expect(this.page.locator(this.journal_entries_details_marketplace)).toHaveText(entry_data.marketplace);
-    await expect(this.page.locator(this.journal_entries_details_category_label)).toHaveText(entry_data.category_type);
+    await expect(this.page.locator(this.journal_entries_details_category_icon)).toBeVisible();
+    await expect(this.page.locator(this.journal_entries_details_marketplace)).toHaveText(entry_data.marketplace, {ignoreCase: true});
+    await expect(this.page.locator(this.journal_entries_details_category_label)).toHaveText(entry_data.label, {ignoreCase: true});
     await expect(this.page.locator(this.journal_entries_details_date_title)).toHaveText('Tanggal');
-    await expect(this.page.locator(this.journal_entries_details_date_value)).toHaveText(entry_data.date);
-    await expect(this.page.locator(this.journal_entries_details_note_title)).toHaveText('Keterangan');
-    await expect(this.page.locator(this.journal_entries_details_order_id)).toHaveText(entry_data.order_id);
-    await expect(this.page.locator(this.journal_entries_details_invoice_id)).toHaveText(entry_data.invoice_id);
-    await expect(this.page.locator(this.journal_entries_details_total_title)).toHaveText('Total Pemasukan');
-    await expect(this.page.locator(this.journal_entries_details_total_value)).toHaveText(entry_data.value);
-    await expect(this.page.locator(this.journal_entries_details_deduction_title)).toHaveText(`Potongan Penjualan (${entry_data.promotion_name}) & Biaya lainnya `);
+    await expect(this.page.locator(this.journal_entries_details_date_value)).toHaveText(entry_data.date, {ignoreCase: true});
+    await expect(this.page.locator(this.journal_entries_details_notes_title)).toHaveText('Keterangan');
+    await expect(this.page.locator(this.journal_entries_details_notes_order_id)).toHaveText('Order ID:' + entry_data.order_id, {ignoreCase: true});
+    await expect(this.page.locator(this.journal_entries_details_notes_invoice_id )).toHaveText('Invoice ID:' + entry_data.invoice_id, {ignoreCase: true});
+    await expect(this.page.locator(this.journal_entries_details_total_title)).toHaveText('Total');
+    await expect(this.page.locator(this.journal_entries_details_total_value)).toHaveText(entry_data.total_income);
+    await expect(this.page.locator(this.journal_entries_details_deduction_title)).toHaveText(`Potongan Penjualan ${entry_data.promotion_name} & Biaya lainnya `);
     await expect(this.page.locator(this.journal_entries_details_deduction_value)).toHaveText(entry_data.deduction);
     await expect(this.page.locator(this.journal_entries_details_additional_info_title)).toHaveText('Info Tambahan');
     await expect(this.page.locator(this.journal_entries_details_additional_profit_title)).toHaveText('Profit');
@@ -843,7 +863,7 @@ async validateOrderEntryDetails(entry_data){
     await expect(this.page.locator(this.journal_entries_details_additional_stock_value)).toHaveText(entry_data.stock);
     await expect(this.page.locator(this.journal_entries_details_order_information)).toHaveText('Kamu tidak dapat mengubah catatan yang berasal dari Impor Dokumen Toko Online.');
     await expect(this.page.locator(this.journal_entries_details_delete_button)).toBeVisible();
-    await expect(this.page.locator(this.journal_entries_details_change_button)).toBeVisible();
+    await expect(this.page.locator(this.journal_entries_details_close_button)).toBeVisible();
 }
 
 async clickCloseOrderEntryDetails(){
@@ -853,7 +873,7 @@ async clickCloseOrderEntryDetails(){
 async clickDeleteOrderEntryDetails(){
     const question = "Penghapusan data dari orderan Toko Online tidak didukung. Untuk menghapus data, lakukan diskoneksi akun Toko Online. Klik 'Ya' untuk menuju halaman manajemen koneksi Toko Online.";
     this.page.click(this.journal_entries_details_delete_button);
-    await expect(this.page.locator(this.journal_entries_details_confirm_delete_question)).toHaveText(question);
+    await expect(this.page.locator(this.journal_entries_details_order_information)).toHaveText(question);
     await expect(this.page.locator(this.journal_entries_details_confirm_goto_marketplace_button)).toBeEnabled();
     await expect(this.page.locator(this.journal_entries_details_confirm_cancel_button)).toBeEnabled();
 
@@ -1562,7 +1582,7 @@ async accJournalCheckFinancingBannerAndClose(){
         if (mobileview) {
             await this.page.click(this.accjur_finance_banner_close_mobile);
             console.log("accounting journal mobile finance banner");
-        }    
+        }
         else if(bannerVisible) {
             await this.page.click(this.accjur_finance_banner_close);
             console.log("accounting journal desktop finance promotion banner");

@@ -564,6 +564,30 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-melaka-reporting-tool-multi-worker
+      name: 'Reporting Tools Nightly'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-melaka-report-tool --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
+
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -1250,6 +1274,29 @@ steps:
             ISSUE: "$JIRA_ISSUE_KEY"
             TRANSITION: "$JIRA_TRANSITION_NAME"
             #DEBUG: false
+  - step: &e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
+      name: 'Reporting Tools - Smoke Test - E2E Reporting Tools Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.23.1-focal
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-melaka-report-tool --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
 # SAAS / Melaka Dashboard - Smoke Test - Mobile
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Single Worker'
@@ -1627,6 +1674,7 @@ pipelines:
         - step: *saas-nightly-desktop-melaka-market-register-multi-worker
         - step: *saas-nightly-mobile-price-monitoring-multi-worker
         - step: *saas-nightly-desktop-melaka-catalog-promotion-single-worker
+        - step: *saas-nightly-desktop-melaka-reporting-tool-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -1679,6 +1727,7 @@ pipelines:
         - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-smoke-test-inapp-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1772,6 +1821,7 @@ pipelines:
         - step: *e2e-test-saas-smoke-test-inapp-single-worker
         - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:

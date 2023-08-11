@@ -2,6 +2,8 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 let env = process.env.ENV;
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -13,7 +15,7 @@ test.beforeEach(async({page}, testInfo)=>
     downloadHistoryPage = saaSDashboard.getReportDownloadHistoryPage();
 });
 
-test('Validate default daftar laporan page ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate default daftar laporan page ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/validate default daftar laporan page.txt
@@ -28,7 +30,7 @@ test('Validate default daftar laporan page ( tags: @melaka-report-tool )', async
     await reportListPage.validateAllCategories();
 });
 
-test('Validate report history when no data ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate report history when no data ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/validate download report history when empty from sidebar submenu.txt
@@ -46,7 +48,7 @@ test('Validate report history when no data ( tags: @melaka-report-tool )', async
     await downloadHistoryPage.validateEmptyDownloadHistory();
 });
 
-test('Validate report history when has data ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate report history when has data ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/validate download report history when not empty from daftar laporan page.txt
@@ -64,7 +66,7 @@ test('Validate report history when has data ( tags: @melaka-report-tool )', asyn
     await downloadHistoryPage.validateDownloadHistoryHasData();
 });
 
-test('Validate unverified user access report list page ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate unverified user access report list page ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/validate unverified user access laporan page.txt
@@ -79,7 +81,7 @@ test('Validate unverified user access report list page ( tags: @melaka-report-to
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate unverified user access report history page ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate unverified user access report history page ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/validate unverified user access laporan page.txt
