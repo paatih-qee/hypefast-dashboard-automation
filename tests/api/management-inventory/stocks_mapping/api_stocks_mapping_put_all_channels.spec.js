@@ -1,5 +1,5 @@
-const {test, expect, request} = require('@playwright/test')
-const {SaasAPIBase} = require('../../../../utils/api/SaasAPIBase')
+const {test, expect, request} = require('@playwright/test');
+const {SaasAPIBase} = require('../../../../utils/api/SaasAPIBase');
 const {StocksMappingAPI} = require('../../../../utils/api/api-inventory/stocks_mapping');
 
 let env= process.env, ENV = env.ENV, cookies = {}, response = {};

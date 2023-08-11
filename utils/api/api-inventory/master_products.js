@@ -1,6 +1,7 @@
-const { expect } = require("@playwright/test")
-const endpoint1 = '/inventory/master-products?search='
-let channels = [], obj;
+const { expect } = require("@playwright/test");
+const endpoint1 = '/inventory/master-products?search=';
+const endpoint2 = '/master-products/';
+let obj;
 let map = new Map();
 
 class MasterProductsAPI {
@@ -112,6 +113,20 @@ class MasterProductsAPI {
         return apiResponse;
     }
 
+    async getMasterProductIdOfAllChannels(cookies, product_id) {
+        const response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint2 + product_id, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            }
+        });
+        const apiResponse = await response.json();
+        const jsonData = JSON.stringify(apiResponse);
+        console.log(jsonData)
+        return apiResponse;
+    }
+
     async assertMasterProductPayload(response) {
         expect(typeof response.status_code).toEqual(typeof Number());
         expect(typeof response.message).toEqual(typeof String());
@@ -152,6 +167,34 @@ class MasterProductsAPI {
                 expect(typeof response.data[a].variant[b].created_at).toContain(typeof String());
                 expect(typeof response.data[a].variant[b].last_purchase_price).toContain(typeof Number());
             }
+        }
+    }
+
+    async assertMasterProductIdPayload(response) {
+        expect(typeof response.status_code).toEqual(typeof Number());
+        expect(typeof response.message).toEqual(typeof String());
+        expect(typeof response.data.product_name).toEqual(typeof String());
+        expect(typeof response.data.img).toEqual(typeof String());
+        expect(typeof response.data.product_sku).toEqual(typeof String());
+        expect(typeof response.data.channel).toEqual(typeof String());
+        expect(typeof response.data.description).toEqual(typeof String());
+        expect(typeof response.data.pre_order).toEqual(typeof Boolean());
+        expect(typeof response.data.condition).toEqual(typeof Number());
+        expect(typeof response.data.stock).toEqual(typeof Number());
+        expect(typeof response.data.price).toEqual(typeof Number());
+        expect(typeof response.data.weight).toEqual(typeof Number());
+        expect(typeof response.data.minimum_purchase).toEqual(typeof Number());
+        expect(typeof response.data.is_single_item).toEqual(typeof Boolean());
+        expect(typeof response.data.wholesale).toEqual(typeof Object());
+        const total_variant = response.data.variants.length
+        for (let a = 0; a < total_variant; a++) {
+            expect(typeof response.data.variants[a].id).toEqual(typeof Number());
+            expect(typeof response.data.variants[a].variant_id).toEqual(typeof Number());
+            expect(typeof response.data.variants[a].variant_name).toEqual(typeof String());
+            expect(typeof response.data.variants[a].price).toEqual(typeof Number());
+            expect(typeof response.data.variants[a].stock).toEqual(typeof Number());
+            expect(typeof response.data.variants[a].img).toEqual(typeof String());
+            expect(typeof response.data.variants[a].sku).toEqual(typeof String());
         }
     }
 }

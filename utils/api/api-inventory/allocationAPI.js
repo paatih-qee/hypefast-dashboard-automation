@@ -1,6 +1,5 @@
-const { expect } = require("@playwright/test")
-let channels = []
-let map = new Map()
+const { expect } = require("@playwright/test");
+let channels = [];
 
 class AllocationAPI {
     channel_name;

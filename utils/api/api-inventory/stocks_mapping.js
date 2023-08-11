@@ -1,5 +1,5 @@
-const { expect } = require("@playwright/test")
-const endpoint = '/inventory/master-products/stocks/mapping?'
+const { expect } = require("@playwright/test");
+const endpoint = '/inventory/master-products/stocks/mapping?';
 let channels = []
 let map = new Map();
 

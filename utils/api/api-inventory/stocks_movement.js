@@ -1,8 +1,7 @@
-const { expect } = require("@playwright/test")
+const { expect } = require("@playwright/test");
 const {MasterProductsAPI} = require("./master_products");
-const endpoint = '/inventory/master-products/stocks/movement?'
+const endpoint = '/inventory/master-products/stocks/movement?';
 let channels = []
-let map = new Map();
 
 class StocksMovementAPI {
     constructor(apiContext) {
@@ -178,6 +177,85 @@ class StocksMovementAPI {
         // Create the formatted date and time string
         const formattedDateTime = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}${timezone}`;
         return(formattedDateTime); // Output the formatted date and time
+    }
+
+    async getStocksMovementSpecificProductAllChannels(cookies, master_product_id) {
+        const response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint + 'master_product_id=' + master_product_id, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            }
+        });
+        const apiResponse = await response.json();
+        const jsonData = JSON.stringify(apiResponse);
+        console.log(jsonData)
+        return apiResponse;
+    }
+
+    async getStocksMovementAllChannels(cookies, master_product_id) {
+        const response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            }
+        });
+        const apiResponse = await response.json();
+        const jsonData = JSON.stringify(apiResponse);
+        console.log(jsonData)
+        return apiResponse;
+    }
+
+    async assertStocksMappingPayload(response) {
+        expect(typeof response.status_code).toEqual(typeof Number());
+        expect(typeof response.message).toEqual(typeof String());
+        expect(typeof response.pagination.total_items).toEqual(typeof Number());
+        expect(typeof response.pagination.per_page).toEqual(typeof Number());
+        expect(typeof response.pagination.current_page).toEqual(typeof Number());
+        expect(typeof response.pagination.total_page).toEqual(typeof Number());
+        expect(typeof response.pagination.next_url).toEqual(typeof String());
+        expect(typeof response.pagination.previous_url).toEqual(typeof String());
+        expect(typeof response.pagination.from_item).toEqual(typeof Number());
+        expect(typeof response.pagination.to_item).toEqual(typeof Number());
+        expect(typeof response.pagination.sort).toEqual(typeof String());
+
+        const total_product = response.data.length;
+        for (let a = 0; a < total_product; a++)  {
+            expect(typeof response.data[a].movement_id).toEqual(typeof Number());
+            expect(typeof response.data[a].movement).toEqual(typeof String());
+            expect(typeof response.data[a].movement_type).toEqual(typeof String());
+            expect(typeof response.data[a].activity_date).toEqual(typeof String());
+            expect(typeof response.data[a].description).toEqual(typeof String());
+            expect(typeof response.data[a].total_product).toEqual(typeof Number());
+            expect(typeof response.data[a].order_detail.channel).toEqual(typeof String());
+            expect(typeof response.data[a].order_detail.marketplace_order_id).toEqual(typeof String());
+
+            const product_list = response.data[a].product_list.length
+            for (let b = 0; b < product_list; b++) {
+                expect(typeof response.data[a].product_list[b].product_name).toContain(typeof String());
+                expect(typeof response.data[a].product_list[b].product_sku).toContain(typeof String());
+                expect(typeof response.data[a].product_list[b].product_sku).toContain(typeof String());
+                expect(typeof response.data[a].product_list[b].min_movement_amount).toContain(typeof Number());
+                expect(typeof response.data[a].product_list[b].max_movement_amount).toContain(typeof Number());
+                expect(typeof response.data[a].product_list[b].is_single_item).toContain(typeof Boolean());
+                expect(typeof response.data[a].product_list[b].total_movement_qty).toContain(typeof Number());
+                expect(typeof response.data[a].product_list[b].total_movement_amount).toContain(typeof Number());
+                expect(typeof response.data[a].product_list[b].total_variant_stock).toContain(typeof Number());
+
+                const variant = response.data[a].product_list[b].variant.length
+                for (let c = 0; c < variant; c++) {
+                    expect(typeof response.data[a].product_list[b].variant[c].variant_name).toContain(typeof String());
+                    expect(typeof response.data[a].product_list[b].variant[c].variant_img).toContain(typeof String());
+                    expect(typeof response.data[a].product_list[b].variant[c].variant_sku).toContain(typeof String());
+                    expect(typeof response.data[a].product_list[b].variant[c].variant_stock).toContain(typeof Number());
+                    expect(typeof response.data[a].product_list[b].variant[c].movement_qty).toContain(typeof Number());
+                    expect(typeof response.data[a].product_list[b].variant[c].amount).toContain(typeof Number());
+                    expect(typeof response.data[a].product_list[b].variant[c].amount_type).toContain(typeof String());
+                    expect(typeof response.data[a].product_list[b].variant[c].master_product_variant_id).toContain(typeof Number());
+                }
+            }
+        }
     }
 }
 module.exports = {StocksMovementAPI}

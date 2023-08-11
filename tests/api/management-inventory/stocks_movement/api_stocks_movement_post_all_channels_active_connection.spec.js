@@ -1,5 +1,5 @@
-const {test, expect, request} = require('@playwright/test')
-const {SaasAPIBase} = require('../../../../utils/api/SaasAPIBase')
+const {test, expect, request} = require('@playwright/test');
+const {SaasAPIBase} = require('../../../../utils/api/SaasAPIBase');
 const {StocksMovementAPI} = require('../../../../utils/api/api-inventory/stocks_movement');
 const {StocksMappingAPI} = require('../../../../utils/api/api-inventory/stocks_mapping');
 const {MasterProductsAPI} = require('../../../../utils/api/api-inventory/master_products');
