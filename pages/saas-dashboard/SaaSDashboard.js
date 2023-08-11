@@ -55,6 +55,7 @@ const {MelakaCatalogPromotionBuyerCheckoutPage} = require('./MelakaCatalogPromot
 const {MelakaCatalogPromotionBuyerPaymentPage} = require('./MelakaCatalogPromotionBuyerPaymentPage');
 const {ReportListPage} = require('./ReportListPage');
 const {ReportDownloadHistoryPage} = require('./ReportDownloadHistoryPage');
+const {MyBalancePage} = require('./MyBalancePage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -115,7 +116,8 @@ constructor(page) {
     this.melakaCatalogPromotionBuyerCheckoutPage = new MelakaCatalogPromotionBuyerCheckoutPage(this.page);
     this.melakaCatalogPromotionBuyerPaymentPage = new MelakaCatalogPromotionBuyerPaymentPage(this.page);
     this.reportListPage = new ReportListPage(this.page);
-    this.reportDownloadHistory = new ReportDownloadHistoryPage(this.page);
+    this.reportDownloadHistoryPage = new ReportDownloadHistoryPage(this.page);
+    this.myBalancePage = new MyBalancePage(this.page);
 }
 
 getLandingPage(){
@@ -342,7 +344,11 @@ getReportListPage(){
 }
 
 getReportDownloadHistoryPage(){
-    return this.reportDownloadHistory;
+    return this.reportDownloadHistoryPage;
+}
+
+getMyBalancePage(){
+    return this.myBalancePage;
 }
 
 }
