@@ -296,6 +296,33 @@ async verifyDuplicatedPrefilledVoucherProducts(...products) {
         await expect(this.page.locator(this.product_stok_sku_txt).nth(index).textContent()).toContainText(await products[x].product_stock);
     }
 }
+
+async searchProductForVoucher(product) {
+    // Assert header
+    await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Voucher Produk Baru');
+    // Add product
+    await expect(this.page.locator(this.tambah_produk_button)).toBeEnabled();
+    await this.page.click(this.tambah_produk_button);
+    // Search product
+    await this.page.waitForSelector(this.popup_cari_nama_produk_field,{timeout:10000});
+    await this.page.fill(this.popup_cari_nama_produk_field, product)
+}
+
+async validateProductVoucherFromPrimaryAccountShown(product) {
+    // Search product
+    await this.searchProductForVoucher(product);
+    // Assert product shown on product list
+    await expect(this.page.locator(`//div[@class='ml-2 w-[180px] lg:w-auto']//span[text()='${product}']`)).toBeVisible();
+}
+
+async validateProductVoucherFromNotPrimaryAccountWillNotShown(product) {
+    // Search product
+    await this.searchProductForVoucher(product);
+    // Assert product not shown on product list
+    await expect(this.page.locator(`//div[@class='ml-2 w-[180px] lg:w-auto']//span[text()='${product}']`)).not.toBeVisible();
+    await expect(this.page.locator(this.no_product_found_info)).toBeVisible();
+}
+
 }
 
 module.exports = {VoucherAddProductPage};

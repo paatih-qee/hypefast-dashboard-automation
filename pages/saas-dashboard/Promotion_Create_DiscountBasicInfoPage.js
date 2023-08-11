@@ -12,6 +12,7 @@ constructor(page) {
     this.pratinjau_progress_txt = '[data-testid="create-promotion__text__promotion-progress__step-3"]';
     //basic info section
     this.rincian_dasar_txt = '[data-testid="create-discount-basic-info__text__basic-details"]';
+    this.toko_online_label = '[data-testid="create-discount-basic-info__text__primary-online-shop-label"]';
     this.pilih_toko_online_txt = '[data-testid="create-discount-basic-info__text__choose-online-shop"]';
     this.nama_promosi_diskon_txt = '[data-testid="create-discount-basic-info__text__promotion-discount-name"]';
     this.periode_promosi_txt = '[data-testid="create-discount-basic-info__text__promotion-period"]';
@@ -516,6 +517,12 @@ async convertFormatDateForPromotionListPage(ori_date_and_time) {
     }
     const set_date = `${date} ${month_name} ${split_date[0]}`;
     return set_date
+}
+
+async validatePrimaryAccountShoplabelOnDiscountBasicInfoPage() {
+    // Assert online shop label on discount basic info page
+    await this.page.locator(this.toko_online_label).first().waitFor();
+    await expect(this.page.locator(this.toko_online_label)).toHaveText('Pilih Toko Online');
 }
 
 }

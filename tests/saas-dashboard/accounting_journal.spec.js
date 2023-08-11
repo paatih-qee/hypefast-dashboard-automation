@@ -953,3 +953,180 @@ test('Validate accounting journal summaries details when no ops expense ( tags: 
     await journalPage.clickDetailsSummary();
     await journalPage.validateDetailsSummaryIsNoOpsValue(data,period,hint);
 });
+
+// Skeleton for multiple connection
+test('Validate sales and sales discounts accounting journal summaries details for multi connection ( tags: @melaka-multi-connection-journal )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
+    const period = '2023-07';
+    // entry data tiktok 2
+    const entry_data_tiktok_sales_expense2= {index:0, marketplace:'tiktok', store_name:'Tiktok Dummy Order 2', entry_category_type:'Order Expense', entry_category_name:'Potongan Penjualan', total_expense_value:'Rp 50.000', label:'Pengeluaran', date:'31 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TIKTOK-20230731', order_id:'22347', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_tiktok_sales_income2= {index:1, marketplace:'tiktok', store_name:'Tiktok Dummy Order 2', entry_category_type:'Order Income', entry_category_name:'Penjualan', total_income_value:'Rp 600.000', label:'Pemasukan', date:'31 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TIKTOK-20230731', order_id:'22347', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    // entry data tokopedia 2
+    const entry_data_tokopedia_sales_expense2= {index:2, marketplace:'tokopedia', store_name:'Tokopedia Dummy Order 2', entry_category_type:'Order Expense', entry_category_name:'Potongan Penjualan', total_expense_value:'Rp 50.000', label:'Pengeluaran', date:'31 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TOKOPEDIA-20230731', order_id:'22346', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_tokopedia_sales_income2= {index:3, marketplace:'tokopedia', store_name:'Tokopedia Dummy Order 2', entry_category_type:'Order Income', entry_category_name:'Penjualan', total_income_value:'Rp 600.000', label:'Pemasukan', date:'31 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TOKOPEDIA-20230731', order_id:'22346', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    // entry data shopee 2
+    const entry_data_shopee_sales_expense2= {index:4, marketplace:'shopee', store_name:'Shopee Dummy Order 2', entry_category_type:'Order Expense', entry_category_name:'Potongan Penjualan', total_expense_value:'Rp 20.000', label:'Pengeluaran', date:'31 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_shopee_sales_income2= {index:5, marketplace:'shopee', store_name:'Shopee Dummy Order 2', entry_category_type:'Order Income', entry_category_name:'Penjualan', total_income_value:'Rp 500.000', label:'Pemasukan', date:'31 Jul 2023', total_income:'Rp 500.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    // entry data tiktok 1
+    const entry_data_tiktok_sales_expense= {index:6, marketplace:'tiktok', store_name:'Tiktok Dummy Order', entry_category_type:'Order Expense', entry_category_name:'Potongan Penjualan', total_expense_value:'Rp 50.000', label:'Pengeluaran', date:'30 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TIKTOK-20230731', order_id:'22347', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_tiktok_sales_income= {index:7, marketplace:'tiktok', store_name:'Tiktok Dummy Order', entry_category_type:'Order Income', entry_category_name:'Penjualan', total_income_value:'Rp 600.000', label:'Pemasukan', date:'30 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TIKTOK-20230731', order_id:'22347', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    // entry data tokopedia 1
+    const entry_data_tokopedia_sales_expense= {index:8, marketplace:'tokopedia', store_name:'Tokopedia Dummy Order', entry_category_type:'Order Expense', entry_category_name:'Potongan Penjualan', total_expense_value:'Rp 50.000', label:'Pengeluaran', date:'30 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TOKOPEDIA-20230731', order_id:'22346', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_tokopedia_sales_income= {index:10, marketplace:'tokopedia', store_name:'Tokopedia Dummy Order', entry_category_type:'Order Income', entry_category_name:'Penjualan', total_income_value:'Rp 600.000', label:'Pemasukan', date:'30 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TOKOPEDIA-20230731', order_id:'22346', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    // entry data shopee 1
+    const entry_data_shopee_sales_expense= {index:9, marketplace:'shopee', store_name:'Shopee Dummy Order', entry_category_type:'Order Expense', entry_category_name:'Potongan Penjualan', total_expense_value:'Rp 20.000', label:'Pengeluaran', date:'30 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_shopee_sales_income= {index:11, marketplace:'shopee', store_name:'Shopee Dummy Order', entry_category_type:'Order Income', entry_category_name:'Penjualan', total_income_value:'Rp 500.000', label:'Pemasukan', date:'30 Jul 2023', total_income:'Rp 500.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // validate detail entry expense order tiktok 2
+    await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_expense2)
+    await journalPage.openOrderDetails(entry_data_tiktok_sales_expense2.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_expense2);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry income order tiktok 2
+    await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_income2)
+    await journalPage.openOrderDetails(entry_data_tiktok_sales_income2.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_income2);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry expense order tokopedia 2
+    await journalPage.validateEntryOnTableNew(entry_data_tokopedia_sales_expense2)
+    await journalPage.openOrderDetails(entry_data_tokopedia_sales_expense2.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tokopedia_sales_expense2);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry income order tokopedia 2
+    await journalPage.validateEntryOnTableNew(entry_data_tokopedia_sales_income2)
+    await journalPage.openOrderDetails(entry_data_tokopedia_sales_income2.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tokopedia_sales_income2);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry expense order shopee 2
+    await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_expense2)
+    await journalPage.openOrderDetails(entry_data_shopee_sales_expense2.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_expense2);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry income order shopee 2
+    await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_income2)
+    await journalPage.openOrderDetails(entry_data_shopee_sales_income2.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_income2);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry expense order tiktok 1
+    await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_expense)
+    await journalPage.openOrderDetails(entry_data_tiktok_sales_expense.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_expense);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry income order tiktok 1
+    await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_income)
+    await journalPage.openOrderDetails(entry_data_tiktok_sales_income.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_income);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry expense order tokopedia 1
+    await journalPage.validateEntryOnTableNew(entry_data_tokopedia_sales_expense)
+    await journalPage.openOrderDetails(entry_data_tokopedia_sales_expense.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tokopedia_sales_expense);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry income order tokopedia 1
+    await journalPage.validateEntryOnTableNew(entry_data_tokopedia_sales_income)
+    await journalPage.openOrderDetails(entry_data_tokopedia_sales_income.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tokopedia_sales_income);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry expense order shopee 1
+    await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_expense)
+    await journalPage.openOrderDetails(entry_data_shopee_sales_expense.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_expense);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry income order shopee 1
+    await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_income)
+    await journalPage.openOrderDetails(entry_data_shopee_sales_income.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_income);
+    await journalPage.clickCloseOrderEntryDetails();
+});
+
+test('Validate entry data for shopee order still shown when shopee account status is expired ( tags: @melaka-multi-connection-journal )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
+    const period = '2023-07';
+    // entry data shopee
+    const entry_data_shopee_sales_expense= {index:4, marketplace:'shopee', store_name:'Shopee Dummy Order', entry_category_type:'Order Expense', entry_category_name:'Potongan Penjualan', total_expense_value:'Rp 20.000', label:'Pengeluaran', date:'31 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_shopee_sales_income= {index:5, marketplace:'shopee', store_name:'Shopee Dummy Order', entry_category_type:'Order Income', entry_category_name:'Penjualan', total_income_value:'Rp 500.000', label:'Pemasukan', date:'31 Jul 2023', total_income:'Rp 500.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // validate detail entry expense order shopee 
+    await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_expense)
+    await journalPage.openOrderDetails(entry_data_shopee_sales_expense.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_expense);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry income order shopee 
+    await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_income)
+    await journalPage.openOrderDetails(entry_data_shopee_sales_income.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_income);
+    await journalPage.clickCloseOrderEntryDetails();
+    // Update status connection of shopee become expired
+    // TODO Update status connection of shopee become expired via API
+    // validate detail entry expense order shopee 
+    await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_expense)
+    await journalPage.openOrderDetails(entry_data_shopee_sales_expense.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_expense);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry income order shopee 
+    await journalPage.validateEntryOnTableNew(entry_data_shopee_sales_income)
+    await journalPage.openOrderDetails(entry_data_shopee_sales_income.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_shopee_sales_income);
+    await journalPage.clickCloseOrderEntryDetails();
+});
+
+test('Validate entry data for tiktok order still shown when tiktok account status is expired ( tags: @melaka-multi-connection-journal )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
+    const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
+    const period = '2023-07';
+    // entry data tiktok
+    const entry_data_tiktok_sales_expense= {index:0, marketplace:'tiktok', store_name:'Tiktok Dummy Order', entry_category_type:'Order Expense', entry_category_name:'Potongan Penjualan', total_expense_value:'Rp 50.000', label:'Pengeluaran', date:'31 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TIKTOK-20230731', order_id:'22347', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_tiktok_sales_income= {index:1, marketplace:'tiktok', store_name:'Tiktok Dummy Order', entry_category_type:'Order Income', entry_category_name:'Penjualan', total_income_value:'Rp 600.000', label:'Pemasukan', date:'31 Jul 2023', total_income:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TIKTOK-20230731', order_id:'22347', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
+    await journalPage.validatePeriodValue();
+    await journalPage.filterPeriodByMonth(period)
+    await journalPage.validatePeriodValue(period);
+    // validate detail entry expense order tiktok 
+    await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_expense)
+    await journalPage.openOrderDetails(entry_data_tiktok_sales_expense.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_expense);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry income order tiktok 
+    await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_income)
+    await journalPage.openOrderDetails(entry_data_tiktok_sales_income.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_income);
+    await journalPage.clickCloseOrderEntryDetails();
+    // Update status connection of shopee become expired
+    // TODO UPDATE STATUS CONNECTION OF TIKTOK BECOME EXPIRED VIA API
+    // validate detail entry expense order tiktok 
+    await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_expense)
+    await journalPage.openOrderDetails(entry_data_tiktok_sales_expense.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_expense);
+    await journalPage.clickCloseOrderEntryDetails();
+    // validate detail entry income order tiktok 
+    await journalPage.validateEntryOnTableNew(entry_data_tiktok_sales_income)
+    await journalPage.openOrderDetails(entry_data_tiktok_sales_income.index)
+    await journalPage.validateOrderEntryDetailsNew(entry_data_tiktok_sales_income);
+    await journalPage.clickCloseOrderEntryDetails();
+});

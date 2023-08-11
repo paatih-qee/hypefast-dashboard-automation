@@ -249,3 +249,16 @@ test('Voucher - Only promotion with secheduled status can be deleted ( tags: @me
     // Delete voucher on promotion list page
     await promotionPage.editSinglePromotion();
 });*/
+
+// Skeleton for multiple connection
+test('Voucher - Validate text label sync promotion button ( tags: @melaka-voucher )', async ({page})=>
+{
+    // Login using verified email
+    await loginPage.loginWithPromotionVoucherAccount();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
+    // Assert text label sync promotion button on promotion page
+    await promotionPage.validateTextlabelSyncPromotionButton(); 
+});

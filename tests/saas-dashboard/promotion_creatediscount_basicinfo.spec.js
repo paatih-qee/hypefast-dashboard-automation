@@ -231,6 +231,21 @@ test('[Bug SAAS-2195] Discount - verify basic info validate save as draft with e
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
+// Skeleton for multiple connection
+test('Voucher - Validate label primary online shop on basic info page for product voucher and shop voucher ( tags: @melaka-discount )', async ({page})=>
+{
+    // Login using verified email
+    await loginPage.loginWithPromotionVoucherAccount();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
+    // Click new promotion
+    await promotionPage.createNewDiscount();
+    // Assert online shop label on shop discount basic info page
+    await discountBasicInfoPage.validatePrimaryAccountShoplabelOnDiscountBasicInfoPage();
+});
+
 //tambahan case untuk di validate lagi ke
 /*
     user create sampai kelar step 1, kemudian save as draft, open selected promotion "lanjutkan draft" and klik lanjutkan button without change anything. user in step 2.[state1]

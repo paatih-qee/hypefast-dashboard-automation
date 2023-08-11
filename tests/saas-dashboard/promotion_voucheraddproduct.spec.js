@@ -181,3 +181,46 @@ test('Voucher - Verify empty state no product found ( tags: @melaka-voucher @mel
     // Verify empty state no product found
     await voucherAddProductPage.verifyEmptyStateNoProductFound();
 });
+
+// Skeleton for multiple connection - voucher
+test('Validate product from primary shopee account will shown on voucher product list ( tags: @melaka-multiole_connection_voucher )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
+    const shopee_primary_account_product = 'Product account shopee a'
+
+    // Login using verified email
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click continue button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
+    // Validate product from primary account shown on voucher product list
+    await voucherAddProductPage.validateProductVoucherFromPrimaryAccountShown(shopee_primary_account_product);
+});
+
+test('Validate product from not primary shopeeaccount will shown on voucher product list ( tags: @melaka-multiole_connection_voucher )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
+    const shopee_secondary_account_product = 'Product account shopee b'
+
+    // Login using verified email
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Input basic info and click continue button on basic info page
+    await voucherBasicInfoPage.createProductVoucherWithDiscountbyPercentageAndNoLimitForMaximumDiscountPrice(product_voucher_data);
+    // Validate product from not primary account not shown on voucher product list
+    await voucherAddProductPage.validateProductVoucherFromNotPrimaryAccountWillNotShown(shopee_secondary_account_product);
+});

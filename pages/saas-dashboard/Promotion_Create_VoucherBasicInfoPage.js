@@ -10,6 +10,7 @@ constructor(page) {
     this.tambahkan_produk_progress_txt = '[data-testid="create-promotion__text__promotion-progress__step-2"]';
     this.pratinjau_progress_txt = '[data-testid="create-promotion__text__promotion-progress__step-3"]';
     // Dropdown list toko online
+    this.toko_online_label = '[data-testid="create-voucher-basic-info__text__primary-online-shop-label"]';
     this.toko_online_dropdown = '[data-testid="create-voucher-basic-info__dropdown__online-shop"]';
     this.shopee_dropdownlist = '[data-testid="create-voucher-basic-info__dropdown-list__shopee"]';
     this.tokopedia_dropdownlist = '[data-testid="create-voucher-basic-info__dropdown-list__tokopedia"]';
@@ -2163,6 +2164,11 @@ async checkShopeeChannelPrefilledValue(promotion_data){
     } else if (channel == 'Shopee Feed'){
         await expect(this.page.locator(this.channel_spesifik_shopee_feed_checkbox).isChecked()).toBeTruthy();
     }
+}
+async validatePrimaryAccountShoplabel () {
+    // Assert online shop label on voucher basic info page
+    await this.page.locator(this.toko_online_label).first().waitFor();
+    await expect(this.page.locator(this.toko_online_label)).toHaveText('Pilih Toko Online');
 }
 }
 

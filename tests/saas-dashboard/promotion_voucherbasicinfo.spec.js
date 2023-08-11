@@ -280,3 +280,24 @@ test('Voucher - Verify date picker validation ( tags: @melaka-voucher @melaka-cr
     // Validate datepicker error on voucher basic info page
     await voucherBasicInfoPage.verifyDatePickerValidation();
 });
+
+// Skeleton for multiple connection
+test('Voucher - Validate label primary online shop on basic info page for product voucher and shop voucher ( tags: @melaka-voucher )', async ({page})=>
+{
+    // Login using verified email
+    await loginPage.loginWithPromotionVoucherAccount();
+    // Select my promotion menu
+    await homePage.goToMyPromotionMenu();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
+    // Click new promotion
+    await promotionPage.createNewShopVoucher();
+    // Assert online shop label on shop voucher basic info page
+    await voucherBasicInfoPage.validatePrimaryAccountShoplabel();
+    // access to promotion online store menu
+    await homePage.goToPromotionOnlineStoreMenu();
+    // Click new promotion
+    await promotionPage.createNewProductVoucher();
+    // Assert online shop label on product voucher basic info page
+    await voucherBasicInfoPage.validatePrimaryAccountShoplabel();
+});

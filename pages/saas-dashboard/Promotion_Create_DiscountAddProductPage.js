@@ -2438,6 +2438,31 @@ async verifyDuplicatedPrefilledDiscountProducts(...products) {
     }
 }
 
+async searchProductForDicount(product) {
+    // Assert header
+    await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Diskon Baru');
+    // Add product
+    await expect(this.page.locator(this.tambah_produk_button)).toBeEnabled();
+    await this.page.click(this.tambah_produk_button);
+    // Search product
+    await this.page.waitForSelector(this.pilih_produk_popup_keyword_search,{timeout:10000});
+    await this.page.fill(this.pilih_produk_popup_keyword_search, product);
+}
+
+async validateProductDiscountFromPrimaryAccountShown(primary_product) {
+    // Search product
+    await this.searchProductForDicount(primary_product);
+    // Assert product shown on discount product list
+    await expect(this.page.locator(`//div[@class='ml-2 w-[180px] lg:w-auto']//span[text()='${primary_product}']`)).toBeVisible();
+}
+
+async validateProductDiscountFromNotPrimaryAccountWillNotShown(secondary_product) {
+    // Search product
+    await this.searchProductForDicount(secondary_product);
+    // Assert product not shown on discount product list
+    await expect(this.page.locator(`//div[@class='ml-2 w-[180px] lg:w-auto']//span[text()='${secondary_product}']`)).not.toBeVisible();
+}
+
 }
 
 module.exports = {DiscountAddProductPage};
