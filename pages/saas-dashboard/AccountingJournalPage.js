@@ -9,9 +9,9 @@ constructor(page) {
     this.url = process.env[this.env+'_SAAS_LANDINGPAGE_URL'];
     // Locators
     // Catatan Keuangan Main Page
-    this.breadcrum_catatan_keuangan = 'button:has-text("Catatan Keuangan")';
+    this.breadcrum_catatan_keuangan = '[data-testid="breadcrumbs"]';
     // -- page title
-    this.journal_title= '[data-testid="journal__text__title\\""]';
+    this.journal_title= '[data-testid="journal__text__title"]';
     this.journal_description = 'text="Rekapitulasi transaksi keuangan kamu dari toko online dan transaksi manual."';
     // -- period filter
     this.journal_filter_period= '[data-testid="journal__icon__filter"]';
@@ -204,6 +204,7 @@ constructor(page) {
     this.journal_entries_details_date_title = '[data-testid="journal-entries-details__text__date-title"]';
     this.journal_entries_details_date_value = '[data-testid="journal-entries-details__text__date-value"]';
     this.journal_entries_details_notes_title = '[data-testid="journal-entries-details__text__notes-title"]';
+    this.journal_entries_details_notes_value = '[data-testid="journal-entries-details__text__notes-value"]'
     this.journal_entries_details_notes_order_id = '[data-testid="journal-entries-details__text__notes-value-order-id"]';
     this.journal_entries_details_notes_invoice_id = '[data-testid="journal-entries-details__text__notes-value-invoice-id"]';
     this.journal_entries_details_total_title = '[data-testid="journal-entries-details__text__total-title"]';

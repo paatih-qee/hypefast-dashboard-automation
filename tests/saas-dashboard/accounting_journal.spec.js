@@ -155,7 +155,7 @@ test('Validate details order notes entry shopee marketplace ( tags: @melaka-jour
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = '2023-07';
-    const entry_data_shopee = {index:5, marketplace:'shopee', store_name:'Shopee Dummy Order 2', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 500.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_shopee = {index:5, marketplace:'shopee', store_name:'Shopee Dummy Order 2', entry_category_type:'Order Income', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 500.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -183,11 +183,7 @@ test('Validate details order notes entry tokopedia marketplace ( tags: @melaka-j
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = '2023-07';
-    // const order_index = 3;
-    // const entry_category = {entry_type:'Order Income', entry_name:'Penjualan'}
-    // const entry_values = {store:'tokopedia', total_value:'Rp 600.000'}
-    const entry_data_tokped = {index:3, marketplace:'tokopedia', store_name:'Tokopedia Dummy Order 2', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TOKOPEDIA-20230731', order_id:'22346', profit:'+ Rp 10.000,00', stock:'2 Produk'};
-    // const entry_data_shopee = {index:5, marketplace:'shopee', store_name:'Shopee Dummy Order 2', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 500.000', promotion_name:'', deduction:'- Rp 20.000', invoice_id:'', order_id:'22345', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_tokped = {index:3, marketplace:'tokopedia', store_name:'Tokopedia Dummy Order 2', entry_category_type:'Order Income', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TOKOPEDIA-20230731', order_id:'22346', profit:'+ Rp 10.000,00', stock:'2 Produk'};
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -215,7 +211,7 @@ test('Validate details order notes entry tiktok marketplace ( tags: @melaka-jour
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];
     const period = '2023-07';
-    const entry_data_tiktok= {index:1, marketplace:'tiktok', store_name:'Tiktok Dummy Order 2', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TIKTOK-20230731', order_id:'22347', profit:'+ Rp 10.000,00', stock:'2 Produk'};
+    const entry_data_tiktok= {index:1, marketplace:'tiktok', store_name:'Tiktok Dummy Order 2', entry_category_type:'Order Income', entry_category_name:'Penjualan', label:'pemasukan', date:'31 Jul 2023', total_income_value:'Rp 600.000', promotion_name:'', deduction:'- Rp 50.000', invoice_id:' TIKTOK-20230731', order_id:'22347', profit:'+ Rp 10.000,00', stock:'2 Produk'};
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);

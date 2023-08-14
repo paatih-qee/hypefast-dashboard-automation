@@ -226,8 +226,8 @@ class ReportListPage {
             case ('Certain Period'):
                 await this.page.click(this.popup_download_period_choose_period);
                 await this.page.waitForSelector(this.popup_download_period_waktu_mulai);
-                await this.page.fill(this.popup_download_period_waktu_mulai, await this.setDate(start_date, '00:00'));
-                await this.page.fill(this.popup_download_period_waktu_berakhir, await this.setDate(end_date, '23:59'));
+                await this.page.fill(this.popup_download_period_waktu_mulai, start_date);
+                await this.page.fill(this.popup_download_period_waktu_berakhir, end_date);
                 break;
             default:
                 throw Error('Please input : 7 Hari Terakhir, 30 Hari Terakhir, or Certain Period');
@@ -260,6 +260,11 @@ class ReportListPage {
     async validateSnackbarFailed(){
         await this.page.waitForSelector(this.download_snackbar_failed, {timeout: 15000});
         await expect(this.page.locator(this.download_snackbar_failed)).toHaveText('Gagal download laporan!');
+    }
+
+    async validateErrorNoData() {
+        await this.page.waitForSelector(this.popup_download_error_message);
+        await expect(this.page.locator(this.popup_download_error_message)).toHaveText('Data tidak tersedia di periode yang dipilih.');
     }
 }
 module.exports = {ReportListPage};

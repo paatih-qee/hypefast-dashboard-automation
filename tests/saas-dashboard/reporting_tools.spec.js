@@ -317,15 +317,15 @@ test('Validate successfully download sales report last 30 days as xlsx ( tags: @
     // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download sales report in certain period as csv ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales report in certain period as csv ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan" when data is available as .csv file in certain period.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const start_date = '';
-    const end_date = '';
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const start_date = '2023-08-01';
+    const end_date = '2023-08-14';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -340,15 +340,15 @@ test('Validate successfully download sales report in certain period as csv ( tag
     // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download sales report in certain period as xlsx ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales report in certain period as xlsx ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan" when data is available as .xlsx file in certain period.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const start_date = '';
-    const end_date = '';
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const start_date = '2023-08-01';
+    const end_date = '2023-08-14';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -384,7 +384,7 @@ test('Validate successfully download sales per item report last 7 days as csv ( 
     // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download sales per item report last 7 days as xlsx ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales per item report last 7 days as xlsx ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .xlsx file in last 7 days.txt
@@ -405,7 +405,7 @@ test('Validate successfully download sales per item report last 7 days as xlsx (
     // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download sales per item report last 30 days as csv ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales per item report last 30 days as csv ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .csv file in last 30 days.txt
@@ -451,16 +451,16 @@ test('Validate successfully download sales per item report last 30 days as xlsx 
 
 });
 
-test('Validate successfully download sales per item report in certain period as csv ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales per item report in certain period as csv ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .csv file in certain period.txt
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .xlsx file in certain period.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const start_date = '';
-    const end_date = '';
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const start_date = '2023-08-01';
+    const end_date = '2023-08-14';
     const data = {}
 
     await loginPage.goToLoginPage();
@@ -476,15 +476,15 @@ test('Validate successfully download sales per item report in certain period as 
     // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate successfully download sales per item report in certain period as xlsx ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate successfully download sales per item report in certain period as xlsx ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .xlsx file in certain period.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const start_date = '';
-    const end_date = '';
+   const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const start_date = '2023-08-01';
+    const end_date = '2023-08-14';
     const data = {}
 
     await loginPage.goToLoginPage();
@@ -500,7 +500,7 @@ test('Validate successfully download sales per item report in certain period as 
     // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
-test('Validate download sales report error no data ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate download sales report error no data ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan" when data is not available as .csv file.txt
@@ -508,8 +508,8 @@ test('Validate download sales report error no data ( tags: @melaka-report-tool )
     */
 
    const account = {email:process.env[env+'_EMAIL_NO_CONNECTION'], password:process.env[env+'_PASSWORD_NO_CONNECTION']}
-   const start_date = '';
-   const end_date = '';
+   const start_date = '2023-08-07';
+   const end_date = '2023-08-14';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -520,13 +520,24 @@ test('Validate download sales report error no data ( tags: @melaka-report-tool )
     await reportListPage.chooseFileExtentionFormat('.csv');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateErrorNoData();
+    await reportListPage.choosePeriodFilter('30 hari terakhir');
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateErrorNoData();
     await reportListPage.choosePeriodFilter('Certain Period',start_date,end_date);
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateErrorNoData();
     await reportListPage.chooseFileExtentionFormat('.xlsx');
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateErrorNoData();
+    await reportListPage.choosePeriodFilter('7 hari terakhir');
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateErrorNoData();
+    await reportListPage.choosePeriodFilter('30 hari terakhir');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateErrorNoData();
 });
 
-test('Validate download sales per item report error no data ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate download sales per item report error no data ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is not available as .csv file.txt
@@ -534,24 +545,36 @@ test('Validate download sales per item report error no data ( tags: @melaka-repo
     */
 
     const account = {email:process.env[env+'_EMAIL_NO_CONNECTION'], password:process.env[env+'_PASSWORD_NO_CONNECTION']}
+    const start_date = '2023-08-07';
+    const end_date = '2023-08-14';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToListReportMenu();
     await reportListPage.clickDownloadSalesPerItemReportButton();
     await reportListPage.validateDownloadPopup('sales per item');
-    await reportListPage.choosePeriodFilter('30 hari terakhir');
-    await reportListPage.chooseFileExtentionFormat('.xlsx');
-    await reportListPage.clickDownloadButtonOnPopup();
-    await reportListPage.validateErrorNoData();
     await reportListPage.choosePeriodFilter('7 hari terakhir');
     await reportListPage.chooseFileExtentionFormat('.csv');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateErrorNoData();
-
+    await reportListPage.choosePeriodFilter('30 hari terakhir');
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateErrorNoData();
+    await reportListPage.choosePeriodFilter('Certain Period',start_date,end_date);
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateErrorNoData();
+    await reportListPage.chooseFileExtentionFormat('.xlsx');
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateErrorNoData();
+    await reportListPage.choosePeriodFilter('7 hari terakhir');
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateErrorNoData();
+    await reportListPage.choosePeriodFilter('30 hari terakhir');
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateErrorNoData();
 });
 
-test('Validate download stock report error no data ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate download stock report error no data ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan persediaan" when data is not available as .csv file.txt
@@ -575,7 +598,7 @@ test('Validate download stock report error no data ( tags: @melaka-report-tool )
 
 });
 
-test('Validate download stock ages report error no data ( tags: @melaka-report-tool )', async ({page})=>
+test('Validate download stock ages report error no data ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan umur stock persediaan" when data is not available as .csv file.txt
@@ -597,3 +620,5 @@ test('Validate download stock ages report error no data ( tags: @melaka-report-t
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateErrorNoData();
 });
+
+// TO DO create single worker job to check until history
