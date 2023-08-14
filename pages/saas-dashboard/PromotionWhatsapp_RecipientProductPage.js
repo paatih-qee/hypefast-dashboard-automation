@@ -230,8 +230,8 @@ async validateSendBroadcastNowPage() {
 }
 
 async validateRemainingQuotaOnBroadcastNowPage(remaining_quota) {
-    await expect(this.page.locator('//*[contains(text(),"Ingat, kuota pengiriman ada batasnya! Broadcast hanya")]')).toBeVisible();
-    await expect(this.page.locator('//*[contains(text(), "dikirim ke '+remaining_quota+' nomor pertama")]')).toBeVisible();
+    await this.page.waitForTimeout(5000);
+    await expect(this.page.locator('[data-testid="whatsapp-send-broadcast__text__title"] ~ div p[data-testid]')).toHaveText('Ingat, kuota pengiriman ada batasnya! Broadcast hanya dikirim ke '+remaining_quota+' nomor pertama. Kalau mau upgrade, bisa hubungi tim kami ya!');
 }
 
 async downloadTemplateButton() {

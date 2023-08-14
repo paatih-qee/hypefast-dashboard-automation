@@ -7,7 +7,7 @@ constructor(page) {
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_LANDINGPAGE_URL'];
     // Breadcrumb
-    this.breadcrumb_promosi_whatsapp = 'button:has-text("Promosi Whatsapp")';
+    this.breadcrumb_promosi_whatsapp = '[data-testid="breadcrumbs"]';
     // Marketplace connection
     this.goto_mp_connection_image = '[data-testid="no-connection-popup__image"]';
     this.goto_mp_connection_button = '[data-testid="no-connection-popup__button__primary"]';
@@ -192,7 +192,8 @@ async clickMarketplaceConnectionButton() {
 }
 
 async validatePromosiWhatsappHeader() {
-    await expect(this.page.locator(this.breadcrumb_promosi_whatsapp)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.breadcrumb_promosi_whatsapp+">> nth=0")).toHaveText("Promosi Saya");
+    await expect(this.page.locator(this.breadcrumb_promosi_whatsapp+">> nth=1")).toHaveText("Promosi Whatsapp");
     await expect(this.page.locator(this.whatsapp_kirim_promo_desc)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_promosi_whatsapp_title)).toBeVisible();
 
@@ -233,7 +234,6 @@ async validateReducedWhatsappQuota(after_reduced) {
 
 async validatePromosiWhatsappPage() {
     await this.validatePromosiWhatsappHeader();
-    await expect(this.page.locator(this.breadcrumb_promosi_whatsapp)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_penerima_tab)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_promosi_tab)).toBeVisible();
 }
@@ -285,7 +285,7 @@ async selectTotalLabelRecipientToBroadcast(amount) {
     await this.page.waitForTimeout(1000);
 
     while (amount > 0) {
-        await this.page.click(this.whatsapp_penerima_card_checkbox_dynamic + '['+amount+']', {timeout:3000});
+        await this.page.click(this.whatsapp_penerima_card_checkbox_dynamic + '['+amount+']', {timeout:5000});
         amount--;
     }
 }
