@@ -593,6 +593,12 @@ test('Customer Analysis Import - Validate import using file with invalid value (
     const offline_path = './utils/source-files/offline-invalid.csv';
     const offline_filename = 'offline-invalid.csv';
     const invalid_offline_column = 'Jumlah Item, Harga Total'
+    const shopee_path = './utils/source-files/shopee-invalid.xlsx';
+    const shopee_filename = 'shopee-invalid.xlsx';
+    const shopee_invalid_row = '1, 2, 3'
+    const tokopedia_path = './utils/source-files/tokopedia-invalid.xlsx';
+    const tokopedia_filename = 'tokopedia-invalid.xlsx';
+    const tokopedia_invalid_row = '1, 2, 3, 4'
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -602,16 +608,16 @@ test('Customer Analysis Import - Validate import using file with invalid value (
     await homePage.clickCustomerAnalysisMenu();
     // click import
     await customerDemographyPage.clickImportButton();
-    // await customerImportPage.chooseMarketplace('shopee');
-    // await customerImportPage.validateUploadWithInvalidValue(xlsx_path,xlsx_filename);
-    // await customerImportPage.chooseMarketplace('tokopedia');
-    // await customerImportPage.validateUploadWithInvalidValue(xlsx_path,xlsx_filename);
+    await customerImportPage.chooseMarketplace('shopee');
+    await customerImportPage.validateUploadWithInvalidMultiRowValue(shopee_path,shopee_filename, shopee_invalid_row);
+    await customerImportPage.chooseMarketplace('tokopedia');
+    await customerImportPage.validateUploadWithInvalidMultiRowValue(tokopedia_path,tokopedia_filename,tokopedia_invalid_row);
     await customerImportPage.chooseMarketplace('tiktok');
-    await customerImportPage.validateUploadWithInvalidValue(tiktok_path,tiktok_filename,tiktok_invalid_column);
+    await customerImportPage.validateUploadWithInvalidMultiColumnValue(tiktok_path,tiktok_filename,tiktok_invalid_column);
     await customerImportPage.chooseMarketplace('shopify');
-    await customerImportPage.validateUploadWithInvalidValue(shopify_path,shopify_filename,invalid_shopify_column);
+    await customerImportPage.validateUploadWithInvalidMultiColumnValue(shopify_path,shopify_filename,invalid_shopify_column);
     await customerImportPage.chooseMarketplace('offline');
-    await customerImportPage.validateUploadWithInvalidValue(offline_path,offline_filename,invalid_offline_column);
+    await customerImportPage.validateUploadWithInvalidMultiColumnValue(offline_path,offline_filename,invalid_offline_column);
 });
 
 test('Customer Analysis Import - Validate success import Shopee customer order data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>

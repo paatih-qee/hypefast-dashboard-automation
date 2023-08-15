@@ -394,9 +394,23 @@ async uploadFile(path){
     await this.page.locator(this.upload_button).setInputFiles(path);
 }
 
-async validateUploadWithInvalidValue(path,filename,invalid_column){
+async validateUploadWithInvalidMultiColumnValue(path,filename,invalid_column){
     let title = 'Ada kesalahan impor dokumen';
     let content = `Kesalahan pada baris ke 1 (${invalid_column}). Silakan periksa kembali dokumen Kamu.`;
+    await this.uploadFile(path);
+
+    await expect(this.page.locator(this.filename_text)).toHaveText(filename);
+    await this.clickSimpan();
+    // --- warning notification bar
+    await this.page.waitForTimeout(10000)
+    await this.page.waitForSelector(this.import_keywords_warning__notification_bar);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_title)).toHaveText(title);
+    await expect(this.page.locator(this.import_keywords_warning__notification_bar_content)).toHaveText(content);
+}
+
+async validateUploadWithInvalidMultiRowValue(path,filename,invalid_row){
+    let title = 'Ada kesalahan impor dokumen';
+    let content = `Ada kesalahan pada baris ke ${invalid_row}. Silakan periksa kembali dokumen Kamu.`;
     await this.uploadFile(path);
 
     await expect(this.page.locator(this.filename_text)).toHaveText(filename);
