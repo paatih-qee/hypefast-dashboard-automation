@@ -372,6 +372,7 @@ constructor(page) {
     this.order_card_single_sync_icon = '[data-testid="my-order__sync-order-button"]';
     this.order_card_latest_sync_info = '[data-testid="my-order-card__text__single-sync-icon__tooltip__message"]';
     this.order_card_kontak_cs_button = '[data-testid="my-order-card__button__cs_contact"]';
+    this.order_card_last_stock_label = '[data-testid="my-order-card__text__last_stock_label"]';
 }
 
 async verifyNoMPConnected() {
@@ -1142,10 +1143,11 @@ async validateProblematicOrder(order_id, marketplace) {
     await expect(this.page.locator(this.order_list_orderid)).toHaveText(order_id);
     await expect(this.page.locator(this.my_order_awb_status)).toHaveText(awb_status_info);
     await expect(this.page.locator(this.open_seller_centre_button)).toBeVisible();
+    await expect(this.page.locator(this.open_seller_centre_button)).toHaveText('Buka Seller Center');
     // Open order support link and will open new tab
     await this.openSupportLinkFromOrderCard();
     // Open order seller centre and will open new tab
-    await this.openSellerCentreFromOrderCard(marketplace);
+    await this.openSellerCentreFromOrderCard(order_id ,marketplace);
 }
 
 async validateTooltipDescription(status) {
@@ -1183,7 +1185,7 @@ async openSupportLinkFromOrderCard() {
     await newTab.close();
 }
 
-async openSellerCentreFromOrderCard(marketplace) {
+async openSellerCentreFromOrderCard(order_no='', marketplace) {
     const [newTab1] = await Promise.all([
         this.page.waitForEvent('popup'),
         await this.page.click(this.open_seller_centre_button)
@@ -1194,11 +1196,7 @@ async openSellerCentreFromOrderCard(marketplace) {
             expect(url1).toContain("https://seller.shopee.co.id/portal/sale/shipment?type=toship&source=to_process");
             break;
         case ('Tokopedia'):
-            try {
-                expect(url1).toContain("https://seller.tokopedia.com/myshop_order?status=all_order&search=INV/20230215/MPL/3049973284");
-              } catch (err) {
-                console.log('url :', err);
-              }
+            expect(url1).toContain('https://www.tokopedia.com/invoice?id='+order_no+'&source=som');
             break;
         case ('Tiktok'):
             expect(url1).toContain("https://seller-id.tiktok.com/");
