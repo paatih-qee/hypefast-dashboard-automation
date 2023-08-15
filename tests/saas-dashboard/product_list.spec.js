@@ -447,6 +447,7 @@ test('Go to product list page with unverified user ( tags: @melaka-inventory @me
     await homePage.goToMappingProductLiveSubmenu();
     await homePage.seeUnverifiedPopupNotification();
     await homePage.backToBerandaFromUnverifiedPopupNotification();
+    await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
     await homePage.seeUnverifiedPopupNotification();
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();

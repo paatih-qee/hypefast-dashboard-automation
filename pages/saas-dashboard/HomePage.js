@@ -17,6 +17,7 @@ constructor(page) {
     this.home_menu = '[data-testid="home__menu__home"]:visible';
     this.promosi_saya_menu = '[data-testid="home__menu__promotion"]:visible';
     this.promosi_toko_online_menu = '[data-testid="home__menu__promotion-marketplace"]:visible';
+    this.promosi_toko_online_submenu = '[data-testid="home__submenu__promotion-marketplace"]:visible';
     this.manajemen_inventory_menu = '[data-testid="home__menu__inventory"]:visible';
     this.manajemen_inventory_product_list_submenu = '[data-testid="home__submenu__inventory_product_list"]:visible';
     this.manajemen_inventory_product_mapping_submenu = '[data-testid="home__submenu__inventory_product_mapping"]:visible';
@@ -27,6 +28,7 @@ constructor(page) {
     this.infografis_pembeli_menu = '[data-testid="home__menu__demographics"]:visible'
     // --- revamp --- //
     this.customer_analysis_menu = '[data-testid="home__menu__analysis"]:visible'
+    this.customer_analysis_submenu = '[data-testid="home__submenu__analysis"]:visible'
     // -------------- //
     this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
@@ -34,12 +36,17 @@ constructor(page) {
     this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
     this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible'
     this.accounting_journal_menu = '[data-testid="home__menu__journal"]:visible'
+    this.accounting_journal_submenu = '[data-testid="home__submenu__journal"]:visible'
     this.journal_indicator_menu= '[data-testid="journal__icon__indicator-menu"]:visible';
     this.journal_indicator_hamburger= '[data-testid="journal__icon__indicator-hamburger"]:visible';
     this.price_monitoring_menu = '[data-testid="home__menu__price__monitoring"]:visible'
+    this.price_monitoring_submenu = '[data-testid="home__submenu__price__monitoring"]:visible'
     this.promotion_whatsapp_menu = '[data-testid="home__menu__promotion-whatsapp"]:visible'
+    this.promotion_whatsapp_submenu = '[data-testid="home__submenu__promotion-whatsapp"]:visible'
     this.promotion_whatsapp_menu_baru = '//*[@data-testid="home__menu__promotion-whatsapp"]/descendant::*[text()="Baru"]'
+    this.promotion_whatsapp_submenu_baru = '//*[@data-testid="home__submenu__promotion-whatsapp"]/descendant::*[text()="Baru"]'
     this.melaka_catalog_promotion_menu = '[data-testid="home__menu__promotion-catalog"]:visible';
+    this.melaka_catalog_promotion_submenu = '[data-testid="home__submenu__promotion-catalog"]:visible';
     this.laporan_menu = '[data-testid="home__menu__reports"]:visible';
     this.report_list_submenu = '[data-testid="home__submenu__reports_list"]:visible';
     this.download_history_submenu = '[data-testid="home__submenu__reports_history"]:visible';
@@ -194,6 +201,7 @@ constructor(page) {
     this.notification_expired_marketplace_link = '[data-testid="notification__expired__marketplace__link"]';
     // Breadcrumb
     this.breadcrumb_manajemen_inventori_link = '//*[@data-testid="breadcrumbs" and text()="Manajemen Inventori"]';
+    this.breadcrumb_produk_stok_link = '//*[@data-testid="breadcrumbs" and text()="Produk & Stok"]';
     this.breadcrumb_daftar_produk_link = '//*[@data-testid="breadcrumbs" and text()="Daftar Produk"]';
     // inn app notification
     this.bell_notification_icon = '[data-testid="inapp-notification__icon__bell"]';
@@ -229,8 +237,14 @@ async clickKoneksiTokoOnlineMenu() {
 }
 
 async goToMelakaCatalogPromotionMenu() {
-    // Click melaka catalog promotion sub menu
-    await this.page.click(this.melaka_catalog_promotion_menu);
+    let flag = process.env[this.env+'_NEW_SIDE_MENU'];
+    if (flag === 'TRUE'){
+        // Click melaka catalog promotion sub menu
+        await this.page.locator(this.melaka_catalog_promotion_submenu).click();
+    } else {
+        // Click melaka catalog promotion sub menu
+        await this.page.locator(this.melaka_catalog_promotion_menu).click();
+    }
 }
 
 async clickGoToLandingPage() {
@@ -282,9 +296,20 @@ async goToMyPromotionMenu(newTab = 'No New Tab') {
 }
 
 async goToPromotionOnlineStoreMenu() {
-    const flag = process.env[this.env+'_NEW_PROMOTION_MENU_FLAG'];
+    let flag = process.env[this.env+'_NEW_SIDE_MENU'];
 
-    if (flag.toLowerCase() === 'true') {
+    if (flag === 'TRUE'){
+        let promosi_toko_online_submenu_visible = await this.page.locator(this.promosi_toko_online_submenu).isVisible();
+        if (!promosi_toko_online_submenu_visible) {
+            // Check mobile view
+            await this.checkMobileView();
+            // Go to promosi saya
+            await this.page.waitForSelector(this.promosi_saya_menu);
+            await this.page.click(this.promosi_saya_menu);
+        }
+        // Go to promosi toko online sub menu
+        await this.page.click(this.promosi_toko_online_submenu);
+    } else {
         let promosi_toko_online_menu_visible = await this.page.locator(this.promosi_toko_online_menu).isVisible();
 
         if (!promosi_toko_online_menu_visible) {
@@ -301,14 +326,14 @@ async goToPromotionOnlineStoreMenu() {
 }
 
 async goToPromotionWhatsappMenu() {
-    // Go to promosi whatsapp menu
-    try {
-        await expect(this.page.locator(this.promotion_whatsapp_menu_baru)).toBeVisible();
-        console.log('Session has ended, Promosi Whatsapp Baru info still shows');
-    } catch (err) {
-        console.log('Session still persist, Promosi Whatsapp Baru not show' );
+    let flag = process.env[this.env+'_NEW_SIDE_MENU'];
+    if (flag === 'TRUE'){
+        // Go to promosi whatsapp sub menu
+        await this.page.click(this.promotion_whatsapp_submenu);
+    } else {
+        // Go to promosi whatsapp menu
+        await this.page.click(this.promotion_whatsapp_menu);
     }
-    await this.page.click(this.promotion_whatsapp_menu);
 }
 
 async verifySnackbarEmailVerificationIsDisplayed() {
@@ -944,12 +969,16 @@ async verifyLearnPromotionLink() {
 async clickCustomerAnalysisMenu() {
     // Check mobile view
     await this.checkMobileView();
-    // Go to promosi saya
-    var flag = process.env[this.env+'_CUST_ANALYSIS_FLAG'];
+    let flag = process.env[this.env+'_NEW_SIDE_MENU'];
     if (flag === 'TRUE'){
-        await this.page.click(this.customer_analysis_menu);
+        if (!await this.page.locator(this.customer_analysis_submenu).isVisible()) {
+            // Go to analisis pelanggan
+            await this.page.click(this.customer_analysis_menu);
+        }
+        await this.page.click(this.customer_analysis_submenu);
     } else {
-        await this.page.click(this.infografis_pembeli_menu);
+        // Go to analisis pelanggan
+        await this.page.locator(this.customer_analysis_menu).click();
     }
     await this.page.waitForTimeout(2000);
 }
@@ -1005,12 +1034,21 @@ async goToProductListSubmenu() {
         await expect(this.page).toHaveURL(/.*\/inventory\/products/,{timeout:10000});
         console.log("URL valid")
     } catch (error) {
-        await expect(this.page.locator(this.breadcrumb_manajemen_inventori_link)).toBeVisible({timeout:5000});
+        let flag = process.env[this.env+'_NEW_SIDE_MENU'];
+        if (flag === 'TRUE'){
+            await expect(this.page.locator(this.breadcrumb_produk_stok_link)).toBeVisible({timeout:5000});
+        } else {
+            await expect(this.page.locator(this.breadcrumb_manajemen_inventori_link)).toBeVisible({timeout:5000});
+        }
         await expect(this.page.locator(this.breadcrumb_daftar_produk_link)).toBeVisible();
         console.log("URL not valid")
     }
-    // Validate breadcrumbs of Manajemen Inventori and Daftar Produk
-    await expect(this.page.locator(this.breadcrumb_manajemen_inventori_link)).toBeVisible({timeout:5000});
+    let flag = process.env[this.env+'_NEW_SIDE_MENU'];
+    if (flag === 'TRUE'){
+        await expect(this.page.locator(this.breadcrumb_produk_stok_link)).toBeVisible({timeout:5000});
+    } else {
+        await expect(this.page.locator(this.breadcrumb_manajemen_inventori_link)).toBeVisible({timeout:5000});
+    }
     await expect(this.page.locator(this.breadcrumb_daftar_produk_link)).toBeVisible();
 }
 
@@ -1350,15 +1388,31 @@ async verifyNoNewMenuIndicator() {
 async goToAccountingJournalMenu() {
     // Check mobile view
     await this.checkMobileView();
-    // Go to promosi saya
-    await this.page.click(this.accounting_journal_menu);
+    let flag = process.env[this.env+'_NEW_SIDE_MENU'];
+    if (flag === 'TRUE'){
+        if (!await this.page.locator(this.accounting_journal_submenu).isVisible()) {
+            await this.page.click(this.customer_analysis_menu);
+        }
+        await this.page.click(this.accounting_journal_submenu);
+    } else {
+        await this.page.click(this.accounting_journal_menu);
+    }
 }
 
 async goToPriceMonitoringMenu() {
     // Check mobile view
     await this.checkMobileView();
-    // Go to price monitoring
-    await this.page.click(this.price_monitoring_menu);
+    let flag = process.env[this.env+'_NEW_SIDE_MENU'];
+    if (flag === 'TRUE'){
+        // Go to analisis pelanggan
+        if (!await this.page.locator(this.price_monitoring_submenu).isVisible()) {
+            await this.page.click(this.customer_analysis_menu);
+        }
+        await this.page.click(this.price_monitoring_submenu);
+    } else {
+        // Go to price monitoring
+        await this.page.click(this.price_monitoring_menu);
+    }
 }
 
 async validateNoUnreadBellNotif(){
@@ -1478,14 +1532,22 @@ async checkFinancingBannerAndClose(){
 async goToListReportMenu() {
     // Check mobile view
     await this.checkMobileView();
-    // Go to List Report Menu
-    let collapse = this.page.locator('[data-testid="home__menu__reports"] .rotate-0').isVisible();
-    console.log(await collapse)
-    if (await collapse) {
-        await this.page.click(this.laporan_menu);
+    let flag = process.env[this.env+'_NEW_SIDE_MENU'];
+    if (flag === 'TRUE'){
+        // Go to List Report Sub Menu
+        if (!await this.page.locator(this.report_list_submenu).isVisible()) {
+            await this.page.click(this.customer_analysis_menu);
+        }
+        await this.page.click(this.report_list_submenu);
+    } else {
+        // Go to List Report Sub Menu
+        let collapse = this.page.locator('[data-testid="home__menu__reports"] .rotate-0').isVisible();
+        console.log(await collapse)
+        if (await collapse) {
+            await this.page.click(this.laporan_menu);
+        }
+        await this.page.click(this.report_list_submenu);
     }
-    await this.page.waitForSelector(this.report_list_submenu);
-    await this.page.click(this.report_list_submenu);
 }
 
 async goToDownloadHistoryMenu() {

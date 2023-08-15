@@ -193,7 +193,16 @@ async clickMarketplaceConnectionButton() {
 
 async validatePromosiWhatsappHeader() {
     await expect(this.page.locator(this.breadcrumb_promosi_whatsapp+">> nth=0")).toHaveText("Promosi Saya");
-    await expect(this.page.locator(this.breadcrumb_promosi_whatsapp+">> nth=1")).toHaveText("Promosi Whatsapp");
+
+    let flag = process.env[this.env+'_NEW_SIDE_MENU'];
+    if (flag === 'TRUE'){
+        // top of page
+        await expect(this.page.locator(this.breadcrumb_promosi_whatsapp+">> nth=1")).toHaveText("Broadcast via Whatsapp");
+    } else {
+        // top of page
+        await expect(this.page.locator(this.breadcrumb_promosi_whatsapp+">> nth=1")).toHaveText("Promosi Whatsapp");
+    }
+
     await expect(this.page.locator(this.whatsapp_kirim_promo_desc)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_promosi_whatsapp_title)).toBeVisible();
 

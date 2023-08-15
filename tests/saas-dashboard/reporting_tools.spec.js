@@ -41,7 +41,15 @@ test('Validate report history when no data ( tags: @melaka-report-tool @smoke-me
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToDownloadHistoryMenu();
+
+    let flag = process.env[env+'_NEW_SIDE_MENU'];
+    if (flag === 'TRUE'){
+        await homePage.goToListReportMenu();
+        await reportListPage.clickLihatRiwayatDownloadButton();
+    } else {
+        await homePage.goToDownloadHistoryMenu();
+    }
+
     await downloadHistoryPage.validateDownloadHistoryPageTitle();
     await downloadHistoryPage.validateEmptyDownloadHistory();
     await homePage.goToListReportMenu();
@@ -59,7 +67,15 @@ test('Validate report history when has data ( tags: @melaka-report-tool @smoke-m
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToDownloadHistoryMenu();
+
+    let flag = process.env[env+'_NEW_SIDE_MENU'];
+    if (flag === 'TRUE'){
+        await homePage.goToListReportMenu();
+        await reportListPage.clickLihatRiwayatDownloadButton();
+    } else {
+        await homePage.goToDownloadHistoryMenu();
+    }
+
     await downloadHistoryPage.validateDownloadHistoryPageTitle();
     await downloadHistoryPage.validateDownloadHistoryHasData();
     await homePage.goToListReportMenu();
@@ -89,10 +105,25 @@ test('Validate unverified user access report history page ( tags: @melaka-report
     */
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
-    await homePage.goToDownloadHistoryMenu();
+
+    let flag = process.env[env+'_NEW_SIDE_MENU'];
+    if (flag === 'TRUE'){
+        await homePage.goToListReportMenu();
+        await reportListPage.clickLihatRiwayatDownloadButton();
+    } else {
+        await homePage.goToDownloadHistoryMenu();
+    }
+
     await homePage.seeUnverifiedPopupNotification();
     await homePage.backToBerandaFromUnverifiedPopupNotification();
-    await homePage.goToDownloadHistoryMenu();
+
+    if (flag === 'TRUE'){
+        await homePage.goToListReportMenu();
+        await reportListPage.clickLihatRiwayatDownloadButton();
+    } else {
+        await homePage.goToDownloadHistoryMenu();
+    }
+
     await homePage.seeUnverifiedPopupNotification();
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });

@@ -9,6 +9,7 @@ class ReportListPage {
         this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
         // Report list page
         this.breadcrum_report_list = 'button:has-text("Daftar Laporan")';
+        this.breadcrum_report_list_new = 'button:has-text("Laporan Toko")';
         // -- page title
         this.report_list_title= '[data-testid="report-list__title"]';
         this.report_list_subtile = '[data-testid="report-list__subtitle"]';
@@ -79,9 +80,16 @@ class ReportListPage {
     }
 
     async validateReportListPageTitle(){
-        // top of page
-        await this.page.waitForSelector(this.breadcrum_report_list);
-        await expect(this.page.locator(this.report_list_title)).toHaveText('Laporan');
+        let flag = process.env[this.env+'_NEW_SIDE_MENU'];
+        if (flag === 'TRUE'){
+            // top of page
+            await this.page.waitForSelector(this.breadcrum_report_list_new);
+            await expect(this.page.locator(this.report_list_title)).toHaveText('Laporan Toko');
+        } else {
+            // top of page
+            await this.page.waitForSelector(this.breadcrum_report_list);
+            await expect(this.page.locator(this.report_list_title)).toHaveText('Laporan');
+        }
         await expect(this.page.locator(this.report_list_subtile)).toHaveText('Laporan mengenai bisnismu yang dapat kamu download');
         await expect(this.page.locator(this.report_list_icon_tooltip)).toBeVisible();
     }
