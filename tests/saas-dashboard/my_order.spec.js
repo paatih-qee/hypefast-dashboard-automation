@@ -1280,7 +1280,7 @@ test('Validate order history from paid until retur ( tags: @melaka-my-order @smo
     await myOrderPage.validateSpecificOrderHistory('Order Telah Diretur');
 });
 
-test('Validate order history from paid until retur ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-2 @melaka-regression-serial )', async ({page})=>
+test('Validate order button seller center visible on order detail ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-2 @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
     const reseller_order_id = '4968180351160';
@@ -1471,7 +1471,7 @@ test.skip('Validate submission filter based on Catatan Pembeli ( tags: @melaka-m
 
 test('Validate submission filter based on single Online Shop ( tags: @melaka-my-order @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
     // SAAS-1484
     // Login to Melaka dashboard

@@ -824,3 +824,97 @@ test.skip('Validate broadcast to valid and invalid recipient ( tags: @melaka-pw 
     await whatsappHistoryPage.checkJumlahPenerimaNumber('2 nomor');
     await whatsappHistoryPage.checkJumlahPesanTerkirim('50%');
 });
+
+//Skeleton for multiple connection
+test('Validate product shown for multiple shopee account if melaka dashboard only connect for shopee only ( tags: @melaka-multi-connection-cbmc )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    // Validate product from first shopee account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Shopee product account 1');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Shopee product account 1');
+    // Validate product from second shopee account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Shopee product account 2');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Shopee product account 2');
+    // Validate product from third shopee account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Shopee product account 3');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Shopee product account 3');
+    // Validate product from tokopedia account not shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 1');
+    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
+    // Validate product from tiktok account not shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Tiktok product account 1');
+    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
+});
+
+test('Validate product shown for multiple tokopedia account if melaka dashboard only connect for tokopedia only ( tags: @melaka-multi-connection-cbmc )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    // Validate product from first tokopedia account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 1');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tokopedia product account 1');
+    // Validate product from second tokopedia account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 2');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tokopedia product account 2');
+    // Validate product from third tokopedia account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 3');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tokopedia product account 3');
+    // Validate product from shopee account not shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Shopee product account 1');
+    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
+    // Validate product from tiktok account not shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Tiktok product account 1');
+    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
+});
+
+test('Validate product shown for multiple tiktok account if melaka dashboard only connect for tiktok only ( tags: @melaka-multi-connection-cbmc )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    // Validate product from first shopee account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Tiktok product account 1');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tiktok product account 1');
+    // Validate product from second shopee account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Tiktok product account 2');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tiktok product account 2');
+    // Validate product from third shopee account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Tiktok product account 3');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tiktok product account 3');
+    // Validate product from tokopedia account not shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Shopee product account 1');
+    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
+    // Validate product from tiktok account not shown
+    await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 1');
+    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
+});
