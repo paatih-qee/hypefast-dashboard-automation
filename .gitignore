@@ -4,3 +4,7 @@ node_modules/
 /playwright/.cache/
 .env
 .idea
+shopee.xlsx
+shopify.csv
+tiktok.csv
+tokopedia.xlsx

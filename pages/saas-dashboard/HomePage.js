@@ -43,6 +43,7 @@ constructor(page) {
     this.laporan_menu = '[data-testid="home__menu__reports"]:visible';
     this.report_list_submenu = '[data-testid="home__submenu__reports_list"]:visible';
     this.download_history_submenu = '[data-testid="home__submenu__reports_history"]:visible';
+    this.my_balance_menu = '[data-testid="home__menu__my-balance"]:visible';
 
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
@@ -1497,6 +1498,14 @@ async goToDownloadHistoryMenu() {
     }
     await this.page.waitForSelector(this.download_history_submenu)
     await this.page.click(this.download_history_submenu);
+}
+
+async goToMyBalanceMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to My Balance Menu
+    await this.page.waitForSelector(this.my_balance_menu);
+    await this.page.click(this.my_balance_menu);
 }
 
 }

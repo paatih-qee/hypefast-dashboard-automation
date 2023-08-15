@@ -57,10 +57,11 @@ constructor(page) {
     // bank account
     this.bank_account_section_title = '[data-testid="my-balance__bank-account-section__title"]';
     this.bank_account_section_description = '[data-testid="my-balance__bank-account-section__description]';
-    this.bank_account_section_value = '[data-testid="my-balance__bank-account-section__account-number"]';
-    this.bank_account_section_value = '[data-testid="my-balance__bank-account-section__account-name"]';
-    this.bank_account_section_value = '[data-testid="my-balance__bank-account-section__add-new__button"]';
-    this.bank_account_section_value = '[data-testid="my-balance__bank-account-section__edit__button"]';
+    this.bank_account_section_account_number = '[data-testid="my-balance__bank-account-section__account-number"]';
+    this.bank_account_section_account_name = '[data-testid="my-balance__bank-account-section__account-name"]';
+    this.bank_account_section_add_new_button = '[data-testid="my-balance__bank-account-section__add-new__button"]';
+    this.bank_account_section_edit_button = '[data-testid="my-balance__bank-account-section__edit__button"]';
+    this.bank_account_section_unconfirmed_label = '[data-testid="my-balance__bank-account-section__unconfirmed__label]';
     // -- add bank popup
     this.add_account_popup_title= '[data-testid="my_balance__add-account-popup__title"]';
     this.add_account_popup_bank_dropdown_label= '[data-testid="my_balance__add-account-popup__bank__dropdown__label"]';
@@ -102,6 +103,132 @@ constructor(page) {
     this.history_data_per_page_filter = '[data-testid="my_balance__history__dropdown__data-per-page-filter"]';
     this.history_previous_page = '[data-testid="my_balance__history__icon__previous-page]';
     this.history_next_page = '[data-testid="my_balance__history__icon__next-page]';
+}
+
+async validateMyBalancePageTitle() {
+    // Verify title header on header page
+    await this.page.waitForSelector(this.page_title);
+    await expect(this.page.locator(this.page_title)).toHaveText('Saldo Saya');
+}
+
+async validateActiveBalanceBelowLimitOrNoBankAccount(value) {
+    // active balance section
+    await this.validateMyBalancePageTitle();
+    await this.page.waitForSelector(this.active_balance_section_value);
+    await expect(this.page.locator(this.active_balance_section_icon)).toBeVisible();
+    await expect(this.page.locator(this.active_balance_section_title)).toHaveText('Saldo Aktif');
+    await expect(this.page.locator(this.active_balance_section_value)).toHaveText('Rp.'+value);
+    await expect(this.page.locator(this.active_balance_section_button)).toBeDisabled();
+}
+
+async validateActiveBalanceAboveLimit(value) {
+    // active balance section
+    await this.validateMyBalancePageTitle();
+    await this.page.waitForSelector(this.active_balance_section_value);
+    await expect(this.page.locator(this.active_balance_section_icon)).toBeVisible();
+    await expect(this.page.locator(this.active_balance_section_title)).toHaveText('Saldo Aktif');
+    await expect(this.page.locator(this.active_balance_section_value)).toHaveText('Rp.'+value);
+    await expect(this.page.locator(this.active_balance_section_button)).toBeEnabled();
+}
+
+async valiadateTooltipMessage(type){
+    let tooltip_message = ''
+    if ('no bank_account') {
+        tooltip_message = 'Tambah dan verifikasi Akun Bank Tujuan Penarikan agar dapat menarik saldo.'
+        await this.page.hover(this.active_balance_section_button);
+        await expect(this.page.locator(this.active_balance_section_tooltip_message)).toHaveText(tooltip_message);
+    } else if ('below limit balance'){
+        await this.page.hover(this.active_balance_section_button);
+        tooltip_message = 'Min. saldo untuk penarikan adalah Rp25.000.'
+        await expect(this.page.locator(this.active_balance_section_tooltip_message)).toHaveText(tooltip_message);
+    } else {
+        console.log('invalid input Tooltip Message type')
+    }
+}
+
+async validateOnHoldBalance(value){
+    // on hold balance section
+    await this.page.waitForSelector(this.onhold_balance_section_value);
+    await expect(this.page.locator(this.onhold_balance_section_icon)).toBeVisible();
+    await expect(this.page.locator(this.onhold_balance_section_title)).toHaveText('Saldo Tertahan');
+    await expect(this.page.locator(this.onhold_balance_section_description)).toHaveText('Saldo yang belum diselesaikan proses transaksinya.');
+    await expect(this.page.locator(this.onhold_balance_section_value)).toHaveText('Rp.'+value);
+}
+
+async validateNoBankAccount(){
+    // bank account
+    await this.page.waitForSelector(this.bank_account_section_add_new_button);
+    await expect(this.page.locator(this.bank_account_section_title)).toHaveText('Akun Bank Tujuan Penarikan');
+    await expect(this.page.locator(this.bank_account_section_description)).toHaveText('Akun Bank Tujuan Penarikan belum tersedia.');
+    await expect(this.page.locator(this.bank_account_section_add_new_button)).toHaveText('Tambah Akun');
+    await expect(this.page.locator(this.bank_account_section_add_new_button)).toBeEnabled();
+}
+
+async validateConfirmedBankAccount(data){
+    // bank account
+    await this.page.waitForSelector(this.bank_account_section_title);
+    await expect(this.page.locator(this.bank_account_section_title)).toHaveText('Akun Bank Tujuan Penarikan');
+    await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.account_number);
+    await expect(this.page.locator(this.bank_account_section_account_name)).toHaveText(data.account_name);
+    await expect(this.page.locator(this.bank_account_section_add_new_button)).not.toBeVisible();
+    await expect(this.page.locator(this.bank_account_section_edit_button)).toHaveText('Ubah Akun Bank');
+    await expect(this.page.locator(this.bank_account_section_edit_button)).toBeEnabled();
+}
+
+async validateUnconfirmedBankAccount(data){
+    // bank account
+    await this.page.waitForSelector(this.bank_account_section_title);
+    await expect(this.page.locator(this.bank_account_section_title)).toHaveText('Akun Bank Tujuan Penarikan');
+    await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.account_number);
+    await expect(this.page.locator(this.bank_account_section_account_name)).toHaveText(data.account_name);
+    await expect(this.page.locator(this.bank_account_section_add_new_button)).not.toBeVisible();
+    await expect(this.page.locator(this.bank_account_section_edit_button)).not.toBeVisible();
+    await expect(this.page.locator(this.bank_account_section_unconfirmed_label)).toHaveText('Akun bank belum terverifikasi.');
+}
+
+async validateNoMutationBalanceData(){
+    // balance history
+    await this.page.waitForSelector(this.balance_history_title);
+    await expect(this.page.locator(this.balance_history_title)).toHaveText('Riwayat Saldo');
+    await expect(this.page.locator(this.balance_history_subtile)).toHaveText('Seluruh riwayat pemasukan dan penarikan saldo aktif kamu.');
+    // -- filter balance history
+    await expect(this.page.locator(this.filter_start_date)).toBeVisible();
+    await expect(this.page.locator(this.filter_end_date)).toBeVisible();
+    await expect(this.page.locator(this.apply_filter_button)).toBeDisabled();
+    // -- list balance history header
+    await expect(this.page.locator(this.header_date)).toHaveText('Tanggal Transaksi');
+    await expect(this.page.locator(this.header_nominal)).toHaveText('Jumlah Uang');
+    await expect(this.page.locator(this.header_description)).toHaveText('Deskripsi');
+    // -- empty data
+    await expect(this.page.locator(this.image_no_data)).toBeVisible();
+    await expect(this.page.locator(this.no_data_section_title)).toHaveText('Riwayat transaksi belum tersedia');
+    await expect(this.page.locator(this.no_data_section_description)).toHaveText('Jika ada pemasukan atau penarikan saldo aktif, maka akan ditampilkan disini.');
+}
+
+async validateMutationBalanceData(data){
+    // balance history
+    await this.page.waitForSelector(this.balance_history_title);
+    await expect(this.page.locator(this.balance_history_title)).toHaveText('Riwayat Saldo');
+    await expect(this.page.locator(this.balance_history_subtile)).toHaveText('Seluruh riwayat pemasukan dan penarikan saldo aktif kamu.');
+    // -- filter balance history
+    await expect(this.page.locator(this.filter_start_date)).toBeVisible();
+    await expect(this.page.locator(this.filter_end_date)).toBeVisible();
+    await expect(this.page.locator(this.apply_filter_button)).toBeDisabled();
+    // -- list balance history header
+    await expect(this.page.locator(this.header_date)).toHaveText('Tanggal Transaksi');
+    await expect(this.page.locator(this.header_nominal)).toHaveText('Jumlah Uang');
+    await expect(this.page.locator(this.header_description)).toHaveText('Deskripsi');
+    // -- validate data
+    await expect(this.page.locator(this.history_trx_date).nth(data.index)).toHaveText(data.date);
+    await expect(this.page.locator(this.history_trx_nominal).nth(data.index)).toHaveText(data.nominal);
+    await expect(this.page.locator(this.history_trx_description).nth(data.index)).toHaveText(data.description);
+}
+
+async filterByPeriod(start_date, end_date){
+    await this.page.waitForSelector(this.filter_start_date);
+    await this.page.fill(this.filter_start_date, start_date);
+    await this.page.fill(this.filter_end_date, end_date);
+    await this.page.click(this.apply_filter_button)
 }
 
 }

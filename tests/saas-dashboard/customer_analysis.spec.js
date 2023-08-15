@@ -303,9 +303,9 @@ test('Customer Demography - Filter data by date range for all marketplaces ( tag
     const province1 = { name:'JAWA TENGAH', order:'2'};
     const province2 = { name:'BANTEN', order:'2'};
     const province3 = { name: 'DKI JAKARTA', order: '2'};
-    const aov = 'Rp 123.629';
-    const order_freq = [['1x','6'],['2x','4'],['3x','1'],['>3x','3']];
-    const gender = [['Wanita','30.0%'],['Pria','60.0%'],['Tidak Diketahui','10.0%']];
+    const aov = 'Rp 108.275';
+    const order_freq = [['1x','6'],['2x','4'],['3x','1'],['>3x','4']];
+    const gender = [['Wanita','26.5%'],['Pria','58.8%'],['Tidak Diketahui','14.7%']];
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
