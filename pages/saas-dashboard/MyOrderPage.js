@@ -373,6 +373,19 @@ constructor(page) {
     this.order_card_latest_sync_info = '[data-testid="my-order-card__text__single-sync-icon__tooltip__message"]';
     this.order_card_kontak_cs_button = '[data-testid="my-order-card__button__cs_contact"]';
     this.order_card_last_stock_label = '[data-testid="my-order-card__text__last_stock_label"]';
+    this.order_card_need_processing_label = '[data-testid="my-order__text__need-processing__label"]';
+    this.order_card_need_processing_total_label = '[data-testid="my-order__text__need-processing-total__label"]';
+    this.order_card_need_processing_total_value = '[data-testid="my-order__text__need-processing-total__value"]';
+    this.order_card_near_expiring_label = '[data-testid="my-order__text__need-processing-near-expire__label"]';
+    this.order_card_near_expiring_value = '[data-testid="my-order__text__need-processing-near-expire__value"]';
+    this.order_card_waiting_shipment_label = '[data-testid="my-order__text__waiting-shipment__label"]';
+    this.order_card_waiting_shipment_pickup_label = '[data-testid="my-order__text__waiting-shipment-pickup__label"]';
+    this.order_card_waiting_shipment_pickup_value = '[data-testid="my-order__text__waiting-shipment-pickup__value"]';
+    this.order_card_waiting_shipment_dropoff_label = '[data-testid="my-order__text__waiting-shipment-dropoff__label"]';
+    this.order_card_waiting_shipment_dropoff_value = '[data-testid="my-order__text__waiting-shipment-dropoff__value"]';
+    this.order_card_need_resolution_icon = '[data-testid="my-order__icon__need-resolution"]';
+    this.order_card_need_resolution_label = '[data-testid="my-order__text__need-resolution__label"]';
+    this.order_card_need_resolution_value = '[data-testid="my-order__text__need-resolution-total__value"]';
 }
 
 async verifyNoMPConnected() {
@@ -2784,6 +2797,55 @@ async clickKontakCSbutton() {
 async validateKontakCsWhatsappWeb() {
     await expect(this.page).toHaveURL(/api\.whatsapp\.com\/send\/\?phone=6287777760336/, {timeout: 5000});
 }
+
+async validateThereIsTwoSectionForNeedToProcessMetrics() {
+    // Validate need processing metrics section
+    await this.page.waitForSelector(this.order_card_need_processing_label,{timeout:10000});
+    await expect(this.page.locator(this.order_card_need_processing_label)).toHaveText('Perlu Diproses');
+    await expect(this.page.locator(this.order_card_need_processing_total_label)).toHaveText('Total');
+    await expect(this.page.locator(this.order_card_need_processing_total_value)).toBeVisible();
+    await expect(this.page.locator(this.order_card_near_expiring_label)).toHaveText('Akan Kedaluwarsa');
+    await expect(this.page.locator(this.order_card_near_expiring_label)).toBeVisible();
+    // Validate waiting for shipment metrics section
+    await expect(this.page.locator(this.order_card_waiting_shipment_label)).toHaveText('Menunggu Dikirim');
+    await expect(this.page.locator(this.order_card_waiting_shipment_pickup_label)).toHaveText('Pickup');
+    await expect(this.page.locator(this.order_card_waiting_shipment_pickup_value)).toBeVisible();
+    await expect(this.page.locator(this.order_card_waiting_shipment_dropoff_label)).toHaveText('Dropoff');
+    await expect(this.page.locator(this.order_card_waiting_shipment_dropoff_value)).toBeVisible();
+    // Validate need resolution metrics section
+    await expect(this.page.locator(this.order_card_need_resolution_label)).toHaveText('Butuh Resolusi');
+    await expect(this.page.locator(this.order_card_need_resolution_value+">> nth=1")).toBeVisible();
+    await expect(this.page.locator(this.order_card_need_resolution_icon)).toBeVisible();
+}
+
+async validatSystemWillOpenSpesificTabAfterClickMetrics(metrics) {
+    switch (metrics) {
+        case 'Butuh Diproses':
+                await this.page.click(this.order_card_need_processing_label, {timeout:5000});
+                await expect(this.page.locator(this.new_order_tab)).toHaveAttribute('aria-selected','true');
+                await expect(this.page.locator(this.unprocessed_child_tab)).toHaveAttribute('aria-current','true');
+            break;
+        case 'Menunggu Dikirim':
+                await this.page.click(this.order_card_waiting_shipment_label, {timeout:5000});
+                await expect(this.page.locator(this.sent_tab)).toHaveAttribute('aria-selected','true');
+            break;
+        case 'Butuh Resolusi':
+                await this.page.click(this.order_card_waiting_shipment_label, {timeout:5000});
+                await expect(this.page.locator(this.cancelled_tab)).toHaveAttribute('aria-selected','true');
+                await expect(this.page.locator(this.problem_child_tab)).toHaveAttribute('aria-current','true');
+            break;
+    }
+}
+
+async validateTotalMetrics(total_metrics) {
+    // Validate total all metrics on order page
+    await this.page.waitForSelector(this.order_card_need_processing_total_value,{timeout:12000});
+    await expect(this.page.locator(this.order_card_need_processing_total_value)).toHaveText(total_metrics.new_order);
+    await expect(this.page.locator(this.order_card_near_expiring_label)).toHaveText(total_metrics.near_expiring);
+    await expect(this.page.locator(this.order_card_waiting_shipment_pickup_value)).toHaveText(total_metrics.waiting_shipment_pickup);
+    await expect(this.page.locator(this.order_card_waiting_shipment_dropoff_value)).toHaveText(total_metrics.waiting_shipment_dropoff);
+    await expect(this.page.locator(this.order_card_need_resolution_value+">> nth=1")).toHaveText(total_metrics.need_resolution);
+}   
 
 }
 

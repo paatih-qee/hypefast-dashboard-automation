@@ -2913,3 +2913,90 @@ test('User hover shop name and latest sync and validate the tooltip description 
     // Hover tiktok marketplace single sync icone and validate tooltip description
     await myOrderPage.hoverSingleSycnIconAndValidateTooltipDescription(tiktok_latest_sync_date);    
 });
+
+//Skeleton for order improvment
+test('Validate there is two part for need to process metrics ( tags: @melaka-usability-order-improvement)', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate there is no order in the list
+    await myOrderPage.validateThereIsTwoSectionForNeedToProcessMetrics();
+});
+
+test('Validate system will open spesific tab after click metrics ( tags: @melaka-usability-order-improvement)', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate system will open spesific tab after click metrics
+    await myOrderPage.validatSystemWillOpenSpesificTabAfterClickMetrics('Butuh Diproses');
+    await myOrderPage.validatSystemWillOpenSpesificTabAfterClickMetrics('Menunggu Dikirim');
+    await myOrderPage.validatSystemWillOpenSpesificTabAfterClickMetrics('Butuh Resolusi');
+});
+
+
+test('Validate total new order for will decrease when user remove one of shopee account from multiple shopee account ( tags: @melaka-usability-order-improvement)', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const old_total_metrics = {new_order:'10', near_expiring:'2', waiting_shipment_pickup:'4', waiting_shipment_dropoff:'5', need_resolution:'2'};
+    const new_total_metrics = {new_order:'9', near_expiring:'1', waiting_shipment_pickup:'1', waiting_shipment_dropoff:'2', need_resolution:'1'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate total metrics before user remove connection
+    await myOrderPage.validateTotalMetrics(old_total_metrics);
+    // Remove one of shopee account from melaka
+        // TODO REMOVE CONNECTION USING API
+    // Click logout button from avatar
+    await homePage.clickKeluarMenu();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate total metrics after user remove connection
+    await myOrderPage.validateTotalMetrics(new_total_metrics);
+    // reconnect one of shopee account to melaka
+        // TODO ADD CONNECTION USING API
+    // Click logout button from avatar
+    await homePage.clickKeluarMenu();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate total metrics after user re-connect connection
+    await myOrderPage.validateTotalMetrics(old_total_metrics);
+});
+
+test('Validate total new order will no changes when one of status shopee accouny from multiple shopee account is expired ( tags: @melaka-usability-order-improvement)', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const total_metrics = {new_order:'10', near_expiring:'2', waiting_shipment_pickup:'4', waiting_shipment_dropoff:'5', need_resolution:'2'};
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate total metrics before one of shopee status account is expired
+    await myOrderPage.validateTotalMetrics(total_metrics);
+    // Make one of shopee account status is expired 
+        // TODO MAKE STATUS MARKETPLACE BECOME EXPIRED
+    // Click logout button from avatar
+    await homePage.clickKeluarMenu();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate total metrics after one of shopee status account is expired
+    await myOrderPage.validateTotalMetrics(total_metrics);
+    // reconnect one of shopee account to melaka
+        // TODO ADD CONNECTION USING API
+});
