@@ -1,6 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 let env = process.env.ENV;
+let saaSDashboard, homePage, loginPage, journalPage, reportListPage, downloadHistoryPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -98,35 +99,35 @@ test('Validate unverified user access report list page ( tags: @melaka-report-to
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate unverified user access report history page ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
-{
-    /* Test Cases Link :
-        - testcase/melaka/reporting tool/validate unverified user access laporan page.txt
-    */
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+// test('[Deprecated] Validate unverified user access report history page ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
+// {
+//     /* Test Cases Link :
+//         - testcase/melaka/reporting tool/validate unverified user access laporan page.txt
+//     */
+//     await loginPage.goToLoginPage();
+//     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
 
-    let flag = process.env[env+'_NEW_SIDE_MENU'];
-    if (flag === 'TRUE'){
-        await homePage.goToListReportMenu();
-        await reportListPage.clickLihatRiwayatDownloadButton();
-    } else {
-        await homePage.goToDownloadHistoryMenu();
-    }
+//     let flag = process.env[env+'_NEW_SIDE_MENU'];
+//     if (flag === 'TRUE'){
+//         await homePage.goToListReportMenu();
+//         await reportListPage.clickLihatRiwayatDownloadButton();
+//     } else {
+//         await homePage.goToDownloadHistoryMenu();
+//     }
 
-    await homePage.seeUnverifiedPopupNotification();
-    await homePage.backToBerandaFromUnverifiedPopupNotification();
+//     await homePage.seeUnverifiedPopupNotification();
+//     await homePage.backToBerandaFromUnverifiedPopupNotification();
 
-    if (flag === 'TRUE'){
-        await homePage.goToListReportMenu();
-        await reportListPage.clickLihatRiwayatDownloadButton();
-    } else {
-        await homePage.goToDownloadHistoryMenu();
-    }
+//     if (flag === 'TRUE'){
+//         await homePage.goToListReportMenu();
+//         await reportListPage.clickLihatRiwayatDownloadButton();
+//     } else {
+//         await homePage.goToDownloadHistoryMenu();
+//     }
 
-    await homePage.seeUnverifiedPopupNotification();
-    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
-});
+//     await homePage.seeUnverifiedPopupNotification();
+//     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
+// });
 
 test('Validate successfully download profit and loss report ( tags: @melaka-report-tool @smoke-melaka-report-tool @nightly-melaka-report-tool )', async ({page})=>
 {

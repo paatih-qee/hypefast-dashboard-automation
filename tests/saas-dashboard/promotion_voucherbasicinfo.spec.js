@@ -1,6 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
+let saaSDashboard, landingPage, homePage, loginPage, mailtrapPage, promotionPage, voucherBasicInfoPage
 
 // Test data
 const shop_voucher_data = {shop_voucher_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode()}
@@ -10,13 +11,13 @@ test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
-    saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
-    loginPage = saasDashboard.getLoginPage();
-    homePage = saasDashboard.getHomePage();
-    mailtrapPage = saasDashboard.getMailtrapPage();
-    promotionPage = saasDashboard.getPromotionPage();
-    voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
+    saaSDashboard = new SaaSDashboard(page);
+    landingPage = saaSDashboard.getLandingPage();
+    loginPage = saaSDashboard.getLoginPage();
+    homePage = saaSDashboard.getHomePage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
+    promotionPage = saaSDashboard.getPromotionPage();
+    voucherBasicInfoPage = saaSDashboard.getVoucherBasicInfoPage();
     await loginPage.goToLoginPage();
 });
 

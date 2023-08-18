@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+let env,saaSDashboard,loginPage,homePage
 
 test.describe.configure({ mode: 'parallel' });
 

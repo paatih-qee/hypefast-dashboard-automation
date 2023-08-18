@@ -5,7 +5,7 @@ const {StocksMappingAPI} = require('../../../../utils/api/api-inventory/stocks_m
 const {MasterProductsAPI} = require('../../../../utils/api/api-inventory/master_products');
 
 let env= process.env, ENV = env.ENV, cookies = {}, response = {};
-let apiContext, login, stocksMovement, stocksMapping, masterProducts, password, akuna, productId1, productId2;
+let apiContext, login, stocksMovement, stocksMapping, masterProducts, password, akuna, productId, productId2;
 
 test.beforeAll(async()=>
 {

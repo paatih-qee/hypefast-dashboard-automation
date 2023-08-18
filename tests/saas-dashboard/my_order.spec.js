@@ -2,6 +2,9 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
+let saaSDashboard, landingPage, registerPage, loginPage, editProfilePage, homePage, mailtrapPage, 
+myOrderPage,mpConnectionPage, editProfileChangeEmailPage, env
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -58,8 +61,8 @@ test('User open the order list page after marketplace connected and there is no 
 
 test('Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-1 @melaka-regression-serial @melaka-my-order-shopee @melaka-my-order-tokopedia @melaka-my-order-tiktok )', async ({page})=>
 {
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-    update_email_data = {email:randomizer.RandomEmail()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var update_email_data = {email:randomizer.RandomEmail()}
 
     // SAAS-2010
     // Go to register page from login page

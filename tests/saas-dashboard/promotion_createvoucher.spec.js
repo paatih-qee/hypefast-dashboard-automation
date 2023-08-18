@@ -1,29 +1,31 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
+let saaSDashboard, landingPage, homePage, loginPage, mailtrapPage, promotionPage, voucherBasicInfoPage,
+voucherAddProductPage,voucherPreviewPage,detailPromoLaporan,detailPromoProduct
 
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
-    saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
-    loginPage = saasDashboard.getLoginPage();
-    homePage = saasDashboard.getHomePage();
-    mailtrapPage = saasDashboard.getMailtrapPage();
-    promotionPage = saasDashboard.getPromotionPage();
-    voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
-    voucherAddProductPage = saasDashboard.getVoucherAddProductPage();
-    voucherPreviewPage = saasDashboard.getVoucherPreviewPage();
-    detailPromoLaporan = saasDashboard.getDetailPromotionLaporan();
-    detailPromoProduct = saasDashboard.getDetailPromotionProduct();
+    saaSDashboard = new SaaSDashboard(page);
+    landingPage = saaSDashboard.getLandingPage();
+    loginPage = saaSDashboard.getLoginPage();
+    homePage = saaSDashboard.getHomePage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
+    promotionPage = saaSDashboard.getPromotionPage();
+    voucherBasicInfoPage = saaSDashboard.getVoucherBasicInfoPage();
+    voucherAddProductPage = saaSDashboard.getVoucherAddProductPage();
+    voucherPreviewPage = saaSDashboard.getVoucherPreviewPage();
+    detailPromoLaporan = saaSDashboard.getDetailPromotionLaporan();
+    detailPromoProduct = saaSDashboard.getDetailPromotionProduct();
     await loginPage.goToLoginPage();
 });
 
 test('[Bug SAAS-3960] - Voucher - Create new shop voucher with discount by percentage and set amount for maximum discount price ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-promotion-production)', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -66,7 +68,7 @@ test('[Bug SAAS-3960] - Voucher - Create new shop voucher with discount by perce
 test('Voucher - Create new shop voucher with discount by percentage and no limit for maximum discount price ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -108,7 +110,7 @@ test('Voucher - Create new shop voucher with discount by percentage and no limit
 test('Voucher - Create new shop voucher with discount & by fix amount and check success email notification ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name: await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan', markeplace_name:'SHOPEE'}
+    var shop_voucher_data = {promotion_name: await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan', markeplace_name:'SHOPEE'}
     const subject_email = "[Melaka] " + await shop_voucher_data.markeplace_name + " - Promosi " + '"' +await shop_voucher_data.promotion_name + '"' +" selesai diproses!";
 
     test.slow();
@@ -166,7 +168,7 @@ test('Voucher - Create new shop voucher with discount & by fix amount and check 
 test('Voucher - Create new shop voucher with coins cashback by percentage and set amount for maximum discount price ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -208,7 +210,7 @@ test('Voucher - Create new shop voucher with coins cashback by percentage and se
 test('Voucher - Create new shop voucher with coins cashback by percentage and no limit for maximum discount price ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -250,7 +252,7 @@ test('Voucher - Create new shop voucher with coins cashback by percentage and no
 test('Voucher - Create new shop voucher with display voucher early ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', promotion_display_voucher_early:'', nominal_reward:'10000', maximum_discount_price:'-', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var shop_voucher_data = {promotion_name:await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', promotion_display_voucher_early:'', nominal_reward:'10000', maximum_discount_price:'-', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -292,7 +294,7 @@ test('Voucher - Create new shop voucher with display voucher early ( tags: @mela
 test('Voucher - Create new shop voucher with general display voucher page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -334,7 +336,7 @@ test('Voucher - Create new shop voucher with general display voucher page ( tags
 test('Voucher - Create new shop voucher with private display voucher page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Privat', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Privat', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
 
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -376,7 +378,7 @@ test('Voucher - Create new shop voucher with private display voucher page ( tags
 /*test.skip('Voucher - Create new shop voucher with spesific channel display voucher page ( tags: @melaka-voucher @melaka-create-voucher-trx )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'-', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Spesifik Channel', voucher_type:'Diskon', reward_type:'Persentase', shopee_channel:['Shopee Feed', 'Shopee Live']}
+    var shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'-', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Spesifik Channel', voucher_type:'Diskon', reward_type:'Persentase', shopee_channel:['Shopee Feed', 'Shopee Live']}
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
@@ -415,7 +417,7 @@ test('Voucher - Create new shop voucher with private display voucher page ( tags
 test('[Bug SAAS-3999] - Voucher - Create new shop voucher with same voucher code ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
     // Test data
-    shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var shop_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
     const subject_email = "Melaka " + await shop_voucher_data.markeplace_name + " promosi " + await shop_voucher_data.promotion_name;
 
     // Login using verified email
@@ -507,9 +509,9 @@ test('Voucher - Create new product voucher with discount by percentage and set a
 test('Voucher - Create new product voucher with discount by percentage and no limit for maximum discount price ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
     test.slow();
     // Login using verified email
@@ -554,9 +556,9 @@ test('Voucher - Create new product voucher with discount by percentage and no li
 test('Voucher - Create new product voucher with discount & by fix amount and check success email notification ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan',markeplace_name:'SHOPEE'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan',markeplace_name:'SHOPEE'}
+    var first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
     const subject_email = "[Melaka] " + await product_voucher_data.markeplace_name + " - Promosi " + '"' +await product_voucher_data.promotion_name + '"' +" selesai diproses!";
 
     test.slow();
@@ -616,9 +618,9 @@ test('Voucher - Create new product voucher with discount & by fix amount and che
 test('Voucher - Create new product voucher with coins cashback by percentage and set amount for maximum discount price ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
     test.slow();
     // Login using verified email
@@ -663,9 +665,9 @@ test('Voucher - Create new product voucher with coins cashback by percentage and
 test('Voucher - Create new product voucher with coins cashback by percentage and no limit for maximum discount price ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
     // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Cashback Koin', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -709,9 +711,9 @@ test('Voucher - Create new product voucher with coins cashback by percentage and
 test('Voucher - Create new product voucher with display voucher early ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
     // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', promotion_display_voucher_early:'', nominal_reward:'10000', maximum_discount_price:'-', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', promotion_display_voucher_early:'', nominal_reward:'10000', maximum_discount_price:'-', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -755,9 +757,9 @@ test('Voucher - Create new product voucher with display voucher early ( tags: @m
 test('Voucher - Create new product voucher with general display voucher page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
     // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -801,9 +803,9 @@ test('Voucher - Create new product voucher with general display voucher page ( t
 test('Voucher - Create new product voucher with private display voucher page ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
 {
     // Test data
-    product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Privat', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
-    first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
-    second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Privat', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
+    var first_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
+    var second_product_data = {product_name:'', product_sku:'', product_price:'', product_stock:'', total_variant:''}
 
     test.slow();
     // Login using verified email

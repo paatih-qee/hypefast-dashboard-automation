@@ -1,9 +1,11 @@
 const {test, request} = require('@playwright/test');
 const {MailtrapAPI} = require('../../utils/api/MailtrapAPI');
 
+let apiContext, api;
+
 test.beforeAll(async()=>
 {
-    const apiContext = await request.newContext();
+    apiContext = await request.newContext();
     api = new MailtrapAPI(apiContext);
 });
 

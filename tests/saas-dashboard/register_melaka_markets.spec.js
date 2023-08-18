@@ -2,6 +2,7 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 const env = process.env.ENV;
+let saaSDashboard, homePage, loginPage, registerPage, registerMMPage, melakaMarketPage
 
 test.describe.configure({ mode: 'parallel' });
 

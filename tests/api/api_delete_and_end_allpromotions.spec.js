@@ -1,7 +1,9 @@
 const {test, request} = require('@playwright/test');
 const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {DiscountAPI} = require('../../utils/api/api-marketing-promotion/discount');
-const {VoucherAPI} = require('../../utils/api/api-marketing-promotion/voucher')
+const {VoucherAPI} = require('../../utils/api/api-marketing-promotion/voucher');
+
+let apiContext, login, discount, voucher
 
 test.beforeAll(async()=>
 {

@@ -1,6 +1,8 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
+let saaSDashboard, landingPage, homePage, loginPage, promotionPage, voucherBasicInfoPage,
+voucherAddProductPage,voucherPreviewPage, detailPromoLaporan,detailPromoProduct
 
 // Test data shop voucher discount fix amount
 const shop_voucher_duplicate_fix_amount = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_end_time:'', discount_amount:'', maximum_discount_price:'',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan'}
@@ -39,17 +41,16 @@ test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
-    saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
-    loginPage = saasDashboard.getLoginPage();
-    homePage = saasDashboard.getHomePage();
-    mailtrapPage = saasDashboard.getMailtrapPage();
-    promotionPage = saasDashboard.getPromotionPage();
-    voucherBasicInfoPage = saasDashboard.getVoucherBasicInfoPage();
-    voucherAddProductPage = saasDashboard.getVoucherAddProductPage();
-    voucherPreviewPage = saasDashboard.getVoucherPreviewPage();
-    detailPromoLaporan = saasDashboard.getDetailPromotionLaporan();
-    detailPromoProduct = saasDashboard.getDetailPromotionProduct();
+    saaSDashboard = new SaaSDashboard(page);
+    landingPage = saaSDashboard.getLandingPage();
+    loginPage = saaSDashboard.getLoginPage();
+    homePage = saaSDashboard.getHomePage();
+    promotionPage = saaSDashboard.getPromotionPage();
+    voucherBasicInfoPage = saaSDashboard.getVoucherBasicInfoPage();
+    voucherAddProductPage = saaSDashboard.getVoucherAddProductPage();
+    voucherPreviewPage = saaSDashboard.getVoucherPreviewPage();
+    detailPromoLaporan = saaSDashboard.getDetailPromotionLaporan();
+    detailPromoProduct = saaSDashboard.getDetailPromotionProduct();
     await loginPage.goToLoginPage();
 });
 

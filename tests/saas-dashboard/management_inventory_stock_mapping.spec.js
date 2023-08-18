@@ -3,6 +3,10 @@ const { SaaSDashboard } = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 const { ManagementInventoryChannelAndStockAllocationPage } = require('../../pages/saas-dashboard/ManagementInventory_ChannelAndAllocationPage');
 
+let saasDashboard, landingPage, editProfilePage, loginPage, editProfileChangeEmailPage, editProfileChangePasswordPage,
+    homePage, productListPage, managementInventoryProductListPage, managementInventoryStockInPage, managementInventoryStockMapping, 
+    managementInventoryChannelAndStockAllocationPage, env
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);

@@ -1,5 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+let saaSDashboard, env, landingPage, loginPage, homePage, editProfilePage, mpConnectionPage, managementInventoryProductListPage,
+myOrderPage, journalPage, customerDemographyPage, eventListPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -7,18 +9,18 @@ test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
-    SaasDashboard = new SaaSDashboard(page);
+    saaSDashboard = new SaaSDashboard(page);
     env = process.env.ENV;
-    landingPage = SaasDashboard.getLandingPage();
-    loginPage = SaasDashboard.getLoginPage();
-    homePage = SaasDashboard.getHomePage();
-    editProfilePage = SaasDashboard.getEditProfilePage();
-    mpConnectionPage = SaasDashboard.getMarketplaceConnectionPage();
-    managementInventoryProductListPage = SaasDashboard.getManagementInventoryProductListPage();
-    myOrderPage = SaasDashboard.getMyOrderPage();
-    journalPage = SaasDashboard.getAccountingJournalPage();
-    customerDemographyPage = SaasDashboard.getCustomerAnalysis_DemographyPage();
-    eventListPage = SaasDashboard.getEventListPage();
+    landingPage = saaSDashboard.getLandingPage();
+    loginPage = saaSDashboard.getLoginPage();
+    homePage = saaSDashboard.getHomePage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
+    mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
+    managementInventoryProductListPage = saaSDashboard.getManagementInventoryProductListPage();
+    myOrderPage = saaSDashboard.getMyOrderPage();
+    journalPage = saaSDashboard.getAccountingJournalPage();
+    customerDemographyPage = saaSDashboard.getCustomerAnalysis_DemographyPage();
+    eventListPage = saaSDashboard.getEventListPage();
     await landingPage.goToLandingpage();
 });
 

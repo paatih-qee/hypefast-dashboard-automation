@@ -3,6 +3,8 @@ const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {MasterProductsAPI} = require('../../utils/api/api-marketing-promotion/master_products');
 const {UserActionAPI} = require('../../utils/api/api-marketing-promotion/user_action');
 
+let apiContext, login, cookies, masterData, userAction, response
+
 test.describe.configure({ mode: 'parallel' });
 
 test.beforeAll(async()=>
@@ -11,8 +13,8 @@ test.beforeAll(async()=>
     login = new SaasAPIBase(apiContext);
     masterData = new MasterProductsAPI(apiContext);
     userAction = new UserActionAPI(apiContext);
-    let cookies = new Object();
-    let response = new Object();
+    cookies = new Object();
+    response = new Object();
 });
 
 test('GET - Master Product List and Details (tags : @api @api-get @mc-api)', async ({request})=>

@@ -3,6 +3,8 @@ const { MyBalancePage } = require('../../pages/saas-dashboard/MyBalancePage');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 let env = process.env.ENV;
 
+let saaSDashboard, loginPage, registerPage, homePage, mailtrapPage, myBalancePage
+
 test.describe.configure({ mode: 'parallel' });
 
 test.beforeEach(async({page}, testInfo)=>
@@ -230,7 +232,7 @@ test('Validate success add new bank account ( tags: @melaka-my-balance )', async
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const bank_account = {}
 
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
     test.slow();
     // Go to register page from landing page

@@ -2,6 +2,10 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
+let saasDashboard, landingPage, editProfilePage, loginPage, editProfileChangeEmailPage, editProfileChangePasswordPage,
+    homePage, productListPage, managementInventoryProductListPage, managementInventoryStockInPage, managementInventoryStockMovementPage, 
+    managementInventoryStockOutPage, env
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -17,7 +21,6 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryProductListPage = saasDashboard.getManagementInventoryProductListPage();
     managementInventoryStockInPage = saasDashboard.getManagementInventoryStockInPage();
     managementInventoryStockOutPage = saasDashboard.getManagementInventoryStockOutPage();
-    managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
     env = process.env.ENV;
     await loginPage.goToLoginPage();

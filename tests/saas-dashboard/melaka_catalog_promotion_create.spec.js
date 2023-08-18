@@ -2,7 +2,9 @@ const {test, request} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {CatalogAPI} = require('../../utils/api/api-marketing-promotion/catalog');
-const randomizer = require('../../helper/randomizer_user_saas')
+const randomizer = require('../../helper/randomizer_user_saas');
+
+let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage, env
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -191,9 +193,9 @@ test('Validate user can choose and create product that have 0 stock ( tags: @mel
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Copy catalog link via api
-    apiContext1 = await request.newContext();
-    login1 = new SaasAPIBase(apiContext1);
-    catalog = new CatalogAPI(apiContext1);
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
     const cookies = await login1.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page
@@ -310,9 +312,9 @@ test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-serial 
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Copy catalog link via api
-    apiContext3 = await request.newContext();
-    login3 = new SaasAPIBase(apiContext3);
-    catalog = new CatalogAPI(apiContext3);
+    var apiContext3 = await request.newContext();
+    var login3 = new SaasAPIBase(apiContext3);
+    var catalog = new CatalogAPI(apiContext3);
     const cookies = await login3.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page
@@ -538,9 +540,9 @@ test('Create catalog product no variant with single discount by percentage ( tag
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
     // Copy catalog link via api
-    apiContext1 = await request.newContext();
-    login1 = new SaasAPIBase(apiContext1);
-    catalog = new CatalogAPI(apiContext1);
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
     const cookies = await login1.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page
@@ -592,9 +594,9 @@ test('Create catalog product no variant with single discount by fixed amount ( t
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
     // Copy catalog link via api
-    apiContext1 = await request.newContext();
-    login1 = new SaasAPIBase(apiContext1);
-    catalog = new CatalogAPI(apiContext1);
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
     const cookies = await login1.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page
@@ -648,9 +650,9 @@ test('Create catalog product no variant with multiple discount by percentage ( t
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
     // Copy catalog link via api
-    apiContext1 = await request.newContext();
-    login1 = new SaasAPIBase(apiContext1);
-    catalog = new CatalogAPI(apiContext1);
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
     const cookies = await login1.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page
@@ -704,9 +706,9 @@ test('Create catalog product no variant with multiple discount by fixed amount (
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
     // Copy catalog link via api
-    apiContext1 = await request.newContext();
-    login1 = new SaasAPIBase(apiContext1);
-    catalog = new CatalogAPI(apiContext1);
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
     const cookies = await login1.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page
@@ -759,9 +761,9 @@ test('Create catalog product with variant with single discount by percentage ( t
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Copy catalog link via api
-    apiContext1 = await request.newContext();
-    login1 = new SaasAPIBase(apiContext1);
-    catalog = new CatalogAPI(apiContext1);
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
     const cookies = await login1.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page
@@ -814,9 +816,9 @@ test('Create catalog product with variant with single discount by fixed amount (
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Copy catalog link via api
-    apiContext1 = await request.newContext();
-    login1 = new SaasAPIBase(apiContext1);
-    catalog = new CatalogAPI(apiContext1);
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
     const cookies = await login1.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page
@@ -871,9 +873,9 @@ test('Create catalog product with variant with multiple discount by percentage (
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Copy catalog link via api
-    apiContext1 = await request.newContext();
-    login1 = new SaasAPIBase(apiContext1);
-    catalog = new CatalogAPI(apiContext1);
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
     const cookies = await login1.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page
@@ -928,9 +930,9 @@ test('Create catalog product with variant with multiple discount by fixed amount
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Copy catalog link via api
-    apiContext1 = await request.newContext();
-    login1 = new SaasAPIBase(apiContext1);
-    catalog = new CatalogAPI(apiContext1);
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
     const cookies = await login1.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page
@@ -973,9 +975,9 @@ test('Validate user can not open catalog buyer when catalog is inactive and dele
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Copy catalog link via api
-    apiContext2 = await request.newContext();
-    login2 = new SaasAPIBase(apiContext2);
-    catalog = new CatalogAPI(apiContext2);
+    var apiContext2 = await request.newContext();
+    var login2 = new SaasAPIBase(apiContext2);
+    var catalog = new CatalogAPI(apiContext2);
     const cookies = await login2.loginViaAPI(await account.email,await account.password);
     await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
     // Open catalog buyer page

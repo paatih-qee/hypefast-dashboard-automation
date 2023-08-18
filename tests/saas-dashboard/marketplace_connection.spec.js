@@ -2,6 +2,8 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 let env = process.env.ENV;
 
+let saaSDashboard, loginPage, homePage, mpConnectionPage, promotionPage
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);

@@ -2,6 +2,9 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 const fileGenerator = require('../../helper/fileGenerator')
+let saasDashboard, registerPage, editProfilePage,loginPage, editProfileChangeEmailPage, homePage,
+mpConnectionPage, customerAnalysisPage, customerDemographyPage, customerSegmentationPage, customerImportPage,
+mailtrapPage,env
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -27,8 +30,8 @@ test.beforeEach(async({page}, testInfo)=>
 test('Customer Demography - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     // Test data
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-    update_email_data = {email:randomizer.RandomEmail()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var update_email_data = {email:randomizer.RandomEmail()}
 
     test.slow();
     // Go to register page from landing page

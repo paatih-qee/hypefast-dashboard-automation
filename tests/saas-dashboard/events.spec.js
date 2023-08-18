@@ -3,8 +3,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const {AdminEventManagementAPI} = require('../../utils/api/api-event-management/admin_events_management');
 const {SaasAPIBase} = require('../../utils/api/SaasAPIBase')
 const randomizer = require('../../helper/randomizer_user_saas');
-let auth ;
-let cookies;
+let apiContext, api, login, auth, cookies
+let saaSDashboard, landingPage, homePage, loginPage, editProfilePage, editProfileChangeEmailPage, eventListPage, detailEventPage, mailtrapPage, loginPopupPage
 
 test.beforeAll(async()=>
 {
@@ -19,16 +19,16 @@ test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
-    saasDashboard = new SaaSDashboard(page);
-    loginPage = saasDashboard.getLoginPage();
-    editProfilePage = saasDashboard.getEditProfilePage();
-    editProfileChangeEmailPage = saasDashboard.getChangeEmailPage();
-    homePage = saasDashboard.getHomePage();
-    eventListPage = saasDashboard.getEventListPage();
-    detailEventPage = saasDashboard.getDetailEventPage();
-    landingPage = saasDashboard.getLandingPage();
-    mailtrapPage = saasDashboard.getMailtrapPage();
-    loginPopupPage = saasDashboard.getLoginPopupPage();
+    saaSDashboard = new SaaSDashboard(page);
+    loginPage = saaSDashboard.getLoginPage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
+    editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
+    homePage = saaSDashboard.getHomePage();
+    eventListPage = saaSDashboard.getEventListPage();
+    detailEventPage = saaSDashboard.getDetailEventPage();
+    landingPage = saaSDashboard.getLandingPage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
+    loginPopupPage = saaSDashboard.getLoginPopupPage();
 });
 
 test('Delete all existing events ( tags:@test-event-notif @melaka-events @melaka-smoke-test-serial-events @melaka-nightly-serial-events @melaka-jobs)', async({page})=>

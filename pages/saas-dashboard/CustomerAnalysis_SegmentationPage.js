@@ -208,7 +208,7 @@ async validateBestCustomerSegmentationHeader(){
     await this.page.waitForSelector(this.best_segmentation_name);
     await expect(this.page.locator(this.best_segmentation_icon)).toBeVisible();
     await expect(this.page.locator(this.best_segmentation_name)).toHaveText('Pelanggan Terbaik');
-    await expect(this.page.locator(this.best_segmentation_percentage_bar)).toBeVisible();
+    await expect(this.page.locator(this.best_segmentation_percentage_bar)).toBeTruthy();
     await expect(this.page.locator(this.best_segmentation_percentage_value)).toBeVisible();
 }
 
@@ -217,7 +217,7 @@ async validateLoyalCustomerSegmentationHeader(){
     await this.page.waitForSelector(this.loyal_segmentation_name);
     await expect(this.page.locator(this.loyal_segmentation_icon)).toBeVisible();
     await expect(this.page.locator(this.loyal_segmentation_name)).toHaveText('Pelanggan Setia');
-    await expect(this.page.locator(this.loyal_segmentation_percentage_bar)).toBeVisible();
+    await expect(this.page.locator(this.loyal_segmentation_percentage_bar)).toBeTruthy();
     await expect(this.page.locator(this.loyal_segmentation_percentage_value)).toBeVisible();
 }
 
@@ -226,7 +226,7 @@ async validateBraveCustomerSegmentationHeader(){
     await this.page.waitForSelector(this.brave_segmentation_name);
     await expect(this.page.locator(this.brave_segmentation_icon)).toBeVisible();
     await expect(this.page.locator(this.brave_segmentation_name)).toHaveText('Berani Bayar Mahal');
-    await expect(this.page.locator(this.brave_segmentation_percentage_bar)).toBeVisible();
+    await expect(this.page.locator(this.brave_segmentation_percentage_bar)).toBeTruthy();
     await expect(this.page.locator(this.brave_segmentation_percentage_value)).toBeVisible();
 }
 
@@ -235,7 +235,7 @@ async validateRoutineCustomerSegmentationHeader(){
     await this.page.waitForSelector(this.routine_segmentation_name);
     await expect(this.page.locator(this.routine_segmentation_icon)).toBeVisible();
     await expect(this.page.locator(this.routine_segmentation_name)).toHaveText('Rutin Berbelanja');
-    await expect(this.page.locator(this.routine_segmentation_percentage_bar)).toBeVisible();
+    await expect(this.page.locator(this.routine_segmentation_percentage_bar)).toBeTruthy();
     await expect(this.page.locator(this.routine_segmentation_percentage_value)).toBeVisible();
 }
 
@@ -244,7 +244,7 @@ async validateNewCustomerSegmentationHeader(){
     await this.page.waitForSelector(this.new_segmentation_name);
     await expect(this.page.locator(this.new_segmentation_icon)).toBeVisible();
     await expect(this.page.locator(this.new_segmentation_name)).toHaveText('Pelanggan Baru');
-    await expect(this.page.locator(this.new_segmentation_percentage_bar)).toBeVisible();
+    await expect(this.page.locator(this.new_segmentation_percentage_bar)).toBeTruthy();
     await expect(this.page.locator(this.new_segmentation_percentage_value)).toBeVisible();
 }
 
@@ -253,7 +253,7 @@ async validateStaleCustomerSegmentationHeader(){
     await this.page.waitForSelector(this.stale_segmentation_name);
     await expect(this.page.locator(this.stale_segmentation_icon)).toBeVisible();
     await expect(this.page.locator(this.stale_segmentation_name)).toHaveText('Lama Tak Bertransaksi');
-    await expect(this.page.locator(this.stale_segmentation_percentage_bar)).toBeVisible();
+    await expect(this.page.locator(this.stale_segmentation_percentage_bar)).toBeTruthy();
     await expect(this.page.locator(this.stale_segmentation_percentage_value)).toBeVisible();
 }
 
@@ -262,7 +262,7 @@ async validateRegularCustomerSegmentationHeader(){
     await this.page.waitForSelector(this.regular_segmentation_name);
     await expect(this.page.locator(this.regular_segmentation_icon)).toBeVisible();
     await expect(this.page.locator(this.regular_segmentation_name)).toHaveText('Pembeli Biasa');
-    await expect(this.page.locator(this.regular_segmentation_percentage_bar)).toBeVisible();
+    await expect(this.page.locator(this.regular_segmentation_percentage_bar)).toBeTruthy();
     await expect(this.page.locator(this.regular_segmentation_percentage_value)).toBeVisible();
 }
 

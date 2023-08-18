@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const env = process.env.ENV;
 
 class CatalogAPI
 {

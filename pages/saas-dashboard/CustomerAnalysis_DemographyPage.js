@@ -164,11 +164,11 @@ constructor(page) {
 
 async verifyHeaderCustomerInfographicPage() {
     // Verify title header on customer infographic page
-    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Analisa Pelanggan",{timeout:10000}); // Defect SAAS-4610
+    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Analisis Pelanggan",{timeout:10000}); // Defect SAAS-4610
 }
 
 async verifyHeaderCustomerDemographicPage() {
-    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Analisa Pelanggan"); // Defect SAAS-4610
+    await expect(this.page.locator(this.infografis_pelanggan_page_title)).toHaveText("Analisis Pelanggan"); // Defect SAAS-4610
 }
 
 async verifyDefaultTransactionPeriodFilter() {

@@ -1,23 +1,24 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
+let saaSDashboard, landingPage, homePage, loginPage, mailtrapPage, promotionPage, discountBasicInfoPage,
+discountAddProductPage,discountPreviewPage, detailPromoLaporan, detailPromoProduct
 
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
-    saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
-    loginPage = saasDashboard.getLoginPage();
-    homePage = saasDashboard.getHomePage();
-    mailtrapPage = saasDashboard.getMailtrapPage();
-    promotionPage = saasDashboard.getPromotionPage();
-    discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
-    discountAddProductPage = saasDashboard.getDiscountAddProductPage();
-    discountPreviewPage = saasDashboard.getDiscountPreviewPage();
-    detailPromoProduct = saasDashboard.getDetailPromotionProduct();
-    detailPromoLaporan = saasDashboard.getDetailPromotionLaporan();
-    detailPromoProduct = saasDashboard.getDetailPromotionProduct();
+    saaSDashboard = new SaaSDashboard(page);
+    landingPage = saaSDashboard.getLandingPage();
+    loginPage = saaSDashboard.getLoginPage();
+    homePage = saaSDashboard.getHomePage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
+    promotionPage = saaSDashboard.getPromotionPage();
+    discountBasicInfoPage = saaSDashboard.getDiscountBasicInfoPage();
+    discountAddProductPage = saaSDashboard.getDiscountAddProductPage();
+    discountPreviewPage = saaSDashboard.getDiscountPreviewPage();
+    detailPromoProduct = saaSDashboard.getDetailPromotionProduct();
+    detailPromoLaporan = saaSDashboard.getDetailPromotionLaporan();
     await loginPage.goToLoginPage();
 });
 
@@ -284,7 +285,7 @@ test('Discount - Create discount Tokopedia - Continue Draft when product already
     await discountAddProductPage.validateAddProductSingleMarketplace(product1, product2);
     await discountAddProductPage.addProductClickLanjutkan();
     // complete the discount
-    await discountPreviewPage.previewUnavailableProduct(product1, product2);  //error saas-1393 & 1394 , change expectation
+    await discountPreviewPage.previewUnavailableProduct(product1, product2);  //error saaS-1393 & 1394 , change expectation
     // Verify data in draft list and validate data is moved to draft
     await homePage.goToMyPromotionMenu();
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
@@ -355,7 +356,7 @@ test('Discount - Create discount Shopee - Continue Draft when product already us
     await discountAddProductPage.validateAddProductSingleMarketplace(product1, product2);
     await discountAddProductPage.addProductClickLanjutkan();
     // complete the discount
-    await discountPreviewPage.previewUnavailableProduct(promotion_data, product1, product2); //change flow due to saas-1392 & story saas-1373
+    await discountPreviewPage.previewUnavailableProduct(promotion_data, product1, product2); //change flow due to saaS-1392 & story saaS-1373
     //delete draft promotion 1
     await promotionPage.deleteSinglePromotion(promotion_data);
     // filter data by status

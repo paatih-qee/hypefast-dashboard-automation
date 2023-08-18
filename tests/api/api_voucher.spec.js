@@ -2,7 +2,7 @@ const {test, expect, request} = require('@playwright/test');
 const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {VoucherAPI} = require('../../utils/api/api-marketing-promotion/voucher');
 
-let cookies;
+let apiContext, login, cookies, api, email, password
 
 test.beforeAll(async()=>
 {
@@ -46,7 +46,7 @@ test('Voucher - GET Detail Vouchers Product List(tags : @api)(?)', async ({reque
 
 test('Voucher - E2E Shop Voucher (tags : @api)(?)', async ({request})=>
 {
-    object = {};
+    let object = {};
     const id = await api.createVoucherShop(cookies,object);
     await api.getDetailsVoucherShop(cookies,id,object);
     await api.editDetailsVoucherShop(cookies,id,object);

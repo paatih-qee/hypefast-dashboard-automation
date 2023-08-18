@@ -2,6 +2,8 @@ const {test, expect, request} = require('@playwright/test');
 const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {MarketplaceConnectionAPI} = require('../../utils/api/api-marketplace-connection/marketplace-connection');
 
+let apiContext, api, login, cookies, response
+
 test.describe.configure({ mode: 'parallel' });
 
 test.beforeAll(async()=>
@@ -9,8 +11,8 @@ test.beforeAll(async()=>
     apiContext = await request.newContext();
     login = new SaasAPIBase(apiContext);
     api = new MarketplaceConnectionAPI(apiContext);
-    let cookies = new Object();
-    let response = new Object();
+    cookies = new Object();
+    response = new Object();
 });
 
 test('GET - User Marketplace Connection (tags : @api @api-get @mc-api)', async ({request})=>

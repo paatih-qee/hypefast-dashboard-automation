@@ -3,6 +3,10 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 const { ManagementInventoryStockMovementDetailsPage } = require('../../pages/saas-dashboard/ManagementInventory_StockMovementDetailsPage');
 
+let saasDashboard, landingPage, editProfilePage, loginPage, editProfileChangeEmailPage, editProfileChangePasswordPage,
+    homePage, productListPage, managementInventoryProductListPage, managementInventoryStockInPage, managementInventoryStockMovementPage, 
+    managementInventoryStockMovementDetailsPage, managementInventoryStockOutPage, env
+
 test.describe.configure({ mode: 'parallel' });
 
 test.beforeEach(async({page}, testInfo)=>

@@ -1,6 +1,9 @@
 const {test, expect} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
+let env = process.env.ENV;
+let saaSDashboard, landingPage, homePage, registerPage, loginPage, editProfilePage, journalPage, mailtrapPage, whatsappPage, whatsappPromotionPage,
+whatsappRecipientProductPage,whatsappHistoryPage,whatsappBroadcastSettingPage,mpConnectionPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -22,7 +25,6 @@ test.beforeEach(async({page}, testInfo)=>
     whatsappHistoryPage = saaSDashboard.getPromotionWhatsappPromotionPage();
     whatsappBroadcastSettingPage = saaSDashboard.getPromotionWhatsappBroadcastSettingPage();
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
-    env = process.env.ENV;
 });
 
 test('Unverified account access promotion whatsapp ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1)', async ({page})=>

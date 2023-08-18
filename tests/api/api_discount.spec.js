@@ -2,7 +2,7 @@ const {test, expect, request} = require('@playwright/test');
 const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {DiscountAPI} = require('../../utils/api/api-marketing-promotion/discount');
 
-let cookies;
+let apiContext, api, login, cookies, email, password;
 
 test.beforeAll(async()=>
 {

@@ -1,11 +1,13 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
+let saasDashboard, landingPage,registerPage, editProfilePage,loginPage, editProfileChangeEmailPage,editProfileChangePasswordPage, homePage, mailtrapPage
 var env = process.env.ENV;
 
 // test data
 const verified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME'], phone:'+6281281337720', email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL']};
 const unverified_account_data = {name:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME'], phone:'+6281281337728', email:process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL']};
+
 test.describe.configure({ mode: 'parallel' });
 
 test.beforeEach(async({page}, testInfo)=>
@@ -50,7 +52,7 @@ test('Edit Profile - User verify unverified account on profile page ( tags: @mel
 test('Edit Profile - User successfully update new name & phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
 {
     // Test data
-    update_general_information_data_1 = {name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()};
+    var update_general_information_data_1 = {name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -67,7 +69,7 @@ test('Edit Profile - User successfully update new name & phone number ( tags: @m
 test('Edit Profile - User can not input empty phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     // Test data
-    update_general_information_data_2 = {name:randomizer.RandomName(), phone:''};
+    var update_general_information_data_2 = {name:randomizer.RandomName(), phone:''};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -118,8 +120,8 @@ test('Edit Profile - User edit informasi umum then input name less than 5 char i
 test('Edit Profile - User successfully edit email and login using old email and new email ( tags: @melaka-edit-profile @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
 {
     // Test data
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-    update_email_data = {email:randomizer.RandomEmail()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var update_email_data = {email:randomizer.RandomEmail()}
 
     test.slow();
     // Go to register page
@@ -158,8 +160,8 @@ test('Edit Profile - User successfully edit email and login using old email and 
 test.skip('Edit Profile - User successfully edit email with input password and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     // Test data
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-    update_email_data = {email:randomizer.RandomEmail()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var update_email_data = {email:randomizer.RandomEmail()}
 
     // Go to register page
     await registerPage.goToRegisterPage();
@@ -250,8 +252,8 @@ test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-pr
 test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @melaka-edit-profile @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
 {
     // Test data
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-    update_email_data = {email:randomizer.RandomEmail()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var update_email_data = {email:randomizer.RandomEmail()}
 
     test.slow();
     // Go to register page
@@ -290,8 +292,8 @@ test('Edit Profile - User edit email using new email and register using old emai
 test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-onb-production @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel)', async ({page})=>
 {
     // Test data
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-    update_password_data = {password:randomizer.RandomPassword()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var update_password_data = {password:randomizer.RandomPassword()}
 
     // Go to register page
     await registerPage.goToRegisterPage();
@@ -363,7 +365,7 @@ test('Edit Profile - User edit password using invalid password ( tags: @melaka-e
 test('Edit Profile - Change status account from unverified to verified after register account ( tags: @melaka-edit-profile @melaka-parallel @smoke-test-melaka-accounts-parallel)', async ({page})=>
 {
     // Test data
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
     test.slow();
     // Go to register page
@@ -396,7 +398,7 @@ test('Edit Profile - Change status account from unverified to verified after reg
 test('Edit Profile - Change status account from unverified to verified from edit profile page bar link verification ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     // Test data
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
     // Go to register page
     await registerPage.goToRegisterPage();
@@ -424,7 +426,7 @@ test('Edit Profile - Change status account from unverified to verified from edit
 test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edit-profile @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-parallel )', async ({page})=>
 {
     // Test data
-    new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
+    var new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
 
     // Go to register page
     await registerPage.goToRegisterPage();
@@ -447,7 +449,7 @@ test.skip('Edit Profile - Verify expired verification link ( tags: @melaka-edit-
 {
     // Need to split become two testcase and separate job
     //Test data
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
     // Go to register page
     await registerPage.goToRegisterPage();
@@ -503,8 +505,8 @@ test('Edit Profile - Logout from avatar ( tags: @melaka-edit-profile @melaka-ser
 test('Edit Profile - Register new account and change email then open old email verification ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
 {
     //Test data
-    new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-    update_email_data = {email:randomizer.RandomEmail()}
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var update_email_data = {email:randomizer.RandomEmail()}
 
     test.slow();
     // Go to register page

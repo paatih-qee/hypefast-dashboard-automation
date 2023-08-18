@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+let saaSDashboard, loginPage, forgotPasswordPage
 
 test.describe.configure({ mode: 'parallel' });
 

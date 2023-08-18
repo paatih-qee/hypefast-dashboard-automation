@@ -1,6 +1,9 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-const randomizer = require('../../helper/randomizer_user_saas')
+const randomizer = require('../../helper/randomizer_user_saas');
+
+let saaSDashboard, loginPage, registerPage, editProfilePage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, 
+mailtrapPage, mpConnectionPage, editProfileChangeEmailPage, env
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -301,7 +304,7 @@ test('Validate minimum length phone number is 10 ( tags: @melaka-regression-mcp-
 test('Validate new user can add bank account and phone number from empty to success added and validate on catalog list ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
 {
     // Test data
-    new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'+6281281765480', password:randomizer.RandomPassword()}
+    var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'+6281281765480', password:randomizer.RandomPassword()}
     const bank_account_data = {bank_name:'Bank BCA', bank_account_holder_name:'Andi Sujana', bank_account_number:'1234567890', revenue:'Rp -'}
     const bank_account_data_expected = {bank_name:'Bank BCA', bank_account_holder_name:'An** ****na', bank_account_number:'******7890', phone_number:'+628******5480', gross_income:'Rp -', net_income:'Rp -'}
 
@@ -335,7 +338,7 @@ test('Validate new user can add bank account and phone number from empty to succ
 test('Validate user can add phone number from catalog list page and validate on edit profile ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
 {
     // Test data
-    new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
+    var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
     const bank_account_data = {bank_name:'Bank BCA', bank_account_holder_name:'Andi Sujana', bank_account_number:'1234567890', phone_number:'+6281281765480', gross_income:'Rp -', net_income:'Rp -'}
     const bank_account_data_expected = {bank_name:'Bank BCA', bank_account_holder_name:'An** ****na', bank_account_number:'******7890', phone_number:'+628******5480', gross_income:'Rp -', net_income:'Rp -'}
 
@@ -435,8 +438,8 @@ test('Create catalog product no variant without discount ( tags: @melaka-regress
 
 test('User open the melaka catalog page with unverified user ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
 {
-    new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-    update_email_data = {email:randomizer.RandomEmail()}
+    var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var update_email_data = {email:randomizer.RandomEmail()}
 
     test.slow();
     // Go to register page

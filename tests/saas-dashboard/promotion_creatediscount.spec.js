@@ -4,6 +4,13 @@ const { DiscountPreviewPage } = require('../../pages/saas-dashboard/Promotion_Cr
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
+let env = process.env.ENV;
+let email_shopee = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
+let password_shopee = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+
+let saasDashboard, landingPage, homePage, loginPage, mailtrapPage, promotionPage,discountBasicInfoPage,
+discountAddProductPage,discountPreviewPage, detailPromoLaporan,detailPromoProduct
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -19,10 +26,6 @@ test.beforeEach(async({page}, testInfo)=>
     discountPreviewPage = saasDashboard.getDiscountPreviewPage();
     detailPromoProduct = saasDashboard.getDetailPromotionProduct();
     detailPromoLaporan = saasDashboard.getDetailPromotionLaporan();
-    detailPromoProduct = saasDashboard.getDetailPromotionProduct();
-    env = process.env.ENV;
-    email_shopee = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
-    password_shopee = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
     await loginPage.goToLoginPage();
 });
 

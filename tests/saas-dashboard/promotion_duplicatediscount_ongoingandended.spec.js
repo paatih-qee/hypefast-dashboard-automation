@@ -1,19 +1,20 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+let saaSDashboard, landingPage, homePage, loginPage, mailtrapPage, promotionPage, discountBasicInfoPage,discountAddProductPage,discountPreviewPage
 
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
-    saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
-    loginPage = saasDashboard.getLoginPage();
-    homePage = saasDashboard.getHomePage();
-    mailtrapPage = saasDashboard.getMailtrapPage();
-    promotionPage = saasDashboard.getPromotionPage();
-    discountBasicInfoPage = saasDashboard.getDiscountBasicInfoPage();
-    discountAddProductPage = saasDashboard.getDiscountAddProductPage();
-    discountPreviewPage = saasDashboard.getDiscountPreviewPage();
+    saaSDashboard = new SaaSDashboard(page);
+    landingPage = saaSDashboard.getLandingPage();
+    loginPage = saaSDashboard.getLoginPage();
+    homePage = saaSDashboard.getHomePage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
+    promotionPage = saaSDashboard.getPromotionPage();
+    discountBasicInfoPage = saaSDashboard.getDiscountBasicInfoPage();
+    discountAddProductPage = saaSDashboard.getDiscountAddProductPage();
+    discountPreviewPage = saaSDashboard.getDiscountPreviewPage();
     await loginPage.goToLoginPage();
 });
 

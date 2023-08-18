@@ -26,7 +26,7 @@ constructor(page) {
 
 async verifyHeaderCustomerInfographicPage() {
     // Verify title header on customer analysis page
-    await expect(this.page.locator(this.customer_analysis_page_title)).toHaveText("Analisa Pelanggan");
+    await expect(this.page.locator(this.customer_analysis_page_title)).toHaveText("Analisis Pelanggan");
 }
 
 async clickCustomerSegmentationTab(){

@@ -4,6 +4,10 @@ const randomizer = require('../../helper/randomizer_user_saas');
 const { ManagementInventoryAddMelakaProductPage } = require('../../pages/saas-dashboard/ManagementInventory_AddMelakaProductPage');
 const { ManagementInventorySkuMappingPage } = require('../../pages/saas-dashboard/ManagementInventory_SkuMappingPage');
 
+let saasDashboard, landingPage, editProfilePage, registerPage, loginPage, editProfileChangeEmailPage, editProfileChangePasswordPage,
+    homePage, productListPage, managementInventoryProductListPage, managementInventoryStockMapping, managementInventoryChannelAndStockAllocationPage,
+    managementInventoryAddMelakaProductPage, managementInventorySkuMappingPage
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -22,7 +26,6 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryChannelAndStockAllocationPage = saasDashboard.getManagementInventoryChannelAndStockAllocation();
     managementInventoryAddMelakaProductPage = saasDashboard.getManagementInventoryAddMelakaProductPage();
     managementInventorySkuMappingPage = saasDashboard.getManagementInventorySkuMappingPage();
-
 });
 
 test('Verified user validate add product form - wrong input (tags: @sku-done @melaka-basic-sku @basic-sku-non-create @basic-stock-smoke-parallel)', async ({page})=>

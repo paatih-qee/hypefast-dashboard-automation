@@ -1,6 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
+let saaSDashboard, homePage, loginPage, registerPage
 
 test.describe.configure({ mode: 'parallel' });
 // test data

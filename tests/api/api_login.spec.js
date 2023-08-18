@@ -1,6 +1,8 @@
 const {test, expect, request} = require('@playwright/test');
 const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 
+let  api, email, password;
+
 test.beforeAll(async()=>
 {
     const apiContext = await request.newContext();

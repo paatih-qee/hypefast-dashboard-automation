@@ -1,6 +1,9 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
+let saaSDashboard, loginPage, editProfilePage, homePage, promotionPage, productListPage, 
+managementInventoryProductListPage, mpConnectionPage, editProfileChangeEmailPage
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);

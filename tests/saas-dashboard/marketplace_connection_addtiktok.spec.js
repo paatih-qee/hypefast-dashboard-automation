@@ -1,5 +1,8 @@
 const {test} = require('@playwright/test')
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+
+let saasDashboard, loginPage, homePage, mpConnectionPage
+
 test.beforeEach(async({page}, testInfo)=> {
     console.log(`Running ${testInfo.title}`);
     console.log(`Running ${testInfo.parallelIndex}`);

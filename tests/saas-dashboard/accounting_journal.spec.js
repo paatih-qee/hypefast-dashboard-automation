@@ -1,6 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
+let saaSDashboard, env, landingPage, registerPage, homePage, editProfilePage, loginPage, mailtrapPage, journalPage, reportListPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -856,7 +857,7 @@ test('Validate new feature accounting journal indicator ( tags: @melaka-journal 
 test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     // Test data
-    new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
     // Go to register page from landing page
     await landingPage.goToLandingpage();
@@ -888,7 +889,7 @@ test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-smoke-tes
 test('[Defect SAAS-5962] Validate disclaimer for new user ( tags: @melaka-journal @melaka-regression-accjur-serial )', async ({page})=>
 {
     // Test data
-    new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
     // Go to register page from landing page
     await landingPage.goToLandingpage();

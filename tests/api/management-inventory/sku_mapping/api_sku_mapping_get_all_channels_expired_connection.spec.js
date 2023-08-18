@@ -4,7 +4,7 @@ const {MasterProductsAPI} = require('../../../../utils/api/api-inventory/master_
 const {SkuMappingAPI} = require('../../../../utils/api/api-inventory/sku_mapping');
 
 let env= process.env, ENV = env.ENV, cookies = {}, response = {};
-let apiContext, login, masterProducts, password, akuna, productId, skuMapping;
+let apiContext, login, masterProducts, password, akunc, skuMapping;
 
 test.beforeAll(async()=>
 {
@@ -23,14 +23,14 @@ test.beforeAll(async()=>
 test('Validate sku mapping of specific product from all channels on expired connection' +
     '(@api @api-inventory @api-inventory-sku-mapping @api-inventory-nightly @api-inventory-smoke)', async ({request})=>
 {
-    productId = await masterProducts.getMasterProductIdFromProductName(cookies, 'Valve Steam Deck Very Good Condition');
-    response = await skuMapping.getSkuMappingSpecificProductAllChannels(cookies, productId);
+    var productId = await masterProducts.getMasterProductIdFromProductName(cookies, 'Valve Steam Deck Very Good Condition');
+    var response = await skuMapping.getSkuMappingSpecificProductAllChannels(cookies, productId);
     await skuMapping.assertSkuMappingPayload(response);
 });
 
 test('Validate sku mapping from all channels on expired connection' +
     '(@api @api-inventory @api-inventory-sku-mapping @api-inventory-nightly @api-inventory-smoke)', async ({request})=>
 {
-    response = await skuMapping.getSkuMappingAllChannels(cookies);
+    var response = await skuMapping.getSkuMappingAllChannels(cookies);
     await skuMapping.assertSkuMappingPayload(response);
 });

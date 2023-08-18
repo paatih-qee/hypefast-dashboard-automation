@@ -1,6 +1,10 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
+let env = process.env.ENV;
+let saaSDashboard, landingPage, homePage, loginPage, editProfilePage, editProfileChangeEmailPage, editProfileChangePasswordPage,
+productListPage, managementInventoryProductListPage, managementInventoryStockInPage, managementInventoryStockOutPage, managementInventoryStockMovementPage,
+detailEventPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -8,20 +12,19 @@ test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
-    saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
-    editProfilePage = saasDashboard.getEditProfilePage();
-    loginPage = saasDashboard.getLoginPage();
-    editProfileChangeEmailPage = saasDashboard.getChangeEmailPage();
-    editProfileChangePasswordPage = saasDashboard.getChangePasswordPage();
-    homePage = saasDashboard.getHomePage();
-    productListPage = saasDashboard.getProductListPage();
-    managementInventoryProductListPage = saasDashboard.getManagementInventoryProductListPage();
-    managementInventoryStockInPage = saasDashboard.getManagementInventoryStockInPage();
-    managementInventoryStockOutPage = saasDashboard.getManagementInventoryStockOutPage();
-    managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
-    detailEventPage = saasDashboard.getDetailEventPage();
-    env = process.env.ENV;
+    saaSDashboard = new SaaSDashboard(page);
+    landingPage = saaSDashboard.getLandingPage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
+    loginPage = saaSDashboard.getLoginPage();
+    editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
+    editProfileChangePasswordPage = saaSDashboard.getChangePasswordPage();
+    homePage = saaSDashboard.getHomePage();
+    productListPage = saaSDashboard.getProductListPage();
+    managementInventoryProductListPage = saaSDashboard.getManagementInventoryProductListPage();
+    managementInventoryStockInPage = saaSDashboard.getManagementInventoryStockInPage();
+    managementInventoryStockOutPage = saaSDashboard.getManagementInventoryStockOutPage();
+    managementInventoryStockMovementPage = saaSDashboard.getManagementInventoryStockMovementPage();
+    detailEventPage = saaSDashboard.getDetailEventPage();
 });
 
 test('Verified User validate no unread notification( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-serial )', async ({page})=>

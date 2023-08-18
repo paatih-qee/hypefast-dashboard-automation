@@ -3,7 +3,7 @@ const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {CatalogAPI} = require('../../utils/api/api-marketing-promotion/catalog');
 const randomizer = require('../../helper/randomizer_user_saas')
 
-let cookies;
+let apiContext, login, cookies, melakaCatalog, response
 
 test.beforeAll(async()=>
 {
@@ -11,8 +11,8 @@ test.beforeAll(async()=>
     login = new SaasAPIBase(apiContext);
     melakaCatalog = new CatalogAPI(apiContext);
     // cookies = await login.loginViaAPI(email,password);
-    let cookies = new Object();
-    let response = new Object();
+    cookies = new Object();
+    response = new Object();
 });
 
 test('Melaka Catalog - GET List of Catalog ( tags : @api @api_melaka_catalog )', async ({request})=>

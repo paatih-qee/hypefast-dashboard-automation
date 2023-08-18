@@ -1,6 +1,8 @@
 const {test, expect, request} = require('@playwright/test');
 const {BulkAddProductToMarketplace} = require('../../utils/api/api-bulk-add-product-to-marketplace/bulk_add_product');
 
+let api, email, password
+
 test.beforeAll(async()=>
 {
     const apiContext = await request.newContext();
