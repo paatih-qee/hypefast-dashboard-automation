@@ -177,15 +177,16 @@ async goToRegisterFromLoginPageFromMelakaMarket() {
     const login_message1= 'Jika kamu sudah memiliki akun Melaka,';
     const login_message2= 'silakan lakukan login terlebih dahulu.';
 
-    await this.page.waitForSelector(`text="${login_message1}"`);
+    await this.page.waitForSelector(`text="${login_message1}"`,{timeout:15000});
     await expect(this.page.locator('.bg-orange-O200')).toBeVisible();
     await expect(this.page.locator(`text="${login_message1}"`)).toBeVisible();
     await expect(this.page.locator(`text="${login_message2}"`)).toBeVisible();
     await this.page.waitForSelector(this.register_text_link);
+    await this.page.waitForTimeout(5000);
     await this.page.click(this.register_text_link);
-    await this.page.waitForTimeout(3000);
-    await expect(this.page).toHaveURL(/.*\/register-market\?login_challenge=([a-f0-9]+)$/);
+    await expect(this.page).toHaveURL(/.*\/register-market\?login_challenge=([a-f0-9]+)$/,{timeout:15000});
 }
+
 async goToHomeFromLoginPage() {
     var flag = process.env[this.env+'_NEW_LANDING_FLAG'];
 

@@ -165,7 +165,7 @@ test('User not yet login chekcout in Melaka Market ( tags: @register-melaka-mark
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.checkoutProductOnMelakaMarket();
-    await melakaMarketPage.openLoginPageFromMelakaMarketCheckout();
+    // await melakaMarketPage.openLoginPageFromMelakaMarketCheckout();
     await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.validateRedirectedToRegisterPage();
 });

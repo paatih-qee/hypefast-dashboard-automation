@@ -7,30 +7,24 @@ constructor(page) {
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_MELAKA_MARKET_URL'];
     // register form
-    this.login_button = '#my_button'
+    this.icon_login = '.header__icon--account'
     this.notif_dialog = '.notification-subscription-dialog--footer--no'
     this.add_to_cart_button = 'button.product-form__submit'
     this.checkout_button = '#cart-notification-form > button'
 }
 
 async goToMelakaMarketPage() {
-    const pageUrl = this.url + '/account/login';
+    const pageUrl = this.url;
     await this.page.goto(pageUrl);
     await this.page.waitForTimeout(3000);
 }
 
 async openLoginPageFromMelakaMarketAccount(){
-    try{
-        await this.page.waitForSelector(this.login_button,{timeout:60000});
-        await this.page.click(this.login_button);
-    } catch (error) {
-        await this.page.reload();
-        await this.goToMelakaMarketPage();
-        await this.page.waitForSelector(this.login_button,{timeout:30000});
-        await this.page.click(this.login_button);
-    }
-    await this.page.waitForTimeout(3000);
-    await expect(this.page).toHaveURL(/.*\/login\?login_challenge=[a-zA-Z0-9]+$/);
+    await this.page.waitForTimeout(5000);
+    await this.page.waitForSelector(this.icon_login,{timeout:15000});
+    await this.page.click(this.icon_login);
+    await this.page.waitForTimeout(2000);
+    await expect(this.page).toHaveURL(/.*\/login\?login_challenge=[a-zA-Z0-9]+$/),{timeout:15000};
 }
 
 async goToProductUrl(){
@@ -43,7 +37,6 @@ async goToProductUrl(){
 async checkoutProductOnMelakaMarket(){
     this.goToProductUrl();
     await this.clearDialog();
-    await this.page.click(this.add_to_cart_button);
     await this.page.click(this.add_to_cart_button);
     await this.page.waitForTimeout(1000);
     try {
