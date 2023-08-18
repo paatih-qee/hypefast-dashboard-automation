@@ -1,6 +1,7 @@
 const { expect } = require("@playwright/test");
 const {MasterProductsAPI} = require("./master_products");
 const endpoint = '/inventory/master-products/stocks/movement?';
+const endpoint1 = '/inventory/master-products/stocks/movement/cost_of_goods';
 let channels = []
 
 class StocksMovementAPI {
@@ -256,6 +257,34 @@ class StocksMovementAPI {
                 }
             }
         }
+    }
+
+    async updateStockMovementCostOfGoods(cookies, cost_of_goods, master_product_variant_id, stock_movement_id){
+        let response = await this.apiContext.patch(process.env.MARKETING_API_BASE_URL + endpoint1, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            },
+            data:
+                {
+                    "cost_of_goods": cost_of_goods,
+                    "master_product_variant_id": master_product_variant_id,
+                    "stock_movement_id": stock_movement_id,
+                }
+        });
+
+        expect(response.status()).toEqual(200);
+        const apiResponse = await response.json();
+
+        console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint1);
+        console.log('response: '+ JSON.stringify(apiResponse));
+        return apiResponse;
+    }
+
+    async assertUpdateStockMovementCostOfGoods(response) {
+        expect(response.status_code).toEqual(200);
+        expect(response.message).toEqual('Success update stock cost of goods!');
     }
 }
 module.exports = {StocksMovementAPI}

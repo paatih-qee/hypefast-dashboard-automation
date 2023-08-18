@@ -89,5 +89,34 @@ class AllocationAPI {
                 return channels.indexOf('tiktok')
         }
     }
+
+    async updateStockAllocation(cookies, channel_id, is_priority_channel, stock_allocation_percentage){
+        const endpoint = '/inventory/master-products/stocks/allocation'
+        let response = await this.apiContext.put(process.env.MARKETING_API_BASE_URL + endpoint, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            },
+            data:
+                [{
+                    "channel_id": channel_id,
+                    "is_priority_channel": is_priority_channel,
+                    "stock_allocation_percentage": stock_allocation_percentage
+                }]
+        });
+
+        expect(response.status()).toEqual(200);
+        const apiResponse = await response.json();
+
+        console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint);
+        console.log('response: '+ JSON.stringify(apiResponse));
+        return apiResponse;
+    }
+
+    async assertUpdateStockAllocation(response) {
+        expect(response.status_code).toEqual(200);
+        expect(response.message).toEqual('Success Update Stock Allocation List!');
+    }
 }
 module.exports = {AllocationAPI}

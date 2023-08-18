@@ -1,14 +1,19 @@
 const { expect } = require("@playwright/test");
 const endpoint1 = '/inventory/master-products?search=';
 const endpoint2 = '/master-products/';
+const endpoint3 = '/master-products/sync/';
+const endpoint4 = '/inventory/master-products';
+const endpoint5 = '/upload/image';
 let obj;
 let map = new Map();
+const randomizer = require('../../../helper/randomizer_user_saas');
 
 class MasterProductsAPI {
     min_last_purchase_price;
     max_last_purchase_price;
     total_variant_stock;
     total_stock;
+    number;
 
     constructor(apiContext) {
         this.apiContext = apiContext
@@ -196,6 +201,134 @@ class MasterProductsAPI {
             expect(typeof response.data.variants[a].img).toEqual(typeof String());
             expect(typeof response.data.variants[a].sku).toEqual(typeof String());
         }
+    }
+
+    async syncChannels(channel) {
+        for (this.number = 0; this.number < channel; this.number++) {
+            channel[this.number] = channel;
+        }
+        return channel[this.number];
+    }
+
+    async syncChannelProduct(cookies, ...channel){
+        let response = await this.apiContext.post(process.env.MARKETING_API_BASE_URL + endpoint3, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            },
+            data:
+                {
+                    "channel": [await this.syncChannels(channel)]
+                }
+        });
+
+        if (response.status() === 400) {
+            console.log('Sinkronisasi masih berlangsung.');
+        } else {
+            expect(response.status()).toEqual(200);
+        }
+
+        const apiResponse = await response.json();
+        console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint3);
+        console.log('response: '+ JSON.stringify(apiResponse));
+        return apiResponse;
+    }
+
+    async assertSyncChannelProduct(response) {
+        if (response.status_code === 200) {
+            expect(response.message).toEqual('Product sync in progress');
+        }
+
+        if (response.status_code === 400) {
+            expect(response.message).toEqual('Sinkronisasi masih berlangsung.');
+        }
+        console.log(response)
+    }
+
+    async randomChar() {
+        console.log(await randomizer.RandomChar());
+    }
+
+    async createMelakaProduct(cookies, product_name, sku, stock, min_purchase, price, weight, is_preorder, condition){
+        let response = await this.apiContext.post(process.env.MARKETING_API_BASE_URL + endpoint4, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            },
+            data:
+                {
+                    "product_name": product_name,
+                    "description": product_name + "description",
+                    "images": [
+                        {
+                            "file": {},
+                            // currently for product image in google cloud, use static id and img_url
+                            // that already provided in google cloud, will improve later about this
+                            "id": "34cc88f2-eb1f-484f-80ea-0dbe10fbeacc",
+                            "img_url": "https://storage.googleapis.com/stg-melaka-public-marketing-promotion/images/HTA4tnwz0HJ/2023/8/17/34cc88f2-eb1f-484f-80ea-0dbe10fbeacc.jpeg"
+                        }
+                    ],
+                    "sku": sku,
+                    "stock": stock,
+                    "minimum_purchase": min_purchase,
+                    "price": price,
+                    "weight": weight,
+                    "preorder" : {
+                        "is_preorder": is_preorder
+                    },
+                    "condition": condition
+                }
+        });
+        expect(response.status()).toEqual(200);
+        const apiResponse = await response.json();
+
+        console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint4);
+        console.log('response: '+ JSON.stringify(apiResponse));
+        return apiResponse;
+    }
+
+    async assertCreateMelakaProduct(response) {
+        expect(response.status_code).toEqual(200)
+        expect(response.message).toEqual('Success Create Product!');
+        console.log(response)
+    }
+
+    async createProductToMarketplace(cookies, master_product_id, channel, price, stock, marketplace_category_id, marketplace_courier_id){
+        let response = await this.apiContext.post(process.env.MARKETING_API_BASE_URL + endpoint4 + '/' + master_product_id + '/channel/' + channel, {
+            headers: {
+                'Content-type': 'application/json',
+                'Accept': 'application/json',
+                'Cookie': cookies
+            },
+            data:
+                {
+                    "channel": channel,
+                    "price": price,
+                    "stock": stock,
+                    "variant" : {
+                        "products": [],
+                        "selection": []
+                    },
+                    "marketplace_category_id": marketplace_category_id,
+                    "marketplace_courier_id": [
+                        marketplace_courier_id
+                    ]
+                }
+        });
+        expect(response.status()).toEqual(200);
+        const apiResponse = await response.json();
+
+        console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint4);
+        console.log('response: '+ JSON.stringify(apiResponse));
+        return apiResponse;
+    }
+
+    async assertCreateProductToMarketplace(response) {
+        expect(response.status_code).toEqual(200)
+        expect(response.message).toEqual('Success Create Product Marketplace!');
+        console.log(response)
     }
 }
 module.exports = {MasterProductsAPI}
