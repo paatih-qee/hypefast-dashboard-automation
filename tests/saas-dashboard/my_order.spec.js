@@ -3003,3 +3003,204 @@ test('Validate total new order will no changes when one of status shopee accouny
     // reconnect one of shopee account to melaka
         // TODO ADD CONNECTION USING API
 });
+
+test('Validate last stock label will shown for spesific status from shopee order ( tags: @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const data_order_shopee_created = '12636636363'
+    const data_order_shopee_waiting_payment_buyer = '126366363556'
+    const data_order_shopee_waiting_payment_3pp = '126366363522'
+    const data_order_shopee_waiting_3pl = '1263663333522'
+    const data_order_shopee_paid = '12636633763366'
+    const data_order_shopee_accepted = '126366333366'
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search shopee order that has status created based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_shopee_created);
+    // Validate last stock label shown on order card that has single product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShownShown(1);
+    // Search shopee order that has status waiting payment buyer based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_shopee_waiting_payment_buyer);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1, 2);
+    // Search shopee order that has status waiting payment buyer based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_shopee_waiting_payment_3pp);
+    // Validate last stock label shown on order card that has single product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1);
+    // Search shopee order that has status waiting 3pl based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_shopee_waiting_3pl);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1);
+    await myOrderPage.validateLastStocklabelOnOrdercardNotShown(2);
+    // Search shopee order that has status paid based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_shopee_paid);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1,2);
+    // Search shopee order that has status accepted based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_shopee_accepted);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(2);
+    await myOrderPage.validateLastStocklabelOnOrdercardNotShown(1);
+});
+
+test('Validate last stock label will shown for spesific status from tokopedia order ( tags: @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const data_order_tokopedia_created = '12636636363'
+    const data_order_tokopedia_waiting_payment_buyer = '126366363556'
+    const data_order_tokopedia_waiting_payment_3pp = '126366363522'
+    const data_order_tokopedia_waiting_3pl = '1263663333522'
+    const data_order_tokopedia_paid = '12636633763366'
+    const data_order_tokopedia_accepted = '126366333366'
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search tokopedia order that has status created based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tokopedia_created);
+    // Validate last stock label shown on order card that has single product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShownShown(1);
+    // Search tokopedia order that has status waiting payment buyer based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tokopedia_waiting_payment_buyer);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1, 2);
+    // Search tokopedia order that has status waiting payment buyer based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tokopedia_waiting_payment_3pp);
+    // Validate last stock label shown on order card that has single product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1);
+    // Search tokopedia order that has status waiting 3pl based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tokopedia_waiting_3pl);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1);
+    await myOrderPage.validateLastStocklabelOnOrdercardNotShown(2);
+    // Search tokopedia order that has status paid based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tokopedia_paid);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1,2);
+    // Search tokopedia order that has status accepted based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tokopedia_accepted);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(2);
+    await myOrderPage.validateLastStocklabelOnOrdercardNotShown(1);
+});
+
+test('Validate last stock label will shown for spesific status from tiktok order ( @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const data_order_tiktok_created = '12636636363'
+    const data_order_tiktok_waiting_payment_buyer = '126366363556'
+    const data_order_tiktok_waiting_payment_3pp = '126366363522'
+    const data_order_tiktok_waiting_3pl = '1263663333522'
+    const data_order_tiktok_paid = '12636633763366'
+    const data_order_tiktok_accepted = '126366333366'
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search tiktok order that has status created based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_created);
+    // Validate last stock label shown on order card that has single product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShownShown(1);
+    // Search tiktok order that has status waiting payment buyer based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_waiting_payment_buyer);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1, 2);
+    // Search tiktok order that has status waiting payment buyer based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_waiting_payment_3pp);
+    // Validate last stock label shown on order card that has single product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1);
+    // Search tiktok order that has status waiting 3pl based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_waiting_3pl);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1);
+    await myOrderPage.validateLastStocklabelOnOrdercardNotShown(2);
+    // Search tiktok order that has status paid based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_paid);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1,2);
+    // Search tiktok order that has status accepted based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_accepted);
+    // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(2);
+    await myOrderPage.validateLastStocklabelOnOrdercardNotShown(1);
+});
+
+test('Validate online shop logo and shop name on filter dropdown list when user connect to multiple account ( tags: @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Validate shopee shop name shown on dropdown list
+    await myOrderPage.validateMultipleShopAccountFilterList('Shopee', 'First Shopee Account', 'Second Shopee Account', 'Third Shopee Account');
+    // Validate tokopedia shop name shown on dropdown list
+    await myOrderPage.validateMultipleShopAccountFilterList('Tokopedia', 'First Tokopedia Account', 'Second Tokopedia Account', 'Third Tokopedia Account');
+    // Validate tiktok shop name shown on dropdown list
+    await myOrderPage.validateMultipleShopAccountFilterList('Tiktok', 'First Tiktok Account', 'Second Tiktok Account', 'Third Tiktok Account');
+});
+
+test('Validate result filter after user select shopee shop and submit the filter ( tags: @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const shopee_shop_name_data = {marketplace:'Shopee', shop_name:'First Shopee Account'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Filter spesific shop name
+    await myOrderPage.filterSpesificShopName(shopee_shop_name_data.marketplace, shopee_shop_name_data.shop_name);
+    // Validate result filter
+    await myOrderPage.validateOrderResultAfterFilter(shopee_shop_name_data.shop_name);
+});
+
+test('Validate result filter after user select tokopedia shop and submit the filter ( tags: @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const tokopedia_shop_name_data = {marketplace:'Tokopedia', shop_name:'First Tokopedia Account'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Filter spesific shop name
+    await myOrderPage.filterSpesificShopName(tokopedia_shop_name_data.marketplace, tokopedia_shop_name_data.shop_name);
+    // Validate result filter
+    await myOrderPage.validateOrderResultAfterFilter(tokopedia_shop_name_data.shop_name);
+});
+
+test('Validate result filter after user select tiktok shop and submit the filter ( tags: @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'First Tiktok Account'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Filter spesific shop name
+    await myOrderPage.filterSpesificShopName(tiktok_shop_name_data.marketplace, tiktok_shop_name_data.shop_name);
+    // Validate result filter
+    await myOrderPage.validateOrderResultAfterFilter(tiktok_shop_name_data.shop_name);
+});

@@ -386,6 +386,10 @@ constructor(page) {
     this.order_card_need_resolution_icon = '[data-testid="my-order__icon__need-resolution"]';
     this.order_card_need_resolution_label = '[data-testid="my-order__text__need-resolution__label"]';
     this.order_card_need_resolution_value = '[data-testid="my-order__text__need-resolution-total__value"]';
+    this.my_order_popup_filter_shopee_logo = '[data-testid="my-order__text__popup-filter-online-shop-shopee"]';
+    this.my_order_popup_filter_tokopedia_logo = '[data-testid="my-order__text__popup-filter-online-shop-tokopedia"]';
+    this.my_order_popup_filter_tiktok_logo = '[data-testid="my-order__text__popup-filter-online-shop-tokopedia"]';
+    this.my_order_popup_filter_melaka_catalog_logo = '[data-testid="my-order__text__popup-filter-online-shop-melaka_catalog"]';
 }
 
 async verifyNoMPConnected() {
@@ -2845,8 +2849,79 @@ async validateTotalMetrics(total_metrics) {
     await expect(this.page.locator(this.order_card_waiting_shipment_pickup_value)).toHaveText(total_metrics.waiting_shipment_pickup);
     await expect(this.page.locator(this.order_card_waiting_shipment_dropoff_value)).toHaveText(total_metrics.waiting_shipment_dropoff);
     await expect(this.page.locator(this.order_card_need_resolution_value+">> nth=1")).toHaveText(total_metrics.need_resolution);
-}   
+}
 
+async validateLastStocklabelOnOrdercardShown(...index) {
+    let total_product_variant = index.length;
+    for (let i = 0; i < total_product_variant; i++)  {
+        await expect(this.page.locator(this.order_card_last_stock_label).nth(index)).toBeVisible();
+        await expect(this.page.locator(this.order_card_last_stock_label).nth(index)).toHaveText('Barang Terakhir');
+    }
+}
+
+async validateLastStocklabelOnOrdercardNotShown(...index) {
+    let total_product_variant = index.length;
+    for (let i = 0; i < total_product_variant; i++)  {
+        await expect(this.page.locator(this.order_card_last_stock_label).nth(index)).not.toBeVisible();
+    }
+}
+
+async validateMultipleShopAccountFilterList(marketplace, ...online_shop_name) {
+    await this.page.click(this.my_order_popup_filter_online_shop_field);
+    for (let i = 0; i < online_shop_name.length; i++) {
+        switch (marketplace) {
+            case ('Tokopedia'):
+                await expect(this.page.locator(this.my_order_popup_filter_tokopedia_logo)).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tokopedia-"+online_shop_name+"']").nth(i)).toBeVisible();
+                break;
+            case ('Shopee'):
+                await expect(this.page.locator(this.my_order_popup_filter_shopee_logo)).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-shopee-"+online_shop_name+"']").nth(i)).toBeVisible();
+                break;
+            case ('Tiktok'):
+                await expect(this.page.locator(this.my_order_popup_filter_tiktok_logo)).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tiktok-"+online_shop_name+"']").nth(i)).toBeVisible();
+                break;
+            case ('Melaka Katalog'):
+                await expect(this.page.locator(this.my_order_popup_filter_melaka_catalog_logo)).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name+"']").nth(i)).toBeVisible();
+        }       
+    }
+}
+
+async filterSpesificShopName(marketplace, ...online_shop_name) {
+    await this.page.click(this.my_order_popup_filter_online_shop_field);
+    for (let i = 0; i < online_shop_name.length; i++) {
+        switch (marketplace) {
+            case ('Tokopedia'):
+                await this.page.click("[data-testid='my-order__text__popup-filter-online-shop-tokopedia-"+online_shop_name+"']").nth(i);
+                break;
+            case ('Shopee'):
+                await this.page.click("[data-testid='my-order__text__popup-filter-online-shop-shopee-"+online_shop_name+"']").nth(i);
+                break;
+            case ('Tiktok'):
+                await this.page.click("[data-testid='my-order__text__popup-filter-online-shop-tiktok-"+online_shop_name+"']").nth(i);
+                break;
+            case ('Melaka Katalog'):
+                await this.page.click("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name+"']").nth(i);
+        }       
+    }
+    // Click apply filter button
+    await this.page.click(this.my_order_popup_filter_apply_button);
+}
+
+async validateOrderResultAfterFilter(shop_name) {
+    let total_list = await this.page.locator(this.order_card_marketplace_icon).count();
+    if (total_list != 0) {
+        for (let x = 0; x < total_list; x++)  {
+            // Hover marketplace logo
+            await this.page.hover(this.order_card_marketplace_icon).nth(x);
+            // Validate shope name on tooltip description
+            await this.page.waitForSelector(this.order_card_marketplace_shop_info,{timeout:10000});
+            await expect(this.page.locator(this.order_card_marketplace_shop_info)).toHaveText(shop_name);
+        }
+    }
+}
 }
 
 module.exports = {MyOrderPage};
