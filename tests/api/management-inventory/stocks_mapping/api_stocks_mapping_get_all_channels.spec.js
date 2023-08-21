@@ -37,7 +37,7 @@ test('Validate all channels from specific stock ' +
     '(@api @api-inventory @api-inventory-stock-mapping @api-inventory-nightly @api-inventory-smoke)', async ({request})=>
 {
     productId = await stocksMapping.getFirstProductId(cookies);
-    await stocksMapping.validateAllChannelsFromStocks(cookies, productId);
+    response = await stocksMapping.validateAllChannelsFromStocks(cookies, productId);
     await stocksMapping.assertStockMappingPayload(response);
 });
 

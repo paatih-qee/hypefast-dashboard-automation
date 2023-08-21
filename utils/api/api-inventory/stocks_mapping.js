@@ -99,6 +99,7 @@ class StocksMappingAPI {
         // expect(channels.includes('tiktok')).toBeTruthy(); tiktok still in development
 
         console.log(channels);
+        return apiResponse;
     }
 
     async validateStocksAreExistFromCertainProduct(cookies, master_product_id) {
