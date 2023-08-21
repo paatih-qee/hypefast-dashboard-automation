@@ -1362,9 +1362,11 @@ async verifyNewMenuIndicator() {
     if (mobileview) {
         await expect(this.page.locator(this.journal_indicator_hamburger)).toBeVisible();
         await this.page.click(this.hamburger_menu);
+        await this.page.click(this.customer_analysis_menu);
         await expect(this.page.locator(this.journal_indicator_menu)).toHaveText('Baru');
     } else {
         await expect(this.page.locator(this.journal_indicator_menu)).toBeVisible();
+        await this.page.click(this.customer_analysis_menu);
         await this.page.hover(this.journal_indicator_menu);
         await expect(this.page.locator(this.journal_indicator_menu)).toHaveText('Baru');
     }

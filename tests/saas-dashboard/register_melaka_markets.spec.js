@@ -45,7 +45,7 @@ test('User successfully register to Melaka Market with new email as legal entity
     // goto melaka market
 });
 
-test('User register with NIK that has been registered ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
+test('[Deprecated] User register with NIK that has been registered ( tags: @register-melaka-market)', async ({page})=>
 {
     var user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), password:randomizer.RandomPassword(), nik:'', address_ktp:'Jalan Testing'}
 
@@ -66,7 +66,7 @@ test('User register with NIB that has been registered ( tags: @register-melaka-m
     await registerMMPage.validateFormRegistrationWithExistingNIB(user);
 });
 
-test('User upload KTP photo with invalid format ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>
+test('[Deprecated] User upload KTP photo with invalid format ( tags: @register-melaka-market )', async ({page})=>
 {
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();

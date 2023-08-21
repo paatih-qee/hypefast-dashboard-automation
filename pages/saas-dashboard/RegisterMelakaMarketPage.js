@@ -116,11 +116,11 @@ async checkDisclaimerAndClickRegister(){
     const age = 'Saya menyatakan bahwa saya sudah berumur 21 tahun.';
     const saas_tnc_n_policy = 'Dengan ini saya telah membaca, memahami, dan menyetujui untuk tunduk dan terikat kepada setiap dan seluruh Ketentuan Penggunaan dan Kebijakan Privasi dari Melaka App tanpa terkecuali.'
 
-    await this.page.click(this.register_checkbox_age);
+    // await this.page.click(this.register_checkbox_age);
     await this.page.click(this.register_checkbox_disclaimer);
     await this.page.click(this.register_checkbox_tnc);
     await this.page.click(this.register_checkbox_saas_tnc);
-    await expect(this.page.locator(this.register_checkbox_age_text)).toHaveText(age);
+    // await expect(this.page.locator(this.register_checkbox_age_text)).toHaveText(age);
     await expect(this.page.locator(this.register_checkbox_disclaimer_text)).toHaveText(disclaimer);
     await expect(this.page.locator(this.register_checkbox_tnc_text)).toHaveText(tnc_n_policy);
     await expect(this.page.locator(this.register_checkbox_saas_tnc_text)).toHaveText(saas_tnc_n_policy);
@@ -147,16 +147,16 @@ async fillFormRegistrationWithValidDataAsIndividual(user){
     await this.page.fill(this.register_confirm_password_field, await user.password);
     await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
     await this.page.click(this.register_individual_radio_button);
-    // fill detail individual
-    await this.page.click(this.register_name_ktp_field);
-    await this.page.fill(this.register_name_ktp_field, await user.name);
-    await this.page.click(this.register_number_ktp_field);
-    await this.page.fill(this.register_number_ktp_field, await user.nik);
-    await this.page.click(this.register_address_ktp_field);
-    await this.page.fill(this.register_address_ktp_field, await user.address_ktp);
-    await expect(this.page.locator(this.register_upload_ktp_link)).toBeVisible();
-    await expect(this.page.locator(this.register_upload_ktp_format_requirement)).toHaveText(upload_rules);
-    await this.uploadKTPPhoto(filePath);
+    // fill detail individual (Updated Toggle)
+    // await this.page.click(this.register_name_ktp_field);
+    // await this.page.fill(this.register_name_ktp_field, await user.name);
+    // await this.page.click(this.register_number_ktp_field);
+    // await this.page.fill(this.register_number_ktp_field, await user.nik);
+    // await this.page.click(this.register_address_ktp_field);
+    // await this.page.fill(this.register_address_ktp_field, await user.address_ktp);
+    // await expect(this.page.locator(this.register_upload_ktp_link)).toBeVisible();
+    // await expect(this.page.locator(this.register_upload_ktp_format_requirement)).toHaveText(upload_rules);
+    // await this.uploadKTPPhoto(filePath);
     await expect(this.page.locator(this.register_button)).toBeDisabled();
 }
 
@@ -167,15 +167,15 @@ async fillFormRegistrationWithValidDataWithExistingEmail(user){
     await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
     await this.page.click(this.register_individual_radio_button);
     // fill detail individual
-    await this.page.click(this.register_name_ktp_field);
-    await this.page.fill(this.register_name_ktp_field, await user.name);
-    await this.page.click(this.register_number_ktp_field);
-    await this.page.fill(this.register_number_ktp_field, await user.nik);
-    await this.page.click(this.register_address_ktp_field);
-    await this.page.fill(this.register_address_ktp_field, await user.address_ktp);
-    await expect(this.page.locator(this.register_upload_ktp_link)).toBeVisible();
-    await expect(this.page.locator(this.register_upload_ktp_format_requirement)).toHaveText(upload_rules);
-    await this.uploadKTPPhoto(filePath);
+    // await this.page.click(this.register_name_ktp_field);
+    // await this.page.fill(this.register_name_ktp_field, await user.name);
+    // await this.page.click(this.register_number_ktp_field);
+    // await this.page.fill(this.register_number_ktp_field, await user.nik);
+    // await this.page.click(this.register_address_ktp_field);
+    // await this.page.fill(this.register_address_ktp_field, await user.address_ktp);
+    // await expect(this.page.locator(this.register_upload_ktp_link)).toBeVisible();
+    // await expect(this.page.locator(this.register_upload_ktp_format_requirement)).toHaveText(upload_rules);
+    // await this.uploadKTPPhoto(filePath);
     await expect(this.page.locator(this.register_button)).toBeDisabled();
 }
 
@@ -406,7 +406,7 @@ async validateRegisterMelakaMarketFormWithInvalidInput(){
     await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
     await this.page.click(this.register_individual_radio_button);
     // fill detail individual
-    await this.validateKTP();
+    // await this.validateKTP();
     // fill detail legal entity
     await this.page.click(this.register_legal_entity_radio_button);
     await this.page.click(this.register_legal_entity_type_dropdown);

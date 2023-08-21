@@ -186,13 +186,13 @@ test('User validate sort popup product and close sort popup (tags:@sort-done @in
     await managementInventoryProductListPage.validateCloseSortPopUp();
 });
 
-test('User sort product using penjualan-paling laku (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('User sort product using penjualan-paling laku (tags: @sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
     const sort_category = 'Penjualan';
     const sort_option = 'penjualan paling laku';
-    const product = {product_name:'auto baju kaos 190601', product_sku:'AUT-Z-20998', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product = {product_name:'auto rantang 0507002', product_sku:'AUT-Z-42546', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // SAAS-222
     await loginPage.goToLoginPage();
@@ -226,7 +226,7 @@ test('User sort product using penjualan - Paling kurang laku (tags: @sort-done @
     await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
 });
 
-test('User sort product using jumlah stok - Paling banyak (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('User sort product using jumlah stok - Paling banyak (tags: @sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
@@ -246,7 +246,7 @@ test('User sort product using jumlah stok - Paling banyak (tags:@sort-done @inve
     await managementInventoryProductListPage.productValidateSortBy(sort_option, product);
 });
 
-test('User sort product using jumlah stok - Paling sedikit (tags:@sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('User sort product using jumlah stok - Paling sedikit (tags: @sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];

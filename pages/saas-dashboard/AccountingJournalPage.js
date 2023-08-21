@@ -943,12 +943,13 @@ async validateOrderEntryDetailsNew(entry_data){
 }
 
 async clickCloseOrderEntryDetails(){
-    this.page.click(this.journal_entries_details_close_button);
+    await this.page.click(this.journal_entries_details_close_button);
 }
 
 async clickDeleteOrderEntryDetails(){
     const question = "Penghapusan data dari orderan Toko Online tidak didukung. Untuk menghapus data, lakukan diskoneksi akun Toko Online. Klik 'Ya' untuk menuju halaman manajemen koneksi Toko Online.";
-    this.page.click(this.journal_entries_details_delete_button);
+    await this.page.waitForSelector(this.journal_entries_details_delete_button);
+    await this.page.click(this.journal_entries_details_delete_button);
     await expect(this.page.locator(this.journal_entries_details_order_information)).toHaveText(question);
     await expect(this.page.locator(this.journal_entries_details_confirm_goto_marketplace_button)).toBeEnabled();
     await expect(this.page.locator(this.journal_entries_details_confirm_cancel_button)).toBeEnabled();
@@ -956,15 +957,18 @@ async clickDeleteOrderEntryDetails(){
 }
 
 async clickConfirmGoToMarketplaceOrderEntryDetails(){
-    this.page.click(this.journal_entries_details_confirm_goto_marketplace_button);
+    await this.page.waitForSelector(this.journal_entries_details_confirm_goto_marketplace_button);
+    await this.page.click(this.journal_entries_details_confirm_goto_marketplace_button);
 }
 
 async clickCancelDeleteOrderEntryDetails(){
-    this.page.click(this.journal_entries_details_confirm_cancel_button);
+    await this.page.waitForSelector(this.journal_entries_details_confirm_cancel_button);
+    await this.page.click(this.journal_entries_details_confirm_cancel_button);
 }
 
 async clickChangeNoteSourceLink(){
-    this.page.click(this.journal_form_change_source_link);
+    await this.page.waitForSelector(this.journal_form_change_source_link);
+    await this.page.click(this.journal_form_change_source_link);
 }
 async changeNoteSource(new_source){
     await this.page.waitForSelector(this.journal_source_option_title);
