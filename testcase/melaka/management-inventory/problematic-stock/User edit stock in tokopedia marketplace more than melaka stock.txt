@@ -1,9 +1,0 @@
-Feature : User edit stock in tokopedia marketplace more than melaka stock
-
-    // SAAS-1710
-    GIVEN user login to shopee marketplace account
-    WHEN user access to product page
-    AND user search for selected user
-    AND user edit product stock
-    AND user click save
-    THEN product stock should be updated

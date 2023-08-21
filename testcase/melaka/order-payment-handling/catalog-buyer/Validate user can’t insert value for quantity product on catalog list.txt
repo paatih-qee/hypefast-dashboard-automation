@@ -1,8 +1,0 @@
-Scenario : Validate user can’t insert value for quantity product on catalog list
-
-    // SAAS-5398
-
-    GIVEN Buyer get catalog link from seller
-    WHEN Buyer open catalog link from seller
-    AND Buyer will see catalog page
-    THEN Buyer can’t insert value for quantity product on catalog list

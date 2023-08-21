@@ -1,7 +1,0 @@
-Scenario : Validate open catalog link using invalid url
-
-    // SAAS-5398
-
-    GIVEN Buyer get catalog link from seller
-    WHEN Buyer open catalog with invalid link from seller
-    THEN Buyer will see 404 page

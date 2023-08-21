@@ -1,9 +1,0 @@
-Feature : Verified user see unread notification counter is decrased when user success click unread notification
-
-    GIVEN Verified user see notification list after click notification icon
-    testcase/melaka/in-app-notification/Verified user click unread notification.txt
-
-    Scenario : 
-    WHEN User User success click unread notification list
-    AND User see notification icon
-    THEN User user should validate unread notification counter should be decrased by 1

@@ -1,7 +1,0 @@
-Verified user doesn't see disclaimer when access laporan keuangan menu NOT for the first time
-
-    Scenario:
-    GIVEN Verified User logged-in to Melaka dashboard
-    AND User have accessed "Catatan Keuangan" menu before
-    WHEN User access "Catatan Keuangan" menu
-    THEN disclaimer popup should not displayed

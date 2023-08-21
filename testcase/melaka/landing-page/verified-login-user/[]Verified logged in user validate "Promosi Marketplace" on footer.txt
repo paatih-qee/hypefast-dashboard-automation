@@ -1,9 +1,0 @@
-Feature : Verified logged in user validate "Promosi Marketplace" on footer
-
-    GIVEN : Verified logged in user access melaka landing page
-    testcase/melaka/landing-page/Verified logged in user access melaka landing page.txt
-
-    Scenario : 
-    WHEN Guest user on landing page
-    AND User click "Promosi Marketplace" on footer section
-    THEN It should redirect to "Promosi Marketplace" page

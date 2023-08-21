@@ -1,9 +1,0 @@
-User click "Ketentuan Pengguna" on Melaka Market Register Page
-
-    Scenario:
-        GIVEN candidate user goes to melaka market account
-        AND redirected to Melaka Omnichannel login page
-        WHEN candidate user click "Daftar sekarang ke Melaka Market" text link
-        THEN melaka market registration page
-        WHEN candidate user click "Ketentuan Pengguna" text link
-        THEN redirected to "Ketentuan Pengguna" page

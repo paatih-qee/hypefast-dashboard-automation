@@ -1,8 +1,0 @@
-Access marketplace connection from sidebar
-
-    Scenario :
-    GIVEN User login using melaka account
-    WHEN User open sidebar menu
-    THEN User can see "Koneksi Toko Online" menu on sidebar
-    WHEN User click "Koneksi Toko Online" menu
-    THEN System will be redirected to "Koneksi Toko Online" page

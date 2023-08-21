@@ -1,9 +1,0 @@
-Scenario : Validate buyer will redirect to the catalog list page when click back button on the top of page (the data should not reset in the catalog list) on catalog checkout buyer page
-
-    //SAAS-5400
-    Precondition :
-    GIVEN Buyer will redirect to the "Konfirmasi Pesanan" page after click 'Checkout’ button
-    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-checkout-buyer/Validate buyer will redirect to the "Konfirmasi Pesanan" page after click 'Checkout’ button.txt
-
-    WHEN Buyer click back button on the top of page
-    THEN Buyer will redirect to the catalog list page when click back button on the top of page (the data should not reset in the catalog list) on catalog checkout buyer page

@@ -1,9 +1,0 @@
-Feature : User validate input pre-order proccess less than 7 days
-
-    SAAS-224
-    GIVEN User validate pre-order select yes
-    hypefast-dashboard-automation/testcase/melaka/basic-sku/add-product/User validate pre-order select yes.txt
-
-    Scenario : 
-    WHEN User input field "Lama Proses" with value less than min value
-    THEN It should show error message [validate error]

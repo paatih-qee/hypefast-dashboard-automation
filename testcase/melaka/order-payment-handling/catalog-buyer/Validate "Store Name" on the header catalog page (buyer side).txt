@@ -1,7 +1,0 @@
-Scenario : Validate "Store Name" on the header catalog page (buyer side)
-
-    // SAAS-5398
-    GIVEN Buyer get catalog link from seller
-    WHEN Buyer open catalog link from seller
-    AND Buyer will see catalog page
-    THEN Buyer will see "Store Name" on the header of catalog

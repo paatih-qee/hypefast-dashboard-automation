@@ -1,7 +1,0 @@
-Scenario : Validate user can see icon shop on the header
-
-    // SAAS-5398
-    GIVEN Buyer get catalog link from seller
-    WHEN Buyer open catalog link from seller
-    AND Buyer will see catalog page
-    THEN Buyer will see icon shop on the header

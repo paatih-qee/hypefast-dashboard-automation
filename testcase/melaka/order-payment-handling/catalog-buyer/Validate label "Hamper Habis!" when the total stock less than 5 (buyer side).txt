@@ -1,7 +1,0 @@
-Scenario : Validate label "Hamper Habis!" when the total stock less than 5 (buyer side)
-
-    // SAAS-5398
-    GIVEN Buyer get catalog link from seller
-    WHEN Buyer open catalog link from seller
-    AND Buyer will see catalog page
-    THEN Buyer will see label "Hamper Habis!" when the total stock less than 5 (buyer side)

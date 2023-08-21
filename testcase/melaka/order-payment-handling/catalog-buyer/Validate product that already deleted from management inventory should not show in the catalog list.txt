@@ -1,9 +1,0 @@
-Scenario : Validate product that already deleted from management inventory should not show in the catalog list
-
-    // SAAS-5398
-
-    GIVEN Buyer get catalog link from seller
-    AND Seller delete master product from management inventory
-    WHEN Buyer open catalog link from seller
-    AND Buyer will see catalog page
-    THEN Buyer will see product that already deleted from management inventory should not show in the catalog list

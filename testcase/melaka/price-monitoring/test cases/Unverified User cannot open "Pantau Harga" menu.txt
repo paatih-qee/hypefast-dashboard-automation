@@ -1,6 +1,0 @@
-Unverified User cannot open "Pantau Harga" menu
-
-    Scenario:
-        GIVEN Unverified user login to Melaka dashboard
-        WHEN Unverified user open "Pantau Harga" menu
-        THEN User should see popup to verify account

@@ -1,9 +1,0 @@
-Feature : User validate melaka market product image
-
-    GIVEN User validate action button on melaka market product
-    hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/upload-product/Verified user access to lihat halaman produk melaka market product.txt
-
-    Scenario:
-    WHEN user see product detail on melaka market page
-    AND User validate product image
-    THEN Product name should be same with melaka product image

@@ -1,8 +1,0 @@
-Scenario : Validate buyer can see tnc label "Dengan melanjutkan transaksi, kamu setuju dengan Syarat dan Ketentuan Melaka." and checkbox with uncheck condition on catalog checkout buyer page
-
-    //SAAS-5400
-    Precondition :
-    GIVEN Buyer will redirect to the "Konfirmasi Pesanan" page after click 'Checkout’ button
-    hypefast-dashboard-automation/testcase/melaka/order-payment-handling/catalog-checkout-buyer/Validate buyer will redirect to the "Konfirmasi Pesanan" page after click 'Checkout’ button.txt
-
-    THEN Buyer can see tnc label "Dengan melanjutkan transaksi, kamu setuju dengan Syarat dan Ketentuan Melaka." and checkbox with uncheck condition on catalog checkout buyer page

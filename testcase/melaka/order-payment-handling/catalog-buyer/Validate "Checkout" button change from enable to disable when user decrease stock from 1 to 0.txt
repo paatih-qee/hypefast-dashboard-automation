@@ -1,9 +1,0 @@
-Scenario : Validate "Checkout" button change from enable to disable when user decrease stock from 1 to 0
-
-    // SAAS-5398
-
-    GIVEN Buyer get catalog link from seller
-    WHEN Buyer open catalog link from seller
-    AND Buyer will see catalog page
-    AND Buyer edit decrease quantity from 0 become 1 on spesific product
-    THEN Buyer will see "Checkout" button change from enable to disable when user decrease stock from 1 to 0

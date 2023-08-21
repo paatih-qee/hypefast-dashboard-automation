@@ -1,7 +1,0 @@
-Scenario : Hit direct url "Buat Katalog Promosi Baru" page when the status of account is unverifed
-
-    //SAAS-5390
-    
-    GIVEN User success login using unverified account to Melaka dashboard
-    WHEN User hit direct url "Buat Katalog Promosi Baru" page when the status of account is unverifed
-    THEN User can't access and popup unverified info will be appeared

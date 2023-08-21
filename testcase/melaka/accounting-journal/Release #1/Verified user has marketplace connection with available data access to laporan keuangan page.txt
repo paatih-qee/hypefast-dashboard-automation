@@ -1,9 +1,0 @@
-Verified user has marketplace connection with available data access to laporan keuangan page
-
-    Scenario:
-    GIVEN Verified User logged-in to Melaka dashboard
-    AND User have accessed "Catatan Keuangan" menu before
-    AND User has order data from marketplace that already connected on current month
-    WHEN User access "Catatan Keuangan" menu
-    THEN User should see list of "catatan keuangan" based on order data
-    AND User should see default period is current month

@@ -1,8 +1,0 @@
-Feature : Guest user access melaka landing page
-
-    Scenario : 
-    GIVEN User access to melaka landing page as a guest
-    WHEN Landing page is load succesfully
-    THEN User should be able to see melaka landing page
-    AND User should be able to validate button "Masuk" on the header
-    AND User should be able to validate button "Daftar Sekarang" on the header

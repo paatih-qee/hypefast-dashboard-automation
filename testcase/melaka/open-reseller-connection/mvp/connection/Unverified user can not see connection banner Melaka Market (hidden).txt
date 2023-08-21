@@ -1,6 +1,0 @@
-Unverified user can not see connection banner Melaka Market (hidden)
-
-    Scenario:
-        GIVEN Unverified user login to Melaka dashboard
-        WHEN Unverified user open "Koneksi Toko Online"
-        THEN User should not see Melaka Market connection banner

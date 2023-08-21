@@ -1,9 +1,0 @@
-Feature : Verified user access to lihat halaman produk melaka market product
-
-    GIVEN User validate action button on melaka market product
-    hypefast-dashboard-automation/testcase/melaka/management-inventory/reseller-platform/upload-product/User validate action button on melaka market product.txt
-
-    Scenario:
-    WHEN User click "Lihat halama produk" button
-    THEN It will redirect to melaka market
-    AND It will show selected product detail page

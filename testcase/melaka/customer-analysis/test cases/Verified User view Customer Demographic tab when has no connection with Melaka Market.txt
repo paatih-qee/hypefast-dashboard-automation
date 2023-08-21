@@ -1,7 +1,0 @@
-Verified User view Customer Demographic tab when has no connection with Melaka Market
-
-    Scenario:
-        GIVEN Verified user login to Melaka dashboard
-        WHEN Verified  user open "Analisa Pelanggan" menu
-        THEN User should be on "Demografi Pelanggan" menu
-        AND User should see Melaka Market is unchecked and disabled

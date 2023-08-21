@@ -1,9 +1,0 @@
-Feature : Guest user validate "Pusat Bantuan" on footer
-
-    GIVEN : Guest user access melaka landing page
-    testcase/melaka/landing-page/Guest user access melaka landing page.txt
-
-    Scenario : 
-    WHEN Guest user on landing page
-    AND User click "Pusat Bantuan" on footer section
-    THEN It should redirect to melaka help center page

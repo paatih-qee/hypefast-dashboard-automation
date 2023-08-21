@@ -1,6 +1,0 @@
-No marketplace connection access on accounts menu
-
-    Scenario :
-    GIVEN User login using melaka account
-    WHEN User go to "Profile"
-    THEN User should not see "Koneksi Toko Online" menu

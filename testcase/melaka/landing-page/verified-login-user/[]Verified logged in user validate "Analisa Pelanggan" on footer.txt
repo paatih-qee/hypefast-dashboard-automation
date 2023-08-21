@@ -1,9 +1,0 @@
-Feature : Verified logged in user validate "Analisa Pelanggan" on footer
-
-    GIVEN : Verified logged in user access melaka landing page
-    testcase/melaka/landing-page/Verified logged in user access melaka landing page.txt
-
-    Scenario : 
-    WHEN Guest user on landing page
-    AND User click "Analisa Pelanggan" on footer section
-    THEN It should redirect to "Demografis pembeli" page

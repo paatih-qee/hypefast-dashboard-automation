@@ -1,9 +1,0 @@
-Feature : User validate search on stock movement page
-
-    GIVEN : Verified user access to "Daftar Produk" page
-    testcase/melaka/management-inventory/stock-r3/Verified user access to "Daftar Produk" page.txt
-
-    Scenario : 
-    WHEN User click "Lihat Pergerakan Stok"
-    THEN It will redirect to movement stock page
-    AND User should validate it have search field

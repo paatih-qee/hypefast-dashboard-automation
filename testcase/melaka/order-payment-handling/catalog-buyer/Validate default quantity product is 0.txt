@@ -1,8 +1,0 @@
-Scenario : Validate default quantity product is 0
-
-    // SAAS-5398
-
-    GIVEN Buyer get catalog link from seller
-    WHEN Buyer open catalog link from seller
-    AND Buyer will see catalog page
-    THEN Buyer will see default quantity product is 0

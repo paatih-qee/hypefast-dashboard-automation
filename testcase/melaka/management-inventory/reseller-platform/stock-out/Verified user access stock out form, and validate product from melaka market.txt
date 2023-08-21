@@ -1,9 +1,0 @@
-Feature : Verified user access stock out form, and validate product from melaka market
-
-    GIVEN Verified user add stock out
-    hypefast-dashboard-automation/testcase/melaka/management-inventory/Verified user add stock out.txt
-
-    Scenario :
-    WHEN User click "+ Pilih Master SKU"
-    THEN It will show popup master sku product list
-    AND User should validate it contain product from melaka market
