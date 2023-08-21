@@ -4,6 +4,7 @@ const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {CatalogAPI} = require('../../utils/api/api-marketing-promotion/catalog');
 const randomizer = require('../../helper/randomizer_user_saas');
 
+let apiContext2, login2, catalog
 let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage, env
 
 test.describe.configure({ mode: 'parallel' });

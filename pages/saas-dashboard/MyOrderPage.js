@@ -2807,18 +2807,18 @@ async validateThereIsTwoSectionForNeedToProcessMetrics() {
     await this.page.waitForSelector(this.order_card_need_processing_label,{timeout:10000});
     await expect(this.page.locator(this.order_card_need_processing_label)).toHaveText('Perlu Diproses');
     await expect(this.page.locator(this.order_card_need_processing_total_label)).toHaveText('Total');
-    await expect(this.page.locator(this.order_card_need_processing_total_value)).toBeVisible();
+    await expect(this.page.locator(this.order_card_need_processing_total_value)).toHaveText('0');
     await expect(this.page.locator(this.order_card_near_expiring_label)).toHaveText('Akan Kedaluwarsa');
     await expect(this.page.locator(this.order_card_near_expiring_label)).toBeVisible();
     // Validate waiting for shipment metrics section
     await expect(this.page.locator(this.order_card_waiting_shipment_label)).toHaveText('Menunggu Dikirim');
     await expect(this.page.locator(this.order_card_waiting_shipment_pickup_label)).toHaveText('Pickup');
-    await expect(this.page.locator(this.order_card_waiting_shipment_pickup_value)).toBeVisible();
+    await expect(this.page.locator(this.order_card_waiting_shipment_pickup_value)).toHaveText('0');
     await expect(this.page.locator(this.order_card_waiting_shipment_dropoff_label)).toHaveText('Dropoff');
-    await expect(this.page.locator(this.order_card_waiting_shipment_dropoff_value)).toBeVisible();
+    await expect(this.page.locator(this.order_card_waiting_shipment_dropoff_value)).toHaveText('0');
     // Validate need resolution metrics section
     await expect(this.page.locator(this.order_card_need_resolution_label)).toHaveText('Butuh Resolusi');
-    await expect(this.page.locator(this.order_card_need_resolution_value+">> nth=1")).toBeVisible();
+    await expect(this.page.locator(this.order_card_need_resolution_value+">> nth=1")).toHaveText('0');
     await expect(this.page.locator(this.order_card_need_resolution_icon)).toBeVisible();
 }
 
@@ -2894,16 +2894,16 @@ async filterSpesificShopName(marketplace, ...online_shop_name) {
     for (let i = 0; i < online_shop_name.length; i++) {
         switch (marketplace) {
             case ('Tokopedia'):
-                await this.page.click("[data-testid='my-order__text__popup-filter-online-shop-tokopedia-"+online_shop_name+"']").nth(i);
+                await this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tokopedia-"+online_shop_name+"']").nth(i).click();
                 break;
             case ('Shopee'):
-                await this.page.click("[data-testid='my-order__text__popup-filter-online-shop-shopee-"+online_shop_name+"']").nth(i);
+                await this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-shopee-"+online_shop_name+"']").nth(i).click();
                 break;
             case ('Tiktok'):
-                await this.page.click("[data-testid='my-order__text__popup-filter-online-shop-tiktok-"+online_shop_name+"']").nth(i);
+                await this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tiktok-"+online_shop_name+"']").nth(i).click();
                 break;
             case ('Melaka Katalog'):
-                await this.page.click("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name+"']").nth(i);
+                await this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name+"']").nth(i).click();
         }       
     }
     // Click apply filter button
@@ -2911,17 +2911,20 @@ async filterSpesificShopName(marketplace, ...online_shop_name) {
 }
 
 async validateOrderResultAfterFilter(shop_name) {
+    await this.page.waitForSelector(this.order_card_marketplace_icon,{timeout:10000});
     let total_list = await this.page.locator(this.order_card_marketplace_icon).count();
+    console.log(total_list)
     if (total_list != 0) {
         for (let x = 0; x < total_list; x++)  {
             // Hover marketplace logo
-            await this.page.hover(this.order_card_marketplace_icon).nth(x);
+            await this.page.locator(this.order_card_marketplace_icon).nth(x).hover();
             // Validate shope name on tooltip description
             await this.page.waitForSelector(this.order_card_marketplace_shop_info,{timeout:10000});
             await expect(this.page.locator(this.order_card_marketplace_shop_info)).toHaveText(shop_name);
         }
     }
 }
+
 }
 
 module.exports = {MyOrderPage};

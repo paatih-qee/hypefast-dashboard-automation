@@ -3156,8 +3156,8 @@ test('Validate online shop logo and shop name on filter dropdown list when user 
 
 test('Validate result filter after user select shopee shop and submit the filter ( tags: @melaka-usability-order-improvement )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const shopee_shop_name_data = {marketplace:'Shopee', shop_name:'First Shopee Account'}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const shopee_shop_name_data = {marketplace:'Shopee', shop_name:'Adii Shop'}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -3173,8 +3173,8 @@ test('Validate result filter after user select shopee shop and submit the filter
 
 test('Validate result filter after user select tokopedia shop and submit the filter ( tags: @melaka-usability-order-improvement )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const tokopedia_shop_name_data = {marketplace:'Tokopedia', shop_name:'First Tokopedia Account'}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const tokopedia_shop_name_data = {marketplace:'Tokopedia', shop_name:'SellerAPI-SaaS Staging'}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -3190,8 +3190,8 @@ test('Validate result filter after user select tokopedia shop and submit the fil
 
 test('Validate result filter after user select tiktok shop and submit the filter ( tags: @melaka-usability-order-improvement )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'First Tiktok Account'}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'hypetest26 shop'}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
