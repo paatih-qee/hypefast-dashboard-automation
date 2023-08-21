@@ -1,7 +1,7 @@
 Feature : validate input labels for tokopedia.txt
 
     // SAAS-6783
-    Status : #ToAutomate
+    Status : #Automate
 
     GIVEN validate it show labels after user select tokopedia as marketplace
     /Users/hypefast/Documents/Automation/hypefast-dashboard-automation/testcase/melaka/multi-connection-mp/add-connection/validate it show labels after user select tokopedia as marketplace.txt

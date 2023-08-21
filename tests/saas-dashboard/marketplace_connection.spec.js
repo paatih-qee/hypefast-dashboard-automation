@@ -4,6 +4,8 @@ let env = process.env.ENV;
 
 let saaSDashboard, loginPage, homePage, mpConnectionPage, promotionPage
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -16,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('(X - Tooltip) Access marketplace connection from campaign when user unverified ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial)', async ({page})=>
+test('(X - Tooltip) Access marketplace connection from campaign when user unverified ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @multi-paralel)', async ({page})=>
 {
     const unverified_account = {email:'unverified@mail.com', password:'Testingdev123!'};
 
@@ -25,7 +27,7 @@ test('(X - Tooltip) Access marketplace connection from campaign when user unveri
     await mpConnectionPage.verifyMarketplaceConnectedforUnverifiedUser();
 });
 
-test('Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb @tc-dropped)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
@@ -39,7 +41,7 @@ test('Access marketplace connection from campaign when user have no marketplace 
     await mpConnectionPage.verifyNoMarketplaceConnected();
 });
 
-test('Add marketplace connection when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Add marketplace connection when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb @tc-dropped)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
@@ -61,7 +63,7 @@ test('Access marketplace connection from campaign when user have 1 marketplace c
     await promotionPage.verifyPopupNoAddMarketplaceConnection();
 });
 
-test('Add marketplace connection when user only have Tokopedia connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Add marketplace connection when user only have Tokopedia connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb @tc-dropped)', async ({page})=>
 {
     const account = {email:process.env[env+'_REGISTERED_EMAIL'], password:process.env[env+'_REGISTERED_PASSWORD']}
 
@@ -76,7 +78,7 @@ test('Add marketplace connection when user only have Tokopedia connection ( tags
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia');
 });
 
-test('Add marketplace connection when user only have Shopee connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Add marketplace connection when user only have Shopee connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb @tc-dropped)', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
 
@@ -91,7 +93,7 @@ test('Add marketplace connection when user only have Shopee connection ( tags: @
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Shopee');
 });
 
-test('Add marketplace connection when user only have TikTok Shop connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Add marketplace connection when user only have TikTok Shop connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb @tc-dropped)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
 
@@ -136,7 +138,7 @@ test.skip('Add marketplace connection when user have both Shopee and TikTok Shop
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Shopee', 'TikTok Shop');
 });
 
-test('Add marketplace connection when user have both Tokopedia, Shopee and TikTok Shop connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Add marketplace connection when user have both Tokopedia, Shopee and TikTok Shop connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb @tc-dropped)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
@@ -149,4 +151,204 @@ test('Add marketplace connection when user have both Tokopedia, Shopee and TikTo
     await mpConnectionPage.verifyListMarketplaceConnected(tokopedia, shopee, tiktok);
     await mpConnectionPage.clickAddNewConnection();
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia','Shopee','TikTok Shop');
+});
+
+// new test case from multi connection
+
+test('User validate select tokopedia as marketplace and validate labels ( tags: @multi-connection)', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/multi-connection-mp/add-connection/validate input labels for tokopedia.txt
+        - testcase/melaka/multi-connection-mp/add-connection/validate it show labels after user select tokopedia as marketplace.tx
+        - testcase/melaka/multi-connection-mp/add-connection/validate add connection form, user select tokopedia.txt
+        - testcase/melaka/multi-connection-mp/add-connection/user click add new marketplace connection, validate add connection popup.txt
+    */
+
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.validateTokopediaLabel();
+});
+
+test('User validate account with 5 shopee shop connection ( tags: @multi-connection @done-test )', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'fiveshopee@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateFiveShopeeShop();
+    await mpConnectionPage.validateZeroTokopediaShop();
+    await mpConnectionPage.validateZeroTiktokShop();
+    await mpConnectionPage.validateShopeeMainShop();
+});
+
+test('User validate account with 5 tokopedia shop connection ( tags: @multi-connection @done-test)', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'fivetokped@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateFiveTokopediaShop();
+    await mpConnectionPage.validateZeroShopeeShop();
+    await mpConnectionPage.validateZeroTiktokShop();
+    await mpConnectionPage.validateTokopediaMainShop();
+});
+
+test('User validate account with 5 tiktok shop connection ( tags: @multi-connection @done-test)', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'fivetiktok@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateFiveTiktokShop();
+    await mpConnectionPage.validateZeroTokopediaShop();
+    await mpConnectionPage.validateZeroShopeeShop();
+    await mpConnectionPage.validateTiktokMainShop();
+    
+});
+
+test('User validate account with 5 omni shop connection ( tags: @multi-connection @done-test)', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'fiveomni@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateFiveTiktokShop();
+    await mpConnectionPage.validateFiveTokopediaShop();
+    await mpConnectionPage.validateFiveShopeeShop();
+    await mpConnectionPage.validateOmniMainShop();
+});
+
+test('User validate account with no shopee quota ( tags: @multi-connection @done-test )', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'fiveshopee@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.noShopeeQuota();
+});
+
+test('User validate account with no tokopedia quota ( tags: @multi-connection @done-test)', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'fivetokped@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.noTokopediaQuota();
+});
+
+test('User validate account with no tiktok quota ( tags: @multi-connection @done-test)', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'fivetiktok@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.noTiktokQuota();
+});
+
+test('Access marketplace connection from campaign when user have no marketplace connection ( tags:@done-test @multi-connection )', async ({page})=>
+{
+    const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateEmptyConnection();
+});
+
+test.skip('User validate tokopedia connection "dalam proses" ( tags: @multi-connection)', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'expiredomni@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // validate tokopedia dalam proses
+});
+
+test.skip('User validate tokopedia connection "menunggu dihapus" ( tags: @multi-connection)', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'expiredomni@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // validate tokopedia menunggu dihapus
+});
+
+test('User validate tokopedia connection count and label ( tags: @multi-connection @done-test)', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'expiredomni@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // validate tokopedia connection count and quota
+    await mpConnectionPage.validateTokpedCount();
+});
+
+test('User validate shopee expired and shopee connection count ( tags: @multi-connection @done-test)', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'expiredomni@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // validate shopeee expired and count connection
+    await mpConnectionPage.validateShopeeExpired();
+});
+
+test('User validate tiktok expired and conection count ( tags: @multi-connection @done-test)', async ({page})=>
+{
+    /* Test Cases Link :
+        
+    */
+
+    const account = {email:'expiredomni@sdet.com', password:'Testingdev123!'};
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // validate shopeee expired
+    await mpConnectionPage.validateTiktokExpired();
 });

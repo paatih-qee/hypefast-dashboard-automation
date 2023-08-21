@@ -1,6 +1,6 @@
 Feature : user click add new marketplace connection, validate add connection popup
 
-Status : #ToAutomate
+Status : #Automate
 
     // SAAS-6780
     Precondition :
@@ -16,7 +16,7 @@ Status : #ToAutomate
     AND It should have button "kembali" enable
     AND It should have button "Lanjutkan proses koneksi" disabled
     
-[toAutomate]
+[Automate]
 
 // add it to automation that cover this story
 

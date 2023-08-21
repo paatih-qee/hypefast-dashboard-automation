@@ -127,6 +127,60 @@ constructor(page) {
      * create new test cases and using new label for story that impacted by new changes
      * 
      */
+    // list
+    this.total_tiktok_connected = '[data-testid="marketplace-connection-list__total-connection__tiktok"]';
+    this.max_tiktok_connected = '[data-testid="marketplace-connection-list__max-quota__tiktok"]';
+    this.total_tokopedia_connected = '[data-testid="marketplace-connection-list__total-connection__tokopedia"]';
+    this.max_tokopedia_connected = '[data-testid="marketplace-connection-list__max-quota__tokopedia"]';
+    this.total_shopee_connected = '[data-testid="marketplace-connection-list__total-connection__shopee"]';
+    this.max_shopee_connected = '[data-testid="marketplace-connection-list__max-quota__shopee"]';
+    // Table Header
+    this.connection_list_header = '[data-testid="marketplace-connection-list__text__header-marketplace"]';
+    this.connection_list_header_shop_url = '[data-testid="marketplace-connection-list__text__header-shop-url-slug"]';
+    this.connection_list_header_status = '[data-testid="marketplace-connection-list__text__header-status]"';
+    this.connection_list_header_action = '[data-testid="marketplace-connection-list__text__header-action"]';
+    //Table Body shopee
+    this.connection_list_shopee_shop_name = '[data-testid="marketplace-connection-list__text__shopee_shop-name"]';
+    this.connection_list_shopee_connected_date = '[data-testid="marketplace-connection-list__text__shopee_connected-date"]:visible';
+    this.connection_list_shopee_mp_label = '[data-testid="marketplace-connection-list__text__shopee_marketplace-label"]';
+    this.connection_list_shopee_expired_connection = '[data-testid="marketplace-connection-list__label__shopee_expired-connection"]';
+    this.connection_list_shopee_primary = '[data-testid="marketplace-connection-list__label__shopee_primary-shop"]';
+    this.connection_list_shopee_icon = '[data-testid="marketplace-connection-list__icon__shopee"]';
+    this.connection_list_shopee_mp_status = '[data-testid="marketplace-connection-list__text__shopee_marketplace-status"]';
+    this.connection_list_shopee_url = '[data-testid="marketplace-connection-list__text__shopee_shop-url-slug"]';
+    this.connection_list_shopee_copy_url = '[data-testid="marketplace-connection-list__button__shopee_copy-url"]';
+    this.connection_list_shopee_delete = '[data-testid="marketplace-connection-list__button__shopee_delete-connection"]';
+    this.connection_list_shopee_reconnect_mp = '[data-testid="marketplace-connection-list__button__shopee_reconnect-marketplace"]';
+    //Table Body tokopedia
+    this.connection_list_tokopedia_shop_name = '[data-testid="marketplace-connection-list__text__tokopedia_shop-name"]';
+    this.connection_list_tokopedia_connected_date = '[data-testid="marketplace-connection-list__text__tokopedia_connected-date"]:visible';
+    this.connection_list_tokopedia_mp_label = '[data-testid="marketplace-connection-popup__field__shop-label"]';
+    this.connection_list_tokopedia_expired_connection = '[data-testid="marketplace-connection-list__label_tokopedia_expired-connection"]';
+    this.connection_list_tokopedia_primary = '[data-testid="marketplace-connection-list__label__tokopedia_primary-shop"]';
+    this.connection_list_tokopedia_icon = '[data-testid="marketplace-connection-list__icon__tokopedia"]';
+    this.connection_list_tokopedia_mp_status = '[data-testid="marketplace-connection-list__text__tokopedia_marketplace_status"]';
+    this.connection_list_tokopedia_url = '[data-testid="marketplace-connection-list__text__tokopedia_shop-url-slug"]';
+    this.connection_list_tokopedia_copy_url = '[data-testid="marketplace-connection-list__button__tokopedia_copy-url"]';
+    this.connection_list_tokopedia_delete = '[data-testid="marketplace-connection-list__button__tokopedia_delete-connection"]';
+    this.connection_list_tokopedia_reconnect_mp = '[data-testid="marketplace-connection-list__button__tokopedia_reconnect-marketplace"]';
+    // table body tiktok
+    this.connection_list_tiktok_shop_name = '[data-testid="marketplace-connection-list__text__tiktok_shop-name"]';
+    this.connection_list_tiktok_connected_date = '[data-testid="marketplace-connection-list__text__tiktok_connected-date"]:visible';
+    this.connection_list_tiktok_mp_label = '[data-testid="marketplace-connection-list__text__tiktok_marketplace-label"]';
+    this.connection_list_tiktok_expired_connection = '[data-testid="marketplace-connection-list__label__tiktok_expired-connection"]';
+    this.connection_list_tiktok_primary = '[data-testid="marketplace-connection-list__label__tiktok_primary-shop"]';
+    this.connection_list_tiktok_icon = '[data-testid="marketplace-connection-list__icon__tiktok"]';
+    this.connection_list_tiktok_mp_status = '[data-testid="marketplace-connection-list__text__tiktok_marketplace-status"]';
+    this.connection_list_tiktok_url = '[data-testid="marketplace-connection-list__text__tiktok_shop-url-slug"]';
+    this.connection_list_tiktok_copy_url = '[data-testid="marketplace-connection-list__button__tiktok_copy-url"]';
+    this.connection_list_tiktok_delete = '[data-testid="marketplace-connection-list__button__tiktok_delete-connection"]';
+    this.connection_list_tiktok_reconnect_mp = '[data-testid="marketplace-connection-list__button__tiktok_reconnect-marketplace"]';
+    // add connection 
+    this.select_shopee_quota = '[data-testid="marketplace-connection-popuptext__shopee_and_quota-number"]';
+    this.select_tokopedia_quota = '[data-testid="marketplace-connection-popuptext__tokopedia_and_quota-number"]';
+    this.select_tiktok_quota = '[data-testid="marketplace-connection-popuptext__tiktok_and_quota-number"]';
+    this.contact_admin_no_quota = '[data-testid="marketplace-connection-popuptext__contact-admin-desc"]';
+    this.contact_admin_textlink = '[data-testid="marketplace-connection-popuptext__contact-admin-desc"]>span';
 }
 
 async verifyMarketplaceConnectionPage(){
@@ -154,7 +208,6 @@ async verifyNoMarketplaceConnected(){
     // verify no data
     await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_title)).toHaveText('Belum ada toko online terkoneksi')
     await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_subtitle)).toHaveText('Koneksikan toko online untuk menampilkan produkmu.')
-    await expect(this.page.locator(this.marketplace_connection_list_add_new_marketplace_button)).toBeVisible();
     await expect(this.page.locator(this.marketplace_connection_list_toko_online)).not.toBeVisible();
 }
 
@@ -195,7 +248,6 @@ async verifyMarketplaceConnectedforUnverifiedUser(){
     await this.verifyMarketplaceConnectionPage();
     // verify button is disabled
     await this.page.waitForSelector(this.add_new_marketplace_button, {timeout:10000});
-    await this.page.waitForSelector(this.marketplace_connection_list_add_new_marketplace_button,{timeout:10000});
     await this.page.waitForTimeout(1000);
     //await expect(this.page.locator(this.add_new_marketplace_button)).toHaveAttribute('disabled');
     var hasDisabledAttribute = await this.page.$eval('[data-testid="marketplace-connection__button__add-new-marketplace"]', element => element.hasAttribute('disabled'));
@@ -226,7 +278,7 @@ async clickAddNewConnectionFromBody(){
     await this.page.click(this.marketplace_connection_list_add_new_marketplace_button);
 }
 
-async getMarketplaceList(){
+/*async getMarketplaceList(){
     let marketplace_list = [];
     await this.page.waitForTimeout(1000)
     await this.page.locator(this.marketplace_connection_list_toko_online).first().waitFor();
@@ -236,6 +288,61 @@ async getMarketplaceList(){
         marketplace_list.push(await this.page.locator(this.marketplace_connection_list_toko_online).nth(i).textContent());
     }
     return marketplace_list
+}*/
+
+async getMarketplaceList(){
+    let flag = process.env[this.env+'_MULTI_CONNECTION'];
+    if (flag === 'TRUE'){
+        await this.getTokopediapedList();
+        await this.getShopeeList();
+        await this.getTiktokList();
+    } else {
+        let marketplace_list = [];
+        await this.page.waitForTimeout(1000);
+        await this.page.locator(this.marketplace_connection_list_toko_online).first().waitFor();
+        let total_list = await this.page.locator(this.marketplace_connection_list_toko_online).count();
+        // get product name in list
+        for (let i = 0; i < total_list; i++)  {
+            marketplace_list.push(await this.page.locator(this.marketplace_connection_list_toko_online).nth(i).textContent());
+        }
+        return marketplace_list
+    }
+}
+
+async getTokopediapedList(){
+    await this.page.waitForTimeout(1000);
+    let tokped_list = [];
+    await this.page.locator(this.connection_list_tokopedia_shop_name).first().waitFor();
+    let total_tokped = await this.page.locator(this.connection_list_tokopedia_shop_name).count();
+    console.log("tokopedia = "+total_tokped);
+    for (let i = 0; i < total_tokped; i++)  {
+        tokped_list.push(await this.page.locator(this.connection_list_tokopedia_shop_name).nth(i).textContent());
+    }
+    return tokped_list
+}
+
+async getShopeeList(){
+    await this.page.waitForTimeout(1000);
+    let shopee_list = [];
+    await this.page.locator(this.connection_list_shopee_shop_name).first().waitFor();
+    let total_shopee = await this.page.locator(this.connection_list_shopee_shop_name).count();
+    console.log("shopee = "+total_shopee);
+    for (let j = 0; j < total_shopee; j++)  {
+        shopee_list.push(await this.page.locator(this.connection_list_shopee_shop_name).nth(j).textContent());
+    }
+    return shopee_list
+}
+
+async getTiktokList(){
+    await this.page.waitForTimeout(1000);
+    let tiktok_list = [];
+    await this.page.locator(this.connection_list_tiktok_shop_name).first().waitFor();
+    let total_tiktok = await this.page.locator(this.connection_list_tiktok_shop_name).count();
+    console.log("tiktok = "+total_tiktok);
+    for (let k = 0; k < total_tiktok; k++)  {
+        tiktok_list.push(await this.page.locator(this.connection_list_tiktok_shop_name).nth(k).textContent());
+    }
+    return tiktok_list
 }
 
 async verifyListMarketplaceConnected(...marketplaces){
@@ -674,18 +781,25 @@ async validateDeleteFailedActivePromotion(marketplace){
 }
 
 async validateTotalConnectedStores() {
-    let marketplace_list = await this.getMarketplaceList();
-    let total_connected = marketplace_list.length.toString();
-
-    // If there are expired marketplaces, the total connected marketplaces should be subtracted with expired marketplaces
-    if (await this.page.locator(this.marketplace_connection_list_expired).isVisible()) {
-        let total_expired = await this.page.locator(this.marketplace_connection_list_expired).count();
-        await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected - total_expired + ' toko online sudah terkoneksi');
+    let flag = process.env[this.env+'_MULTI_CONNECTION'];
+    if (flag === 'TRUE'){
+        await this.getTokopediapedList();
+        await this.getShopeeList();
+        await this.getTiktokList();
     } else {
-        await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected + ' toko online sudah terkoneksi');
-    }
+        let marketplace_list = await this.getMarketplaceList();
+        let total_connected = marketplace_list.length.toString();
+
+        // If there are expired marketplaces, the total connected marketplaces should be subtracted with expired marketplaces
+        if (await this.page.locator(this.marketplace_connection_list_expired).isVisible()) {
+            let total_expired = await this.page.locator(this.marketplace_connection_list_expired).count();
+            await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected - total_expired + ' toko online sudah terkoneksi');
+        } else {
+            await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected + ' toko online sudah terkoneksi');
+        }
+    } 
 }
-z
+
 async connectionDeletion(marketplace, action) {
     // Verify marketplace connection list title
     await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
@@ -843,6 +957,175 @@ async askAdminToDeleteMelakaMarketConnection(){
     await this.page.click(this.melaka_market_remove_connection_popup_ask_admin);
     await expect(this.page).toHaveURL(/.*\/api\.whatsapp\.com\/send\/\?phone=6287777760336/);
 }
+
+async validateFiveShopeeShop(){
+    await this.page.waitForSelector(this.marketplace_connection_list_title);
+    await expect(this.page.locator(this.total_shopee_connected)).toHaveText('5');
+    await expect(this.page.locator(this.max_shopee_connected)).toHaveText('5');
+    await this.getShopeeList();
+    let total_shopee = await this.page.locator(this.connection_list_shopee_shop_name).count();
+    const shopee = total_shopee.toString();
+    await expect(this.page.locator(this.total_shopee_connected)).toHaveText(await shopee);
+}
+
+async validateFiveTokopediaShop(){
+    await this.page.waitForSelector(this.marketplace_connection_list_title);
+    await expect(this.page.locator(this.total_tokopedia_connected)).toHaveText('5');
+    await expect(this.page.locator(this.max_tokopedia_connected)).toHaveText('5');
+    let total_tokped = await this.page.locator(this.connection_list_tokopedia_shop_name).count();
+    const tokped = total_tokped.toString();
+    await expect(this.page.locator(this.total_tokopedia_connected)).toHaveText(await tokped);
+}
+
+async validateFiveTiktokShop(){
+    await this.page.waitForSelector(this.marketplace_connection_list_title);
+    await expect(this.page.locator(this.total_tiktok_connected)).toHaveText('5');
+    await expect(this.page.locator(this.max_tiktok_connected)).toHaveText('5');
+    let total_tiktok = await this.page.locator(this.connection_list_tiktok_shop_name).count();
+    const tiktok = total_tiktok.toString();
+    await expect(this.page.locator(this.total_tiktok_connected)).toHaveText(await tiktok);
+}
+
+async validateZeroShopeeShop(){
+    await this.page.waitForSelector(this.marketplace_connection_list_title);
+    await expect(this.page.locator(this.total_shopee_connected)).toHaveText('0');
+    await expect(this.page.locator(this.max_shopee_connected)).toHaveText('5');
+}
+
+async validateZeroTokopediaShop(){
+    await expect(this.page.locator(this.total_tokopedia_connected)).toHaveText('0');
+    await expect(this.page.locator(this.max_tokopedia_connected)).toHaveText('5');
+}
+
+async validateZeroTiktokShop(){
+    await expect(this.page.locator(this.total_tiktok_connected)).toHaveText('0');
+    await expect(this.page.locator(this.max_tiktok_connected)).toHaveText('5');
+}
+
+async validateEmptyConnection(){
+    await expect(this.page.locator(this.total_tokopedia_connected)).toHaveText('0');
+    await expect(this.page.locator(this.max_tokopedia_connected)).toHaveText('5');
+    await expect(this.page.locator(this.total_shopee_connected)).toHaveText('0');
+    await expect(this.page.locator(this.max_shopee_connected)).toHaveText('5');
+    await expect(this.page.locator(this.total_tiktok_connected)).toHaveText('0');
+    await expect(this.page.locator(this.max_tiktok_connected)).toHaveText('5');
+    await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_title)).toHaveText('Belum ada toko online terkoneksi');
+    await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_subtitle)).toHaveText('Koneksikan toko online untuk menampilkan produkmu.');
+    await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText('0 toko online sudah terkoneksi');
+}
+
+async noShopeeQuota(){
+    await this.getShopeeList();
+    let total_shopee = await this.page.locator(this.connection_list_shopee_shop_name).count();
+    const shopee = total_shopee.toString();
+    await this.clickAddNewConnection();
+    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
+    await expect(this.page.locator(this.select_shopee_quota)).toBeDisabled();
+    await expect(this.page.locator(this.select_shopee_quota)).toHaveText('Shopee ('+await shopee+'/5)');
+    await expect(this.page.locator(this.contact_admin_no_quota)).toHaveText('Ingin tambah? Hubungi CS Melaka di +6287777760336'); 
+    // this cannot be clicked from playwright because the element is disable the click
+    /*const [page3] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.contact_admin_textlink)
+      ]);
+    await expect(page3).toHaveURL('https://api.whatsapp.com/send/?phone=6287777760336&text&type=phone_number&app_absent=0');
+    await page3.close();*/
+}
+
+async noTokopediaQuota(){
+    await this.getTokopediapedList();
+    let total_tokopedia = await this.page.locator(this.connection_list_tokopedia_shop_name).count();
+    const tokopedia = total_tokopedia.toString();
+    await this.clickAddNewConnection();
+    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
+    await expect(this.page.locator(this.select_tokopedia_quota)).toBeDisabled();
+    await expect(this.page.locator(this.select_tokopedia_quota)).toHaveText('Tokopedia ('+await tokopedia+'/5)');
+    await expect(this.page.locator(this.contact_admin_no_quota)).toHaveText('Ingin tambah? Hubungi CS Melaka di +6287777760336'); 
+}
+
+async noTiktokQuota(){
+    await this.getTiktokList();
+    let total_tiktok = await this.page.locator(this.connection_list_tiktok_shop_name).count();
+    const tiktok = total_tiktok.toString();
+    await this.clickAddNewConnection();
+    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
+    await expect(this.page.locator(this.select_tiktok_quota)).toBeDisabled();
+    await expect(this.page.locator(this.select_tiktok_quota)).toHaveText('TikTok Shop ('+await tiktok+'/5)');
+    await expect(this.page.locator(this.contact_admin_no_quota)).toHaveText('Ingin tambah? Hubungi CS Melaka di +6287777760336'); 
+}
+
+async validateTokopediaLabel(){
+    await this.verifyFirstDisplayAddConnectionPopup();
+    await this.selectTokopediaChannel();
+    await this.page.click(this.popup_marketplace_connection_instruction_title);
+    await this.verifyAddTokopediaInstruction();
+    await this.page.fill(this.popup_marketplace_connection_field_shop_url, 'testurl');
+    await this.page.fill(this.connection_list_tokopedia_mp_label, 'label test');
+    await this.page.click(this.popup_marketplace_connection_field_shop_url);
+    await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
+    await this.page.fill(this.connection_list_tokopedia_mp_label, '');
+    await this.page.click(this.popup_marketplace_connection_field_shop_url);
+    await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeDisabled();
+}
+
+async validateShopeeMainShop(){
+    await expect(this.page.locator(this.connection_list_shopee_primary)).toBeVisible();
+    await expect(this.page.locator(this.connection_list_shopee_primary)).toHaveText('Toko Utama yang Dihubungkan'); 
+}
+
+async validateTokopediaMainShop(){
+    await expect(this.page.locator(this.connection_list_tokopedia_primary)).toBeVisible();
+    await expect(this.page.locator(this.connection_list_tokopedia_primary)).toHaveText('Toko Utama yang Dihubungkan'); 
+}
+
+async validateTiktokMainShop(){
+    await expect(this.page.locator(this.connection_list_tiktok_primary)).toBeVisible();
+    await expect(this.page.locator(this.connection_list_tiktok_primary)).toHaveText('Toko Utama yang Dihubungkan'); 
+}
+
+async validateOmniMainShop(){
+    await this.validateShopeeMainShop();
+    await this.validateTokopediaMainShop();
+    await this.validateTiktokMainShop();
+}
+
+async validateShopeeExpired(){
+    await this.verifyMarketplaceConnectionPage();
+    await this.getShopeeList();
+    let total_shopee = await this.page.locator(this.connection_list_shopee_shop_name).count();
+    const shopee = total_shopee.toString();
+    // validate there are expired
+    await expect(this.page.locator(this.connection_list_shopee_mp_status).nth(1)).toHaveText('Kedaluwarsa');
+    await expect(this.page.locator(this.connection_list_shopee_expired_connection)).toHaveText('Toko ini perlu koneksi ulang ke marketplace.');
+    await this.clickAddNewConnection();
+    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
+    await expect(this.page.locator(this.select_shopee_quota)).toHaveText('Shopee ('+await shopee+'/5)');
+}
+
+async validateTiktokExpired(){
+    await this.verifyMarketplaceConnectionPage();
+    await this.getTiktokList();
+    let total_tiktok = await this.page.locator(this.connection_list_tiktok_shop_name).count();
+    const tiktok = total_tiktok.toString();
+    // validate there are expired
+    await expect(this.page.locator(this.connection_list_tiktok_mp_status).nth(1)).toHaveText('Kedaluwarsa');
+    await expect(this.page.locator(this.connection_list_tiktok_expired_connection)).toHaveText('Toko ini perlu koneksi ulang ke marketplace.');
+    await this.clickAddNewConnection();
+    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
+    await expect(this.page.locator(this.select_tiktok_quota)).toHaveText('TikTok Shop ('+await tiktok+'/5)');
+}
+
+async validateTokpedCount(){
+    await this.verifyMarketplaceConnectionPage();
+    await this.getTokopediapedList();
+    let total_tokopedia = await this.page.locator(this.connection_list_tokopedia_shop_name).count();
+    const tokopedia = total_tokopedia.toString();
+    // validate there are expired
+    await this.clickAddNewConnection();
+    await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
+    await expect(this.page.locator(this.select_tokopedia_quota)).toHaveText('Tokopedia ('+await tokopedia+'/5)');
+}
+
 }
 
 module.exports = {MarketplaceConnectionPage};

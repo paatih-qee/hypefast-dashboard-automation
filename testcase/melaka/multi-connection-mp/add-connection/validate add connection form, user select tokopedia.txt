@@ -1,6 +1,8 @@
 Feature : validate add connection form, user select tokopedia
 
+    Status : #Automate
     // SAAS-6781
+
     Precondition :
     GIVEN user click dropdown marketplace selection
     testcase/melaka/multi-connection-mp/add-connection/validate user click dropdown marketplace selection.txt
@@ -13,4 +15,4 @@ Feature : validate add connection form, user select tokopedia
     AND It will show tokopedia url field
     AND It will show "label" field
     
-[toAutomate]
+[Automate]
