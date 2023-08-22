@@ -1797,6 +1797,7 @@ pipelines:
       # add cleanup promotion
       - step: *cleanup-promotion
       - parallel:
+        - step: *e2e-test-saas-dashboard-smoke-test-api-inventory
         - step: *e2e-test-saas-landing-page-desktop-smoke
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
