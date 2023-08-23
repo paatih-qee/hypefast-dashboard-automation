@@ -252,7 +252,7 @@ constructor(page) {
     this.my_order_detail_history_waiting_awb = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Nomor Resi"]';
     this.my_order_detail_history_waiting_awb_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Order telah diproses dan menunggu nomor resi."]';
     this.my_order_detail_history_waiting_shipping = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Dikirim"]';
-    this.my_order_detail_history_waiting_shipping_note = '' // will be added later
+    this.my_order_detail_history_waiting_shipping_note = '[data-testid="my-order-detail-popup__history-notes"]'
     this.my_order_detail_history_shipping = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Dikirim"]';
     this.my_order_detail_history_shipping_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Order telah diterima oleh pelanggan dan menunggu konfirmasi."]';
     this.my_order_detail_history_arrived = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Sampai"]';
@@ -390,6 +390,14 @@ constructor(page) {
     this.my_order_popup_filter_tokopedia_logo = '[data-testid="my-order__text__popup-filter-online-shop-tokopedia"]';
     this.my_order_popup_filter_tiktok_logo = '[data-testid="my-order__text__popup-filter-online-shop-tokopedia"]';
     this.my_order_popup_filter_melaka_catalog_logo = '[data-testid="my-order__text__popup-filter-online-shop-melaka_catalog"]';
+    this.order_card_missing_product_label = '[data-testid="my-order-card__text__missing_product_label"]';
+    this.my_order_start_sync_snackbar = '[data-testid="my-order__snackbar__start-sync"]';
+    this.my_order_process_sync_still_running_snackbar = '[data-testid="my-order__snackbar__process-sync-still-running"]';
+    this.notification_message_title = '[data-testid="inapp-notification-list__text__message-title"]';
+    this.notification_message_body = '[data-testid="inapp-notification-list__text__message-body"]';
+    this.notification_message_time = '[data-testid="inapp-notification-list__text__message-time"]';
+    this.notification_list_header = '[data-testid="inapp-notification-list__text__header"]:visible';
+    this.bell_notification_icon = '[data-testid="inapp-notification__icon__bell"]';
 }
 
 async verifyNoMPConnected() {
@@ -2923,6 +2931,115 @@ async validateOrderResultAfterFilter(shop_name) {
             await expect(this.page.locator(this.order_card_marketplace_shop_info)).toHaveText(shop_name);
         }
     }
+}
+ 
+async validateSpecificOrderStatusAndDescriptionHistory(order_history){
+    switch (order_history) {
+        case 'Menunggu Pembayaran':
+            await expect(this.page.locator(this.my_order_detail_history_waiting_payment)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_payment_note)).toBeVisible();
+
+            break;
+        case 'Sudah Dibayar':
+            await expect(this.page.locator(this.my_order_detail_history_paid)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_paid_note)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping_note)).toHaveText('order status change');
+            break;
+        case 'Menunggu Nomor Resi':
+            await expect(this.page.locator(this.my_order_detail_history_waiting_awb)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_awb_note)).toBeVisible();
+            break;
+        case 'Menunggu Dikirim (pickup)':
+            // Paid
+            await expect(this.page.locator(this.my_order_detail_history_paid)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_paid_note)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping_note)).toHaveText('order status change');
+            // Waiting for shipment
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping_note)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping_note)).toHaveText('Tunggu! Kurir segera datang.');
+            break;
+        case 'Menunggu Dikirim (dropoff)':
+            // Paid
+            await expect(this.page.locator(this.my_order_detail_history_paid)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_paid_note)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping_note)).toHaveText('order status change');
+            // Waiting for shipment
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping_note)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_waiting_shipping_note)).toHaveText('Segera antar ke counter terdekat!');
+            break;
+        case 'Dikirim':
+            await expect(this.page.locator(this.my_order_detail_history_shipping)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_shipping_note)).toBeVisible();
+            break;
+        case 'Order Sampai':
+            await expect(this.page.locator(this.my_order_detail_history_arrived)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_arrived_note)).toBeVisible();
+            break;
+        case 'Order Selesai':
+            await expect(this.page.locator(this.my_order_detail_history_completed)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_completed_note)).toBeVisible();
+            break;
+        case 'Batal':
+            await expect(this.page.locator(this.my_order_detail_history_cancelled)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_cancelled_note)).toBeVisible();
+            break;
+        case 'Butuh Resolusi':
+            await expect(this.page.locator(this.my_order_detail_history_problem)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_problem_note)).toBeVisible();
+            break;
+        case 'Order Telah Diretur':
+            await expect(this.page.locator(this.my_order_detail_history_return)).toBeVisible();
+            await expect(this.page.locator(this.my_order_detail_history_return_note)).toBeVisible();
+            break;
+    }
+}
+
+async validateMissingProductlabelOnOrdercardShown(...index) {
+    let total_product_variant = index.length;
+    for (let i = 0; i < total_product_variant; i++)  {
+        await expect(this.page.locator(this.order_card_missing_product_label).nth(index)).toBeVisible();
+        await expect(this.page.locator(this.order_card_missing_product_label).nth(index)).toHaveText('Produk Ini Hilang Dari Toko Online');
+    }
+}
+
+async validateMissingProductlabelOnOrdercardNotShown(...index) {
+    let total_product_variant = index.length;
+    for (let i = 0; i < total_product_variant; i++)  {
+        await expect(this.page.locator(this.order_card_missing_product_label).nth(index)).not.toBeVisible();
+    }
+}
+
+async clickManualSyncOrderButton() {
+    // Click manual sync order button
+    await this.page.waitForSelector(this.sync_order_button,{timeout:10000});
+    await this.page.click(this.my_order_confirmation_button);
+}
+
+async validateSnackbarShownWhenStartSync() {
+    // Validate snackbar shown after click manual sync order button
+    await this.page.waitForSelector(this.my_order_start_sync_snackbar,{timeout:10000});
+    await expect(this.page.locator(this.my_order_start_sync_snackbar).nth(index)).toBeVisible();
+    await expect(this.page.locator(this.my_order_start_sync_snackbar).nth(index)).toHaveText('Proses sinkronisasi order mulai. Mohon tunggu beberapa saat hingga muncul notifikasi selesai.');
+}
+
+async validateSnackbarShownWhenProcessSyncStillRunning() {
+    // Validate snackbar shown when sync process still running and user click manual sync order button
+    await this.page.waitForSelector(this.my_order_process_sync_still_running_snackbar,{timeout:10000});
+    await expect(this.page.locator(this.my_order_process_sync_still_running_snackbar).nth(index)).toBeVisible();
+    await expect(this.page.locator(this.my_order_process_sync_still_running_snackbar).nth(index)).toHaveText('Ups, Ada singkronisasi yang sedang berjalan. Mohon tunggu notifikasi selesai.');
+}
+
+async validateNotifFinishSyncOnInbox() {
+    // Click notification bell 
+    await this.page.click(this.bell_notification_icon);
+    await this.page.locator(this.notification_list_header).first().waitFor();
+    // Validate notif message and finish time sync will shown on melaka notification inbox when sync process is finished  
+    await this.page.waitForSelector(this.notification_message_title,{timeout:10000});
+    await expect(this.page.locator(this.notification_message_title).nth(0)).toHaveText('Sinkronisasi Berhasil');
+    await expect(this.page.locator(this.notification_message_body).nth(0)).toHaveText('Data order kamu sudah terupdate!');
+    await expect(this.page.locator(this.notification_message_time).nth(0)).toBeVisible();
 }
 
 }

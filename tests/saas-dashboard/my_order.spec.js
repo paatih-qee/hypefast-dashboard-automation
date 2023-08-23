@@ -3111,7 +3111,7 @@ test('Validate last stock label will shown for spesific status from tiktok order
     // Search tiktok order that has status created based on order id
     await myOrderPage.searchOrder('Order Id', data_order_tiktok_created);
     // Validate last stock label shown on order card that has single product no variant and product stock is 0
-    await myOrderPage.validateLastStocklabelOnOrdercardShownShown(1);
+    await myOrderPage.validateLastStocklabelOnOrdercardShown(1);
     // Search tiktok order that has status waiting payment buyer based on order id
     await myOrderPage.searchOrder('Order Id', data_order_tiktok_waiting_payment_buyer);
     // Validate last stock label shown on order card that has multiple product no variant and product stock is 0
@@ -3203,4 +3203,118 @@ test('Validate result filter after user select tiktok shop and submit the filter
     await myOrderPage.filterSpesificShopName(tiktok_shop_name_data.marketplace, tiktok_shop_name_data.shop_name);
     // Validate result filter
     await myOrderPage.validateOrderResultAfterFilter(tiktok_shop_name_data.shop_name);
+});
+
+test('Validate order status and description history order ( tags: @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
+    const shopee_pickup = '12123333';
+    const shopee_dropoff = '12123333';
+    const tokopedia_pickup = '23243535355';
+    const tokopedia_dropoff = '23243535355';
+    const tiktok_pickup = '23243535355';
+    const tiktok_dropoff = '23243535355';
+    
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search shopee order based on order id
+    await myOrderPage.searchOrder('Order Id', shopee_pickup);
+    // Validate order history card
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateSpecificOrderStatusAndDescriptionHistory('Menunggu Dikirim (pickup)');
+    // Search shopee order based on order id
+    await myOrderPage.searchOrder('Order Id', shopee_dropoff);
+    // Validate order history card
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateSpecificOrderStatusAndDescriptionHistory('Menunggu Dikirim (dropoff)');
+    // Search tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tokopedia_pickup);
+    // Validate order history card
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateSpecificOrderStatusAndDescriptionHistory('Menunggu Dikirim (pickup)');
+    // Search tokopedia order based on order id
+    await myOrderPage.searchOrder('Order Id', tokopedia_dropoff);
+    // Validate order history card
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateSpecificOrderStatusAndDescriptionHistory('Menunggu Dikirim (dropoff)');
+    // Search tiktok order based on order id
+    await myOrderPage.searchOrder('Order Id', tiktok_pickup);
+    // Validate order history card
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateSpecificOrderStatusAndDescriptionHistory('Menunggu Dikirim (pickup)');
+    // Search tiktok order based on order id
+    await myOrderPage.searchOrder('Order Id', tiktok_dropoff);
+    // Validate order history card
+    await myOrderPage.clickOrderDetail();
+    await myOrderPage.validateSpecificOrderStatusAndDescriptionHistory('Menunggu Dikirim (dropoff)');
+});
+
+test('Validate missing producty label will shown for spesific status from tiktok order ( @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const data_order_tiktok_created = '12636636363'
+    const data_order_tiktok_waiting_payment_buyer = '126366363556'
+    const data_order_tiktok_waiting_payment_3pp = '126366363522'
+    const data_order_tiktok_waiting_3pl = '1263663333522'
+    const data_order_tiktok_paid = '12636633763366'
+    const data_order_tiktok_accepted = '126366333366'
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Validate default selecting is in "Semua" tab
+    await myOrderPage.validateDefaultTab();
+    // Search tiktok order that has status created based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_created);
+    // Validate missing product label shown on order card that has single product no variant
+    await myOrderPage.validateMissingProductlabelOnOrdercardShown(1);
+    // Search tiktok order that has status waiting payment buyer based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_waiting_payment_buyer);
+    // Validate missing product label shown on order card that has multiple product no variant
+    await myOrderPage.validateMissingProductlabelOnOrdercardShown(1, 2);
+    // Search tiktok order that has status waiting payment buyer based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_waiting_payment_3pp);
+    // Validate missing product label shown on order card that has single product no variant
+    await myOrderPage.validateMissingProductlabelOnOrdercardShown(1);
+    // Search tiktok order that has status waiting 3pl based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_waiting_3pl);
+    // Validate missing product label shown on order card that has multiple product no variant
+    await myOrderPage.validateMissingProductlabelOnOrdercardShown(1);
+    await myOrderPage.validateMissingProductlabelOnOrdercardNotShown(2);
+    // Search tiktok order that has status paid based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_paid);
+    // Validate missing product label shown on order card that has multiple product no variant
+    await myOrderPage.validateMissingProductlabelOnOrdercardShown(1,2);
+    // Search tiktok order that has status accepted based on order id
+    await myOrderPage.searchOrder('Order Id', data_order_tiktok_accepted);
+    // Validate missing product label shown on order card that has multiple product no variant
+    await myOrderPage.validateMissingProductlabelOnOrdercardShown(2);
+    await myOrderPage.validateMissingProductlabelOnOrdercardNotShown(1);
+});
+
+test('Validate snackbar will shown when user click manual sync from order page ( tags: @melaka-usability-order-improvement )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'hypetest26 shop'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click manual sync order button
+    await myOrderPage.clickManualSyncOrderButton();
+    // Validate snackbar shown after click manual sync order button
+    await myOrderPage.validateSnackbarShownWhenStartSync();
+    // Click manual sync order button
+    await myOrderPage.clickManualSyncOrderButton();
+    // Validate snackbar shown when sync process still running and user click manual sync order button
+    await myOrderPage.validateSnackbarShownWhenProcessSyncStillRunning();
+    // Validate notif message and finish time sync will shown on melaka notification inbox when sync process is finished  
+    await myOrderPage.validateNotifFinishSyncOnInbox();
 });
