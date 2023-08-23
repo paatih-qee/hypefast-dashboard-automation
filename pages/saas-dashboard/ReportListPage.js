@@ -131,7 +131,7 @@ class ReportListPage {
     }
 
     async clickLihatRiwayatDownloadButton(){
-        await this.page.waitForSelector(this.download_history_button);
+        await this.page.waitForSelector(this.download_history_button,{timeout:10000});
         await this.page.click(this.download_history_button);
     }
 

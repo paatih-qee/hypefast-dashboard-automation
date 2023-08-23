@@ -28,8 +28,6 @@ test('User successfully register to Melaka Market with new email as individual (
     await registerMMPage.fillFormRegistrationWithValidDataAsIndividual(user);
     await registerMMPage.checkDisclaimerAndClickRegister();
     await registerMMPage.validateSuccessfullyRegistered();
-    // goto melaka market
-
 });
 
 test('User successfully register to Melaka Market with new email as legal entity ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel)', async ({page})=>
@@ -42,7 +40,6 @@ test('User successfully register to Melaka Market with new email as legal entity
     await registerMMPage.fillFormRegistrationWithValidDataAsLegalEntity(user);
     await registerMMPage.checkDisclaimerAndClickRegister();
     await registerMMPage.validateSuccessfullyRegistered();
-    // goto melaka market
 });
 
 test('[Deprecated] User register with NIK that has been registered ( tags: @register-melaka-market)', async ({page})=>
@@ -53,7 +50,6 @@ test('[Deprecated] User register with NIK that has been registered ( tags: @regi
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
     await loginPage.goToRegisterFromLoginPageFromMelakaMarket();
     await registerMMPage.validateFormRegistrationWithExistingNIK(user);
-
 });
 
 test('User register with NIB that has been registered ( tags: @register-melaka-market @melaka-market-account-smoke-test-parallel @melaka-market-account-nightly-parallel )', async ({page})=>

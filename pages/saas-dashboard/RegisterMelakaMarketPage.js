@@ -116,11 +116,11 @@ async checkDisclaimerAndClickRegister(){
     const age = 'Saya menyatakan bahwa saya sudah berumur 21 tahun.';
     const saas_tnc_n_policy = 'Dengan ini saya telah membaca, memahami, dan menyetujui untuk tunduk dan terikat kepada setiap dan seluruh Ketentuan Penggunaan dan Kebijakan Privasi dari Melaka App tanpa terkecuali.'
 
-    // await this.page.click(this.register_checkbox_age);
+    await this.page.click(this.register_checkbox_age);
     await this.page.click(this.register_checkbox_disclaimer);
     await this.page.click(this.register_checkbox_tnc);
     await this.page.click(this.register_checkbox_saas_tnc);
-    // await expect(this.page.locator(this.register_checkbox_age_text)).toHaveText(age);
+    await expect(this.page.locator(this.register_checkbox_age_text)).toHaveText(age);
     await expect(this.page.locator(this.register_checkbox_disclaimer_text)).toHaveText(disclaimer);
     await expect(this.page.locator(this.register_checkbox_tnc_text)).toHaveText(tnc_n_policy);
     await expect(this.page.locator(this.register_checkbox_saas_tnc_text)).toHaveText(saas_tnc_n_policy);

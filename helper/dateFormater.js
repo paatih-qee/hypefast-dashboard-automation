@@ -35,10 +35,35 @@ function getCurrentMonth() {
     return currentMonth
 }
 
+function getCurrentMonth3Digits() {
+    const months = ["Jan", "Feb", "Mar","Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    const currentDate = new Date();
+    const currentMonth = months[currentDate.getMonth()];
+    return currentMonth
+}
+
 function getCurrentYear() {
     const currentDate = new Date();
     const currentYear = currentDate.getFullYear();
     return currentYear;
+}
+
+function formatDateWith3DigitMonth(date) {
+    const months = [ "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+    const day = date.getDate();
+    const month = months[date.getMonth()];
+    const year = date.getFullYear();
+
+    return `${day} ${month} ${year}`;
+}
+
+function generateDateAgo(daysAgo) {
+    const today = new Date();
+    const targetDate = new Date(today);
+    targetDate.setDate(today.getDate() - daysAgo);
+
+    return targetDate;
 }
 
 const hintFilterAccjur = async ()  => {
@@ -58,4 +83,4 @@ const hintFilterAccjur = async ()  => {
     return mapsMonthHint
 }
 
-module.exports = {formatDate,formatTime,DefaultDate, getCurrentMonth, getCurrentYear, hintFilterAccjur}
+module.exports = {formatDate,formatTime,DefaultDate, getCurrentMonth, getCurrentYear, hintFilterAccjur, getCurrentMonth3Digits,formatDateWith3DigitMonth,generateDateAgo}

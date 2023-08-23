@@ -565,28 +565,27 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &saas-nightly-desktop-melaka-reporting-tool-multi-worker
-      name: 'Reporting Tools Nightly'
+      name: 'Reporting Tools Nightly - Multi Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @nightly-melaka-report-tool --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @nightly-melaka-report-tool-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-      after-script:
-        - source .envs
-        # for transitioning jira ticket
-        - source ./deployment/jira-transition.sh
-        - pipe: atlassian/jira-transition:0.2.5
-          variables:
-            JIRA_BASE_URL: "$JIRA_BASE_URL"
-            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
-            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
-            ISSUE: "$JIRA_ISSUE_KEY"
-            TRANSITION: "$JIRA_TRANSITION_NAME"
-            #DEBUG: false
+  - step: &saas-nightly-desktop-melaka-reporting-tool-single-worker
+      name: 'Reporting Tools Nightly - Single Worker'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-melaka-report-tool-single --workers=1 --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
@@ -1281,7 +1280,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @smoke-melaka-report-tool --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @smoke-melaka-report-tool-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1675,6 +1674,7 @@ pipelines:
         - step: *saas-nightly-mobile-price-monitoring-multi-worker
         - step: *saas-nightly-desktop-melaka-catalog-promotion-single-worker
         - step: *saas-nightly-desktop-melaka-reporting-tool-multi-worker
+        - step: *saas-nightly-desktop-melaka-reporting-tool-single-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:

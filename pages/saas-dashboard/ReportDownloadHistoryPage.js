@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const dateFormater = require('./../../helper/dateFormater');
 
 class ReportDownloadHistoryPage {
 
@@ -62,17 +63,41 @@ class ReportDownloadHistoryPage {
     }
 
     async validateLatestDownloadHistory(data){
-        let date = '' // today
+        const date = new Date();
+        const currentHours = date.getHours();
+        const currentMinutes = date.getMinutes();
+        let today = dateFormater.formatDateWith3DigitMonth(date);
+        let today_range = today + " - " + today
+        let day7Ago = dateFormater.formatDateWith3DigitMonth(dateFormater.generateDateAgo(6));
+        let day30Ago = dateFormater.formatDateWith3DigitMonth(dateFormater.generateDateAgo(29));
+        let day7Ago_range = `${day7Ago} - ${today}`
+        let day30Ago_range = `${day30Ago} - ${today}`
+        let today_time = `${today} - ${currentHours.toString().padStart(2, '0')}.${currentMinutes.toString().padStart(2, '0')}`;
+        let period = data.period
+
+        switch (data.period) {
+            case ('today'):
+                period = today_range
+                break;
+            case ('7 hari terakhir'):
+                period = day7Ago_range
+                break;
+            case ('30 hari terakhir'):
+                period = day30Ago_range
+                break;
+            default:
+                break
+        }
+
         await this.page.waitForSelector(this.header_category);
         await expect(this.page.locator(this.header_category)).toHaveText('Kategori Laporan');
         await expect(this.page.locator(this.header_report_name)).toHaveText('Nama Laporan');
         await expect(this.page.locator(this.header_download_time)).toHaveText('Waktu Export/Download');
         // row value
-        await expect(this.page.locator(this.category_label)).toHaveText(data.category)
-        await expect(this.page.locator(this.report_name)).toHaveText(data.report_name)
-        let period = data.period === 'today' ? date : date.period
-        await expect(this.page.locator(this.report_period)).toHaveText(period)
-        await expect(this.page.locator(this.download_time)).toBeVisible();
+        await expect(this.page.locator(this.category_label).nth(0)).toHaveText(data.category)
+        await expect(this.page.locator(this.report_name).nth(0)).toHaveText(data.report_name)
+        await expect(this.page.locator(this.report_period).nth(0)).toHaveText(period)
+        await expect(this.page.locator(this.download_time).nth(0)).toHaveText(today_time)
     }
 }
 module.exports = {ReportDownloadHistoryPage};
