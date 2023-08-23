@@ -2880,7 +2880,8 @@ test.skip('User failed select all order from tiktok for bulk shipping when click
     await myOrderPage.validateBulkShippingSuccess('Maaf, 2 Order gagal diproses. Kami sedang mensinkronisasi. Coba lagi nanti ya.');
 });
 
-test('User hover shop name and latest sync and validate the tooltip description ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
+//Skeleton for order improvment
+test('User hover shop name and latest sync and validate the tooltip description ( tags: @melaka-usability-order-improvement )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const tokopedia_order_id = 'INV/20230221/MPL/3061809082'
@@ -2917,7 +2918,6 @@ test('User hover shop name and latest sync and validate the tooltip description 
     await myOrderPage.hoverSingleSycnIconAndValidateTooltipDescription(tiktok_latest_sync_date);    
 });
 
-//Skeleton for order improvment
 test('Validate there is two part for need to process metrics ( tags: @melaka-usability-order-improvement)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
