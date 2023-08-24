@@ -41,15 +41,15 @@ test('Validate master product of all sku on first page from all channels on acti
 test('Validate master product id from all channels on active connection' +
     '(@api @api-inventory @api-inventory-master-products @api-inventory-nightly @api-inventory-smoke)', async ({request})=>
 {
-    // productId of one auto grouped single smartphone case in shopee
-    response = await masterProducts.getMasterProductIdOfAllChannels(cookies, 114576);
+    // productId of Auto shopee stock variant 01 in shopee
+    response = await masterProducts.getMasterProductIdOfAllChannels(cookies, 94952);
     await masterProducts.assertMasterProductIdPayload(response);
 
-    // productId of one auto grouped single smartphone case in tokopedia
-    response = await masterProducts.getMasterProductIdOfAllChannels(cookies, 114597);
+    // productId of one auto multi ended 01 in tokopedia
+    response = await masterProducts.getMasterProductIdOfAllChannels(cookies, 189634);
     await masterProducts.assertMasterProductIdPayload(response);
 
-    // productId of one auto grouped single smartphone case in tiktok
-    response = await masterProducts.getMasterProductIdOfAllChannels(cookies, 196422);
+    // productId of Auto Case Smartphone Grouped Best Condition in tiktok
+    response = await masterProducts.getMasterProductIdOfAllChannels(cookies, 196426);
     await masterProducts.assertMasterProductIdPayload(response);
 });

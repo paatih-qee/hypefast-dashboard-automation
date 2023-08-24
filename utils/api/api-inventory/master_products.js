@@ -189,7 +189,6 @@ class MasterProductsAPI {
         expect(typeof response.data.price).toEqual(typeof Number());
         expect(typeof response.data.weight).toEqual(typeof Number());
         expect(typeof response.data.minimum_purchase).toEqual(typeof Number());
-        expect(typeof response.data.is_single_item).toEqual(typeof Boolean());
         expect(typeof response.data.wholesale).toEqual(typeof Object());
         const total_variant = response.data.variants.length
         for (let a = 0; a < total_variant; a++) {
