@@ -45,7 +45,7 @@ constructor(page) {
 async goToRegisterPage() {
 
     const pageUrl = this.url + '/register';
-    await this.page.goto(pageUrl);
+    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
 }
 
 async validateRegisterFormWithEmptyText() {
