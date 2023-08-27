@@ -13,7 +13,7 @@ test.beforeEach(async({page}, testInfo)=> {
     await loginPage.goToLoginPage();
 });
 
-test('Validate Adding TikTok Shop Connection Until Tiktok Authorize ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=> {
+test('Validate Adding TikTok Shop Connection Until Tiktok Authorize ( tags: @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=> {
     const account = {email: 'no_shop_verified@mail.com', password: 'Testingdev123!'};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

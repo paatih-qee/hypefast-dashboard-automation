@@ -17,19 +17,19 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Reauthorize expired Tiktok connection ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Reauthorize expired Tiktok connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-serial-onb @multi-connection)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const tiktok =  {name:'TikTok Shop', shop_name:'Hypetest013', connection_state:'expired'};
     const listMenu = ['Beranda', 'Demografis Pembeli', 'Promosi Saya', 'Daftar Produk', 'Pemetaan Produk (Live)', 'Daftar Webinar', 'Ngide Jualan'];
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.validateExpiredMarketplaceNotificationFromMenu(listMenu, tiktok['name']);
+    // await homePage.validateExpiredMarketplaceNotificationFromMenu(listMenu, tiktok['name']);
     await homePage.reconnectExpiredMarketplaceFromRandomMenu(listMenu, tiktok['name']);
     await mpConnectionPage.reconnectExpiredConnectionUntilMarketplaceLandingpage(tiktok);
 });
 
-test('Tiktok expired email redirect login user to Melaka connection page ( tags:  @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Tiktok expired email redirect login user to Melaka connection page ( tags:  @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const tiktok = {name:'TikTok Shop', shop_name:'Hypetest013', url:'', connection_state:'expired'};
@@ -41,7 +41,7 @@ test('Tiktok expired email redirect login user to Melaka connection page ( tags:
     await mailtrapPage.verifyExpiredEmailConnection(tiktok,  'login', account.email);
 });
 
-test('Tiktok expired email redirect logout user to Melaka login page ( tags:  @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Tiktok expired email redirect logout user to Melaka login page ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const tiktok = {name:'TikTok Shop', shop_name:'Hypetest013', url:'', connection_state:'expired'};

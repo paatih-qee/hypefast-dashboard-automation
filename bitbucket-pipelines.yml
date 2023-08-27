@@ -284,6 +284,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-multiconnection-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Multi Connection Multi Workers'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-multi-connection-regression-paralel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &saas-nightly-desktop-voucher-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Voucher Single Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -672,6 +683,41 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
+  - step: &e2e-test-saas-connection-smoke-test-multi-worker
+      name: 'connection multi - Smoke Test - E2E multi connection'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-smoke-test-connection-paralel --retries=1 --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
       name: 'Melaka Catalog Promotion - Smoke Test - Non E2E Test Melaka Catalog Promotion'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -683,6 +729,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+      after-script:
+        - source .envs
+        # for transitioning jira ticket
+        - source ./deployment/jira-transition.sh
+        - pipe: atlassian/jira-transition:0.2.5
+          variables:
+            JIRA_BASE_URL: "$JIRA_BASE_URL"
+            JIRA_USER_EMAIL: "$JIRA_USER_EMAIL"
+            JIRA_API_TOKEN: "$JIRA_API_TOKEN"
+            ISSUE: "$JIRA_ISSUE_KEY"
+            TRANSITION: "$JIRA_TRANSITION_NAME"
+            #DEBUG: false
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
       name: 'Melaka Catalog Promotion - Smoke Test - E2E Test Melaka Catalog Promotion'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -1339,6 +1397,7 @@ pipelines:
         - step: *saas-nightly-api-inventory-single-worker
         - step: *e2e-test-saas-landing-page-desktop-nightly
         - step: *saas-nightly-desktop-single-worker
+        - step: *saas-nightly-desktop-multiconnection-multi-worker
         - step: *saas-nightly-desktop-events-single-worker
         - step: *saas-nightly-desktop-register-multi-worker
         - step: *saas-nightly-desktop-login-multi-worker
@@ -1388,6 +1447,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-api-inventory
         - step: *e2e-test-saas-landing-page-desktop-smoke
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
+        - step: *e2e-test-saas-connection-smoke-test-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
@@ -1487,6 +1547,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-api-inventory
         - step: *e2e-test-saas-landing-page-desktop-smoke
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
+        - step: *e2e-test-saas-connection-smoke-test-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel

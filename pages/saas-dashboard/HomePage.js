@@ -1126,7 +1126,7 @@ async hitCreateCatalogMelakaPageUrl() {
 
 async #validateExpiredMarketplaceNotificationBar(marketplace) { // Using # as mark for private method
     await expect(this.page.locator(this.notification_expired_marketplace_icon)).toBeVisible({timeout:5000});
-    await expect(this.page.locator(this.notification_expired_marketplace_content)).toHaveText('Koneksi Hypetest013 kedaluwarsa! Mohon periksa kembali toko online-mu.');
+    await expect(this.page.locator(this.notification_expired_marketplace_content)).toHaveText('Koneksi Tiktok Hypetest013 kedaluwarsa! Mohon periksa kembali toko online-mu.');
     await expect(this.page.locator(this.notification_expired_marketplace_link)).toHaveText('LIHAT KONEKSI TOKO ONLINE');
 
     if (marketplace.toLowerCase() === 'tiktok') {

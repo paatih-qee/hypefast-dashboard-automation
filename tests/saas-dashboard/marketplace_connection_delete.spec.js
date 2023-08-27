@@ -91,8 +91,12 @@ test.skip("Shopee Delete - Can't Delete Connection if have active promotion ( ta
     await promotionPage.deleteSinglePromotion()
 });
 
-test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
 {
+    /**
+     * 
+     */
+
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
     const shopee = {name:'Shopee', shop_name:'Adii Shop', url:'/shop/859209688'};
@@ -107,8 +111,8 @@ test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-s
     // Validate how many connected stores
     await mpConnectionPage.validateTotalConnectedStores();
     // Validate Delete proccess and then cancel the process for Tokopedia, Shopee and TikTok
-    await mpConnectionPage.connectionDeletion(tokopedia, 'batalkan');
-    await mpConnectionPage.connectionDeletion(shopee, 'batalkan');
+    await mpConnectionPage.connectionDeletion('tokopedia', 'batalkan');
+    await mpConnectionPage.connectionDeletion('shopee', 'batalkan');
 });
 
 test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: @melaka-jobs)', async ({page})=>
@@ -157,8 +161,12 @@ test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-jobs)', asyn
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
 });
 
-test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
 {
+    /**
+     * 
+     */
+
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tiktok = {name:'TikTok Shop', shop_name:'hypetest26 shop', connection_state:'connected'};
 
@@ -177,8 +185,12 @@ test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @
     await mpConnectionPage.connectionDeletionTiktokConnected(tiktok, 'Arahkan Ke TikTok Shop Seller Center');
 });
 
-test('Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
 {
+    /**
+     * 
+     */
+
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const tiktok =  {name:'TikTok Shop', shop_name:'Hypetest013', connection_state:'expired'};
 
@@ -192,11 +204,16 @@ test('Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @
     // Validate how many connected stores
     await mpConnectionPage.validateTotalConnectedStores();
     // Delete Tiktok connection until batalkan only
-    await mpConnectionPage.connectionDeletion(tiktok, 'batalkan');
+    await mpConnectionPage.connectionDeletion('tiktok shop', 'batalkan');
 });
 
-test('Tiktok Delete - Delete Tiktok connection if user unverified ( tags: @melaka-mp-connection @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+test('[SAAS-8930] Tiktok Delete - Delete Tiktok connection if user unverified ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
 {
+    /**
+     * validate unverified user cant delete tiktok
+     * validate unverified user cant delete shopee
+     * validate unverified user cant delete tokopedia
+     */
     const account = {email:'akundummyunverified@mail.com', password:'Testingdev123!'};
     const tiktok = {name:'TikTok Shop', shop_name:'Dummy Tiktok Unverified', connection_state:'connected'};
 
