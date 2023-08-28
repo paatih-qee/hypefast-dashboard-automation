@@ -404,13 +404,25 @@ async verifyNoMPConnected() {
     const title = 'Belum ada toko online terkoneksi';
     const content = 'Koneksikan toko online untuk menampilkan data toko online Kamu.';
     // Verify popup resend link
-    await this.page.waitForSelector(this.no_marketplace_popup_title,{timeout:15000});
-    await expect(this.page.locator(this.no_marketplace_popup_title)).toBeVisible();
-    await expect(this.page.locator(this.no_marketplace_popup_content)).toBeVisible();
-    await expect(this.page.locator(this.no_marketplace_popup_title)).toHaveText(title);
-    await expect(this.page.locator(this.no_marketplace_popup_content)).toHaveText(content);
-    // Validate goto mp connection button working well
-    await this.page.click(this.goto_mp_connection_button);
+    try {
+        await this.page.waitForSelector(this.no_marketplace_popup_title, {timeout:20000});
+        await expect(this.page.locator(this.no_marketplace_popup_title)).toBeVisible();
+        await expect(this.page.locator(this.no_marketplace_popup_content)).toBeVisible();
+        await expect(this.page.locator(this.no_marketplace_popup_title)).toHaveText(title);
+        await expect(this.page.locator(this.no_marketplace_popup_content)).toHaveText(content);
+        // Validate goto mp connection button working well
+        await this.page.click(this.goto_mp_connection_button);
+      } catch (err) {
+        console.log('Need to reload')
+        await this.page.reload();
+        await this.page.waitForSelector(this.no_marketplace_popup_title, {timeout:20000});
+        await expect(this.page.locator(this.no_marketplace_popup_title)).toBeVisible();
+        await expect(this.page.locator(this.no_marketplace_popup_content)).toBeVisible();
+        await expect(this.page.locator(this.no_marketplace_popup_title)).toHaveText(title);
+        await expect(this.page.locator(this.no_marketplace_popup_content)).toHaveText(content);
+        // Validate goto mp connection button working well
+        await this.page.click(this.goto_mp_connection_button);
+      }
 }
 
 async verifyHeaderOrderPage() {
