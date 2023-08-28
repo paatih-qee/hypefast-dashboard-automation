@@ -504,7 +504,7 @@ async changeDuplicatedPrefilledDiscountDateToOverlaped(new_promotion_data) {
 
 async convertFormatDateForPromotionListPage(ori_date_and_time) {
     // Convert date
-    const monthNames = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sept", "Okt", "Nov", "Des"];
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const split_ori_date_and_time = ori_date_and_time.split("T");
     const ori_date = split_ori_date_and_time[0];
     const split_date = ori_date.split("-");

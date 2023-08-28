@@ -113,7 +113,7 @@ test('Verified User validate notification for low stock and redirection to stock
     await homePage.validateNoUnreadBellNotif();
 });
 
-test('Verified User validate max notification counter on bell is 99( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-serial)', async ({page})=>
+test('Verified User validate max notification counter on bell is 99 ( tags: @inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-serial)', async ({page})=>
 {   
     const email = process.env[env+'_MAX_NOTIF_USERNAME'];
     const password = process.env[env+'_MAX_NOTIF_PASSWORD'];
