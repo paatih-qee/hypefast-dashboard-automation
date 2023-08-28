@@ -142,7 +142,6 @@ test('Go to melaka promotion catalog from onboarding mission ( tags: @melaka-mis
     await homePage.goToHomepage();
     await homePage.validateCatalogMission('complete')
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
     await homePage.goToMelakaCatalogPromotionMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
