@@ -598,7 +598,7 @@ test('Customer Analysis Import - Validate import using file with invalid value (
     const invalid_offline_column = 'Jumlah Item, Harga Total'
     const shopee_path = './utils/source-files/shopee-invalid.xlsx';
     const shopee_filename = 'shopee-invalid.xlsx';
-    const shopee_invalid_row = '1, 2, 3'
+    const shopee_invalid_row = '2, 3, 4'
     const tokopedia_path = './utils/source-files/tokopedia-invalid.xlsx';
     const tokopedia_filename = 'tokopedia-invalid.xlsx';
     const tokopedia_invalid_row = '1, 2, 3, 4'

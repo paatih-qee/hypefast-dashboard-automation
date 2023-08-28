@@ -306,10 +306,6 @@ class StocksMappingAPI {
             is_problematic_stock: entry.is_problematic_stock
         }));
 
-        console.log('Current stock from product ' + dataObject.data[0].product_name + ' of all channels : ' +
-            map[0].channel + ' ' + map[0].stock + ', ' +
-            map[1].channel + ' ' + map[1].stock + ', ' +
-            map[2].channel + ' ' + map[2].stock)
         return map;
     }
 
