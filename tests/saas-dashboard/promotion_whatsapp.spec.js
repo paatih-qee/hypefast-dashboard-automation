@@ -918,3 +918,114 @@ test('Validate product shown for multiple tiktok account if melaka dashboard onl
     await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 1');
     await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
 });
+
+test('Validate product from all marketplace tokopedia shop connected will shown when user choose tokopedia marketplace ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    // Search product tokped from main account
+    await whatsappRecipientProductPage.searchProductBroadcast('tokped auto 221001');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'tokped auto 221001');
+    // Search product tokped from second account (Comment due to tokopedia only connect to sandbox account)
+    // await whatsappRecipientProductPage.searchProductBroadcast('auto kaos 862302');
+    // await whatsappRecipientProductPage.validateProductBroadcastName(1, 'auto kaos 862302');
+    // Search product tokped from third account
+    // await whatsappRecipientProductPage.searchProductBroadcast('tokped auto 221001');
+    // await whatsappRecipientProductPage.validateProductBroadcastName(1, 'tokped auto 221001');
+});
+
+test('Validate product from all marketplace shopee shop connected will shown when user choose shopee marketplace ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
+    const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
+    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
+    // Search product shopee from main account
+    await whatsappRecipientProductPage.searchProductBroadcast('hype 19 - Jam mainan anak');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'hype 19 - jam mainan anak');
+    // Search product shopee from second account
+    await whatsappRecipientProductPage.searchProductBroadcast('hype 11 - botol tumbler 23082301');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'hype 11 - botol tumbler 23082301');
+    // Search product shopee that not connect to this melaka account
+    await whatsappRecipientProductPage.searchProductBroadcast('tong kuning');
+    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
+});
+
+test('[Defect SAAS-8916] Validate marketplace dropdown list shown and not duplicate when shopee multi shop connected ( tags: @melaka-pw @multi-connection @melaka-regression-pw-parallel @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
+    const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    // Validate dropdownlist marketplace not duplicate for shopee
+    await whatsappRecipientProductPage.validateDropdownlistOnlyForMarketplaceConnected('shopee');
+    // Validate dropdownlist marketplace not duplicate for tiktok
+    await whatsappRecipientProductPage.validateDropdownlistOnlyForMarketplaceConnected('tiktok');
+    // Validate dropdownlist marketplace not shown for tokopedia
+    await whatsappRecipientProductPage.validateDropdownlistOnlyForMarketplaceNotConnected('tokopedia');
+});
+
+test('Validate marketplace dropdown list shown and when only single shopee shop connected ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_EMAIL_NO_MISSION'];
+    const password = process.env[env+'_PASSWORD_NO_MISSION'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    // Validate dropdownlist marketplace not duplicate
+    await whatsappRecipientProductPage.validateDropdownlistOnlyForMarketplaceConnected('shopee');
+});
+
+test('Validate marketplace dropdown list shown and when only single shopee tokopedia and tiktokshop connected ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
+    // Validate dropdownlist marketplace for shopee shown
+    await whatsappRecipientProductPage.validateDropdownlistOnlyForMarketplaceConnected('shopee');
+    // Validate dropdownlist marketplace for tokopedia shown
+    await whatsappRecipientProductPage.validateDropdownlistOnlyForMarketplaceConnected('tokopedia');
+    // Validate dropdownlist marketplace for tiktok shown
+    await whatsappRecipientProductPage.validateDropdownlistOnlyForMarketplaceConnected('tiktok');
+});

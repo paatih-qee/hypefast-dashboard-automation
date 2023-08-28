@@ -298,5 +298,52 @@ async validateProductBroadcastNameNotFound() {
     await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.whatsapp_pilih_product_product_text)).not.toBeVisible({timeout:3000});
 }
+
+async validateDropdownlistOnlyForMarketplaceConnected(marketplace) {
+    // Click choose toko online dropdown list
+    await this.page.click(this.whatsapp_pilih_toko_value, {timeout:5000});
+    // Validate 
+    switch(marketplace.toLowerCase()) {
+        case 'tokopedia':
+            // Assert tokopedia dropdownlist value should shown
+            await expect(this.page.locator(this.whatsapp_pilih_toko_tokopedia_value+">> nth=0")).toBeVisible({timeout:3000});
+            await expect(this.page.locator(this.whatsapp_pilih_toko_tokopedia_value+">> nth=1")).not.toBeVisible({timeout:3000});
+            break;
+        case 'shopee':
+            // Assert shopee dropdownlist value should shown
+            await expect(this.page.locator(this.whatsapp_pilih_toko_shopee_value+">> nth=0")).toBeVisible({timeout:3000});
+            await expect(this.page.locator(this.whatsapp_pilih_toko_shopee_value+">> nth=1")).not.toBeVisible({timeout:3000});
+            break;
+        case 'tiktok':
+            // Assert tiktok dropdownlist value should shown
+            await expect(this.page.locator(this.whatsapp_pilih_toko_tiktok_value+">> nth=0")).toBeVisible({timeout:3000});
+            await expect(this.page.locator(this.whatsapp_pilih_toko_tiktok_value+">> nth=1")).not.toBeVisible({timeout:3000});
+            break;
+    }
+}
+
+async validateDropdownlistOnlyForMarketplaceNotConnected(marketplace) {
+    // Click choose toko online dropdown list
+    await this.page.click(this.whatsapp_pilih_toko_value, {timeout:5000});
+    // Validate 
+    switch(marketplace.toLowerCase()) {
+        case 'tokopedia':
+            // Assert tokopedia dropdownlist value should shown
+            await expect(this.page.locator(this.whatsapp_pilih_toko_tokopedia_value+">> nth=0")).not.toBeVisible({timeout:3000});
+            await expect(this.page.locator(this.whatsapp_pilih_toko_tokopedia_value+">> nth=1")).not.toBeVisible({timeout:3000});
+            break;
+        case 'shopee':
+            // Assert shopee dropdownlist value should shown
+            await expect(this.page.locator(this.whatsapp_pilih_toko_shopee_value+">> nth=0")).not.toBeVisible({timeout:3000});
+            await expect(this.page.locator(this.whatsapp_pilih_toko_shopee_value+">> nth=1")).not.toBeVisible({timeout:3000});
+            break;
+        case 'tiktok':
+            // Assert tiktok dropdownlist value should shown
+            await expect(this.page.locator(this.whatsapp_pilih_toko_tiktok_value+">> nth=0")).not.toBeVisible({timeout:3000});
+            await expect(this.page.locator(this.whatsapp_pilih_toko_tiktok_value+">> nth=1")).not.toBeVisible({timeout:3000});
+            break;
+    }
+}
+
 }
 module.exports = {PromotionWhatsapp_RecipientProductPage};
