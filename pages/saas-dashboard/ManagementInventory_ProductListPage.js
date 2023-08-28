@@ -352,13 +352,13 @@ async accessSkuMappingPage(){
 }
 
 async firstMMProductClickStockMapping(product1){
-    product1.product_name = await this.page.textContent(this.product_list_product_name+">> nth=0");
-    product1.product_sku = await this.page.textContent(this.product_list_product_sku+">> nth=0");
-    product1.product_available_stock = await this.page.textContent(this.product_list_available_stock+">> nth=0");
+    product1.product_name = await this.page.textContent(this.product_list_product_name+">> nth=3");
+    product1.product_sku = await this.page.textContent(this.product_list_product_sku+">> nth=3");
+    product1.product_available_stock = await this.page.textContent(this.product_list_available_stock+">> nth=3");
     console.log("product name= "+await product1.product_name);
     console.log("product sku= "+await product1.product_sku);
     console.log("product stok= "+await product1.product_available_stock);
-    await this.page.click(this.product_list_product_action_button+">> nth=0");
+    await this.page.click(this.product_list_product_action_button+">> nth=3");
     await this.page.click(this.product_list_action_stock_mapping);
 }
 

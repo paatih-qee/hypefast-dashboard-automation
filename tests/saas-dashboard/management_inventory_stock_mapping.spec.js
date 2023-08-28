@@ -410,7 +410,7 @@ test('Verified User Melaka market access stock in from problematic stock banner 
     await managementInventoryStockInPage.validateMMStockInProblematicStock(product1,product2);
 });
 
-test('Verified User Melaka market update specific stock for specific product( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User Melaka market update specific stock for specific product( tags:  @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_VENDOR_TIGA_EMAIL'], password:process.env[env+'_SAAS_VENDOR_TIGA_PASSWORD']}
     const product1 = { product_name:'auto kaos 1505003', product_sku:'ak-150503-s', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}

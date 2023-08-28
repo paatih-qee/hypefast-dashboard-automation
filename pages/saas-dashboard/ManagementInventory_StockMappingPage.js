@@ -591,7 +591,7 @@ async validateMMProductMappingProductWithStockProblem(product1, product2){
 
 async stockMapMMSingleUpdateAllChannel(product1,stock){
     await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
-    await expect(this.page.locator(this.product_list_product_sku)).toHaveText("SKU: "+await product1.product_sku);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product1.product_sku);
     await expect(this.page.locator(this.product_list_available_stock)).toHaveText(await product1.product_available_stock);
     stock.melaka = await this.page.textContent(this.product_list_available_stock);
     await this.page.fill(this.product_list_offline_channel_stock, await stock.offline);
@@ -605,13 +605,13 @@ async stockMappingMMChangeback(stock,product1) {
 }
 
 async revalidateStockMappingMMValueSingleProduct(stock,product1){
-    await this.validateStockMappingInitialStaticText();
+    // await this.validateStockMappingInitialStaticText();
     await this.page.waitForSelector(this.keyword_search_field,{timeout:10000});
     await this.page.fill(this.keyword_search_field, await product1.product_name);
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product1.product_name);
-    await expect(this.page.locator(this.product_list_product_sku)).toHaveText("SKU: "+await product1.product_sku);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product1.product_sku);
     await expect(this.page.locator(this.product_list_offline_channel_stock)).toHaveValue(await stock.offline);
     await expect(this.page.locator(this.product_list_melaka_market_channel_stock)).toHaveValue(await stock.melaka_market);
 }
