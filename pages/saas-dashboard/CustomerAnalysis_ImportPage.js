@@ -396,7 +396,7 @@ async uploadFile(path){
 
 async validateUploadWithInvalidMultiColumnValue(path,filename,invalid_column){
     let title = 'Ada kesalahan impor dokumen';
-    let content = `Kesalahan pada baris ke 1 (${invalid_column}). Silakan periksa kembali dokumen Kamu.`;
+    let content = `Kesalahan pada baris ke 2 (${invalid_column}). Silakan periksa kembali dokumen Kamu.`;
     await this.uploadFile(path);
 
     await expect(this.page.locator(this.filename_text)).toHaveText(filename);

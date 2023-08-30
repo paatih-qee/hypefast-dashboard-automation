@@ -589,10 +589,10 @@ test('Customer Analysis Import - Validate import using file with invalid value (
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']};
     const tiktok_path = './utils/source-files/tiktok-invalid.csv';
     const tiktok_filename = 'tiktok-invalid.csv';
-    const tiktok_invalid_column = 'Shipping Fee After Discount, Order Amount'
+    const tiktok_invalid_column = 'SKU Subtotal Before Discount, Shipping Fee After Discount, Order Amount'
     const shopify_path = './utils/source-files/shopify-invalid.csv';
     const shopify_filename = 'shopify-invalid.csv';
-    const invalid_shopify_column = 'Total, Subtotal'
+    const invalid_shopify_column = 'Subtotal, Total'
     const offline_path = './utils/source-files/offline-invalid.csv';
     const offline_filename = 'offline-invalid.csv';
     const invalid_offline_column = 'Jumlah Item, Harga Total'
@@ -601,7 +601,7 @@ test('Customer Analysis Import - Validate import using file with invalid value (
     const shopee_invalid_row = '2, 3, 4'
     const tokopedia_path = './utils/source-files/tokopedia-invalid.xlsx';
     const tokopedia_filename = 'tokopedia-invalid.xlsx';
-    const tokopedia_invalid_row = '1, 2, 3, 4'
+    const tokopedia_invalid_row = '6, 7, 8, 9'
 
     // Go to login page
     await loginPage.goToLoginPage();
