@@ -826,10 +826,10 @@ test.skip('Validate broadcast to valid and invalid recipient ( tags: @melaka-pw 
 });
 
 //Skeleton for multiple connection
-test('Validate product shown for multiple shopee account if melaka dashboard only connect for shopee only ( tags: @melaka-multi-connection-cbmc )', async ({page})=>
+test('Validate product will shown from all multi tiktok shop connected ( tags: @melaka-pw @multi-connection )', async ({page})=>
 {
-    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+    const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
+    const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -838,88 +838,20 @@ test('Validate product shown for multiple shopee account if melaka dashboard onl
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
-    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
+    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tiktok');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
-    // Validate product from first shopee account shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Shopee product account 1');
-    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Shopee product account 1');
-    // Validate product from second shopee account shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Shopee product account 2');
-    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Shopee product account 2');
-    // Validate product from third shopee account shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Shopee product account 3');
-    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Shopee product account 3');
+    // Validate product from first tiktok account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('hype 19 tiktok - custom card name');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'tiktok product account 1');
+    // Validate product from second tiktok account shown
+    await whatsappRecipientProductPage.searchProductBroadcast('hyperonica - botol plastik 28082301');
+    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'hyperonica - botol plastik 28082301');
     // Validate product from tokopedia account not shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 1');
-    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
-    // Validate product from tiktok account not shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Tiktok product account 1');
+    await whatsappRecipientProductPage.searchProductBroadcast('auto tokped 03');
     await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
 });
 
-test('Validate product shown for multiple tokopedia account if melaka dashboard only connect for tokopedia only ( tags: @melaka-multi-connection-cbmc )', async ({page})=>
-{
-    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
-    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
-    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
-    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
-    // Validate product from first tokopedia account shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 1');
-    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tokopedia product account 1');
-    // Validate product from second tokopedia account shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 2');
-    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tokopedia product account 2');
-    // Validate product from third tokopedia account shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 3');
-    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tokopedia product account 3');
-    // Validate product from shopee account not shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Shopee product account 1');
-    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
-    // Validate product from tiktok account not shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Tiktok product account 1');
-    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
-});
-
-test('Validate product shown for multiple tiktok account if melaka dashboard only connect for tiktok only ( tags: @melaka-multi-connection-cbmc )', async ({page})=>
-{
-    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
-    await whatsappPromotionPage.clickSelectRecipientForBroadcast();
-    await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
-    await whatsappRecipientProductPage.validateAddProductBroadcastPage();
-    // Validate product from first shopee account shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Tiktok product account 1');
-    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tiktok product account 1');
-    // Validate product from second shopee account shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Tiktok product account 2');
-    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tiktok product account 2');
-    // Validate product from third shopee account shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Tiktok product account 3');
-    await whatsappRecipientProductPage.validateProductBroadcastName(1, 'Tiktok product account 3');
-    // Validate product from tokopedia account not shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Shopee product account 1');
-    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
-    // Validate product from tiktok account not shown
-    await whatsappRecipientProductPage.searchProductBroadcast('Tokopedia product account 1');
-    await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
-});
-
-test('Validate product from all marketplace tokopedia shop connected will shown when user choose tokopedia marketplace ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
+test('Validate product will shown from all multi tokopedia shop connected ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -945,7 +877,7 @@ test('Validate product from all marketplace tokopedia shop connected will shown 
     // await whatsappRecipientProductPage.validateProductBroadcastName(1, 'tokped auto 221001');
 });
 
-test('Validate product from all marketplace shopee shop connected will shown when user choose shopee marketplace ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
+test('Validate product will shown from all multi shopee shop connected ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
     const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
@@ -971,7 +903,7 @@ test('Validate product from all marketplace shopee shop connected will shown whe
     await whatsappRecipientProductPage.validateProductBroadcastNameNotFound();
 });
 
-test('[Defect SAAS-8916] Validate marketplace dropdown list shown and not duplicate when shopee multi shop connected ( tags: @melaka-pw @multi-connection @melaka-regression-pw-parallel @r2 )', async ({page})=>
+test('Validate marketplace dropdown list shown and not duplicate when shopee and tiktok multi shop connected ( tags: @melaka-pw @multi-connection @melaka-regression-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
     const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
@@ -994,8 +926,8 @@ test('[Defect SAAS-8916] Validate marketplace dropdown list shown and not duplic
 
 test('Validate marketplace dropdown list shown and when only single shopee shop connected ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
-    const email = process.env[env+'_EMAIL_NO_MISSION'];
-    const password = process.env[env+'_PASSWORD_NO_MISSION'];
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -1009,7 +941,7 @@ test('Validate marketplace dropdown list shown and when only single shopee shop 
     await whatsappRecipientProductPage.validateDropdownlistOnlyForMarketplaceConnected('shopee');
 });
 
-test('Validate marketplace dropdown list shown and when only single shopee tokopedia and tiktokshop connected ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
+test('Validate marketplace dropdown list shown and when only single shopee tokopedia and tiktok shop connected ( tags: @melaka-pw @multi-connection @melaka-smoke-test-pw-parallel @r2 )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];

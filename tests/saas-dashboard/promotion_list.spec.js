@@ -254,8 +254,10 @@ test('Voucher - Only promotion with secheduled status can be deleted ( tags: @me
 });*/
 
 // Skeleton for multiple connection
-test('Voucher - Validate text label sync promotion button ( tags: @melaka-voucher )', async ({page})=>
-{
+test('Voucher - Validate text label sync promotion button ( tags: @melaka-voucher @melaka-regression-voucher-serial )', async ({page})=>
+{   
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
     // Select my promotion menu

@@ -948,7 +948,7 @@ test('Validate accounting journal summaries details when no ops expense ( tags: 
 });
 
 // Skeleton for multiple connection
-test('Validate sales and sales discounts accounting journal summaries details for multi connection ( tags: @melaka-multi-connection-journal )', async ({page})=>
+test('Validate sales and sales discounts accounting journal summaries details for multi connection ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DUMMY_USERNAME'];
     const password = process.env[env+'_SAAS_DUMMY_PASSWORD'];

@@ -1116,12 +1116,12 @@ test('Discount - Create tokped & shopee discount and verify single setting negat
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Validate product from primary shopee and tokopedia account will shown on discount product list ( tags: @melaka-multiole_connection_discount )', async ({page})=>
+test('Discount - Validate product from primary shopee account will shown on discount product list ( tags: @melaka-multiple_connection_discount @melaka-regression-discount-serial @melaka-smoke-test-serial-discoun )', async ({page})=>
 {
-    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
-    const shopee_primary_account_product = 'Product account shopee a'
-    const tokopedia_primary_account_product = 'Product account tokopedia a'
+    const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
+    const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
+    const shopee_primary_account_product = 'Hype 11 - poster balap plastik'
 
     // Login using verified email
     await loginPage.goToLoginPage();
@@ -1132,20 +1132,18 @@ test('Validate product from primary shopee and tokopedia account will shown on d
     await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
-    // Complete create tokped & shopee discount on basic info page and click lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data)
     // Validate product from primary shopee account shown on discount product list
     await discountAddProductPage.validateProductDiscountFromPrimaryAccountShown(shopee_primary_account_product);
-    // Validate product from primary tokopedia account shown on discount product list
-    await discountAddProductPage.validateProductDiscountFromPrimaryAccountShown(tokopedia_primary_account_product);
 });
 
-test('Validate product from not primary shopee and tokopedia account will shown on discount product list ( tags: @melaka-multiole_connection_discount )', async ({page})=>
+test('Discount - Validate product from not primary shopee account will shown on discount product list ( tags: @melaka-multiple_connection_discount @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
 {
-    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
-    const shopee_secondary_account_product = 'Product account shopee a'
-    const tokopedia_secondary_account_product = 'Product account tokopedia a'
+    const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
+    const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
+    const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft', promotion_list_start_time:'', promotion_list_end_time:''}
+    const shopee_secondary_account_product = 'Hype 19 - Bubblewrap'
 
     // Login using verified email
     await loginPage.goToLoginPage();
@@ -1156,13 +1154,10 @@ test('Validate product from not primary shopee and tokopedia account will shown 
     await homePage.goToPromotionOnlineStoreMenu();
     // Access to Create discount page
     await promotionPage.createNewDiscount();
-    // Complete create tokped & shopee discount on basic info page and click lanjutkan
-    await discountBasicInfoPage.createMultiThenLanjutkan(promotion_data);
+    // Complete create shopee discount basic info page and klik lanjutkan
+    await discountBasicInfoPage.createShopeeThenLanjutkan(promotion_data)
     // Validate product from not primary shopee account shown on discount product list
     await discountAddProductPage.validateProductDiscountFromNotPrimaryAccountWillNotShown(shopee_secondary_account_product);
-    // Validate product from not primary tokopedia account shown on discount product list
-    await discountAddProductPage.validateProductDiscountFromNotPrimaryAccountWillNotShown(tokopedia_secondary_account_product);
-
 });
 
 //tambahin test untuk validate page saat awal sebelum ditambahkan produk

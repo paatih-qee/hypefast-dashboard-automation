@@ -2440,7 +2440,7 @@ async verifyDuplicatedPrefilledDiscountProducts(...products) {
 
 async searchProductForDicount(product) {
     // Assert header
-    await expect(this.page.locator(this.header_tambahkan_produk_dalam_promosi_txt)).toHaveText('Buat Diskon Baru');
+    await expect(this.page.locator(this.header_add_product_txt)).toHaveText('Buat Diskon Baru');
     // Add product
     await expect(this.page.locator(this.tambah_produk_button)).toBeEnabled();
     await this.page.click(this.tambah_produk_button);

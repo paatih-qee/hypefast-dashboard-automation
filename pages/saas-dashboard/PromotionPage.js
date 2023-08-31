@@ -776,8 +776,8 @@ async verifyFilterBasedOnPromotionType(promotion_type) {
 
 async validateTextlabelSyncPromotionButton() {
     // Assert text label sync promotion button on promotion page
-    await this.page.locator(this.sinkronisasi_data_dari_toko_online_base_button_text).first().waitFor();
-    await expect(this.page.locator(this.sinkronisasi_data_dari_toko_online_base_button_text)).toHaveText('Pilih Toko Online');
+    await this.page.locator(this.sinkronisasi_data_dari_toko_online_base_button_text+">> nth=1").first().waitFor();
+    await expect(this.page.locator(this.sinkronisasi_data_dari_toko_online_base_button_text+">> nth=1")).toHaveText('Sinkronisasi Data Dari Toko Online Utama');
 }
 
 }

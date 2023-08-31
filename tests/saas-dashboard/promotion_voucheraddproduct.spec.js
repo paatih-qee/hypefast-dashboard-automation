@@ -1,7 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
-let saaSDashboard, landingPage, homePage, loginPage, mailtrapPage, promotionPage, voucherBasicInfoPage,voucherAddProductPage
+let saaSDashboard, landingPage, homePage, loginPage, mailtrapPage, promotionPage, voucherBasicInfoPage,voucherAddProductPage,env
 
 // Test data
 const product_voucher_data = {promotion_name:randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'15', maximum_discount_price:'Tanpa Batas', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Produk', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Persentase', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Draft'}
@@ -20,6 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     promotionPage = saaSDashboard.getPromotionPage();
     voucherBasicInfoPage = saaSDashboard.getVoucherBasicInfoPage();
     voucherAddProductPage = saaSDashboard.getVoucherAddProductPage();
+    env = process.env.ENV;
     await loginPage.goToLoginPage();
 });
 
@@ -184,11 +185,11 @@ test('Voucher - Verify empty state no product found ( tags: @melaka-voucher @mel
 });
 
 // Skeleton for multiple connection - voucher
-test('Validate product from primary shopee account will shown on voucher product list ( tags: @melaka-multiole_connection_voucher )', async ({page})=>
+test('Voucher - Validate product from primary shopee account will shown on voucher product list ( tags: @melaka-multiple_connection_voucher @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher )', async ({page})=>
 {
-    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
-    const shopee_primary_account_product = 'Product account shopee a'
+    const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
+    const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
+    const shopee_primary_account_product = 'Hype 11 - poster balap plastik'
 
     // Login using verified email
     await loginPage.goToLoginPage();
@@ -205,11 +206,11 @@ test('Validate product from primary shopee account will shown on voucher product
     await voucherAddProductPage.validateProductVoucherFromPrimaryAccountShown(shopee_primary_account_product);
 });
 
-test('Validate product from not primary shopeeaccount will shown on voucher product list ( tags: @melaka-multiole_connection_voucher )', async ({page})=>
+test('Voucher - Validate product from not primary shopee account will shown on voucher product list ( tags: @melaka-multiple_connection_voucher @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher )', async ({page})=>
 {
-    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'];
-    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD'];
-    const shopee_secondary_account_product = 'Product account shopee b'
+    const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
+    const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
+    const shopee_secondary_account_product = 'Hype 19 - Bubblewrap'
 
     // Login using verified email
     await loginPage.goToLoginPage();
