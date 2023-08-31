@@ -347,7 +347,7 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     let expect_reduced_quota = await whatsappPromotionPage.expectReducedWhatsappQuota();
-    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.selectCertainLabel('Label Latif');
     await whatsappPromotionPage.validateSelectedLabelRecipient('1');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');

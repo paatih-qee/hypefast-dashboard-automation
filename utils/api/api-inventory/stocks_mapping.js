@@ -203,16 +203,19 @@ class StocksMappingAPI {
             data:[{
                 "channel": map[0].channel,
                 "variant_id": map[0].variant_id,
+                "shop_id": map[0].shop_id,
                 "stock": update_stock
             },
             {
                 "channel": map[1].channel,
                 "variant_id": map[1].variant_id,
+                "shop_id": map[1].shop_id,
                 "stock": update_stock
             },
             {
                 "channel": map[2].channel,
                 "variant_id": map[2].variant_id,
+                "shop_id": map[2].shop_id,
                 "stock": update_stock
             }]
         });
@@ -242,31 +245,37 @@ class StocksMappingAPI {
             data:[{
                 "channel": map1[0].channel,
                 "variant_id": map1[0].variant_id,
+                "shop_id": map1[0].shop_id,
                 "stock": update_stock
             },
             {
                 "channel": map1[1].channel,
                 "variant_id": map1[1].variant_id,
+                "shop_id": map1[1].shop_id,
                 "stock": update_stock
             },
             {
                 "channel": map1[2].channel,
                 "variant_id": map1[2].variant_id,
+                "shop_id": map1[2].shop_id,
                 "stock": update_stock
             },
             {
                 "channel": map2[0].channel,
                 "variant_id": map2[0].variant_id,
+                "shop_id": map2[0].shop_id,
                 "stock": update_stock
             },
             {
                 "channel": map2[1].channel,
                 "variant_id": map2[1].variant_id,
+                "shop_id": map2[1].shop_id,
                 "stock": update_stock
             },
             {
                 "channel": map2[2].channel,
                 "variant_id": map2[2].variant_id,
+                "shop_id": map2[2].shop_id,
                 "stock": update_stock
             },
             ]
@@ -301,11 +310,12 @@ class StocksMappingAPI {
 
         map = channelStock.map(entry => ({
             variant_id: entry.variant_id,
+            shop_id: entry.shop_id,
             channel: entry.channel,
             stock: entry.stock,
             is_problematic_stock: entry.is_problematic_stock
         }));
-
+        console.log(map);
         return map;
     }
 

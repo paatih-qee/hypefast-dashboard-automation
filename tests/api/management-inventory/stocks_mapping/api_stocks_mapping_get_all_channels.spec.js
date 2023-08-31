@@ -34,7 +34,7 @@ test('Validate specific stock all channels ' +
 });
 
 test('Validate all channels from specific stock ' +
-    '(@api @api-inventory @api-inventory-stock-mapping @api-inventory-nightly @api-inventory-smoke)', async ({request})=>
+    '(@api @api-inventory-1 @api-inventory-stock-mapping @api-inventory-nightly-1 @api-inventory-smoke-1)', async ({request})=>
 {
     productId = await stocksMapping.getFirstProductId(cookies);
     response = await stocksMapping.validateAllChannelsFromStocks(cookies, productId);
@@ -42,7 +42,7 @@ test('Validate all channels from specific stock ' +
 });
 
 test('Validate stocks are exist and match from specific stock of all channels ' +
-    '(@api @api-inventory @api-inventory-stock-mapping @api-inventory-nightly @api-inventory-smoke)', async ({request})=>
+    '(@api @api-inventory-1 @api-inventory-stock-mapping @api-inventory-nightly-1 @api-inventory-smoke-1)', async ({request})=>
 {
     productId = await stocksMapping.getFirstProductId(cookies);
     map = await stocksMapping.validateStocksAreExistFromCertainProduct(cookies, productId);

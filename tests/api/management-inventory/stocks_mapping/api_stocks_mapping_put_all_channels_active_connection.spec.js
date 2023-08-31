@@ -18,8 +18,8 @@ test.beforeAll(async()=>
     cookies = await login.loginViaAPI(akuna, password);
 });
 
-test('Update stock mapping specific product of all channels' +
-    '(@api @api-inventory @api-inventory-stock-mapping @api-inventory-nightly @api-inventory-smoke)', async ({request})=>
+test('Update stock mapping specific product of all channels active connection' +
+    '(@api @api-inventory-1 @api-inventory-stock-mapping @api-inventory-nightly-1 @api-inventory-smoke-1)', async ({request})=>
 {
     // Update stock to 50 for a specific product (auto multi ended 03, productId 4240)
     map = await stocksMapping.getVariantChannelStockAndProblematicStock(cookies, 4240);
@@ -33,7 +33,7 @@ test('Update stock mapping specific product of all channels' +
 });
 
 test('Update stock mapping sekaligus product of all channels' +
-    '(@api @api-inventory @api-inventory-stock-mapping @api-inventory-nightly @api-inventory-smoke)', async ({request})=>
+    '(@api @api-inventory-1 @api-inventory-stock-mapping @api-inventory-nightly-1 @api-inventory-smoke-1)', async ({request})=>
 {
     // Update stock to 50 for a specific product (auto multi ended 03, productId 4240)
     map1 = await stocksMapping.getVariantChannelStockAndProblematicStock(cookies, 4240);

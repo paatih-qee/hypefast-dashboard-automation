@@ -269,7 +269,18 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @api-inventory-nightly --workers=1 --retries=1 --project=api --reporter=line,html
+        - npx playwright test --grep @api-inventory-nightly --grep-invert @api-inventory-nightly-1 --workers=1 --retries=1 --project=api --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-api-inventory-single-worker-1
+      name: 'E2E Test Melaka Dashboard - Nightly API Inventory Single Worker'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @api-inventory-nightly-1 --workers=1 --retries=1 --project=api --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -668,7 +679,18 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @api-inventory-smoke --retries=1 --workers=1 --project=api --reporter=line,html
+        - npx playwright test --grep @api-inventory-smoke --grep-invert @api-inventory-smoke-1 --retries=1 --workers=1 --project=api --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-api-inventory-1
+      name: 'Melaka Inventory - Smoke Test 1 - E2E Test API Melaka Inventory'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @api-inventory-smoke-1 --retries=1 --workers=1 --project=api --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1011,7 +1033,18 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @api-inventory --workers=1 --project=api --reporter=line,html
+        - npx playwright test --grep @api-inventory --grep-invert @api-inventory-1 --workers=1 --project=api --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-api-inventory-1
+      name: 'E2E Test API Inventory 1'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @api-inventory-1 --workers=1 --project=api --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1328,6 +1361,11 @@ pipelines:
     sales-ops-automation-test:
       - step: *install-dependencies
       - step: *e2e-test-so-dashboard
+    melaka-automation-test-api-inventory:
+      - step: *install-dependencies
+      - parallel:
+          - step: *e2e-test-saas-api-inventory
+          - step: *e2e-test-saas-api-inventory-1
     melaka-automation-test-desktop:
       - step: *install-dependencies
       - parallel:
@@ -1359,6 +1397,7 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *saas-nightly-api-inventory-single-worker
+        - step: *saas-nightly-api-inventory-single-worker-1
         - step: *e2e-test-saas-landing-page-desktop-nightly
         - step: *saas-nightly-desktop-single-worker
         - step: *saas-nightly-desktop-multiconnection-multi-worker
@@ -1409,6 +1448,7 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *e2e-test-saas-dashboard-smoke-test-api-inventory
+        - step: *e2e-test-saas-dashboard-smoke-test-api-inventory-1
         - step: *e2e-test-saas-landing-page-desktop-smoke
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
         - step: *e2e-test-saas-connection-smoke-test-multi-worker
@@ -1509,6 +1549,7 @@ pipelines:
       - parallel:
         - step: *trigger-watch-pipeline
         - step: *e2e-test-saas-dashboard-smoke-test-api-inventory
+        - step: *e2e-test-saas-dashboard-smoke-test-api-inventory-1
         - step: *e2e-test-saas-landing-page-desktop-smoke
         - step: *e2e-test-saas-dashboard-smoke-test-single-worker
         - step: *e2e-test-saas-connection-smoke-test-multi-worker

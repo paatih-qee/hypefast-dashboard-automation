@@ -18,7 +18,8 @@ test.beforeAll(async()=>
     cookies = await login.loginViaAPI(akunb, password);
 });
 
-test('Post Create Product to Melaka and Shopee (@api @api-inventory @api-inventory-master-products)', async ({request})=>
+// To create real product from API automation
+test('Post Create Product to Melaka and Shopee (@api)', async ({request})=>
 {
     // Create product to Melaka
     productName = await randomizer.RandomChar();

@@ -19,8 +19,9 @@ test.beforeAll(async()=>
 });
 
 test('Update stock mapping specific product of all channels' +
-    '(@api @api-inventory @api-inventory-stock-mapping @api-inventory-nightly @api-inventory-smoke)', async ({request})=>
+    '(@api @api-inventory-1 @api-inventory-stock-mapping @api-inventory-nightly-1 @api-inventory-smoke-1)', async ({request})=>
 {
+    // Auto Multi Ended 03, master_product_id 4240
     map = await stocksMapping.getVariantChannelStockAndProblematicStock(cookies, 4240);
     // Update stock to 10 for a specific product
     await stocksMapping.updateStockMappingOneProductAllChannels(cookies, map, 10);
