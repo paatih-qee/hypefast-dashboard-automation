@@ -298,17 +298,26 @@ async deleteCatalog(...catalog_data) {
 }
 
 async deleteAllcatalog() {
-    let total_catalog = await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).count();
-    if (total_catalog > 0) {
-        for (let i = 0; i < total_catalog; i++)  {
-            // Click see more detail
-            await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).nth(i).click();
-            // Click delete catalog button
-            await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).click();
+    await this.page.waitForTimeout(5000);
+    const noCatalog = await this.page.locator(this.promotion_melaka_catalog_sku_product_list_empty_state_title ,{timeout:10000}).isVisible();
+    if (noCatalog) {
+        //Assert catalog already empty
+        await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_empty_state_title)).toBeVisible();
+    }
+    else {
+        await this.page.locator(this.promotion_melaka_catalog_card_catalog_name).first().waitFor();
+        let total_catalog = await this.page.locator(this.promotion_melaka_catalog_card_catalog_name).count();
+        if (total_catalog > 0) {
+            for (let i = 0; i < total_catalog; i++)  {
+                // Click see more detail
+                await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).nth(i).click();
+                // Click delete catalog button
+                await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).click();
+                //Assert catalog already empty
+                await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_empty_state_title)).toBeVisible();
+            }
         }
     }
-    // Assert catalog already empty
-    await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_empty_state_title)).toBeVisible();            
 }
 
 async assertToggleAndstatusCatalogAndCopyLinkButton() {

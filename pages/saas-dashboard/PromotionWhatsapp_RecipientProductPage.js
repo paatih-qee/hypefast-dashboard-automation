@@ -302,6 +302,7 @@ async validateProductBroadcastNameNotFound() {
 async validateDropdownlistOnlyForMarketplaceConnected(marketplace) {
     // Click choose toko online dropdown list
     await this.page.click(this.whatsapp_pilih_toko_value, {timeout:5000});
+    await this.page.waitForTimeout(5000);
     // Validate 
     switch(marketplace.toLowerCase()) {
         case 'tokopedia':
@@ -323,8 +324,6 @@ async validateDropdownlistOnlyForMarketplaceConnected(marketplace) {
 }
 
 async validateDropdownlistOnlyForMarketplaceNotConnected(marketplace) {
-    // Click choose toko online dropdown list
-    await this.page.click(this.whatsapp_pilih_toko_value, {timeout:5000});
     // Validate 
     switch(marketplace.toLowerCase()) {
         case 'tokopedia':
