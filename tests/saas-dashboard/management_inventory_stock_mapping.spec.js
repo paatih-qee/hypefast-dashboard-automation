@@ -366,7 +366,8 @@ test('Verified User validate only selected product that can be edited in stock m
     await managementInventoryStockMapping.validateProductChecklist(stock, product1);
 });
 
-test('Verified User Melaka market gets the problematic stock( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+// test case no longer valid, melaka market have webhook to always update stock
+test('Verified User Melaka market gets the problematic stock( tags: @reseller-platform-r1 @parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
     const product1 = { product_name:'auto poster mobil 160523001', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'' , melaka_stock:''}
@@ -387,7 +388,8 @@ test('Verified User Melaka market gets the problematic stock( tags: @reseller-pl
     await managementInventoryStockMapping.validateMMProductMappingProductWithStockProblem(product1, product2);
 });
 
-test('Verified User Melaka market access stock in from problematic stock banner ( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+// test case no longer valid, melaka market have webhook to always update stock
+test('Verified User Melaka market access stock in from problematic stock banner ( tags: @reseller-platform-r1 @parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
     const product1 = { product_name:'auto problematic variant 1505', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'' , melaka_stock:'34'}
@@ -410,7 +412,7 @@ test('Verified User Melaka market access stock in from problematic stock banner 
     await managementInventoryStockInPage.validateMMStockInProblematicStock(product1,product2);
 });
 
-test('Verified User Melaka market update specific stock for specific product( tags:  @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
+test('Verified User Melaka market update specific stock for specific product( tags: @reseller-platform-r1 @parallel @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_VENDOR_TIGA_EMAIL'], password:process.env[env+'_SAAS_VENDOR_TIGA_PASSWORD']}
     const product1 = { product_name:'auto kaos 1505003', product_sku:'ak-150503-s', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
