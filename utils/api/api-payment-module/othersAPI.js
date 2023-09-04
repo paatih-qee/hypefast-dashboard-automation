@@ -53,7 +53,7 @@ class OthersAPI {
         expect(apiResponse.error_code).toEqual(1007);
     }
 
-    async getBalanceAndAccountInfo(cookies){
+    async getBalanceAndAccountInfo(cookies, expected_response){
         let response = await this.apiContext.get(process.env.PAYMENT_API_BASE_URL + '/account-overview', {
             headers: {
                 'Content-type': 'application/json',
@@ -61,12 +61,19 @@ class OthersAPI {
             }
         });
 
-        expect(response.status()).toEqual(200);
         const apiResponse = await response.json();
 
         console.log('URL: '+ process.env.PAYMENT_API_BASE_URL + '/account-overview');
         console.log('response: '+ JSON.stringify(apiResponse));
-        return apiResponse;
+
+        expect(response.status()).toEqual(200);
+
+        // response assertions
+        expect(apiResponse.message).toEqual('success get account overview');
+        expect(apiResponse.data.balance.active).toEqual(expected_response.active_balance);
+        expect(apiResponse.data.balance.on_hold).toEqual(expected_response.on_hold_balance);
+        expect(apiResponse.data.balance.pending_withdrawal).toEqual(expected_response.pending_withdrawal);
+        expect(apiResponse.data.bank_account).toEqual(expected_response.bank_account)
     }
 
 }
