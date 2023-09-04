@@ -246,7 +246,7 @@ class ReportListPage {
         const today = new Date();
         const year = today.getFullYear();
         const month = dateFormater.getCurrentMonth();
-        const day = String(today.getDate()).padStart(2, '0');
+        const day = String(today.getDate());
         let formattedDate = `${day} ${month} ${year}`;
         await expect(this.page.locator(this.popup_download_period_stock_date)).toHaveText(formattedDate);
     }
