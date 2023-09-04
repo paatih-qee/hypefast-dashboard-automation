@@ -309,11 +309,13 @@ async validateDropdownlistOnlyForMarketplaceConnected(marketplace) {
             // Assert tokopedia dropdownlist value should shown
             await expect(this.page.locator(this.whatsapp_pilih_toko_tokopedia_value+">> nth=0")).toBeVisible({timeout:3000});
             await expect(this.page.locator(this.whatsapp_pilih_toko_tokopedia_value+">> nth=1")).not.toBeVisible({timeout:3000});
+            await this.page.click(this.whatsapp_pilih_toko_tokopedia_value, {timeout:5000});
             break;
         case 'shopee':
             // Assert shopee dropdownlist value should shown
             await expect(this.page.locator(this.whatsapp_pilih_toko_shopee_value+">> nth=0")).toBeVisible({timeout:3000});
             await expect(this.page.locator(this.whatsapp_pilih_toko_shopee_value+">> nth=1")).not.toBeVisible({timeout:3000});
+            await this.page.click(this.whatsapp_pilih_toko_shopee_value, {timeout:5000});
             break;
         case 'tiktok':
             // Assert tiktok dropdownlist value should shown
