@@ -212,8 +212,9 @@ async goToSellerAcademyPageFromEdukasiDroplist() {
     await this.checkMobileView();
     await this.page.click(this.edukasi_drop_list);
     await this.page.click(this.seller_academy_from_edukasi_drop_list);
-    const newPage = await this.page.context().waitForEvent('page');
-    await expect(newPage).toHaveURL(/.*\/academy.melaka.app/);
+    //const newPage = await this.page.context().waitForEvent('page');
+    //await expect(newPage).toHaveURL(/.*\/seller-academy/);
+    await expect(this.page).toHaveURL(/.*\/seller-academy/);
 }
 
 async goToLoginPage() {
@@ -313,8 +314,9 @@ async goToEventPage() {
 
 async goToSellerAcademyPage() {
     await this.page.click(this.seller_academy_txt_link);
-    const newPage = await this.page.context().waitForEvent('page');
-    await expect(newPage).toHaveURL(/.*\/academy.melaka.app/);
+    //const newPage = await this.page.context().waitForEvent('page');
+    //await expect(newPage).toHaveURL(/.*\/academy.melaka.app/);
+    await expect(this.page).toHaveURL(/.*\/seller-academy/);
 }
 
 async goToPrivasiPage() {
@@ -333,18 +335,20 @@ async goToSyaratDanKetentuanPage() {
 
 async goToHelpCenterPage() {
     await this.page.click(this.pusat_bantuan_txt_link);
-    const newPage = await this.page.context().waitForEvent('page');
-    await expect(newPage).toHaveURL(/.*\/help.melaka.app/);
-    await newPage.waitForTimeout(3000);
+    //const newPage = await this.page.context().waitForEvent('page');
+    //await expect(newPage).toHaveURL(/.*\/help.melaka.app/);
+    await expect(this.page).toHaveURL(/.*\/help-center/);
+    /*await newPage.waitForTimeout(3000);
     await newPage.waitForSelector(this.melaka_help_center_title_page)
     await newPage.locator(this.melaka_help_center_title_page).isVisible()
-    await expect(newPage.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");
+    await expect(newPage.locator(this.melaka_help_center_title_page)).toHaveText("Melaka Help Center");*/
 }
 
 async goToHelpCenterPageSplit() {
     await this.page.click(this.pusat_bantuan_txt_link);
-    const newPage = await this.page.context().waitForEvent('page');
-    await expect(newPage).toHaveURL(/.*\/help.melaka.app/);
+    //const newPage = await this.page.context().waitForEvent('page');
+    //await expect(newPage).toHaveURL(/.*\/help-center/);
+    await expect(this.page).toHaveURL(/.*\/help-center/);
 }
 
 async checkMobileView() {

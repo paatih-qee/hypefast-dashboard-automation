@@ -228,11 +228,11 @@ test('User sort product using penjualan - Paling kurang laku (tags: @sort-done @
 
 test('User sort product using jumlah stok - Paling banyak (tags: @sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
-    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
-    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const email = process.env[env+'_SAAS_VENDOR_DUA_EMAIL'];
+    const password = process.env[env+'_SAAS_VENDOR_DUA_PASSWORD'];
     const sort_category = 'jumlah stok';
     const sort_option = 'jumlah stok paling banyak';
-    const product = {product_name:'auto rantang 0507002', product_sku:'AUT-Z-42546', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product = {product_name:'auto kaos 1505002', product_sku:'ak-150502-s', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // SAAS-222
     await loginPage.goToLoginPage();
@@ -248,11 +248,11 @@ test('User sort product using jumlah stok - Paling banyak (tags: @sort-done @inv
 
 test('User sort product using jumlah stok - Paling sedikit (tags: @sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
-    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
-    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const email = process.env[env+'_SAAS_VENDOR_DUA_EMAIL'];
+    const password = process.env[env+'_SAAS_VENDOR_DUA_PASSWORD'];
     const sort_category = 'jumlah stok';
     const sort_option = 'jumlah stok paling sedikit';
-    const product = {product_name:'auto baju kaos 190601', product_sku:'AUT-Z-20998', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product = {product_name:'auto kaos 1505002', product_sku:'ak-150502-s', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // SAAS-222
     await loginPage.goToLoginPage();
@@ -268,11 +268,11 @@ test('User sort product using jumlah stok - Paling sedikit (tags: @sort-done @in
 
 test('User sort product using umur stok - terbaru (tags: @sort-done @inventori-stok-r3 @melaka-regression-basic-stock-parallel @basic-stock-smoke-parallel)', async ({page})=>
 {
-    const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
-    const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
+    const email = process.env[env+'_SAAS_VENDOR_DUA_EMAIL'];
+    const password = process.env[env+'_SAAS_VENDOR_DUA_PASSWORD'];
     const sort_category = 'umur stok';
     const sort_option = 'umur stok terbaru';
-    const product = {product_name:'auto rantang 0507002', product_sku:'AUT-Z-42546', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product = {product_name:'auto kaos 1505002', product_sku:'ak-150502-s', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // SAAS-222
     await loginPage.goToLoginPage();
