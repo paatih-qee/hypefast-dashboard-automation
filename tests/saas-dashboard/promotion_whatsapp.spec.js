@@ -466,7 +466,8 @@ test('Validate recipient page more than 10 recipients ( tags: @melaka-pw @melaka
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
-    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp();
+    await whatsappPromotionPage.validateDisclaimerPromosiWhatsapp('visible');
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.lihatCertainLabel('Label Recipient More Than 10');
     await whatsappPromotionPage.validateListRecipientCurrentPage('1');
     await whatsappPromotionPage.validateListRecipientArrowState('left', 'disabled');

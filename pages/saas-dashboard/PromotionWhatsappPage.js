@@ -367,10 +367,6 @@ async clickLihatLabel(index) {
 async lihatCertainLabel(label) {
     await this.page.waitForTimeout(5000);
 
-    if (this.page.locator(this.whatsapp_tnc_button).isVisible({timeout:5000})) {
-        await this.page.click(this.whatsapp_tnc_button, {timeout:1000});
-    }
-
     let certain_label = "//*[text()='"+label+"']/ancestor::*[contains(@class,'border')]/descendant::*[contains(@data-testid,'button__recipient')]";
     for (let a = await this.getTotalLabel(); a > 0 && !await this.page.locator(certain_label).isVisible(); a--) {
         await this.listRecipientClickArrow('right', {timeout:3000});
