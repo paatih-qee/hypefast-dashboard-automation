@@ -2008,7 +2008,7 @@ test.skip('Validate Tiktok 3 products and 5 variants, order card status and cour
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     const tiktok_order_id = '577473350973163803'
-    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product = {product1:'Case Android Smartphone CCC Condition', product2:'Case Android Smartphone BBB Condition', product3:'Case Android Smartphone AAA Condition'};
     const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 1.500', total:'x2'};
     const variant2 = {name:'Hitam', sku:'CASE-BBB-HITAM', price:'Rp 2.850', total:'x1'};
@@ -2068,7 +2068,7 @@ test.skip('Validate Tiktok order detail for 1 product 1 variant ( tags: @melaka-
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     const tiktok_order_id = '577473350973163803'
-    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product = {product1:'Case Android Smartphone CCC Condition'};
     const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 1.500', total:'x2'};
     const delivery = {provider:'J&T Express'};
@@ -2292,7 +2292,7 @@ test.skip('Validate tiktok order detail on dibatalkan tab ( tags: @melaka-my-ord
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     const tiktok_order_id = '577497960360085647'
-    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product = {product1:'Case Android Smartphone CCC Condition', product2:'Case Android Smartphone BBB Condition', product3:'Case Android Smartphone AAA Condition'};
     const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 1.500', total:'x2'};
     const variant2 = {name:'Hitam', sku:'CASE-BBB-HITAM', price:'Rp 2.850', total:'x1'};
@@ -2324,7 +2324,7 @@ test.skip('Validate tiktok order detail on bermasalah tab ( tags: @melaka-my-ord
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     const tiktok_order_id = '577494250444327295'
-    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product = {product1:'Case Android Smartphone AAA Condition'};
     const variant1 = {name:'Case Android Smartphone AAA Condition', sku:'CAS-M-85180', price:'Rp 100', total:'x1'};
     const delivery = {provider:'J&T Express'};
@@ -2354,7 +2354,7 @@ test.skip('Validate Tiktok order history from waiting payment until completed ( 
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     const tiktok_order_id = '577473350973163803'
-    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product = {product1:'Case Android Smartphone CCC Condition', product2:'Case Android Smartphone BBB Condition', product3:'Case Android Smartphone AAA Condition'};
     const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 1.500', total:'x2'};
     const variant2 = {name:'Hitam', sku:'CASE-BBB-HITAM', price:'Rp 2.850', total:'x1'};
@@ -2391,7 +2391,7 @@ test.skip('Validate Tiktok order history from waiting payment until shipping dis
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     const tiktok_order_id = '577494250444327295'
-    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product = {product1:'Case Android Smartphone AAA Condition'};
     const variant1 = {name:'Case Android Smartphone AAA Condition Merah', sku:'CAS-M-85180', price:'Rp 100', total:'x1'};
     const delivery = {provider:'J&T Express', fee:'Gratis'};
@@ -2425,7 +2425,7 @@ test.skip('Validate Tiktok submit drop off shipping ( tags: @melaka-my-order @me
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     const tiktok_order_id = '577508974261078159'
-    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product = {product1:'Case Android Smartphone CCC Condition'};
     const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 2.670', total:'x2'};
     const delivery = {provider:'J&T Express'};
@@ -2461,7 +2461,7 @@ test.skip('Validate Tiktok submit pick up shipping ( tags: @melaka-my-order @mel
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     const tiktok_order_id = '577508974261078159'
-    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product = {product1:'Case Android Smartphone CCC Condition'};
     const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 2.670', total:'x2'};
     const delivery = {provider:'J&T Express'};
@@ -2504,14 +2504,14 @@ test.skip('Validate Tiktok bulk shipping drop off ( tags: @melaka-my-order @mela
     }
 
     const tiktok_order_id1 = '577634117583997211';
-    const marketplace_data1 = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data1 = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product1 = {name:'Case Android Smartphone DDD Condition'};
     const variant1 = {name:'Case Android Smartphone DDD Condition', sku:'100', price:'Rp 693', total:'x1'};
     const delivery1 = {provider:'J&T Express'};
     const price1 = {paid:'Rp 10.069', order:'Rp 693'}
 
     const tiktok_order_id2 = '577633807247182207';
-    const marketplace_data2 = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data2 = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product2 = {name:'Case Android Smartphone DDD Condition'};
     const variant2 = {name:'Case Android Smartphone DDD Condition', sku:'100', price:'Rp 693', total:'x1'};
     const delivery2 = {provider:'J&T Express'};
@@ -2541,7 +2541,7 @@ test.skip('Validate Tiktok bulk shipping drop off ( tags: @melaka-my-order @mela
 test.skip('Tiktok still progress sync order then removing connection ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const tiktok = {name:'TikTok Shop', shop_name:'hypetest26 shop', connection_state:'connected'};
+    const tiktok = {name:'TikTok Shop', shop_name:'hypetest50', connection_state:'connected'};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -2562,7 +2562,7 @@ test.skip('Validate order history until completed status ( tags: @melaka-my-orde
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     const tiktok_order_id = '577473350973163803'
-    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product = {product1:'Case Android Smartphone CCC Condition', product2:'Case Android Smartphone BBB Condition', product3:'Case Android Smartphone AAA Condition'};
     const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 1.500', total:'x2'};
     const variant2 = {name:'Hitam', sku:'CASE-BBB-HITAM', price:'Rp 2.850', total:'x1'};
@@ -2594,7 +2594,7 @@ test.skip('Validate order history until cancelled status ( tags: @melaka-my-orde
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
 
     const tiktok_order_id = '577527130557942703'
-    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product = {product1:'Case Android Smartphone AAA Condition'};
     const variant1 = {name:'Hitam', sku:'CASE-AAA-HITAM-111', price:'Rp 3.564', total:'x1'};
     const delivery = {provider:'J&T Express', fee: 'Gratis'};
@@ -2624,7 +2624,7 @@ test.skip('Validate order history until shipping dispute status ( tags: @melaka-
     }
 
     const tiktok_order_id = '577494250444327295'
-    const marketplace_data = {marketplace_name: 'Tiktok', store_name: 'hypetest26 shop'};
+    const marketplace_data = {marketplace_name: 'Tiktok', store_name: 'hypetest50'};
     const product = {product1: 'Case Android Smartphone AAA Condition'};
     const variant1 = {name: 'Merah', sku: 'CAS-M-85180', price: 'Rp 100', total: 'x1'};
     const delivery = {provider: 'J&T Express', fee: 'Gratis'};
@@ -2653,7 +2653,7 @@ test.skip('Receive order from tiktok and the delivery service available for 1 ty
     }
 
     const tiktok_order_id1 = '577634117583997211';
-    const marketplace_data1 = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data1 = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product1 = {name:'Case Android Smartphone DDD Condition'};
     const variant = {name:'Case Android Smartphone DDD Condition', sku:'100', price:'Rp 693', total:'x1'};
     const delivery1 = {provider:'J&T Express'};
@@ -2685,7 +2685,7 @@ test.skip('Receive order from tiktok and the delivery service available for 1 ty
 test.skip('Receive order from Tiktok and the delivery service available for 1 type only pickup shipping ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
 {
     const tiktok_order_id1 = '577508974261078159';
-    const marketplace_data1 = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data1 = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product1 = {product1:'Case Android Smartphone CCC Condition'};
     const variant1 = {name:'Case Android Smartphone CCC Condition', sku:'CAS-C-16962', price:'Rp 2.670', total:'x2'};
     const delivery1 = {provider:'J&T Express'};
@@ -2718,7 +2718,7 @@ test.skip('User failed select all order from tiktok for bulk shipping when click
         password: process.env[env + '_SAAS_DASHBOARD_PROMOTION_PASSWORD']
     }
 
-    const marketplace_data_tiktok = {marketplace_name: 'Tiktok', store_name: 'hypetest26 shop'};
+    const marketplace_data_tiktok = {marketplace_name: 'Tiktok', store_name: 'hypetest50'};
 
     const tiktok_order_id1 = '577556168643676543';
     const product_tiktok1 = {product: 'Case Android Smartphone DDD Condition'};
@@ -2760,7 +2760,7 @@ test.skip('User select all order from shopee & tiktok that available to set pick
     }
 
     const tiktok_order_id = '577556168643676543';
-    const marketplace_data_tiktok = {marketplace_name: 'Tiktok', store_name: 'hypetest26 shop'};
+    const marketplace_data_tiktok = {marketplace_name: 'Tiktok', store_name: 'hypetest50'};
     const product_tiktok = {product: 'Case Android Smartphone DDD Condition'};
     const variant_tiktok = {name: 'Case Android Smartphone DDD Condition', sku: '', price: 'Rp 100', total: 'x1'};
     const delivery_tiktok = {provider: 'J&T Express', fee: ' 9.376'};
@@ -2806,7 +2806,7 @@ test.skip('User select order from tiktok that available to set pickup courier an
     }
 
     const tiktok_order_id1 = '577634117583997211';
-    const marketplace_data1 = {marketplace_name:'Tiktok', store_name:'hypetest26 shop'};
+    const marketplace_data1 = {marketplace_name:'Tiktok', store_name:'hypetest50'};
     const product1 = {name:'Case Android Smartphone DDD Condition'};
     const variant = {name:'Case Android Smartphone DDD Condition', sku:'100', price:'Rp 693', total:'x1'};
     const delivery1 = {provider:'J&T Express'};
@@ -2846,7 +2846,7 @@ test.skip('User failed select all order from tiktok for bulk shipping when click
         password: process.env[env + '_SAAS_DASHBOARD_PROMOTION_PASSWORD']
     }
 
-    const marketplace_data_tiktok = {marketplace_name: 'Tiktok', store_name: 'hypetest26 shop'};
+    const marketplace_data_tiktok = {marketplace_name: 'Tiktok', store_name: 'hypetest50'};
 
     const tiktok_order_id1 = '577556168643676543';
     const product_tiktok1 = {product: 'Case Android Smartphone DDD Condition'};
@@ -3191,7 +3191,7 @@ test('Validate result filter after user select tokopedia shop and submit the fil
 test('Validate result filter after user select tiktok shop and submit the filter ( tags: @melaka-usability-order-improvement )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'hypetest26 shop'}
+    const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'hypetest50'}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -3301,7 +3301,7 @@ test('Validate missing producty label will shown for spesific status from tiktok
 test('Validate snackbar will shown when user click manual sync from order page ( tags: @melaka-usability-order-improvement )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'hypetest26 shop'}
+    const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'hypetest50'}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

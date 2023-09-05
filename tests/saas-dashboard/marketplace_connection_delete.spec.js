@@ -168,7 +168,7 @@ test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @
      */
 
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const tiktok = {name:'TikTok Shop', shop_name:'hypetest26 shop', connection_state:'connected'};
+    const tiktok = {name:'TikTok Shop', shop_name:'hypetest50', connection_state:'connected'};
 
     // Go to login page from landing page
     await landingPage.goToLandingpage();
