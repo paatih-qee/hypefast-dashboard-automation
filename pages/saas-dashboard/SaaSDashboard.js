@@ -56,6 +56,7 @@ const {MelakaCatalogPromotionBuyerPaymentPage} = require('./MelakaCatalogPromoti
 const {ReportListPage} = require('./ReportListPage');
 const {ReportDownloadHistoryPage} = require('./ReportDownloadHistoryPage');
 const {MyBalancePage} = require('./MyBalancePage');
+const {InventoryStockPage} = require('./Inventory_StockPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -118,6 +119,7 @@ constructor(page) {
     this.reportListPage = new ReportListPage(this.page);
     this.reportDownloadHistoryPage = new ReportDownloadHistoryPage(this.page);
     this.myBalancePage = new MyBalancePage(this.page);
+    this.inventoryStockPage = new InventoryStockPage(this.page);
 }
 
 getLandingPage(){
@@ -349,6 +351,10 @@ getReportDownloadHistoryPage(){
 
 getMyBalancePage(){
     return this.myBalancePage;
+}
+
+getInventoryStockPage() {
+    return this.inventoryStockPage;
 }
 
 }

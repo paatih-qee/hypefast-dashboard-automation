@@ -22,6 +22,7 @@ constructor(page) {
     this.manajemen_inventory_product_list_submenu = '[data-testid="home__submenu__inventory_product_list"]:visible';
     this.manajemen_inventory_product_mapping_submenu = '[data-testid="home__submenu__inventory_product_mapping"]:visible';
     this.manajemen_inventory_menu = '[data-testid="home__menu__inventory"]:visible';
+    this.manajemen_inventory_stock_submenu = '[data-testid="home__submenu__inventory_stocks"]:visible';
     this.daftar_produk_submenu = '[data-testid="home__submenu__product-list"]:visible';
     this.chat_dengan_pembeli_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
@@ -1050,6 +1051,13 @@ async goToProductListSubmenu() {
         await expect(this.page.locator(this.breadcrumb_manajemen_inventori_link)).toBeVisible({timeout:5000});
     }
     await expect(this.page.locator(this.breadcrumb_daftar_produk_link)).toBeVisible();
+}
+
+async goToStockSubmenu(){
+    // Check mobile view
+    await this.checkMobileView();
+    // Open parent Management Inventory
+    await this.page.locator(this.manajemen_inventory_stock_submenu).click();
 }
 
 async goToMyOrderMenu() {
