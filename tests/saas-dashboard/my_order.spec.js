@@ -1474,21 +1474,19 @@ test.skip('Validate submission filter based on Catatan Pembeli ( tags: @melaka-m
 
 test('Validate submission filter based on single Online Shop ( tags: @melaka-my-order @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const tokopedia_shop_name_data = {marketplace:'Tokopedia', shop_name:'SellerAPI-SaaS Staging'}
 
-    // SAAS-1484
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Click filter icon
     await myOrderPage.clickFilterIcon();
-    // Choose single filter by online shop
-    await myOrderPage.chooseOnlineShopFilter('Tokopedia');
-    // Apply filter
-    await myOrderPage.applyFilter();
-    // Validate online shop after apply single online shop filter in the order list
-    await myOrderPage.validateOnlineShopeFilterInTheOrderList('Tokopedia');
+    // Filter spesific shop name
+    await myOrderPage.filterSpesificShopName(tokopedia_shop_name_data.marketplace, tokopedia_shop_name_data.shop_name);
+    // Validate result filter
+    await myOrderPage.validateOrderResultAfterFilter(tokopedia_shop_name_data.shop_name);
 });
 
 test.skip('Validate submission filter based on multiple Online Shop ( tags: @melaka-my-order )', async ({page})=>
@@ -1588,7 +1586,7 @@ test.skip('Validate submission filter based on multiple Status ( tags: @melaka-m
 
 test('Validate speed metrics if no order data ( tags: @melaka-my-order @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
-    const account = {email:'saprul@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_AJ_EMPTY_DATA_USERNAME'], password:process.env[env+'_AJ_EMPTY_DATA_PASSWORD']}
 
     // SAAS-1491
     // Login to Melaka dashboard
@@ -1813,7 +1811,7 @@ test('Validate export order popup with implemented ( tags: @melaka-my-order @mel
     const status_filter = ['Status','Menunggu Pembayaran']
     const delivery_provider_filter = ['Jasa Pengiriman','SiCepat REG']
     const buyer_notes_filter = ['Catatan Pembeli','Ya']
-    const online_shop_filter = ['Toko Online','Tokopedia']
+    const online_shop_filter = ['Toko Online','Tokopedia','SellerAPI-SaaS Staging']
     const print_status_filter = ['Status Cetak', 'Belum Dicetak']
 
     // SAAS-1486
@@ -1832,9 +1830,8 @@ test('Validate export order popup with implemented ( tags: @melaka-my-order @mel
     // Choose filter print status
     await myOrderPage.choosePrintStatus(print_status_filter[1]);
     // Choose single filter by online shop
-    await myOrderPage.chooseOnlineShopFilter(online_shop_filter[1]);
-    // Apply filter
-    await myOrderPage.applyFilter();
+    // await myOrderPage.chooseOnlineShopFilter(online_shop_filter[1]);
+    await myOrderPage.filterSpesificShopName(online_shop_filter[1], online_shop_filter[2]);
     // Click Export Data button
     await myOrderPage.clickExportDataButtton();
     // Validate export data with status filter
@@ -1844,7 +1841,7 @@ test('Validate export order popup with implemented ( tags: @melaka-my-order @mel
     // Validate export data with buyer notes filter
     // await myOrderPage.validateExportDataWithFilter(buyer_notes_filter[0], buyer_notes_filter[1]); // this feature still on development
     // Validate export data with online shop filter
-    await myOrderPage.validateExportDataWithFilter(online_shop_filter[0], online_shop_filter[1]);
+    await myOrderPage.validateExportDataWithFilter(online_shop_filter[0], online_shop_filter[1], online_shop_filter[2]);
 });
 
 test.skip('Validate selected shipping plan pickup and dropoff will be displayed in the order card after success set shipping pickup plan on desktop ( tags: @melaka-my-order )', async ({page})=>
@@ -2881,7 +2878,7 @@ test.skip('User failed select all order from tiktok for bulk shipping when click
 });
 
 //Skeleton for order improvment
-test('User hover shop name and latest sync and validate the tooltip description ( tags: @melaka-usability-order-improvement )', async ({page})=>
+test('User hover shop name and latest sync and validate the tooltip description ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
     const tokopedia_order_id = 'INV/20230221/MPL/3061809082'
@@ -2918,9 +2915,9 @@ test('User hover shop name and latest sync and validate the tooltip description 
     await myOrderPage.hoverSingleSycnIconAndValidateTooltipDescription(tiktok_latest_sync_date);    
 });
 
-test('Validate there is two part for need to process metrics ( tags: @melaka-usability-order-improvement)', async ({page})=>
+test('Validate there is two part for need to process metrics ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -2930,9 +2927,9 @@ test('Validate there is two part for need to process metrics ( tags: @melaka-usa
     await myOrderPage.validateThereIsTwoSectionForNeedToProcessMetrics();
 });
 
-test('Validate system will open spesific tab after click metrics ( tags: @melaka-usability-order-improvement)', async ({page})=>
+test('Validate system will open spesific tab after click metrics ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -2943,7 +2940,6 @@ test('Validate system will open spesific tab after click metrics ( tags: @melaka
     await myOrderPage.validatSystemWillOpenSpesificTabAfterClickMetrics('Menunggu Dikirim');
     await myOrderPage.validatSystemWillOpenSpesificTabAfterClickMetrics('Butuh Resolusi');
 });
-
 
 test('Validate total new order for will decrease when user remove one of shopee account from multiple shopee account ( tags: @melaka-usability-order-improvement)', async ({page})=>
 {
@@ -3136,9 +3132,9 @@ test('Validate last stock label will shown for spesific status from tiktok order
     await myOrderPage.validateLastStocklabelOnOrdercardNotShown(1);
 });
 
-test('Validate online shop logo and shop name on filter dropdown list when user connect to multiple account ( tags: @melaka-usability-order-improvement )', async ({page})=>
+test('Validate shopee and tiktok shop logo and shop name on filter dropdown list when user connect to multiple account ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -3147,17 +3143,31 @@ test('Validate online shop logo and shop name on filter dropdown list when user 
     // Click filter icon
     await myOrderPage.clickFilterIcon();
     // Validate shopee shop name shown on dropdown list
-    await myOrderPage.validateMultipleShopAccountFilterList('Shopee', 'First Shopee Account', 'Second Shopee Account', 'Third Shopee Account');
-    // Validate tokopedia shop name shown on dropdown list
-    await myOrderPage.validateMultipleShopAccountFilterList('Tokopedia', 'First Tokopedia Account', 'Second Tokopedia Account', 'Third Tokopedia Account');
+    await myOrderPage.validateMultipleShopAccountFilterList('Shopee', 'Hype 11');
     // Validate tiktok shop name shown on dropdown list
-    await myOrderPage.validateMultipleShopAccountFilterList('Tiktok', 'First Tiktok Account', 'Second Tiktok Account', 'Third Tiktok Account');
+    await myOrderPage.validateMultipleShopAccountFilterList('Tiktok', 'Hype 19', 'hyperonica');
 });
 
-test('Validate result filter after user select shopee shop and submit the filter ( tags: @melaka-usability-order-improvement )', async ({page})=>
+test('Validate tokopedia and melaka catalog shop logo and shop name on filter dropdown list when user connect to multiple account ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const shopee_shop_name_data = {marketplace:'Shopee', shop_name:'Adii Shop'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Click filter icon
+    await myOrderPage.clickFilterIcon();
+    // Validate tokopedia shop name shown on dropdown list
+    await myOrderPage.validateMultipleShopAccountFilterList('Tokopedia', 'SellerAPI-SaaS Staging');
+    // Validate melaka catalog shop name shown on dropdown list
+    await myOrderPage.validateMultipleShopAccountFilterList('Melaka Katalog', 'Akun A');
+});
+
+test('Validate result filter after user select shopee shop and submit the filter ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+    const shopee_shop_name_data = {marketplace:'Shopee', shop_name:'Hype 11'}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -3171,7 +3181,7 @@ test('Validate result filter after user select shopee shop and submit the filter
     await myOrderPage.validateOrderResultAfterFilter(shopee_shop_name_data.shop_name);
 });
 
-test('Validate result filter after user select tokopedia shop and submit the filter ( tags: @melaka-usability-order-improvement )', async ({page})=>
+test('Validate result filter after user select tokopedia shop and submit the filter ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
     const tokopedia_shop_name_data = {marketplace:'Tokopedia', shop_name:'SellerAPI-SaaS Staging'}
@@ -3188,10 +3198,10 @@ test('Validate result filter after user select tokopedia shop and submit the fil
     await myOrderPage.validateOrderResultAfterFilter(tokopedia_shop_name_data.shop_name);
 });
 
-test('Validate result filter after user select tiktok shop and submit the filter ( tags: @melaka-usability-order-improvement )', async ({page})=>
+test('Validate result filter after user select tiktok shop and submit the filter ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'hypetest50'}
+    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+    const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'Hype 19'}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

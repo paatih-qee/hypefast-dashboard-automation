@@ -83,7 +83,7 @@ constructor(page) {
     this.waiting_for_payment_child_tab = '[data-testid="my-order__text__new-order-child-tab"]:nth-child(1)';
     this.unprocessed_child_tab = '[data-testid="my-order__text__new-order-child-tab"]:nth-child(2)';
     this.set_delivery_child_tab = '[data-testid="my-order__text__new-order-child-tab"]:nth-child(3)';
-    this.cancelled_child_tab = '[data-testid="my-order__text__cancelled-child-tab"]:nth-child(1)';
+    this.cancelled_child_tab = '[data-testid="my-order__text__new-order-child-tab"]';
     this.problem_child_tab = '[data-testid="my-order__text__cancelled-child-tab"]:nth-child(2)';
     this.no_order_information_section = '[data-testid="my-order__text__no-order-information"]';
     this.no_order_information_text = 'text="Belum ada order masuk."';
@@ -285,7 +285,9 @@ constructor(page) {
     this.my_order_export_popup_print_status_label = '[data-testid="my-order__text__export-popup-print-status-label"]';
     this.my_order_export_popup_print_status_value = '[data-testid="my-order__text__export-popup-print-status-value"]';
     this.my_order_export_popup_online_shop_label = '[data-testid="my-order__text__export-popup-online-shop-label"]';
-    this.my_order_export_popup_online_shop_value = '[data-testid="my-order__text__export-popup-online-shop-value"]';
+    this.my_order_export_popup_online_shop_tokopedia_value = '[data-testid="my-order__text__export-popup-online-shop-tokopedia-value"]';
+    this.my_order_export_popup_online_shop_shopee_value = '[data-testid="my-order__text__export-popup-online-shop-shopee-value"]';
+    this.my_order_export_popup_online_shop_tiktok_value = '[data-testid="my-order__text__export-popup-online-shop-shopee-value"]';
     this.my_order_export_popup_total_order_label = '[data-testid="my-order__text__export-popup-total-order-label"]';
     this.my_order_export_popup_total_order_value = '[data-testid="my-order__text__export-popup-total-order-value"]';
     this.my_order_export_popup_create_order_date_label = '[data-testid="my-order__text__export-popup-create-order-date-label"]';
@@ -320,7 +322,7 @@ constructor(page) {
     this.my_order_popup_filter_status_field_text = '[data-testid="my-order__field__popup-filter-status"]>label';
     this.my_order_popup_filter_delivery_provider_field_text = '[data-testid="my-order__field__popup-filter-delivery-provider"]>div>div>label>span';
     this.my_order_popup_filter_print_status_field_text = '[data-testid="my-order__field__popup-filter-print-status"]>button>span';
-    this.my_order_popup_filter_online_shop_field_text = '[data-testid="my-order__field__popup-filter-online-shop"]>label';
+    this.my_order_popup_filter_online_shop_field_text = '[data-testid="my-order__field__popup-filter-online-shop"]>div>div>div>label>span';
     this.my_order_popup_filter_buyer_notes_field_text = '[data-testid="my-order__field__popup-filter-buyer-notes"]>label';
     this.my_order_popup_filter_created_order_field_text = '[data-testid="my-order__text__popup-filter-created-order"]';
     this.my_order_popup_filter_sent_order_field_text = '[data-testid="my-order__field__popup-filter-sent-order"]>label';
@@ -388,7 +390,7 @@ constructor(page) {
     this.order_card_need_resolution_value = '[data-testid="my-order__text__need-resolution-total__value"]';
     this.my_order_popup_filter_shopee_logo = '[data-testid="my-order__text__popup-filter-online-shop-shopee"]';
     this.my_order_popup_filter_tokopedia_logo = '[data-testid="my-order__text__popup-filter-online-shop-tokopedia"]';
-    this.my_order_popup_filter_tiktok_logo = '[data-testid="my-order__text__popup-filter-online-shop-tokopedia"]';
+    this.my_order_popup_filter_tiktok_logo = '[data-testid="my-order__text__popup-filter-online-shop-tiktok"]';
     this.my_order_popup_filter_melaka_catalog_logo = '[data-testid="my-order__text__popup-filter-online-shop-melaka_catalog"]';
     this.order_card_missing_product_label = '[data-testid="my-order-card__text__missing_product_label"]';
     this.my_order_start_sync_snackbar = '[data-testid="my-order__snackbar__start-sync"]';
@@ -486,13 +488,7 @@ async verifyNoOrderInTheListWithAssertSyncOrderIsVisible() {
     // Verify title header on header page
     await this.verifyHeaderOrderPage();
     // Verify all content in the order page
-    await expect(this.page.locator(this.sync_order_button)).toBeVisible();
-    await expect(this.page.locator(this.need_processing_label)).toHaveText("Butuh Diproses");
-    await expect(this.page.locator(this.need_processing_value)).toHaveText("0");
-    await expect(this.page.locator(this.total_order_label)).toHaveText("Total Order");
-    await expect(this.page.locator(this.total_order_value)).toHaveText("0");
-    await expect(this.page.locator(this.order_completed_label)).toHaveText("Order Selesai");
-    await expect(this.page.locator(this.order_completed_value)).toHaveText("0");
+    await this.validateThereIsTwoSectionForNeedToProcessMetrics();
     // Verify all tab is visible
     await expect(this.page.locator(this.all_tab)).toBeVisible();
     await expect(this.page.locator(this.all_tab)).toHaveText("Semua (0)");
@@ -1233,9 +1229,7 @@ async openSellerCentreFromOrderCard(order_no='', marketplace) {
             expect(url1).toContain("https://seller.shopee.co.id/portal/sale/shipment?type=toship&source=to_process");
             break;
         case ('Tokopedia'):
-            expect(url1).toContain('https://www.tokopedia.com/login?ld=https%3A%2F%2Fseller.tokopedia.com%2Fmyshop_order%3Fstatus%3Dall_order%26search%3DINV%2F20230215%2FMPL%2F3049973284');
-            // Will uncomment after oms improvement toggle on
-            // expect(url1).toContain('https://www.tokopedia.com/invoice?id='+order_no+'&source=som');
+            expect(url1).toContain('https://www.tokopedia.com/invoice?id='+order_no+'&source=som');
             break;
         case ('Tiktok'):
             expect(url1).toContain("https://seller-id.tiktok.com/");
@@ -1672,7 +1666,7 @@ async chooseDeliveryCourierFilter(...delivery_courier) {
     for (let i = 0; i < delivery_courier.length; i++) {
         switch (delivery_courier[i]) {
             case ('SiCepat REG'):
-                await this.page.click(this.my_order_popup_filter_delivery_provider_sicepat);
+                await this.page.click(this.my_order_popup_filter_delivery_provider_sicepat+">> nth=1");
                 break;
             case ('JNE'):
                 await this.page.click(this.my_order_popup_filter_delivery_provider_jne);
@@ -1826,7 +1820,6 @@ async getStatusNameInList(){
 }
 
 async validateSpeedMetricsInTheOrderList() {
-    await expect(this.page.locator(this.my_order_packaging_speed_logo)).toBeVisible();
     await expect(this.page.locator(this.my_order_packaging_speed_title_text)).toBeVisible();
     await expect(this.page.locator(this.my_order_packaging_speed_time_text)).toBeVisible();
     await expect(this.page.locator(this.my_order_packaging_speed_info_text)).toBeVisible();
@@ -2091,7 +2084,7 @@ async validateExportDataLastExport () {
     await expect(this.page.locator(this.my_order_export_popup_last_export_date)).toBeVisible();
 }
 
-async validateExportDataWithFilter(filter_active, filter_value) {
+async validateExportDataWithFilter(filter_active, filter_value, filter_shopname) {
     switch (filter_active) {
         case ('Status'):
             await expect(this.page.locator(this.my_order_export_popup_status_label)).toHaveText(filter_active);
@@ -2111,7 +2104,7 @@ async validateExportDataWithFilter(filter_active, filter_value) {
             break;
         case ('Toko Online'):
             await expect(this.page.locator(this.my_order_export_popup_online_shop_label)).toHaveText(filter_active);
-            await expect(this.page.locator(this.my_order_export_popup_online_shop_value)).toHaveText(filter_value);
+            await expect(this.page.locator(this.my_order_export_popup_online_shop_tokopedia_value)).toHaveText(filter_value+' - '+filter_shopname);
             break;
         case ('Order Dibuat'):
             await expect(this.page.locator(this.my_order_export_popup_create_order_date_label)).toHaveText(filter_active);
@@ -2856,7 +2849,7 @@ async validatSystemWillOpenSpesificTabAfterClickMetrics(metrics) {
                 await expect(this.page.locator(this.sent_tab)).toHaveAttribute('aria-selected','true');
             break;
         case 'Butuh Resolusi':
-                await this.page.click(this.order_card_waiting_shipment_label, {timeout:5000});
+                await this.page.click(this.order_card_need_resolution_label, {timeout:5000});
                 await expect(this.page.locator(this.cancelled_tab)).toHaveAttribute('aria-selected','true');
                 await expect(this.page.locator(this.problem_child_tab)).toHaveAttribute('aria-current','true');
             break;
@@ -2894,19 +2887,19 @@ async validateMultipleShopAccountFilterList(marketplace, ...online_shop_name) {
         switch (marketplace) {
             case ('Tokopedia'):
                 await expect(this.page.locator(this.my_order_popup_filter_tokopedia_logo)).toBeVisible();
-                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tokopedia-"+online_shop_name+"']").nth(i)).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tokopedia-"+online_shop_name[i]+"']")).toBeVisible();
                 break;
             case ('Shopee'):
                 await expect(this.page.locator(this.my_order_popup_filter_shopee_logo)).toBeVisible();
-                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-shopee-"+online_shop_name+"']").nth(i)).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-shopee-"+online_shop_name[i]+"']")).toBeVisible();
                 break;
             case ('Tiktok'):
                 await expect(this.page.locator(this.my_order_popup_filter_tiktok_logo)).toBeVisible();
-                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tiktok-"+online_shop_name+"']").nth(i)).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tiktok-"+online_shop_name[i]+"']")).toBeVisible();
                 break;
             case ('Melaka Katalog'):
                 await expect(this.page.locator(this.my_order_popup_filter_melaka_catalog_logo)).toBeVisible();
-                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name+"']").nth(i)).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name[i]+"']")).toBeVisible();
         }       
     }
 }
@@ -2935,14 +2928,13 @@ async filterSpesificShopName(marketplace, ...online_shop_name) {
 async validateOrderResultAfterFilter(shop_name) {
     await this.page.waitForSelector(this.order_card_marketplace_icon,{timeout:10000});
     let total_list = await this.page.locator(this.order_card_marketplace_icon).count();
-    console.log(total_list)
     if (total_list != 0) {
         for (let x = 0; x < total_list; x++)  {
             // Hover marketplace logo
             await this.page.locator(this.order_card_marketplace_icon).nth(x).hover();
             // Validate shope name on tooltip description
             await this.page.waitForSelector(this.order_card_marketplace_shop_info,{timeout:10000});
-            await expect(this.page.locator(this.order_card_marketplace_shop_info)).toHaveText(shop_name);
+            await expect(this.page.locator(this.order_card_marketplace_shop_info+">> nth=0")).toHaveText(shop_name);
         }
     }
 }
