@@ -328,8 +328,6 @@ async validateDisclaimerPopup(visibility='visible') {
     const content = 'Fitur catatan keuangan ini hanya menonjolkan beberapa aspek/perhitungan tertentu dari standar akuntansi sebagaimana diatur dalam Pernyataan Standar Akuntansi Keuangan (PSAK) / International Financial Reporting Standards (IFRS), dan mungkin tidak lengkap, benar, dan/atau komprehensif. Pengguna disarankan dengan tegas untuk tidak mengandalkan/mengacu kepada ringkasan/catatan keuangan ini, dan sangat disarankan untuk menghubungi penasihat profesional untuk mendapatkan layanan yang memadai dalam menghasilkan bentuk laporan keuangan yang dibakukan berdasarkan peraturan yang berlaku. Pengguna dengan ini menyatakan bahwa Pengguna akan menanggung sendiri serta membebaskan (Kami atau PT Melaka Commerce Technologies) dari segala risiko yang mungkin timbul dari penggunaan fitur catatan keuangan dan/atau catatan keuangan yang dihasilkan.';
     const hint ='*Disclaimer hanya muncul sekali';
 
-    await this.page.waitForTimeout(1000);
-
     if (visibility === 'visible') {
         // Validate disclaimer popup
         await this.page.waitForSelector(this.journal_popup_disclaimer_title);

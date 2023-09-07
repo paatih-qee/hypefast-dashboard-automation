@@ -33,7 +33,6 @@ test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regre
     await homePage.seeUnverifiedPopupNotification();
     await homePage.backToBerandaFromUnverifiedPopupNotification();
     await homePage.goToAccountingJournalMenu();
-    await journalPage.accJournalCheckFinancingBannerAndClose();
     await homePage.seeUnverifiedPopupNotification();
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
@@ -52,11 +51,8 @@ test('Validate marketplace connection popup ( tags: @check @melaka-journal @mela
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddMarketplaceConnectionButton();
     await homePage.goToAccountingJournalMenu();
-    await journalPage.confirmDisclaimerIfExist(); // Handle issue [Defect SAAS-5962]
-    await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddNotesButton();
-    // await journalPage.validateDefaultFormManualEntry(); not ready
 });
 
 test('Validate empty data popup ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial)', async ({page})=>
@@ -254,7 +250,6 @@ test('Validate form submission accounting journal ( tags: @melaka-journal @melak
     // validate cancel without mandatory field add new entry
     await journalPage.clickCancelEntryButton();
     // click add new notes
-    await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.validateAccountingJournalPage();
     await journalPage.clickAddNewNotesButton();
     // validate new entry default
@@ -291,7 +286,6 @@ test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToAccountingJournalMenu();
-    await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.confirmDisclaimerIfExist();
     await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.validatePeriodValue();
@@ -304,9 +298,6 @@ test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal
     await journalPage.validateAddEntrySuccess();
     await journalPage.validatePreviousCategoryStillExist(entry_data.category);
     await journalPage.backToCatatanKeuanganViaBreadcrum();
-    await journalPage.accJournalCheckFinancingBannerAndClose();
-    await journalPage.confirmDisclaimerIfExist(); // Handle issue [Defect SAAS-5962]
-    await journalPage.accJournalCheckFinancingBannerAndClose();
     // validate details entry
     await journalPage.validateManualEntryDetails(entry_data);
     // edit manual entry
@@ -314,7 +305,6 @@ test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal
     await journalPage.validateExisitingFormManualEntry(entry_data);
     await journalPage.EditFormManualEntry(edited_entry_data);
     // validate details entry
-    await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.validateManualEntryDetails(edited_entry_data);
     // validate delete
     await journalPage.clickDeleteManualEntryDetails();
@@ -880,8 +870,6 @@ test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-smoke-tes
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddMarketplaceConnectionButton();
     await homePage.goToAccountingJournalMenu();
-    await journalPage.confirmDisclaimerIfExist(); //Handle issue [Defect SAAS-5962]
-    await journalPage.accJournalCheckFinancingBannerAndClose();
     // not see disclaimer popup
     await journalPage.validateConnectionPopup();
 });
