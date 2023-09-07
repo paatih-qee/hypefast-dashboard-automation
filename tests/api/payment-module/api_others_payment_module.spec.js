@@ -25,16 +25,16 @@ test('API - Internal - Check Payment Invoice Status with Invalid ID ( @api-payme
     await api.checkInvoiceStatusXenditwithInvalidID(basic_auth, payment_requests_id)
 });
 
-test('API - Internal - Get account balance overview without bank account ( @api-payment-account-overview )', async ({request})=>
+test('API - Get account balance overview without bank account ( @api-payment-account-overview )', async ({request})=>
 {
-    const email = process.env[process.env.ENV+'_PAYOR_CATALOG_USERNAME'];
-    const password = process.env[process.env.ENV+'_PAYOR_CATALOG_PASSWORD'];
+    const email = process.env[process.env.ENV+'_NO_BANK_USERNAME'];
+    const password = process.env[process.env.ENV+'_NO_BANK_PASSWORD'];
     const account_info = {active_balance:0, on_hold_balance:0, pending_withdrawal:false, bank_account:null}
     const cookies = await login.loginViaAPI(email,password);
     await api.getBalanceAndAccountInfo(cookies, account_info);
 });
 
-test('[Not ready] API - Internal - Get account balance overview with bank account ( @api-payment-account-overview )', async ({request})=>
+test('[Not ready] API - Get account balance overview with bank account ( @api-payment-account-overview )', async ({request})=>
 {
     const email = process.env[process.env.ENV+'_PAYOR_CATALOG_USERNAME'];
     const password = process.env[process.env.ENV+'_PAYOR_CATALOG_PASSWORD'];
