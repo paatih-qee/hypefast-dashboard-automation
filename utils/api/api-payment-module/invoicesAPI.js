@@ -130,20 +130,38 @@ class InvoicesAPI {
         }
     }
 
-    async releaseInvoicePayment(cookies, invoices_id){
-        let response = await this.apiContext.post(process.env.PAYMENT_API_BASE_URL + `/invoices/${invoices_id}/release`, {
+    async releaseInvoicePayment(basic_auth, invoices_id){
+        let response = await this.apiContext.post(process.env.PAYMENT_API_BASE_URL + `/internal/invoices/${invoices_id}/release`, {
             headers: {
                 'Content-type': 'application/json',
-                'Cookie':cookies
+                'Authorization': basic_auth
             }
         });
 
-        expect(response.status()).toEqual(201);
         const apiResponse = await response.json();
 
-        console.log('URL: '+ process.env.PAYMENT_API_BASE_URL + `/invoices/${invoices_id}/release`);
+        console.log('URL: '+ process.env.PAYMENT_API_BASE_URL + `/internal/invoices/${invoices_id}/release`);
         console.log('response: '+ JSON.stringify(apiResponse));
-        return apiResponse;
+        expect(response.status()).toEqual(200);
+        expect(apiResponse.message).toEqual('success release payment');
+    }
+
+    async releaseInvalidInvoicePayment(basic_auth){
+        const invoices_id = '1000000002'
+        let response = await this.apiContext.post(process.env.PAYMENT_API_BASE_URL + `/internal/invoices/${invoices_id}/release`, {
+            headers: {
+                'Content-type': 'application/json',
+                'Authorization': basic_auth
+            }
+        });
+
+        const apiResponse = await response.json();
+
+        console.log('URL: '+ process.env.PAYMENT_API_BASE_URL + `/internal/invoices/${invoices_id}/release`);
+        console.log('response: '+ JSON.stringify(apiResponse));
+        expect(response.status()).toEqual(422);
+        expect(apiResponse.message).toEqual('invalid invoice status for release payment');
+        expect(apiResponse.error_code).toEqual(1018);
     }
 
 }
