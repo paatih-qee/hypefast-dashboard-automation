@@ -50,6 +50,6 @@ test('Validate master product id from all channels on active connection' +
     await masterProducts.assertMasterProductIdPayload(response);
 
     // productId of Auto Case Smartphone Grouped Best Condition in tiktok
-    response = await masterProducts.getMasterProductIdOfAllChannels(cookies, 196426);
+    response = await masterProducts.getMasterProductIdOfAllChannels(cookies, 252939);
     await masterProducts.assertMasterProductIdPayload(response);
 });
