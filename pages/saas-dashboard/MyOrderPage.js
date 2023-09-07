@@ -52,6 +52,7 @@ constructor(page) {
     this.my_order_popup_filter_delivery_provider_jnt = 'text="J&T"';
     this.my_order_popup_filter_delivery_provider_grab_express = 'text="Grab Express"';
     this.my_order_popup_filter_delivery_provider_gosend = 'text="GoSend"';
+    this.my_order_popup_filter_delivery_provider_tiki = 'text="TIKI"';
     this.my_order_popup_filter_print_status_field = '[data-testid="my-order__field__popup-filter-print-status"]';
     this.my_order_popup_filter_print_status_printed = '[data-testid="my-order__text__popup-filter-print-status-printed"]';
     this.my_order_popup_filter_print_status_not_printed = '[data-testid="my-order__text__popup-filter-print-status-not-printed"]';
@@ -1679,6 +1680,9 @@ async chooseDeliveryCourierFilter(...delivery_courier) {
                 break;
             case ('GoSend'):
                 await this.page.click(this.my_order_popup_filter_delivery_provider_gosend);
+                break;
+            case ('TIKI'):
+                await this.page.click(this.my_order_popup_filter_delivery_provider_tiki);
                 break;
             default:
                 throw Error('Please input : Delivery Provider');

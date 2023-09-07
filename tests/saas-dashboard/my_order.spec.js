@@ -1809,7 +1809,7 @@ test('Validate export order popup with implemented ( tags: @melaka-my-order @mel
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const status_filter = ['Status','Menunggu Pembayaran']
-    const delivery_provider_filter = ['Jasa Pengiriman','SiCepat REG']
+    const delivery_provider_filter = ['Jasa Pengiriman','TIKI']
     const buyer_notes_filter = ['Catatan Pembeli','Ya']
     const online_shop_filter = ['Toko Online','Tokopedia','SellerAPI-SaaS Staging']
     const print_status_filter = ['Status Cetak', 'Belum Dicetak']
