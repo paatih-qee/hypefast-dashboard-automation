@@ -1666,7 +1666,7 @@ async chooseDeliveryCourierFilter(...delivery_courier) {
     for (let i = 0; i < delivery_courier.length; i++) {
         switch (delivery_courier[i]) {
             case ('SiCepat REG'):
-                await this.page.click(this.my_order_popup_filter_delivery_provider_sicepat+">> nth=1");
+                await this.page.click(this.my_order_popup_filter_delivery_provider_sicepat+">> nth=0");
                 break;
             case ('JNE'):
                 await this.page.click(this.my_order_popup_filter_delivery_provider_jne);

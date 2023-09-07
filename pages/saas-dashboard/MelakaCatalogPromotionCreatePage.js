@@ -267,6 +267,7 @@ async searchProductZeroStockFromChooseMasterSKUPopup(product) {
     await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih Master SKU');
     // search spesific product
     await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, product.product_name)
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_need_restock_label_text).nth(0)).toHaveText('Perlu Restock');
     await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_product_checkbox);
 }

@@ -1623,7 +1623,7 @@ test('Validate default sort pop up ( tags: @melaka-my-order @melaka-regression-s
     await myOrderPage.validateDefaultSortPopup();
 });
 
-test('Validate sort order based on spesific sort option ( tags: @melaka-my-order @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
+test('[Defect SAAS-9348] - Validate sort order based on spesific sort option ( tags: @melaka-my-order @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1679,7 +1679,7 @@ test('Validate cancel sort ( tags: @melaka-my-order @melaka-regression-serial @s
     await myOrderPage.validateActiveSortAfterCancel();
 });
 
-test('Validate sort order will be reset when move to other tab ( tags: @melaka-my-order @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
+test('[Defect SAAS-9348] - Validate sort order will be reset when move to other tab ( tags: @melaka-my-order @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -1702,7 +1702,7 @@ test('Validate sort order will be reset when move to other tab ( tags: @melaka-m
     await myOrderPage.validateSortOptionSelected('Rekomendasi');
 });
 
-test('Validate reset sort order to default ( tags: @melaka-my-order @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
+test('[Defect SAAS-9348] - Validate reset sort order to default ( tags: @melaka-my-order @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 

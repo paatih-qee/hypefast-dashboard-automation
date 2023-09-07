@@ -154,7 +154,7 @@ test('Checkout catalog product with variant without discount ( tags: @melaka-reg
 
 test('Check catalog checkout buyer recepient data validation ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
-    const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
+    const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://discover.staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
     const product = {product_name:'Kompor Listrik', product_variant:'Kompor Listrik', product_sku:'KOM-Z-86749', product_price:'Rp 100.000', quantity:'1'};
     const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
@@ -186,7 +186,7 @@ test('Check catalog checkout buyer recepient data validation ( tags: @melaka-reg
 
 test('Validate tnc on checkout buyer page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
-    const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
+    const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://discover.staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
     const product = {product_name:'Kompor Listrik', product_variant:'Kompor Listrik', product_sku:'KOM-Z-86749', product_price:'Rp 100.000', quantity:'1'};
 
@@ -207,7 +207,7 @@ test('Validate tnc on checkout buyer page ( tags: @melaka-regression-mcp-serial 
 
 test('Validate whatsapp link on catalog checkout payment buyer page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
-    const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
+    const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://discover.staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
     const product = {product_name:'Kompor Listrik', product_variant:'Kompor Listrik', product_sku:'KOM-Z-86749', product_price:'Rp 100.000', quantity:'1'};
     const recepient_data = {name: await randomizer.RandomName(), phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya!'}
@@ -271,7 +271,7 @@ test('Validate filter catalog promotion when user open oms from see order button
 test('Validate order list and order detail ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
+    const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
     const product_1 = {product_name:'Jam Tangan Wanita', product_variant:'Merah', product_sku:'JAM-M-94407', product_price:'Rp 100.000', quantity:'2'};
     const product_2 = {product_name:'Jam Tangan Wanita', product_variant:'Ungu', product_sku:'JAM-U-21114', product_price:'Rp 100.000', quantity:'1'};
@@ -324,7 +324,7 @@ test('Validate order list and order detail ( tags: @melaka-regression-mcp-serial
 test('Validate order status will change from unpaid to cancelled ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
+    const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
     const product_1 = {product_name:'Jam Tangan Wanita', product_variant:'Merah', product_sku:'JAM-M-94407', product_price:'Rp 100.000', quantity:'2'};
     const product_2 = {product_name:'Jam Tangan Wanita', product_variant:'Ungu', product_sku:'JAM-U-21114', product_price:'Rp 100.000', quantity:'1'};
@@ -425,7 +425,7 @@ test('Validate whatsapp button and order detail when shipping fee alrady inputte
 test('Validate user can input and edit shipping feee and validate on order detail ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
+    const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
     const product_1 = {product_name:'Jam Tangan Wanita', product_variant:'Merah', product_sku:'JAM-M-94407', product_price:'Rp 100.000', quantity:'2'};
     const product_2 = {product_name:'Jam Tangan Wanita', product_variant:'Ungu', product_sku:'JAM-U-21114', product_price:'Rp 100.000', quantity:'1'};
@@ -483,7 +483,7 @@ test('Validate user can input and edit shipping feee and validate on order detai
 test('Validate user can change order from unpaid to completed ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
+    const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
     const product_1 = {product_name:'Jam Tangan Wanita', product_variant:'Merah', product_sku:'JAM-M-94407', product_price:'Rp 100.000', quantity:'2'};
     const product_2 = {product_name:'Jam Tangan Wanita', product_variant:'Ungu', product_sku:'JAM-U-21114', product_price:'Rp 100.000', quantity:'1'};
@@ -539,7 +539,7 @@ test('Validate user can change order from unpaid to completed ( tags: @melaka-re
 test('Checkout catalog with discount by percentage and total discount more than maximum discount amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {   
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: 'Multi discount by percentage', total_sku:'2' ,url:'https://staging.melaka.io/catalog/800-multi-discount-by-percentage',total_payment:'', total_discount:'', order_id: ''};
+    const catalog_data = {catalog_name: 'Multi discount by percentage', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/800-multi-discount-by-percentage',total_payment:'', total_discount:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
     const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'2'};
     const discount_method = 'Percentage'
@@ -594,7 +594,7 @@ test('Checkout catalog with discount by percentage and total discount more than 
 test('Checkout catalog with discount by percentage and total discount less than maximum discount amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {   
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: 'Discount 2% min purchase 2 & max Rp 1000', total_sku:'2' ,url:'https://staging.melaka.io/catalog/796-discount-2-min-purchase-2-max-rp-1000',total_payment:'', total_discount:'', order_id: ''};
+    const catalog_data = {catalog_name: 'Discount 2% min purchase 2 & max Rp 1000', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/796-discount-2-min-purchase-2-max-rp-1000',total_payment:'', total_discount:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
     const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'2'};
     const discount_method = 'Percentage'
@@ -649,7 +649,7 @@ test('Checkout catalog with discount by percentage and total discount less than 
 test('Checkout catalog that has discount by percentage and not eligible to get discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {   
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: 'Discount 2% min purchase 2 & max Rp 1000', total_sku:'2' ,url:'https://staging.melaka.io/catalog/796-discount-2-min-purchase-2-max-rp-1000',total_payment:'', total_discount:'', order_id: ''};
+    const catalog_data = {catalog_name: 'Discount 2% min purchase 2 & max Rp 1000', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/796-discount-2-min-purchase-2-max-rp-1000',total_payment:'', total_discount:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
     const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'1'};
     const discount_method = 'Percentage'
@@ -704,7 +704,7 @@ test('Checkout catalog that has discount by percentage and not eligible to get d
 test('Checkout catalog with discount by fixed amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {   
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: 'Fix Am Disc Rp 2000 min purchase 2', total_sku:'2' ,url:'https://staging.melaka.io/catalog/798-fix-am-disc-rp-2000-min-purchase-2',total_payment:'', order_id: ''};
+    const catalog_data = {catalog_name: 'Fix Am Disc Rp 2000 min purchase 2', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/798-fix-am-disc-rp-2000-min-purchase-2',total_payment:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
     const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'2'};
     const discount_method = 'Fixed Amount'
@@ -759,7 +759,7 @@ test('Checkout catalog with discount by fixed amount ( tags: @melaka-regression-
 test('Checkout catalog that has discount by fixed amount and not eligible to get discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {   
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: 'Fix Am Disc Rp 2000 min purchase 2', total_sku:'2' ,url:'https://staging.melaka.io/catalog/798-fix-am-disc-rp-2000-min-purchase-2',total_payment:'', order_id: ''};
+    const catalog_data = {catalog_name: 'Fix Am Disc Rp 2000 min purchase 2', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/798-fix-am-disc-rp-2000-min-purchase-2',total_payment:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
     const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'1'};
     const discount_method = 'Fixed Amount'
@@ -814,7 +814,7 @@ test('Checkout catalog that has discount by fixed amount and not eligible to get
 test('Checkout catalog with discount by percentage 100 % ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {   
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: 'Discount by percentage 100%', total_sku:'2' ,url:'https://staging.melaka.io/catalog/804-discount-by-percentage-100',total_payment:'', total_discount:'', order_id: ''};
+    const catalog_data = {catalog_name: 'Discount by percentage 100%', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/804-discount-by-percentage-100',total_payment:'', total_discount:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
     const product = {product_name:'Tas Pria', product_variant:'Tas Pria', product_sku:'TAS-Z-60393', product_price:'Rp 10.000', quantity:'1'};
     const discount_method = 'Percentage'
