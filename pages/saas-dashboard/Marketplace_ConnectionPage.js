@@ -188,7 +188,13 @@ async verifyMarketplaceConnectionPage(){
     await this.page.waitForSelector(this.marketplace_connection_title);
     await expect(this.page.locator(this.marketplace_connection_title)).toHaveText('Koneksi Toko Online');
     await expect(this.page.locator(this.marketplace_connection_subtitle)).toHaveText('Toko online yang telah terkoneksi akan tampil disini.');
-    await expect(this.page.locator(this.add_new_marketplace_button)).toBeVisible();
+    try {
+        await expect(this.page.locator(this.add_new_marketplace_button)).toBeVisible();
+        console.log("read button on web format");
+    } catch (err) {
+        await expect(this.page.locator(this.marketplace_connection_list_add_new_marketplace_button)).toBeVisible();
+        console.log("read button on phone format");
+    }
     await expect(this.page).toHaveURL(/.*\/marketplace-connections/);
 }
 
