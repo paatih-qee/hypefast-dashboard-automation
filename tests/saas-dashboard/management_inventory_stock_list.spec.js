@@ -73,16 +73,23 @@ test('Validate show nama produk, variasi, penjualan sebulan terakhir, stok maste
     const product_name = {name:'One Auto Grouped Single Smartphone Case', sku:'ONE-AUTO-GROUP-SINGLE-CASE'};
     const variation = {name:'One Auto Grouped Single Smartphone Case', sku: 'ONE-AUTO-GROUP-SINGLE-CASE'};
     const last_month_sold = {last_month:'0', last_sold:'-'};
-    const master_stock = {stock:''};
+    const master_stock = {stock:'100'};
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    apiContext = await request.newContext();
+    login = new SaasAPIBase(apiContext);
+    cookies = await login.loginViaAPI(email, password);
+
+    stockMetrics = new StockMetricsAPI(apiContext);
+    response = await stockMetrics.getStockMetricsData(cookies);
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToStockSubmenu();
-    await inventoryStockPage.validateHeaderStockList();
-    await inventoryStockPage.searchExactProductName();
+    await inventoryStockPage.validateHeaderStockList(response);
+    await inventoryStockPage.searchExactProductName(product_name);
     await inventoryStockPage.validateProductName(product_name);
     await inventoryStockPage.validateVariation(variation);
     await inventoryStockPage.validateLastMonthSold(last_month_sold);
@@ -93,10 +100,10 @@ test('Validate show nama produk, variasi, penjualan sebulan terakhir, stok maste
 test('Validate Total stok keseluruhan is total quantity in Nama Produk ( tags: @melaka-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
-        - testcase/melaka/stock-management-list/Validate Total produk is sum of all product quantity in Nama Produk.txt
-        - testcase/melaka/stock-management-list/Validate Total stok keseluruhan is total quantity in Stok Master column.txt
-        - testcase/melaka/stock-management-list/Validate Produk habis is total quantity of all product in Variasi column that have 0 Stok Master.txt
-        - testcase/melaka/stock-management-list/Validate Produk mau habis is total quantity of all product in Variasi column that have 1 Stok Master.txt
+        - testcase/melaka/stock-management-list/Validate Total produk is sum of all product variant and non variant from shops.txt
+        - testcase/melaka/stock-management-list/Validate Total stok keseluruhan is total quantity from product and variant multiply with stocks.txt
+        - testcase/melaka/stock-management-list/Validate Produk habis is total quantity of all product in Variasi column that have 0 Stok on product or variant.txt
+        - testcase/melaka/stock-management-list/Validate Produk habis is total quantity of all product in Variasi column that have 0 Stok on product or variant.txt
     */
 
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
