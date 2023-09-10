@@ -201,14 +201,25 @@ async validateStockMovementPopup(){
 }
 
 async accessNewStockMovementStockIn(){
-    await this.page.click(this.new_stock_movement);
-    await this.validateStockMovementPopup();
-    await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toBeEnabled();
-    await this.page.click(this.stock_movement_popup_stock_in_content);
-    await this.validateStockMovementPopup(); // Defect SAAS-3525
-    await this.page.click(this.stock_movement_popup_continue);
-    await this.page.waitForTimeout(1000);
-    await expect(this.page.locator(this.usability_breadcrumb_stok_masuk)).toBeVisible({timeout:5000});
+    var flag = process.env['NEW_ACCESS_STOCK_MOVEMENT'];
+
+    if (flag === 'TRUE'){
+        await this.accessStockMovement();
+        await this.access.stockMovementClickStockIn();
+        await this.page.waitForTimeout(1000);
+        // await expect(this.page.locator(this.breadcrumb_pergerakan_stok_link)).toBeVisible({timeout:5000}); Defect SAAS-3992
+        await expect(this.page.locator(this.usability_breadcrumb_stok_masuk)).toBeVisible({timeout:5000});
+    } else {
+        await this.page.click(this.stock_movement_button);
+        await this.validateStockMovementPopup();
+        await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toBeEnabled();
+        await this.page.click(this.stock_movement_popup_stock_in_content);
+        await this.validateStockMovementPopup(); // Defect SAAS-3525
+        await this.page.click(this.stock_movement_popup_continue);
+        await this.page.waitForTimeout(1000);
+        // await expect(this.page.locator(this.breadcrumb_pergerakan_stok_link)).toBeVisible({timeout:5000}); Defect SAAS-3992
+        await expect(this.page.locator(this.breadcrumb_stok_masuk_link)).toBeVisible({timeout:5000});
+    }
 }
 
 async accessNewStockMovementStockOut(){
