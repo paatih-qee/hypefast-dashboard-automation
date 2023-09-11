@@ -1463,6 +1463,7 @@ async validateIniatalTotalUnreadBellNotif(unread){
 async validateTotalUnreadBellAfterNewNotif(unread){
     await expect(this.page.locator(this.bell_notification_icon)).toBeVisible();
     await expect(this.page.locator(this.bell_unread_counter)).toBeVisible();
+    await this.page.waitForTimeout(5000);
     // get total unread after new notif
     const curr_unread = parseInt(await unread.initial_value) + 1;
     await this.page.reload();
