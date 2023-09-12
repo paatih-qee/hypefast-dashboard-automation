@@ -501,7 +501,7 @@ test('Validate all discount field validation ( tags: @melaka-regression-mcp-seri
     await homePage.goToMelakaCatalogPromotionMenu();
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.clickAddCatalogButton();
-    // Validate all discount field validation  
+    // Validate all discount field validation
     await melakaCatalogPromotionCreatePage.validateAllDiscountFieldValidation(discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3);
 });
 
@@ -1022,4 +1022,50 @@ test('Validate user can not open catalog buyer when catalog is inactive and dele
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
     // Assert catalog page is 404 when the catalog status is inactive
     await melakaCatalogPromotionBuyerPage.validateCatalogPageNotFound();
+});
+
+// New Test Cases
+
+test('Validate user submit general settings with valid format (  tags: )', async ({page})=>
+{
+});
+
+test('Validate user submit general settings with invalid zipcode (  tags:  )', async ({page})=>
+{
+});
+
+test('Validate user add bank account catalog ( tags: )', async ({page})=>
+{
+});
+
+test('Validate user edit bank account catalog( tags: )', async ({page})=>
+{
+});
+
+test('Validate general settings prefilled (store name, phone number, bank account) field ( tags: )', async ({page})=>
+{
+});
+
+test('Validate general settings logos with invalid file size( tags: )', async ({page})=>
+{
+});
+
+test('Validate general settings logos with invalid file format( tags: )', async ({page})=>
+{
+});
+
+test('Validate filter catalog based on active inactive and all catalog( tags: )', async ({page})=>
+{
+});
+
+test('Validate filter catalog based on all catalog when no result( tags: )', async ({page})=>
+{
+});
+
+test('Validate filter catalog based on active catalog when no result ( tags: )', async ({page})=>
+{
+});
+
+test('Validate filter catalog based on inactive catalog when no result ( tags: )', async ({page})=>
+{
 });

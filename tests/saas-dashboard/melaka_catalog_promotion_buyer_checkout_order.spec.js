@@ -202,7 +202,7 @@ test('Validate tnc on checkout buyer page ( tags: @melaka-regression-mcp-serial 
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
     // Validate tnc on checkout buyer page
     await melakaCatalogPromotionBuyerCheckoutPage.validateTncHyperlink();
-    
+
 });
 
 test('Validate whatsapp link on catalog checkout payment buyer page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
@@ -283,7 +283,7 @@ test('Validate order list and order detail ( tags: @melaka-regression-mcp-serial
     const status_order_unpaid = 'Menunggu Pembayaran'
     const shipping_fee = '15000'
     const shipping_data = {delivery_courier:'Anteraja Reguler', awb_number: await randomizer.RandomName()};
-    
+
     test.slow();
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
@@ -438,7 +438,7 @@ test('Validate user can input and edit shipping feee and validate on order detai
     const shipping_fee = '15000'
     const new_shipping_fee = '10000'
     const shipping_data = {delivery_courier:'Anteraja Reguler', awb_number: await randomizer.RandomName()};
-    
+
     test.slow();
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
@@ -496,7 +496,7 @@ test('Validate user can change order from unpaid to completed ( tags: @melaka-re
     const status_order_complete = 'Order Selesai'
     const shipping_fee = '15000'
     const shipping_data = {delivery_courier:'Anteraja Reguler', awb_number: await randomizer.RandomName()};
-    
+
     test.slow();
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
@@ -537,7 +537,7 @@ test('Validate user can change order from unpaid to completed ( tags: @melaka-re
 });
 
 test('Checkout catalog with discount by percentage and total discount more than maximum discount amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
-{   
+{
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Multi discount by percentage', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/800-multi-discount-by-percentage',total_payment:'', total_discount:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
@@ -592,7 +592,7 @@ test('Checkout catalog with discount by percentage and total discount more than 
 });
 
 test('Checkout catalog with discount by percentage and total discount less than maximum discount amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
-{   
+{
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Discount 2% min purchase 2 & max Rp 1000', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/796-discount-2-min-purchase-2-max-rp-1000',total_payment:'', total_discount:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
@@ -647,7 +647,7 @@ test('Checkout catalog with discount by percentage and total discount less than 
 });
 
 test('Checkout catalog that has discount by percentage and not eligible to get discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
-{   
+{
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Discount 2% min purchase 2 & max Rp 1000', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/796-discount-2-min-purchase-2-max-rp-1000',total_payment:'', total_discount:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
@@ -702,7 +702,7 @@ test('Checkout catalog that has discount by percentage and not eligible to get d
 });
 
 test('Checkout catalog with discount by fixed amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
-{   
+{
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Fix Am Disc Rp 2000 min purchase 2', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/798-fix-am-disc-rp-2000-min-purchase-2',total_payment:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
@@ -757,7 +757,7 @@ test('Checkout catalog with discount by fixed amount ( tags: @melaka-regression-
 });
 
 test('Checkout catalog that has discount by fixed amount and not eligible to get discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
-{   
+{
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Fix Am Disc Rp 2000 min purchase 2', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/798-fix-am-disc-rp-2000-min-purchase-2',total_payment:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
@@ -812,7 +812,7 @@ test('Checkout catalog that has discount by fixed amount and not eligible to get
 });
 
 test('Checkout catalog with discount by percentage 100 % ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
-{   
+{
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Discount by percentage 100%', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/804-discount-by-percentage-100',total_payment:'', total_discount:'', order_id: ''};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
@@ -864,4 +864,34 @@ test('Checkout catalog with discount by percentage 100 % ( tags: @melaka-regress
     await myOrderPage.clickSeeOrderDetailButton();
     // Validate order detail
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
+});
+
+// New Test Case
+
+test('Validate buyer input recipients name ( tags: )', async ({page})=>
+{
+});
+
+test('Validate buyer input recipients phone number ( tags: )', async ({page})=>
+{
+})
+
+test('Validate buyer input recipients email ( tags: )', async ({page})=>
+{
+})
+
+test('Validate buyer input recipients address ( tags: )', async ({page})=>
+{
+})
+
+test('Validate buyer input valid delivery info ( tags: )', async ({page})=>
+{
+});
+
+test('Validate buyer select shipping method ( tags: )', async ({page})=>
+{
+});
+
+test('Validate buyer checkout new catalog with valid data until paid ( tags: )', async ({page})=>
+{
 });

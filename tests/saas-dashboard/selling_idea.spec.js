@@ -17,7 +17,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel @melaka-parallel-production )', async ({page})=>
+test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-smoke-test-selling-ideas-parallel )', async ({page})=>
 {
     const inquiry_240 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan biru. Jika pembelian diatas 12 pcs mendapat harga grosir';
     const inquiry_241 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan hijau. Jika pembelian diatas 12 pcs mendapat harga grosir';
@@ -54,7 +54,7 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     // await sellingIdeaPage.openPolicyLink(newTab);
 });
 
-test('[Defect SAAS-7990] Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-regression-selling-ideas-parallel )', async ({page})=>
+test('[Defect SAAS-7990] Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-regression-selling-ideas-parallel @melaka-parallel-production )', async ({page})=>
 {
     const inquiry_240 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan biru. Jika pembelian diatas 12 pcs mendapat harga grosir';
     const inquiry_241 = 'Baju polo polos berbahan katun yang berkualitas premium, model slim fit, harga bersaing cocok untuk dijual kembali, dan memiliki variasi warna seperti hitam, putih, abu-abu, merah dan hijau. Jika pembelian diatas 12 pcs mendapat harga grosir';
