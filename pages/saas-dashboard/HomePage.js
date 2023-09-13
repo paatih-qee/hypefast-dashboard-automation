@@ -1054,8 +1054,6 @@ async goToProductListSubmenu() {
 }
 
 async goToStockSubmenu(){
-    // Check mobile view
-    await this.checkMobileView();
     // Open parent Management Inventory
     await this.page.locator(this.manajemen_inventory_stock_submenu).click();
 }

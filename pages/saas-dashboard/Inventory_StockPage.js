@@ -22,7 +22,7 @@ constructor(page) {
     // Lihat Pergerakan Stok
     this.stock_lihat_pergerakan_stok_title = '[data-testid="stock-see-stock-movement__text__title"]';
     this.stock_lihat_pergerakan_stok_icon = '[data-testid="stock-see-stock-movement__image__icon"]';
-    this.stock_pemetaan_stok_button = '[data-testid="stock-stock-mapping__text__button"]';
+    this.stock_pemetaan_stok_button = '(//*[@data-testid="stock-stock-mapping__text__button"])[2]';
     this.stock_tambah_stok_baru_button = '[data-testid="stock-add-new-stock__text__button"]';
     this.stock_kurangi_stok_button = '[data-testid="stock-reduce-stock__text__button"]';
     // Stock Management List is Empty
@@ -33,26 +33,25 @@ constructor(page) {
     // Loading State
     this.stock_sedang_memuat_data_title = '[data-testid="stock-loading-data__text__title"]';
     // Filter
-    this.stock_filter_button = '[data-testid="product-list__button__filter-button"]';
+    this.stock_filter_button = '[data-testid="stock__button__filter-button"]';
     this.stock_filter_text = '[data-testid="product-list__text__filter-text"]';
     this.stock_sinkronisasi_button = '[data-testid="stock__button__sync-button"]';
-    this.stock_sinkronisasi_title = '[data-testid="stock__text__sync-text"]';
     this.stock_produk_ditemukan_title = '[data-testid="stock__text__found-text"]';
     this.stock_produk_ditemukan_value = '[data-testid="stock__text__found-value"]';
     this.stock_cari_produk_icon = '[data-testid="stock__icon__keyword-search"]';
-    this.stock_cari_produk_title = '[data-testid="product-list__field__keyword-search"]';
+    this.stock_cari_produk_title = '[data-testid="stock__field__keyword-search"]';
     this.stock_cari_reset_icon = '[data-testid="stock__icon__reset-search"]';
     // Filter Pop Up
-    this.stock_filter_popup_title = '[data-testid="product-list__text__popup-filter-title"]';
-    this.stock_filter_popup_close = '[data-testid="product-list__close"]';
-    this.stock_filter_popup_dropdown = '[data-testid="product-list__field__popup-filter-online-shop"]';
-    this.stock_filter_popup_dropdown_shopee = '[data-testid="product-list__text__popup-filter-online-shop-shopee"]';
-    this.stock_filter_popup_dropdown_tokopedia = '[data-testid="product-list__text__popup-filter-online-shop-tokopedia"]';
-    this.stock_filter_popup_dropdown_tiktok = '[data-testid="product-list__text__popup-filter-online-shop-tiktok"]';
+    this.stock_filter_popup_title = '[data-testid="stock__text__popup-filter-title"]';
+    this.stock_filter_popup_close = '[data-testid="stock__close"]';
+    this.stock_filter_popup_dropdown = '[data-testid="stock__field__popup-filter-online-shop"]';
+    this.stock_filter_popup_dropdown_shopee = '[data-testid="stock__text__popup-filter-online-shop-shopee"]';
+    this.stock_filter_popup_dropdown_tokopedia = '[data-testid="stock__text__popup-filter-online-shop-tokopedia"]';
+    this.stock_filter_popup_dropdown_tiktok = '[data-testid="stock__text__popup-filter-online-shop-tiktok"]';
     this.stock_filter_shop = '//input[@type]/following-sibling::*/*';
-    this.stock_filter_popup_reset = '[data-testid="product-list__button__popup-filter-reset"]';
-    this.stock_filter_popup_cancel = '[data-testid="product-list__button__popup-filter-cancel"]';
-    this.stock_filter_popup_apply = '[data-testid="product-list__button__popup-filter-apply"]';
+    this.stock_filter_popup_reset = '[data-testid="stock__button__popup-filter-reset"]';
+    this.stock_filter_popup_cancel = '[data-testid="stock__button__popup-filter-cancel"]';
+    this.stock_filter_popup_apply = '[data-testid="stock__button__popup-filter-apply"]';
     // Nama Produk column
     this.stock_nama_produk_title = '[data-testid="stock-product-name__text__title"]';
     this.stock_nama_produk_sort_icon = '[data-testid="stock-product-name-sort__image__icon"]';
@@ -74,6 +73,7 @@ constructor(page) {
     this.stock_terakhir_terjual_value = '[data-testid="stock-last-selling__text__value"]';
     // Stok Master
     this.stock_stok_master_title = '[data-testid="stock-master-stock__text__title"]';
+    this.stock_stok_master_sort_icon = '[data-testid="stock-master-stock-sort__image__icon"]';
     this.stock_stok_master_value = '[data-testid="stock--master-stock__text__value"]';
     // Stok Marketplace
     this.stock_stok_marketplace_title = '[data-testid="stock-marketplace-stock__text__title"]';
@@ -82,18 +82,21 @@ constructor(page) {
     this.stock_shop_stock_title = '[data-testid="stock-marketplace-stock__text__title"]';
     this.stock_lihat_lainnya_title = '[data-testid="stock-see-other__text__title"]';
     this.stock_lihat_lainnya_icon = '[data-testid="stock-see-other__image__icon"]';
-    this.stock_shop_offline_icon = '[data-testid="stock-marketplace-offline__icon"]';
-    this.stock_shop_offline_title = '[data-testid="stock-marketplace-offline__title"]';
-    this.stock_shop_offline_stock = '[data-testid="stock-marketplace-offline__stock"]';
-    this.stock_shop_tokopedia_icon = '[data-testid="stock-marketplace-tokopedia__icon"]';
-    this.stock_shop_tokopedia_title = '[data-testid="stock-marketplace-tokopedia__title"]';
-    this.stock_shop_tokopedia_stock = '[data-testid="stock-marketplace-tokopedia__stock"]';
-    this.stock_shop_shopee_icon = '[data-testid="stock-marketplace-shopee__icon"]';
-    this.stock_shop_shopee_title = '[data-testid="stock-marketplace-shopee__title"]';
-    this.stock_shop_shopee_stock = '[data-testid="stock-marketplace-shopee__stock"]';
-    this.stock_shop_tiktok_icon = '[data-testid="stock-marketplace-tiktok__icon"]';
-    this.stock_shop_tiktok_title = '[data-testid="stock-marketplace-tiktok__title"]';
-    this.stock_shop_tiktok_stock = '[data-testid="stock-marketplace-tiktok__stock"]';
+    this.stock_shop_offline_icon = '[data-testid="stock-marketplace-offline__icon"]:visible';
+    this.stock_shop_offline_title = '[data-testid="stock-marketplace-offline__title"]:visible';
+    this.stock_shop_offline_stock = '[data-testid="stock-marketplace-offline__stock"]:visible';
+    this.stock_shop_tokopedia_icon = '[data-testid="stock-marketplace-tokopedia__icon"]:visible';
+    this.stock_shop_tokopedia_title = '[data-testid="stock-marketplace-tokopedia__title"]:visible';
+    this.stock_shop_tokopedia_stock = '[data-testid="stock-marketplace-tokopedia__stock"]:visible';
+    this.stock_shop_shopee_icon = '[data-testid="stock-marketplace-shopee__icon"]:visible';
+    this.stock_shop_shopee_title = '[data-testid="stock-marketplace-shopee__title"]:visible';
+    this.stock_shop_shopee_stock = '[data-testid="stock-marketplace-shopee__stock"]:visible';
+    this.stock_shop_tiktok_icon = '[data-testid="stock-marketplace-tiktok__icon"]:visible';
+    this.stock_shop_tiktok_title = '[data-testid="stock-marketplace-tiktok__title"]:visible';
+    this.stock_shop_tiktok_stock = '[data-testid="stock-marketplace-tiktok__stock"]:visible';
+    this.stock_shop_melaka_market_icon = '[data-testid="stock-marketplace-melaka_market__icon"]:visible';
+    this.stock_shop_melaka_market_title = '[data-testid="stock-marketplace-melaka_market__title"]:visible';
+    this.stock_shop_melaka_market_stock = '[data-testid="stock-marketplace-melaka_market__stock"]:visible';
     // Set column
     this.stock_atur_title = '[data-testid="stock-set__text__title"]';
     this.stock_pilih_button = '[data-testid="stock-choose__text__button"]';
@@ -205,8 +208,14 @@ async validateEmptyStockList() {
 }
 
 async searchExactProductName(product_name) {
-    await this.page.pause();
-    await this.page.fill(this.stock_cari_produk_title, product_name.name, {timeout:5000})
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.stock_cari_produk_title, product_name.name || product_name, {timeout:5000})
+    await this.page.keyboard.press('Enter');
+}
+
+async searchSimilarProductName(product_name) {
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.stock_cari_produk_title, product_name.name || product_name, {timeout:5000})
     await this.page.keyboard.press('Enter');
 }
 
@@ -267,6 +276,126 @@ async validateShopNameAndStock() {
     }
 }
 
+async validateStokMarketplaceOffline(...offlines) {
+    for (let offline of offlines) {
+        await this.page.waitForTimeout(1000);
+
+        // Validate offline icon
+        let offline_icon_count = await this.page.locator(this.stock_shop_offline_icon, {timeout:5000}).count();
+        for (let a = 0; a < offline_icon_count; a++) {
+            await expect(this.page.locator(this.stock_shop_offline_icon).nth(a)).toBeVisible({timeout:5000});
+        }
+
+        // Validate offline name
+        let offline_title_count = await this.page.locator(this.stock_shop_offline_title, {timeout:5000}).count();
+        for (let a = 0; a < offline_title_count; a++) {
+            await expect(this.page.locator(this.stock_shop_offline_title).nth(a)).toHaveText(offlines[a], {timeout:5000});
+        }
+
+        // Validate offline stock
+        let offline_stock_count = await this.page.locator(this.stock_shop_offline_stock, {timeout:5000}).count();
+        for (let a = 0; a < offline_stock_count; a++) {
+            await expect(this.page.locator(this.stock_shop_offline_stock).nth(a)).toBeVisible({timeout:5000});
+        }
+    }
+}
+
+async validateStokMarketplaceTokopedia(...tokopedias) {
+    for (let tokopedia of tokopedias) {
+        await this.page.waitForTimeout(1000);
+
+        // Validate tokopedia icon
+        let tokopedia_icon_count = await this.page.locator(this.stock_shop_tokopedia_icon, {timeout:5000}).count();
+        for (let a = 0; a < tokopedia_icon_count; a++) {
+            await expect(this.page.locator(this.stock_shop_tokopedia_icon).nth(a)).toBeVisible({timeout:5000});
+        }
+
+        // Validate tokopedia name
+        let tokopedia_title_count = await this.page.locator(this.stock_shop_tokopedia_title, {timeout:5000}).count();
+        for (let a = 0; a < tokopedia_title_count; a++) {
+            await expect(this.page.locator(this.stock_shop_tokopedia_title).nth(a)).toHaveText(tokopedias[a], {timeout:5000});
+        }
+
+        // Validate tokopedia stock
+        let tokopedia_stock_count = await this.page.locator(this.stock_shop_tokopedia_stock, {timeout:5000}).count();
+        for (let a = 0; a < tokopedia_stock_count; a++) {
+            await expect(this.page.locator(this.stock_shop_tokopedia_stock).nth(a)).toBeVisible({timeout:5000});
+        }
+    }
+}
+
+async validateStokMarketplaceShopee(...shopees) {
+    for (let shopee of shopees) {
+        await this.page.waitForTimeout(1000);
+
+        // Validate shopee icon
+        let shopee_icon_count = await this.page.locator(this.stock_shop_shopee_icon, {timeout:5000}).count();
+        for (let a = 0; a < shopee_icon_count; a++) {
+            await expect(this.page.locator(this.stock_shop_shopee_icon).nth(a)).toBeVisible({timeout:5000});
+        }
+
+        // Validate shopee name
+        let shopee_title_count = await this.page.locator(this.stock_shop_shopee_title, {timeout:5000}).count();
+        for (let a = 0; a < shopee_title_count; a++) {
+            await expect(this.page.locator(this.stock_shop_shopee_title).nth(a)).toHaveText(shopees[a], {timeout:5000});
+        }
+
+        // Validate shopee stock
+        let shopee_stock_count = await this.page.locator(this.stock_shop_shopee_stock, {timeout:5000}).count();
+        for (let a = 0; a < shopee_stock_count; a++) {
+            await expect(this.page.locator(this.stock_shop_shopee_stock).nth(a)).toBeVisible({timeout:5000});
+        }
+    }
+}
+
+async validateStokMarketplaceTiktok(...tiktoks) {
+    for (let tiktok of tiktoks) {
+        await this.page.waitForTimeout(1000);
+
+        // Validate tiktok icon
+        let tiktok_icon_count = await this.page.locator(this.stock_shop_tiktok_icon, {timeout:5000}).count();
+        for (let a = 0; a < tiktok_icon_count; a++) {
+            await expect(this.page.locator(this.stock_shop_tiktok_icon).nth(a)).toBeVisible({timeout:5000});
+        }
+
+        // Validate tiktok name
+        let tiktok_title_count = await this.page.locator(this.stock_shop_tiktok_title, {timeout:5000}).count();
+        for (let a = 0; a < tiktok_title_count; a++) {
+            await expect(this.page.locator(this.stock_shop_tiktok_title).nth(a)).toHaveText(tiktoks[a], {timeout:5000});
+        }
+
+        // Validate tiktok stock
+        let tiktok_stock_count = await this.page.locator(this.stock_shop_tiktok_stock, {timeout:5000}).count();
+        for (let a = 0; a < tiktok_stock_count; a++) {
+            await expect(this.page.locator(this.stock_shop_tiktok_stock).nth(a)).toBeVisible({timeout:5000});
+        }
+    }
+}
+
+async validateStokMarketplaceMelakaMarket(...melaka_markets) {
+    for (let melaka_market of melaka_markets) {
+        await this.page.waitForTimeout(1000);
+
+        // Validate melaka market icon
+        let melaka_market_icon_count = await this.page.locator(this.stock_shop_melaka_market_icon, {timeout:5000}).count();
+        for (let a = 0; a < melaka_market_icon_count; a++) {
+            await expect(this.page.locator(this.stock_shop_melaka_market_icon).nth(a)).toBeVisible({timeout:5000});
+        }
+
+        // Validate melaka market name
+        let melaka_market_title_count = await this.page.locator(this.stock_shop_melaka_market_title, {timeout:5000}).count();
+        for (let a = 0; a < melaka_market_title_count; a++) {
+            await expect(this.page.locator(this.stock_shop_melaka_market_title).nth(a)).toHaveText(melaka_markets[a], {timeout:5000});
+        }
+
+        // Validate melaka market stock
+        let melaka_market_stock_count = await this.page.locator(this.stock_shop_melaka_market_stock, {timeout:5000}).count();
+        for (let a = 0; a < melaka_market_stock_count; a++) {
+            await expect(this.page.locator(this.stock_shop_melaka_market_stock).nth(a)).toBeVisible({timeout:5000});
+        }
+    }
+}
+
 async validateDisplayProductPerPage(product, range) {
     await expect(this.page.locator(this.stock_dropdown_pagination_value)).toContainText(product, {timeout:5000});
     await expect(this.page.locator(this.stock_range_pagination_value)).toHaveText(range, {timeout:5000});
@@ -308,10 +437,134 @@ async selectFilterShop(...shop) {
     await this.page.click(this.stock_filter_button, {timeout:5000});
     await this.page.click(this.stock_filter_popup_dropdown, {timeout:5000});
     for (let a = 0; a < shop.length; a++) {
-        await this.page.pause();
         await this.page.click(this.stock_filter_shop + '[text()="'+shop[a]+'"]', {timeout:5000});
     }
     await this.page.click(this.stock_filter_popup_apply, {timeout:5000});
+}
+
+async validatePilihButton() {
+    let pilih_button_count = await this.page.locator(this.stock_pilih_button).count();
+    for (let a = 0; a < pilih_button_count; a++) {
+        await expect(this.page.locator(this.stock_pilih_button).nth(a).toBeVisible({timeout:5000}));
+    }
+}
+
+async clickPilihButton() {
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.stock_pilih_button, {timeout:5000});
+}
+
+async clickPemetaanStokButton() {
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.stock_pemetaan_stok_button, {timeout:5000});
+}
+
+async clickTambahStokBaruButton() {
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.stock_tambah_stok_baru_button, {timeout:5000});
+}
+
+async clickKurangiStokButton() {
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.stock_kurangi_stok_button, {timeout:5000});
+}
+
+async sortProductName() {
+    await this.page.click(this.stock_nama_produk_sort_icon, {timeout:5000});
+}
+
+async sortLastSalesMonth() {
+    await this.page.click(this.stock_penjualan_sebulan_terakhir_sort_icon, {timeout:5000});
+}
+
+async sortMaster() {
+    await this.page.click(this.stock_stok_master_sort_icon, {timeout:5000});
+}
+
+async validateSortProductNameAscending() {
+    await expect(this.page.getByText('Mengurutkan data berdasarkan Nama Produk A-Z berhasil')).toBeVisible({timeout:5000});
+}
+
+async validateSortProductNameDescending() {
+    await expect(this.page.getByText('Mengurutkan data berdasarkan Nama Produk Z-A berhasil')).toBeVisible({timeout:5000});
+}
+
+async validateSortLastSalesMonthAscending() {
+    await expect(this.page.getByText('Mengurutkan data berdasarkan Penjualan Sebulan Terakhir terkecil ke terbesar berhasil')).toBeVisible({timeout:5000});
+}
+
+async validateSortLastSalesMonthDescending() {
+    await expect(this.page.getByText('Mengurutkan data berdasarkan Penjualan Sebulan Terakhir terbesar ke terkecil berhasil')).toBeVisible({timeout:5000});
+}
+
+async validateSortMasterStockAscending() {
+    await expect(this.page.getByText('Mengurutkan data berdasarkan Stok Master terkecil ke terbesar berhasil')).toBeVisible({timeout:5000});
+}
+
+async validateSortMasterStockDescending() {
+    await expect(this.page.getByText('Mengurutkan data berdasarkan Stok Master terbesar ke terkecil berhasil')).toBeVisible({timeout:5000});
+}
+
+async validateProblematicStockBanner() {
+    await expect(this.page.locator(this.stock_problematic_banner_icon)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.stock_problematic_banner_title)).toHaveText('Peringatan Masalah Stok Terdeteksi!');
+    await expect(this.page.locator(this.stock_problematic_banner_text)).toBeVisible();
+    await expect(this.page.locator(this.stock_problematic_banner_button)).toBeEnabled();
+}
+
+async clickProblematicStockButton() {
+    await this.page.click(this.stock_problematic_banner_button, {timeout:5000});
+}
+
+async validateProblematicStockFilter() {
+    await expect(this.page.locator(this.stock_problematic_filter_label)).toBeVisible({timeout:5000});
+}
+
+async validateProblematicStockFilterNotExist() {
+    await expect(this.page.locator(this.stock_problematic_filter_label)).not.toBeVisible({timeout:5000});
+}
+
+async clickProblematicStockFilter() {
+    await this.page.click(this.stock_problematic_filter_label, {timeout:5000});
+}
+
+async validateProblematicStockLabel() {
+    await expect(this.page.getByText('Stok bermasalah')).toBeVisible({timeout:5000});
+}
+
+async validateProductSyncEnabled() {
+    await expect(this.page.locator(this.stock_sinkronisasi_button)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.stock_sinkronisasi_button)).toHaveText('Sinkronisasi Produk dengan Marketplace');
+    await expect(this.page.locator(this.stock_sinkronisasi_button)).toBeEnabled();
+}
+
+async validateProductSyncDisabled() {
+    await expect(this.page.locator(this.stock_sinkronisasi_button)).toBeDisabled({timeout:5000});
+}
+
+async clickProductSync() {
+    await this.page.click(this.stock_sinkronisasi_button, {timeout:5000});
+}
+
+async hoverProductSync() {
+    await this.page.hover(this.stock_sinkronisasi_button, {timeout:5000});
+}
+
+async validateProductSyncTooltip() {
+    await expect(this.page.getByText('Ups, Ada sinkronisasi yang sedang berjalan.')).toBeVisible({timeout:5000});
+    await expect(this.page.getByText('Mohon tunggu notifikasi selesai.')).toBeVisible();
+}
+
+async validateShowPopupBlanket() {
+    await expect(this.page.locator(this.stock_popup_blanket_icon)).toBeVisible({timeout:5000});
+    await expect(this.page.locator(this.stock_popup_blanket_title)).toHaveText('Rasakan Pengalaman Terbaik Menggunakan Fitur Ini di Desktop');
+    await expect(this.page.locator(this.stock_popup_blanket_text)).toHaveText('Untuk mengakses fitur ini, kamu bisa membukanya melalui komputer / laptop (desktop web).');
+    await expect(this.page.locator(this.stock_popup_blanket_button)).toHaveText('Kembali ke Beranda');
+    await expect(this.page.locator(this.stock_popup_blanket_button)).toBeEnabled();
+}
+
+async clickPopupBlanketButton() {
+    await this.page.click(this.stock_popup_blanket_button, {timeout:5000});
 }
 
 }

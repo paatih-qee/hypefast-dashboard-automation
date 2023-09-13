@@ -1,5 +1,5 @@
 const { expect } = require("@playwright/test");
-class Inventory_StockMappingPage {
+class InventoryStockMappingPage {
 
 constructor(page) {
     this.page = page;
@@ -34,7 +34,77 @@ constructor(page) {
     this.stock_mapping_ubah_stok_title = '[data-testid="stock-mapping-change-stock__title__table"]'; // Ubah Stok
     this.stock_mapping_ubah_stok_field = '[data-testid="stock-mapping-change-stock__field__table"]'; // rounded rectangle shape
     this.stock_mapping_ubah_stok_value = '[data-testid="stock-mapping-change-stock__value__table"]'; // example: 100
+    // Buttons
+    this.stock_mapping_close_button = '[data-testid="__close"]';
+    this.stock_mapping_kembali_button = '//*[text()="Kembali"]';
+    this.stock_mapping_simpan_button = '//*[text()="Simpan Perubahan"]';
 }
 
+async validatePemetaanStokPage() {
+    // Validate stock mapping header
+    await expect(this.page.locator(this.stock_mapping_pemetaan_stok_title)).toHaveText('Pemetaan Stok', {timeout:5000});
+    await expect(this.page.locator(this.stock_mapping_product_title)).toHaveText('PRODUK');
+    await expect(this.page.locator(this.stock_mapping_product_image)).toBeVisible();
+    await expect(this.page.locator(this.stock_mapping_product_text)).toBeVisible();
+    await expect(this.page.locator(this.stock_mapping_kode_sku_text)).toBeVisible();
+    await expect(this.page.locator(this.stock_mapping_kode_sku_value)).toBeVisible();
+    await expect(this.page.locator(this.stock_mapping_stok_master_text)).toHaveText('Stok Master:');
+    await expect(this.page.locator(this.stock_mapping_stok_master_value)).toBeVisible();
+    await expect(this.page.locator(this.stock_mapping_ubah_pemetaan_text)).toHaveText('Ubah pemetaan stok setiap tokomu dengan menambahkan stok baru.');
+    await expect(this.page.locator(this.stock_mapping_buat_semua_text)).toHaveText('Buat Semua Stok Seperti Stok Master');
+
+    // Validate stock mapping table
+    // Validate marketplace column
+    await expect(this.page.locator(this.stock_mapping_nama_marketplace_title)).toHaveText('Nama marketplace');
+
+    let marketplace_icon = await this.page.locator(this.stock_mapping_nama_marketplace_icon, {timeout:5000}).count();
+    for (let a = 0; a < marketplace_icon; a++) {
+        await expect(this.page.locator(this.stock_mapping_nama_marketplace_icon).nth(a)).toBeVisible();
+    }
+
+    let shop_name = await this.page.locator(this.stock_mapping_nama_marketplace_value, {timeout:5000}).count();
+    for (let a = 0; a < shop_name; a++) {
+        await expect(this.page.locator(this.stock_mapping_nama_marketplace_value).nth(a)).toBeVisible();
+    }
+
+    // Validate variation column
+    await expect(this.page.locator(this.stock_mapping_variasi_title)).toHaveText('Variasi');
+    let variation_name = await this.page.locator(this.stock_mapping_variasi_value, {timeout:5000}).count();
+    for (let a = 0; a < variation_name; a++) {
+        await expect(this.page.locator(this.stock_mapping_variasi_value).nth(a)).toBeVisible();
+    }
+
+    // Validate current stock column
+    await expect(this.page.locator(this.stock_mapping_stok_saat_ini_title)).toHaveText('Stok Saat Ini');
+    let current_stock_value = await this.page.locator(this.stock_mapping_stok_saat_ini_value, {timeout:5000}).count();
+    for (let a = 0; a < current_stock_value; a++) {
+        await expect(this.page.locator(this.stock_mapping_stok_saat_ini_value).nth(a)).toBeVisible();
+    }
+
+    // Validate change stock column
+    await expect(this.page.locator(this.stock_mapping_ubah_stok_title)).toHaveText('Ubah Stok');
+    let change_stock_value = await this.page.locator(this.stock_mapping_ubah_stok_value, {timeout:5000}).count();
+    for (let a = 0; a < change_stock_value; a++) {
+        await expect(this.page.locator(this.stock_mapping_ubah_stok_value).nth(a)).toBeVisible();
+    }
 }
-module.exports = {Inventory_StockMappingPage};
+
+async validatePemetaanStokClosed() {
+    await expect(this.page.locator(this.stock_mapping_pemetaan_stok_title)).not.toBeVisible();
+}
+
+async clickCloseButton() {
+    await this.page.click(this.stock_mapping_close_button, {timeout:5000});
+}
+
+async clickKembaliButton() {
+    await this.page.click(this.stock_mapping_kembali_button, {timeout:5000});
+}
+
+async validateOfflineChannelStockDisabled() {
+    await expect(this.page.locator(this.stock_mapping_ubah_stok_field).nth(0)).toBeDisabled({timeout:5000});
+}
+
+
+}
+module.exports = {InventoryStockMappingPage};

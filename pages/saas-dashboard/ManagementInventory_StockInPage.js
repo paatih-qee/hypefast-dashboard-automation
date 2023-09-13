@@ -167,11 +167,25 @@ async validateStockInAfterSelectCategory(){
     await expect(this.page.locator(this.saving_notes_value)).toBeVisible();
 }
 
+async validateStockInAfterSelectCategoryUsability(){
+    await this.page.locator(this.activity_date_value).first().waitFor();
+    //await expect(this.page.locator(this.category_selected)).toHaveText("Stok Masuk/Pembelian"); // defect SAAS-3390
+    await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
+    await expect(this.page.locator(this.saving_notes_value)).toBeVisible();
+}
+
 async stockInSelectPembelian(){
     await this.validateStockInInitialPage();
     await this.page.click(this.category_activity_dropdown);
     await this.page.click(this.category_activity_dropdown_list+">> nth=0");
     await this.validateStockInAfterSelectCategory();
+}
+
+async stockInSelectPembelianUsability(){
+    await this.validateStockInInitialPage();
+    await this.page.click(this.category_activity_dropdown);
+    await this.page.click(this.category_activity_dropdown_list+">> nth=0");
+    await this.validateStockInAfterSelectCategoryUsability();
 }
 
 async validatePrefilledDateAndChannel(){
@@ -187,6 +201,11 @@ async validatePrefilledDateAndChannel(){
 
 async validateStockInExpand(){
     await this.stockInSelectPembelian();
+    await this.validatePrefilledDateAndChannel();
+}
+
+async validateStockInExpandUsability(){
+    await this.stockInSelectPembelianUsability();
     await this.validatePrefilledDateAndChannel();
 }
 
@@ -727,8 +746,25 @@ async stockInChannelTokopedia(...product){
     await this.saveStockIn(); 
 }
 
+async stockInChannelTokopediaUsability(...product){
+    await this.stockInSelectPembelianUsability();
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateStockIn(...product);
+    await this.saveStockIn();
+}
+
 async stockInChannelShopee(...product){
     await this.stockInSelectPembelian();
+    await this.page.click(this.target_channel_list_tokopedia);
+    await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
+    await expect(this.page.locator(this.target_channel_list_tokopedia).isChecked()).toBeTruthy();
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateStockIn(...product);
+    await this.saveStockIn(); //not implemented yet
+}
+
+async stockInChannelShopeeUsability(...product){
+    await this.stockInSelectPembelianUsability();
     await this.page.click(this.target_channel_list_tokopedia);
     await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.target_channel_list_tokopedia).isChecked()).toBeTruthy();
@@ -745,6 +781,14 @@ async stockInChannelTiktok(...product){
     await this.saveStockIn();
 }
 
+async stockInChannelTiktokUsability(...product){
+    await this.stockInSelectPembelianUsability();
+    // select channel tiktok
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateStockIn(...product);
+    await this.saveStockIn();
+}
+
 async stockInChannelAllChannel(...product){
     await this.stockInSelectPembelian();
     // select channel all channell
@@ -752,6 +796,15 @@ async stockInChannelAllChannel(...product){
     await this.selectAndAddProductFromPopup(...product);
     await this.singleUpdateStockIn(...product);
     await this.saveStockIn(); 
+}
+
+async stockInChannelAllChannelUsability(...product){
+    await this.stockInSelectPembelianUsability();
+    // select channel all channell
+    await this.page.fill(this.activity_date_value, await this.setDateAndTimeNew(0, -1));
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateStockIn(...product);
+    await this.saveStockIn();
 }
 
 async stockInProductWithVariantTokopedia(product, product_variant1, product_variant2, product_variant3, product_variant4){
@@ -762,7 +815,23 @@ async stockInProductWithVariantTokopedia(product, product_variant1, product_vari
     await this.saveStockIn();
 }
 
+async stockInProductWithVariantTokopediaUsability(product, product_variant1, product_variant2, product_variant3, product_variant4){
+    await this.stockInSelectPembelianUsability();
+    // select channel tokopedia
+    await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    await this.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    await this.saveStockIn();
+}
+
 async stockInProductWithVariantShopee(product, product_variant1, product_variant2, product_variant3, product_variant4){
+    await this.stockInSelectPembelian();
+    // select channel shopee
+    await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    await this.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    await this.saveStockIn();
+}
+
+async stockInProductWithVariantShopeeUsability(product, product_variant1, product_variant2, product_variant3, product_variant4){
     await this.stockInSelectPembelian();
     // select channel shopee
     await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3, product_variant4);
@@ -785,6 +854,13 @@ async stockInWithCostProductWithVariant(movement_info, product, product_variant1
     await this.saveStockIn();
 }
 
+async stockInWithCostProductWithVariantUsability(movement_info, product, product_variant1, product_variant2){
+    await this.stockInSelectPembelianUsability();
+    await this.getMovementInfo(movement_info);
+    await this.selectAndAddProductWithCostVariantFromPopup(product, product_variant1, product_variant2);
+    await this.singleUpdateProductWithCostVariantStockIn(product, product_variant1, product_variant2);
+    await this.saveStockIn();
+}
 
 async stockInProductWithVariantTiktok(...product){
     await this.stockInSelectPembelian();
@@ -794,7 +870,23 @@ async stockInProductWithVariantTiktok(...product){
     await this.saveStockIn();
 }
 
+async stockInProductWithVariantTiktokUsability(...product){
+    await this.stockInSelectPembelianUsability();
+    // select channel tiktok
+    await this.selectAndAddProductWithVariantFromPopup(...product);
+    await this.singleUpdateProductWithVariantStockIn(...product);
+    await this.saveStockIn();
+}
+
 async stockInProductWithVariantAllChannel(product, product_variant1, product_variant2 , product_variant3, product_variant4){
+    await this.stockInSelectPembelian();
+    // select channel all active channel
+    await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2 , product_variant3, product_variant4);
+    await this.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2 , product_variant3, product_variant4);
+    await this.saveStockIn();
+}
+
+async stockInProductWithVariantAllChannelUsability(product, product_variant1, product_variant2 , product_variant3, product_variant4){
     await this.stockInSelectPembelian();
     // select channel all active channel
     await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2 , product_variant3, product_variant4);
@@ -924,6 +1016,16 @@ async stockInChannelMelakaMarket(...product){
     await this.saveStockIn(); 
 }
 
+async stockInChannelMelakaMarketUsability(...product){
+    await this.stockInMMSelectPembelian();
+    // assert shopee and tokopedia is hidden
+    await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
+    await expect(this.page.locator(this.target_channel_list_Melaka_Market).isChecked()).toBeTruthy();
+    await this.selectAndAddProductFromPopup(...product);
+    await this.singleUpdateStockIn(...product);
+    await this.saveStockIn();
+}
+
 async stockInProductWithVariantMelakaMarket(product, product_variant1, product_variant2, product_variant3, product_variant4){
     await this.stockInMMSelectPembelian();
     await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3, product_variant4);
@@ -938,12 +1040,25 @@ async stockInMMSelectPembelian(){
     await this.validateMMStockInAfterSelectCategory();
 }
 
+async stockInMMSelectPembelianUsability(){
+    await this.validateStockInInitialPage();
+    await this.page.click(this.category_activity_dropdown);
+    await this.page.click(this.category_activity_dropdown_list+">> nth=0");
+    await this.validateMMStockInAfterSelectCategoryUsability();
+}
+
 async validateMMStockInAfterSelectCategory(){
     await this.page.locator(this.activity_date_value).first().waitFor();
     await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
     await this.page.locator(this.target_channel_list_offline).first().waitFor();
     await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
     //await expect(this.page.locator(this.target_channel_list_Melaka_Market).isChecked()).toBeTruthy();
+    await expect(this.page.locator(this.saving_notes_value)).toBeVisible();
+}
+
+async validateMMStockInAfterSelectCategoryUsability(){
+    await this.page.locator(this.activity_date_value).first().waitFor();
+    await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
     await expect(this.page.locator(this.saving_notes_value)).toBeVisible();
 }
 

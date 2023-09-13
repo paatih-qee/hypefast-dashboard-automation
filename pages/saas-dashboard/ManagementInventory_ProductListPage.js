@@ -242,6 +242,26 @@ async accessNewStockMovementStockOut(){
     }
 }
 
+async accessUsabilityStockIn(){
+    await this.page.click(this.new_stock_movement);
+    await this.validateStockMovementPopup();
+    await expect(this.page.locator(this.stock_movement_popup_stock_out_content)).toBeEnabled();
+    await this.page.click(this.stock_movement_popup_stock_in_content);
+    await this.validateStockMovementPopup();
+    await this.page.click(this.stock_movement_popup_continue);
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.usability_breadcrumb_stok_masuk)).toBeVisible({timeout:5000});
+}
+
+async accessUsabilityStockOut(){
+    await this.page.click(this.new_stock_movement);
+    await this.validateStockMovementPopup();
+    await this.page.click(this.stock_movement_popup_stock_out_content);
+    await this.page.click(this.stock_movement_popup_continue);
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.breadcrumb_stok_keluar_link)).toBeVisible({timeout:5000});
+}
+
 async accessStockMovement(){
     await this.validateProductListPageStaticText();
     await this.page.click(this.stock_movement_button);
