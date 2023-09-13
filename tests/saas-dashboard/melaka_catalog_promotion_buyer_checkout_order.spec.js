@@ -6,7 +6,7 @@ const randomizer = require('../../helper/randomizer_user_saas')
 
 let apiContext1, login1, apiContext2, login2, catalog
 let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage,
-melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env
+melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env, melakaCatalogBuyerDeliveryInfoPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -22,6 +22,7 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogPromotionBuyerPage = saaSDashboard.getMelakaCatalogPromotionBuyerPage();
     melakaCatalogPromotionBuyerCheckoutPage = saaSDashboard.getMelakaCatalogPromotionBuyerCheckoutPage();
     melakaCatalogPromotionBuyerPaymentPage = saaSDashboard.getMelakaCatalogPromotionBuyerPaymentPage();
+    melakaCatalogBuyerDeliveryInfoPage = getMelakaCatalogBuyerDeliveryInfoPage();
     myOrderPage = saaSDashboard.getMyOrderPage();
     env = process.env.ENV;
 });
@@ -868,30 +869,110 @@ test('Checkout catalog with discount by percentage 100 % ( tags: @melaka-regress
 
 // New Test Case
 
-test('Validate buyer input recipients name ( tags: )', async ({page})=>
+test('Validate delivery info inputs ( tags: )', async ({page})=>
 {
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Validate product variant list
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientName();
+    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientPhone();
+    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientEmail();
+    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientAddress();
 });
-
-test('Validate buyer input recipients phone number ( tags: )', async ({page})=>
-{
-})
-
-test('Validate buyer input recipients email ( tags: )', async ({page})=>
-{
-})
-
-test('Validate buyer input recipients address ( tags: )', async ({page})=>
-{
-})
 
 test('Validate buyer input valid delivery info ( tags: )', async ({page})=>
 {
+    const name = '';
+    const phone = '';
+    const email = '';
+    const address = {};
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Validate product variant list
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Disabled');
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientName(name);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientPhone(phone);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientEmail(email);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientAddress(address);
+    await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
 });
 
 test('Validate buyer select shipping method ( tags: )', async ({page})=>
 {
+    const name = '';
+    const phone = '';
+    const email = '';
+    const address = {};
+    const recipient_info = {}
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Validate product variant list
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientName(name);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientPhone(phone);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientEmail(email);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientAddress(address);
+    await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
+    await melakaCatalogBuyerShippingInfoPage.validatePayNowButton('Disabled');
+    await melakaCatalogBuyerShippingInfoPage.validateRecipientInfo(recipient_info);
+    await melakaCatalogBuyerShippingInfoPage.selectShippingMethod('');
+    await melakaCatalogBuyerShippingInfoPage.validateOrderProductDetailsInfo(product_details);
+    await melakaCatalogBuyerShippingInfoPage.validateOrderPaymentDetailsInfo(payment_details);
+    await melakaCatalogBuyerShippingInfoPage.validatePayNowButton('Enabled');
 });
 
 test('Validate buyer checkout new catalog with valid data until paid ( tags: )', async ({page})=>
 {
+    const name = '';
+    const phone = '';
+    const email = '';
+    const address = {};
+    const recipient_info = {}
+    const product_details = {}
+    const payment_details = {}
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Validate product variant list
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientName(name);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientPhone(phone);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientEmail(email);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientAddress(address);
+    await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
+    await melakaCatalogBuyerShippingInfoPage.validateRecipientInfo(recipient_info);
+    await melakaCatalogBuyerShippingInfoPage.selectShippingMethod('');
+    await melakaCatalogBuyerShippingInfoPage.validateOrderProductDetailsInfo(product_details);
+    await melakaCatalogBuyerShippingInfoPage.validateOrderPaymentDetailsInfo(payment_details);
+    await melakaCatalogBuyerShippingInfoPage.clickPayNowButton();
+    // xendit pages
 });

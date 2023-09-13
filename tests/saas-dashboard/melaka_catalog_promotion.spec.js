@@ -2,8 +2,8 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
-let saaSDashboard, loginPage, registerPage, editProfilePage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, 
-mailtrapPage, mpConnectionPage, editProfileChangeEmailPage, env
+let saaSDashboard, loginPage, registerPage, editProfilePage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage,
+mailtrapPage, mpConnectionPage, editProfileChangeEmailPage, env, melakaCatalogGeneralSettingPage, myBalancePage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -21,6 +21,8 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saaSDashboard.getMailtrapPage();
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
     editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
+    melakaCatalogGeneralSettingPage = saaSDashboard.getMelakaCatalogGeneralSettingPage();
+    myBalancePage = saaSDashboard.getMyBalancePage();
     env = process.env.ENV;
 });
 
@@ -141,7 +143,7 @@ test('Validate when bank acount name and bank account number less than 5 charact
 });
 
 test('Validate empty state on catalog list ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{   
+{
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
 
     // Go to login page
@@ -491,4 +493,248 @@ test('User open the melaka catalog page with unverified user ( tags: @melaka-reg
     // Unverified user hit direct create catalog melaka page url
     await homePage.hitCreateCatalogMelakaPageUrl();
     await homePage.seeUnverifiedPopupNotification();
+});
+
+// New Test Cases
+
+test('Validate user submit general settings with valid format (  tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const address = {province:'',city:'',zipcode:'',address_details:''}
+    const phone_number = '87641990000';
+    const shipping_method = ['JNE','JNT','SAP','SiCepat']
+    const settings = {}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validateBankAccountIsExist();
+    await melakaCatalogGeneralSettingPage.validateStoreNameIsExist();
+    await melakaCatalogGeneralSettingPage.inputValidPhoneNumber(phone_number);
+    await melakaCatalogGeneralSettingPage.inputValidAddress(address);
+    await melakaCatalogGeneralSettingPage.inputValidSelectMultipleShippingMethod(shipping_method);
+    await melakaCatalogGeneralSettingPage.clickSimpanPengaturanButton();
+    await melakaCatalogGeneralSettingPage.validateSuccessSubmitSetting();
+    await melakaCatalogPromotionPage.validateGeneralSettings(settings)
+});
+
+test('Validate user submit edit general settings with valid format (  tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const address = {province:'',city:'',zipcode:'',address_details:''}
+    const phone_number = '87641990000';
+    const shipping_method = ['JNE','JNT','SAP','SiCepat']
+    const settings = {}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validateBankAccountIsExist();
+    await melakaCatalogGeneralSettingPage.validateStoreNameIsExist();
+    await melakaCatalogGeneralSettingPage.inputValidPhoneNumber(phone_number);
+    await melakaCatalogGeneralSettingPage.inputValidAddress(address);
+    await melakaCatalogGeneralSettingPage.inputValidSelectMultipleShippingMethod(shipping_method);
+    await melakaCatalogGeneralSettingPage.clickSimpanPengaturanButton();
+    await melakaCatalogGeneralSettingPage.validateSuccessSubmitSetting();
+    await melakaCatalogPromotionPage.validateGeneralSettings(settings)
+});
+
+test('Validate user submit general settings with invalid zipcode (  tags:  )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const address = {province:'',city:'',zipcode:'',address_details:''}
+    const phone_number = '87641990000';
+    const shipping_method = ['JNE','JNT','SAP','SiCepat']
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validateBankAccountIsExist();
+    await melakaCatalogGeneralSettingPage.validateStoreNameIsExist();
+    await melakaCatalogGeneralSettingPage.inputValidPhoneNumber(phone_number);
+    await melakaCatalogGeneralSettingPage.inputInvalidAddressZipcode();
+    await melakaCatalogGeneralSettingPage.inputValidSelectMultipleShippingMethod(shipping_method);
+    await melakaCatalogGeneralSettingPage.clickSimpanPengaturanButton();
+    await melakaCatalogGeneralSettingPage.validateFailedToSubmitSetting();
+});
+
+test('Validate user add bank account catalog ( tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const address = {province:'',city:'',zipcode:'',address_details:''}
+    const phone_number = '87641990000';
+    const shipping_method = ['JNE','JNT','SAP','SiCepat']
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validateBankAccountIsNotExist();
+    await melakaCatalogGeneralSettingPage.clickAddBankAccount();
+    await myBalancePage.validateNoBankAccount();
+});
+
+test('Validate user edit bank account catalog( tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const bank_account = {}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validateBankAccountIsExist();
+    await melakaCatalogGeneralSettingPage.clickEditBankAccount();
+    await myBalancePage.validateConfirmedBankAccount(bank_account)
+});
+
+test('Validate general settings prefilled (shop name, phone number, bank account) field ( tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const bank_account = {}
+    const shop_name = {}
+    const phone_number = {}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validatePrefilledShopName(shop_name);
+    await melakaCatalogGeneralSettingPage.validatePrefilledBankAccount(bank_account);
+    await melakaCatalogGeneralSettingPage.validatePrefilledPhoneNumber(phone_number);
+});
+
+test('Validate general settings with NO phone number preffiled field ( tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const bank_account = {}
+    const shop_name = {}
+    const phone_number = {}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validatePrefilledPhoneNumber('');
+    await melakaCatalogGeneralSettingPage.validateHintPhoneNumber();
+});
+
+test('Validate general settings logos with invalid file size( tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.uploadInvalidFilesizeLogo();
+});
+
+test('Validate general settings logos with invalid file format( tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.uploadInvalidFileFormatLogo();
+});
+
+test('Validate filter catalog based on active inactive and all catalog( tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    await melakaCatalogPromotionPage.filterCatalog('Inactive');
+    await melakaCatalogPromotionPage.validateListCatalogStatus('Inactive');
+    await melakaCatalogPromotionPage.filterCatalog('All');
+    await melakaCatalogPromotionPage.validateListCatalogStatus('All');
+    await melakaCatalogPromotionPage.filterCatalog('Active');
+    await melakaCatalogPromotionPage.validateListCatalogStatus('Active');
+});
+
+test('Validate filter catalog based on all catalog when no result( tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    await melakaCatalogPromotionPage.validateNoCatalogCreated();
+});
+
+test('Validate filter catalog based on active catalog when no result ( tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    await melakaCatalogPromotionPage.filterCatalog('Active');
+    await melakaCatalogPromotionPage.validateNoCatalogResult();
+});
+
+test('Validate filter catalog based on inactive catalog when no result ( tags: )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    await melakaCatalogPromotionPage.filterCatalog('Inactive');
+    await melakaCatalogPromotionPage.validateNoCatalogResult();
 });

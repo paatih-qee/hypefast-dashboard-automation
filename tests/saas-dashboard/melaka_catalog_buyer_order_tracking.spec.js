@@ -30,6 +30,10 @@ test('Validate buyer order tracking when waiting for payment ( tags: )', async (
 {
 });
 
+test('Validate buyer order tracking when expired ( tags: )', async ({page})=>
+{
+});
+
 test('Validate buyer order tracking when waiting for shipment ( tags: )', async ({page})=>
 {
 });
