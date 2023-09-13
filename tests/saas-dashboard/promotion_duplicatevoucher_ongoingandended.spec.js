@@ -55,7 +55,7 @@ test.beforeEach(async({page}, testInfo)=>
 });
 
 
-test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
+test('Voucher Toko - Create shop voucher dicount fix amount for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-multi-voucher)', async ({page})=>
 {
     test.slow();
     // Login using verified email
@@ -182,7 +182,7 @@ test('Voucher Toko - Duplicate promotion shop voucher dicount fix amount with st
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_duplicate_fix_amount);
 });
 
-test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
+test('Voucher Toko - Create new shop voucher with discount by percentage for dijadwalkan and ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-multi-voucher)', async ({page})=>
 {
     test.slow();
     // Login using verified email
@@ -311,7 +311,7 @@ test('Voucher Toko - Duplicate promotion shop voucher with discount by percentag
     await promotionPage.deleteSinglePromotion(ended_shop_voucher_data_duplicate_discount_percentage);
 });
 
-test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
+test('Voucher Toko - Create new shop voucher with coins cashback by percentage for dijadwalkan ongoing and ended status purpose ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-multi-voucher)', async ({page})=>
 {
     test.slow();
     // Login using verified email

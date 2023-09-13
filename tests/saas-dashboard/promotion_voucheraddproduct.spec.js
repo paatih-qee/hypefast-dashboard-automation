@@ -46,7 +46,7 @@ test('Voucher - Create new product voucher and save to draft status from add pro
     await promotionPage.deleteSinglePromotion(product_voucher_data)
 });
 
-test('Voucher - Create new product voucher without add product ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
+test('Voucher - Create new product voucher without add product ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-voucher-serial @melaka-smoke-test-multi-voucher )', async ({page})=>
 {
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -130,7 +130,7 @@ test('Voucher - Verify delete product from list ( tags: @melaka-voucher @melaka-
     await voucherAddProductPage.deleteProductAndVerifyProductDeleted(first_product_data, second_product_data);
 });
 
-test('Product Voucher - Click Isi Informasi Promosi text link from tambahkan produk page ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher)', async ({page})=>
+test('Product Voucher - Click Isi Informasi Promosi text link from tambahkan produk page ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-voucher-serial @melaka-smoke-test-multi-voucher )', async ({page})=>
 {
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -185,7 +185,7 @@ test('Voucher - Verify empty state no product found ( tags: @melaka-voucher @mel
 });
 
 // Skeleton for multiple connection - voucher
-test('Voucher - Validate product from primary shopee account will shown on voucher product list ( tags: @melaka-multiple_connection_voucher @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher )', async ({page})=>
+test('Voucher - Validate product from primary shopee account will shown on voucher product list ( tags: @melaka-multiple_connection_voucher @melaka-regression-voucher-serial @melaka-smoke-test-multi-voucher )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
     const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
@@ -206,7 +206,7 @@ test('Voucher - Validate product from primary shopee account will shown on vouch
     await voucherAddProductPage.validateProductVoucherFromPrimaryAccountShown(shopee_primary_account_product);
 });
 
-test('Voucher - Validate product from not primary shopee account will shown on voucher product list ( tags: @melaka-multiple_connection_voucher @melaka-regression-voucher-serial @melaka-smoke-test-serial-voucher )', async ({page})=>
+test('Voucher - Validate product from not primary shopee account will shown on voucher product list ( tags: @melaka-multiple_connection_voucher @melaka-regression-voucher-serial @melaka-smoke-test-multi-voucher )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
     const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];

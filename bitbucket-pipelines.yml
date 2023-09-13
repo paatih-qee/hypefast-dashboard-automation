@@ -804,14 +804,14 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-test-saas-dashboard-smoke-test-voucher-single-worker
-      name: 'Voucher Single Worker - Smoke Test - E2E Test Melaka Voucher'
+  - step: &e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
+      name: 'Voucher Multi Worker - Smoke Test - E2E Test Melaka Voucher'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-smoke-test-serial-voucher --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-multi-voucher --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1458,7 +1458,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
-        - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
@@ -1559,7 +1559,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
-        - step: *e2e-test-saas-dashboard-smoke-test-voucher-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
