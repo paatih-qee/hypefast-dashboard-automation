@@ -815,14 +815,14 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-test-saas-dashboard-smoke-test-discount-single-worker
+  - step: &e2e-test-saas-dashboard-smoke-test-discount-multi-worker
       name: 'Discount Tokopedia & Multi Channel - Smoke Test - E2E Test Melaka Discount'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-smoke-test-serial-discount --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-discount --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1010,7 +1010,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-smoke-test-serial-discount --workers=1 --project=phone --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-discount --workers=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1459,7 +1459,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-discount-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
@@ -1560,7 +1560,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-discount-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-discount-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker

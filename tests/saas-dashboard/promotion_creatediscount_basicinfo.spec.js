@@ -166,7 +166,7 @@ test('Discount - Create tokped & shopee discount and click lanjutkan and save as
 
 });
 
-test('Discount - verify basic info page( tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
+test('Discount - verify basic info page( tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-discount-serial @melaka-smoke-test-discount)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:''}

@@ -2,6 +2,11 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 let saaSDashboard, landingPage, homePage, loginPage, mailtrapPage, promotionPage, discountBasicInfoPage,discountAddProductPage,discountPreviewPage
 
+let env = process.env.ENV;
+let email_shopee = process.env[env+'_DISC_SHOPEE_ONLY_USERNAME'];
+let password_shopee = process.env[env+'_DISC_SHOPEE_ONLY_PASSWORD'];
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -94,7 +99,7 @@ test.skip('Discount - Create shopee discount for ended cases ( tags: @melaka-dis
     await promotionPage.verifySinglePromotionData(promotion_data);
 });
 
-test('Discount - Duplicate scheduled shopee promotion using different period ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
+test('Discount - Duplicate scheduled shopee promotion using different period ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-discount)', async ({page})=>
 {
     const promotion_data = {promotion_name:'Diskon Shopee for duplicate cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
@@ -125,6 +130,7 @@ test('Discount - Duplicate scheduled shopee promotion using different period ( t
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
     // Filter based on promotion type
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
+    await promotionPage.searchPromotion(promotion_data);
     // verify first list data
     await promotionPage.verifySinglePromotionData(promotion_data);
     // Duplicate scheduled discount promotion - basic info
@@ -164,21 +170,21 @@ test('Discount - Duplicate scheduled shopee promotion using different period ( t
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Duplicate scheduled shopee promotion using same period ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
+test('Discount - Duplicate scheduled shopee promotion using same period ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-smoke-test-shopee-serial-discount )', async ({page})=>
 {
     const promotion_data = {promotion_name:'Diskon Shopee for duplicate cases', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:''}
     const product1 = {product_name:'Auto shopee ended 01', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const product2 = {product_name:'Auto shopee ended 02', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     const new_promotion_data = {promotion_name:'Duplicated Scheduled Promotion', promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Dijadwalkan'};
     const new_product1 = {product_name:'Auto shopee ended 03', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
-    const new_product2 = {product_name:'Auto shopee 231001', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
+    const new_product2 = {product_name:'Auto Shopee 002', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
     
     test.slow();
     // Go to login page from landing page
     await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email_shopee, password_shopee);
     // Select my promotion menu
     await homePage.goToMyPromotionMenu();
     // access to promotion online store menu

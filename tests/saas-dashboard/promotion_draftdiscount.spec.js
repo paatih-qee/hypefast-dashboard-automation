@@ -4,6 +4,8 @@ const randomizer = require('../../helper/randomizer_user_saas');
 let saaSDashboard, landingPage, homePage, loginPage, mailtrapPage, promotionPage, discountBasicInfoPage,
 discountAddProductPage,discountPreviewPage, detailPromoLaporan, detailPromoProduct
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -22,7 +24,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
+test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-discount)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -43,6 +45,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await discountBasicInfoPage.createTokpedThenDraft(promotion_data);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan Draft from list
     await promotionPage.clickLanjutkanDraft();
@@ -54,6 +57,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await discountAddProductPage.completeAddProductTokpedThenDraft(product1,product2);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
@@ -71,6 +75,7 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     await discountPreviewPage.previewClickDraft();
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
@@ -85,15 +90,17 @@ test('Discount - Create discount Tokopedia - Continue draft step 1 - Continue dr
     // complete the discount
     await discountPreviewPage.previewCompleteTokopediaDiscount(promotion_data, product1,product2);
     // verify data in promotion list
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionData(promotion_data);
     //delete promotioon from the list
     await promotionPage.deleteSinglePromotion(promotion_data);
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifiedDraftDeleted(promotion_data);
-
 });
 
-test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
+test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-discount )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -114,6 +121,7 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await discountBasicInfoPage.createShopeeThenDraft(promotion_data);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan Draft from list
     await promotionPage.clickLanjutkanDraft();
@@ -125,6 +133,7 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await discountAddProductPage.completeAddProductShopeeThenDraft(product1,product2);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
@@ -142,6 +151,7 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await discountPreviewPage.previewClickDraft();
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
@@ -156,6 +166,8 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     // complete the discount
     await discountPreviewPage.previewCompleteShopeeDiscount(promotion_data,product1,product2);
     // verify data in promotion list
+    await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionData(promotion_data); //Error Saas-1389
     //delete promotioon from the list
     await promotionPage.deleteSinglePromotion(promotion_data);
@@ -163,14 +175,14 @@ test('Discount - Create Shopee discount - Continue draft step 1 - Continue draft
     await promotionPage.verifiedDraftDeleted(promotion_data);
 });
 
-test('Discount - Create Multi discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
+test('Discount - Create Multi discount - Continue draft step 1 - Continue draft step 2 ( tags: @melaka-discount @melaka-create-discount-trx @melaka-regression @melaka-regression-discount-serial @melaka-smoke-test-discount )', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
-    const product1_tokped = {product_name:'Multi product 251001',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product1_shopee = {product_name:'Multi product 251001',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2_tokped = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
-    const product2_shopee = {product_name:'Multi product 251002',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_tokped = {product_name:'botol 07092303 nosku',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product1_shopee = {product_name:'botol 07092303 nosku',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_tokped = {product_name:'botol tkpd sku 310304',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
+    const product2_shopee = {product_name:'botol tkpd sku 310304',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:''}
 
     // access to login page from landing page
     test.slow();
@@ -186,6 +198,7 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     await discountBasicInfoPage.createMultiThenDraft(promotion_data);
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan Draft from list
     await promotionPage.clickLanjutkanDraft();
@@ -195,6 +208,7 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     await discountAddProductPage.completeAddProductMultiThenDraft(product1_tokped,product1_shopee,product2_tokped,product2_shopee); //Error Saas-1390
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
@@ -212,6 +226,7 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     await discountPreviewPage.previewClickDraft();
     // Verify data in draft list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // Click Lanjutkan from draft list
     await promotionPage.clickLanjutkanDraft();
@@ -228,6 +243,7 @@ test('Discount - Create Multi discount - Continue draft step 1 - Continue draft 
     // verify promotion detail for multi
     await promotionPage.filterBasedOnPromotionTypeAndverifyListPromotion('Diskon');
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Dijadwalkan');
+    await promotionPage.searchPromotion(promotion_data);
     await promotionPage.verifyMultiplePromotionData(promotion_data);
     await promotionPage.deleteTokopediaAndThenShopee(promotion_data);
     // verified no draft with same name left

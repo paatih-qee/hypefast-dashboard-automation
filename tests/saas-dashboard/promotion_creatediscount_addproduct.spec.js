@@ -728,7 +728,7 @@ test('Discount - Create shopee discount and verify negative cases for add produc
     await discountAddProductPage.validatePopUpAddProduct();
 });
 
-test('Discount - Create tokped & shopee discount and verify negative cases for add product popup ( tags: @melaka-discount @melaka-create-discount-nontrx  @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
+test('Discount - Create tokped & shopee discount and verify negative cases for add product popup ( tags: @melaka-discount @melaka-create-discount-nontrx  @melaka-regression-discount-serial @melaka-smoke-test-discount)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -1083,7 +1083,7 @@ test('Discount - Create shopee discount and verify single setting negative value
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create tokped & shopee discount and verify single setting negative value ( tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-discount-serial @melaka-smoke-test-serial-discount)', async ({page})=>
+test('Discount - Create tokped & shopee discount and verify single setting negative value ( tags: @melaka-discount @melaka-create-discount-nontrx @melaka-regression-discount-serial @melaka-smoke-test-discount)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'Shopee, Tokopedia', promotion_type:'Diskon', promotion_status:'Draft'}
@@ -1110,6 +1110,7 @@ test('Discount - Create tokped & shopee discount and verify single setting negat
     await discountAddProductPage.addProductClickDraft();
     // search the promotion on the list
     await promotionPage.filterBasedOnStatusAndverifyListPromotion('Draft');
+    await promotionPage.searchPromotion(promotion_data);
     // Verify the data
     await promotionPage.verifySinglePromotionDataDraft(promotion_data);
     // delete draft multi
@@ -1138,7 +1139,7 @@ test('Discount - Validate product from primary shopee account will shown on disc
     await discountAddProductPage.validateProductDiscountFromPrimaryAccountShown(shopee_primary_account_product);
 });
 
-test('Discount - Validate product from not primary shopee account will shown on discount product list ( tags: @melaka-multiple_connection_discount @melaka-regression-discount-serial @melaka-smoke-test-serial-discount )', async ({page})=>
+test('Discount - Validate product from not primary shopee account will shown on discount product list ( tags: @melaka-multiple_connection_discount @melaka-regression-discount-serial @melaka-smoke-test-discount )', async ({page})=>
 {
     const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
     const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];

@@ -129,7 +129,7 @@ async verifySinglePromotionData(promotion_data) {
     await this.page.waitForSelector(this.promotion_list_marketplace_name_text,{timeout:20000});
     try {
         console.log('validate if the promotion is on process')
-        await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (1)',{timeout:10000});
+        await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (1)',{timeout:5000});
         await this.page.click(this.semua_status_chips);
         await this.page.click(this.dijadwalkan_status_chips);
         await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (0)');
@@ -295,7 +295,7 @@ async verifyPromotionDateUpdatedToCurrentDate() {
 async verifyMultiplePromotionData(promotion_data) {
     try {
         console.log('validate if the promotion is on process')
-        await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (1)',{timeout:10000});
+        await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (1)',{timeout:5000});
         await this.page.click(this.semua_status_chips);
         await this.page.click(this.dijadwalkan_status_chips);
         await expect(this.page.locator(this.dalam_proses_status_chips)).toHaveText('Dalam Proses (0)');
