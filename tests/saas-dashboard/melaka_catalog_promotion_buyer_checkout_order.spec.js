@@ -22,7 +22,7 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogPromotionBuyerPage = saaSDashboard.getMelakaCatalogPromotionBuyerPage();
     melakaCatalogPromotionBuyerCheckoutPage = saaSDashboard.getMelakaCatalogPromotionBuyerCheckoutPage();
     melakaCatalogPromotionBuyerPaymentPage = saaSDashboard.getMelakaCatalogPromotionBuyerPaymentPage();
-    melakaCatalogBuyerDeliveryInfoPage = getMelakaCatalogBuyerDeliveryInfoPage();
+    melakaCatalogBuyerDeliveryInfoPage = saaSDashboard.getMelakaCatalogBuyerDeliveryInfoPage();
     myOrderPage = saaSDashboard.getMyOrderPage();
     env = process.env.ENV;
 });
