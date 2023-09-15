@@ -1445,10 +1445,19 @@ async validateMaxUnreadBellNotif(){
 async validateMaxUnreadBellAfterNewNotif(){
     await expect(this.page.locator(this.bell_notification_icon)).toBeVisible();
     await expect(this.page.locator(this.bell_unread_counter)).toBeVisible();
+    await this.page.waitForTimeout(5000);
     await this.page.reload();
-    await this.page.waitForTimeout(2000);
-    // if user have max unread notif it will show 99
-    await expect(this.page.locator(this.bell_unread_counter)).toHaveText('99+');
+    try {
+        await this.page.waitForTimeout(5000);
+        await this.page.reload();
+        // if user have max unread notif it will show 99
+        await expect(this.page.locator(this.bell_unread_counter)).toHaveText('99+'); 
+    } catch (error) {
+        console.log("extra waiting time for notif")
+        await this.page.reload();
+        // if user have max unread notif it will show 99
+        await expect(this.page.locator(this.bell_unread_counter)).toHaveText('99+'); 
+    }
 }
 
 async validateIniatalTotalUnreadBellNotif(unread){

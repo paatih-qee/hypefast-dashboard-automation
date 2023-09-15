@@ -79,7 +79,7 @@ test('Verified user validate sku mapping page using product only in melaka and o
     // await managementInventorySkuMappingPage.validateAddShopee(product);  // not implemented yet waiting story upload to channel
 });
 
-test('Verified user validate sku mapping page using product only in tokopedia(tags:@flacky-test-only @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @management-inventory-sku-smoke-serial)', async ({page})=>
+test('Verified user validate sku mapping page using product only in tokopedia(tags: @done-sku2 @melaka-product-list @melaka-regression-basic-stock-serial @management-inventory-sku-smoke-serial)', async ({page})=>
 {
     const product = {name:'Auto tokped ended 01', product_sku:'ATE01', }
 
