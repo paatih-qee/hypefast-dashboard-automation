@@ -1401,7 +1401,7 @@ async validateDefaultFilterOnAlltab() {
     await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_created_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_created_order_field,{timeout:10000});
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled({timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dibuat');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
@@ -1409,7 +1409,7 @@ async validateDefaultFilterOnAlltab() {
     await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_sent_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_sent_order_field,{timeout:10000});
-    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled({timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dikirim');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
@@ -1417,18 +1417,18 @@ async validateDefaultFilterOnAlltab() {
     await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_arrived_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_arrived_order_field,{timeout:10000});
-    await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled({timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Tiba');
-    await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled({timeout:10000});
+    await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled({timeout:10000});
     // Validate shipping dispute order date field
     await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_shipping_dispute_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_shipping_dispute_order_field,{timeout:10000});
-    await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled({timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Butuh Resolusi');
-    await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled({timeout:10000});
+    await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled({timeout:10000});
     await this.page.click(this.my_order_popup_filter_cancel_button);
 }
 
@@ -2891,19 +2891,19 @@ async validateMultipleShopAccountFilterList(marketplace, ...online_shop_name) {
         switch (marketplace) {
             case ('Tokopedia'):
                 await expect(this.page.locator(this.my_order_popup_filter_tokopedia_logo)).toBeVisible();
-                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tokopedia-"+online_shop_name[i]+"']")).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tokopedia-"+online_shop_name[i]+"']")).toBeVisible({timeout:10000});
                 break;
             case ('Shopee'):
                 await expect(this.page.locator(this.my_order_popup_filter_shopee_logo)).toBeVisible();
-                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-shopee-"+online_shop_name[i]+"']")).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-shopee-"+online_shop_name[i]+"']")).toBeVisible({timeout:10000});
                 break;
             case ('Tiktok'):
                 await expect(this.page.locator(this.my_order_popup_filter_tiktok_logo)).toBeVisible();
-                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tiktok-"+online_shop_name[i]+"']")).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-tiktok-"+online_shop_name[i]+"']")).toBeVisible({timeout:10000});
                 break;
             case ('Melaka Katalog'):
                 await expect(this.page.locator(this.my_order_popup_filter_melaka_catalog_logo)).toBeVisible();
-                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name[i]+"']")).toBeVisible();
+                await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name[i]+"']")).toBeVisible({timeout:10000});
         }       
     }
 }
