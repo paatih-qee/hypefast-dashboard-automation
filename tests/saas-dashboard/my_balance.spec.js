@@ -16,10 +16,10 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saaSDashboard.getLoginPage();
     registerPage = saaSDashboard.getRegisterPage();
     myBalancePage = saaSDashboard.getMyBalancePage();
-    mailtrapPage = saasDashboard.getMailtrapPage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
 });
 
-test('Unverified user access my balance menu ( tags: @melaka-my-balance )', async ({page})=>
+test('Unverified user access my balance menu ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/payment-module/unverified user access "Saldo Saya" menu.txt
@@ -34,7 +34,7 @@ test('Unverified user access my balance menu ( tags: @melaka-my-balance )', asyn
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Verified user access my balance menu when no data ( tags: @melaka-my-balance )', async ({page})=>
+test('Verified user access my balance menu when no data ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/payment-module/verified user access "Saldo Saya" menu.txt
@@ -43,7 +43,7 @@ test('Verified user access my balance menu when no data ( tags: @melaka-my-balan
         - melaka/payment-module/validate on-hold balance when has no value.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_DUMMY_BALANCE_4_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_4_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -55,33 +55,36 @@ test('Verified user access my balance menu when no data ( tags: @melaka-my-balan
     await myBalancePage.validateNoMutationBalanceData();
 });
 
-test('Validate deduct balance button is ENABLED when balance equals or more than minimum limit ( tags: @melaka-my-balance )', async ({page})=>
+test('Validate deduct balance button is ENABLED when balance equals or more than minimum limit ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/payment-module/validate deduct balance button is ENABLED when balance equals or more than minimum limit.txt
         - melaka/payment-module/validate saldo saya page when bank account already confirmed.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const balance = 25000
-    const bank_account = {account_number:'',account_name:''}
+    const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
+    const balance = '25.000'
+    //const bank_account = {account_number:'',account_name:''}
+    const bank_account = {bank_account_info:'BSI - 789654321',bank_holder_name:'Dummy Balance 1'}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyBalanceMenu();
     await myBalancePage.validateActiveBalanceAboveLimit(balance);
+    await myBalancePage.valiadateWithdrawButtonActive();
     await myBalancePage.validateConfirmedBankAccount(bank_account);
 });
 
-test('Validate deduct balance button is DISABLED and tooltip message when balance less than minimum limit ( tags: @melaka-my-balance )', async ({page})=>
+test('Validate deduct balance button is DISABLED and tooltip message when balance less than minimum limit ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/payment-module/validate deduct balance button is DISABLED when balance less than minimum limit.txt
         - melaka/payment-module/validate tooltip deduct balance button when balance less than minimum limit.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const bank_account = {account_number:'',account_name:''}
+    const account = {email:process.env[env+'_DUMMY_BALANCE_2_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_2_PASSWORD']}
+    //const bank_account = {account_number:'',account_name:''}
+    const bank_account = {bank_account_info:'CIMB - 765432987',bank_holder_name:'Dummy Balance 2'}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -91,15 +94,15 @@ test('Validate deduct balance button is DISABLED and tooltip message when balanc
     await myBalancePage.validateConfirmedBankAccount(bank_account)
 });
 
-test('Validate deduct balance button is DISABLED and tooltip message when balance equals or more than minimum limit but has no bank account ( tags: @melaka-my-balance )', async ({page})=>
+test('Validate deduct balance button is DISABLED and tooltip message when balance equals or more than minimum limit but has no bank account ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
        - melaka/payment-module/validate deduct balance button is DISABLED when balance equals or more than minimum limit but has no bank account.txt
        - melaka/payment-module/Validate tooltip deduct balance button when has no bank account.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const balance = 25000
+    const account = {email:process.env[env+'_DUMMY_BALANCE_3_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_3_PASSWORD']}
+    const balance = '25.000'
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -144,9 +147,9 @@ test('Validate saldo history when has data ( tags: @melaka-my-balance )', async 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyBalanceMenu();
-    await myBalancePage.validateMutationBalanceData(deduction_mutation)
-    await myBalancePage.validateMutationBalanceData(income_mutation)
-    await myBalancePage.validateMutationBalanceData(refund_mutation)
+    await myBalancePage.validateMutationBalanceData(deduction_mutation);
+    await myBalancePage.validateMutationBalanceData(income_mutation);
+    await myBalancePage.validateMutationBalanceData(refund_mutation);
 });
 
 test('Validate saldo history filter period and pagination ( tags: @melaka-my-balance )', async ({page})=>
@@ -172,13 +175,13 @@ test('Validate saldo history filter period and pagination ( tags: @melaka-my-bal
     await myBalancePage.validateMutationBalanceData(refund_mutation)
 });
 
-test('Validate error message when not fill mandatory field to add bank account ( tags: @melaka-my-balance )', async ({page})=>
+test('Validate error message when not fill mandatory field to add bank account ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
        - melaka/payment-module/validate error message when not fill mandatory field to add or edit bank account.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_DUMMY_BALANCE_4_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_4_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -188,21 +191,21 @@ test('Validate error message when not fill mandatory field to add bank account (
     await myBalancePage.validateInvalidInputBankAccount();
 });
 
-test('Validate error message when not fill mandatory field to edit bank account ( tags: @melaka-my-balance )', async ({page})=>
+test('Validate error message when not fill mandatory field to edit bank account ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
        - melaka/payment-module/validate error message when not fill mandatory field to add or edit bank account.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const bank_account = {}
+    const account = {email:process.env[env+'_DUMMY_BALANCE_2_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_2_PASSWORD']}
+    const bank_account = {bank_account_info:'CIMB - 765432987',bank_holder_name:'Dummy Balance 2'}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyBalanceMenu();
     await myBalancePage.validateConfirmedBankAccount(bank_account)
     await myBalancePage.clickEditBankAccount();
-    await myBalancePage.validateInvalidInputBankAccount();
+    await myBalancePage.validateInvalidInputEditBankAccount(bank_account);
 });
 
 test('Validate on-hold balance when has value ( tags: @melaka-my-balance )', async ({page})=>

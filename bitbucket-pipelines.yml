@@ -537,6 +537,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-melaka-my-balance-multi-worker
+      name: 'Reporting Tools Nightly - Single Worker'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-my-balance-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
@@ -966,6 +977,17 @@ steps:
         - node
       script:
         - npx playwright test --grep @smoke-melaka-report-tool-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
+      name: 'My Balance (Payment) - Smoke Test - My Balance (Payment) Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-my-balance-parallel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1420,6 +1442,7 @@ pipelines:
         - step: *saas-nightly-desktop-melaka-catalog-promotion-single-worker
         - step: *saas-nightly-desktop-melaka-reporting-tool-multi-worker
         - step: *saas-nightly-desktop-melaka-reporting-tool-single-worker
+        - step: *saas-nightly-desktop-melaka-my-balance-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -1475,6 +1498,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-smoke-test-inapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1576,6 +1600,7 @@ pipelines:
         - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:

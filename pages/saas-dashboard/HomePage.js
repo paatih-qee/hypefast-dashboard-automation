@@ -51,7 +51,7 @@ constructor(page) {
     this.laporan_menu = '[data-testid="home__menu__reports"]:visible';
     this.report_list_submenu = '[data-testid="home__submenu__reports_list"]:visible';
     this.download_history_submenu = '[data-testid="home__submenu__reports_history"]:visible';
-    this.my_balance_menu = '[data-testid="home__menu__my-balance"]:visible';
+    this.my_balance_menu = '[data-testid="home__menu__payment"]:visible';
 
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
