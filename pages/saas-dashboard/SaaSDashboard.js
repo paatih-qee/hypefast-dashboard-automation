@@ -56,6 +56,7 @@ const {MelakaCatalogPromotionBuyerPaymentPage} = require('./MelakaCatalogPromoti
 const {MelakaCatalogGeneralSettingPage} = require('./MelakaCatalogGeneralSettingPage');
 const {MelakaCatalogBuyerDeliveryInfoPage} = require('./MelakaCatalogBuyerDeliveryInfoPage');
 const {MelakaCatalogBuyerShippingInfoPage} = require('./MelakaCatalogBuyerShippingInfoPage');
+const {MelakaCatalogBuyerOrderTrackingPage} = require('./MelakaCatalogBuyerOrderTrackingPage');
 const {ReportListPage} = require('./ReportListPage');
 const {ReportDownloadHistoryPage} = require('./ReportDownloadHistoryPage');
 const {MyBalancePage} = require('./MyBalancePage');
@@ -123,6 +124,7 @@ constructor(page) {
     this.melakaCatalogGeneralSettingPage = new MelakaCatalogGeneralSettingPage(this.page);
     this.melakaCatalogBuyerDeliveryInfoPage = new MelakaCatalogBuyerDeliveryInfoPage(this.page);
     this.melakaCatalogBuyerShippingInfoPage = new MelakaCatalogBuyerShippingInfoPage(this.page);
+    this.melakaCatalogBuyerOrderTrackingPage = new MelakaCatalogBuyerOrderTrackingPage(this.page);
     this.reportListPage = new ReportListPage(this.page);
     this.reportDownloadHistoryPage = new ReportDownloadHistoryPage(this.page);
     this.myBalancePage = new MyBalancePage(this.page);
@@ -361,6 +363,9 @@ getMelakaCatalogBuyerShippingInfoPage(){
     return this.melakaCatalogBuyerShippingInfoPage;
 }
 
+getMelakaCatalogBuyerOrderTrackingPage(){
+    return this.melakaCatalogBuyerOrderTrackingPage;
+}
 getReportListPage(){
     return this.reportListPage;
 }
