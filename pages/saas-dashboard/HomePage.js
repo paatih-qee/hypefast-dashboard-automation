@@ -34,6 +34,8 @@ constructor(page) {
     this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
     this.my_order_menu = '[data-testid="home__menu__order"]:visible'
+    this.order_submenu = '[data-testid="home__menu__order-list"]:visible'
+    this.kasir_submenu = '[data-id="home__menu__order-cashier"]:visible'
     this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
     this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible'
     this.accounting_journal_menu = '[data-testid="home__menu__journal"]:visible'
@@ -1059,10 +1061,25 @@ async goToStockSubmenu(){
 }
 
 async goToMyOrderMenu() {
+    let pos_flag = process.env[this.env+'_POS_MENU'];
+
     // Check mobile view
     await this.checkMobileView();
-    // Go to promosi saya
+    // Go to my order
+    if (pos_flag === 'TRUE'){
+        await this.page.click(this.my_order_menu);
+        await this.page.click(this.order_submenu);
+    } else {
+        await this.page.click(this.my_order_menu);
+    }
+}
+
+async goToCashierMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to cashier page
     await this.page.click(this.my_order_menu);
+    await this.page.click(this.kasir_submenu);
 }
 
 async seeUnverifiedPopupNotification() {

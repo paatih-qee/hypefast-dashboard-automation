@@ -62,6 +62,7 @@ const {ReportDownloadHistoryPage} = require('./ReportDownloadHistoryPage');
 const {MyBalancePage} = require('./MyBalancePage');
 const {InventoryStockPage} = require('./Inventory_StockPage');
 const {InventoryStockMappingPage} = require('./Inventory_StockMappingPage');
+const {PointOfSalesProductListPage} = require('./PointOfSalesProductListpage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -130,6 +131,7 @@ constructor(page) {
     this.myBalancePage = new MyBalancePage(this.page);
     this.inventoryStockPage = new InventoryStockPage(this.page);
     this.inventoryStockMappingPage = new InventoryStockMappingPage(this.page);
+    this.pointOfSalesProductListpage = new PointOfSalesProductListPage(this.page);
 }
 
 getLandingPage(){
@@ -384,6 +386,10 @@ getInventoryStockPage() {
 
 getInventoryStockMappingPage() {
     return this.inventoryStockMappingPage;
+}
+
+getPointOfSalesProductListPage() {
+    return this.pointOfSalesProductListpage;
 }
 
 }
