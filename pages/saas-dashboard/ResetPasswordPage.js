@@ -24,7 +24,7 @@ constructor(page) {
     // Button verification
     this.reset_password_button = '//a[contains(@href,"https://dashboard.staging.melaka.io/api/accounts/self-service/recovery?")]/span'
     // avatar homepage
-    this.avatar = '[data-testid="home__menu__my-account"] > span > span:visible';
+    this.avatar = '[data-testid="home__menu__my-account"] > span:visible';
 }
 
 async validateResetPasswordForm() {

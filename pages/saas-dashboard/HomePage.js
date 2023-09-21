@@ -10,7 +10,7 @@ constructor(page) {
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     //locators
-    this.avatar = '[data-testid="home__menu__my-account"] > span > span:visible';
+    this.avatar = '[data-testid="home__menu__my-account"] > span:visible';
     // mobile view
     this.hamburger_menu = '[data-testid="home__icon__hamburger-menu"]'
     // -- sidebar menu -- //

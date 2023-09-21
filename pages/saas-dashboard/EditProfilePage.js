@@ -85,8 +85,8 @@ async sucessUpdateNameAndPhoneNumber(update_general_information_data) {
     await this.page.fill(this.popup_nomor_telepon_field, await update_general_information_data.phone);
     await this.page.click(this.popup_simpan_button);
     // Assert snackbar success update should be visible
-    // await this.page.waitForSelector(this.success_notif_update_snack_bar); still waiting fixing and test id next sprint
-    // await expect(this.page.locator(this.success_notif_update_snack_bar)).toBeVisible(); still waiting fixing and test id next sprint
+    await this.page.waitForSelector(this.success_notif_update_snack_bar);
+    await expect(this.page.locator(this.success_notif_update_snack_bar)).toBeVisible();
     // Verify  name and phone number listed have been successfully updated
     await expect(this.page.locator(this.edit_profile_nama_txt)).toContainText(await update_general_information_data.name);
     await expect(this.page.locator(this.edit_profile_nomor_telepon_txt)).toContainText(await update_general_information_data.phone);
