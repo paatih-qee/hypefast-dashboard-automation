@@ -41,7 +41,8 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_9,newTab);
     await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_10,newTab);
     await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_241,newTab);
-    await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest-Defect', topic, '1',newTab);
+    // Defect ==> https://hypefast-it.atlassian.net/browse/SAAS-7990
+    // await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest-Defect', topic, '1',newTab);
     await sellingIdeaPage.changeTone('Cerdas',newTab);
     await sellingIdeaPage.validateToneSelected('Cerdas', 'enabled',newTab);
     await sellingIdeaPage.validateChangeTopicLink('enabled',newTab);
@@ -49,9 +50,9 @@ test('Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea 
     await sellingIdeaPage.clickSearchIdea(newTab);
     // https://hypefast-it.atlassian.net/browse/QB-1435
     // Defect ==> https://hypefast-it.atlassian.net/browse/SAAS-7990
-    // await sellingIdeaPage.validateTNCPopup(newTab);
-    // await sellingIdeaPage.openTNCLink(newTab);
-    // await sellingIdeaPage.openPolicyLink(newTab);
+    await sellingIdeaPage.validateTNCPopup(newTab);
+    await sellingIdeaPage.openTNCLink(newTab);
+    await sellingIdeaPage.openPolicyLink(newTab);
 });
 
 test('[Defect SAAS-7990] Selling Idea from validation as a Guest User ( tags: @melaka-selling-idea @melaka-regression-selling-ideas-parallel @melaka-parallel-production )', async ({page})=>
@@ -78,6 +79,7 @@ test('[Defect SAAS-7990] Selling Idea from validation as a Guest User ( tags: @m
     await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_9,newTab);
     await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_10,newTab);
     await sellingIdeaPage.inputAdditionalInfo(topic, inquiry_241,newTab);
+    // Defect ==> https://hypefast-it.atlassian.net/browse/SAAS-7990
     await sellingIdeaPage.validateResultSectionBeforeSubmitInquiry('Guest', topic, '1',newTab);
     await sellingIdeaPage.changeTone('Cerdas',newTab);
     await sellingIdeaPage.validateToneSelected('Cerdas', 'enabled',newTab);

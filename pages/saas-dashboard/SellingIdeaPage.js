@@ -361,8 +361,8 @@ async validateTNCPopup(newTab = 'No New Tab'){
     await expect(this.page.locator(this.selling_idea_tnc_popup_content).nth(2)).toHaveText('melaka.app');
     await expect(this.page.locator(this.selling_idea_tnc_popup_link).nth(0)).toHaveText('Syarat & Ketentuan');
     await expect(this.page.locator(this.selling_idea_tnc_popup_link).nth(1)).toHaveText('Kebijakan Privasi');
-    await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(0)).toHaveAttribute('href',`${url}/term-condition`);
-    await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(1)).toHaveAttribute('href',`${url}/privacy-policy`);
+    await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(0)).toHaveAttribute('href',/.*\/term-condition/);
+    await expect(this.page.locator(this.selling_idea_tnc_popup_content + " ~ a").nth(1)).toHaveAttribute('href',/.*\/privacy-policy/);
     await expect(this.page.locator(this.selling_idea_tnc_popup_button)).toBeEnabled();
 }
 

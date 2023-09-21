@@ -538,7 +538,7 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &saas-nightly-desktop-melaka-my-balance-multi-worker
-      name: 'Reporting Tools Nightly - Single Worker'
+      name: 'My Balance (Payment) - Single Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
         - playwright
