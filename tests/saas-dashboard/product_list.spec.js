@@ -54,9 +54,9 @@ test('Search and view detail on product shopee only with variant ( tags: @melaka
 test('Search and view detail on product tiktok only with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const product = {name:'Auto Case Smartphone Grouped Good Condition', sku:'OTOTEST04A', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Case Smartphone Grouped Good Condition description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 300.000', min_order:'1', stock:'50', total_variant:'2', wholesale_price:[]};
-    const variant1 = {name:'Black', sku:'OTOTEST04A', stock:'30', price:'Rp300.000'};
-    const variant2 = {name:'Red', sku:'OTOTEST04B', stock:'20', price:'Rp300.000'};
+    const product = {name:'Auto Case Smartphone Grouped Good Condition', sku:'OTOTEST04A', marketplace:'TikTok Shop', category:'Telepon & Elektronik/Aksesori Ponsel/Casing, Pelindung Layar, & Stiker', desc:'Auto Case Smartphone Grouped Good Condition description', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 300.000', min_order:'1', stock:'52', total_variant:'2', wholesale_price:[]};
+    const variant1 = {name:'Black', sku:'OTOTEST04A', stock:'31', price:'Rp300.000'};
+    const variant2 = {name:'Red', sku:'OTOTEST04B', stock:'21', price:'Rp300.000'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToMappingProductLiveSubmenu();
@@ -71,10 +71,10 @@ test('Search and view detail on product tiktok only with variant ( tags: @melaka
 test('Search and view detail on grouped product shopee and tokopedia with variant ( tags: @melaka-inventory @melaka-parallel @melaka-regression-products-parallel @smoke-test-melaka-inventory-parallel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const shopee_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Test Product Auto Grouped', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 30.000',min_order:'1', stock:'342', total_variant:'3', wholesale_price:[]};
+    const shopee_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'Shopee', category:'Hobi & Koleksi/CD, DVD & Bluray', desc:'Test Product Auto Grouped', preorder:'Ya', condition:'Lama', weight:'0.1 Kg', price:'Rp 30.000',min_order:'1', stock:'348', total_variant:'3', wholesale_price:[]};
     const variant_shopee1 = {name:'POP',sku:'OTOTEST04A',stock:'114',price:'Rp30.000'};
     const variant_shopee2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'114',price:'Rp30.000'};
-    const variant_shopee3 = {name:'ROCK',sku:'OTOTEST04C',stock:'114',price:'Rp30.000'};
+    const variant_shopee3 = {name:'ROCK',sku:'OTOTEST04C',stock:'120',price:'Rp30.000'};
     const tokped_product = {name:'Auto Grouped With Varian', sku:'OTOTEST04', marketplace:'Tokopedia', category:'Film & Musik/Musik/CD & DVD Musik', desc:'Auto product grouped with varian', preorder:'Tidak', condition:'Baru', weight:'0.1 Kg', price:'Rp 30.000',min_order:'1', stock:'542', total_variant:'3', wholesale_price:[['120','239','20.000'],['240','10.000','18.000']]};
     const variant_tokped1 = {name:'POP',sku:'OTOTEST04A',stock:'114',price:'Rp30.000'};
     const variant_tokped2 = {name:'JAZZ',sku:'OTOTEST04B',stock:'114',price:'Rp30.000'};

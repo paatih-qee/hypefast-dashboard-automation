@@ -1515,6 +1515,7 @@ async clickBellNoNotification(){
 }
 
 async clickBellNotification(){
+    await this.checkNotificationReminder();
     await this.page.click(this.bell_notification_icon);
     await this.page.locator(this.notification_list_header).first().waitFor();
     await expect(this.page.locator(this.notification_list_header)).toHaveText('Notifikasi');

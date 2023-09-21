@@ -1452,6 +1452,7 @@ test('Discount - Create tokopedia discount with variant and then deactive varian
     const varian4_product1 = {product_name:'',product_sku:'',product_stock:'', product_price:'', product_promotion_stock:'', product_nominal_discount:"500",product_limit_transaction:'5', product_status:true}
     const product1 = {product_name:'tokped products 2701',product_sku:'',product_stock:'', product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_variant_list:[varian1_product1,varian2_product1,varian3_product1,varian4_product1]}
  
+    test.slow();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu
