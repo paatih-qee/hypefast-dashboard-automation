@@ -39,7 +39,7 @@ test('User open the order list page without marketplace connection and verify in
     // Validate user can access other menu
     await homePage.clickEditProfileMenu();
     // Go to my order page
-    await homePage.goToMyOrderMenu();
+    await homePage.gotoMyOrderSubmenu();
     // Validate no marketplace connected popup in the order page
     await myOrderPage.verifyNoMPConnected();
     // Validate redirected to mp connection page after click goto
@@ -85,6 +85,7 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
     await mailtrapPage.verifyEmail(await new_user1.email);
     // Go to login page
     await loginPage.goToLoginPage();
+    await homePage.checkNotificationReminder();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
@@ -102,7 +103,7 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
     // Update email using random email and verify email success updated in edit profile page
     await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
     // Go to my order page
-    await homePage.goToMyOrderMenu();
+    await homePage.gotoMyOrderSubmenu();
     await homePage.seeUnverifiedPopupNotification();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();

@@ -1074,6 +1074,10 @@ async goToMyOrderMenu() {
     }
 }
 
+async gotoMyOrderSubmenu() {
+    await this.page.click(this.order_submenu);
+}
+
 async goToCashierMenu() {
     // Check mobile view
     await this.checkMobileView();

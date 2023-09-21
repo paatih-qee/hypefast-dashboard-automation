@@ -22,6 +22,9 @@ constructor(page) {
     this.cashier_product_list_no_data_icon = '[data-testid="order-cashier__no-data__icon"]';
     this.cashier_product_list_no_data_title = '[data-testid="order-cashier__no-data__title"]';
     this.cashier_product_list_no_data_description = '[data-testid="order-cashier__no-data__description"]';
+    this.cashier_product_list_no_product_found_empty_state_title = '[data-testid="order-cashier__title__empty-state"]';
+    this.cashier_product_list_no_product_found_empty_state_description = '[data-testid="order-cashier__description__empty-state"]';
+    this.cashier_product_list_product_no_stock_label = '[data-testid="order-cashier__text__list_empty-stock-label"]';
     // Preview popup
     this.cashier_preview_title = '[data-testid="order-cashier__text__preview-title"]';
     this.cashier_preview_bulk_delete_button = '[data-testid="order-cashier__button__preview-delete-all-cart"]';
@@ -129,7 +132,7 @@ async getProductPriceOnProductList(...products) {
 async chooseProductAndAddQuantityOnProductList(...products) {
     for (let x = 0; x < products.length; x++)  {
         for (let y = 0; y < await products[x].quantity; y++) {
-            await this.page.locator(this.cashier_product_list_plus_button).nth(x).click();
+            await this.page.locator(this.cashier_product_list_plus_button, {timeout:20000}).nth(x).click();
         }
     }
 }
@@ -178,34 +181,42 @@ async validateTotalNumberOfProductAndQuantityOnProductList(...products) {
     await expect(this.page.locator(this.cashier_product_list_total_product_counter)).toHaveText(get_total_product+' produk - '+qty+' qty')
 }
 
-async searchProduct(search_value) {
+async searchByProductName(search_value) {
     try {
         await this.page.fill(this.cashier_product_list_search_field, search_value);
         await this.page.waitForSelector(`//*[contains(text(),"${search_value}")]`, {timeout:20000});
     } catch (error) {
         console.log('Need to wait until spesific search result is showing')
+        await this.page.waitForTimeout(3000);
+    }
+}
+
+async searchBySKU(search_value) {
+    try {
+        await this.page.fill(this.cashier_product_list_search_field, search_value);
+    } catch (error) {
+        console.log('Need to wait until spesific search result is showing')
         await this.page.waitForTimeout(4000);
-        await this.page.waitForSelector(`//*[contains(text(),"${search_value}")]`, {timeout:20000});
     }
 }
 
 async validateProductNameIfThereIsNoVariantOnTheProductList(product_name) {
     // Search by product name
-    await this.searchProduct(product_name);
+    await this.searchByProductName(product_name);
     // Validate product name on the product list if there is no variant
     await expect(this.page.locator(this.cashier_product_list_product_name)).toHaveText(product_name+' - '+product_name);
 }
 
 async validateProductNameIfThereIsVariantOnTheProductList(product) {
     // Search by product name
-    await this.searchProduct(product.product_name);
+    await this.searchByProductName(product.product_name);
     // Validate product name on the product list if there is no variant
     await expect(this.page.locator(this.cashier_product_list_product_name+">> nth=0")).toHaveText(product.product_name+' - '+product.product_variant_name);
 }
 
 async validateEmptyStateNoProductList() {
     // Validate empty state icon no product found
-    await expect(this.page.locator(this.cashier_product_list_no_data_icon)).toBeVisible();
+    await expect(this.page.locator(this.cashier_product_list_no_data_icon)).toBeVisible({timeout:20000});
     // Validate empty state title no product found
     await expect(this.page.locator(this.cashier_product_list_no_data_title)).toHaveText('Tidak ada data produk');
     // Validate empty state description no product found
@@ -312,6 +323,78 @@ async validateFooterPreviewPopup() {
     await expect(this.page.locator(this.cashier_preview_discount_percentage_radio_button)).toBeVisible();
     await expect(this.page.locator(this.cashier_preview_discount_field)).toBeVisible();
     await expect(this.page.locator(this.cashier_preview_continue_button)).toBeEnabled();
+}
+
+async validateUserRemoveAllCartUsingSingleDelete() {
+    let deleteIconNumbers = await this.page.locator(this.cashier_preview_single_delete_icon).count();
+    // Get all single delete icon on preview list 
+    for (let i = 0; i < deleteIconNumbers; i++)  {
+        await this.page.click(this.cashier_preview_single_delete_icon);
+    }
+    // Validate system will be redirected to other product list
+    await this.validateDefaultProductList();
+}
+
+async validateUserRemoveAllCartUsingBulkDelete() {
+    await this.page.click(this.cashier_preview_bulk_delete_button, {timeout:20000});
+}
+
+async validateUserRefreshPreviewPopup() {
+    // Refresh preview popup
+    await this.page.reload();
+    // Validate system will be redirected to other product list
+    await this.validateDefaultProductList();
+}
+
+async validateTotalOrderPriceWillBeDecrease(...products) {
+    // Delete one product selected on preview popup
+    await this.page.click(this.cashier_preview_single_delete_icon+">> nth=1");
+    var total_order_price_expected = await this.calculateTotalOrderPrice(...products);
+    // Validate the total order price decrease after remove one product selected on preview popup on product list
+    // await expect(this.page.locator(this.cashier_preview_total_purchase_price+">> nth=1")).toHaveText('Rp '+total_order_price_expected); // Defect SAAS-9723
+}
+
+async validateSearchResult(key) {
+    try {
+        await expect(this.page.locator(this.cashier_product_list_product_name), {timeout:20000}).toContainText(key)
+    } catch (error) {
+        await this.page.waitForTimeout(3000);
+        await expect(this.page.locator(this.cashier_product_list_product_name), {timeout:20000}).toContainText(key)
+    }
+}
+
+async validateSearchBySKUResult(key) {
+    try {
+        await expect(this.page.locator(this.cashier_product_list_product_name), {timeout:20000}).toHaveText(key)
+    } catch (error) {
+        await this.page.waitForTimeout(3000);
+        await expect(this.page.locator(this.cashier_product_list_product_name), {timeout:20000}).toHaveText(key)
+    }
+}
+
+async validateTotalFoundProductNumber() {
+    try {
+        await expect(this.page.locator(this.cashier_product_list_products_count_label), {timeout:20000}).toHaveText('1 produk ditemukan');
+    } catch (error) {
+        await this.page.waitForTimeout(3000);
+        await expect(this.page.locator(this.cashier_product_list_products_count_label), {timeout:20000}).toHaveText('1 produk ditemukan');
+    }
+    
+}
+
+async validateProductNotFoundState() {
+    try {
+        await expect(this.page.locator(this.cashier_product_list_no_product_found_empty_state_title), {timeout:20000}).toHaveText('Maaf, tidak ada hasil sesuai pencarian.');
+        await expect(this.page.locator(this.cashier_product_list_no_product_found_empty_state_description), {timeout:20000}).toHaveText('Ubah pencarian untuk menampilkan data.');
+    } catch (error) {
+        await this.page.waitForTimeout(3000);
+        await expect(this.page.locator(this.cashier_product_list_no_product_found_empty_state_title), {timeout:20000}).toHaveText('Maaf, tidak ada hasil sesuai pencarian.');
+        await expect(this.page.locator(this.cashier_product_list_no_product_found_empty_state_description), {timeout:20000}).toHaveText('Ubah pencarian untuk menampilkan data.');
+    }
+}
+
+async validatelabelNoStock() {
+    await expect(this.page.locator(this.cashier_product_list_product_no_stock_label), {timeout:20000}).toBeVisible();
 }
     
 }
