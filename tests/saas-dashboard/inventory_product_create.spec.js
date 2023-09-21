@@ -1,0 +1,412 @@
+const {test} = require('@playwright/test');
+const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas');
+const { InventoryProductPage } = require('../../pages/saas-dashboard/Inventory_ProductPage');
+let env = process.env.ENV;
+let saaSDashboard, landingPage, homePage, loginPage, editProfilePage, editProfileChangeEmailPage, editProfileChangePasswordPage,
+productListPage, managementInventoryProductListPage, managementInventoryStockInPage, managementInventoryStockOutPage, managementInventoryStockMovementPage,
+detailEventPage, inventoryProductPage, inventoryProductAddProductPage
+
+test.describe.configure({ mode: 'parallel' });
+
+test.beforeEach(async({page}, testInfo)=>
+{
+    console.log(`Running ${testInfo.title}`);
+    console.log(`Worker : ${testInfo.parallelIndex}`);
+    saaSDashboard = new SaaSDashboard(page);
+    landingPage = saaSDashboard.getLandingPage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
+    loginPage = saaSDashboard.getLoginPage();
+    editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
+    editProfileChangePasswordPage = saaSDashboard.getChangePasswordPage();
+    homePage = saaSDashboard.getHomePage();
+    productListPage = saaSDashboard.getProductListPage();
+    managementInventoryProductListPage = saaSDashboard.getManagementInventoryProductListPage();
+    managementInventoryStockInPage = saaSDashboard.getManagementInventoryStockInPage();
+    managementInventoryStockOutPage = saaSDashboard.getManagementInventoryStockOutPage();
+    managementInventoryStockMovementPage = saaSDashboard.getManagementInventoryStockMovementPage();
+    inventoryProductPage = saaSDashboard.getInventoryProductPage();
+    inventoryProductAddProductPage = saaSDashboard.getInventoryProductAddProductPage();
+    detailEventPage = saaSDashboard.getDetailEventPage();
+});
+
+test('Verified user validate add product form - wrong input (tags:@test-done @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name:'', description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+
+    // saas-224
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessAddNewProduct();
+    // validate add melaka product form
+    await inventoryProductAddProductPage.validateAddProductWrongInput(add_product);
+});
+
+test('Verified user validate add product form - valid input (tags:@test-done @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+
+    // saas-224
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessAddNewProduct();
+    // validate add melaka product form
+    await inventoryProductAddProductPage.validateAddProductMelakaInput(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.accessPopUpAddShopChannel();
+    await inventoryProductAddProductPage.validatePopUpAddShopChannel(shopee, tokopedia, tiktok);
+});
+
+test('Verified user validate add product shop popup - cant add (tags:@test-done @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name:'', description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+
+    // saas-224
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessAddNewProduct();
+    // validate add melaka product form
+    await inventoryProductAddProductPage.accessPopUpAddShopChannel();
+    await inventoryProductAddProductPage.validateFormNotComplete();
+});
+
+test('Verified user validate add product with variant form - wrong input(tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+    const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await managementInventoryProductListPage.accessAddProduct();
+    // validate product in sku mapping
+    await managementInventoryAddMelakaProductPage.validateVariantWrongInput(product,variant);
+});
+
+test('Verified user validate add product with variant form - valid input(tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+    const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    // validate product in sku mapping
+});
+
+test('Verified user validate add product form - close form master products (tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name:'', description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+
+    // saas-224
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await managementInventoryProductListPage.accessAddProduct();
+    // validate add melaka product form
+    await managementInventoryAddMelakaProductPage.validateProductWrongInput(add_product);
+});
+
+test('Verified user validate add product shop - validate tokopedia form (tags:@test-run @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessAddNewProduct();
+    // validate add melaka product form
+    await inventoryProductAddProductPage.validateAddProductMelakaInput(add_product);
+    await inventoryProductAddProductPage.getProductValue(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.accessPopUpAddShopChannel();
+    await inventoryProductAddProductPage.validateSelectShopChannel('tokopedia');
+    await inventoryProductAddProductPage.revalidateShopSelection('tokopedia', tokopedia);
+    // access to tab shop
+    await inventoryProductAddProductPage.accessShopChannelTab('tokopedia', tokopedia);
+    await inventoryProductAddProductPage.validateInitialChannelForm('tokopedia',add_product);
+});
+
+test('Verified user validate add product shop - validate shopee form (tags:@test-run @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessAddNewProduct();
+    // validate add melaka product form
+    await inventoryProductAddProductPage.validateAddProductMelakaInput(add_product);
+    await inventoryProductAddProductPage.getProductValue(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.accessPopUpAddShopChannel();
+    await inventoryProductAddProductPage.validateSelectShopChannel('shopee');
+    await inventoryProductAddProductPage.revalidateShopSelection('shopee', shopee);
+    // access to tab shop
+    await inventoryProductAddProductPage.accessShopChannelTab('shopee', shopee);
+    await inventoryProductAddProductPage.validateInitialChannelForm('shopee', add_product);
+});
+
+test('Verified user validate add product shop - validate tiktok form (tags:@test-run @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessAddNewProduct();
+    // validate add melaka product form
+    await inventoryProductAddProductPage.validateAddProductMelakaInput(add_product);
+    await inventoryProductAddProductPage.getProductValue(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.accessPopUpAddShopChannel();
+    await inventoryProductAddProductPage.validateSelectShopChannel('tiktok');
+    await inventoryProductAddProductPage.revalidateShopSelection('tiktok', tiktok);
+    // access to tab shop
+    await inventoryProductAddProductPage.accessShopChannelTab('tiktok', tiktok);
+    await inventoryProductAddProductPage.validateInitialChannelForm('tiktok', add_product);
+});
+
+test('Verified user validate add product shop - validate melaka market form (tags:@test-run @inventory-product @product-crud)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessAddNewProduct();
+    // validate add melaka product form
+    await inventoryProductAddProductPage.validateAddProductMelakaInput(add_product);
+    await inventoryProductAddProductPage.getProductValue(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.accessPopUpAddShopChannel();
+    await inventoryProductAddProductPage.validateSelectShopChannel('melaka');
+    await inventoryProductAddProductPage.revalidateShopSelection('melaka', melakamarket);
+    // access to tab shop
+    await inventoryProductAddProductPage.accessShopChannelTab('melaka', melakamarket);
+    await inventoryProductAddProductPage.validateInitialChannelForm('melaka', add_product);
+});
+
+test('Verified user validate add product shop - validate delete tokopedia form (tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+    const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+});
+
+test('Verified user validate add product shop - validate delete shopee form (tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+    const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+});
+
+test('Verified user validate add product shop - validate delete tiktok form (tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+    const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+});
+
+test('Verified user validate add product shop - validate delete melaka market form (tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+    const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+});
+
+test('Verified user validate add product shop - validate edit tokopedia form (tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+    const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+});
+
+test('Verified user validate add product shop - validate edit shopee form (tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+    const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+});
+
+test('Verified user validate add product shop - validate edit tiktok form (tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+    const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+});
+
+test('Verified user validate add product shop - validate edit melaka market form (tags: @inventory-product @product-crud)', async ({page})=>
+{
+    const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+    const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+});
+
+

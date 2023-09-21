@@ -64,6 +64,11 @@ async validateProductListInitialState(){
     await expect(this.page.locator(this.product_list_add_new_button)).toBeVisible();
     await expect(this.page.locator(this.save_button)).toBeDisabled();
 }
+
+async accessAddNewProduct(){
+    await this.page.click(this.product_list_add_new_button);
+    await expect(this.page).toHaveURL(/.*\/new-product/);
+}
     
 }
     

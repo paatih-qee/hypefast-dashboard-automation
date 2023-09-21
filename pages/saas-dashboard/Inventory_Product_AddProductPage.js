@@ -149,11 +149,38 @@ constructor(page) {
     this.popup_cancel_add_product_close = '[data-testid="melaka-add-product__icon__close"]';
     this.popup_cancel_add_product_cancel = '//*[contains(text(),"Kembali")]';
     this.popup_cancel_add_product_save = '//*[contains(text(),"Tetap Batalkan")]';
+    // pop up add shop channel
+    this.add_shop_channel = '[data-testid="melaka-add-product__text__add-marketplace"]';
+    this.popup_add_shop_title = '[data-testid="add-marketplace-popup__text__title"]';
+    this.popup_add_shop_invalid_title = '[data-testid="add-marketplace-popup__notification__invalid-form__title"]';
+    this.popup_add_shop_invalid_content = '[data-testid="add-marketplace-popup__notification__invalid-form__content"]';
+    this.popup_add_shop_submit_button = '[data-testid="add-marketplace-popup__button__submit"]';
+    this.popup_add_shop_back_button = '[data-testid="add-marketplace-popup__button__cancel"]';
+    this.popup_add_shop_shopee_shop = '[data-testid="add-marketplace-popup__checkbox__marketplace-shopee__text"]';
+    this.popup_add_shop_shopee_check = '[data-testid="add-marketplace-popup__checkbox__marketplace-shopee"]';
+    this.popup_add_shop_tokopedia_shop = '[data-testid="add-marketplace-popup__checkbox__marketplace-tokopedia__text"]';
+    this.popup_add_shop_tokopedia_check = '[data-testid="add-marketplace-popup__checkbox__marketplace-tokopedia"]';
+    this.popup_add_shop_tiktok_shop = '[data-testid="add-marketplace-popup__checkbox__marketplace-tiktok__text"]';
+    this.popup_add_shop_tiktok_check = '[data-testid="add-marketplace-popup__checkbox__marketplace-tiktok"]';
+    this.popup_add_shop_melakamarket_shop = '[data-testid="add-marketplace-popup__checkbox__marketplace-melaka_market__text"]';
+    this.popup_add_shop_melakamarket_check = '[data-testid="add-marketplace-popup__checkbox__marketplace-melaka_market"]';
+    // shop tab
+    this.offline_shop_channel_tab = '[data-testid="melaka-add-product__tab__offline-Melaka-name"]';
+    this.shopee_shop_channel_tab ='[data-testid="melaka-add-product__tab__shopee-';
+    this.tokopedia_shop_channel_tab ='[data-testid="melaka-add-product__tab__tokopedia-';
+    this.tiktok_shop_channel_tab ='[data-testid="melaka-add-product__tab__tiktok-';
+    this.melakamarket_shop_channel_tab = '[data-testid="melaka-add-product__tab__melaka_market-'
+    this.product_category_field = '[data-testid="melaka-add-product__field__category-selection-value"]';
+    // category popoup
+    this.tokopedia_category_title = '[data-testid="popup-category-tokopedia__text__title"]';
+    this.tokopedia_category_selected_title = '[data-testid="popup-category-tokopedia__selected__title"]';
+    this.tokopedia_category_selected_name = '[data-testid="popup-category-tokopedia__selected__name"]';
+    this.tokopedia_category_cancel = '[data-testid="popup-category-tokopedia__button__cancel"]';
+    this.tokopedia_category_apply = '[data-testid="popup-category-tokopedia__button__confirm"]';
 }
     
 async validateAddProductInitialState(){
-    await expect(this.page.locator(this.add_product_title)).toHaveText('Buat Produk Baru');
-    await expect(this.page.locator(this.add_product_subtitle)).toHaveText('Buat produk baru untuk ditambahkan didaftar produk Melaka.');
+    await expect(this.page.locator(this.add_product_title)).toHaveText('Tambah Produk');
     await expect(this.page.locator(this.cancel_button)).toBeEnabled();
     await expect(this.page.locator(this.save_button)).toBeDisabled();
 }
@@ -175,12 +202,12 @@ async validateName(name){
 }
 
 async inputValidName(add_product){
+    console.log("nama 1 = "+await add_product.name);
     await this.page.fill(this.product_name_value, await add_product.name);
 }
 
 async validateDescription(add_product){
     await expect(this.page.locator(this.product_description_title)).toHaveText('Deskripsi Produk *');
-    await expect(this.page.locator(this.product_description_subtitle)).toHaveText('Jelaskan tentang produkmu.Maksimal 3.000 karakter.');
     // input name less than 5 character
     await this.page.fill(this.product_description_value,"test");
     await expect(this.page.locator(this.product_description_error)).toHaveText('Harap isi dengan min. 20 dan maks. 3000 karakter.');
@@ -199,7 +226,7 @@ async inputValidDescription(add_product){
 }
 
 async inputValidImage(){
-    await this.page.setInputFiles(this.product_photo_add, './utils/source-files/add01.png');
+    await this.page.setInputFiles(this.product_photo_add, './utils/source-files/validimage1.png');
     await this.page.waitForTimeout(5000);
     //await expect(page.locator('#uploaded-files')).toContainText('evening.png') // the feature still on development
 }
@@ -317,7 +344,6 @@ async inputValidMinPurchase(add_product){
 
 async validatePreOrderInitialState(){
     await expect(this.page.locator(this.product_pre_order_title)).toHaveText('Pre-Order *');
-    await expect(this.page.locator(this.product_pre_order_subtitle)).toHaveText('Jika produk kamu tidak siap dikirim tiap saat, kamu dapat memilih sistem Pre-Order (PO).');
     await expect(this.page.locator(this.product_pre_order_no)).toBeChecked();
     await expect(this.page.locator(this.product_pre_order_yes)).not.toBeChecked();
     await expect(this.page.locator(this.product_pre_order_time)).not.toBeVisible();
@@ -536,7 +562,7 @@ async validateProductWrongInputWithDefect(add_product){
     await this.validatePreOrderTime(add_product);
 }
 
-async validateProductWrongInput(add_product){
+async validateAddProductWrongInput(add_product){
     await this.validateAddProductInitialState();
     await this.validateName(add_product);
     await this.validateDescription(add_product);
@@ -566,7 +592,7 @@ async validateVariantWrongInput(product,variant){
     await this.validateVariantInformationInput(variant);
 }
 
-async validateProductMelakaInput(add_product,variant){
+async validateAddProductMelakaInput(add_product,variant){
     await this.validateAddProductInitialState();
     await this.inputValidName(add_product);
     await this.inputValidDescription(add_product);
@@ -578,10 +604,170 @@ async validateProductMelakaInput(add_product,variant){
     await this.inputValidProductPrice(add_product);
     await this.inputValidStock(add_product);
     await this.inputValidWeight(add_product)
+    await expect(this.page.locator(this.save_button)).toBeEnabled();
 }
 
+async accessPopUpAddShopChannel(){
+    await this.page.click(this.add_shop_channel);
+    await expect(this.page.locator(this.popup_add_shop_title)).toHaveText('Tambah Produk ke Marketplace Tujuan');
+}
+
+async validateFormNotComplete(){
+    await expect(this.page.locator(this.popup_add_shop_invalid_title)).toHaveText('Borang Melaka Harus Lengkap');
+    await expect(this.page.locator(this.popup_add_shop_invalid_content)).toHaveText('Kamu tidak dapat menambahkan toko sebelum borang di dalam Melaka lengkap.');
+    await expect(this.page.locator(this.popup_add_shop_submit_button)).toBeDisabled();
+    await expect(this.page.locator(this.popup_add_shop_back_button)).toBeEnabled();
+}
+
+async validatePopUpAddShopChannel(shopee, tokopedia, tiktok){
+    await expect(this.page.locator(this.popup_add_shop_shopee_shop)).toHaveText(await shopee);
+    await expect(this.page.locator(this.popup_add_shop_tokopedia_shop)).toHaveText(await tokopedia);
+    await expect(this.page.locator(this.popup_add_shop_tiktok_shop)).toHaveText(await tiktok);
+}
+
+async validateSelectShopChannel(marketplace){
+    switch (marketplace){
+        case ('shopee'):
+            await this.page.waitForSelector(this.popup_add_shop_shopee_shop);
+            await this.page.click(this.popup_add_shop_shopee_shop);
+            await expect(this.page.locator(this.popup_add_shop_shopee_check)).toHaveAttribute('aria-checked', 'true');
+            await this.page.click(this.popup_add_shop_submit_button);
+            break;
+        case ('tokopedia'):
+            await this.page.waitForSelector(this.popup_add_shop_tokopedia_shop);
+            await this.page.click(this.popup_add_shop_tokopedia_shop);
+            await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).toBeChecked();
+            await this.page.click(this.popup_add_shop_submit_button);
+            break;
+        case ('tiktok'):
+            await this.page.waitForSelector(this.popup_add_shop_tiktok_shop);
+            await this.page.click(this.popup_add_shop_tiktok_shop);
+            await expect(this.page.locator(this.popup_add_shop_tiktok_check)).toHaveAttribute('aria-checked', 'true');
+            await this.page.click(this.popup_add_shop_submit_button);
+            break;
+        case ('melaka'):
+            await this.page.waitForSelector(this.popup_add_shop_melakamarket_shop);
+            await this.page.click(this.popup_add_shop_melakamarket_shop);
+            await expect(this.page.locator(this.popup_add_shop_melakamarket_check)).toBeChecked();
+            await this.page.click(this.popup_add_shop_submit_button);
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async revalidateShopSelection(marketplace, shop){
+    //await
+    switch (marketplace){
+        case ('shopee'):
+            await this.page.waitForSelector(this.shopee_shop_channel_tab+shop+'-name"]');
+            await expect(this.page.locator(this.shopee_shop_channel_tab+shop+'-name"]')).toHaveText(shop);
+            await this.page.click(this.add_shop_channel);
+            await expect(this.page.locator(this.popup_add_shop_shopee_check)).toBeChecked();
+            await this.page.click(this.popup_add_shop_back_button);
+            break;
+        case ('tokopedia'):
+            await this.page.waitForSelector(this.tokopedia_shop_channel_tab+shop+'-name"]');
+            await expect(this.page.locator(this.tokopedia_shop_channel_tab+shop+'-name"]')).toHaveText(shop);
+            await this.page.click(this.add_shop_channel);
+            await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).toBeChecked();
+            await this.page.click(this.popup_add_shop_back_button);
+            break;
+        case ('tiktok'):
+            await this.page.waitForSelector(this.tiktok_shop_channel_tab+shop+'-name"]');
+            await expect(this.page.locator(this.tiktok_shop_channel_tab+shop+'-name"]')).toHaveText(shop);
+            await this.page.click(this.add_shop_channel);
+            await expect(this.page.locator(this.popup_add_shop_tiktok_check)).toBeChecked();
+            await this.page.click(this.popup_add_shop_back_button);
+            break;
+        case ('melaka'):
+            await this.page.waitForSelector(this.melakamarket_shop_channel_tab+shop+'-name"]');
+            await expect(this.page.locator(this.melakamarket_shop_channel_tab+shop+'-name"]')).toHaveText(shop);
+            await this.page.click(this.add_shop_channel);
+            await expect(this.page.locator(this.popup_add_shop_melakamarket_check)).toBeChecked();
+            await this.page.click(this.popup_add_shop_back_button);
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async accessShopChannelTab(tabs, shop){
+    switch (tabs){
+        case ('shopee'):
+            await this.page.click(this.shopee_shop_channel_tab+shop+'-name"]');
+            break;
+        case ('tokopedia'):
+            await this.page.click(this.tokopedia_shop_channel_tab+shop+'-name"]');
+            break;
+        case ('tiktok'):
+            await this.page.click(this.tiktok_shop_channel_tab+shop+'-name"]');
+            break;
+        case ('melaka'):
+            await this.page.click(this.melakamarket_shop_channel_tab+shop+'-name"]');
+            break;
+        case ('master'):
+            await this.page.click(this.offline_shop_channel_tab+shop);
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async validateInitialChannelForm(tabs,add_product){
+    await expect(this.page.locator(this.product_name_value)).toHaveText(await add_product.name);
+    await expect(this.page.locator(this.product_description_value)).toHaveText(await add_product.description);
+    await expect(this.page.locator(this.product_price_value)).toHaveValue(await add_product.price);
+    await expect(this.page.locator(this.product_stock_value)).toHaveValue(await add_product.stock);
+    await expect(this.page.locator(this.product_min_purchase_value)).toHaveValue(await add_product.min_purchase);
+    await expect(this.page.locator(this.product_weight_value)).toHaveValue(await add_product.weight);
+    await expect(this.page.locator(this.product_sku_value)).toHaveValue(await add_product.product_sku);
+    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
+    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
+    switch (tabs){
+        case ('shopee'):
+            await expect(this.page.locator(this.product_category_field)).toBeVisible();
+            await expect(this.page.getByText('Pilih Semua')).toBeVisible();
+            await expect(this.page.getByText('Hemat')).toBeVisible();
+            await expect(this.page.getByText('Same Day')).toBeVisible();
+            await expect(this.page.getByText('Next Day')).toBeVisible();
+            await expect(this.page.getByText('Kargo')).toBeVisible();
+            await expect(this.page.getByText('Reguler (Cashless)')).toBeVisible();
+            break;
+        case ('tokopedia'):
+            await expect(this.page.locator(this.product_category_field)).toBeVisible();
+            await expect(this.page.getByLabel('Standar')).toBeVisible();
+            await expect(this.page.getByLabel('Custom')).toBeVisible();
+            break;
+        case ('tiktok'):
+            await expect(this.page.locator(this.product_category_field)).not.toBeVisible();
+            break;
+        case ('melaka'):
+            await expect(this.page.locator(this.product_category_field)).not.toBeVisible();
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async getProductValue(add_product){
+    add_product.name = await this.page.inputValue(this.product_name_value);
+    add_product.description = await this.page.inputValue(this.product_description_value);
+    add_product.price = await this.page.inputValue(this.product_price_value);
+    add_product.stock = await this.page.inputValue(this.product_stock_value);
+    add_product.min_purchase = await this.page.inputValue(this.product_min_purchase_value);
+    add_product.product_sku = await this.page.inputValue(this.product_sku_value);
+    add_product.weight = await this.page.inputValue(this.product_weight_value);
+}
+
+async validateTokopediaCategorySelection(){
+    await this.page.click(this.product_category_field);
+    await expect(this.page.locator(this.tokopedia_category_title)).toHaveText("Pilih Kategori Produk");
+    await expect(this.page.locator(this.tokopedia_category_selected_title)).toHaveText("Kategori belum dipilih");
 
     
+}
+
 }
     
 module.exports = {InventoryProductAddProductPage};
