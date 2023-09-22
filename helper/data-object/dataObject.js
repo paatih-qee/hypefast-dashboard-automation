@@ -174,4 +174,9 @@ function listCities(province_id){
             break;
     }
 }
-module.exports = {listProvinces, listCities}
+
+function listDeliveryCompanies(){
+  const list_delivery_companies = [{"id":1,"name":"TIKI"}]
+  return list_delivery_companies
+}
+module.exports = {listProvinces, listCities, listDeliveryCompanies}

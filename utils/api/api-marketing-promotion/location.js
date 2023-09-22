@@ -1,6 +1,6 @@
 const { expect } = require("@playwright/test");
-const {listProvinces} = require('../../../helper/data-object/location');
-const {listCities} = require('../../../helper/data-object/location')
+const {listProvinces} = require('../../../helper/data-object/dataObject');
+const {listCities} = require('../../../helper/data-object/dataObject')
 
 class LocationAPI
 {
