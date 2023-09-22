@@ -1060,6 +1060,28 @@ async goToStockSubmenu(){
     await this.page.locator(this.manajemen_inventory_stock_submenu).click();
 }
 
+async goToDaftarProdukSubmenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Expand produk & stok
+    await this.page.locator(this.manajemen_inventory_menu).click({timeout:5000});
+    // Open daftar produk
+    await this.page.waitForSelector(this.manajemen_inventory_product_list_submenu);
+    await this.page.locator(this.manajemen_inventory_product_list_submenu).click({timeout:5000});
+    await expect(this.page).toHaveURL(/.*\/inventory\/products/,{timeout:5000});
+    await expect(this.page.locator(this.breadcrumb_produk_stok_link)).toBeVisible({timeout:5000});
+}
+
+async goToPemetaanProdukSubmenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Expand produk & stok
+    await this.page.locator(this.manajemen_inventory_menu).click({timeout:5000});
+    // Go to pemetaan produk (live)
+    await this.page.locator(this.manajemen_inventory_product_mapping_submenu).click({timeout:5000});
+    await expect(this.page).toHaveURL(/.*\/inventory\/master-product-data/,{timeout:5000});
+}
+
 async goToMyOrderMenu() {
     let pos_flag = process.env[this.env+'_POS_MENU'];
 

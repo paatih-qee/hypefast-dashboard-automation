@@ -414,3 +414,20 @@ test('User validate search product not found (tags:@search-done @inventori-stok-
     // validate search by product sku
     await managementInventoryProductListPage.searchProductNotFound();
 });
+
+test('User validate daftar produk and pemetaan produk on mobile view (tags:@melaka-mobile-smoke-test-parallel)', async ({page})=>
+{
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    // access to daftar produk page on mobile view
+    await homePage.goToDaftarProdukSubmenu();
+    // validate daftar produk page on mobile view
+    await managementInventoryProductListPage.validateProductListPageStaticText();
+    // access to pemetaan produk page on mobile view
+    await homePage.goToPemetaanProdukSubmenu();
+    // validate pemetaan produk page on mobile view
+    await productListPage.validateProductIsExist();
+});
