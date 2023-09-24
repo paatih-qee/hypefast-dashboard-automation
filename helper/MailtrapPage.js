@@ -53,6 +53,11 @@ constructor(page) {
     this.my_inbox = '[title="My Inbox"]'
     // Expired Connection
     this.expired_connection_title = '(//h1[contains(text(),"Koneksi Toko Online Kedaluwarsa!")])[1]';
+
+    // Bank Account Confirmation
+    this.subject_email_bank_account_confirmation = '//h1[contains(text(),"Verifikasi Penambahan Akun Tujuan Penarikan Saldo")]'
+    this.banner_image = 'tr > td > div > a > img'
+    this.confirmation_button = '[data-testid="email__button__verifikasi-email"]'
 }
 
 async loginToMailtrap(inbox) {
@@ -94,6 +99,27 @@ async goToMyInbox(){
 
 async verifyEmail(email) {
     await this.loginToMailtrap('my inbox');
+    await this.searchEmailonInbox(email);
+    await this.page.waitForSelector(this.message_list);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click()
+    ]);
+    await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(/.*\/dashboard*/);
+    await newPage.close();
+}
+
+async verifyEmailWithoutLogin(email) {
+    try {
+        await this.page.goto(this.url, {timeout:30000});
+      } catch (err) {
+        console.log('will reload, load mailtrap page is timed out:', err);
+        await this.page.reload();
+    }
+    await this.goToMyInbox();
     await this.searchEmailonInbox(email);
     await this.page.waitForSelector(this.message_list);
     await this.page.click(this.message_list);
@@ -271,6 +297,87 @@ async verifyExpiredEmailConnection(marketplace, login_state, email) {
         throw Error('For verifyExpiredEmailConnection, please input login_state of: login or logout');
     }
     await expiredCon.close();
+}
+
+async openDevInboxWithoutLogin(){
+    await this.page.goto(this.url, {timeout:30000});
+    await this.goToDevEnvironmentInbox();
+}
+
+async verifyBankAccountWithoutLogin(bank_account, account) {
+    let original_date = dateFormater.getTomorrowDateTime();
+    let originalString = original_date.toString();
+    let expired_time = originalString.slice(0, -3);
+    const footer_disclaimer = 'Harap abaikan email ini bila kamu tidak mengajukan penambahan atau pengubahan akun bank.'
+    const greetings = 'Halo '+await account.name+','
+    const body_header = 'Kamu baru saja mengajukan Akun Bank Tujuan Penarikan dengan perincian sebagai berikut:'
+
+    try {
+        await this.openDevInboxWithoutLogin()
+    } catch (error) {
+        await this.loginToMailtrap('dev env');
+    }
+    await this.searchEmailonInbox(await account.email);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    //verify email content
+    await expect(this.page.locator(this.subject_email_bank_account_confirmation)).toHaveText('Verifikasi Penambahan Akun Tujuan Penarikan Saldo');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(0)).toHaveText(greetings);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(1)).toHaveText(body_header);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(2)).toHaveText('Nama Bank');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(3)).toHaveText(bank_account.bank);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(4)).toHaveText('Nomor Rekening');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(5)).toHaveText(bank_account.number);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(6)).toHaveText('Nama Pemilik Rekening');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(7)).toHaveText(bank_account.name);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(8)).toContainText('Silakan melakukan konfirmasi sebelum');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(8)).toContainText(expired_time);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.confirmation_button)).toHaveText('Konfirmasi Akun Bank Tujuan Penarikan');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(9)).toHaveText(footer_disclaimer);
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.confirmation_button).click()
+    ]);
+    await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(/.*\/payment\?verify=[a-zA-Z0-9-]+/);
+    await newPage.close();
+}
+
+async verifyBankAccount(bank_account, account) {
+    let expired_time = dateFormater.getTomorrowDateTime();
+    const footer_disclaimer = 'Harap abaikan email ini bila kamu tidak mengajukan penambahan atau pengubahan akun bank.'
+    const greetings = 'Halo '+await account.name+','
+    const body_header = 'Kamu baru saja mengajukan Akun Bank Tujuan Penarikan dengan perincian sebagai berikut:'
+
+    try {
+        await this.loginToMailtrap('dev env');
+    } catch (error) {
+        await this.openDevInboxWithoutLogin()
+    }
+    await this.searchEmailonInbox(await account.email);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    //verify email content
+    await expect(this.page.locator(this.subject_email_bank_account_confirmation)).toHaveText('Verifikasi Penambahan Akun Tujuan Penarikan Saldo');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(0)).toHaveText(greetings);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(1)).toHaveText(body_header);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(2)).toHaveText('Nama Bank');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(3)).toHaveText(bank_account.bank);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(4)).toHaveText('Nomor Rekening');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(5)).toHaveText(bank_account.number);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(6)).toHaveText('Nama Pemilik Rekening');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(7)).toHaveText(bank_account.name);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(8)).toContainText('Silakan melakukan konfirmasi sebelum');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(8)).toContainText(expired_time);
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.confirmation_button)).toHaveText('Konfirmasi Akun Bank Tujuan Penarikan');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(9)).toHaveText(footer_disclaimer);
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.confirmation_button).click()
+    ]);
+    await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(/.*\/payment\?verify=[a-zA-Z0-9-]+/);
+    await newPage.close();
 }
 
 }

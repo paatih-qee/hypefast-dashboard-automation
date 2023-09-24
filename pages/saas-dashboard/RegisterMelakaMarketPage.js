@@ -132,7 +132,7 @@ async checkDisclaimerAndClickRegister(){
 
 async fillFormRegistrationWithValidDataAsIndividual(user){
     const upload_rules = 'Wajib dalam format .jpg, .png, .pdfUkuran file maksimal 5MB'
-    const filePath = './utils/source-files/add01.png';
+    const filePath = './utils/source-files/banner.png';
     // validate register form title
     await this.validateRegisterFormTitle();
     // fill registration form
@@ -162,7 +162,7 @@ async fillFormRegistrationWithValidDataAsIndividual(user){
 
 async fillFormRegistrationWithValidDataWithExistingEmail(user){
     const upload_rules = 'Wajib dalam format .jpg, .png, .pdfUkuran file maksimal 5MB'
-    const filePath = './utils/source-files/add01.png';
+    const filePath = './utils/source-files/banner.png';
 
     await expect(this.page.locator(this.register_account_type_title)).toHaveText('Saya mendaftar sebagai:');
     await this.page.click(this.register_individual_radio_button);
@@ -181,7 +181,7 @@ async fillFormRegistrationWithValidDataWithExistingEmail(user){
 
 async fillFormRegistrationWithValidDataAsLegalEntity(user){
     const upload_rules = 'Wajib dalam format .jpg, .png, .pdfUkuran file maksimal 5MB'
-    const filePath = './utils/source-files/add01.png';
+    const filePath = './utils/source-files/banner.png';
     // validate register form title
     await this.validateRegisterFormTitle();
     // fill registration form

@@ -83,4 +83,22 @@ const hintFilterAccjur = async ()  => {
     return mapsMonthHint
 }
 
-module.exports = {formatDate,formatTime,DefaultDate, getCurrentMonth, getCurrentYear, hintFilterAccjur, getCurrentMonth3Digits,formatDateWith3DigitMonth,generateDateAgo}
+function getTomorrowDateTime() {
+    const daysOfWeek = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+    const now = new Date();
+    const tomorrow = new Date(now);
+    tomorrow.setDate(now.getDate() + 1);
+
+    const dayOfWeek = daysOfWeek[tomorrow.getDay()];
+    const day = tomorrow.getDate();
+    const month = months[tomorrow.getMonth()];
+    const year = tomorrow.getFullYear();
+    const hours = tomorrow.getHours().toString().padStart(2, "0");
+    const minutes = tomorrow.getMinutes().toString().padStart(2, "0");
+
+    return `${dayOfWeek}, ${day} ${month} ${year} pukul ${hours}:${minutes}`;
+  }
+
+module.exports = {formatDate,formatTime,DefaultDate, getCurrentMonth, getCurrentYear, hintFilterAccjur, getCurrentMonth3Digits,formatDateWith3DigitMonth,generateDateAgo,getTomorrowDateTime}

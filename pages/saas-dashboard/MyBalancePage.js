@@ -7,9 +7,12 @@ constructor(page) {
     // locators
     this.page_title = 'p.headline-h2';
     // warning notification bar
-    this.my_balance_info_notification_bar='[data-testid="my-balance__warning-notification-bar"]';
-    this.my_balance_info_notification_bar_content ='[data-testid="my-balance__warning-notification-bar__content"]';
-    this.my_balance_info_notification_bar_resend_link ='[data-testid="my-balance__warning-notification-bar__resend-link"]';
+    // this.my_balance_info_notification_bar='[data-testid="my-balance__warning-notification-bar"]';
+    // this.my_balance_info_notification_bar_content ='[data-testid="my-balance__warning-notification-bar__content"]';
+    // this.my_balance_info_notification_bar_resend_link ='[data-testid="my-balance__warning-notification-bar__resend-link"]';
+    this.my_balance_info_notification_bar='div.bg-orange-O200';
+    this.my_balance_info_notification_bar_content ='div.bg-orange-O200 p.body-b2';
+    this.my_balance_info_notification_bar_resend_link ='div.bg-orange-O200 button';
     // active balance
     this.active_balance_section_icon = 'div.bg-green-G100 > svg';
     this.active_balance_section_title = '[data-testid="my-balance__deductible-balance__active__title"]';
@@ -37,15 +40,15 @@ constructor(page) {
     this.confirmation_withdraw_popup_cancel_button= '[data-testid="my-balance__confirm-withdraw-popup__cancel__button"]';
     this.confirmation_withdraw_popup_confirm_button= '[data-testid="my-balance__confirm-withdraw-popup__confirm__button"]';
     // -- input password
-    this.input_password_popup_close= '[data-testid="my-balance__input-password-popup__close__icon"]';
-    this.input_password_popup_title= '[data-testid="my-balance__input-password-popup__title"]';
-    this.input_password_popup_subtitle= '[data-testid="my-balance__input-password-popup__subtitle"]';
-    this.input_password_popup_password_field_label= '[data-testid="my-balance__input-password-popup__password__field__label"]';
-    this.input_password_popup_password_field= '[data-testid="my-balance__input-password-popup__password__field"]';
-    this.input_password_popup_password_error_text= '[data-testid="my-balance__input-password-popup__password__error__text"]';
-    this.input_password_popup_eye_icon= '[data-testid="my-balance__input-password-popup__eye__icon"]';
-    this.input_password_popup_cancel_button= '[data-testid="my-balance__input-password-popup__cancel__button"]';
-    this.input_password_popup_confirm_button= '[data-testid="my-balance__input-password-popup__confirm__button"]';
+    this.input_password_popup_close= '[data-testid="my-balance-popup__field__text__title"] ~ button';
+    this.input_password_popup_title= '[data-testid="my-balance-popup__field__text__title"]';
+    this.input_password_popup_subtitle= '[data-testid="my-balance-popup__field__text__content"]';
+    this.input_password_popup_password_field_label= '[data-testid="my-balance-popup__field__current-password"] ~ label';
+    this.input_password_popup_password_field= '[data-testid="my-balance-popup__field__current-password"]';
+    this.input_password_popup_password_error_text= '[data-testid="my-balance-popup__field__current-password__error"]';
+    this.input_password_popup_eye_icon= '[data-testid="my-balance__icon__eye-password"]';
+    this.input_password_popup_cancel_button= '[data-testid="my-balance-popup__cancel__button"]';
+    this.input_password_popup_confirm_button= '[data-testid="my-balance-popup__save__button"]';
     // -- information popup
     this.withdraw_verification_info_popup_close= '[data-testid="my_balance__withdraw-verification-popup__close__icon"]';
     this.withdraw_verification_info_popup_title= '[data-testid="my_balance__withdraw-verification-popup__title"]';
@@ -60,7 +63,7 @@ constructor(page) {
     this.onhold_balance_section_tooltip_icon = '[data-testid="my-balance__deductible-balance__pending__tooltip"]';
     this.onhold_balance_section_tooltip_message = '[data-testid="my-balance__deductible-balance__pending__tooltip__message"] > span';
     // // bank account
-    // this.bank_account_section_title = '[data-testid="my-balance__bank-account-section__title"]';
+    // this.bank_account_section_title = '[data-testid="my-balance__account-card__title__text"]';
     // this.bank_account_section_description = '[data-testid="my-balance__bank-account-section__description]';
     // this.bank_account_section_account_number = '[data-testid="my-balance__bank-account-section__account-number"]';
     // this.bank_account_section_account_name = '[data-testid="my-balance__bank-account-section__account-name"]';
@@ -68,13 +71,15 @@ constructor(page) {
     // this.bank_account_section_edit_button = '[data-testid="my-balance__bank-account-section__edit__button"]';
     // this.bank_account_section_unconfirmed_label = '[data-testid="my-balance__bank-account-section__unconfirmed__label]';
     // bank account
-    this.bank_account_section_title = 'div > h2';
-    this.bank_account_section_description = '//p[contains(text(),"Akun Bank Tujuan Penarikan belum tersedia.")]';
-    this.bank_account_section_account_number = '[data-testid="my-balance__bank-account-section__account-number"]';
-    this.bank_account_section_account_name = '[data-testid="my-balance__bank-account-section__account-name"]';
-    this.bank_account_section_add_new_button = '//button//span[contains(text(),"Tambah Akun")]';
-    this.bank_account_section_edit_button = '//button//span[contains(text(),"Ubah Akun Bank")]';
-    this.bank_account_section_unconfirmed_label = '[data-testid="my-balance__bank-account-section__unconfirmed__label]';
+    this.bank_account_section_title = '[data-testid="my-balance__account-card__title__text"]';
+    this.bank_account_section_description = '[data-testid="my-balance__account-card__empty-account__text"]';
+    this.bank_account_section_account_number = '[data-testid="my-balance__account-card__account-number__text"]';
+    this.bank_account_section_account_bank_name = '[data-testid="my-balance__account-card__account-bank__text"]';
+    this.bank_account_section_account_holder_name = '[data-testid="my-balance__account-card__account-name__text"]';
+    this.bank_account_section_add_new_button = '[data-testid="my-balance__account-card__create__button"]';
+    this.bank_account_section_edit_button = '[data-testid="my-balance__account-card__update__button"]';
+    this.bank_account_section_edit_icon = '[data-testid="my-balance__account-card__update__icon-button"]';
+    this.bank_account_section_unconfirmed_label = '[data-testid="my-balance__account-card__unverified__label"]';
     this.bank_account_section_bank_account_info = 'div.flex > p.body-b1';
     // -- add bank popup
     this.add_account_popup_title= 'my-balance__account-popup__title';
@@ -89,12 +94,20 @@ constructor(page) {
     this.add_account_popup_hint_text= '[data-testid="my_balance__account-popup__hint__text"]';
     this.add_account_popup_error_text= '[data-testid="my_balance__account-popup__error__text"]';
     this.add_account_popup_cancel_button= 'my-balance__account-popup__cancel__button';
-    this.add_account_popup_save_button= '[data-testid="my_balance__account-popup__save__button"]';
-    // -- add account verification info popup
-    this.add_account_verification_info_popup_close= '[data-testid="my_balance__add-account-verification-popup__close__icon"]';
-    this.add_account_verification_info_popup_title= '[data-testid="my_balance__add-account-verification-popup__title"]';
-    this.add_account_verification_info_popup_content= '[data-testid="my_balance__add-account-verification-popup__content"]';
-    this.add_account_verification_info_popup_button= '[data-testid="my_balance__add-account-verification-popup__button"]';
+    this.add_account_popup_save_button= 'my-balance__account-popup__save__button';
+    this.add_account_existing_bank = 'my-balance__account-popup__bank__text'
+    this.add_account_existing_number = 'my-balance__account-popup__account-number__text'
+    this.add_account_existing_holder_name = 'my-balance__account-popup__account-name__text'
+    // // -- add account verification info popup
+    // this.add_account_verification_info_popup_close= '[data-testid="my_balance__add-account-verification-popup__close__icon"]';
+    // this.add_account_verification_info_popup_title= '[data-testid="my_balance__add-account-verification-popup__title"]';
+    // this.add_account_verification_info_popup_content= '[data-testid="my_balance__add-account-verification-popup__content"]';
+    // this.add_account_verification_info_popup_button= '[data-testid="my_balance__add-account-verification-popup__button"]';
+    // // -- add account verification info popup
+    this.add_account_verification_info_popup_close= 'button[data-testid="__close"]';
+    this.add_account_verification_info_popup_title= 'div > h2[data-testid="__title"]';
+    this.add_account_verification_info_popup_content= 'text=Harap cek email dan lakukan verifikasi maks. 24 jam dari waktu penambahan atau pengubahan akun bank.';
+    this.add_account_verification_info_popup_button= '//button/span[contains(text(),"OK")]';
     // balance history
     // this.balance_history_title= '[data-testid="my_balance__history__title"]';
     // this.balance_history_subtile = '[data-testid="my_balance__history__subtitle"]';
@@ -200,12 +213,11 @@ async validateConfirmedBankAccount(data){
     await this.page.waitForTimeout(1000);
     await this.page.waitForSelector(this.bank_account_section_edit_button);
     await expect(this.page.locator(this.bank_account_section_title)).toHaveText('Akun Bank Tujuan Penarikan');
-    // await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.account_number);
-    // await expect(this.page.locator(this.bank_account_section_account_name)).toHaveText(data.account_name);
-    await expect(this.page.locator(this.bank_account_section_bank_account_info).nth(0)).toHaveText(data.bank_account_info);
-    await expect(this.page.locator(this.bank_account_section_bank_account_info).nth(1)).toHaveText('a/n '+data.bank_holder_name);
+    await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.number);
+    await expect(this.page.locator(this.bank_account_section_account_bank_name)).toHaveText(data.bank);
+    await expect(this.page.locator(this.bank_account_section_account_holder_name)).toHaveText(data.name);
     await expect(this.page.locator(this.bank_account_section_add_new_button)).not.toBeVisible();
-    await expect(this.page.locator(this.bank_account_section_edit_button)).toHaveText('Ubah Akun Bank');
+    await expect(this.page.locator(this.bank_account_section_edit_button)).toHaveText('Ubah Akun');
     await expect(this.page.locator(this.bank_account_section_edit_button)).toBeEnabled();
 }
 
@@ -213,8 +225,9 @@ async validateUnconfirmedBankAccount(data){
     // bank account
     await this.page.waitForSelector(this.bank_account_section_title);
     await expect(this.page.locator(this.bank_account_section_title)).toHaveText('Akun Bank Tujuan Penarikan');
-    await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.account_number);
-    await expect(this.page.locator(this.bank_account_section_account_name)).toHaveText(data.account_name);
+    await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.number);
+    await expect(this.page.locator(this.bank_account_section_account_bank_name)).toHaveText(data.bank);
+    await expect(this.page.locator(this.bank_account_section_account_holder_name)).toHaveText(data.name);
     await expect(this.page.locator(this.bank_account_section_add_new_button)).not.toBeVisible();
     await expect(this.page.locator(this.bank_account_section_edit_button)).not.toBeVisible();
     await expect(this.page.locator(this.bank_account_section_unconfirmed_label)).toHaveText('Akun bank belum terverifikasi.');
@@ -275,11 +288,21 @@ async clickEditBankAccount(){
     await this.page.click(this.bank_account_section_edit_button);
 }
 
+async validateValidInputBankAccount(query, bank_account){
+    await this.page.waitForSelector(this.add_account_popup_bank_dropdown_label);
+    await expect(this.page.getByTestId(this.add_account_popup_title)).toHaveText('Tambah Akun Bank Tujuan Penarikan');
+    await expect(this.page.locator(this.add_account_popup_bank_dropdown_label)).toHaveText('Bank');
+    await this.selectBank(query, bank_account.bank);
+    await this.inputAccountBankNumber(bank_account.number);
+    await this.inputAccountBankName(bank_account.name);
+    await expect(this.page.getByTestId(this.add_account_popup_save_button)).toBeVisible();
+}
+
 async validateInvalidInputBankAccount(){
     await this.page.waitForSelector(this.add_account_popup_bank_dropdown_label);
     await expect(this.page.getByTestId(this.add_account_popup_title)).toHaveText('Tambah Akun Bank Tujuan Penarikan');
     await expect(this.page.locator(this.add_account_popup_bank_dropdown_label)).toHaveText('Bank');
-    await this.selectBank('MANDIRI');
+    await this.selectBank('Mandiri', 'Bank Mandiri');
     await this.inputAccountBankNumber('90898499');
     await this.inputAccountBankNumber('');
     await expect(this.page.getByTestId(this.add_account_popup_account_number_error)).toHaveText('Wajib diisi.');
@@ -294,9 +317,10 @@ async validateInvalidInputEditBankAccount(bank_account){
     await expect(this.page.getByTestId(this.add_account_popup_title)).toHaveText('Ubah Akun Bank Tujuan Penarikan');
     await expect(this.page.locator(this.add_account_popup_bank_dropdown_label)).toHaveText('Bank');
     await expect(this.page.locator('[data-testid="__label"]')).toHaveText('Akun Tujuan Saat Ini');
-    await expect(this.page.locator('[data-testid="__value"] > div > div').nth(0)).toHaveText(bank_account.bank_account_info);
-    await expect(this.page.locator('[data-testid="__value"] > div > div').nth(1)).toHaveText('a/n ' + bank_account.bank_holder_name);
-    await this.selectBank('MANDIRI');
+    await expect(this.page.getByTestId(this.add_account_existing_bank)).toHaveText(bank_account.bank);
+    await expect(this.page.getByTestId(this.add_account_existing_number)).toHaveText(bank_account.number);
+    await expect(this.page.getByTestId(this.add_account_existing_holder_name)).toHaveText(bank_account.name);
+    await this.selectBank('Mandiri', 'Bank Mandiri');
     await this.inputAccountBankNumber('90898499');
     await this.inputAccountBankNumber('');
     await expect(this.page.getByTestId(this.add_account_popup_account_number_error)).toHaveText('Wajib diisi.');
@@ -306,11 +330,12 @@ async validateInvalidInputEditBankAccount(bank_account){
     await this.page.getByTestId(this.add_account_popup_cancel_button).click();
 }
 
-async selectBank(query){
+async selectBank(query, bank_account){
+    await this.page.waitForTimeout(2000);
     await this.page.getByTestId(this.add_account_popup_bank_dropdown).click();
     await this.page.getByPlaceholder('Cari').click();
     await this.page.getByPlaceholder('Cari').fill(query);
-    await this.page.getByText(query, { exact: true }).click();
+    await this.page.getByText(bank_account, { exact: true }).click();
 }
 
 async inputAccountBankNumber(input){
@@ -322,6 +347,69 @@ async inputAccountBankName(input){
     await this.page.getByTestId(this.add_account_popup_account_name_field).click();
     await this.page.getByTestId(this.add_account_popup_account_name_field).fill(input);
 }
+
+async clickSaveBankAccount(){
+    await this.page.getByTestId(this.add_account_popup_save_button).click();
+}
+
+async inputValidPassword(password){
+    await this.page.waitForSelector(this.input_password_popup_title);
+    await expect(this.page.locator(this.input_password_popup_title)).toHaveText('Masukkan Kata Sandi');
+    await expect(this.page.locator(this.input_password_popup_subtitle)).toHaveText('Untuk melanjutkan penambahan atau pengubahan akun bank, harap masukan kata sandi Melaka kamu:');
+    await this.page.click(this.input_password_popup_password_field);
+    await this.page.fill(this.input_password_popup_password_field, password);
+    await expect(this.page.locator(this.input_password_popup_password_field)).toHaveAttribute('type', 'password');
+    await this.page.click(this.input_password_popup_eye_icon);
+    await expect(this.page.locator(this.input_password_popup_password_field)).toHaveAttribute('type', 'text');
+    await this.page.click(this.input_password_popup_confirm_button);
+}
+
+async inputInvalidPassword(){
+    await this.page.waitForSelector(this.input_password_popup_title);
+    await expect(this.page.locator(this.input_password_popup_title)).toHaveText('Masukkan Kata Sandi');
+    await expect(this.page.locator(this.input_password_popup_subtitle)).toHaveText('Untuk melanjutkan penambahan atau pengubahan akun bank, harap masukan kata sandi Melaka kamu:');
+    await this.page.click(this.input_password_popup_password_field);
+    await this.page.fill(this.input_password_popup_password_field, 'INVALIDPASSWORDHAHA');
+    await this.page.click(this.input_password_popup_confirm_button);
+    await this.page.waitForSelector(this.input_password_popup_password_error_text);
+    await expect(this.page.locator(this.input_password_popup_password_error_text)).toHaveText('Kata sandi tidak valid.');
+    await this.page.click(this.input_password_popup_cancel_button);
+}
+
+async confirmBankAccountVerificationInformation(){
+    await this.page.waitForSelector(this.add_account_verification_info_popup_title , {timeout:20000});
+    await expect(this.page.locator(this.add_account_verification_info_popup_title)).toHaveText('Verifikasi Akun Bank Kamu');
+    await expect(this.page.locator(this.add_account_verification_info_popup_content)).toHaveText('Harap cek email dan lakukan verifikasi maks. 24 jam dari waktu penambahan atau pengubahan akun bank.');
+    await expect(this.page.locator(this.add_account_verification_info_popup_button)).toBeVisible();
+    await this.page.click(this.add_account_verification_info_popup_button);
+}
+
+async validateNotificationBarToConfirmBankAccount(){
+    await this.page.waitForSelector(this.my_balance_info_notification_bar , {timeout:20000});
+    await expect(this.page.locator(this.my_balance_info_notification_bar_content)).toHaveText('Harap cek email dan lakukan verifikasi maks. 24 jam dari waktu pengubahan akun bank.');
+    await expect(this.page.locator(this.my_balance_info_notification_bar_resend_link)).toHaveText('KIRIM ULANG LINK');
+}
+
+async clickResendLinkToConfirmBankAccount(){
+    await this.page.click(this.my_balance_info_notification_bar_resend_link);
+    await expect(this.page.locator(this.my_balance_info_notification_bar_resend_link)).toContainText('KIRIM ULANG LINK');
+    await expect(this.page.locator(this.my_balance_info_notification_bar_resend_link)).not.toHaveText('KIRIM ULANG LINK');
+}
+
+async validateInputEditBankAccount(query, bank_account_edited, bank_account){
+    await this.page.waitForSelector(this.add_account_popup_bank_dropdown_label);
+    await expect(this.page.getByTestId(this.add_account_popup_title)).toHaveText('Ubah Akun Bank Tujuan Penarikan');
+    await expect(this.page.locator(this.add_account_popup_bank_dropdown_label)).toHaveText('Bank');
+    await expect(this.page.locator('[data-testid="__label"]')).toHaveText('Akun Tujuan Saat Ini');
+    await expect(this.page.getByTestId(this.add_account_existing_bank)).toHaveText(bank_account.bank);
+    await expect(this.page.getByTestId(this.add_account_existing_number)).toHaveText(bank_account.number);
+    await expect(this.page.getByTestId(this.add_account_existing_holder_name)).toHaveText(bank_account.name);
+    await this.selectBank(query, bank_account_edited.bank);
+    await this.inputAccountBankNumber(bank_account_edited.number);
+    await this.inputAccountBankName(bank_account_edited.name);
+    await expect(this.page.getByTestId(this.add_account_popup_save_button)).toBeVisible();
+}
+
 }
 
 module.exports = {MyBalancePage};
