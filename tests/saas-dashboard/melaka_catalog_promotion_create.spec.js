@@ -606,6 +606,8 @@ test('Create catalog product no variant with single discount by fixed amount ( t
     await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_fixed_amount_1)
     // Go to login page
     await loginPage.goToLoginPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
     // access to melaka catalog promotion menu
     await homePage.goToMyPromotionMenu();
     await homePage.goToMelakaCatalogPromotionMenu();
@@ -942,6 +944,8 @@ test('Create catalog product with variant with multiple discount by fixed amount
     await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_fixed_amount_1, discount_by_fixed_amount_2, discount_by_fixed_amount_3);
     // Go to login page
     await loginPage.goToLoginPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
     // access to melaka catalog promotion menu
     await homePage.goToMyPromotionMenu();
     await homePage.goToMelakaCatalogPromotionMenu();

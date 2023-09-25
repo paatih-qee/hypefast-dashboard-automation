@@ -2886,7 +2886,7 @@ async validateLastStocklabelOnOrdercardNotShown(...index) {
 }
 
 async validateMultipleShopAccountFilterList(marketplace, ...online_shop_name) {
-    await this.page.click(this.my_order_popup_filter_online_shop_field);
+    await this.page.click(this.my_order_popup_filter_online_shop_field, {timeout:20000});
     for (let i = 0; i < online_shop_name.length; i++) {
         switch (marketplace) {
             case ('Tokopedia'):
