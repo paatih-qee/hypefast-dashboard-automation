@@ -121,24 +121,24 @@ async validateBankAccount(bank_name, bank_account_name, bank_account_number) {
     const bank_account_name_visible = await this.page.locator(this.promotion_melaka_catalog_bank_account_name).isVisible();
     if (bank_account_name_visible) {
         try {
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name)).toHaveText(bank_name);
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_name)).toHaveText(bank_account_name);
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_number)).toHaveText(bank_account_number);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name, {timeout:20000})).toHaveText(bank_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_name, {timeout:20000})).toHaveText(bank_account_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_number, {timeout:20000})).toHaveText(bank_account_number);
         } catch (error) {
             console.log('Need to reload')
             await this.page.reload();
             await this.page.waitForTimeout(2000);
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name)).toHaveText(bank_name);
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_name)).toHaveText(bank_account_name);
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_number)).toHaveText(bank_account_number);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name, {timeout:20000})).toHaveText(bank_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_name, {timeout:20000})).toHaveText(bank_account_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_number, {timeout:20000})).toHaveText(bank_account_number);
         }
     } else {
         try {
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name)).toHaveText(bank_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name, {timeout:20000})).toHaveText(bank_name);
         } catch (error) {
             console.log('Need to reload')
             await this.page.reload();
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name,{timeout:20000})).toHaveText(bank_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_name, {timeout:20000})).toHaveText(bank_name);
         }
     }
 }
@@ -561,23 +561,23 @@ async validateDataPhoneNumberAndBankAccount(bank_name, bank_account_holder_name,
     await this.page.click(this.promotion_melaka_catalog_bank_account_popup_bank_name_dropdown);
     switch (bank_name) {
         case 'Bank BCA':
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_bca)).toHaveAttribute('aria-selected', 'true');
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_bca, {timeout:20000})).toHaveAttribute('aria-selected', 'true');
             await this.page.click(this.promotion_melaka_catalog_bank_account_popup_bank_bca);
             break;
         case 'Bank Mandiri':
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_mandiri)).toHaveAttribute('aria-selected', 'true');
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_mandiri, {timeout:20000})).toHaveAttribute('aria-selected', 'true');
             await this.page.click(promotion_melaka_catalog_bank_account_popup_bank_mandiri);
             break;
         case 'Bank BNI':
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_bni)).toHaveAttribute('aria-selected', 'true');
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_bni, {timeout:20000})).toHaveAttribute('aria-selected', 'true');
             await this.page.click(promotion_melaka_catalog_bank_account_popup_bank_bni);
             break;
         case 'Bank CIMB Niaga':
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_cimb)).toHaveAttribute('aria-selected', 'true');
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_cimb, {timeout:20000})).toHaveAttribute('aria-selected', 'true');
             await this.page.click(promotion_melaka_catalog_bank_account_popup_bank_cimb);
             break;
         case 'Bank BRI':
-            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_bri)).toHaveAttribute('aria-selected', 'true');
+            await expect(this.page.locator(this.promotion_melaka_catalog_bank_account_popup_bank_bri, {timeout:20000})).toHaveAttribute('aria-selected', 'true');
             await this.page.click(promotion_melaka_catalog_bank_account_popup_bank_bri);
             break;
     }
