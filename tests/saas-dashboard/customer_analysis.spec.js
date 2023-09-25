@@ -50,6 +50,8 @@ test('Customer Demography - Login using verified Melaka account and change email
     await mailtrapPage.verifyEmail(await new_user1.email);
     // Go to login page
     await loginPage.goToLoginPage();
+    // Handle notification when opening to Edit Profile, from Register page
+    await homePage.checkNotificationReminder();
     // Verify user can access customer demography menu
     await homePage.clickCustomerAnalysisMenu();
     // Verify customer infografic overview page

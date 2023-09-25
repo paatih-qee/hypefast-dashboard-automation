@@ -265,7 +265,7 @@ async AccessSellerAcademyTextLink() {
     // Verify seller academy text link on customer infographic page
     await this.verifySellerAcademyTextLink();
     await this.page.click(this.notification_seller_academy_text_link);
-    await expect(this.page).toHaveURL("https://help.melaka.app/Dashboard-Infografis-Pembeli-dari-Marketplace-e7af2f81e286474282ec73701e333ec8");
+    await expect(this.page).toHaveURL("https://www.melaka.app/pusat-bantuan-article/dashboard-infografis-pembeli-dari-marketplace");
 }
 
 async verifyAllsectionNoOrderData() {

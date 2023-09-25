@@ -2,7 +2,7 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
-let saaSDashboard, loginPage, editProfilePage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, 
+let saaSDashboard, loginPage, editProfilePage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage,
 mailtrapPage, mpConnectionPage, editProfileChangeEmailPage, env
 
 test.describe.configure({ mode: 'parallel' });
@@ -82,6 +82,8 @@ test('Complete account verification mission after change email from existing use
     // Recomplete account verification misson after change email
     await mailtrapPage.verifyEmail(email);
     await loginPage.goToLoginPage();
+    // Handle notification when opening to Edit Profile, from Register page
+    await homePage.checkNotificationReminder();
     await homePage.clickEditProfileMenu();
     await editProfilePage.verifyVerifiedAccount(user1);
     await homePage.goToHomepage();

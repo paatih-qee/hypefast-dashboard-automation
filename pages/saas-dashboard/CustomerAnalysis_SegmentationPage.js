@@ -635,7 +635,7 @@ async verifySegmentationLearnMoreLink() {
 
 async AccessSegmentationLearnMoreTextLink() {
     // Verify learn more link on customer segmentations page
-    const link = 'https://help.melaka.app/';
+    const link = 'https://www.melaka.app/help-center';
     await this.verifySegmentationLearnMoreLink()
     await this.page.click(this.notification_seller_academy_text_link);
     await expect(this.page).toHaveURL(link,{timeout:10000});
