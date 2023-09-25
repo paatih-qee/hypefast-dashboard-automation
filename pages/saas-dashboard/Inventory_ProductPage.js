@@ -47,6 +47,7 @@ constructor(page) {
     this.product_list_tokopedia = '[data-testid="product-list__icon__tokopedia"]';
     this.product_list_shopee = '[data-testid="product-list__icon__shopee"]';
     this.product_list_tiktok = '[data-testid="product-list__icon__tiktok"]';
+    this.product_list_melaka_market ='[data-testid="product-list__icon__melaka_market"]';
     this.product_list_tokopedia_count = '[data-testid="product-list__text__tokopedia__product-count"]';
     this.product_list_shopee_count = '[data-testid="product-list__text__shopee__product-count"]';
     this.product_list_tiktok_count = '[data-testid="product-list__text__tiktok__product-count"]'
@@ -56,20 +57,151 @@ constructor(page) {
     this.product_list_attach_button = '[data-testid="product-list__button__attach-product"]';
     // showing per page
     // pagination
+    // problematic variant tag
+    this.product_list_problematic_variant = '[data-testid="product-list__label__problematic-variant"]';
+    // pop up attach
+    this.popup_attach_title = '[data-testid="attach-product-modal__text__title"]';
+    this.popup_attach_description = '[data-testid="attach-product-modal__text__description"]';
+    this.popup_attach_master_product_name = '[data-testid="attach-product-modal__text__product-name"]';
+    this.popup_attach_master_product_sku = '[data-testid="attach-product-modal__text__product-sku"]';
+    this.select_shop_dropdown = '[data-testid="attach-product-modal__field__select-marketplace"]';
+    this.popup_search_keyword = '[data-testid="attach-product-modal__field__search"]';
+    this.popup_select_product_attach = '[data-testid="master-product-list__button__action"]';
+    this.popup_submit_attach_button = '[data-testid="attach-product-modal__button__submit"]';
+    this.popup_attach_product_to_name = '[data-testid="master-product-list__text__product-name"]';
+    this.popup_attach_product_to_sku = '[data-testid="master-product-list__text_product-sku"]';
+    this.snackbar_success_attach = '[data-testid="attach-product-modal__snackbar__success-attach"]';
 }
     
 async validateProductListInitialState(){
-    await expect(this.page.locator(this.product_list_title)).toHaveText('Produk');
+    await expect(this.page.locator(this.product_list_title)).toHaveText('Produk', {timeout:10000});
     await expect(this.page.locator(this.product_list_add_new_button)).toBeVisible();
-    await expect(this.page.locator(this.product_list_add_new_button)).toBeVisible();
-    await expect(this.page.locator(this.save_button)).toBeDisabled();
 }
 
 async accessAddNewProduct(){
     await this.page.click(this.product_list_add_new_button);
     await expect(this.page).toHaveURL(/.*\/new-product/);
 }
-    
+
+async searchProductByName(product){
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.product_list_keyword_search, product.name || product, {timeout:5000})
+    await this.validateProductSearch(product);
+}
+
+async searchProductBySku(product){
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.product_list_keyword_search, product.product_sku || product, {timeout:5000})
+    await this.validateProductSearch(product);
+}
+
+async validateProductSearch(product) {
+    await expect(this.page.locator(this.product_list_product_name).nth(0)).toHaveText(product.name);
+    await expect(this.page.locator(this.product_list_product_sku).nth(0)).toContainText(product.product_sku);
+}
+
+async accessEditProduct(){
+    await this.page.click(this.product_list_action_button);
+    await expect(this.page.locator(this.product_list_edit_button)).toBeVisible();
+    await expect(this.page.locator(this.product_list_attach_button)).toBeVisible();
+    await this.page.click(this.product_list_edit_button);
+}
+
+async accessEditMMProduct(){
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.product_list_action_button);
+    await expect(this.page.locator(this.product_list_edit_button)).toBeVisible();
+    await expect(this.page.locator(this.product_list_attach_button)).toBeVisible();
+    await this.page.click(this.product_list_edit_button);
+}
+
+async validateProductWithoutVariant(product){
+    await this.validateProductSearch(product);
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.product_list_variant_name_1)).toHaveText(product.name)
+    await expect(this.page.locator(this.product_list_variant_sku_1)).toHaveText(product.product_sku)
+}
+
+async validateProductShopChannel(marketplace){
+    switch (marketplace){
+        case ('shopee'):
+            await expect(this.page.locator(this.product_list_shopee)).toBeVisible();
+            break;
+        case ('tokopedia'):
+            await expect(this.page.locator(this.product_list_tokopedia)).toBeVisible();
+            break;
+        case ('tiktok'):
+            await expect(this.page.locator(this.product_list_tiktok)).toBeVisible();
+            break;
+        case ('melakamarket'):
+            await expect(this.page.locator(this.product_list_melaka_market)).toBeVisible();
+            break;
+        case ('offline'):
+            await expect(this.page.locator(this.product_list_offline_icon)).toBeVisible();
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async validateProductNoShopChannel(marketplace){
+    switch (marketplace){
+        case ('shopee'):
+            await expect(this.page.locator(this.product_list_shopee)).not.toBeVisible();
+            break;
+        case ('tokopedia'):
+            await expect(this.page.locator(this.product_list_tokopedia)).not.toBeVisible();
+            break;
+        case ('tiktok'):
+            await expect(this.page.locator(this.product_list_tiktok)).not.toBeVisible();
+            break;
+        case ('melakamarket'):
+            await expect(this.page.locator(this.product_list_melaka_market)).not.toBeVisible();
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async validateProblematicVariant(){
+    await expect(this.page.locator(this.product_list_problematic_variant)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.product_list_problematic_variant)).toHaveText('Variasi bermasalah');
+    await this.page.click(this.product_list_action_button);
+    await expect(this.page.locator(this.product_list_attach_button)).toBeDisabled({timeout:10000});
+    await expect(this.page.locator(this.product_list_edit_button)).toBeEnabled();
+}
+
+async accessAttach(){
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.product_list_action_button);
+    await this.page.click(this.product_list_attach_button);
+    await expect(this.page.locator(this.popup_attach_title)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.popup_attach_title)).toHaveText('Ikat Produk Lain ke Master Produk Ini');
+    await expect(this.page.locator(this.popup_attach_description)).toHaveText('Produk diikat agar pengaturan stok tergabung.');
+}
+
+async attachProduct(shop, product){
+    await this.selectShopAndProduct(shop,product);
+    await this.validateProductToAttach(product);
+    await this.page.click(this.popup_submit_attach_button);
+    await expect(this.page.locator(this.snackbar_success_attach)).toBeVisible({timeout:25000});
+}
+
+async selectShopAndProduct(shop, product){
+    await this.page.click(this.select_shop_dropdown);
+    await this.page.getByText(await shop).click();
+    await this.page.fill(this.popup_search_keyword, await product.product_sku);
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.popup_select_product_attach);
+    await expect(this.page.locator(this.popup_submit_attach_button)).toBeEnabled({timeout:5000});
+}
+
+async validateProductToAttach(product){
+    await expect(this.page.locator(this.popup_attach_product_to_name)).toHaveText(await product.name);
+    await expect(this.page.locator(this.popup_attach_product_to_sku)).toHaveText("Kode SKU: "+await product.product_sku);
+}
+
+
 }
     
 module.exports = {InventoryProductPage};

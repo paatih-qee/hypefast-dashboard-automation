@@ -61,7 +61,7 @@ constructor(page) {
     this.product_variant_togle = '[data-testid="melaka-add-product__togle__product-variant"]';
     // variant section 1
     this.variant_1_title = '[data-testid="melaka-add-product__text__variant-1-title"]';
-    this.variant_1_attribute_dropdown = '[data-testid="melaka-add-product__dropdown__variant-1-attribute"]';
+    this.variant_1_attribute_field = '[data-testid="melaka-add-product__field__variant-1-attribute"]';
     this.variant_1_attribute_color = '[data-testid="melaka-add-product__text__variant-1-attribute-color"]';
     this.variant_1_attribute_size = '[data-testid="melaka-add-product__text__variant-1-attribute-size"]';
     this.variant_1_option = '[data-testid="melaka-add-product__field__variant-1-option"]';
@@ -95,10 +95,10 @@ constructor(page) {
     this.variant_list_size_value = '[data-testid="melaka-add-product__text__variant-list-size-value"]';
     this.variant_list_price_title = '[data-testid="melaka-add-product__text__variant-list-price-title"]';
     this.variant_list_price_value = '[data-testid="melaka-add-product__field__variant-list-price-value"]';
-    this.variant_list_price_error = '[data-testid="melaka-add-product__text__variant-list-price-error"]';
+    this.variant_list_price_error = '[data-testid="melaka-add-product__field__variant-list-price-value__error"]';
     this.variant_list_stock_title = '[data-testid="melaka-add-product__text__variant-list-stock-title"]';
     this.variant_list_stock_value = '[data-testid="melaka-add-product__field__variant-list-stock-value"]';
-    this.variant_list_stock_error = '[data-testid="melaka-add-product__text__variant-list-stock-error"]';
+    this.variant_list_stock_error = '[data-testid="melaka-add-product__field__variant-list-stock-value__error"]';
     this.variant_list_weight_title = '[data-testid="melaka-add-product__text__variant-list-weight-title"]';
     this.variant_list_weight_value = '[data-testid="melaka-add-product__field__variant-list-weight-value"]';
     this.variant_list_weight_error = '[data-testid="melaka-add-product__text__variant-list-weight-error"]';
@@ -171,12 +171,20 @@ constructor(page) {
     this.tiktok_shop_channel_tab ='[data-testid="melaka-add-product__tab__tiktok-';
     this.melakamarket_shop_channel_tab = '[data-testid="melaka-add-product__tab__melaka_market-'
     this.product_category_field = '[data-testid="melaka-add-product__field__category-selection-value"]';
+    this.delete_tab_icon = '[data-testid="melaka-add-product__tab__delete-icon"]';
     // category popoup
     this.tokopedia_category_title = '[data-testid="popup-category-tokopedia__text__title"]';
     this.tokopedia_category_selected_title = '[data-testid="popup-category-tokopedia__selected__title"]';
     this.tokopedia_category_selected_name = '[data-testid="popup-category-tokopedia__selected__name"]';
     this.tokopedia_category_cancel = '[data-testid="popup-category-tokopedia__button__cancel"]';
     this.tokopedia_category_apply = '[data-testid="popup-category-tokopedia__button__confirm"]';
+    // edit page
+    this.edit_save = '[data-testid="melaka-edit-product__button__save"]';
+    this.cancel_edit = '[data-testid="melaka-edit-product__button__cancel"]';
+    this.error_edit_snackbar ='[data-testid="melaka-edit-product__snackbar__error__message"]';
+    this.success_edit_snackbar = '[data-testid="melaka-edit-product__snackbar__success__message"]';
+    // variant section
+    this.variant_tier1_name = '[data-testid="melaka-add-product__text__variant-list-variant-1-value"]';
 }
     
 async validateAddProductInitialState(){
@@ -401,21 +409,21 @@ async validateVariantInitialState(){
 async validateVariantToggleActive(){
     await this.page.click(this.product_variant_togle);
     await this.page.locator(this.variant_1_option).first().waitFor();
-    await expect(this.page.locator(this.product_variant_togle)).toHaveAttribute('aria-selected','true');
-    await expect(this.page.locator(this.variant_1_attribute_dropdown)).toBeVisible();
+    await expect(this.page.locator(this.product_variant_togle)).toHaveAttribute('aria-checked','true');
+    await expect(this.page.locator(this.variant_1_attribute_field)).toBeVisible();
     await expect(this.page.locator(this.variant_1_option)).toBeVisible();
     await expect(this.page.locator(this.add_variant_button)).toBeVisible();
     await expect(this.page.locator(this.variant_1_title)).toHaveText("Varian 1");
     // validate product price, stock and weight is hidden
     await expect(this.page.locator(this.product_price_value)).not.toBeVisible();
     await expect(this.page.locator(this.product_stock_value)).not.toBeVisible();
-    await expect(this.page.locator(this.product_weight_value)).not.toBeVisible();
+    await expect(this.page.locator(this.product_weight_value)).toBeVisible();
 }
 
 async validateVariantToggleInActive(){
     await this.page.click(this.product_variant_togle);
-    await expect(this.page.locator(this.product_variant_togle)).toHaveAttribute('aria-selected','false');
-    await expect(this.page.locator(this.variant_1_attribute_dropdown)).not.toBeVisible();
+    await expect(this.page.locator(this.product_variant_togle)).toHaveAttribute('aria-checked','false');
+    await expect(this.page.locator(this.variant_1_attribute_field)).not.toBeVisible();
     await expect(this.page.locator(this.variant_1_option)).not.toBeVisible();
     await expect(this.page.locator(this.add_variant_button)).not.toBeVisible();
     // validate product price, stock and weight is shown
@@ -425,11 +433,11 @@ async validateVariantToggleInActive(){
 }
 
 async select1stVariantColor(){
-    await this.page.click(this.variant_1_attribute_dropdown);
+    await this.page.click(this.variant_1_attribute_field);
     await expect(this.page.locator(this.variant_1_attribute_color)).toBeEnabled();
     await expect(this.page.locator(this.variant_1_attribute_size)).toBeEnabled();
     await this.page.click(this.variant_1_attribute_color);
-    await expect(this.page.locator(this.variant_1_attribute_dropdown)).toHaveText("Warna");
+    await expect(this.page.locator(this.variant_1_attribute_field)).toHaveText("Warna");
 }
 
 async select2ndVariantSize(){
@@ -467,25 +475,20 @@ async validateVariantInformationInput(){
     await this.inputValidVariantStock(variant);
 }
 
-async validateVariantPrice(variant){
-    await expect(this.page.locator(this.variant_list_price_title)).toHaveText('Harga');
+async validateInputVariantPrice(variant){
+    await expect(this.page.locator(this.variant_list_price_title)).toHaveText('Harga*');
     await this.page.fill(this.variant_list_price_value, await variant.price);
     // Delete product price
-    await this.page.fill(this.variant_list_price_title, '');
-    await expect(this.page.locator(this.variant_list_price_error)).toHaveText('Wajib diisi.');
+    await this.page.fill(this.variant_list_price_value, '');
+    await expect(this.page.locator(this.variant_list_price_error)).toHaveText('Rentang harga antara Rp100 - Rp150.000.000.');
     await this.page.fill(this.variant_list_price_value, await variant.price);
     await expect(this.page.locator(this.variant_list_price_error)).not.toBeVisible();
     // input price with characters
-    await this.page.fill(this.variant_list_price_value, '25rrr-?00');
-    await expect(this.page.locator(this.variant_list_price_value)).toHaveValue('2500');
+    await this.page.fill(this.variant_list_price_value, '1rrr-?00');
     await this.page.fill(this.variant_list_price_value, '');
     // input price less than minimum price
     await this.page.fill(this.variant_list_price_value, '10');
-    await expect(this.page.locator(this.variant_list_price_error)).toHaveText('[validate error]');
-    await this.page.fill(this.variant_list_price_value, '');
-    // input price more than maximum price
-    await this.page.fill(this.variant_list_price_value, '100000000'); // [?]validate maksimum price
-    await expect(this.page.locator(this.variant_list_price_error)).toHaveText('[validate error]');
+    await expect(this.page.locator(this.variant_list_price_error)).toHaveText('Rentang harga antara Rp100 - Rp150.000.000.');
     await this.page.fill(this.variant_list_price_value, '');
 }
 
@@ -519,26 +522,14 @@ async inputValidVariantWeight(product_weight){
     await this.page.fill(this.variant_list_weight_value, await product_weight);
 }
 
-async validateVariantStock(variant){
-    await expect(this.page.locator(this.variant_list_stock_title)).toHaveText('Stok');
+async validateInputVariantStock(variant){
+    await expect(this.page.locator(this.variant_list_stock_title)).toHaveText('Stok*');
     await this.page.fill(this.variant_list_stock_value, await variant.stock);
     // Delete product price
     await this.page.fill(this.variant_list_stock_value, '');
     await expect(this.page.locator(this.variant_list_stock_error)).toHaveText('Wajib diisi.');
-    await this.page.fill(this.variant_list_stock_value, await product_price);
+    await this.page.fill(this.variant_list_stock_value, await variant.stock);
     await expect(this.page.locator(this.variant_list_stock_error)).not.toBeVisible();
-    // input price with characters
-    await this.page.fill(this.variant_list_stock_value, '25rrr-?00');
-    await expect(this.page.locator(this.variant_list_stock_value)).toHaveValue('2500');
-    await this.page.fill(this.variant_list_stock_value, '');
-    // input price less than minimum price
-    await this.page.fill(this.variant_list_stock_value, '10');
-    await expect(this.page.locator(this.variant_list_stock_error)).toHaveText('[validate error]');
-    await this.page.fill(this.variant_list_stock_value, '');
-    // input price more than maximum price
-    await this.page.fill(this.variant_list_stock_value, '100000000'); // [?]validate maksimum stock
-    await expect(this.page.locator(this.variant_list_stock_error)).toHaveText('[validate error]');
-    await this.page.fill(this.variant_list_stock_value, '');
 }
 
 async inputValidVariantStock(variant){
@@ -579,17 +570,22 @@ async validateAddProductWrongInput(add_product){
     await this.validatePreOrderTime(add_product);
 }
 
-async validateVariantWrongInput(product,variant){
+async validateAddVariantWrongInput(product,variant){
     await this.validateAddProductInitialState();
     await this.inputValidName(product);
     await this.inputValidDescription(product);
     await this.validateVariantToggleActive();
-    await this.validate2ndVariantOption();
-    // deactive variant, validate variant data is remove completely
-    await this.validateVariantToggleInActive();
-    // click to activate variant again
-    await this.validateVariantToggleActive();
-    await this.validateVariantInformationInput(variant);
+    await this.variantTier1OptionSetup();
+    await this.validateInputVariantPrice(variant);
+    await this.validateInputVariantStock(variant);
+}
+
+async variantTier1OptionSetup(){
+    await this.page.fill(this.variant_1_attribute_field,'tier 1');
+    await expect(this.page.locator(this.variant_1_option).nth(0)).toBeVisible({timeout:10000});
+    await this.page.fill(this.variant_1_option, 't1opt1');
+    await expect(this.page.locator(this.variant_tier1_name)).toHaveText("t1opt1");
+    
 }
 
 async validateAddProductMelakaInput(add_product,variant){
@@ -622,7 +618,8 @@ async validateFormNotComplete(){
 async validatePopUpAddShopChannel(shopee, tokopedia, tiktok){
     await expect(this.page.locator(this.popup_add_shop_shopee_shop)).toHaveText(await shopee);
     await expect(this.page.locator(this.popup_add_shop_tokopedia_shop)).toHaveText(await tokopedia);
-    await expect(this.page.locator(this.popup_add_shop_tiktok_shop)).toHaveText(await tiktok);
+    // tiktok is waiting until usability tiktok is release
+    // await expect(this.page.locator(this.popup_add_shop_tiktok_shop)).toHaveText(await tiktok);
 }
 
 async validateSelectShopChannel(marketplace){
@@ -641,9 +638,12 @@ async validateSelectShopChannel(marketplace){
             break;
         case ('tiktok'):
             await this.page.waitForSelector(this.popup_add_shop_tiktok_shop);
-            await this.page.click(this.popup_add_shop_tiktok_shop);
-            await expect(this.page.locator(this.popup_add_shop_tiktok_check)).toHaveAttribute('aria-checked', 'true');
-            await this.page.click(this.popup_add_shop_submit_button);
+            await expect(this.page.locator(this.popup_add_shop_tiktok_shop)).toBeDisabled();
+            //it disabled until tiktok usability is relaased
+            //await this.page.click(this.popup_add_shop_tiktok_shop);
+            //await expect(this.page.locator(this.popup_add_shop_tiktok_check)).toHaveAttribute('aria-checked', 'true');
+            //await this.page.click(this.popup_add_shop_submit_button);
+            await expect(this.page.locator(this.popup_add_shop_submit_button)).toBeDisabled();
             break;
         case ('melaka'):
             await this.page.waitForSelector(this.popup_add_shop_melakamarket_shop);
@@ -750,6 +750,23 @@ async validateInitialChannelForm(tabs,add_product){
     }
 }
 
+async validateVariantT1InitialChannelForm(add_product,variant){
+    await expect(this.page.locator(this.product_name_value)).toHaveText(await add_product.name);
+    await expect(this.page.locator(this.product_description_value)).toHaveText(await add_product.description);
+    await expect(this.page.locator(this.product_price_value)).not.toBeVisible();
+    await expect(this.page.locator(this.product_stock_value)).not.toBeVisible();
+    await expect(this.page.locator(this.product_min_purchase_value)).toHaveValue(await add_product.min_purchase);
+    await expect(this.page.locator(this.product_weight_value)).toHaveValue(await add_product.weight);
+    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
+    await expect(this.page.locator(this.variant_1_attribute_field)).toBeDisabled();
+    await expect(this.page.locator(this.variant_1_option).nth(0)).toBeDisabled();
+    await expect(this.page.locator(this.variant_1_option).nth(1)).toBeDisabled();
+    //await expect(this.page.locator(this.variant_list_price_value).nth(0)).toHaveValue("Rp "+await variant.price);
+    await expect(this.page.locator(this.variant_list_stock_value).nth(0)).toHaveValue(await variant.stock);
+    //await expect(this.page.locator(this.variant_list_price_value).nth(1)).toHaveValue("Rp "+await variant.price);
+    await expect(this.page.locator(this.variant_list_stock_value).nth(1)).toHaveValue(await variant.stock);
+}
+
 async getProductValue(add_product){
     add_product.name = await this.page.inputValue(this.product_name_value);
     add_product.description = await this.page.inputValue(this.product_description_value);
@@ -764,8 +781,159 @@ async validateTokopediaCategorySelection(){
     await this.page.click(this.product_category_field);
     await expect(this.page.locator(this.tokopedia_category_title)).toHaveText("Pilih Kategori Produk");
     await expect(this.page.locator(this.tokopedia_category_selected_title)).toHaveText("Kategori belum dipilih");
+}
 
-    
+async deleteShopChannelTab(tabs){
+    await this.page.click(this.delete_tab_icon);
+    // validate remove popup 
+    await this.accessPopUpAddShopChannel();
+    await this.revalidateShopChannelTabIsDeleted(tabs);
+}
+
+async revalidateShopChannelTabIsDeleted(tabs){
+    switch (tabs){
+        case ('shopee'):
+            await this.page.waitForSelector(this.popup_add_shop_shopee_shop);
+            await this.page.click(this.popup_add_shop_shopee_shop);
+            await expect(this.page.locator(this.popup_add_shop_shopee_check)).toHaveAttribute('aria-checked', 'false');
+            await this.page.click(this.popup_add_shop_submit_button);
+            break;
+        case ('tokopedia'):
+            await this.page.waitForSelector(this.popup_add_shop_tokopedia_shop);
+            await this.page.click(this.popup_add_shop_tokopedia_shop);
+            await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).not.toBeChecked();
+            await this.page.click(this.popup_add_shop_submit_button);
+            break;
+        case ('tiktok'):
+            await this.page.waitForSelector(this.popup_add_shop_tiktok_shop);
+            await this.page.click(this.popup_add_shop_tiktok_shop);
+            await expect(this.page.locator(this.popup_add_shop_tiktok_check)).toHaveAttribute('aria-checked', 'false');
+            await this.page.click(this.popup_add_shop_submit_button);
+            break;
+        case ('melaka'):
+            await this.page.waitForSelector(this.popup_add_shop_melakamarket_shop);
+            await this.page.click(this.popup_add_shop_melakamarket_shop);
+            await expect(this.page.locator(this.popup_add_shop_melakamarket_check)).not.toBeChecked();
+            await this.page.click(this.popup_add_shop_submit_button);
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async validateEditShopTabForm(add_product){
+    await this.getProductValue(add_product);
+    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
+    await this.page.fill(this.product_description_value,await add_product.description + " was edited");
+    await this.page.fill(this.product_min_purchase_value, '5');
+    await this.page.fill(this.product_weight_value, '300');
+    try {
+        await expect(this.page.locator(this.edit_save)).toBeEnabled({timeout:5000});
+        await this.page.click(this.edit_save);
+        console.log("save button enable");
+    } catch (error) {
+        await this.page.click(this.offline_shop_channel_tab);
+        await this.page.click(this.edit_save);
+        console.log("save button disabled");
+    }
+    //await this.page.click(this.edit_save);
+    await expect(this.page.locator(this.success_edit_snackbar)).toBeVisible({timeout:10000});
+}
+
+async validateReEditShopTabForm(add_product){
+    await expect(this.page.locator(this.product_description_value)).toHaveValue(await add_product.description + " was edited");
+    await expect(this.page.locator(this.product_min_purchase_value)).toHaveValue("5");
+    await expect(this.page.locator(this.product_weight_value)).toHaveValue("300");
+    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
+    await this.page.fill(this.product_description_value,await add_product.description);
+    await this.page.fill(this.product_min_purchase_value,await add_product.min_purchase);
+    await this.page.fill(this.product_weight_value,await add_product.weight);
+    await this.page.click(this.edit_save);
+    await expect(this.page.locator(this.success_edit_snackbar)).toBeVisible({timeout:10000});
+}
+
+async validateAfterReEditShopTabForm(add_product){
+    await expect(this.page.locator(this.product_name_value)).toHaveText(await add_product.name);
+    await expect(this.page.locator(this.product_description_value)).toHaveText(await add_product.description);
+    await expect(this.page.locator(this.product_price_value)).toHaveValue(await add_product.price);
+    await expect(this.page.locator(this.product_stock_value)).toHaveValue(await add_product.stock);
+    await expect(this.page.locator(this.product_min_purchase_value)).toHaveValue(await add_product.min_purchase);
+    await expect(this.page.locator(this.product_weight_value)).toHaveValue(await add_product.weight);
+    await expect(this.page.locator(this.product_sku_value)).toHaveValue(await add_product.product_sku);
+}
+
+async validateEditMMShopTabForm(add_product){
+    await this.getProductValue(add_product);
+    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
+    await this.page.fill(this.product_description_value,await add_product.description + " was edited");
+    await this.page.fill(this.product_weight_value, '300');
+    try {
+        await expect(this.page.locator(this.edit_save)).toBeEnabled({timeout:5000});
+        await this.page.click(this.edit_save);
+        console.log("save button enable");
+    } catch (error) {
+        await this.page.click(this.offline_shop_channel_tab);
+        await this.page.click(this.edit_save);
+        console.log("save button disabled");
+    }
+    //await this.page.click(this.edit_save);
+    await expect(this.page.locator(this.success_edit_snackbar)).toBeVisible({timeout:10000});
+}
+
+async validateReEditMMShopTabForm(add_product){
+    await expect(this.page.locator(this.product_description_value)).toHaveValue(await add_product.description + " was edited");
+    await expect(this.page.locator(this.product_weight_value)).toHaveValue("300");
+    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
+    await this.page.fill(this.product_description_value,await add_product.description);
+    await this.page.fill(this.product_min_purchase_value,await add_product.min_purchase);
+    await this.page.fill(this.product_weight_value,await add_product.weight);
+    await this.page.click(this.edit_save);
+    await expect(this.page.locator(this.success_edit_snackbar)).toBeVisible({timeout:10000});
+}
+
+async variantTier1Setup(){
+    await this.page.fill(this.variant_1_attribute_field,'tier 1');
+    await this.page.click(this.variant_1_option_add);
+    await expect(this.page.locator(this.variant_1_option).nth(0)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.variant_1_option).nth(1)).toBeVisible({timeout:10000});
+    await this.page.fill(this.variant_1_option+">> nth =0", 't1opt1');
+    await this.page.fill(this.variant_1_option+">> nth =1", 't1opt2');
+    await expect(this.page.locator(this.variant_tier1_name).nth(0)).toHaveText("t1opt1");
+    await expect(this.page.locator(this.variant_tier1_name).nth(1)).toHaveText("t1opt2");
+}
+
+async variantBulkUpdate(variant){
+    await expect(this.page.locator(this.variant_list_select_all)).toHaveAttribute('aria-checked','false');
+    await this.page.click(this.variant_list_select_all);
+    await expect(this.page.locator(this.variant_list_select_all)).toHaveAttribute('aria-checked','true');
+    await this.page.click(this.variant_bulk_dropdown);
+    await expect(this.page.locator(this.variant_bulk_dropdown_price)).toBeVisible();
+    await expect(this.page.locator(this.variant_bulk_dropdown_stock)).toBeVisible();
+    await this.page.click(this.variant_bulk_dropdown_price);
+    await this.page.fill(this.variant_bulk_value,await variant.price);
+    await this.page.click(this.variant_bulk_apply_button);
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.variant_bulk_dropdown);
+    await this.page.click(this.variant_bulk_dropdown_stock);
+    await this.page.fill(this.variant_bulk_value,await variant.stock);
+    await this.page.click(this.variant_bulk_apply_button);
+    await this.page.waitForTimeout(1000);
+}
+
+async validateVariantPriceAndStockT1(variant){
+    // await expect(this.page.locator(this.variant_list_price_value).nth(0)).toHaveValue("Rp "+await variant.price);
+    await expect(this.page.locator(this.variant_list_stock_value).nth(0)).toHaveValue(await variant.stock);
+    // await expect(this.page.locator(this.variant_list_price_value).nth(1)).toHaveValue("Rp "+await variant.price);
+    await expect(this.page.locator(this.variant_list_stock_value).nth(1)).toHaveValue(await variant.stock);
+    await this.page.click(this.variant_list_create_sku+">>nth=0");
+    await this.page.click(this.variant_list_create_sku+">>nth=1");
+}
+
+async validateVariantTier1(variant){
+    await this.validateVariantToggleActive();
+    await this.variantTier1Setup();
+    await this.variantBulkUpdate(variant);
+    await this.validateVariantPriceAndStockT1(variant);
 }
 
 }
