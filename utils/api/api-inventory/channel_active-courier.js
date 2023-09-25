@@ -24,7 +24,7 @@ class ChannelActiveCourierAPI {
         expect(typeof response.status_code).toEqual(typeof Number());
         expect(typeof response.message).toEqual(typeof String());
 
-        if (response.message !== 'channel tiktok is not supported') {
+        if (response.message !== 'cannot found active shop connection') {
             const total_courier = response.data.length;
             for (let a = 0; a < total_courier; a++)  {
                 expect(typeof response.data[a].marketplace_courier_id).toEqual(typeof Number());
