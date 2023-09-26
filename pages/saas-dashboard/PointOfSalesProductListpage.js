@@ -40,7 +40,10 @@ constructor(page) {
     this.cashier_preview_discount_field = '[data-testid="order-cashier__field__preview-input-amount"]';
     this.cashier_preview_purchase_label = '[data-testid="order-cashier__text__preview-total-purchase-label"]';
     this.cashier_preview_total_purchase_price = '[data-testid="order-cashier__text__preview-total-purchase-price"]';
-    this.cashier_preview_continue_button = '[data-testid="order-cashier__button__preview-continue"]'; 
+    this.cashier_preview_continue_button = '[data-testid="order-cashier__button__preview-continue"]';
+    // Other info popup
+    this.cashier_other_info_notes_label = '[data-testid="order-cashier__text__other-info-recipient-notes-label"]';
+    this.cashier_other_info_notes_field = '[data-testid="order-cashier__field__other-info-note"]';
 }
 
 async validateDefaultProductList() {
@@ -57,7 +60,7 @@ async validateDefaultProductList() {
     // Validate default total product counter
     await expect(this.page.locator(this.cashier_product_list_total_product_counter)).toHaveText('0 produk');
     // Validate default total order price
-    // await expect(this.page.locator(this.cashier_product_list_total_order_price)).toHaveText('Rp 0'); // Defect SAAS-9723
+    await expect(this.page.locator(this.cashier_product_list_total_order_price)).toHaveText('Rp 0');
     // Validate default preview and pay button
     await this.validateDefaultPreviewAndPayButtonProductList();
 }
@@ -159,7 +162,7 @@ async validateTotalOrderPriceOnProductList(...products) {
     // Calculate total product per price x quantity
     var total_order_price_expected = await this.calculateTotalOrderPrice(...products);
     // Validate the total order price on product list
-    // await expect(this.page.locator(this.cashier_product_list_total_order_price)).toHaveText('Rp '+total_order_price_expected); // Defect SAAS-9703
+    await expect(this.page.locator(this.cashier_product_list_total_order_price)).toHaveText('Rp '+total_order_price_expected);
 }
 
 async validateTotalNumberOfProductAndQuantityOnProductList(...products) {
@@ -240,6 +243,7 @@ async validatePreviewPopup(...products) {
     await this.validateHeaderPreviewPopup();
     // Validate total quantity selected on each product
     // await this.validateQuantitySelectedOnPreviewPage(...products) // Comment due to incorrect test id for get quantity (Uncomment if dhonny already fixed)
+    await this.validateQuantitySelectedOnPreviewPage(...products)
     // Validate product name selected on preview popup
     await this.validateProductNameSelectedOnPreviewPage(...products);
     // Validate single delete icon on each product is visible
@@ -264,6 +268,7 @@ async validateHeaderPreviewPopup() {
     await expect(this.page.locator(this.cashier_preview_bulk_delete_button)).toHaveText('Hapus');
     await expect(this.page.locator(this.cashier_preview_other_info_text+">> nth=1")).toHaveText('Info lainnya');
     // Validate all quantity on each product
+    // await this.validateQuantitySelectedOnPreviewPage();
     await this.validateQuantitySelectedOnPreviewPage();
 }
 
@@ -291,7 +296,7 @@ async validateTotalPriceOnPreviewPage(...products) {
     // Calculate total product per price x quantity
     var total_order_price_expected = await this.calculateTotalOrderPrice(...products);
     // Validate the total order price on product list
-    // await expect(this.page.locator(this.cashier_preview_total_purchase_price+">> nth=1")).toHaveText('Rp '+total_order_price_expected); // Defect SAAS-9723
+    await expect(this.page.locator(this.cashier_preview_total_purchase_price)).toHaveText('Rp '+total_order_price_expected);
 }
 
 async validateProductNameSelectedOnPreviewPage(...products) {
@@ -348,10 +353,10 @@ async validateUserRefreshPreviewPopup() {
 
 async validateTotalOrderPriceWillBeDecrease(...products) {
     // Delete one product selected on preview popup
-    await this.page.click(this.cashier_preview_single_delete_icon+">> nth=1");
+    await this.page.click(this.cashier_preview_single_delete_icon);
     var total_order_price_expected = await this.calculateTotalOrderPrice(...products);
     // Validate the total order price decrease after remove one product selected on preview popup on product list
-    // await expect(this.page.locator(this.cashier_preview_total_purchase_price+">> nth=1")).toHaveText('Rp '+total_order_price_expected); // Defect SAAS-9723
+    await expect(this.page.locator(this.cashier_preview_total_purchase_price)).toHaveText('Rp '+total_order_price_expected);
 }
 
 async validateSearchResult(key) {
@@ -379,7 +384,6 @@ async validateTotalFoundProductNumber() {
         await this.page.waitForTimeout(3000);
         await expect(this.page.locator(this.cashier_product_list_products_count_label), {timeout:20000}).toHaveText('1 produk ditemukan');
     }
-    
 }
 
 async validateProductNotFoundState() {
@@ -395,6 +399,24 @@ async validateProductNotFoundState() {
 
 async validatelabelNoStock() {
     await expect(this.page.locator(this.cashier_product_list_product_no_stock_label), {timeout:20000}).toBeVisible();
+}
+
+async goToOtherInfoPopup() {
+    // Click other info popup
+    await this.page.click(this.cashier_preview_other_info_text+">> nth=1", {timeout:20000});
+}
+
+async validateMaximumCharacterNotes() {
+    const note_max_char_exceed = 'Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for note'
+    const note_max_char_expected = 'Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for not'
+    // Click other info popup
+    await this.goToOtherInfoPopup();
+    // Validate max character notes is 200
+    await expect(this.page.locator(this.cashier_other_info_notes_label)).toHaveText('Catatan Order (Opsional)');
+    await this.page.fill(this.cashier_other_info_notes_field, note_max_char_exceed);
+    // Assert char max notes
+    const get_notes_value = await this.page.inputValue(this.cashier_other_info_notes_field);
+    expect(get_notes_value).toBe(note_max_char_expected);
 }
     
 }

@@ -548,7 +548,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-
+  - step: &saas-nightly-phone-melaka-point-of-sales-multi-worker
+      name: 'Point Of Sales - Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-point-of-sales --retries=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -988,6 +998,17 @@ steps:
         - node
       script:
         - npx playwright test --grep @smoke-my-balance-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-point-of-sales-multi-worker
+      name: 'Point Of Sales Mobile - Smoke Test - E2E Test Melaka Point Of Sales Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-point-of-sales-parallel --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1499,6 +1520,7 @@ pipelines:
         - step: *e2e-test-saas-smoke-test-inapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1601,6 +1623,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-multi-worker
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:

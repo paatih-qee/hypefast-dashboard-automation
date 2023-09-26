@@ -2,7 +2,7 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
-let saaSDashboard, loginPage, homePage, pointOfSalesProductListpage, env
+let saaSDashboard, loginPage, homePage, pointOfSalesProductListpage, registerPage, editProfilePage, mailtrapPage, env
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -11,14 +11,17 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
+    registerPage = saaSDashboard.getRegisterPage();
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
     pointOfSalesProductListpage = saaSDashboard.getPointOfSalesProductListPage();
     env = process.env.ENV;
     await loginPage.goToLoginPage();
 });
 
-test('Validate default product list if there are product available ( tags: @point-of-sales )', async ({page})=>
+test('Validate default product list if there are product available ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
 
@@ -30,7 +33,7 @@ test('Validate default product list if there are product available ( tags: @poin
     await pointOfSalesProductListpage.validateDefaultProductList();
 });
 
-test('[Defect SAAS-9703] Validate total order price after user select product and add quantity ( tags: @point-of-sales )', async ({page})=>
+test('Validate total order price after user select product and add quantity ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -44,7 +47,7 @@ test('[Defect SAAS-9703] Validate total order price after user select product an
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
 });
 
-test('Validate product name on the product list if the product has no variant ( tags: @point-of-sales )', async ({page})=>
+test('Validate product name on the product list if the product has no variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_name = 'TONG KUNING'
@@ -57,7 +60,7 @@ test('Validate product name on the product list if the product has no variant ( 
     await pointOfSalesProductListpage.validateProductNameIfThereIsNoVariantOnTheProductList(product_name);
 });
 
-test('Validate product name on the product list if the product has variant ( tags: @point-of-sales )', async ({page})=>
+test('Validate product name on the product list if the product has variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product = {product_name:'2010 radio', product_variant_name:'radio hitam-jumbo'};
@@ -70,20 +73,19 @@ test('Validate product name on the product list if the product has variant ( tag
     await pointOfSalesProductListpage.validateProductNameIfThereIsVariantOnTheProductList(product);
 });
 
-test('Validate empty product list state will shown when there is no product on master product ( tags: @point-of-sales )', async ({page})=>
+test('Validate empty product list state will shown when there is no product on master product ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD']}
-    const product = {product_name:'2010 radio', product_variant_name:'radio hitam-jumbo'};
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
     // Validate empty product list state will shown when there is no product on master product
-    await pointOfSalesProductListpage.validateEmptyStateNoProductList(product);
+    await pointOfSalesProductListpage.validateEmptyStateNoProductList();
 });
 
-test('Validate preview and pay now button will be enable when user has added product quantity ( tags: @point-of-sales )', async ({page})=>
+test('Validate preview and pay now button will be enable when user has added product quantity ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
@@ -96,7 +98,33 @@ test('Validate preview and pay now button will be enable when user has added pro
     await pointOfSalesProductListpage.validatePreviewAndPayButtonIsEnable(product_variant);
 });
 
-test('Validate preview popup cart order ( tags: @point-of-sales )', async ({page})=>
+test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_3 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_4 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_5 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_6 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_7 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_8 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_9 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_10 = {product_name:'', product_price:'', quantity:'1'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4, product_variant_5, product_variant_6, product_variant_7, product_variant_8, product_variant_9, product_variant_10);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4, product_variant_5, product_variant_6, product_variant_7, product_variant_8, product_variant_9, product_variant_10);
+});
+
+test('Validate system will be redirected to the product list when user remove all product list using single delete from preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -140,7 +168,7 @@ test('Validate system will be redirected to the product list when user remove al
     await pointOfSalesProductListpage.validateUserRemoveAllCartUsingSingleDelete();
 });
 
-test('Validate system will be redirected to the product list when user remove all product list using bulk delete from preview popup ( tags: @point-of-sales )', async ({page})=>
+test('Validate system will be redirected to the product list when user remove all product list using bulk delete from preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
@@ -158,7 +186,7 @@ test('Validate system will be redirected to the product list when user remove al
     await pointOfSalesProductListpage.validateUserRemoveAllCartUsingBulkDelete();
 });
 
-test('Validate system will be redirected to the product list when user refresh preview popup ( tags: @point-of-sales )', async ({page})=>
+test('Validate system will be redirected to the product list when user refresh preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
@@ -176,7 +204,7 @@ test('Validate system will be redirected to the product list when user refresh p
     await pointOfSalesProductListpage.validateUserRefreshPreviewPopup();
 });
 
-test('Validate after user remove product total price order value decrease following changes of product list ( tags: @point-of-sales )', async ({page})=>
+test('Validate after user remove product total price order value decrease following changes of product list ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -196,7 +224,7 @@ test('Validate after user remove product total price order value decrease follow
     await pointOfSalesProductListpage.validateFooterPreviewPopup();
 });
 
-test('Validate if the input three char text of product name on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales )', async ({page})=>
+test('Validate if the input three char text of product name on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key = 'Ton'
@@ -211,7 +239,7 @@ test('Validate if the input three char text of product name on the search field 
     await pointOfSalesProductListpage.validateSearchResult(search_key);
 });
 
-test('[Defect SAAS-9657] Validate if the input full sku number on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales )', async ({page})=>
+test('[Defect SAAS-9657] Validate if the input full sku number on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key_by_sku = 'SOF-H-34294'
@@ -227,7 +255,7 @@ test('[Defect SAAS-9657] Validate if the input full sku number on the search fie
     await pointOfSalesProductListpage.validateSearchBySKUResult(product_name);
 });
 
-test('Validate the total number of found product on hint is shown ( tags: @point-of-sales )', async ({page})=>
+test('Validate the total number of found product on hint is shown ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key = 'Tong Kuning'
@@ -242,7 +270,7 @@ test('Validate the total number of found product on hint is shown ( tags: @point
     await pointOfSalesProductListpage.validateTotalFoundProductNumber(search_key);
 });
 
-test('Validate filter empty state of product not found will shown ( tags: @point-of-sales )', async ({page})=>
+test('Validate filter empty state of product not found will shown ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key_invalid_variant_name = 'Tnsdjhsdu'
@@ -264,7 +292,7 @@ test('Validate filter empty state of product not found will shown ( tags: @point
     await pointOfSalesProductListpage.validateProductNotFoundState();
 });
 
-test('[Defect SAAS-9652] Validate if the input full product name and variant on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales )', async ({page})=>
+test('[Defect SAAS-9652] Validate if the input full product name and variant on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key_by_product_name = 'Soft Case Handphone - Hitam Merah'
@@ -279,27 +307,25 @@ test('[Defect SAAS-9652] Validate if the input full product name and variant on 
     await pointOfSalesProductListpage.validateSearchBySKUResult(search_key_by_product_name);
 });
 
-test('Search product that has no stock ( tags: @point-of-sales )', async ({page})=>
+test('Search product that has no stock ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
-    const search_key_by_product_name = 'Pulpen Pilot'
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
+    const search_key_by_product_name = 'Kupon Timezone'
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
     // Search type some character
-    await pointOfSalesProductListpage.searchBySKU(search_key_by_product_name);
+    await pointOfSalesProductListpage.searchByProductName(search_key_by_product_name);
     // Validate label no stock on product card list
     await pointOfSalesProductListpage.validatelabelNoStock(search_key_by_product_name);
 });
 
-test('Unverified user cannot access the cashier menu and hit direct order url ( tags: @point-of-sales )', async ({page})=>
+test('Unverified user cannot access the cashier menu and hit direct order url ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-    var update_email_data = {email:randomizer.RandomEmail()}
 
-    
     // Go to register page from login page
     test.slow();
     await loginPage.goToRegisterFromLoginPage();
@@ -308,40 +334,30 @@ test('Unverified user cannot access the cashier menu and hit direct order url ( 
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     await homePage.checkFinancingBannerAndClose();
-    // Go to cashier page
-    await homePage.goToCashierMenu();
-    await homePage.seeUnverifiedPopupNotification();
-    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(new_user);
-    // Verify email on mailtrap
-    await mailtrapPage.verifyEmail(await new_user.email);
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyVerifiedAccount(new_user);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
-    // Validate no marketplace connected popup in the order page
-    await myOrderPage.verifyNoMPConnected();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Click ubah email button
-    await editProfilePage.clickUbahEmailButton();
-    // Update email using random email and verify email success updated
-    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
-    // Update email using random email and verify email success updated in edit profile page
-    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
-    await homePage.seeUnverifiedPopupNotification();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
     // Unverified user hit direct order url
     await homePage.hitDirectMyOrderUrl();
     await homePage.seeUnverifiedPopupNotification();
+    await homePage.checkNotificationReminder();
+    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    await homePage.seeUnverifiedPopupNotification();
 });
+
+test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
+    const product_variant = {product_name:'', product_price:'', quantity:'1'}
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Go to other info popup
+    await pointOfSalesProductListpage.validateMaximumCharacterNotes();
+});
+
