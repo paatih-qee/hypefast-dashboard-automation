@@ -27,7 +27,7 @@ test.beforeEach(async({page}, testInfo)=>
     inventoryStockMappingPage = saasDashboard.getInventoryStockMappingPage();
 });
 
-test('Master product without variant available to Toko Offline only, validate unable stock mapping update ( tags: @melaka-usability-stock )', async ({page})=> {
+test('Master product without variant available to Toko Offline only, validate unable stock mapping update ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=> {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Master product without variant available to Toko Offline only, validate unable stock mapping update
     */
@@ -46,7 +46,7 @@ test('Master product without variant available to Toko Offline only, validate un
     await inventoryStockMappingPage.validateOfflineChannelStockDisabled();
 });
 
-test('Validate able to cancel stock mapping update via Kembali button then redirect to Stok Inventori page ( tags: @melaka-usability-stock )', async ({page})=> {
+test('Validate able to cancel stock mapping update via Kembali button then redirect to Stok Inventori page ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=> {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate able to cancel stock mapping update via Kembali button then redirect to Stok Inventori page
         - testcase/melaka/stock-management-list/Validate able to cancel stock mapping update via X (close) button then redirect to Stok Inventori page

@@ -692,6 +692,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-usability-stock
+      name: 'E2E Test Melaka Dashboard - Nightly Usability Stock'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-usability-stock --workers=1 --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Smoke Test
   - step: &e2e-test-saas-dashboard-smoke-test-api-inventory
       name: 'Melaka Inventory - Smoke Test - E2E Test API Melaka Inventory'
@@ -1009,6 +1020,17 @@ steps:
         - node
       script:
         - npx playwright test --grep @smoke-point-of-sales-parallel --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-usability-stock
+      name: 'Inventory - Smoke Test - E2E Test Melaka Usability Stock'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-usability-stock --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1464,6 +1486,7 @@ pipelines:
         - step: *saas-nightly-desktop-melaka-reporting-tool-multi-worker
         - step: *saas-nightly-desktop-melaka-reporting-tool-single-worker
         - step: *saas-nightly-desktop-melaka-my-balance-multi-worker
+        - step: *saas-nightly-desktop-usability-stock
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -1624,6 +1647,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-usability-stock
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:

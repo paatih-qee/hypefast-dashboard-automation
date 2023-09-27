@@ -28,7 +28,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Usability - Verified User fill stock out form for Barang Rusak atau Hilang (tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User fill stock out form for Barang Rusak atau Hilang (tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/User click Kurangi Stok Then user see Kurangi Stok page with its default state.txt
@@ -45,7 +45,7 @@ test('Usability - Verified User fill stock out form for Barang Rusak atau Hilang
     await managementInventoryStockOutPage.stockOutCategorySelectBarangRusak();
 });
 
-test('Usability - Verified user add stock out ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified user add stock out ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/User do stock out quantity with tanggal aktivitas is current date time from 1 master product non variant until success.txt
@@ -69,7 +69,7 @@ test('Usability - Verified user add stock out ( tags: @melaka-usability-stock)',
     await managementInventoryStockOutPage.stockOutRusakDanHilang(product1,product2);
 });
 
-test('Usability - Verified user add stock out in Tokopedia A and Shopee A ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified user add stock out in Tokopedia A and Shopee A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/User do stock out certain product variant that available in Tokopedia A. Validate stock out decrease in Stok Master, Toko Offline and Tokopedia A.txt
@@ -94,7 +94,7 @@ test('Usability - Verified user add stock out in Tokopedia A and Shopee A ( tags
     await managementInventoryStockOutPage.validateProductAddedToProductList(product1);
 });
 
-test('Usability - User do stock out certain product non variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - User do stock out certain product non variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/User do stock out certain product non variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A.txt
@@ -118,7 +118,7 @@ test('Usability - User do stock out certain product non variant that available i
     await managementInventoryStockOutPage.validateProductAddedToProductList(product1);
 });
 
-test('Usability - User do stock out certain product variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - User do stock out certain product variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/User do stock out certain product variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A.txt
@@ -143,7 +143,7 @@ test('Usability - User do stock out certain product variant that available in Ti
 });
 
 
-test('Usability - Validate stock movement detail if there are stock movement (stock out) ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Validate stock movement detail if there are stock movement (stock out) ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/Validate stock movement detail if there are stock out movement.txt
@@ -169,7 +169,7 @@ test('Usability - Validate stock movement detail if there are stock movement (st
     // validate summary
 });
 
-test('Usability - Validate user add and remove product for stock out( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Validate user add and remove product for stock out( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/Validate user add and remove product for stock out.txt
@@ -194,7 +194,7 @@ test('Usability - Validate user add and remove product for stock out( tags: @mel
     await managementInventoryStockOutPage.stockOutAddAndRemoveProductFromPopup(new_product, product1, product2);
 });
 
-test('Usability - Validate stock out using product with variant( tags:@melaka-usability-stock )', async ({page})=>
+test('Usability - Validate stock out using product with variant( tags:@melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/User do stock out quantity with tanggal aktivitas is current date time from 1 master product have variant  stock until success.txt
@@ -219,7 +219,7 @@ test('Usability - Validate stock out using product with variant( tags:@melaka-us
     await managementInventoryStockOutPage.stockOutProductWithVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
 
-test('Usability - Validate Stock out using bulk update( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Validate Stock out using bulk update( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/Validate Stock out using bulk update.txt
@@ -244,7 +244,7 @@ test('Usability - Validate Stock out using bulk update( tags: @melaka-usability-
     await managementInventoryStockOutPage.validateProductStockBulkUpdate(product1, product2);
 });
 
-test('Usability - Validate Stock out using single update( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Validate Stock out using single update( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
       - testcase/melaka/management-inventory/usability-stock-management/stock-out/Validate Stock out using single update.txt
@@ -276,7 +276,7 @@ test('Usability - Validate Stock out using single update( tags: @melaka-usabilit
     await managementInventoryStockOutPage.validateProductAddedToProductList(product1,product2);
 });
 
-test('Usability - Verified User click pilih semua and reset button stock out ( tags:@melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User click pilih semua and reset button stock out ( tags:@melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/Verified User click pilih semua and reset button stock out.txt
@@ -303,7 +303,7 @@ test('Usability - Verified User click pilih semua and reset button stock out ( t
 
 });
 
-test('Usability - Verified User bulk remove product for stock out( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User bulk remove product for stock out( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/Verified User bulk remove product for stock out.txt

@@ -29,7 +29,7 @@ test.beforeEach(async({page}, testInfo)=>
     inventoryStockPage = saasDashboard.getInventoryStockPage();
 });
 
-test('Validate unverified pop up is shown if user open Stok Inventori page on unverified account  ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate unverified pop up is shown if user open Stok Inventori page on unverified account  ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate unverified pop up is shown if user open Stok Inventori page on unverified account.txt
@@ -42,7 +42,7 @@ test('Validate unverified pop up is shown if user open Stok Inventori page on un
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate empty state is shown, header values are 0 and Lihat Pergerakan Stok button disabled  ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate empty state is shown, header values are 0 and Lihat Pergerakan Stok button disabled  ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate empty state is shown, header values are 0 and Lihat Pergerakan Stok button disabled if user open Stok Inventori page on account connect to any all shops but still no products.txt
@@ -63,7 +63,7 @@ test('Validate empty state is shown, header values are 0 and Lihat Pergerakan St
     await inventoryStockPage.validateEmptyStockList();
 });
 
-test('Validate show nama produk, variasi, penjualan sebulan terakhir, stok master and stok marketplace from Toko Offline + Tokopedia A + Shopee A + Tiktok A if user search exist nama produk that linked to Toko Offline + Tokopedia A + Shopee A + Tiktok A  ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate show nama produk, variasi, penjualan sebulan terakhir, stok master and stok marketplace from Toko Offline + Tokopedia A + Shopee A + Tiktok A if user search exist nama produk that linked to Toko Offline + Tokopedia A + Shopee A + Tiktok A  ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show same nama produk, variasi, stok master and stok marketplace from Tokopedia A + Shopee A + Tiktok A if user already connect to Tokopedia A and do connection to Shopee A then Tiktok A with its product have same sku with Tokopedia A.txt
@@ -101,7 +101,7 @@ test('Validate show nama produk, variasi, penjualan sebulan terakhir, stok maste
     await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging');
 });
 
-test('Validate pop up filter is closed and product list from Toko Offline, Tokopedia A are shown if already connect to Tokopedia A, Shopee A and Tiktok A and user select Tokopedia A on filter option then click Terapkan ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate pop up filter is closed and product list from Toko Offline, Tokopedia A are shown if already connect to Tokopedia A, Shopee A and Tiktok A and user select Tokopedia A on filter option then click Terapkan ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate pop up filter is closed and product list from Toko Offline, Tokopedia A are shown if already connect to Tokopedia A, Shopee A and Tiktok A and user select Tokopedia A on filter option then click Terapkan
@@ -126,7 +126,7 @@ test('Validate pop up filter is closed and product list from Toko Offline, Tokop
     await inventoryStockPage.validateShopNameAndStock();
 });
 
-test('Validate Total stok keseluruhan is total quantity in Nama Produk ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate Total stok keseluruhan is total quantity in Nama Produk ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate Total produk is sum of all product variant and non variant from shops.txt
@@ -155,7 +155,7 @@ test('Validate Total stok keseluruhan is total quantity in Nama Produk ( tags: @
     await inventoryStockPage.validateNearEmptyProduct(response);
 });
 
-test('Validate Menampilkan 10 per halaman, Menampilkan 20 per halaman, Menampilkan 50 per halaman and Menampilkan 100 per halaman ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate Menampilkan 10 per halaman, Menampilkan 20 per halaman, Menampilkan 50 per halaman and Menampilkan 100 per halaman ( tags: @melaka-usability-stock @nightly-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate Menampilkan 10 per halaman, Menampilkan 20 per halaman, Menampilkan 50 per halaman and Menampilkan 100 per halaman.txt
@@ -208,7 +208,7 @@ test('Validate Menampilkan 10 per halaman, Menampilkan 20 per halaman, Menampilk
     await inventoryStockPage.validateRightArrowPageIsDisabled();
 });
 
-test('Validate master product from Toko Offline if user create product from Melaka and without variant ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate master product from Toko Offline if user create product from Melaka and without variant ( tags: @melaka-usability-stock @nightly-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Toko Offline if user create product from Melaka and without variant.txt
@@ -225,7 +225,7 @@ test('Validate master product from Toko Offline if user create product from Mela
     await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
 });
 
-test('Validate master product from Toko Offline if user create product from Melaka and with variant ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate master product from Toko Offline if user create product from Melaka and with variant ( tags: @melaka-usability-stock @nightly-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Toko Offline if user create product from Melaka and with variant.txt
@@ -242,7 +242,7 @@ test('Validate master product from Toko Offline if user create product from Mela
     await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
 });
 
-test('Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku same with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and without sku.txt
@@ -261,7 +261,7 @@ test('Validate master product from Tokopedia A if user already connect to Tokope
     await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging');
 });
 
-test('Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku different with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku different with existing master product.txt
@@ -280,7 +280,7 @@ test('Validate master product from Tokopedia A if user already connect to Tokope
     await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging');
 });
 
-test('Validate master product from Shopee A if user already connect to Shopee A without variant and with sku same with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate master product from Shopee A if user already connect to Shopee A without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Shopee A if user already connect to Shopee A without variant and without sku.txt
@@ -299,7 +299,7 @@ test('Validate master product from Shopee A if user already connect to Shopee A 
     await inventoryStockPage.validateStokMarketplaceShopee('Adii Shop');
 });
 
-test('Validate master product from Shopee A if user already connect to Shopee A without variant and with sku different with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate master product from Shopee A if user already connect to Shopee A without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Shopee A if user already connect to Shopee A without variant and with sku different with existing master product.txt
@@ -318,7 +318,7 @@ test('Validate master product from Shopee A if user already connect to Shopee A 
     await inventoryStockPage.validateStokMarketplaceTokopedia('Adii Shop');
 });
 
-test('Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku same with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Tiktok A if user already connect to Tiktok A without variant and without sku.txt
@@ -337,7 +337,7 @@ test('Validate master product from Tiktok A if user already connect to Tiktok A 
     await inventoryStockPage.validateStokMarketplaceTiktok('hypetest50');
 });
 
-test('Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku different with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku different with existing master product.txt
@@ -356,7 +356,7 @@ test('Validate master product from Tiktok A if user already connect to Tiktok A 
     await inventoryStockPage.validateStokMarketplaceTokopedia('hypetest50');
 });
 
-test('Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A.txt
@@ -374,7 +374,7 @@ test('Validate show same nama produk, variasi, stok master and stok marketplace 
     await inventoryStockPage.validateStokMarketplaceShopee('Hype 11', 'Hype 19');
 });
 
-test('Validate show same nama produk, variasi, stok master and stok marketplace from Tiktok A and B if user already connect to Tiktok A and do connection to Tiktok B with its product have same sku with Tiktok A ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate show same nama produk, variasi, stok master and stok marketplace from Tiktok A and B if user already connect to Tiktok A and do connection to Tiktok B with its product have same sku with Tiktok A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show same nama produk, variasi, stok master and stok marketplace from Tiktok A and B if user already connect to Tiktok A and do connection to Tiktok B with its product have same sku with Tiktok A.txt
@@ -392,7 +392,7 @@ test('Validate show same nama produk, variasi, stok master and stok marketplace 
     await inventoryStockPage.validateStokMarketplaceTiktok('Hype 19', 'hyperonica');
 });
 
-test('Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku same with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Melaka Market if user already connect to Melaka Market without variant and without sku.txt
@@ -411,7 +411,7 @@ test('Validate master product from Melaka Market if user already connect to Mela
     await inventoryStockPage.validateStokMarketplaceTiktok('Bohopanna');
 });
 
-test('Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku different with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku different with existing master product.txt
@@ -430,7 +430,7 @@ test('Validate master product from Melaka Market if user already connect to Mela
     await inventoryStockPage.validateStokMarketplaceTiktok('Bohopanna');
 });
 
-test('Validate Nama Produk, Variasi, Penjualan Sebulan Terakhir, Stok Master and Stok Marketplace able sorted ascending and descending ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate Nama Produk, Variasi, Penjualan Sebulan Terakhir, Stok Master and Stok Marketplace able sorted ascending and descending ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate Nama Produk, Variasi, Penjualan Sebulan Terakhir, Stok Master and Stok Marketplace able sorted ascending and descending.txt
@@ -456,7 +456,7 @@ test('Validate Nama Produk, Variasi, Penjualan Sebulan Terakhir, Stok Master and
     await inventoryStockPage.validateSortMasterStockAscending();
 });
 
-test('Validate Nama Produk, Penjualan Sebulan Terakhir and Stok Master able sorted ascending and descending with implement search before ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate Nama Produk, Penjualan Sebulan Terakhir and Stok Master able sorted ascending and descending with implement search before ( tags: @melaka-usability-stock @nightly-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate pop up filter is closed and product list from Toko Offline, Tokopedia A are shown if already connect to Tokopedia A, Shopee A and Tiktok A and user select Tokopedia A on filter option then click Terapkan
@@ -494,7 +494,7 @@ test('Validate Nama Produk, Penjualan Sebulan Terakhir and Stok Master able sort
     await inventoryStockPage.validateSortMasterStockAscending();
 });
 
-test('Validate Nama Produk, Penjualan Sebulan Terakhir and Stok Master able sorted ascending and descending with implement search and filter before ( tags: @melaka-usability-stock )', async ({page})=>
+test('Validate Nama Produk, Penjualan Sebulan Terakhir and Stok Master able sorted ascending and descending with implement search and filter before ( tags: @melaka-usability-stock @nightly-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate pop up filter is closed and product list from Toko Offline, Tokopedia A are shown if already connect to Tokopedia A, Shopee A and Tiktok A and user select Tokopedia A on filter option then click Terapkan
@@ -533,7 +533,7 @@ test('Validate Nama Produk, Penjualan Sebulan Terakhir and Stok Master able sort
     await inventoryStockPage.validateSortMasterStockAscending();
 });
 
-test('Validate show all problematic stock only of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Nama Produk ascending ( tags: @melaka-usability-stock )', async ({page})=> {
+test('Validate show all problematic stock only of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Nama Produk ascending ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=> {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show all problematic stock only of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Nama Produk ascending
     */
@@ -574,7 +574,7 @@ test('Validate show all problematic stock only of variant & non-variant with sor
     await inventoryStockPage.validateStokMarketplaceShopee('Adii Shop');
 });
 
-test('Validate show all stock & all problematic stock of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become enabled if user click x on Stock Bermasalah filter and previous sort is Nama Produk ascending( tags: @melaka-usability-stock )', async ({page})=> {
+test('Validate show all stock & all problematic stock of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become enabled if user click x on Stock Bermasalah filter and previous sort is Nama Produk ascending( tags: @melaka-usability-stock @nightly-usability-stock )', async ({page})=> {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show all stock & all problematic stock of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become enabled if user click x on Stock Bermasalah filter and previous sort is Nama Produk ascending
     */
@@ -616,7 +616,7 @@ test('Validate show all stock & all problematic stock of variant & non-variant w
     await inventoryStockPage.validateStokMarketplaceShopee('Adii Shop');
 });
 
-test('Validate show all problematic stock only of variant & non-variant with sort Penjualan Sebulan Terakhir ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Penjualan Sebulan Terakhir ascending ( tags: @melaka-usability-stock )', async ({page})=> {
+test('Validate show all problematic stock only of variant & non-variant with sort Penjualan Sebulan Terakhir ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Penjualan Sebulan Terakhir ascending ( tags: @melaka-usability-stock @nightly-usability-stock )', async ({page})=> {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show all problematic stock only of variant & non-variant with sort Penjualan Sebulan Terakhir ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Penjualan Sebulan Terakhir ascending.txt
     */
@@ -641,7 +641,7 @@ test('Validate show all problematic stock only of variant & non-variant with sor
     await inventoryStockPage.validateStokMarketplaceShopee('SellerAPI-SaaS Staging');
 });
 
-test('Validate show all problematic stock only of variant & non-variant with sort Stok Master ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Stok Master ascending ( tags: @melaka-usability-stock )', async ({page})=> {
+test('Validate show all problematic stock only of variant & non-variant with sort Stok Master ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Stok Master ascending ( tags: @melaka-usability-stock @nightly-usability-stock )', async ({page})=> {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show all problematic stock only of variant & non-variant with sort Stok Master ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Stok Master ascending.txt
     */
@@ -666,7 +666,7 @@ test('Validate show all problematic stock only of variant & non-variant with sor
     await inventoryStockPage.validateStokMarketplaceShopee('SellerAPI-SaaS Staging');
 });
 
-test('Icon of sinkronisasi stok is moving with icon and button sinkronisasi stok become disabled if sync in progress running ( tags: @melaka-usability-stock )', async ({page})=> {
+test('Icon of sinkronisasi stok is moving with icon and button sinkronisasi stok become disabled if sync in progress running ( tags: @melaka-usability-stock @nightly-usability-stock )', async ({page})=> {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Icon of sinkronisasi stok is moving with icon and button sinkronisasi stok become disabled if sync in progress running
     */
@@ -684,7 +684,7 @@ test('Icon of sinkronisasi stok is moving with icon and button sinkronisasi stok
     await inventoryStockPage.validateProductSyncDisabled();
 });
 
-test('When user access Stok Inventory page from mobile web then user see blanket and see main dashboard page after click Kembali ke Beranda ( tags: @melaka-usability-stock )', async ({page})=> {
+test('When user access Stok Inventory page from mobile web then user see blanket and see main dashboard page after click Kembali ke Beranda ( tags: @melaka-usability-stock @melaka-mobile-smoke-test-parallel)', async ({page})=> {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/When user access Stok Inventory page from mobile web then user see blanket and see main dashboard page after click Kembali ke Beranda
     */

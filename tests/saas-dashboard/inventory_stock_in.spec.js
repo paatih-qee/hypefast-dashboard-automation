@@ -28,7 +28,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Usability - Verified user add stock in validate stock in form page (tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified user add stock in validate stock in form page (tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User click Tambah Stok Baru Then user see Tambah Stok Baru page with its default state.txt
@@ -49,7 +49,7 @@ test('Usability - Verified user add stock in validate stock in form page (tags: 
     await managementInventoryStockInPage.validateAddProductPopup(product1);
 });
 
-test('Usability - Verified user fill stock in form for pembelian only for Tokopedia and complete the stock in ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian only for Tokopedia and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product non variant that available in Tokopedia A. Validate stock in increase in Stok Master, Toko Offline and Tokopedia A.txt
@@ -72,7 +72,7 @@ test('Usability - Verified user fill stock in form for pembelian only for Tokope
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian only for Shopee and complete the stock in ( tags: @melaka-usability-stock )', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian only for Shopee and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product non variant that available in Shopee A. Validate stock in increase in Stok Master, Toko Offline and Shopee A.txt
@@ -118,7 +118,7 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian only for All channel and complete the stock in ( tags: @melaka-usability-stock )', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian only for All channel and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -138,7 +138,7 @@ test('Usability - Verified user fill stock in form for pembelian only for All ch
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian using product with variant only for Tokopedia & validate the result to the MP ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian using product with variant only for Tokopedia & validate the result to the MP ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product variant that available in Tokopedia A. Validate stock in increase in Stok Master, Toko Offline and Tokopedia A.txt
@@ -165,7 +165,7 @@ test('Usability - Verified user fill stock in form for pembelian using product w
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian using product with variant only for Shopee & validate the result to the MP ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian using product with variant only for Shopee & validate the result to the MP ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product variant that available in Shopee A. Validate stock in increase in Stok Master, Toko Offline and Shopee A.txt
@@ -215,7 +215,7 @@ test('Usability - Verified user fill stock in form for pembelian using product w
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian using product with variant for all active channel & validate the result to the MP ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian using product with variant for all active channel & validate the result to the MP ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -238,7 +238,7 @@ test('Usability - Verified user fill stock in form for pembelian using product w
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified User select product for Pembelian ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User select product for Pembelian ( tags: @melaka-usability-stock @nightly-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User select product for Pembelian.txt
@@ -265,7 +265,7 @@ test('Usability - Verified User select product for Pembelian ( tags: @melaka-usa
     await managementInventoryStockInPage.validateProductAddedToProductList(product1);
 });
 
-test('Usability - Verified User select product again for Pembelian and verified on product list ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User select product again for Pembelian and verified on product list ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User select product for Pembelian and verified on product list.txt
@@ -297,7 +297,7 @@ test('Usability - Verified User select product again for Pembelian and verified 
     await managementInventoryStockInPage.validateProductAddedToProductList(product1, product2);
 });
 
-test('Usability - Verified User search product on product list modal success and search failed ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User search product on product list modal success and search failed ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User search product on product list modal.txt
@@ -321,7 +321,7 @@ test('Usability - Verified User search product on product list modal success and
     await managementInventoryStockInPage.validateSearchOnAddProductPopup(product1);
 });
 
-test('Usability - Verified User remove product through product list modal ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User remove product through product list modal ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User remove product through product list modal.txt
@@ -346,7 +346,7 @@ test('Usability - Verified User remove product through product list modal ( tags
     await managementInventoryStockInPage.addProductAndRemoveProductFromPopup(new_product, product1, product2);
 });
 
-test('Usability - Verified User remove variant from product through product list modal ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User remove variant from product through product list modal ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User remove variant from product through product list modal.txt
@@ -460,7 +460,7 @@ test('Usability - Verified User trigger refresh button after fill stock in form 
     await managementInventoryStockInPage.validateStockInInitialPageUsability();
 });
 
-test('Usability - Verified User edit product stock and cost price for Pembelian using single setting ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User edit product stock and cost price for Pembelian using single setting ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User only add 1 variant from in stock in form.txt
@@ -488,7 +488,7 @@ test('Usability - Verified User edit product stock and cost price for Pembelian 
     await managementInventoryStockInPage.validateProductAddedToProductList(product1,product2);
 });
 
-test('Usabillity - Verified User with product and variant edit stock and cost price for Pembelian using single setting ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usabillity - Verified User with product and variant edit stock and cost price for Pembelian using single setting ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User edit product with variant stock and cost price for Pembelian using single setting.txt
@@ -517,7 +517,7 @@ test('Usabillity - Verified User with product and variant edit stock and cost pr
     await managementInventoryStockInPage.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
 
-test('Usability - Verified User remove product for Pembelian from product list ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User remove product for Pembelian from product list ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User remove product for Pembelian from product list.txt
@@ -543,7 +543,7 @@ test('Usability - Verified User remove product for Pembelian from product list (
     await managementInventoryStockInPage.validateRemoveProductFromList(product1,product2);
 });
 
-test('Usability - Verified User click pilih semua and reset button ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User click pilih semua and reset button ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User click pilih semua and reset button.txt
@@ -570,7 +570,7 @@ test('Usability - Verified User click pilih semua and reset button ( tags: @mela
 
 });
 
-test('Usability - Verified User bulk remove product for Pembelian ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User bulk remove product for Pembelian ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User bulk remove product for Pembelian.txt
@@ -596,7 +596,7 @@ test('Usability - Verified User bulk remove product for Pembelian ( tags: @melak
     await managementInventoryStockInPage.validateRemoveBulkUpdate(product1, product2);
 });
 
-test('Usability - Verified User bulk edit product cost price for Pembelian ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User bulk edit product cost price for Pembelian ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User bulk edit product cost price for Pembelian.txt
@@ -622,7 +622,7 @@ test('Usability - Verified User bulk edit product cost price for Pembelian ( tag
     await managementInventoryStockInPage.validateProductCostBulkUpdate(product1, product2)
 });
 
-test('Usability - Verified User bulk edit product stock for Pembelian ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified User bulk edit product stock for Pembelian ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User bulk edit product stock for Pembelian.txt
@@ -648,7 +648,7 @@ test('Usability - Verified User bulk edit product stock for Pembelian ( tags: @m
     await managementInventoryStockInPage.validateProductStockBulkUpdate(product1, product2);
 });
 
-test('Usability - Verified user fill stock in form for pembelian only for Melaka market and complete the stock in ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian only for Melaka market and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product non variant that available in Melaka Market. Validate stock in increase in Stok Master, Toko Offline and Melaka Market.txt
@@ -675,7 +675,7 @@ test('Usability - Verified user fill stock in form for pembelian only for Melaka
     await managementInventoryStockMovementDetailsPage.validateMMDetailStockInProduct(product1, product2);
 });
 
-test('Usability - Verified user fill stock in form for pembelian using product with variant only for Melaka market & validate the result to the MP ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian using product with variant only for Melaka market & validate the result to the MP ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product variant that available in Melaka Market. Validate stock in increase in Stok Master, Toko Offline and Melaka Market.txt
@@ -704,7 +704,7 @@ test('Usability - Verified user fill stock in form for pembelian using product w
     //await managementInventoryStockMovementDetailsPage.validateDetailMMStockInVariantProduct(movement_info, product, product_variant1, product_variant2);
 });
 
-test('Usability - User do stock in certain product that available in Shopee A and Shopee B. Validate stock in increase in Stok Master, Toko Offline, Shopee A and Shopee B ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - User do stock in certain product that available in Shopee A and Shopee B. Validate stock in increase in Stok Master, Toko Offline, Shopee A and Shopee B ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product that available in Shopee A and Shopee B. Validate stock in increase in Stok Master, Toko Offline, Shopee A and Shopee B.txt
@@ -732,7 +732,7 @@ test('Usability - User do stock in certain product that available in Shopee A an
     await managementInventoryStockMovementDetailsPage.validateDetailStockInProduct(product1);
 });
 
-test('Usability - User do stock in certain product that available in Tiktok A and Tiktok B. Validate stock in increase in Stok Master, Toko Offline, Tiktok A and Tiktok B ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - User do stock in certain product that available in Tiktok A and Tiktok B. Validate stock in increase in Stok Master, Toko Offline, Tiktok A and Tiktok B ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product that available in Tiktok A and Tiktok B. Validate stock in increase in Stok Master, Toko Offline, Tiktok A and Tiktok B.txt
@@ -760,7 +760,7 @@ test('Usability - User do stock in certain product that available in Tiktok A an
     await managementInventoryStockMovementDetailsPage.validateDetailStockInProduct(product1);
 });
 
-test('Usability - When user do stock in and add product problematic variant only then user see problematic variant banner and disabled simpan button ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - When user do stock in and add product problematic variant only then user see problematic variant banner and disabled simpan button ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/When user do stock in and add product problematic variant only then user see problematic variant banner and disabled simpan button.txt
@@ -779,7 +779,7 @@ test('Usability - When user do stock in and add product problematic variant only
     await inventoryStockPage.validatePilihButtonDisabled();
 });
 
-test('Usability - User set filter problematic stock and select problematic stock product non variant to be fixed via stock in ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - User set filter problematic stock and select problematic stock product non variant to be fixed via stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User set filter problematic stock and select problematic stock product non variant to be fixed via stock in.txt
