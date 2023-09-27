@@ -94,7 +94,11 @@ test('Validate show nama produk, variasi, penjualan sebulan terakhir, stok maste
     await inventoryStockPage.validateVariation(variation);
     await inventoryStockPage.validateLastMonthSold(last_month_sold);
     await inventoryStockPage.validateMasterStock(master_stock);
-    await inventoryStockPage.validateShopNameAndStock();
+    await inventoryStockPage.validateOtherStokMarketplace();
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
+    await inventoryStockPage.validateStokMarketplaceShopee('Adii Shop');
+    await inventoryStockPage.validateStokMarketplaceTiktok('hypetest50');
+    await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging');
 });
 
 test('Validate pop up filter is closed and product list from Toko Offline, Tokopedia A are shown if already connect to Tokopedia A, Shopee A and Tiktok A and user select Tokopedia A on filter option then click Terapkan ( tags: @melaka-usability-stock )', async ({page})=>
@@ -221,11 +225,27 @@ test('Validate master product from Toko Offline if user create product from Mela
     await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
 });
 
+test('Validate master product from Toko Offline if user create product from Melaka and with variant ( tags: @melaka-usability-stock )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Validate master product from Toko Offline if user create product from Melaka and with variant.txt
+    */
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+    const product = {name:'Auto Case Smartphone Grouped Good Condition', sku:'AUT-Z-44641'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.searchExactSkuName(product.sku);
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
+});
+
 test('Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku same with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and without sku.txt
-        - testcase/melaka/stock-management-list/Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku different with existing master product.txt
         - testcase/melaka/stock-management-list/Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku same with existing master product.txt
     */
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
@@ -241,11 +261,29 @@ test('Validate master product from Tokopedia A if user already connect to Tokope
     await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging');
 });
 
+test('Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku different with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku different with existing master product.txt
+    */
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+    const product_name1 = {name:'Auto Stok Tokopedia 01', sku:'AUT-Z-99275'};
+    const product_name2 = {name:'Auto Stok Tokopedia 01', sku:'AUT-Z-324312'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.searchExactProductName(product_name1);
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun', 'Toko Akun');
+    await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging');
+});
+
 test('Validate master product from Shopee A if user already connect to Shopee A without variant and with sku same with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Shopee A if user already connect to Shopee A without variant and without sku.txt
-        - testcase/melaka/stock-management-list/Validate master product from Shopee A if user already connect to Shopee A without variant and with sku different with existing master product.txt
         - testcase/melaka/stock-management-list/Validate master product from Shopee A if user already connect to Shopee A without variant and with sku same with existing master product.txt
     */
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
@@ -261,11 +299,29 @@ test('Validate master product from Shopee A if user already connect to Shopee A 
     await inventoryStockPage.validateStokMarketplaceShopee('Adii Shop');
 });
 
+test('Validate master product from Shopee A if user already connect to Shopee A without variant and with sku different with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Validate master product from Shopee A if user already connect to Shopee A without variant and with sku different with existing master product.txt
+    */
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+    const product_name1 = {name:'Auto Stok Shopee 01', sku:'AUT-Z-11644'};
+    const product_name2 = {name:'Auto Stok Shopee 01', sku:'AUT-Z-11622'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.searchExactProductName(product_name1);
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun', 'Toko Akun');
+    await inventoryStockPage.validateStokMarketplaceTokopedia('Adii Shop');
+});
+
 test('Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku same with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Tiktok A if user already connect to Tiktok A without variant and without sku.txt
-        - testcase/melaka/stock-management-list/Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku different with existing master product.txt
         - testcase/melaka/stock-management-list/Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku same with existing master product.txt
     */
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
@@ -281,11 +337,65 @@ test('Validate master product from Tiktok A if user already connect to Tiktok A 
     await inventoryStockPage.validateStokMarketplaceTiktok('hypetest50');
 });
 
+test('Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku different with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku different with existing master product.txt
+    */
+    const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+    const product_name1 = {name:'Auto Stok Tiktok Botol 01', sku:'AUT-Z-83526'};
+    const product_name2 = {name:'Auto Stok Tiktok Botol 01', sku:'AUT-Z-83345'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.searchExactProductName(product_name1);
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun', 'Toko Akun');
+    await inventoryStockPage.validateStokMarketplaceTokopedia('hypetest50');
+});
+
+test('Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A ( tags: @melaka-usability-stock )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A.txt
+    */
+    const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
+    const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
+    const product_name1 = {name:'Auto Botol Hype11 Hype19', sku:'auto-botol-hype11-hype19'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.searchExactProductName(product_name1);
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko multia');
+    await inventoryStockPage.validateStokMarketplaceShopee('Hype 11', 'Hype 19');
+});
+
+test('Validate show same nama produk, variasi, stok master and stok marketplace from Tiktok A and B if user already connect to Tiktok A and do connection to Tiktok B with its product have same sku with Tiktok A ( tags: @melaka-usability-stock )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Validate show same nama produk, variasi, stok master and stok marketplace from Tiktok A and B if user already connect to Tiktok A and do connection to Tiktok B with its product have same sku with Tiktok A.txt
+    */
+    const email = process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'];
+    const password = process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD'];
+    const product_name1 = {name:'Auto Botol Minum Tiktok A and B', sku:'SKU-TIKTOK-AB'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.searchExactProductName(product_name1);
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko multia');
+    await inventoryStockPage.validateStokMarketplaceTiktok('Hype 19', 'hyperonica');
+});
+
 test('Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku same with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Melaka Market if user already connect to Melaka Market without variant and without sku.txt
-        - testcase/melaka/stock-management-list/Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku different with existing master product.txt
         - testcase/melaka/stock-management-list/Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku same with existing master product.txt
     */
     const email = process.env[env+'_SAAS_RESELLER_A_EMAIL'];
@@ -298,6 +408,25 @@ test('Validate master product from Melaka Market if user already connect to Mela
     await homePage.goToStockSubmenu();
     await inventoryStockPage.searchExactProductName(product_name);
     await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
+    await inventoryStockPage.validateStokMarketplaceTiktok('Bohopanna');
+});
+
+test('Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku different with existing master product ( tags: @melaka-usability-stock )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku different with existing master product.txt
+    */
+    const email = process.env[env+'_SAAS_RESELLER_A_EMAIL'];
+    const password = process.env[env+'_SAAS_RESELLER_A_PASSWORD'];
+    const product_name1 = {name:'Auto Stok Reseller 01', sku:'AUT-Z-85554'};
+    const product_name2 = {name:'Auto Stok Reseller 01', sku:'AUT-Z-85323'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.searchExactProductName(product_name1);
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun', 'Toko Akun');
     await inventoryStockPage.validateStokMarketplaceTiktok('Bohopanna');
 });
 
@@ -485,6 +614,56 @@ test('Validate show all stock & all problematic stock of variant & non-variant w
     await inventoryStockPage.validateMasterStock(master_stock1);
     await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
     await inventoryStockPage.validateStokMarketplaceShopee('Adii Shop');
+});
+
+test('Validate show all problematic stock only of variant & non-variant with sort Penjualan Sebulan Terakhir ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Penjualan Sebulan Terakhir ascending ( tags: @melaka-usability-stock )', async ({page})=> {
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Validate show all problematic stock only of variant & non-variant with sort Penjualan Sebulan Terakhir ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Penjualan Sebulan Terakhir ascending.txt
+    */
+    const product_name = {name:'300801 botol minum plastik updated', sku:'300-Z-89342'};
+    const email = process.env[env + '_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env + '_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.validateProblematicStockBanner();
+    await inventoryStockPage.clickProblematicStockButton();
+    await inventoryStockPage.validateProblematicStockFilter();
+    await inventoryStockPage.sortLastSalesMonth();
+    await inventoryStockPage.validateSortLastSalesMonthDescending();
+    await inventoryStockPage.sortLastSalesMonth();
+    await inventoryStockPage.validateSortLastSalesMonthAscending();
+    await inventoryStockPage.searchExactProductName(product_name);
+    await inventoryStockPage.validateProductName(product_name);
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
+    await inventoryStockPage.validateStokMarketplaceShopee('SellerAPI-SaaS Staging');
+});
+
+test('Validate show all problematic stock only of variant & non-variant with sort Stok Master ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Stok Master ascending ( tags: @melaka-usability-stock )', async ({page})=> {
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Validate show all problematic stock only of variant & non-variant with sort Stok Master ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Stok Master ascending.txt
+    */
+    const product_name = {name:'300801 botol minum plastik updated', sku:'300-Z-89342'};
+    const email = process.env[env + '_SAAS_DASHBOARD_PROMOTION_EMAIL'];
+    const password = process.env[env + '_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.validateProblematicStockBanner();
+    await inventoryStockPage.clickProblematicStockButton();
+    await inventoryStockPage.validateProblematicStockFilter();
+    await inventoryStockPage.sortMaster()
+    await inventoryStockPage.validateSortMasterStockDescending()
+    await inventoryStockPage.sortMaster()
+    await inventoryStockPage.validateSortMasterStockAscending()
+    await inventoryStockPage.searchExactProductName(product_name);
+    await inventoryStockPage.validateProductName(product_name);
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
+    await inventoryStockPage.validateStokMarketplaceShopee('SellerAPI-SaaS Staging');
 });
 
 test('Icon of sinkronisasi stok is moving with icon and button sinkronisasi stok become disabled if sync in progress running ( tags: @melaka-usability-stock )', async ({page})=> {

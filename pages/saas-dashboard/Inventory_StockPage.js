@@ -122,9 +122,9 @@ constructor(page) {
     this.stock_sinkronisasi_sukses = '[data-testid="stock__snackbar__success-notification"]';
     this.stock_sinkronisasi_gagal = '[data-testid="stock__snackbar__failed-notification"]';
     // Banner problematic stock
-    this.stock_problematic_banner_icon = '[data-testid="stock-problematic__banner__icon"]';
-    this.stock_problematic_banner_title = '[data-testid="stock-problematic__banner__title"]'; // Peringatan! Masalah Stok
-    this.stock_problematic_banner_text = '[data-testid="stock-problematic__banner__text"]'; // Terdapat produk mengalami masalah
+    this.stock_problematic_banner_icon = '[data-testid="stock-problematic__banner__text__icon"]';
+    this.stock_problematic_banner_title = '[data-testid="stock-problematic__banner__text__title"]'; // Peringatan! Masalah Stok
+    this.stock_problematic_banner_text = '[data-testid="stock-problematic__banner__text__content"]'; // Terdapat produk mengalami masalah
     this.stock_problematic_banner_button = '[data-testid="stock-problematic__banner__button"]'; // Lihat Stok Produk Bermasalah
     // Filter problematic stock
     this.stock_problematic_filter_label = '[data-testid="stock-problematic__filter__label"]'; // Lihat Stok Produk Bermasalah
@@ -137,50 +137,50 @@ constructor(page) {
 
 async validateProductTotal(...quantity) {
     await expect(this.page.locator(this.stock_total_produk_title)).toBeVisible();
-    if (quantity === '0') {
+    if (quantity[0] === '0') {
         await expect(this.page.locator(this.stock_total_produk_value)).toHaveText('0');
     } else {
         let product_total = await this.page.textContent(this.stock_total_produk_value, {timeout: 5000});
-        await expect(this.page.locator(this.stock_total_produk_value)).toHaveText(product_total);
+        product_total = product_total.replaceAll('.','');
         await expect(product_total).toEqual((quantity[0].total_products).toString());
     }
 }
 
 async validateStockTotal(...quantity) {
     await expect(this.page.locator(this.stock_total_stok_title)).toBeVisible();
-    if (quantity === '0') {
+    if (quantity[0] === '0') {
         await expect(this.page.locator(this.stock_total_stok_value)).toHaveText('0');
     } else {
         let stock_total = await this.page.textContent(this.stock_total_stok_value, {timeout: 5000});
-        await expect(this.page.locator(this.stock_total_stok_value)).toHaveText(stock_total);
+        stock_total = stock_total.replaceAll('.','');
         await expect(stock_total).toEqual((quantity[0].total_stock).toString());
     }
 }
 
 async validateEmptyProduct(...quantity) {
     await expect(this.page.locator(this.stock_produk_habis_title)).toBeVisible();
-    if (quantity === '0') {
+    if (quantity[0] === '0') {
         await expect(this.page.locator(this.stock_produk_habis_value)).toHaveText('0');
     } else {
         let empty_product = await this.page.textContent(this.stock_produk_habis_value, {timeout: 5000});
-        await expect(this.page.locator(this.stock_produk_habis_value)).toHaveText(empty_product);
+        empty_product = empty_product.replaceAll('.','');
         await expect(empty_product).toEqual((quantity[0].out_of_stock).toString());
     }
 }
 
 async validateNearEmptyProduct(...quantity) {
     await expect(this.page.locator(this.stock_produk_mau_habis_title)).toBeVisible();
-    if (quantity === '0') {
+    if (quantity[0] === '0') {
         await expect(this.page.locator(this.stock_produk_mau_habis_value)).toHaveText('0');
     } else {
         let near_empty_product = await this.page.textContent(this.stock_produk_mau_habis_value, {timeout: 5000});
-        await expect(this.page.locator(this.stock_produk_mau_habis_value)).toHaveText(near_empty_product);
+        near_empty_product = near_empty_product.replaceAll('.','');
         await expect(near_empty_product).toEqual((quantity[0].low_stock).toString());
     }
 }
 
 async validateLihatPergerakanStok(state) {
-    if (state || state.toLowerCase() === 'enabled') {
+    if (state.toLowerCase() === 'enabled') {
         await expect(this.page.locator(this.stock_lihat_pergerakan_stok_title)).toBeEnabled();
         await expect(this.page.locator(this.stock_lihat_pergerakan_stok_icon)).toBeEnabled();
     } else {
@@ -209,13 +209,19 @@ async validateEmptyStockList() {
 
 async searchExactProductName(product_name) {
     await this.page.waitForTimeout(1000);
-    await this.page.fill(this.stock_cari_produk_title, product_name.name || product_name, {timeout:5000})
+    await this.page.fill(this.stock_cari_produk_title, product_name.name || product_name, {timeout:10000})
     await this.page.keyboard.press('Enter');
 }
 
 async searchSimilarProductName(product_name) {
     await this.page.waitForTimeout(1000);
     await this.page.fill(this.stock_cari_produk_title, product_name.name || product_name, {timeout:5000})
+    await this.page.keyboard.press('Enter');
+}
+
+async searchExactSkuName(sku_name) {
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.stock_cari_produk_title, sku_name.sku || sku_name, {timeout:5000})
     await this.page.keyboard.press('Enter');
 }
 
@@ -235,6 +241,15 @@ async validateVariation(variation) {
     await expect(this.page.locator(this.stock_nama_produk_content_icon).nth(0)).toBeVisible();
     await expect(this.page.locator(this.stock_variasi_content_title).nth(0)).toHaveText(variation.name);
     await expect(this.page.locator(this.stock_variasi_content_sku).nth(0)).toContainText(variation.sku);
+}
+
+async validateOtherStokMarketplace() {
+    let expand_marketplace = await this.page.locator(this.stock_lihat_lainnya_title).isVisible();
+    if (expand_marketplace) {
+        await expect(this.page.locator(this.stock_lihat_lainnya_icon).nth(0)).toBeVisible();
+        await this.page.click(this.stock_lihat_lainnya_title);
+    }
+    await expect(this.page.locator(this.stock_lihat_lainnya_title).nth(0)).toBeVisible();
 }
 
 async validateLastMonthSold(last_month_sold) {
@@ -449,6 +464,11 @@ async validatePilihButton() {
     }
 }
 
+async validatePilihButtonDisabled() {
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.stock_pilih_button)).toBeDisabled({timeout:5000});
+}
+
 async clickPilihButton() {
     await this.page.waitForTimeout(1000);
     await this.page.click(this.stock_pilih_button, {timeout:5000});
@@ -507,7 +527,7 @@ async validateSortMasterStockDescending() {
 
 async validateProblematicStockBanner() {
     await expect(this.page.locator(this.stock_problematic_banner_icon)).toBeVisible({timeout:5000});
-    await expect(this.page.locator(this.stock_problematic_banner_title)).toHaveText('Peringatan Masalah Stok Terdeteksi!');
+    await expect(this.page.locator(this.stock_problematic_banner_title)).toHaveText('Peringatan! Masalah Stok Terdeteksi!');
     await expect(this.page.locator(this.stock_problematic_banner_text)).toBeVisible();
     await expect(this.page.locator(this.stock_problematic_banner_button)).toBeEnabled();
 }

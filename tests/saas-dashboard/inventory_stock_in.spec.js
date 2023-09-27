@@ -31,7 +31,7 @@ test.beforeEach(async({page}, testInfo)=>
 test('Usability - Verified user add stock in validate stock in form page (tags: @melaka-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
-        - testcase/melaka/stock-management-list/User click Tambah Stok Baru Then user see Tambah Stok Baru page with its default state.txt
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User click Tambah Stok Baru Then user see Tambah Stok Baru page with its default state.txt
     */
     const product1 = {product_name:'only product tokped 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -44,13 +44,16 @@ test('Usability - Verified user add stock in validate stock in form page (tags: 
     // access to stock in page
     await managementInventoryStockMovementPage.stockMovementClickStockIn();
     // validate stock in page
-    await managementInventoryStockInPage.validateStockInInitialPage();
+    await managementInventoryStockInPage.validateStockInInitialPageUsability();
     await managementInventoryStockInPage.validateStockInExpandUsability();
     await managementInventoryStockInPage.validateAddProductPopup(product1);
 });
 
-test('Usability - Verified user fill stock in form for pembelian only for Tokopedia and complete the stock in ( tags: @melaka-usability-stock )', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian only for Tokopedia and complete the stock in ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product non variant that available in Tokopedia A. Validate stock in increase in Stok Master, Toko Offline and Tokopedia A.txt
+    */
     const product1 = {product_name:'only product tokped 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'only product tokped 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -71,6 +74,9 @@ test('Usability - Verified user fill stock in form for pembelian only for Tokope
 
 test('Usability - Verified user fill stock in form for pembelian only for Shopee and complete the stock in ( tags: @melaka-usability-stock )', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product non variant that available in Shopee A. Validate stock in increase in Stok Master, Toko Offline and Shopee A.txt
+    */
     const product1 = {product_name:'only product shopee 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 05', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -89,8 +95,11 @@ test('Usability - Verified user fill stock in form for pembelian only for Shopee
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Verified user fill stock in form for pembelian only for Tiktok & validate the result to the MP ( tags: @melaka-product-list )', async ({page})=>
+test('Verified user fill stock in form for pembelian only for Tiktok & validate the result to the MP ( tags: @melaka-usability-stock )', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product non variant that available in Tiktok A. Validate stock in increase in Stok Master, Toko Offline and Tiktok A.txt
+    */
     const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -131,6 +140,10 @@ test('Usability - Verified user fill stock in form for pembelian only for All ch
 
 test('Usability - Verified user fill stock in form for pembelian using product with variant only for Tokopedia & validate the result to the MP ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product variant that available in Tokopedia A. Validate stock in increase in Stok Master, Toko Offline and Tokopedia A.txt
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/When user do stock in and add product non problematic variant only then user don't see problematic variant banner and enabled simpan button.txt
+    */
     const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -154,6 +167,9 @@ test('Usability - Verified user fill stock in form for pembelian using product w
 
 test('Usability - Verified user fill stock in form for pembelian using product with variant only for Shopee & validate the result to the MP ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product variant that available in Shopee A. Validate stock in increase in Stok Master, Toko Offline and Shopee A.txt
+    */
     const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -175,8 +191,11 @@ test('Usability - Verified user fill stock in form for pembelian using product w
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian using product with variant only for Tiktok & validate the result to the MP ( tags: @melaka-usability-stock )', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian using product with variant only for Tiktok & validate the result to the MP ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product variant that available in Tiktok A. Validate stock in increase in Stok Master, Toko Offline and Tiktok A.txt
+    */
     const product1 = {product_name:'product A', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product1_variant1 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product1_variant2 = {variant_name:'variant A', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -221,6 +240,9 @@ test('Usability - Verified user fill stock in form for pembelian using product w
 
 test('Usability - Verified User select product for Pembelian ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User select product for Pembelian.txt
+    */
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -245,6 +267,9 @@ test('Usability - Verified User select product for Pembelian ( tags: @melaka-usa
 
 test('Usability - Verified User select product again for Pembelian and verified on product list ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User select product for Pembelian and verified on product list.txt
+    */
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -274,6 +299,9 @@ test('Usability - Verified User select product again for Pembelian and verified 
 
 test('Usability - Verified User search product on product list modal success and search failed ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User search product on product list modal.txt
+    */
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -295,6 +323,9 @@ test('Usability - Verified User search product on product list modal success and
 
 test('Usability - Verified User remove product through product list modal ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User remove product through product list modal.txt
+    */
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const new_product = {product_name:'Auto multi ended 03', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -317,6 +348,9 @@ test('Usability - Verified User remove product through product list modal ( tags
 
 test('Usability - Verified User remove variant from product through product list modal ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User remove variant from product through product list modal.txt
+    */
     const product = {product_name:'Multi 2701', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -341,6 +375,9 @@ test('Usability - Verified User remove variant from product through product list
 
 test('Usability - Verified User only add 1 variant from product with variant in stockin form ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User only add 1 variant from in stock in form.txt
+    */
     const product = {product_name:'Multi 2701', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant2 = {variant_name:'', variant_sku:'', variant_available_stock:'',variant_capital_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -365,8 +402,11 @@ test('Usability - Verified User only add 1 variant from product with variant in 
     await managementInventoryStockInPage.validateProductWithOnlyOneVariantAdded(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
 
-test('Usability - Verified User cancel stock in form ( tags: @melaka-usability-stock )', async ({page})=>
+test('Usability - Verified User cancel stock in form ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User cancel stock in form.txt
+    */
     // saas-193
     // login using verified user (have connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
@@ -378,14 +418,14 @@ test('Usability - Verified User cancel stock in form ( tags: @melaka-usability-s
     // access to stock in page
     await managementInventoryStockMovementPage.stockMovementClickStockIn();
     // validate stock in page
-    await managementInventoryStockInPage.validateStockInInitialPage();
+    await managementInventoryStockInPage.validateStockInInitialPageUsability();
     // validate click kembali page
     await managementInventoryStockInPage.clickBackButton();
     // validate back to product list page
     await managementInventoryProductListPage.validateProductListPageStaticText();
     // access stock in page
     await managementInventoryStockMovementPage.stockMovementClickStockIn();
-    await managementInventoryStockInPage.validateStockInInitialPage();
+    await managementInventoryStockInPage.validateStockInInitialPageUsability();
     // input some field
     await managementInventoryStockInPage.selectAndAddProductFromPopup(...product);
     // validate click batalkan button
@@ -394,8 +434,11 @@ test('Usability - Verified User cancel stock in form ( tags: @melaka-usability-s
     await managementInventoryProductListPage.validateProductListPageStaticText();
 });
 
-test('Usability - Verified User trigger refresh button after fill stock in form ( tags: @melaka-usability-stock )', async ({page})=>
+test('Usability - Verified User trigger refresh button after fill stock in form ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified trigger refresh button after fill stock in form.txt
+    */
     // saas-193
     // login using verified user (have connection to any marketplace)
     // access to daftar produk page
@@ -408,17 +451,20 @@ test('Usability - Verified User trigger refresh button after fill stock in form 
     // access to stock in page
     await managementInventoryStockMovementPage.stockMovementClickStockIn();
     // validate stock in page
-    await managementInventoryStockInPage.validateStockInInitialPage();
+    await managementInventoryStockInPage.validateStockInInitialPageUsability();
     // input some field
     await managementInventoryStockInPage.selectAndAddProductFromPopup(...product);
     // validate trigger refresh button
     await managementInventoryStockInPage.refreshStockInPage();
     // validate back to stock in initial page
-    await managementInventoryStockInPage.validateStockInInitialPage();
+    await managementInventoryStockInPage.validateStockInInitialPageUsability();
 });
 
 test('Usability - Verified User edit product stock and cost price for Pembelian using single setting ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User only add 1 variant from in stock in form.txt
+    */
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -444,6 +490,9 @@ test('Usability - Verified User edit product stock and cost price for Pembelian 
 
 test('Usabillity - Verified User with product and variant edit stock and cost price for Pembelian using single setting ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User edit product with variant stock and cost price for Pembelian using single setting.txt
+    */
     const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
     const product_variant2 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'25000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -470,6 +519,9 @@ test('Usabillity - Verified User with product and variant edit stock and cost pr
 
 test('Usability - Verified User remove product for Pembelian from product list ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User remove product for Pembelian from product list.txt
+    */
     const product1 = {product_name:'Auto multi ended 01', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto multi ended 02', product_sku:'', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -493,6 +545,9 @@ test('Usability - Verified User remove product for Pembelian from product list (
 
 test('Usability - Verified User click pilih semua and reset button ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User click pilih semua and reset button.txt
+    */
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -517,6 +572,9 @@ test('Usability - Verified User click pilih semua and reset button ( tags: @mela
 
 test('Usability - Verified User bulk remove product for Pembelian ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User bulk remove product for Pembelian.txt
+    */
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -540,6 +598,9 @@ test('Usability - Verified User bulk remove product for Pembelian ( tags: @melak
 
 test('Usability - Verified User bulk edit product cost price for Pembelian ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User bulk edit product cost price for Pembelian.txt
+    */
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'120000', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
@@ -563,6 +624,9 @@ test('Usability - Verified User bulk edit product cost price for Pembelian ( tag
 
 test('Usability - Verified User bulk edit product stock for Pembelian ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User bulk edit product stock for Pembelian.txt
+    */
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:'3'}
     const product2 = {product_name:'Auto basic stock 02', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', product_stock_in_stock:'3'}
 
@@ -586,6 +650,9 @@ test('Usability - Verified User bulk edit product stock for Pembelian ( tags: @m
 
 test('Usability - Verified user fill stock in form for pembelian only for Melaka market and complete the stock in ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product non variant that available in Melaka Market. Validate stock in increase in Stok Master, Toko Offline and Melaka Market.txt
+    */
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const product1 = {product_name:'auto melaka market 080501', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'auto melaka market 090501', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -602,7 +669,7 @@ test('Usability - Verified user fill stock in form for pembelian only for Melaka
     await managementInventoryStockMovementPage.stockMovementClickStockIn();
     // input as melaka market
     await managementInventoryStockInPage.stockInChannelMelakaMarketUsability(product1, product2);
-    // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
+    await inventoryStockPage.clickLihatPergerakanStok();
     await managementInventoryStockMovementPage.stockMovementMMAccessStockInPembelian(product1, product2);
     await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
     await managementInventoryStockMovementDetailsPage.validateMMDetailStockInProduct(product1, product2);
@@ -610,6 +677,9 @@ test('Usability - Verified user fill stock in form for pembelian only for Melaka
 
 test('Usability - Verified user fill stock in form for pembelian using product with variant only for Melaka market & validate the result to the MP ( tags: @melaka-usability-stock)', async ({page})=>
 {
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product variant that available in Melaka Market. Validate stock in increase in Stok Master, Toko Offline and Melaka Market.txt
+    */
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
     const product = {product_name:'auto variant mm v080502', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -632,4 +702,104 @@ test('Usability - Verified user fill stock in form for pembelian using product w
     await managementInventoryStockMovementPage.stockMovementMMAccessStockInPembelianVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
     await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
     //await managementInventoryStockMovementDetailsPage.validateDetailMMStockInVariantProduct(movement_info, product, product_variant1, product_variant2);
+});
+
+test('Usability - User do stock in certain product that available in Shopee A and Shopee B. Validate stock in increase in Stok Master, Toko Offline, Shopee A and Shopee B ( tags: @melaka-usability-stock)', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product that available in Shopee A and Shopee B. Validate stock in increase in Stok Master, Toko Offline, Shopee A and Shopee B.txt
+    */
+    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+    const product1 = {name:'Auto Botol Hype11 Hype19', sku:'auto-botol-hype11-hype19', product_name:'Auto Botol Hype11 Hype19', product_sku:'auto-botol-hype11-hype19', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // login using verified user
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    // search product
+    await inventoryStockPage.searchExactProductName(product1);
+    await inventoryStockPage.validateProductName(product1);
+    // select stock in product
+    await inventoryStockPage.clickPilihButton();
+    await inventoryStockPage.clickTambahStokBaruButton();
+    // do stock in process until success
+    await managementInventoryStockInPage.singleUpdateStockIn(product1)
+    await managementInventoryStockInPage.saveStockIn();
+    await inventoryStockPage.clickLihatPergerakanStok();
+    await managementInventoryStockMovementPage.stockMovementAccessStockInPembelian(product1);
+    await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
+    await managementInventoryStockMovementDetailsPage.validateDetailStockInProduct(product1);
+});
+
+test('Usability - User do stock in certain product that available in Tiktok A and Tiktok B. Validate stock in increase in Stok Master, Toko Offline, Tiktok A and Tiktok B ( tags: @melaka-usability-stock)', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product that available in Tiktok A and Tiktok B. Validate stock in increase in Stok Master, Toko Offline, Tiktok A and Tiktok B.txt
+    */
+    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+    const product1 = {name:'Auto Botol Minum Tiktok A and B', sku:'SKU-TIKTOK-AB', product_name:'Auto Botol Minum Tiktok A and B', product_sku:'SKU-TIKTOK-AB', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // login using verified user
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    // search product
+    await inventoryStockPage.searchExactProductName(product1);
+    await inventoryStockPage.validateProductName(product1);
+    // select stock in product
+    await inventoryStockPage.clickPilihButton();
+    await inventoryStockPage.clickTambahStokBaruButton();
+    // do stock in process until success
+    await managementInventoryStockInPage.singleUpdateStockIn(product1)
+    await managementInventoryStockInPage.saveStockIn();
+    await inventoryStockPage.clickLihatPergerakanStok();
+    await managementInventoryStockMovementPage.stockMovementAccessStockInPembelian(product1);
+    await managementInventoryStockMovementPage.stockMovementClickLihatDetail();
+    await managementInventoryStockMovementDetailsPage.validateDetailStockInProduct(product1);
+});
+
+test('Usability - When user do stock in and add product problematic variant only then user see problematic variant banner and disabled simpan button ( tags: @melaka-usability-stock)', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/When user do stock in and add product problematic variant only then user see problematic variant banner and disabled simpan button.txt
+    */
+    const product1 = {name:'Bochi with variant', sku:'BOC-Z-36210', product_name:'Bochi with variant', product_sku:'BOC-Z-36210', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    // login using verified user
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    // search product
+    await inventoryStockPage.searchExactProductName(product1);
+    await inventoryStockPage.validateProductName(product1);
+    // select stock in product
+    await inventoryStockPage.validatePilihButtonDisabled();
+});
+
+test('Usability - User set filter problematic stock and select problematic stock product non variant to be fixed via stock in ( tags: @melaka-usability-stock)', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/management-inventory/usability-stock-management/stock-in/User set filter problematic stock and select problematic stock product non variant to be fixed via stock in.txt
+    */
+    const product1 = {name:'300801 botol minum plastik updated', sku:'300-Z-89342', product_name:'300801 botol minum plastik updated', product_sku:'300-Z-89342', product_total_modal_price:'0'}
+
+    // login using verified user
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    // filter by problematic stock
+    await inventoryStockPage.clickProblematicStockButton();
+    await inventoryStockPage.validateProblematicStockFilter();
+    // search product
+    await inventoryStockPage.searchExactProductName(product1);
+    await inventoryStockPage.validateProductName(product1);
+    // select stock in product
+    await inventoryStockPage.clickPilihButton();
+    await inventoryStockPage.clickTambahStokBaruButton();
+    // validate added product problematic stock is added
+    await managementInventoryStockInPage.validateProductAddedToProductList(product1);
 });

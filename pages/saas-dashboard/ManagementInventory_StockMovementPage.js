@@ -321,6 +321,13 @@ async stockMovementMMAccessStockInPembelian(product1, product2){
     await this.validateMMProductStockInPembelian(product1, product2);
 }
 
+async stockMovementAccessStockInPembelian(...product){
+    await this.stockMovementPageStaticText();
+    await this.validateClickStockInFilter();
+    await this.page.click(this.purchasing_stock_in_stock_movement_filter);
+    await this.validateProductStockInPembelianUsability(...product);
+}
+
 async validateMMProductStockInPembelian(product1, product2){
     await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Masuk");
     await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Pembelian");
@@ -334,6 +341,18 @@ async validateMMProductStockInPembelian(product1, product2){
     product2.total_stock_in = await this.page.textContent(this.total_stock_in_movement_list+">> nth=1");
     product2.initial_cost_price = await this.page.inputValue(this.purchasing_price_movement_s_list+">> nth=1");
     product2.total_cost_price = await this.page.textContent(this.total_purchasing_price_movement_list+">> nth=1");
+}
+
+async validateProductStockInPembelianUsability(...product){
+    for (let a = 0; a < product.length; a++) {
+        await expect(this.page.locator(this.stock_type_movement_list).nth(a)).toHaveText("Stok Masuk");
+        await expect(this.page.locator(this.stock_category_movement_list).nth(a)).toHaveText("Pembelian");
+        await expect (this.page.locator(this.product_name_movement_list).nth(a)).toBeVisible();
+        await expect (this.page.locator(this.product_sku_movement_list).nth(a)).toBeVisible();
+        await expect (this.page.locator(this.total_stock_in_movement_list).nth(a)).toBeVisible();
+        await expect (this.page.locator(this.purchasing_price_movement_s_list).nth(a)).toBeVisible();
+        await expect (this.page.locator(this.total_purchasing_price_movement_list).nth(a)).toBeVisible();
+    }
 }
 
 async stockMovementMMAccessStockInPembelianVariant(product, product_variant1, product_variant2, product_variant3, product_variant4){
