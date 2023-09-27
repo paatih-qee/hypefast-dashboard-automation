@@ -30,14 +30,13 @@ test.beforeEach(async({page}, testInfo)=>
     detailEventPage = saaSDashboard.getDetailEventPage();
 });
 
-test('Verified user validate aproduct list page - validate product not have any marketplace channel (tags:@test-done @inventory-product @product-list)', async ({page})=>
+test('Verified user validate product list page - validate product not have any marketplace channel (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-list)', async ({page})=>
 {
     const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -53,14 +52,13 @@ test('Verified user validate aproduct list page - validate product not have any 
     await inventoryProductPage.validateProductNoShopChannel('tiktok');
 });
 
-test('Verified user validate product list page - validate product that only have shopee shop channel (tags:@test-done @inventory-product @product-list)', async ({page})=>
+test('Verified user validate product list page - validate product that only have shopee shop channel (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-list)', async ({page})=>
 {
     const product = {name:'Auto shopee 231001', product_sku:'SP2301'}
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -76,14 +74,13 @@ test('Verified user validate product list page - validate product that only have
     await inventoryProductPage.validateProductNoShopChannel('tiktok');
 });
 
-test('Verified user validate product list page - validate product that only have tokopedia shop channel (tags:@test-done @inventory-product @product-list)', async ({page})=>
+test('Verified user validate product list page - validate product that only have tokopedia shop channel (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-list)', async ({page})=>
 {
     const product = {name:'Auto tokped 03', product_sku:'ATP003'}
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -99,14 +96,13 @@ test('Verified user validate product list page - validate product that only have
     await inventoryProductPage.validateProductNoShopChannel('tiktok');
 });
 
-test('Verified user validate product list page - validate product that have tokopedia and shopee shop channel (tags:@test-done @inventory-product @product-list)', async ({page})=>
+test('Verified user validate product list page - validate product that have tokopedia and shopee shop channel (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-list)', async ({page})=>
 {
     const product = {name:'Auto multi ended 02', product_sku:'AME02'}
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -122,14 +118,13 @@ test('Verified user validate product list page - validate product that have toko
     await inventoryProductPage.validateProductNoShopChannel('tiktok');
 });
 
-test('Verified user validate product list page - validate product that only have tiktok shop channel (tags:@test-done @inventory-product @product-list)', async ({page})=>
+test('Verified user validate product list page - validate product that only have tiktok shop channel (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-list)', async ({page})=>
 {
     const product = {name:'Auto botol minum plastik tiktok A', product_sku:'SKU-TIKTOK-A'}
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -151,8 +146,7 @@ test('Verified user validate product list page - validate product that have shop
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -168,15 +162,14 @@ test('Verified user validate product list page - validate product that have shop
     await inventoryProductPage.validateProductShopChannel('shopee');
 });
 
-test('Verified user validate product list page - validate product that only have melaka market shop channel (tags:@test-done @inventory-product @product-list)', async ({page})=>
+test('Verified user validate product list page - validate product that only have melaka market shop channel (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-list)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const product = {name:'auto mainan kapal 2409002', product_sku:'AUT-Z-74920'}
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using verified user 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page
@@ -193,15 +186,38 @@ test('Verified user validate product list page - validate product that only have
     await inventoryProductPage.validateProductNoShopChannel('shopee');
 });
 
-test('Verified user validate problematic variant - user cant attach problematic variant product (tags:@test-done @inventory-product @product-list)', async ({page})=>
+test('Verified user attach product - validate attach pop up (tags:@not-done @serial @inventory-product @product-list)', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
-    const product = {name:'mainan kapal 220923004', product_sku:'MAI-Z-63911'}
+    const product_non = {name:'', product_sku:''}
+    const product_var = {name:'', product_sku:''}
+    
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
+    // login using verified user 
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.searchProductBySku(product_var);
+    // validate add melaka product form
+    await inventoryProductPage.accessAttach();
+    // validate attach popup
+    // validate attach popup and select
+    // validate attach cancel
+    // validate reopen product attach
+});
+
+test('Verified user validate problematic variant - user cant attach problematic variant product (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-list)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const product = {name:'chino party 20230524', product_sku:'CHI-Z-09460'}
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
     // login using verified user 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page
@@ -213,7 +229,7 @@ test('Verified user validate problematic variant - user cant attach problematic 
     await inventoryProductPage.validateProblematicVariant(product);
 });
 
-test('Verified user attach product melaka market - product non variant with product variant (tags:@serial-test-done @serial @inventory-product @product-list)', async ({page})=>
+test('Verified user attach product melaka market - product non variant with product variant (tags:@serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const product_non = {name:'auto attach kapal 250923002', product_sku:'AUT-Z-90547'}
@@ -222,8 +238,7 @@ test('Verified user attach product melaka market - product non variant with prod
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using verified user 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page
@@ -240,7 +255,7 @@ test('Verified user attach product melaka market - product non variant with prod
     await inventoryProductPage.validateProductShopChannel('melakamarket'); 
 });
 
-test('Verified user attach product melaka market - product variant with product non variant (tags:@serial-test-done @serial @inventory-product @product-list)', async ({page})=>
+test('Verified user attach product melaka market - product variant with product non variant (tags:@serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const product_non = {name:'auto attach boneka 250923003', product_sku:'AUT-Z-90547'}
@@ -249,8 +264,7 @@ test('Verified user attach product melaka market - product variant with product 
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    await loginPage.goToLoginPage();
     // login using verified user 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page
@@ -265,4 +279,154 @@ test('Verified user attach product melaka market - product variant with product 
     // validate attached master product
     await inventoryProductPage.searchProductBySku(product_var);
     await inventoryProductPage.validateProductShopChannel('melakamarket'); 
+});
+
+test('Verified user attach product tokopedia - product non variant with product variant (tags: @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+{
+    const product_non = {name:'auto topeng 270923002 attach', product_sku:'AUT-Z-47899'}
+    const product_var = {name:'auto kapal mainan 270923001 attach', product_sku:'AUT-Z-91047'}
+    const shop = 'SellerAPI-SaaS Staging';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user 
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.searchProductBySku(product_non);
+    // validate add melaka product form
+    await inventoryProductPage.accessAttach();
+    // attach product
+    await inventoryProductPage.attachProduct(shop, product_var);
+    // validate attached master product
+    await inventoryProductPage.searchProductBySku(product_non);
+    await inventoryProductPage.validateProductShopChannel('tokopedia'); 
+});
+
+test('Verified user attach product tokopedia - product variant with product non variant (tags: @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+{
+    const product_non = {name:'auto kapal mainan 270923001 attach', product_sku:'AUT-Z-47899'}
+    const product_var = {name:'auto kapal mainan 270923001 attach', product_sku:'AUT-Z-91047'}
+    const shop = 'SellerAPI-SaaS Staging';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user 
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.searchProductBySku(product_var);
+    // validate add melaka product form
+    await inventoryProductPage.accessAttach();
+    // attach product
+    await inventoryProductPage.attachProduct(shop, product_non);
+    // validate attached master product
+    await inventoryProductPage.searchProductBySku(product_var);
+    await inventoryProductPage.validateProductShopChannel('tokopedia'); 
+});
+
+test('Verified user attach product shopee - product non variant with product variant (tags: @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+{
+    const product_non = {name:'auto kapal air mainan 270923004 attach', product_sku:'AUT-Z-99376'}
+    const product_var = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-14636'}
+    const shop = 'Adii Shop';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user 
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.searchProductBySku(product_non);
+    // validate add melaka product form
+    await inventoryProductPage.accessAttach();
+    // attach product
+    await inventoryProductPage.attachProduct(shop, product_var);
+    // validate attached master product
+    await inventoryProductPage.searchProductBySku(product_non);
+    await inventoryProductPage.validateProductShopChannel('shopee'); 
+});
+
+test('Verified user attach product shopee - product variant with product non variant (tags: @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+{
+    const product_non = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-99376'}
+    const product_var = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-14636'}
+    const shop = 'Adii Shop';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user 
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.searchProductBySku(product_var);
+    // validate add melaka product form
+    await inventoryProductPage.accessAttach();
+    // attach product
+    await inventoryProductPage.attachProduct(shop, product_non);
+    // validate attached master product
+    await inventoryProductPage.searchProductBySku(product_var);
+    await inventoryProductPage.validateProductShopChannel('shopee'); 
+});
+
+test.skip('Verified user attach product tiktok - product non variant with product variant (tags:@tiktok-test-done @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+{
+    const product_non = {name:'', product_sku:''}
+    const product_var = {name:'', product_sku:''}
+    const shop = '';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user 
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.searchProductBySku(product_non);
+    // validate add melaka product form
+    await inventoryProductPage.accessAttach();
+    // attach product
+    await inventoryProductPage.attachProduct(shop, product_var);
+    // validate attached master product
+    await inventoryProductPage.searchProductBySku(product_non);
+    await inventoryProductPage.validateProductShopChannel('tiktok'); 
+});
+
+test.skip('Verified user attach product tiktok - product variant with product non variant (tags:@tiktok-test-done @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+{
+    const product_non = {name:'', product_sku:''}
+    const product_var = {name:'', product_sku:''}
+    const shop = '';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user 
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.searchProductBySku(product_var);
+    // validate add melaka product form
+    await inventoryProductPage.accessAttach();
+    // attach product
+    await inventoryProductPage.attachProduct(shop, product_non);
+    // validate attached master product
+    await inventoryProductPage.searchProductBySku(product_var);
+    await inventoryProductPage.validateProductShopChannel('tiktok'); 
 });

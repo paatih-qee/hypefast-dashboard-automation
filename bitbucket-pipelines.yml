@@ -394,17 +394,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-nightly-desktop-inventory-multi-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Master Product Inventroy Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @melaka-regression-products-parallel --retries=1 --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
+  ##- step: &saas-nightly-desktop-inventory-multi-worker
+  ##    name: 'E2E Test Melaka Dashboard - Nightly Master Product Inventroy Multi Worker'
+  ##    image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  ##    caches:
+  ##      - playwright
+  ##      - node
+  ##    script:
+  ##      - npx playwright test --grep @melaka-regression-products-parallel --retries=1 --project=desktop --reporter=line,html
+  ##    artifacts:
+  ##      - playwright-report/**
+  ##      - test-results/**
   - step: &saas-nightly-desktop-customer-analysis-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Customer Analysis Multi Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -449,25 +449,47 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-nightly-desktop-basic-stock-multi-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Basic Stock Multi Worker'
+  ##- step: &saas-nightly-desktop-basic-stock-multi-worker
+  ##    name: 'E2E Test Melaka Dashboard - Nightly Basic Stock Multi Worker'
+  ##    image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #    caches:
+  #      - playwright
+  #      - node
+  #    script:
+  #      - npx playwright test --grep @melaka-regression-basic-stock-parallel --retries=1 --project=desktop --reporter=line,html
+  #    artifacts:
+  #      - playwright-report/**
+  #      - test-results/**
+  ##- step: &saas-nightly-desktop-basic-stock-single-worker
+  ##    name: 'E2E Test Melaka Dashboard - Nightly Basic Stock Single Worker'
+  ##    image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  ##    caches:
+  ##      - playwright
+  ##      - node
+  ##    script:
+  ##      - npx playwright test --grep @melaka-regression-basic-stock-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+  ##    artifacts:
+  ##      - playwright-report/**
+  ##      - test-results/**
+  - step: &saas-nightly-desktop-product-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Product Multi Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-basic-stock-parallel --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @nightly-product-paralel --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-nightly-desktop-basic-stock-single-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Basic Stock Single Worker'
+  - step: &saas-nightly-desktop-product-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Product Single Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-basic-stock-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @nightly-product-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -792,14 +814,36 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
-      name: 'Melaka Inventory - Smoke Test - E2E Test Melaka Inventory'
+  #- step: &e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
+  #    name: 'Melaka Inventory - Smoke Test - E2E Test Melaka Inventory'
+  #    image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #    caches:
+  #      - playwright
+  #      - node
+  #    script:
+  #      - npx playwright test --grep @smoke-test-melaka-inventory-parallel --retries=1 --project=desktop --reporter=line,html
+  #    artifacts:
+  #      - playwright-report/**
+  #      - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-product-parallel
+      name: 'Melaka Inventory - Smoke Test - Melaka product paralel'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @smoke-test-melaka-inventory-parallel --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @smoke-test-product-paralel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-product-serial
+      name: 'Melaka Inventory - Smoke Test - Melaka product serial'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-test-product-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1473,11 +1517,13 @@ pipelines:
         - step: *saas-nightly-desktop-edit-profile-multi-worker
         - step: *saas-nightly-desktop-main-dashboard-multi-worker
         - step: *saas-nightly-desktop-customer-analysis-multi-worker
-        - step: *saas-nightly-desktop-inventory-multi-worker
+        ##- step: *saas-nightly-desktop-inventory-multi-worker
         - step: *saas-nightly-desktop-selling-ideas-multi-worker
         - step: *saas-nightly-desktop-mission-onboarding-multi-worker
-        - step: *saas-nightly-desktop-basic-stock-single-worker
-        - step: *saas-nightly-desktop-basic-stock-multi-worker
+        ##- step: *saas-nightly-desktop-basic-stock-single-worker
+        - step: *saas-nightly-desktop-product-multi-worker
+        - step: *saas-nightly-desktop-product-single-worker
+        ##- step: *saas-nightly-desktop-basic-stock-multi-worker
         - step: *saas-nightly-desktop-accounting-journal-multi-worker
         - step: *saas-nightly-desktop-promotion-whatsapp-single-worker
         - step: *saas-nightly-desktop-melaka-market-register-multi-worker
@@ -1521,7 +1567,9 @@ pipelines:
         - step: *e2e-test-saas-connection-smoke-test-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
-        - step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
+        #- step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-product-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-product-serial
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
@@ -1624,7 +1672,9 @@ pipelines:
         - step: *e2e-test-saas-connection-smoke-test-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
-        - step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
+        #- step: *e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-product-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-product-serial
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
