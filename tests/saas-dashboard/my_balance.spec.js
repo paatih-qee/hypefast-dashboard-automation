@@ -54,6 +54,7 @@ test('Verified user access my balance menu when no data ( tags: @melaka-my-balan
     await myBalancePage.valiadateTooltipMessage('no bank account');
     await myBalancePage.validateOnHoldBalance(0);
     await myBalancePage.validateNoBankAccount();
+    await myBalancePage.validateBalanceHistorySection()
     await myBalancePage.validateNoMutationBalanceData();
 });
 
@@ -159,7 +160,7 @@ test('Validate deduct balance button is DISABLED and tooltip message when balanc
     await myBalancePage.validateNoBankAccount();
 });
 
-test('Validate saldo history when has data ( tags: @melaka-my-balance )', async ({page})=>
+test('Validate saldo history when has data ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
        - melaka/payment-module/validate saldo history when has deduction data.txt
@@ -167,20 +168,25 @@ test('Validate saldo history when has data ( tags: @melaka-my-balance )', async 
        - melaka/payment-module/validate saldo history when has refund data.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const deduction_mutation = {index:0,date:'',nominal:'',description:''}
-    const income_mutation = {index:1,date:'',nominal:'',description:''}
-    const refund_mutation = {index:2,date:'',nominal:'',description:''}
+    const account = {email:process.env[env+'_DUMMY_BALANCE_TRX_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_TRX_PASSWORD']}
+    const pending_deduction_mutation = {index:0, date:'PENDING',nominal:'- Rp 58.900',description:'Penarikan Dana dari layanan Melaka telah berhasil'}
+    const pending_refund_mutation = {index:2, date:'PENDING',nominal:'- Rp 99.000',description:'Pengembalian Dana dari layanan Melaka telah berhasil untuk Invoice ID = CTLOG-30988087'}
+    const refund_mutation = {index:3,date:'18 September 2023',nominal:'- Rp 54.000',description:'Pengembalian Dana dari layanan Melaka telah berhasil untuk Invoice ID = CTLOG-54553268'}
+    const income_mutation = {index:4,date:'18 September 2023',nominal:'Rp 99.000',description:'Dana telah masuk ke Saldo Tertahan untuk pembayaran Invoice ID = CTLOG-30988087'}
+    const deduction_mutation = {index:6, date:'18 September 2023',nominal:'- Rp 311.000',description:'Penarikan Dana dari layanan Melaka telah berhasil'}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyBalanceMenu();
-    await myBalancePage.validateMutationBalanceData(deduction_mutation);
+    await myBalancePage.validateBalanceHistorySection();
+    await myBalancePage.validateMutationBalanceData(pending_deduction_mutation);
+    await myBalancePage.validateMutationBalanceData(pending_refund_mutation);
     await myBalancePage.validateMutationBalanceData(income_mutation);
     await myBalancePage.validateMutationBalanceData(refund_mutation);
+    await myBalancePage.validateMutationBalanceData(deduction_mutation);
 });
 
-test('Validate saldo history filter period and pagination ( tags: @melaka-my-balance )', async ({page})=>
+test('Validate saldo history filter period and pagination ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
        - melaka/payment-module/validate filter saldo mutation by period when has data.txt
@@ -188,19 +194,22 @@ test('Validate saldo history filter period and pagination ( tags: @melaka-my-bal
        - melaka/payment-module/validate saldo history pagination.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const deduction_mutation = {index:0,date:'',nominal:'',description:''}
-    const income_mutation = {index:1,date:'',nominal:'',description:''}
-    const refund_mutation = {index:2,date:'',nominal:'',description:''}
+    const account = {email:process.env[env+'_DUMMY_BALANCE_TRX_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_TRX_PASSWORD']}
+    const pending_deduction_mutation = {index:0, date:'PENDING',nominal:'- Rp 58.900',description:'Penarikan Dana dari layanan Melaka telah berhasil'}
+    const startDate = '2023-09-25';
+    const endDate = '2023-09-28';
+    const startDate2 = '2023-01-25';
+    const endDate2 = '2023-01-28';
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToMyBalanceMenu();
     // validate pagination
-    await myBalancePage.filterByPeriod(start_date, end_date)
-    await myBalancePage.validateMutationBalanceData(deduction_mutation)
-    await myBalancePage.validateMutationBalanceData(income_mutation)
-    await myBalancePage.validateMutationBalanceData(refund_mutation)
+    await myBalancePage.validateBalanceHistorySection();
+    await myBalancePage.filterByPeriod(startDate, endDate);
+    await myBalancePage.validateMutationBalanceData(pending_deduction_mutation)
+    await myBalancePage.filterByPeriod(startDate2, endDate2);
+    await myBalancePage.validateNoMutationBalanceData();
 });
 
 test('Validate error message when not fill mandatory field to add bank account ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
@@ -250,7 +259,7 @@ test('Validate on-hold balance when has value ( tags: @melaka-my-balance @smoke-
     await myBalancePage.validateOnHoldBalance(value);
 });
 
-test('Validate success edit current bank account ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel)', async ({page})=>
+test('Validate success edit current bank account ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
        - melaka/payment-module/validate success edit current bank account until processed.txt
@@ -308,13 +317,16 @@ test('Validate success edit current bank account ( tags: @melaka-my-balance @smo
     await myBalancePage.valiadateWithdrawButtonActive();
 });
 
-test('Validate user cancel withdrawal on confirmation popup when withdraw balance ( tags: @melaka-my-balance )', async ({page})=>
+test('Validate user cancel withdrawal on confirmation popup when withdraw balance ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     /* Test Cases Link :
        - melaka/payment-module/validate user cancel withdrawal on confirmation popup when withdraw balance.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
+    const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
+    const balance = '25.000'
+    const bank_account = {number:'789654321',bank:'Bank Syariah Indonesia',name:'Dummy Balance 1'}
+    const fee = '4.000'
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -322,6 +334,7 @@ test('Validate user cancel withdrawal on confirmation popup when withdraw balanc
     await myBalancePage.validateActiveBalanceAboveLimit(balance);
     await myBalancePage.validateConfirmedBankAccount(bank_account);
     await myBalancePage.clickWithdrawBalance();
+    await myBalancePage.validateWithdrawBalanceDetailsPopup(balance,bank_account,fee);
     await myBalancePage.clickCancelWithdrawBalance();
     await myBalancePage.validateActiveBalanceAboveLimit(balance);
 });
