@@ -44,6 +44,79 @@ constructor(page) {
     // Other info popup
     this.cashier_other_info_notes_label = '[data-testid="order-cashier__text__other-info-recipient-notes-label"]';
     this.cashier_other_info_notes_field = '[data-testid="order-cashier__field__other-info-note"]';
+    this.cashier_other_info_recipient_label = '[data-testid="order-cashier__text__other-info-recipient-general"]';
+    this.cashier_other_info_recipient_change_button = '[data-testid="order-cashier__button__other-info-change-recipient"]';
+    this.cashier_add_recipient_popup_title = '[data-testid="order-cashier__text__add-recipient-modal-title"]';
+    this.cashier_add_recipient_popup_information = '[data-testid="order-cashier__text__add-recipient-modal-message"]';
+    this.cashier_add_recipient_form_title = '[data-testid="order-cashier__text__add-recipient-modal-form-title"]';
+    this.cashier_other_info_recipient_name = '[data-testid="order-cashier__text__other-info-recipient-name"]';
+    this.cashier_other_info_recipient_phone_number = '[data-testid="order-cashier__text__other-info-recipient-phone-number"]';
+    this.cashier_other_info_recipient_save_button = '[data-testid="order-cashier__button__other-info-save"]';
+    // Recipient popup
+    this.cashier_add_recipient_general_recipient_list = '[data-testid="order-cashier__label__recipient-list-modal-recipient-general"]';
+    this.cashier_add_recipient_regular_recipient_list = '[data-testid="order-cashier__text__recipient-list-modal-recipient-name"]';
+    this.cashier_add_recipient_regular_recipient_phone_number_list = '[data-testid="order-cashier__text__recipient-list-modal-recipient-phone-number"]';
+    this.cashier_add_recipient_add_new_button = '[data-testid="order-cashier__button__recipient-list-modal-add-new"]';
+    this.cashier_add_recipient_name_field_label = '[data-testid="order-cashier__text__add-recipient-modal-name-label"]';
+    this.cashier_add_recipient_name_field = '[data-testid="order-cashier__text__add-recipient-modal-name-label"] ~ div > div > input';
+    this.cashier_add_recipient_phone_number_field_label = '[data-testid="order-cashier__text__add-recipient-modal-phone-number-label"]';
+    this.cashier_add_recipient_phone_number_field = '[data-testid="order-cashier__input__add-recipient-modal-phone-number"]';
+    this.cashier_add_recipient_email_field_label = '[data-testid="order-cashier__text__add-recipient-modal-email-label"]';
+    this.cashier_add_recipient_email_field = '[data-testid="order-cashier__input__add-recipient-modal-email"]';
+    this.cashier_add_recipient_address_field_label = '[data-testid="order-cashier__text__add-recipient-modal-address-label"]:nth-child(1)';
+    this.cashier_add_recipient_address_field = '[data-testid="order-cashier__input__add-recipient-modal-address"]';
+    this.cashier_add_recipient_city_dropdown = '[data-testid="order-cashier__dropdown__add-recipient-modal-city__selected-value"]';
+    this.cashier_add_recipient_search_city_field = '[data-testid="order-cashier__dropdown__add-recipient-modal-city__search-input"]';
+    this.cashier_add_recipient_search_city_list_result_text = '[data-testid="order-cashier__dropdown__add-recipient-modal-city__option"]';
+    this.cashier_add_recipient_zip_code_field_label = '[data-testid="order-cashier__text__add-recipient-modal-zip-code-label"]';
+    this.cashier_add_recipient_zip_code_field = '[data-testid="order-cashier__input__add-recipient-modal-zip-code"]';
+    this.cashier_add_recipient_save_button = '[data-testid="order-cashier__button__add-recipient-modal-save"]';
+    // Choose payment method popup
+    this.cashier_choose_payment_popup_title = '[data-testid="order-cashier__payment-select__text__modal-title"]';
+    this.cashier_choose_payment_popup_choose_payment_title = '[data-testid="order-cashier__payment-select__text__input-title"]';
+    this.cashier_choose_payment_popup_choose_payment_dropdown = '[data-testid="order-cashier__payment-select__select__payment-method"]';
+    this.cashier_choose_payment_popup_payment_method_selected = '[data-testid="order-cashier__payment-select__text__selected-payment-method"]';
+    this.cashier_choose_payment_popup_payment_reference_field = '[data-testid="order-cashier__payment-select__input__payment-reference"]';
+    this.cashier_choose_payment_popup_payment_reference_warning_info_hint = '[data-testid="order-cashier__payment-select__text__reference-input-hint"]';
+    this.cashier_choose_payment_popup_save_button = '[data-testid="order-cashier__payment-select__button__submit"]';
+    this.cashier_choose_payment_popup_cash = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(1)';
+    this.cashier_choose_payment_popup_e_wallet = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(2)';
+    this.cashier_choose_payment_popup_invoice = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(3)';
+    // Payment popup
+    this.cashier_payment_popup_total_price = '[data-testid="order-cashier__payment-cash__text__total-price"]';
+    this.cashier_payment_popup_total_amount_receive = '[data-testid="order-cashier__payment-cash__input__total-paid"]';
+    this.cashier_payment_popup_exact_amount_button = '[data-testid="order-cashier__payment-cash__button__submit-payment-right-amount"]';
+    this.cashier_payment_popup_submit_payment_button = '[data-testid="order-cashier__payment-cash__button__submit-payment"]';
+    this.cashier_payment_popup_back_button = '[data-testid="order-cashier__payment-cash__button__back"]';
+    this.cashier_payment_popup_key_zero_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__0"]';
+    this.cashier_payment_popup_key_one_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__1"]';
+    this.cashier_payment_popup_key_two_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__2"]';
+    this.cashier_payment_popup_key_three_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__3"]';
+    this.cashier_payment_popup_key_four_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__4"]';
+    this.cashier_payment_popup_key_five_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__5"]';
+    this.cashier_payment_popup_key_six_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__6"]';
+    this.cashier_payment_popup_key_seven_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__7"]';
+    this.cashier_payment_popup_key_eight_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__8"]';
+    this.cashier_payment_popup_key_nine_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__9"]';
+    this.cashier_payment_popup_key_triple_zero_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__000"]';
+    this.cashier_payment_popup_key_clear_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__clear"]';
+    this.cashier_payment_popup_key_delete_char_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__delete-char"]';
+    // Transaction success popup
+    this.cashier_transaction_sucess_popup_title = '[data-testid="order-cashier__text__order-success-title"]';
+    this.cashier_transaction_sucess_total_product_ordered = '[data-testid="order-cashier__text__order-success-total-product"]';
+    this.cashier_transaction_sucess_no_order_label = '[data-testid="order-cashier__text__order-success-no-order-label"]';
+    this.cashier_transaction_sucess_no_order_value = '[data-testid="order-cashier__text__order-success-no-order-value"]';
+    this.cashier_transaction_sucess_payment_status_label = '[data-testid="order-cashier__text__order-success-payment-status-label"]';
+    this.cashier_transaction_sucess_payment_status_value = '[data-testid="order-cashier__text__order-success-payment-status-value"]';
+    this.cashier_transaction_sucess_return_payment_label = '[data-testid="order-cashier__text__order-success-return-payment-label"]';
+    this.cashier_transaction_sucess_return_payment_value = '[data-testid="order-cashier__text__order-success-return-payment-value"]';
+    this.cashier_transaction_sucess_general_recipient = '[data-testid="order_cashier__text__order-success-default-recipient"]';
+    this.cashier_transaction_sucess_regular_recipient_name = '[data-testid="order_cashier__text__order-success-recipient-name"]';
+    this.cashier_transaction_sucess_regular_recipient_phone_number = '[data-testid="order_cashier__text__order-success-recipient-number"]';
+    this.cashier_transaction_sucess_change_recipient_button = '[data-testid="order_cashier__button__order-success-change-recipient"]';
+    this.cashier_transaction_sucess_recipient_info = '[data-testid="order_cashier__text__order-success-recipient-info"]';
+    this.cashier_transaction_sucess_send_recipient_button = '[data-testid="order_cashier__button__order-success-send-receipt"]';
+    this.cashier_transaction_sucess_create_new_order_button = '[data-testid="order_cashier__button__order-success-create-new-order"]';    
 }
 
 async validateDefaultProductList() {
@@ -238,18 +311,17 @@ async clickPreviewButton() {
     await this.page.locator(this.cashier_product_list_preview_button).click();
 }
 
-async validatePreviewPopup(...products) {
-    // Assert header preview order cart popup
+async validatePreviewPopup(payment_data,...products) {
+    // Validate header preview order cart popup
     await this.validateHeaderPreviewPopup();
     // Validate total quantity selected on each product
-    // await this.validateQuantitySelectedOnPreviewPage(...products) // Comment due to incorrect test id for get quantity (Uncomment if dhonny already fixed)
     await this.validateQuantitySelectedOnPreviewPage(...products)
     // Validate product name selected on preview popup
     await this.validateProductNameSelectedOnPreviewPage(...products);
     // Validate single delete icon on each product is visible
     await this.validateSingleDeleteIconIsVisibleOnPreviewPage();
     // Validate total price x quantity selected on each product
-    await this.validateTotalPriceOnPreviewPage(...products);
+    await this.validateTotalPriceOnPreviewPage(payment_data, ...products);
     // Validate footer preview order cart popup
     await this.validateFooterPreviewPopup();
 }
@@ -263,7 +335,7 @@ async validateSingleDeleteIconIsVisibleOnPreviewPage() {
 }
 
 async validateHeaderPreviewPopup() {
-    // Assert header title popup
+    // Validate header title popup
     await expect(this.page.locator(this.cashier_preview_title)).toHaveText('Detail Order');
     await expect(this.page.locator(this.cashier_preview_bulk_delete_button)).toHaveText('Hapus');
     await expect(this.page.locator(this.cashier_preview_other_info_text+">> nth=1")).toHaveText('Info lainnya');
@@ -292,11 +364,13 @@ async getQuantityEachProductInList(){
     return get_quantity_on_list
 }
 
-async validateTotalPriceOnPreviewPage(...products) {
+async validateTotalPriceOnPreviewPage(payment_data, ...products) {
     // Calculate total product per price x quantity
     var total_order_price_expected = await this.calculateTotalOrderPrice(...products);
     // Validate the total order price on product list
     await expect(this.page.locator(this.cashier_preview_total_purchase_price)).toHaveText('Rp '+total_order_price_expected);
+    // Save total price
+    payment_data.total_payment = await this.page.textContent(this.cashier_preview_total_purchase_price);
 }
 
 async validateProductNameSelectedOnPreviewPage(...products) {
@@ -414,11 +488,207 @@ async validateMaximumCharacterNotes() {
     // Validate max character notes is 200
     await expect(this.page.locator(this.cashier_other_info_notes_label)).toHaveText('Catatan Order (Opsional)');
     await this.page.fill(this.cashier_other_info_notes_field, note_max_char_exceed);
-    // Assert char max notes
+    // Validate char max notes
     const get_notes_value = await this.page.inputValue(this.cashier_other_info_notes_field);
     expect(get_notes_value).toBe(note_max_char_expected);
 }
-    
+
+async validatePreviewOrderCartPopup(payment_data, ...products) {
+    // Validate total quantity selected on each product
+    await this.validateQuantitySelectedOnPreviewPage(...products)
+    // Validate product name selected on preview popup
+    await this.validateProductNameSelectedOnPreviewPage(...products);
+    // Validate total price x quantity selected on each product
+    await this.validateTotalPriceOnPreviewPage(payment_data, ...products);
+}
+
+async addNewRegularCustomer(recipient_data) {
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Validate recipient popup header
+    await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Pilih Pelanggan');
+    // Click add new button
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate recipient form popup header
+    // await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Tambah Pelanggan');
+    await expect(this.page.locator(this.cashier_add_recipient_popup_information), {timeout:20000}).toHaveText('Dengan isi data pelanggan, kamu bisa kirim struk dan analisis pelanggan Kamu loh!');
+    await expect(this.page.locator(this.cashier_add_recipient_form_title), {timeout:20000}).toHaveText('Isi Data Pelanggan');
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Click save button
+    await this.clickSaveButtonFromAddRecipientPopup();
+}
+
+async addNewRegularCustomerAndUseForOrder(recipient_data) {
+    await this.addNewRegularCustomer(recipient_data);
+    // Select new recipient
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+    // Validate recipent name on other info popup
+    await this.validateLabelRecipientOnOtherInfo(recipient_data);
+    // Click save button from other info popup
+    await this.page.click(this.cashier_other_info_recipient_save_button);
+}
+
+async validateLabelRecipientOnOtherInfo(recipient_data) {
+    // Validate recipent name on other info popup
+    await expect(this.page.locator(this.cashier_other_info_recipient_name, {timeout:20000})).toHaveText(recipient_data.name);
+    await expect(this.page.locator(this.cashier_other_info_recipient_phone_number, {timeout:20000})).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+}
+
+async inputPosRecipientName(recipient_data) {
+    // Input recepient name
+    await expect(this.page.locator(this.cashier_add_recipient_name_field_label), {timeout:20000}).toHaveText('Nama *');
+    await this.page.waitForSelector(this.cashier_add_recipient_name_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_name_field, recipient_data.name);
+}
+
+async inputPosRecipientPhoneNumber(recipient_data) {
+    // Input recepient phone number
+    await expect(this.page.locator(this.cashier_add_recipient_phone_number_field_label), {timeout:20000}).toHaveText('Nomor Telepon *');
+    await this.page.waitForSelector(this.cashier_add_recipient_phone_number_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_phone_number_field, recipient_data.phone_number);
+}
+
+async inputPosRecipientEmail(recipient_data) {
+    // Input recepient email
+    await expect(this.page.locator(this.cashier_add_recipient_email_field_label), {timeout:20000}).toHaveText('Email ');
+    await this.page.waitForSelector(this.cashier_add_recipient_email_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_email_field, recipient_data.email);
+}
+
+async inputPosRecipientAddress(recipient_data) {
+    // Input recepient address
+    await expect(this.page.locator(this.cashier_add_recipient_address_field_label+">> nth=0"), {timeout:20000}).toHaveText('Alamat ');
+    await this.page.waitForSelector(this.cashier_add_recipient_address_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_address_field, recipient_data.address);
+}
+
+async inputPosRecipientCity(recipient_data) {
+    // Click dropdown city
+    await this.page.click(this.cashier_add_recipient_city_dropdown);
+    // Input recepient city
+    await this.page.waitForSelector(this.cashier_add_recipient_search_city_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_city_field, recipient_data.city);
+    // Choose city on dropdown list
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.city.toUpperCase()}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_search_city_list_result_text)).toHaveText(recipient_data.city.toUpperCase());
+    await this.page.click(this.cashier_add_recipient_search_city_list_result_text);
+}
+
+async inputPosRecipientZipCode(recipient_data) {
+    // Input recepient zip code
+    await expect(this.page.locator(this.cashier_add_recipient_zip_code_field_label), {timeout:20000}).toHaveText('Kode Pos *');
+    await this.page.waitForSelector(this.cashier_add_recipient_zip_code_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_zip_code_field, recipient_data.zip_code);
+}
+
+async clickSaveButtonFromAddRecipientPopup() {
+    await this.page.click(this.cashier_add_recipient_save_button, {timeout:20000});
+}
+
+async clickContinueButtonFromPreviewPopup() {
+    await this.page.click(this.cashier_preview_continue_button, {timeout:20000});
+}
+
+async clickSaveButtonFromPaymentPopup() {
+    await this.page.click(this.cashier_choose_payment_popup_save_button, {timeout:20000});
+}
+
+async choosePaymentMethod(payment_method) {
+    // Click change payment method button
+    await this.page.click(this.cashier_preview_change_payment_method_button, {timeout:20000});
+    // Validate header payment popup
+    await expect(this.page.locator(this.cashier_choose_payment_popup_title, {timeout:20000})).toHaveText('Status Pembayaran');
+    await expect(this.page.locator(this.cashier_choose_payment_popup_choose_payment_title, {timeout:20000})).toHaveText('Pilih Status Pembayaran');
+    // Click dropdown payment method
+    await this.page.click(this.cashier_choose_payment_popup_choose_payment_dropdown, {timeout:20000});
+    // Choose available payment method
+    switch (payment_method.method) {
+        case 'Tunai':
+            await this.page.click(this.cashier_choose_payment_popup_cash, {timeout:20000});
+            break;
+        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+            await this.page.click(this.cashier_choose_payment_popup_e_wallet, {timeout:20000});
+            break;
+        case 'Invoice':
+            await this.page.click(this.cashier_choose_payment_popup_invoice, {timeout:20000});
+            break;
+    }
+    // Validate selected payment method
+    await expect(this.page.locator(this.cashier_choose_payment_popup_payment_method_selected, {timeout:20000})).toHaveText(payment_method.method);
+    // Click save button from choose payment popup
+    await this.clickSaveButtonFromPaymentPopup()
+}
+
+async inputAmountOnPaymentPageAndSubmit(payment_data) {
+    // Validate total price on payment popup same with preview popup
+    await expect(this.page.locator(this.cashier_payment_popup_total_price, {timeout:20000})).toHaveText(payment_data);
+    // Click exact amount button
+    await this.clickExactAmountButton(payment_data);
+    // Click submit payment button
+    await this.submitPaymentButton();
+}
+
+async clickExactAmountButton(payment_data) {
+    // Click exact amount button
+    await this.page.click(this.cashier_payment_popup_exact_amount_button, {timeout:20000});
+    // Validate receive amount value after click exact amount button
+    const get_receive_amount_value = await this.page.inputValue(this.cashier_payment_popup_total_amount_receive);
+    expect(get_receive_amount_value.toString().replace(/\s/g, '')).toBe(payment_data.toString().replace(/\s/g, ''));
+}
+
+async submitPaymentButton() {
+    // Click submit payment button
+    await this.page.click(this.cashier_payment_popup_submit_payment_button, {timeout:20000});
+}
+
+async validateSuccessTransactionPopupContent(recipient_data, payment_data, ...products) {
+    // Validate success transaction title
+    await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:20000})).toHaveText('Transaksi Sukses');
+    // Validate total product ordered
+    var total_product_ordered = products.length;
+    await expect(this.page.locator(this.cashier_transaction_sucess_total_product_ordered, {timeout:20000})).toHaveText(total_product_ordered+' Produk Berhasil Dibayar');
+    // Validate no order
+    await expect(this.page.locator(this.cashier_transaction_sucess_no_order_label, {timeout:20000})).toHaveText('No. Order');
+    await expect(this.page.locator(this.cashier_transaction_sucess_no_order_value, {timeout:20000})).toBeVisible();
+    payment_data.no_order = await this.page.textContent(this.cashier_transaction_sucess_no_order_value);
+    // Validate status payment
+    await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_label, {timeout:20000})).toHaveText('Status Pembayaran');
+    await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);
+    // Validate return payment
+    await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_label, {timeout:20000})).toHaveText('Sisa Kembalian');
+    await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_value, {timeout:20000})).toHaveText('Rp 0');
+    // Validate customer info and receipt button
+    switch (payment_data.method) {
+        case 'General':
+            await expect(this.page.locator(this.cashier_transaction_sucess_general_recipient, {timeout:20000})).toHaveText('Pelanggan Umum');
+            // Validate recipient data info
+            await expect(this.page.locator(this.cashier_transaction_sucess_recipient_info, {timeout:20000})).toHaveText('Dengan isi data pelanggan, kamu bisa kirim struk dan analisis pelanggan Kamu loh!');
+            // Validate send receipt button
+            await expect(this.page.locator(this.cashier_transaction_sucess_send_recipient_button, {timeout:20000})).toBeDisabled();
+            break;
+        case 'Regular':
+            await expect(this.page.locator(this.cashier_transaction_sucess_regular_recipient_name, {timeout:20000})).toHaveText(recipient_data.name);
+            await expect(this.page.locator(this.cashier_transaction_sucess_regular_recipient_phone_number, {timeout:20000})).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+            // Validate recipient data info
+            await expect(this.page.locator(this.cashier_transaction_sucess_recipient_info, {timeout:20000})).not.toBeVisible();
+            // Validate send receipt button
+            await expect(this.page.locator(this.cashier_transaction_sucess_send_recipient_button, {timeout:20000})).toBeEnabled();
+            break;
+    }
+    // Validate create new order button
+    await expect(this.page.locator(this.cashier_transaction_sucess_create_new_order_button, {timeout:20000})).toBeEnabled();
+}
+
 }
 
 module.exports = { PointOfSalesProductListPage };

@@ -2,7 +2,7 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
-let saaSDashboard, loginPage, homePage, pointOfSalesProductListpage, registerPage, editProfilePage, mailtrapPage, env
+let saaSDashboard, loginPage, homePage, pointOfSalesProductListpage, registerPage, editProfilePage, mailtrapPage, myOrderPage, env
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -17,6 +17,7 @@ test.beforeEach(async({page}, testInfo)=>
     editProfilePage = saaSDashboard.getEditProfilePage();
     mailtrapPage = saaSDashboard.getMailtrapPage();
     pointOfSalesProductListpage = saaSDashboard.getPointOfSalesProductListPage();
+    myOrderPage = saaSDashboard.getMyOrderPage();
     env = process.env.ENV;
     await loginPage.goToLoginPage();
 });
@@ -111,6 +112,7 @@ test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of
     const product_variant_8 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_9 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_10 = {product_name:'', product_price:'', quantity:'1'}
+    const payment_data = {method:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai'}
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -121,33 +123,7 @@ test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of
     // Click preview button
     await pointOfSalesProductListpage.clickPreviewButton();
     // Validate preview cart popop
-    await pointOfSalesProductListpage.validatePreviewPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4, product_variant_5, product_variant_6, product_variant_7, product_variant_8, product_variant_9, product_variant_10);
-});
-
-test('Validate system will be redirected to the product list when user remove all product list using single delete from preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
-{
-    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
-    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const product_variant_3 = {product_name:'', product_price:'', quantity:'1'}
-    const product_variant_4 = {product_name:'', product_price:'', quantity:'1'}
-    const product_variant_5 = {product_name:'', product_price:'', quantity:'1'}
-    const product_variant_6 = {product_name:'', product_price:'', quantity:'1'}
-    const product_variant_7 = {product_name:'', product_price:'', quantity:'1'}
-    const product_variant_8 = {product_name:'', product_price:'', quantity:'1'}
-    const product_variant_9 = {product_name:'', product_price:'', quantity:'1'}
-    const product_variant_10 = {product_name:'', product_price:'', quantity:'1'}
-
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
-    // Validate total order price after user select product and add quantity
-    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4, product_variant_5, product_variant_6, product_variant_7, product_variant_8, product_variant_9, product_variant_10);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
-    // Validate preview cart popop
-    await pointOfSalesProductListpage.validatePreviewPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4, product_variant_5, product_variant_6, product_variant_7, product_variant_8, product_variant_9, product_variant_10);
+    await pointOfSalesProductListpage.validatePreviewPopup(payment_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4, product_variant_5, product_variant_6, product_variant_7, product_variant_8, product_variant_9, product_variant_10);
 });
 
 test('Validate system will be redirected to the product list when user remove all product list using single delete from preview popup ( tags: @point-of-sales )', async ({page})=>
@@ -359,5 +335,47 @@ test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-
     await pointOfSalesProductListpage.clickPreviewButton();
     // Go to other info popup
     await pointOfSalesProductListpage.validateMaximumCharacterNotes();
+});
+
+test('Validate successfully created order using cash payment method and add new regular customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'081281337228', email:'adi@hypefast.id', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai'}
+    const channel = 'multia akun'
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Add new regular customer
+    await pointOfSalesProductListpage.addNewRegularCustomerAndUseForOrder(recipient_data);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Input amount on payment page
+    await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('Order Id', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
+    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 

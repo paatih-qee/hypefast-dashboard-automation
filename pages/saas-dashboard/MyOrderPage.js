@@ -6,6 +6,8 @@ class MyOrderPage {
 
 constructor(page) {
     this.page = page;
+    this.env = process.env.ENV;
+    this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     //locators
     this.goto_mp_connection_button = '[data-testid="no-connection-popup__button__goto-mp-connection"]';
     this.no_marketplace_popup_title = '[data-testid="no-connection-popup__text__title"]';
@@ -246,6 +248,7 @@ constructor(page) {
     this.my_order_detail_popup_buyer_notes_value = '[data-testid*="order-detail-popup__text__buyer-notes__value"]';
     this.my_order_detail_popup_close_button = '[data-testid="my-order-detail-popup__close-button"]>svg';
     this.my_order_detail_popup_seller_center_button = '[data-testid="my-order-detail-popup__seller-center-button"]';
+    this.my_order_detail_history_order_created = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Dibuat"]';
     this.my_order_detail_history_waiting_payment = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Menunggu Pembayaran"]';
     this.my_order_detail_history_waiting_payment_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Order dibuat dan sedang menunggu pembayaran."]';
     this.my_order_detail_history_paid = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Sudah Dibayar"]';
@@ -266,6 +269,7 @@ constructor(page) {
     this.my_order_detail_history_problem_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Aduh, ada masalah dari orderan kamu. Harap hubungi admin."]';
     this.my_order_detail_history_return = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Telah Diretur"]';
     this.my_order_detail_history_return_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Ada order yang diretur. Silakan cek ya!"]';
+    this.my_order_detail_history_outstanding = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Belum Lunas"]';
     this.order_detail_awb_tracking_label = '[data-testid="my-order-detail-popup__text__delivery-provider__label"]';
     this.order_detail_awb_value = '[data-testid="my-order-detail-popup__text__delivery-provider-awb"]';
     this.order_detail_tracking_value = '[data-testid="my-order-detail-popup__text__delivery-provider-tracking-url"]';
@@ -401,6 +405,18 @@ constructor(page) {
     this.notification_message_time = '[data-testid="inapp-notification-list__text__message-time"]';
     this.notification_list_header = '[data-testid="inapp-notification-list__text__header"]:visible';
     this.bell_notification_icon = '[data-testid="inapp-notification__icon__bell"]';
+    this.my_order_detail_popup_status_order = '[data-testid="my-order-detail-popup__text__status__value"]';
+    this.my_order_detail_popup_recipient_name = '[data-testid="my-order-detail-popup__text__delivery-provider-receiver__value"]';
+    this.my_order_detail_popup_recipient_phone_number = '[data-testid="my-order-detail-popup__text__receiver-phone-number__value"]';
+    this.my_order_detail_popup_recipient_address = '[data-testid="my-order-detail-popup__text__receiver-full-address__value"]';
+    this.my_order_detail_popup_recipient_city = '[data-testid="my-order-detail-popup__text__receiver-city__value"]';
+    this.my_order_detail_popup_recipient_zip_code = '[data-testid="my-order-detail-popup__text__receiver-zip-code__value"]';
+    this.my_order_detail_popup_expand_detail_order_button = '[data-testid="my-order-detail-popup__expand-button"]';
+}
+
+async directlyGoToMyOrderPage() {
+    const pageUrl = this.url + '/order';
+    await this.page.goto(pageUrl, {timeout:30000});
 }
 
 async verifyNoMPConnected() {
@@ -1599,7 +1615,6 @@ async verifyUnconnectedMarketplaceFilterOms(...UnconnectedMarketplaces) {
         }
     }
 }
-
 
 async validateGroupingStatusInDropdownList() {
     await this.page.click(this.my_order_popup_filter_status_field);
@@ -3050,6 +3065,138 @@ async validateNotifFinishSyncOnInbox() {
     await expect(this.page.locator(this.notification_message_title).nth(0)).toHaveText('Sinkronisasi Berhasil');
     await expect(this.page.locator(this.notification_message_body).nth(0)).toHaveText('Data order kamu sudah terupdate!');
     await expect(this.page.locator(this.notification_message_time).nth(0)).toBeVisible();
+}
+
+async validateOrderListPointOfSales(payment_data) {
+    // Validate status order
+    await expect(this.page.locator(this.order_list_status)).toHaveText(payment_data.status_order);
+    // Validate no order
+    await expect(this.page.locator(this.order_list_orderid)).toHaveText(payment_data.no_order);
+    // Validate total order price
+    await expect(this.page.locator(this.order_list_product_order_price_value)).toHaveText(payment_data.total_payment);
+}
+
+async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=0").click();
+    // Click expand order button
+    await this.page.click(this.my_order_detail_popup_expand_detail_order_button, {timeout:20000});
+    // Validate channel on order detail
+    await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(channel);
+    // Validate no order on order detail
+    await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(payment_data.no_order);
+    // Validate status order
+    await expect(this.page.locator(this.my_order_detail_popup_status_order)).toHaveText(payment_data.status_order);
+    // Validate recipient name
+    await expect(this.page.locator(this.my_order_detail_popup_recipient_name)).toHaveText(recipient_data.name);
+    // Validate recipient phone number
+    await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+    // Validate recipient address
+    await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).toHaveText(recipient_data.address);
+    // Validate recipient city
+    await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).toHaveText(recipient_data.city.toUpperCase());
+    // Validate recipient zip code
+    await expect(this.page.locator(this.my_order_detail_popup_recipient_zip_code)).toHaveText(recipient_data.zip_code);
+}
+
+async validateProductNamePointOfSalesOnOrderDetail(...products) {
+    // Validate product name ordered
+    let products_name_on_detail_order = await this.getProductNameOnOrderDetail( ...products);
+    for (let i = 0; i < products.length; i++)  {
+        var get_product_name = await products[i].product_name
+        var product_name = get_product_name.slice(get_product_name.lastIndexOf('-') + 2);
+        let index = products_name_on_detail_order.indexOf(product_name);
+        await expect(this.page.locator(this.my_order_detail_popup_product_name).nth(index)).toHaveText(product_name);
+    }
+}
+
+async getProductNameOnOrderDetail(){
+    let products_name_on_detail_order = [];
+    // get product name in list
+    let productTotal = await this.page.locator(this.my_order_detail_popup_product_name).count();
+    for (let i = 0; i < productTotal; i++)  {
+        products_name_on_detail_order.push(await this.page.locator(this.my_order_detail_popup_product_name).nth(i).textContent());
+    }
+    return products_name_on_detail_order
+}
+
+async validateProductPricesPointOfSalesOnOrderDetail(...products) {
+    let product_names = await this.getProductNameOnOrderDetail();
+    let total_product_prices = 0
+    let get_total_product_prices = [];
+    // Validate total price of variant
+    for (let i = 0; i < products.length; i++)  {
+        var get_product_name = await products[i].product_name
+        var product_name = get_product_name.slice(get_product_name.lastIndexOf('-') + 2);
+        let index_product_name_order_detail = product_names.indexOf(product_name);
+        products[i].price = parseInt(products[i].product_price.replace(/\D/g, "")) * parseInt(products[i].quantity);
+        get_total_product_prices.push(products[i].price);
+        products[i].price = products[i].price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        await expect(this.page.locator(this.my_order_detail_popup_product_price).nth(index_product_name_order_detail)).toHaveText('Rp '+products[i].price);
+    }
+
+    // Validate paid price
+    const discountValue = await this.page.locator(this.my_order_detail_page_discount_value).isVisible();
+
+    for (var z = 0; z < get_total_product_prices.length; z++){
+                var paid_price_int = total_product_prices += parseInt(get_total_product_prices[z]);
+        }
+
+        if (discountValue) {
+            // Validate paid price
+            var discount_value_int = await pos_data.total_discount.replace(/\D/g, "");
+            var total_paid_price_int = paid_price_int - parseInt(discount_value_int);
+            var paid_price_str = total_paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            // Validate total income
+            var total_income_int = paid_price_int - parseInt(discount_value_int);;
+            var total_income_str = total_income_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+        else {
+            var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            var total_income_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+    
+        try {
+            // Validate paid price
+            await expect(this.page.locator(this.my_order_detail_popup_price_paid_value)).toHaveText('Rp '+paid_price_str);
+            // Validate total income
+            await expect(this.page.locator(this.my_order_detail_popup_total_price_value)).toHaveText('Rp '+total_income_str);
+        } catch (error) {
+            await this.page.waitForTimeout(3000);
+            // Validate paid price
+            await expect(this.page.locator(this.my_order_detail_popup_price_paid_value)).toHaveText('Rp '+paid_price_str);
+            // Validate total income
+            await expect(this.page.locator(this.my_order_detail_popup_total_price_value)).toHaveText('Rp '+total_income_str);
+        }
+}
+
+async validateOrderHistoryPointOfSalesOnOrderDetail(status_order) {
+    switch (status_order) {
+        case 'Order Selesai':
+            // Validate order history created
+            await expect(this.page.locator(this.my_order_detail_history_order_created)).toBeVisible();
+            // Validate order history waiting for payment
+            await expect(this.page.locator(this.my_order_detail_history_waiting_payment)).toBeVisible();
+            // Validate order history paid
+            await expect(this.page.locator(this.my_order_detail_history_paid)).toBeVisible();
+            // Validate order history sent
+            await expect(this.page.locator(this.my_order_detail_history_shipping)).toBeVisible();
+            // Validate order history completed
+            await expect(this.page.locator(this.my_order_detail_history_completed)).toBeVisible();
+            break;
+        case 'Belum Lunas':
+            // Validate order history created
+            await expect(this.page.locator(this.my_order_detail_history_order_created)).toBeVisible();
+            // Validate order history waiting for payment
+            await expect(this.page.locator(this.my_order_detail_history_waiting_payment)).toBeVisible();
+            // Validate order history paid
+            await expect(this.page.locator(this.my_order_detail_history_paid)).toBeVisible();
+            // Validate order history sent
+            await expect(this.page.locator(this.my_order_detail_history_shipping)).toBeVisible();
+            // Validate order history outstanding
+            await expect(this.page.locator(this.my_order_detail_history_outstanding)).toHaveText('Belum Lunas');
+            break;
+    }
 }
 
 }
