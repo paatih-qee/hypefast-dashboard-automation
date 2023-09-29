@@ -123,7 +123,8 @@ test('Validate pop up filter is closed and product list from Toko Offline, Tokop
     await inventoryStockPage.validateVariation(variation);
     await inventoryStockPage.validateLastMonthSold(last_month_sold);
     await inventoryStockPage.validateMasterStock(master_stock);
-    await inventoryStockPage.validateShopNameAndStock();
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
+    await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging');
 });
 
 test('Validate Total stok keseluruhan is total quantity in Nama Produk ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
@@ -212,6 +213,8 @@ test('Validate master product from Toko Offline if user create product from Mela
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Toko Offline if user create product from Melaka and without variant.txt
+        - testcase/melaka/stock-search/Validate show nama produk, variasi, penjualan sebulan terakhir, stok master and stok marketplace from Toko Offline if user search exist nama produk that linked to Toko Offline only.txt
+        - testcase/melaka/stock-search/Validate show nama produk, variasi, penjualan sebulan terakhir, stok master and stok marketplace from Toko Offline if user search exist sku code that linked to Toko Offline only.txt
     */
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
@@ -222,6 +225,8 @@ test('Validate master product from Toko Offline if user create product from Mela
     await homePage.goToInventoryManagementMenu();
     await homePage.goToStockSubmenu();
     await inventoryStockPage.searchExactProductName(product_name);
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
+    await inventoryStockPage.searchExactSkuName(product_name.sku);
     await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
 });
 
@@ -415,6 +420,7 @@ test('Validate master product from Melaka Market if user already connect to Mela
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku different with existing master product.txt
+        - testcase/melaka/stock-search/Validate show nama produk, variasi, penjualan sebulan terakhir, stok master and stok marketplace from Toko Offline + Melaka Market A if user search exist nama produk that linked to Melaka Market A.txt
     */
     const email = process.env[env+'_SAAS_RESELLER_A_EMAIL'];
     const password = process.env[env+'_SAAS_RESELLER_A_PASSWORD'];
@@ -537,14 +543,14 @@ test('Validate show all problematic stock only of variant & non-variant with sor
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show all problematic stock only of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Nama Produk ascending
     */
-    const product_name = {name: 'Auto Basic Stock 02', sku: 'ABSP02'};
-    const variation = {name: 'Auto Basic Stock 02', sku: 'ABSP02'};
+    const product_name = {name: 'Auto basic stock 02', sku: 'absp02'};
+    const variation = {name: 'Auto basic stock 02', sku: 'absp02'};
     const last_month_sold = {last_month: '0', last_sold: '-'};
-    const master_stock = {stock: '5'};
+    const master_stock = {stock: '199'};
     const product_name1 = {name: '300801 botol minum plastik', sku: '300-Z-33627'};
-    const variation1 = {name: 'Hitam-Large', sku: '300-H-44750'};
+    const variation1 = {name: 'Hitam-Medium', sku: '300-H-15471'};
     const last_month_sold1 = {last_month: '0', last_sold: '-'};
-    const master_stock1 = {stock: '20'};
+    const master_stock1 = {stock: '18'};
     const email = process.env[env + '_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env + '_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
 
@@ -570,8 +576,8 @@ test('Validate show all problematic stock only of variant & non-variant with sor
     await inventoryStockPage.validateVariation(variation1);
     await inventoryStockPage.validateLastMonthSold(last_month_sold1);
     await inventoryStockPage.validateMasterStock(master_stock1);
-    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
-    await inventoryStockPage.validateStokMarketplaceShopee('Adii Shop');
+    await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun', 'Toko Akun');
+    await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging', 'SellerAPI-SaaS Staging');
 });
 
 test('Validate show all stock & all problematic stock of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become enabled if user click x on Stock Bermasalah filter and previous sort is Nama Produk ascending( tags: @melaka-usability-stock @nightly-usability-stock )', async ({page})=> {

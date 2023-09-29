@@ -235,7 +235,7 @@ async validateVariation(variation) {
     let expand_variation = await this.page.locator(this.stock_lihat_variasi_title).isVisible();
     if (expand_variation) {
         await expect(this.page.locator(this.stock_lihat_variasi_icon).nth(0)).toBeVisible();
-        await this.page.click(this.stock_lihat_variasi_title).nth(0);
+        await this.page.click(this.stock_lihat_variasi_title);
     }
 
     await expect(this.page.locator(this.stock_nama_produk_content_icon).nth(0)).toBeVisible();
@@ -549,7 +549,7 @@ async clickProblematicStockFilter() {
 }
 
 async validateProblematicStockLabel() {
-    await expect(this.page.getByText('Stok bermasalah')).toBeVisible({timeout:5000});
+    await expect(this.page.getByText('Stok bermasalah').nth(0)).toBeVisible({timeout:5000});
 }
 
 async validateProductSyncEnabled() {
