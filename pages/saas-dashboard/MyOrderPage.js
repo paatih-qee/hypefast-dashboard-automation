@@ -2573,8 +2573,8 @@ async inputShippingFeeOnOrderDetail(fee) {
 
 async clickSeeOrderDetailButton() {
     // Click see detail order button
-    await this.page.waitForSelector(this.my_order_detail_order_button,{timeout:10000});
-    await this.page.locator(this.my_order_detail_order_button).click();
+    await this.page.waitForSelector(this.my_order_detail_order_button+">> nth=1",{timeout:10000});
+    await this.page.locator(this.my_order_detail_order_button+">> nth=1").click();
 }
 
 async editShippingFeeOnOrderDetail(update_fee) {
