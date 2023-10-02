@@ -3087,16 +3087,33 @@ async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, paymen
     await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(payment_data.no_order);
     // Validate status order
     await expect(this.page.locator(this.my_order_detail_popup_status_order)).toHaveText(payment_data.status_order);
-    // Validate recipient name
-    await expect(this.page.locator(this.my_order_detail_popup_recipient_name)).toHaveText(recipient_data.name);
-    // Validate recipient phone number
-    await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).toHaveText(recipient_data.phone_number.replace("0", "+62"));
-    // Validate recipient address
-    await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).toHaveText(recipient_data.address);
-    // Validate recipient city
-    await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).toHaveText(recipient_data.city.toUpperCase());
-    // Validate recipient zip code
-    await expect(this.page.locator(this.my_order_detail_popup_recipient_zip_code)).toHaveText(recipient_data.zip_code);
+    // Validate recipient
+    switch (recipient_data.type) {
+        case 'General':
+            // Validate recipient name not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_name)).not.toBeVisible();
+            // Validate recipient phone number not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).not.toBeVisible();
+            // Validate recipient address not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).not.toBeVisible();
+            // Validate recipient city not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).not.toBeVisible();
+            // Validate recipient zip code not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_zip_code)).not.toBeVisible();
+            break;
+        case 'Regular':
+            // Validate recipient name
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_name)).toHaveText(recipient_data.name);
+            // Validate recipient phone number
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+            // Validate recipient address
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).toHaveText(recipient_data.address);
+            // Validate recipient city
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).toHaveText(recipient_data.city.toUpperCase());
+            // Validate recipient zip code
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_zip_code)).toHaveText(recipient_data.zip_code);
+            break;
+    }
 }
 
 async validateProductNamePointOfSalesOnOrderDetail(...products) {

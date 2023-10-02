@@ -53,6 +53,7 @@ constructor(page) {
     this.cashier_other_info_recipient_phone_number = '[data-testid="order-cashier__text__other-info-recipient-phone-number"]';
     this.cashier_other_info_recipient_save_button = '[data-testid="order-cashier__button__other-info-save"]';
     // Recipient popup
+    this.cashier_add_recipient_search_field = '[data-testid="order-cashier__field__recipient-list-modal-search"]';
     this.cashier_add_recipient_general_recipient_list = '[data-testid="order-cashier__label__recipient-list-modal-recipient-general"]';
     this.cashier_add_recipient_regular_recipient_list = '[data-testid="order-cashier__text__recipient-list-modal-recipient-name"]';
     this.cashier_add_recipient_regular_recipient_phone_number_list = '[data-testid="order-cashier__text__recipient-list-modal-recipient-phone-number"]';
@@ -82,6 +83,17 @@ constructor(page) {
     this.cashier_choose_payment_popup_cash = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(1)';
     this.cashier_choose_payment_popup_e_wallet = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(2)';
     this.cashier_choose_payment_popup_invoice = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(3)';
+    this.cashier_choose_payment_other_payment_qris = '[data-testid="order-cashier__button__other-payment-method-qris-qris"]';
+    this.cashier_choose_payment_other_payment_ewallet_ovo = '[data-testid="order-cashier__button__other-payment-method-ewallet-ewallet_ovo"]';
+    this.cashier_choose_payment_other_payment_ewallet_dana = '[data-testid="order-cashier__button__other-payment-method-ewallet-ewallet_dana"]';
+    this.cashier_choose_payment_other_payment_ewallet_gopay = '[data-testid="order-cashier__button__other-payment-method-ewallet-ewallet_gopay"]';
+    this.cashier_choose_payment_other_payment_ewallet_link_aja = '[data-testid="order-cashier__button__other-payment-method-ewallet-ewallet_linkaja"]';
+    this.cashier_choose_payment_other_payment_ewallet_other = '[data-testid="order-cashier__button__other-payment-method-ewallet-ewallet_others"]';
+    this.cashier_choose_payment_other_payment_bank_transfer_bca = '[data-testid="order-cashier__button__other-payment-method-card-or-bank-transfer-bca"]';
+    this.cashier_choose_payment_other_payment_bank_transfer_bri = '[data-testid="order-cashier__button__other-payment-method-card-or-bank-transfer-bri"]';
+    this.cashier_choose_payment_other_payment_bank_transfer_bni = '[data-testid="order-cashier__button__other-payment-method-card-or-bank-transfer-bni"]';
+    this.cashier_choose_payment_other_payment_bank_transfer_mandiri = '[data-testid="order-cashier__button__other-payment-method-card-or-bank-transfer-mandiri"]';
+    this.cashier_choose_payment_other_payment_bank_transfer_credit_card = '[data-testid="order-cashier__button__other-payment-method-card-or-bank-transfer-credit_card"]';
     // Payment popup
     this.cashier_payment_popup_total_price = '[data-testid="order-cashier__payment-cash__text__total-price"]';
     this.cashier_payment_popup_total_amount_receive = '[data-testid="order-cashier__payment-cash__input__total-paid"]';
@@ -502,6 +514,37 @@ async validatePreviewOrderCartPopup(payment_data, ...products) {
     await this.validateTotalPriceOnPreviewPage(payment_data, ...products);
 }
 
+async chooseGeneralCustomerAndUseForOrder(recipient_data) {
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Choose general customer
+    await this.page.click(this.cashier_add_recipient_general_recipient_list);
+    // Validate recipent name on other info popup
+    await this.validateLabelRecipientOnOtherInfo(recipient_data);
+    // Click save button from other info popup
+    await this.page.click(this.cashier_other_info_recipient_save_button);
+}
+
+async chooseExistingRegularCustomerAndUseForOrder(recipient_data) {
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Search existing recipient
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name);
+    // Select new recipient
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+    // Validate recipent name on other info popup
+    await this.validateLabelRecipientOnOtherInfo(recipient_data);
+    // Click save button from other info popup
+    await this.page.click(this.cashier_other_info_recipient_save_button);
+}
+
 async addNewRegularCustomer(recipient_data) {
     // Click other info
     await this.goToOtherInfoPopup();
@@ -539,9 +582,16 @@ async addNewRegularCustomerAndUseForOrder(recipient_data) {
 }
 
 async validateLabelRecipientOnOtherInfo(recipient_data) {
-    // Validate recipent name on other info popup
-    await expect(this.page.locator(this.cashier_other_info_recipient_name, {timeout:20000})).toHaveText(recipient_data.name);
-    await expect(this.page.locator(this.cashier_other_info_recipient_phone_number, {timeout:20000})).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+    switch (recipient_data.type) {
+        case 'General':
+            await expect(this.page.locator(this.cashier_other_info_recipient_label, {timeout:20000})).toHaveText('Pelanggan Umum');
+            break;
+        case 'Regular':
+            // Validate recipent name on other info popup
+            await expect(this.page.locator(this.cashier_other_info_recipient_name, {timeout:20000})).toHaveText(recipient_data.name);
+            await expect(this.page.locator(this.cashier_other_info_recipient_phone_number, {timeout:20000})).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+            break;
+    }
 }
 
 async inputPosRecipientName(recipient_data) {
@@ -618,6 +668,44 @@ async choosePaymentMethod(payment_method) {
             break;
         case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
             await this.page.click(this.cashier_choose_payment_popup_e_wallet, {timeout:20000});
+            switch (payment_method.spesific_payment) {
+                case 'Qris':
+                    await this.page.click(this.cashier_choose_payment_other_payment_qris, {timeout:20000});
+                    break;
+                case 'Ovo':
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_ovo, {timeout:20000});
+                    break;
+                case 'Dana':
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_dana, {timeout:20000});
+                    break;
+                case 'Gopay':
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_gopay, {timeout:20000});
+                    break;
+                case 'LinkAja':
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_link_aja, {timeout:20000});
+                    break;
+                case 'LinkAja':
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_link_aja, {timeout:20000});
+                    break;
+                case 'E-Wallet Other':
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_other, {timeout:20000});
+                    break;
+                case 'BCA':
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bca, {timeout:20000});
+                    break;
+                case 'BRI':
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bri, {timeout:20000});
+                    break;
+                case 'BNI':
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bni, {timeout:20000});
+                    break;
+                case 'Mandiri':
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_mandiri, {timeout:20000});
+                    break;
+                case 'Credit Card':
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_credit_card, {timeout:20000});
+                    break;
+            }
             break;
         case 'Invoice':
             await this.page.click(this.cashier_choose_payment_popup_invoice, {timeout:20000});
@@ -627,6 +715,18 @@ async choosePaymentMethod(payment_method) {
     await expect(this.page.locator(this.cashier_choose_payment_popup_payment_method_selected, {timeout:20000})).toHaveText(payment_method.method);
     // Click save button from choose payment popup
     await this.clickSaveButtonFromPaymentPopup()
+    // Validate selected payment on preview page
+    switch (payment_method.method) {
+        case 'Tunai':
+            await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText(payment_method.method);
+            break;
+        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+            await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText('E-Wallet, Kartu Debit/Kredit, Lainnya');
+            break;
+        case 'Invoice':
+            await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText(payment_method.method);
+            break;
+    }
 }
 
 async inputAmountOnPaymentPageAndSubmit(payment_data) {
@@ -663,7 +763,17 @@ async validateSuccessTransactionPopupContent(recipient_data, payment_data, ...pr
     payment_data.no_order = await this.page.textContent(this.cashier_transaction_sucess_no_order_value);
     // Validate status payment
     await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_label, {timeout:20000})).toHaveText('Status Pembayaran');
-    await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);
+    switch (payment_data.method) {
+        case 'Tunai':
+            await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);
+            break;
+        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+            await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText('E-Wallet, Kartu Debit/Kredit, Lainnya');
+            break;
+        case 'Invoice':
+            await this.page.click(this.cashier_choose_payment_popup_invoice, {timeout:20000});
+            break;
+    }
     // Validate return payment
     await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_label, {timeout:20000})).toHaveText('Sisa Kembalian');
     await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_value, {timeout:20000})).toHaveText('Rp 0');
