@@ -25,7 +25,7 @@ constructor(page) {
     this.promotion_melaka_catalog_buyer_strike_price_text= '[data-testid="buyer-catalog-melaka-promotion__text__strike-price"]';
     this.promotion_melaka_catalog_buyer_image= '[data-testid="buyer-catalog-melaka-promotion__image__image-product"]';
     this.promotion_melaka_catalog_buyer_page_not_found ='text="This page could not be found.';
-    this.promotion_melaka_catalog_buyer_discount_popup_title = '[data-testid="catalog-melaka-promotion_buyer_checkout__text__discount-title"]';
+    this.promotion_melaka_catalog_buyer_discount_popup_title = '[data-testid="catalog-melaka-promotion_buyer_checkout__title"]';
     this.promotion_melaka_catalog_buyer_discount_popup_list_title = '[data-testid="catalog-melaka-promotion_buyer_checkout__text__discount-list-title"]';
     this.promotion_melaka_catalog_buyer_discount_popup_list_description = '[data-testid="catalog-melaka-promotion_buyer_checkout__text__discount-list-description"]';
     this.promotion_melaka_catalog_buyer_discount_popup_close_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__button__discount-close"]';

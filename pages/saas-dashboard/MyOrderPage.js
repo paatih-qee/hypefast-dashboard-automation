@@ -1262,7 +1262,7 @@ async validatePrintShippingLabelEnable() {
 }
 
 async clickOrderDetail() {
-    await this.page.click(this.my_order_detail_order_button);
+    await this.page.click(this.my_order_detail_order_button+">> nth=1");
 }
 
 async validateDeliveryProvider(delivery) {
@@ -2286,13 +2286,13 @@ async verifyNoMPConnectedButHasOrderFromMelakaCatalogPromotion() {
 
 async validateMelakaCatalogFilterInTheOrderList(channel) {
     // Get total order on the order list
-    await this.page.locator(this.my_order_detail_order_button).first().waitFor();
-    let totalOrder = await this.page.locator(this.my_order_detail_order_button).count();
+    await this.page.locator(this.my_order_detail_order_button+">> nth=1").first().waitFor();
+    let totalOrder = await this.page.locator(this.my_order_detail_order_button+">> nth=1").count();
     // Validate default on all tab
     await expect(this.page.locator(this.all_tab)).toHaveAttribute('aria-selected','true');
     // Open detail order
     for (let i = 0; i < totalOrder; i++)  {
-        await this.page.locator(this.my_order_detail_order_button).nth(i).click();
+        await this.page.locator(this.my_order_detail_order_button+">> nth=1").nth(i).click();
         // Assert marketplace name on the detail order
         await this.page.locator(this.my_order_detail_page_channel_name).first().waitFor();
         await expect(this.page.locator(this.my_order_detail_page_channel_name)).toHaveText(channel);
@@ -2522,7 +2522,7 @@ async validateCancelButtonNotShowingOnTheOrderCardWhenTheStatusIsCancelled() {
 
 async validateDefaultShippingFeeSection() {
     // Click see detail order button
-    await this.page.locator(this.my_order_detail_order_button).click();
+    await this.page.locator(this.my_order_detail_order_button+">> nth=1").click();
     // Validate default shipping fee section
     const get_default_value_shipping_fee = await this.page.inputValue(this.my_order_detail_page_shipping_fee_field);
     expect(get_default_value_shipping_fee).toBe('');
@@ -2536,7 +2536,7 @@ async validateDefaultShippingFeeSection() {
 
 async validateDefaultPaymentMethodAndShippingInfoSection() {
     // Click see detail order button
-    await this.page.locator(this.my_order_detail_order_button).click();
+    await this.page.locator(this.my_order_detail_order_button+">> nth=1").click();
     // Validate default payment method and shipping info section
     await expect(this.page.locator(this.my_order_detail_page_payment_method_info_label)).toHaveText("Form dibawah ini diisi setelah menerima pembayaran dari pembeli.");
     // Validate default payment method field
@@ -2556,7 +2556,7 @@ async validateDefaultPaymentMethodAndShippingInfoSection() {
 
 async validateWhatsappShippingFee(fee) {
     // Click see detail order button
-    await this.page.locator(this.my_order_detail_order_button).click();
+    await this.page.locator(this.my_order_detail_order_button+">> nth=1").click();
     // Click send shipping fee whatsapp
     await this.clickSendShippingFeeWhatsapp();
 }
