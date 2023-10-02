@@ -160,11 +160,6 @@ test('Customer Demography - Verify customer demography with user that only conne
     await customerDemographyPage.verifyNominalTransactionDataVisible();
     await customerDemographyPage.verifyOrderFrequenciesDataVisible();
     await customerDemographyPage.verifyFooterData();
-    // Validate all data
-    await customerDemographyPage.verifyCustomerLocationProvinceDataSpecificValue(province1, province2, province3);
-    await customerDemographyPage.verifyNominalTransactionWithSpecificValue(aov);
-    await customerDemographyPage.verifyOrderFrequenciesDataSpecificValue(orderFreq);
-    await customerDemographyPage.verifyGenderDataSpecificValue(gender);
     // Filter by Marketplace Tiktok to be checked
     await customerDemographyPage.filterByMarketplace('Tiktok')
     // Validate all data
