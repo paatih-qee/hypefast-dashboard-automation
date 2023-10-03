@@ -41,6 +41,7 @@ constructor(page) {
     this.cashier_preview_purchase_label = '[data-testid="order-cashier__text__preview-total-purchase-label"]';
     this.cashier_preview_total_purchase_price = '[data-testid="order-cashier__text__preview-total-purchase-price"]';
     this.cashier_preview_continue_button = '[data-testid="order-cashier__button__preview-continue"]';
+    this.cashier_preview_close_button = '[data-testid="order-cashier__button__preview-close-button"]';
     // Other info popup
     this.cashier_other_info_notes_label = '[data-testid="order-cashier__text__other-info-recipient-notes-label"]';
     this.cashier_other_info_notes_field = '[data-testid="order-cashier__field__other-info-note"]';
@@ -94,6 +95,7 @@ constructor(page) {
     this.cashier_choose_payment_other_payment_bank_transfer_bni = '[data-testid="order-cashier__button__other-payment-method-card-or-bank-transfer-bni"]';
     this.cashier_choose_payment_other_payment_bank_transfer_mandiri = '[data-testid="order-cashier__button__other-payment-method-card-or-bank-transfer-mandiri"]';
     this.cashier_choose_payment_other_payment_bank_transfer_credit_card = '[data-testid="order-cashier__button__other-payment-method-card-or-bank-transfer-credit_card"]';
+    this.cashier_choose_payment_close_button = '[data-testid="order-cashier__payment-select__button__close"]';
     // Payment popup
     this.cashier_payment_popup_total_price = '[data-testid="order-cashier__payment-cash__text__total-price"]';
     this.cashier_payment_popup_total_amount_receive = '[data-testid="order-cashier__payment-cash__input__total-paid"]';
@@ -113,6 +115,7 @@ constructor(page) {
     this.cashier_payment_popup_key_triple_zero_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__000"]';
     this.cashier_payment_popup_key_clear_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__clear"]';
     this.cashier_payment_popup_key_delete_char_numpad = '[data-testid="order-cashier__payment-cash__numpad-key__delete-char"]';
+    this.cashier_payment_popup_payment_changes_value = '[data-testid="order-cashier__payment-cash__text__payment-changes"]';
     // Transaction success popup
     this.cashier_transaction_sucess_popup_title = '[data-testid="order-cashier__text__order-success-title"]';
     this.cashier_transaction_sucess_total_product_ordered = '[data-testid="order-cashier__text__order-success-total-product"]';
@@ -128,7 +131,16 @@ constructor(page) {
     this.cashier_transaction_sucess_change_recipient_button = '[data-testid="order_cashier__button__order-success-change-recipient"]';
     this.cashier_transaction_sucess_recipient_info = '[data-testid="order_cashier__text__order-success-recipient-info"]';
     this.cashier_transaction_sucess_send_recipient_button = '[data-testid="order_cashier__button__order-success-send-receipt"]';
-    this.cashier_transaction_sucess_create_new_order_button = '[data-testid="order_cashier__button__order-success-create-new-order"]';    
+    this.cashier_transaction_sucess_create_new_order_button = '[data-testid="order_cashier__button__order-success-create-new-order"]';
+    // Receipt order
+    this.cashier_transaction_order_receipt_pos_logo = '[data-testid="order-receipt__icon__melaka-pos-logo"]';
+    this.cashier_transaction_order_receipt_onboarding = '[data-testid="order-cashier__text__recipient-form-onboarding"]';
+    this.cashier_transaction_order_receipt_order_no_label = '[data-testid="order-cashier__text__recipient-form-order-no-label"]';
+    this.cashier_transaction_order_receipt_order_no_value = '[data-testid="order-cashier__text__recipient-form-order-no-value"]';
+    this.cashier_transaction_order_receipt_customer_name_label = '[data-testid="order-cashier__text__recipient-form-recipient-name-label"]';
+    this.cashier_transaction_order_receipt_customer_name_value = '[data-testid="order-cashier__text__recipient-form-recipient-name-value"]';
+    this.cashier_transaction_order_receipt_phone_number_field = '[data-testid="order-cashier__field__recipient-form-phone-number"]';
+    this.cashier_transaction_order_receipt_see_receipt_button = '[data-testid="order-cashier__button__recipient-form-submit"]';
 }
 
 async validateDefaultProductList() {
@@ -729,6 +741,38 @@ async choosePaymentMethod(payment_method) {
     }
 }
 
+async validateSubmitOrderButton(total_payment) {
+    var get_amount_total_payment = total_payment.replace(/\D/g, "")
+    var get_amount_equal_than_total_payment = get_amount_total_payment
+    var get_amount_greater_than_total_payment = get_amount_total_payment + 1000
+    var get_amount_less_than_total_payment = get_amount_total_payment + 1000
+
+    // Validate submit payment button will be enable when amount inputted equal with total payment
+    await this.page.send(this.cashier_payment_popup_total_amount_receive, get_amount_equal_than_total_payment);
+    await expect(this.page.locator(this.cashier_payment_popup_submit_payment_button)).toBeEnabled();
+    // Validate submit payment button will be enable when amount inputted greater with total payment
+    await this.page.send(this.cashier_payment_popup_total_amount_receive, get_amount_greater_than_total_payment);
+    await expect(this.page.locator(this.cashier_payment_popup_submit_payment_button)).toBeEnabled();
+    // Validate submit payment button will be enable when amount inputted less with total payment
+    await this.page.send(this.cashier_payment_popup_total_amount_receive, get_amount_less_than_total_payment);
+    await expect(this.page.locator(this.cashier_payment_popup_submit_payment_button)).toBeDisabled();
+}
+
+async validateTotalAmountInputtedWillBeReset(payment_data) {
+    var default_receive_amount = 'Rp 0'
+    // Validate total price on payment popup same with preview popup
+    await expect(this.page.locator(this.cashier_payment_popup_total_price, {timeout:20000})).toHaveText(payment_data);
+    // Click exact amount button
+    await this.clickExactAmountButton(payment_data);
+    // Click back button from payment page
+    await this.page.click(this.cashier_payment_popup_back_button, {timeout:20000});
+    // Click continue button from preview button
+    await this.clickContinueButtonFromPreviewPopup();
+    // Validate total receive amount field will be reset
+    const get_receive_amount_value = await this.page.inputValue(this.cashier_payment_popup_total_amount_receive);
+    expect(get_receive_amount_value.toString().replace(/\s/g, '')).toBe(default_receive_amount.toString().replace(/\s/g, ''));
+}
+
 async inputAmountOnPaymentPageAndSubmit(payment_data) {
     // Validate total price on payment popup same with preview popup
     await expect(this.page.locator(this.cashier_payment_popup_total_price, {timeout:20000})).toHaveText(payment_data);
@@ -776,7 +820,7 @@ async validateSuccessTransactionPopupContent(recipient_data, payment_data, ...pr
     }
     // Validate return payment
     await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_label, {timeout:20000})).toHaveText('Sisa Kembalian');
-    await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_value, {timeout:20000})).toHaveText('Rp 0');
+    await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_value, {timeout:20000})).toHaveText(payment_data.payment_changes);
     // Validate customer info and receipt button
     switch (payment_data.method) {
         case 'General':
@@ -799,6 +843,112 @@ async validateSuccessTransactionPopupContent(recipient_data, payment_data, ...pr
     await expect(this.page.locator(this.cashier_transaction_sucess_create_new_order_button, {timeout:20000})).toBeEnabled();
 }
 
+async validateAfterClickCreateNewOrderButton() {
+    // Click create new order from thank you page
+    await this.page.click(this.cashier_transaction_sucess_create_new_order_button, {timeout:20000});
+    // Validate system will redirected to the product list
+    await this.validateDefaultProductList();
 }
+
+async inputNotes(notes) {
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Input notes
+    await this.page.fill(this.cashier_other_info_notes_field, notes);
+    // Click save button from other info popup
+    await this.page.click(this.cashier_other_info_recipient_save_button);
+}
+
+async validatePlusButtonWillDisable(...products) {
+    // Input quantity
+    await this.chooseProductAndAddQuantityOnProductList(...products);
+    // Validate plus button is disable
+    await expect(this.page.locator(this.cashier_product_list_plus_button)).toBeDisabled();
+}
+
+async searchProduct(search_value) {
+    await this.page.fill(this.cashier_product_list_search_field, search_value);
+    await this.page.waitForTimeout(5000);
+}
+
+async clickBackFromPreviewPopup() {
+    await this.page.click(this.cashier_preview_close_button, {timeout:20000});
+}
+
+async clickPayNowButton() {
+    await this.page.click(this.cashier_product_list_pay_now_button, {timeout:20000});
+}
+
+async validateDefaultPaymentStillSelectedWhenUserCancelChangePayment(payment_method) {
+    // Click change payment method button
+    await this.page.click(this.cashier_preview_change_payment_method_button, {timeout:20000});
+    // Click dropdown payment method
+    await this.page.click(this.cashier_choose_payment_popup_choose_payment_dropdown, {timeout:20000});
+    await this.page.click(this.cashier_choose_payment_popup_e_wallet, {timeout:20000});
+    // Validate save button is disable when not select spesific other payment yet
+    await expect(this.page.locator(this.cashier_choose_payment_popup_save_button)).toBeDisabled();
+    // Choose other payment available payment method - Qris
+    await this.page.click(this.cashier_choose_payment_other_payment_qris, {timeout:20000});
+    // Validate selected payment method
+    await expect(this.page.locator(this.cashier_choose_payment_popup_payment_method_selected, {timeout:20000})).toHaveText(payment_method.method);
+    // Click back button from choose payment page
+    await this.page.click(this.cashier_choose_payment_close_button, {timeout:20000});
+    // Validate selected payment 
+    await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText('Tunai');
+}
+
+async inputAmountOnPaymentPageGreaterThanTotalPaymentAndSubmit(payment_data) {
+    var total_payment = payment_data.total_payment
+    var amount = 'Rp 1.000.000'
+    // Validate total price on payment popup same with preview popup
+    await expect(this.page.locator(this.cashier_payment_popup_total_price, {timeout:20000})).toHaveText(payment_data.total_payment);
+    // Input amount greater than total payment
+    await this.page.click(this.cashier_payment_popup_key_one_numpad, {timeout:20000});
+    await this.page.click(this.cashier_payment_popup_key_zero_numpad, {timeout:20000});
+    await this.page.click(this.cashier_payment_popup_key_zero_numpad, {timeout:20000});
+    await this.page.click(this.cashier_payment_popup_key_zero_numpad, {timeout:20000});
+    await this.page.click(this.cashier_payment_popup_key_zero_numpad, {timeout:20000});
+    await this.page.click(this.cashier_payment_popup_key_zero_numpad, {timeout:20000});
+    await this.page.click(this.cashier_payment_popup_key_zero_numpad, {timeout:20000});
+    // Validate total receive amount as expected
+    const get_receive_amount_value = await this.page.inputValue(this.cashier_payment_popup_total_amount_receive);
+    expect(get_receive_amount_value.toString().replace(/\s/g, '')).toBe(amount.toString().replace(/\s/g, ''));
+    // Validate payment changes
+    var amount_int = amount.replace(/\D/g, "")
+    var total_payment_int = total_payment.replace(/\D/g, "")
+    var payment_change_expect = (amount_int - total_payment_int).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    await expect(this.page.locator(this.cashier_payment_popup_payment_changes_value)).toHaveText('Rp '+payment_change_expect);
+    // Save total price
+    payment_data.payment_changes = await this.page.textContent(this.cashier_payment_popup_payment_changes_value);
+    // Click submit payment button
+    await this.submitPaymentButton();
+}
+
+async validateDefaultReceiptOrderForm(recipient_data, payment_data, ...products) {
+    // Get receipt url
+    var get_order_id = Number(payment_data.no_order)
+    var receipt_url = (process.env[this.env+'_SAAS_DISCOVER_URL'])+'/payment/'+get_order_id.toString(36);
+    console.log('Receipt url = '+receipt_url)
+
+    // Open receipt link url
+    await this.page.goto(receipt_url, {timeout:60000});
+    // Validate pos logo is visible on receipt order page
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_pos_logo)).toBeVisible();
+    // Validate receipt onboarding 
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_onboarding)).toHaveText('Selamat datang di layanan Melaka POS! Masukkan no handphone untuk melihat struk order Kamu.');
+    // Validate no order
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_order_no_label)).toHaveText('No. Order');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_order_no_value)).toHaveText(payment_data.no_order);
+    // Validate customer name
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_customer_name_label)).toHaveText('Nama Pelanggan');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_customer_name_value)).toHaveText('A** W*****');
+    // Validate phone number field is visible
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_phone_number_field)).toBeVisible();
+    // Validate see receipt button is enable
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_see_receipt_button)).toBeEnabled();
+}
+    
+}
+
 
 module.exports = { PointOfSalesProductListPage };

@@ -412,6 +412,7 @@ constructor(page) {
     this.my_order_detail_popup_recipient_city = '[data-testid="my-order-detail-popup__text__receiver-city__value"]';
     this.my_order_detail_popup_recipient_zip_code = '[data-testid="my-order-detail-popup__text__receiver-zip-code__value"]';
     this.my_order_detail_popup_expand_detail_order_button = '[data-testid="my-order-detail-popup__expand-button"]';
+    this.my_order_detail_popup_notes = '[data-testid="my-ordermyorder-detail-popup__text__buyer-notes__value"]';
 }
 
 async directlyGoToMyOrderPage() {
@@ -3087,6 +3088,12 @@ async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, paymen
     await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(payment_data.no_order);
     // Validate status order
     await expect(this.page.locator(this.my_order_detail_popup_status_order)).toHaveText(payment_data.status_order);
+    // Validate notes
+    if (recipient_data.notes === '-') {
+        await expect(this.page.locator(this.my_order_detail_popup_notes)).not.toBeVisible();
+    } else {
+        await expect(this.page.locator(this.my_order_detail_popup_notes)).toHaveText(recipient_data.notes);
+    }
     // Validate recipient
     switch (recipient_data.type) {
         case 'General':
