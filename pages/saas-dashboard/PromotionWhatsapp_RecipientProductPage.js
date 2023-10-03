@@ -69,10 +69,10 @@ constructor(page) {
     this.whatsapp_kirim_broadcast_icon = '[data-testid="whatsapp-send-broadcast__icon__icon"]';
     this.whatsapp_kirim_broadcast_title = '[data-testid="whatsapp-send-broadcast__text__title"]';
     this.whatsapp_kirim_broadcast_kuota_title = '[data-testid="whatsapp-send-broadcast__text__quota-title"]';
-    this.whatsapp_kirim_broadcast_kuota_value = '[data-testid="whatsapp-send-broadcast__text__quota-value"]';
+    this.whatsapp_kirim_broadcast_kuota_value = '[data-testid="whatsapp-header__text__quota-value"]';
     this.whatsapp_kirim_broadcast_kuota_nama_kamu_text = '[data-testid="whatsapp-send-broadcast__text__your-name-text"]';
     this.whatsapp_kirim_broadcast_kuota_total_penerima_title = '[data-testid="whatsapp-send-broadcast__text__quota-total-recipient-title"]';
-    this.whatsapp_kirim_broadcast_kuota_total_penerima_value = '[data-testid="whatsapp-send-broadcast__text__quota-total-recipient-value"]';
+    this.whatsapp_kirim_broadcast_kuota_total_penerima_value = '[data-testid="whatsapp-recipient__text__total-label-recipient-value"]';
     this.whatsapp_kirim_broadcast_kuota_template_pesan_title = '[data-testid="whatsapp-send-broadcast__text__message-template-title"]';
     this.whatsapp_kirim_broadcast_kuota_template_pesan_desc = '[data-testid="whatsapp-send-broadcast__text__message-template-desc"]';
     this.whatsapp_kirim_broadcast_apakah_kamu_yakin = '[data-testid="whatsapp-send-broadcast__text__desc"]';

@@ -1592,6 +1592,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-usability-stock
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1682,9 +1683,9 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-discount-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-management-inventory-sku-single-worker
+        #- step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
+        #- step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
+        #- step: *e2e-test-saas-dashboard-smoke-test-management-inventory-sku-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker

@@ -632,7 +632,7 @@ test('Verified user validate edit product shop - validate edit tiktok form (tags
     // access to add product page
 });
 
-test('Verified user validate edit product shop - validate edit melaka market form (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product shop - validate edit melaka market form (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const add_product = {name: 'auto mainan kapal 2409002' , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'AUT-Z-74920', min_purchase:'1'}

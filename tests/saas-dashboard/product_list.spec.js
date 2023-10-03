@@ -443,7 +443,9 @@ test('Sync product data when already connected to shopee and tokopedia ( tags: @
     await productListPage.searchByProductName(product.name);
 });
 
-test('Go to product list page with unverified user ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial @melaka-smoke-test-serial-onb)', async ({page})=>
+
+// test is deprecated due to page no longer used
+test('Go to product list page with unverified user ( tags:)', async ({page})=>
 {
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     await homePage.goToInventoryManagementMenu();
@@ -456,7 +458,8 @@ test('Go to product list page with unverified user ( tags: @melaka-inventory @me
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate last sync notification on Promotion List less than 1 hour ago ( tags: @melaka-inventory @melaka-serial @melaka-regression-serial  @melaka-smoke-test-serial-onb)', async ({page})=>
+// test is deprecated due to page change
+test('Validate last sync notification on Promotion List less than 1 hour ago ( tags: )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

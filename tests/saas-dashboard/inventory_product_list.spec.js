@@ -118,7 +118,7 @@ test('Verified user validate product list page - validate product that have toko
     await inventoryProductPage.validateProductNoShopChannel('tiktok');
 });
 
-test('Verified user validate product list page - validate product that only have tiktok shop channel (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-list)', async ({page})=>
+test('Verified user validate product list page - validate product that only have tiktok shop channel (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-list)', async ({page})=>
 {
     const product = {name:'Auto botol minum plastik tiktok A', product_sku:'SKU-TIKTOK-A'}
 
@@ -229,7 +229,7 @@ test('Verified user validate problematic variant - user cant attach problematic 
     await inventoryProductPage.validateProblematicVariant(product);
 });
 
-test('Verified user attach product melaka market - product non variant with product variant (tags:@serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test('Verified user attach product melaka market - product non variant with product variant (tags:@serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const product_non = {name:'auto attach kapal 250923002', product_sku:'AUT-Z-90547'}
@@ -255,7 +255,7 @@ test('Verified user attach product melaka market - product non variant with prod
     await inventoryProductPage.validateProductShopChannel('melakamarket'); 
 });
 
-test('Verified user attach product melaka market - product variant with product non variant (tags:@serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test('Verified user attach product melaka market - product variant with product non variant (tags:@serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const product_non = {name:'auto attach boneka 250923003', product_sku:'AUT-Z-90547'}
@@ -281,7 +281,7 @@ test('Verified user attach product melaka market - product variant with product 
     await inventoryProductPage.validateProductShopChannel('melakamarket'); 
 });
 
-test('Verified user attach product tokopedia - product non variant with product variant (tags: @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test('Verified user attach product tokopedia - product non variant with product variant (tags: @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const product_non = {name:'auto topeng 270923002 attach', product_sku:'AUT-Z-47899'}
     const product_var = {name:'auto kapal mainan 270923001 attach', product_sku:'AUT-Z-91047'}
@@ -306,7 +306,7 @@ test('Verified user attach product tokopedia - product non variant with product 
     await inventoryProductPage.validateProductShopChannel('tokopedia'); 
 });
 
-test('Verified user attach product tokopedia - product variant with product non variant (tags: @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test('Verified user attach product tokopedia - product variant with product non variant (tags: @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const product_non = {name:'auto kapal mainan 270923001 attach', product_sku:'AUT-Z-47899'}
     const product_var = {name:'auto kapal mainan 270923001 attach', product_sku:'AUT-Z-91047'}
@@ -331,7 +331,7 @@ test('Verified user attach product tokopedia - product variant with product non 
     await inventoryProductPage.validateProductShopChannel('tokopedia'); 
 });
 
-test('Verified user attach product shopee - product non variant with product variant (tags: @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test('Verified user attach product shopee - product non variant with product variant (tags: @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const product_non = {name:'auto kapal air mainan 270923004 attach', product_sku:'AUT-Z-99376'}
     const product_var = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-14636'}
@@ -356,7 +356,7 @@ test('Verified user attach product shopee - product non variant with product var
     await inventoryProductPage.validateProductShopChannel('shopee'); 
 });
 
-test('Verified user attach product shopee - product variant with product non variant (tags: @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test('Verified user attach product shopee - product variant with product non variant (tags: @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const product_non = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-99376'}
     const product_var = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-14636'}
@@ -381,7 +381,7 @@ test('Verified user attach product shopee - product variant with product non var
     await inventoryProductPage.validateProductShopChannel('shopee'); 
 });
 
-test.skip('Verified user attach product tiktok - product non variant with product variant (tags:@tiktok-test-done @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test.skip('Verified user attach product tiktok - product non variant with product variant (tags:@tiktok-test-done @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const product_non = {name:'', product_sku:''}
     const product_var = {name:'', product_sku:''}
@@ -406,7 +406,7 @@ test.skip('Verified user attach product tiktok - product non variant with produc
     await inventoryProductPage.validateProductShopChannel('tiktok'); 
 });
 
-test.skip('Verified user attach product tiktok - product variant with product non variant (tags:@tiktok-test-done @serial-test-done @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test.skip('Verified user attach product tiktok - product variant with product non variant (tags:@tiktok-test-done @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const product_non = {name:'', product_sku:''}
     const product_var = {name:'', product_sku:''}
@@ -429,4 +429,19 @@ test.skip('Verified user attach product tiktok - product variant with product no
     // validate attached master product
     await inventoryProductPage.searchProductBySku(product_var);
     await inventoryProductPage.validateProductShopChannel('tiktok'); 
+});
+
+test('Go to product list page with unverified user ( tags: @nightly-product-paralel @smoke-test-product-paralel)', async ({page})=>
+{
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.backToBerandaFromUnverifiedPopupNotification();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });

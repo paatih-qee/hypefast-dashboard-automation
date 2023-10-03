@@ -17,8 +17,8 @@ constructor(page) {
     this.whatsapp_promosi_whatsapp_title = '(//*[@data-testid="whatsapp-header__text__title"])[1]';
     this.whatsapp_kirim_promo_desc = '[data-testid="whatsapp-header__text__desc"]';
     this.whatsapp_kuota_nomor = '[data-testid="whatsapp-header__text__quota-value"]';
-    this.whatsapp_kuota_kamu_habis_desc = '[data-testid="whatsapp-header__text__quota-empty-desc"]';
-    this.whatsapp_kuota_kamu_habis_hint = '[data-testid="whatsapp-header__text__quota-empty-hint"]';
+    this.whatsapp_kuota_kamu_habis_desc = '[data-testid="whatsapp-header__quota-empty__content"]';
+    this.whatsapp_kuota_kamu_habis_hint = '[data-testid="whatsapp-header__text__title"]';
     this.whatsapp_hubungi_admin_melaka_desc = '[data-testid="whatsapp-header__text__contact-admin-desc"]';
     // TnC pop up
     this.whatsapp_tnc_title = '[data-testid="whatsapp-tnc__text__title"]';
@@ -400,7 +400,7 @@ async validateRecipientListElements(label, amount) {
     // await expect(this.page.locator(this.whatsapp_daftar_penerima_delete_button)).toBeVisible(); for release 3
     await expect(this.page.locator(this.whatsapp_daftar_penerima_header)).toBeVisible();
     await expect(this.page.locator(this.whatsapp_daftar_penerima_total)).toBeVisible();
-    await expect(await this.page.textContent(this.whatsapp_daftar_penerima_label + ' span')).toEqual(label);
+    await expect(await this.page.textContent(this.whatsapp_daftar_penerima_label)).toEqual(label);
     await expect(await this.getTotalPenerima()).toEqual(amount);
 
     for (let a = 0; amount > a; amount--) {
