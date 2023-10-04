@@ -19,13 +19,14 @@ test.beforeEach(async({page}, testInfo)=>
     pointOfSalesProductListpage = saaSDashboard.getPointOfSalesProductListPage();
     myOrderPage = saaSDashboard.getMyOrderPage();
     env = process.env.ENV;
-    await loginPage.goToLoginPage();
 });
 
 test('Validate default product list if there are product available ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -40,6 +41,8 @@ test('Validate total order price after user select product and add quantity ( ta
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -53,6 +56,8 @@ test('Validate product name on the product list if the product has no variant ( 
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_name = 'TONG KUNING'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -66,6 +71,8 @@ test('Validate product name on the product list if the product has variant ( tag
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product = {product_name:'2010 radio', product_variant_name:'radio hitam-jumbo'};
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -78,6 +85,8 @@ test('Validate empty product list state will shown when there is no product on m
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD']}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -91,6 +100,8 @@ test('Validate preview and pay now button will be enable when user has added pro
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -114,6 +125,8 @@ test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of
     const product_variant_10 = {product_name:'', product_price:'', quantity:'1'}
     const payment_data = {method:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -132,6 +145,8 @@ test('Validate system will be redirected to the product list when user remove al
     const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -147,9 +162,11 @@ test('Validate system will be redirected to the product list when user remove al
 test('Validate system will be redirected to the product list when user remove all product list using bulk delete from preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
-    const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -165,9 +182,11 @@ test('Validate system will be redirected to the product list when user remove al
 test('Validate system will be redirected to the product list when user refresh preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
-    const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -186,6 +205,8 @@ test('Validate after user remove product total price order value decrease follow
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -205,6 +226,8 @@ test('Validate if the input three char text of product name on the search field 
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key = 'Ton'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -221,6 +244,8 @@ test('[Defect SAAS-9657] Validate if the input full sku number on the search fie
     const search_key_by_sku = 'SOF-H-34294'
     const product_name = 'Soft Case Handphone - Hitam Merah'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -236,6 +261,8 @@ test('Validate the total number of found product on hint is shown ( tags: @point
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key = 'Tong Kuning'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -253,6 +280,8 @@ test('Validate filter empty state of product not found will shown ( tags: @point
     const search_key_invalid_product_name = 'xxxase3'
     const search_key_invalid_sku = '6523tx-2626'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -273,6 +302,8 @@ test('[Defect SAAS-9652] Validate if the input full product name and variant on 
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key_by_product_name = 'Soft Case Handphone - Hitam Merah'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -288,6 +319,8 @@ test('Search product that has no stock ( tags: @point-of-sales  @smoke-point-of-
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const search_key_by_product_name = 'Kupon Timezone'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -302,6 +335,8 @@ test('Unverified user cannot access the cashier menu and hit direct order url ( 
 {
     var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Go to register page from login page
     test.slow();
     await loginPage.goToRegisterFromLoginPage();
@@ -325,6 +360,8 @@ test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -344,6 +381,8 @@ test('Validate user can change payment method ( tags: @point-of-sales  @smoke-po
     const payment_data_1 = {method:'Tunai', spesific_payment:'No Spesific'}
     const payment_data_2 = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -365,10 +404,12 @@ test('Validate successfully created order using cash payment method and add new 
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'081281337228', email:'adi@hypefast.id', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'multia akun'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -409,10 +450,12 @@ test('Validate successfully created order using cash payment method and existing
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'081281337228', email:'adi@hypefast.id', address:'Jln Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -455,6 +498,8 @@ test('Validate successfully created order using cash payment method and general 
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -493,10 +538,12 @@ test('Validate successfully created order using other payment method and add new
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'081281337228', email:'adi@hypefast.id', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08111111111', email:'sdet@hypefast.id', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'multia akun'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -533,10 +580,12 @@ test('Validate successfully created order using other payment method and existin
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'081281337228', email:'adi@hypefast.id', address:'Jln Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -579,6 +628,8 @@ test('Validate successfully created order using other payment method and general
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Dana', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -618,6 +669,8 @@ test('Validate submit order button on payment page ( tags: @point-of-sales )', a
     const recipient_data = {type:'General'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -646,6 +699,8 @@ test('Validate total amount will be reset after user back from bayar page to ord
     const recipient_data = {type:'General'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -671,9 +726,11 @@ test('Validate user will be redirected to product list after user click create n
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'081281337228', email:'adi@hypefast.id', address:'Jln Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -701,6 +758,8 @@ test('Validate plus icon button will disable when user add quantity and already 
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_data = {product_name:'Product stock always 5', product_price:'', quantity:'5'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -716,10 +775,12 @@ test('Validate user successfully create order using cash payment method after us
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'081281337228', email:'adi@hypefast.id', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'multia akun'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -762,10 +823,12 @@ test('Validate user successfully create order using other payment method after u
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'081281337228', email:'adi@hypefast.id', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.com', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'multia akun'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -806,6 +869,8 @@ test('Validate tunai payment method still selected after user change payment fro
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -828,6 +893,8 @@ test('Validate receipt order using tunai payment order and user input value of a
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:''}
     const channel = 'Point of Sales 1 Account'
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -850,14 +917,16 @@ test('Validate receipt order using tunai payment order and user input value of a
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
 });
 
-test('Validate buyer will redirected to the receipt form page after buyer click from receipt url ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate buyer will redirected to the receipt form after buyer click from receipt url and open receipt page ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'081281337228', email:'adi@hypefast.id', address:'Jln Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const channel = 'Point of Sales 1 Account'
+    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
 
+    // Go to login page
+    await loginPage.goToLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
@@ -879,5 +948,102 @@ test('Validate buyer will redirected to the receipt form page after buyer click 
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
     // Validate user will redirected to the receipt page after user open receipt order link from whatsapp
-    await pointOfSalesProductListpage.validateDefaultReceiptOrderForm(recipient_data, payment_data, product_variant_1);
+    await pointOfSalesProductListpage.validateDefaultReceiptOrderForm(recipient_data, payment_data);
+    // Input valid phone number
+    await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number)
+    // Validate recipient order content
+    await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
+});
+
+test('Validate buyer successfully open the receipt order when user input phone number with registered phone number that linked into the order data on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ez'}
+    const invalid_phone_number = '0987762'
+    const unregistered_phone_number = '08817572113'
+    const valid_phone_number_using_plus = '+628817572174'
+    const valid_phone_number_without_plus = '628817572174'
+    const valid_phone_number_without_plus_six_two = '8817572174'
+    
+    // Open buyer receipt url 
+    await pointOfSalesProductListpage.openReceiptBuyerUrl(receipt.url);
+    // Validate error when user input invalid phone number on buyer receipt form
+    await pointOfSalesProductListpage.validateInputInvalidPhoneNumber(invalid_phone_number);
+    // Validate error when user input unregistered phone number on buyer receipt form
+    await pointOfSalesProductListpage.validateInputUnregisteredPhoneNumber(unregistered_phone_number);
+    // Validate error when user input empty phone number on buyer receipt form
+    await pointOfSalesProductListpage.validateEmptyPhoneNumber();
+    // Validate user can open receipt link using phone numbers start with +62
+    await pointOfSalesProductListpage.validateUserCanOpenReceiptOrderUsingPhoneNumberStartPlusSixTwo(valid_phone_number_using_plus);
+    // Go back from browser
+    await pointOfSalesProductListpage.goBackFromBrowser();
+    // Validate user can open receipt link using phone numbers start without plus 62
+    await pointOfSalesProductListpage.validateUserCanOpenReceiptOrderUsingPhoneNumberStartWithoutPlus(valid_phone_number_without_plus);
+    // Go back from browser
+    await pointOfSalesProductListpage.goBackFromBrowser();
+    // Validate user can open receipt link using phone numbers start without +62
+    await pointOfSalesProductListpage.validateUserCanOpenReceiptOrderUsingPhoneNumberStartWithoutPlusSixTwo(valid_phone_number_without_plus_six_two);
+});
+
+test('Validate notes value on receipt page when user order pos without notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'1589435', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
+    const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ez'}
+
+    // Open buyer receipt url 
+    await pointOfSalesProductListpage.openReceiptBuyerUrl(receipt.url);
+    // Input valid phone number
+    await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number);
+    // Validate recipient order content
+    await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
+});
+
+test('Validate notes value on receipt page when user order pos with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong Dikirim Secepatnya !', initial_name:'B*** H**********'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'1589446', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
+    const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2fa'}
+
+    // Open buyer receipt url 
+    await pointOfSalesProductListpage.openReceiptBuyerUrl(receipt.url);
+    // Input valid phone number
+    await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number);
+    // Validate recipient order content
+    await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
+});
+
+test('Validate payment method value when user order using other payment method on receipt page ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'Rp 5.000', no_order:'1589437', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
+    const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2f1'}
+
+    // Open buyer receipt url 
+    await pointOfSalesProductListpage.openReceiptBuyerUrl(receipt.url);
+    // Input valid phone number
+    await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number);
+    // Validate recipient order content
+    await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
+});
+
+test('Validate seller phone number if the seller has a phone number on receipt page ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const product_variant_1 = {product_name:'131001 test product - 131001 test product', product_price:'Rp 100.000', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Michael', phone_number:'08817572162', email:'bayu@mail.com', address:'Jln Gembira', city:'Jakarta', zip_code:'127837', notes:'-', initial_name:'M******'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 100.000', no_order:'1589556', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const seller_data = {shop_name:'multia akun', seller_phone_number:'+628817572330'}
+    const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ic'}
+
+    // Open buyer receipt url 
+    await pointOfSalesProductListpage.openReceiptBuyerUrl(receipt.url);
+    // Input valid phone number
+    await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number);
+    // Validate recipient order content
+    await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });

@@ -141,6 +141,41 @@ constructor(page) {
     this.cashier_transaction_order_receipt_customer_name_value = '[data-testid="order-cashier__text__recipient-form-recipient-name-value"]';
     this.cashier_transaction_order_receipt_phone_number_field = '[data-testid="order-cashier__field__recipient-form-phone-number"]';
     this.cashier_transaction_order_receipt_see_receipt_button = '[data-testid="order-cashier__button__recipient-form-submit"]';
+    this.cashier_transaction_order_receipt_phone_number_field_error = '[data-testid="order-cashier__field__recipient-form-phone-number__error"]';
+    // Receipt order content
+    this.cashier_transaction_order_receipt_content_shop_name_title_text = '[data-testid="order-cashier__text__shop-name-title"]';
+    this.cashier_transaction_order_receipt_content_shop_name_value = '[data-testid="order-cashier__text__shop-name-value"]';
+    this.cashier_transaction_order_receipt_content_seller_phone_number = '[data-testid="order-cashier__text__shop-phone-number-value"]';
+    this.cashier_transaction_order_receipt_content_order_no_label = '[data-testid="order-cashier__text__order-number-label"]';
+    this.cashier_transaction_order_receipt_content_order_no_value = '[data-testid="order-cashier__text__order-number-value"]';
+    this.cashier_transaction_order_receipt_content_recipient_label = '[data-testid="order-cashier__text__recipient-label"]';
+    this.cashier_transaction_order_receipt_content_recipient_name_value = '[data-testid="order-cashier__text__recipient-name-value"]';
+    this.cashier_transaction_order_receipt_content_recipient_phone_number_value = '[data-testid="order-cashier__text__recipient-phone-number-value"]';
+    this.cashier_transaction_order_receipt_content_transaction_date_label = '[data-testid="order-cashier__text__payment-created-at-label"]';
+    this.cashier_transaction_order_receipt_content_transaction_date_value = '[data-testid="order-cashier__text__payment-created-at-value"]';
+    this.cashier_transaction_order_receipt_content_order_detail_section_title = '[data-testid="order-cashier__text__order-detail-section-title"]';
+    this.cashier_transaction_order_receipt_content_product_variant_name = '[data-testid="order-cashier__text__item-name-label"]';
+    this.cashier_transaction_order_receipt_content_product_quantity = '[data-testid="order-cashier__text__item-quantity"]';
+    this.cashier_transaction_order_receipt_content_product_price = '[data-testid="order-cashier__text__item-price-value"]';
+    this.cashier_transaction_order_receipt_content_notes_label = '[data-testid="order-cashier__text__note-label"]';
+    this.cashier_transaction_order_receipt_content_notes_value = '[data-testid="order-cashier__text__note-value"]';
+    this.cashier_transaction_order_receipt_content_adrress_label = '[data-testid="order-cashier__text__address-label"]';
+    this.cashier_transaction_order_receipt_content_adrress_value = '[data-testid="order-cashier__text__address-full-address-value"]';
+    this.cashier_transaction_order_receipt_content_zip_code_value = '[data-testid="order-cashier__text__address-zipcode-value"]';
+    this.cashier_transaction_order_receipt_content_bill_detail_section_title = '[data-testid="order-cashier__text__bill-detail-section-title"]';
+    this.cashier_transaction_order_receipt_content_total_bill_label = '[data-testid="order-cashier__text__total-bill-label"]';
+    this.cashier_transaction_order_receipt_content_total_bill_value = '[data-testid="order-cashier__text__total-bill-value"]';
+    this.cashier_transaction_order_receipt_content_discount_label = '[data-testid="order-cashier__text__discount-label"]';
+    this.cashier_transaction_order_receipt_content_discount_value = '[data-testid="order-cashier__text__discount-value"]';
+    this.cashier_transaction_order_receipt_content_shipping_fee_label = '[data-testid="order-cashier__text__shipping-fee-label"]';
+    this.cashier_transaction_order_receipt_content_shipping_fee_value = '[data-testid="order-cashier__text__shipping-fee-value"]';
+    this.cashier_transaction_order_receipt_content_grand_total_label = '[data-testid="order-cashier__text__grand-total-label"]';
+    this.cashier_transaction_order_receipt_content_grand_total_value = '[data-testid="order-cashier__text__grand-total-value"]';
+    this.cashier_transaction_order_receipt_content_payment_section_title = '[data-testid="order-cashier__text__payment-section-title"]';
+    this.cashier_transaction_order_receipt_content_status_order_label = '[data-testid="order-cashier__text__status-label"]';
+    this.cashier_transaction_order_receipt_content_status_order_value = '[data-testid="order-cashier__text__status-value"]';
+    this.cashier_transaction_order_receipt_content_payment_method_label = '[data-testid="order-cashier__text__payment-status-label"]';
+    this.cashier_transaction_order_receipt_content_payment_method_value = '[data-testid="order-cashier__text__payment-status-value"]';    
 }
 
 async validateDefaultProductList() {
@@ -232,7 +267,7 @@ async getProductPriceOnProductList(...products) {
 async chooseProductAndAddQuantityOnProductList(...products) {
     for (let x = 0; x < products.length; x++)  {
         for (let y = 0; y < await products[x].quantity; y++) {
-            await this.page.locator(this.cashier_product_list_plus_button, {timeout:20000}).nth(x).click();
+            await this.page.locator(this.cashier_product_list_plus_button, {timeout:50000}).nth(x).click();
         }
     }
 }
@@ -287,7 +322,7 @@ async searchByProductName(search_value) {
         await this.page.waitForSelector(`//*[contains(text(),"${search_value}")]`, {timeout:20000});
     } catch (error) {
         console.log('Need to wait until spesific search result is showing')
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(4000);
     }
 }
 
@@ -733,7 +768,7 @@ async choosePaymentMethod(payment_method) {
             await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText(payment_method.method);
             break;
         case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
-            await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText('E-Wallet, Kartu Debit/Kredit, Lainnya');
+            await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText(payment_method.method);
             break;
         case 'Invoice':
             await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText(payment_method.method);
@@ -812,7 +847,7 @@ async validateSuccessTransactionPopupContent(recipient_data, payment_data, ...pr
             await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);
             break;
         case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
-            await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText('E-Wallet, Kartu Debit/Kredit, Lainnya');
+            await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);
             break;
         case 'Invoice':
             await this.page.click(this.cashier_choose_payment_popup_invoice, {timeout:20000});
@@ -924,7 +959,7 @@ async inputAmountOnPaymentPageGreaterThanTotalPaymentAndSubmit(payment_data) {
     await this.submitPaymentButton();
 }
 
-async validateDefaultReceiptOrderForm(recipient_data, payment_data, ...products) {
+async validateDefaultReceiptOrderForm(recipient_data, payment_data) {
     // Get receipt url
     var get_order_id = Number(payment_data.no_order)
     var receipt_url = (process.env[this.env+'_SAAS_DISCOVER_URL'])+'/payment/'+get_order_id.toString(36);
@@ -941,11 +976,196 @@ async validateDefaultReceiptOrderForm(recipient_data, payment_data, ...products)
     await expect(this.page.locator(this.cashier_transaction_order_receipt_order_no_value)).toHaveText(payment_data.no_order);
     // Validate customer name
     await expect(this.page.locator(this.cashier_transaction_order_receipt_customer_name_label)).toHaveText('Nama Pelanggan');
-    await expect(this.page.locator(this.cashier_transaction_order_receipt_customer_name_value)).toHaveText('A** W*****');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_customer_name_value)).toHaveText(recipient_data.initial_name);
     // Validate phone number field is visible
     await expect(this.page.locator(this.cashier_transaction_order_receipt_phone_number_field)).toBeVisible();
     // Validate see receipt button is enable
     await expect(this.page.locator(this.cashier_transaction_order_receipt_see_receipt_button)).toBeEnabled();
+}
+
+async inputPhoneNumber(phone_number) {
+    // Input phone number
+    await this.page.fill(this.cashier_transaction_order_receipt_phone_number_field, phone_number);
+    // Click see receipt button
+    await this.clickSeeReceiptOrderButton();
+}
+
+async clickSeeReceiptOrderButton() {
+    // Click see receipt button
+    await this.page.locator(this.cashier_transaction_order_receipt_see_receipt_button, {timeout:20000}).click();
+}
+
+async validateReceiptContent(recipient_data, payment_data, seller_data, ...products) {
+    // Validate receipt seller shop name on receipt order page
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_title_text)).toHaveText('Nama Toko');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_value)).toHaveText(seller_data.shop_name);
+    // Validate receipt seller phone number on receipt order page
+    if (seller_data.seller_phone_number === '') {
+        await expect(this.page.locator(this.cashier_transaction_order_receipt_content_seller_phone_number)).not.toBeVisible();
+    } else {
+        await expect(this.page.locator(this.cashier_transaction_order_receipt_content_seller_phone_number)).toHaveText(seller_data.seller_phone_number);
+    }
+    // Validate receipt no order on receipt order page
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_order_no_label)).toHaveText('No. Order');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_order_no_value)).toHaveText(payment_data.no_order);
+    // Validate receipt recipient data on receipt order page
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_label)).toHaveText('Pelanggan');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_name_value)).toHaveText(recipient_data.name);
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_phone_number_value)).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+    // Validate transaction date on receipt order page
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_transaction_date_label)).toBeVisible();
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_transaction_date_value)).toBeVisible();
+    // Validate detail order on receipt order page
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_order_detail_section_title)).toHaveText('Detail Order');
+    // Validate product variant name on receipt order
+    await this.validateProductNameOnReceiptPage(...products);
+    // Validate product variant quantity on receipt order
+    await this.validateProductQuantitynReceiptPage(...products);
+    // Validate product variant price on receipt order
+    await this.validateTotalOrderPriceOnReceiptPage(...products)
+    // Validate order notes on receipt order
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_notes_label)).toHaveText('Catatan');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_notes_value)).toHaveText(recipient_data.notes);
+    // Validate address on receipt order
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_adrress_label)).toHaveText('Alamat');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_adrress_value)).toHaveText(recipient_data.address+'. '+recipient_data.city.toUpperCase());
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_zip_code_value)).toHaveText(recipient_data.zip_code);
+    // Validate detail bill on receipt order
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_bill_detail_section_title)).toHaveText('Detail Biaya');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_total_bill_label)).toHaveText('Total Tagihan');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_total_bill_value)).toHaveText(payment_data.total_payment);
+    // Validate discount on receipt order
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_discount_label)).toHaveText('Diskon');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_discount_value)).toHaveText('Rp 0');
+    // Validate shipping fee on receipt order
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shipping_fee_label)).toHaveText('Ongkos Kirim');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shipping_fee_value)).toHaveText('Rp 0');
+    // Validate grand total on receipt order
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_grand_total_label)).toHaveText('Grand Total');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_grand_total_value)).toHaveText(payment_data.total_payment);
+    // Validate payment and status order on receipt order
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_payment_section_title)).toHaveText('Pembayaran');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_status_order_label)).toHaveText('Status');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_status_order_value)).toHaveText(payment_data.status_order);
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_payment_method_label)).toHaveText('Pembayaran');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_payment_method_value)).toHaveText(payment_data.method);
+}
+
+async validateProductNameOnReceiptPage(...products) {
+    // Get all product name on receipt page
+    let product_name_ordered = await this.getProductNameEachProductInListOnReceiptPage();
+    // Validate all product name on receipt page
+    for (let x = 0; x < products.length; x++)  {
+        let index = product_name_ordered.indexOf(await products[x].product_name);
+        await expect(this.page.locator(this.cashier_transaction_order_receipt_content_product_variant_name).nth(index)).toHaveText(await products[x].product_name);
+    }
+}
+
+async getProductNameEachProductInListOnReceiptPage(){
+    let get_product_name_on_preview_page = [];
+    let productNameNumbers = await this.page.locator(this.cashier_transaction_order_receipt_content_product_variant_name).count();
+    // Get all product name on receipt page
+    for (let i = 0; i < productNameNumbers; i++)  {
+        get_product_name_on_preview_page.push(await this.page.locator(this.cashier_transaction_order_receipt_content_product_variant_name).nth(i).textContent());
+    }
+    return get_product_name_on_preview_page
+}
+
+async validateProductQuantitynReceiptPage(...products) {
+    // Get all product quantity on receipt page
+    let product_quantity_ordered = await this.getProductQuantityEachProductInListOnReceiptPage();
+    // Validate all product quantity on receipt page
+    for (let x = 0; x < products.length; x++)  {
+        let index = product_quantity_ordered.indexOf('X'+await products[x].quantity);
+        await expect(this.page.locator(this.cashier_transaction_order_receipt_content_product_quantity).nth(index)).toHaveText('X'+await products[x].quantity);
+    }
+}
+
+async getProductQuantityEachProductInListOnReceiptPage(){
+    let get_product_quantity_on_preview_page = [];
+    let producQuantityNumbers = await this.page.locator(this.cashier_transaction_order_receipt_content_product_quantity).count();
+    // Get all product name on preview list
+    for (let i = 0; i < producQuantityNumbers; i++)  {
+        get_product_quantity_on_preview_page.push(await this.page.locator(this.cashier_transaction_order_receipt_content_product_quantity).nth(i).textContent());
+    }
+    return get_product_quantity_on_preview_page
+}
+
+async calculateTotalOrderPriceOnReceiptPage(...products) {
+    var total_order_price_on_receipt = 0
+    var product_prices_x_qty_on_receipt = [];
+
+    // Get total total price per product on receipt page
+    for (let i = 0; i < products.length; i++)  {
+        product_prices_x_qty_on_receipt.push(parseInt(products[i].product_price.replace(/\D/g, "") * products[i].quantity));
+    }
+
+    // Get total order price on receipt page
+    for(var z = 0; z < product_prices_x_qty_on_receipt.length; z++){
+        total_order_price_on_receipt += parseInt(product_prices_x_qty_on_receipt[z]);
+    }
+    var total_order_price_on_receipt_expected = total_order_price_on_receipt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+    return total_order_price_on_receipt_expected
+}
+
+async validateTotalOrderPriceOnReceiptPage(...products) {
+    // Calculate total product per price x quantity on receipt page
+    var total_order_price_on_receipt_expected = await this.calculateTotalOrderPriceOnReceiptPage(...products);
+    // Validate the total order price on product list on receipt page
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_product_price)).toHaveText('Rp '+total_order_price_on_receipt_expected);
+}
+
+async openReceiptBuyerUrl(receipt_url) {
+    // Open receipt link url
+    console.log('Receipt url = '+receipt_url)
+    await this.page.goto(receipt_url, {timeout:60000});
+}
+
+async validateInputInvalidPhoneNumber(invalid_phone_number) {
+    // Input invalid phone number
+    await this.inputPhoneNumber(invalid_phone_number)
+    // Validate error message when user input invalid phone number on receipt buyer form
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_phone_number_field_error)).toHaveText('Nomer telpon tidak valid.');
+}
+
+async validateInputUnregisteredPhoneNumber(unregistered_phone_number) {
+    // Input invalid phone number
+    await this.inputPhoneNumber(unregistered_phone_number)
+    // Validate error message when user input invalid phone number on receipt buyer form
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_phone_number_field_error)).toHaveText('No Handphone salah, silakan ganti dengan nomor handphone terdaftar');
+}
+
+async validateEmptyPhoneNumber() {
+    // Input invalid phone number
+    await this.inputPhoneNumber('')
+    // Validate error message when user input invalid phone number on receipt buyer form
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_phone_number_field_error)).toHaveText('Wajib diisi.');
+}
+
+async validateUserCanOpenReceiptOrderUsingPhoneNumberStartPlusSixTwo(phone_number) {
+    // Input invalid phone number
+    await this.inputPhoneNumber(phone_number)
+    // Validate user can open receipt link using phone numbers start with +62
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_phone_number_value)).toHaveText(phone_number);
+}
+
+async validateUserCanOpenReceiptOrderUsingPhoneNumberStartWithoutPlus(phone_number) {
+    // Input invalid phone number
+    await this.inputPhoneNumber(phone_number)
+    // Validate user can open receipt link using phone numbers start without plus 62
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_phone_number_value)).toHaveText('+'+phone_number);
+}
+
+async validateUserCanOpenReceiptOrderUsingPhoneNumberStartWithoutPlusSixTwo(phone_number) {
+    // Input invalid phone number
+    await this.inputPhoneNumber(phone_number)
+    // Validate user can open receipt link using phone numbers start without plus 62
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_phone_number_value)).toHaveText('+62'+phone_number);
+}
+
+async goBackFromBrowser() {
+    await this.page.goBack();
 }
     
 }

@@ -3114,7 +3114,11 @@ async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, paymen
             // Validate recipient phone number
             await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).toHaveText(recipient_data.phone_number.replace("0", "+62"));
             // Validate recipient address
-            await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).toHaveText(recipient_data.address);
+            if (recipient_data.address === '') {
+                await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).not.toBeVisible();
+            } else {
+                await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).toHaveText(recipient_data.address);
+            }
             // Validate recipient city
             await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).toHaveText(recipient_data.city.toUpperCase());
             // Validate recipient zip code
