@@ -276,7 +276,6 @@ async filterByMarketplace(marketplace){
         default:
             throw Error('Your keyword is invalid, please input : semua, shopee, tokopedia or tiktok')
     }
-
     // click apply button
     await this.page.click(this.terapkan_button);
 }

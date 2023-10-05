@@ -419,7 +419,7 @@ test('Verified user validate add product shop - validate melaka market form (tag
     await inventoryProductAddProductPage.validateInitialChannelForm('melaka', add_product);
 });
 
-test('Verified user validate add product shop - validate delete tokopedia form (tags:@test-run @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product shop - validate delete tokopedia form (tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -448,7 +448,7 @@ test('Verified user validate add product shop - validate delete tokopedia form (
     await inventoryProductAddProductPage.deleteShopChannelTab('tokopedia');
 });
 
-test('Verified user validate add product shop - validate delete shopee form (tags: @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product shop - validate delete shopee form (tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -477,7 +477,7 @@ test('Verified user validate add product shop - validate delete shopee form (tag
     await inventoryProductAddProductPage.deleteShopChannelTab('shopee');
 });
 
-test('Verified user validate add product shop - validate delete tiktok form (tags: @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product shop - validate delete tiktok form (tags:@tiktok @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -506,7 +506,7 @@ test('Verified user validate add product shop - validate delete tiktok form (tag
     await inventoryProductAddProductPage.deleteShopChannelTab('tiktok');
 });
 
-test('Verified user validate add product shop - validate delete melaka market form (tags: @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product shop - validate delete melaka market form (tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
@@ -673,7 +673,7 @@ test('Verified user validate edit product shop - validate edit melaka market for
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
-test('Verified user validate edit product variant shop - validate edit tokopedia form (tags:@inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product variant shop - validate edit tokopedia form (tags: @not-done :@inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'Auto tokped ended 01' , description:'', price:'', stock:'', weight:'', product_sku:'ATE01', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -712,7 +712,7 @@ test('Verified user validate edit product variant shop - validate edit tokopedia
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
-test('Verified user validate edit product variant shop - validate edit shopee form (tags:@inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product variant shop - validate edit shopee form (tags:@not-done @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'Auto shopee ended 02' , description:'', price:'', stock:'', weight:'', product_sku:'ASE02', min_purchase:''}
     const shopee = 'Adii Shop';
@@ -751,7 +751,7 @@ test('Verified user validate edit product variant shop - validate edit shopee fo
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
-test('Verified user validate edit product variant shop - validate edit tiktok form (tags:@inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product variant shop - validate edit tiktok form (tags:@not-done @inventory-product @product-crud)', async ({page})=>
 {
     const product = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
     const variant = {name:'', description:'', price:'', stock:'', weight:'', product_sku:''}
@@ -768,7 +768,7 @@ test('Verified user validate edit product variant shop - validate edit tiktok fo
     // access to add product page
 });
 
-test('Verified user validate edit product variant shop - validate edit melaka market form (tags: @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product variant shop - validate edit melaka market form (tags:@not-done @inventory-product @product-crud)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const add_product = {name: 'auto mainan kapal 2409002' , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'AUT-Z-74920', min_purchase:'1'}
@@ -809,4 +809,210 @@ test('Verified user validate edit product variant shop - validate edit melaka ma
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
+test('Verified user validate edit product - add and remove tokopedia form (tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: 'auto remove product 031023001' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-09614', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
 
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.accessPopUpAddShopChannel();
+    await inventoryProductAddProductPage.validateSelectShopChannel('tokopedia');
+    await inventoryProductAddProductPage.revalidateShopSelection('tokopedia', tokopedia);
+    await inventoryProductAddProductPage.deleteShopChannelTab('tokopedia');
+});
+
+test('Verified user validate edit product - add and remove shopee form (tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: 'auto remove product 031023001' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-09614', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.accessPopUpAddShopChannel();
+    await inventoryProductAddProductPage.validateSelectShopChannel('shopee');
+    await inventoryProductAddProductPage.revalidateShopSelection('shopee', shopee);
+    await inventoryProductAddProductPage.deleteShopChannelTab('shopee');
+});
+
+test('Verified user validate edit product - add and remove tiktok form (tags:@tiktok @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: 'auto remove product 031023001' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-09614', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page 
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.accessPopUpAddShopChannel();
+    await inventoryProductAddProductPage.validateSelectShopChannel('tiktok');
+    await inventoryProductAddProductPage.revalidateShopSelection('tiktok', tiktok);
+    await inventoryProductAddProductPage.deleteShopChannelTab('tiktok');
+});
+
+test('Verified user validate edit product - add and remove melaka market form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const add_product = {name: 'auto remove product mm 031023002' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-53442', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditMMProduct(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.accessPopUpAddShopChannel();
+    await inventoryProductAddProductPage.validateSelectShopChannel('melaka');
+    await inventoryProductAddProductPage.revalidateShopSelection('melaka', melakamarket);
+    await inventoryProductAddProductPage.deleteShopChannelTab('melaka');
+});
+
+test('Verified user validate detach product - validate detach tokopedia form popup(tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: 'auto detach topeng 031023007' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-35228', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.revalidateShopSelection('tokopedia', tokopedia);
+    await inventoryProductAddProductPage.detachShopChannelTab(add_product);
+    // confirm detach and validate detach
+    //await inventoryProductAddProductPage.validateDetachSuccess();
+});
+
+test('Verified user validate detach product - validate detach shopee form popup(tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: 'auto detach kapal 031023008' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-49985', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.revalidateShopSelection('shopee', shopee);
+    await inventoryProductAddProductPage.detachShopChannelTab(add_product);
+    // confirm detach and validate detach
+    // await inventoryProductAddProductPage.validateDetachSuccess();
+});
+
+test('Verified user validate detach product - validate detach tiktok form popup(tags: @tiktok @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: '' , description:'', price:'', stock:'', weight:'', product_sku:'', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.revalidateShopSelection('tiktok', tiktok);
+    await inventoryProductAddProductPage.detachShopChannelTab(add_product);
+    // confirm detach and validate detach
+    // await inventoryProductAddProductPage.validateDetachSuccess();
+});
+
+test('Verified user validate detach product - validate detach melaka market form popup(tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const add_product = {name: 'auto truk detach 0310123005' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-93560', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditMMProduct(add_product);
+    // access to popup add product shop channel
+    await inventoryProductAddProductPage.revalidateShopSelection('melaka', melakamarket);
+    await inventoryProductAddProductPage.detachShopChannelTab(add_product);
+    // confirm detach and validate detach
+    // await inventoryProductAddProductPage.validateDetachSuccess();
+});

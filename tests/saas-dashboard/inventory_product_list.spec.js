@@ -445,3 +445,112 @@ test('Go to product list page with unverified user ( tags: @nightly-product-para
     await homePage.seeUnverifiedPopupNotification();
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
+
+test('User validate filter by tokopedia and validate reset filter (tags:@nightly-product-paralel @smoke-test-product-paralel @filter-product @inventory-product @product-list)', async ({page})=>
+{
+    const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessFilter();
+    // validate add melaka product form
+    await inventoryProductPage.selectChannelFilter('tokopedia', tokopedia);
+    await inventoryProductPage.submitFilter();
+    // validate filter result
+    await inventoryProductPage.validateFilterChannel('tokopedia');
+    // search product should not found
+    await inventoryProductPage.validateSearchNotFound(product)
+    await inventoryProductPage.validateResetFilter();
+    await inventoryProductPage.searchProductByName(product);
+    // validate add melaka product form
+    await inventoryProductPage.validateProductWithoutVariant(product);
+    await inventoryProductPage.validateProductShopChannel('offline');
+    await inventoryProductPage.validateProductNoShopChannel('shopee');
+    await inventoryProductPage.validateProductNoShopChannel('tokopedia');
+    await inventoryProductPage.validateProductNoShopChannel('tiktok');
+});
+
+test('User validate filter by shopee (tags:@nightly-product-paralel @smoke-test-product-paralel @filter-product @inventory-product @product-list)', async ({page})=>
+{
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessFilter();
+    // validate add melaka product form
+    await inventoryProductPage.selectChannelFilter('shopee', shopee);
+    await inventoryProductPage.submitFilter();
+    // validate filter result
+    await inventoryProductPage.validateFilterChannel('shopee');
+});
+
+test('User validate filter by tiktok (tags:@nightly-product-paralel @smoke-test-product-paralel @filter-product @inventory-product @product-list)', async ({page})=>
+{
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessFilter();
+    // validate add melaka product form
+    await inventoryProductPage.selectChannelFilter('tiktok', tiktok);
+    await inventoryProductPage.submitFilter();
+    // validate filter result
+    await inventoryProductPage.validateFilterChannel('tiktok');
+});
+
+test('User validate filter by melaka market (tags:@nightly-product-paralel @smoke-test-product-paralel @filter-product @inventory-product @product-list)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user 
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessFilter();
+    // validate add melaka product form
+    await inventoryProductPage.selectChannelFilter('melakamarket', melakamarket);
+    await inventoryProductPage.submitFilter();
+    // validate filter result
+    await inventoryProductPage.validateFilterChannel('melakamarket');
+});
+

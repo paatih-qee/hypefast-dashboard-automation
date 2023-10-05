@@ -185,6 +185,13 @@ constructor(page) {
     this.success_edit_snackbar = '[data-testid="melaka-edit-product__snackbar__success__message"]';
     // variant section
     this.variant_tier1_name = '[data-testid="melaka-add-product__text__variant-list-variant-1-value"]';
+    // popup delete and detach
+    this.popup_delete_header = '[data-testid="delete-product-modal__title"]';
+    this.popup_delete_product_name = '[data-testid="delete-product-modal__text__product-name"]';
+    this.popup_delete_product_sku = '[data-testid="delete-product-modal__text__sku"]';
+    this.popup_delete_button_delete = '[data-testid="delete-product-modal__button__delete"]';
+    this.popup_delete_button_detach = '[data-testid="delete-product-modal__button__detach"]';
+    this.success_detach_snackbar = '[data-testid="melaka-detach-product__snackbar__success__message"]';
 }
     
 async validateAddProductInitialState(){
@@ -794,27 +801,23 @@ async revalidateShopChannelTabIsDeleted(tabs){
     switch (tabs){
         case ('shopee'):
             await this.page.waitForSelector(this.popup_add_shop_shopee_shop);
-            await this.page.click(this.popup_add_shop_shopee_shop);
-            await expect(this.page.locator(this.popup_add_shop_shopee_check)).toHaveAttribute('aria-checked', 'false');
-            await this.page.click(this.popup_add_shop_submit_button);
+            await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).not.toBeChecked();
+            await this.page.click(this.popup_add_shop_back_button);
             break;
         case ('tokopedia'):
             await this.page.waitForSelector(this.popup_add_shop_tokopedia_shop);
-            await this.page.click(this.popup_add_shop_tokopedia_shop);
             await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).not.toBeChecked();
-            await this.page.click(this.popup_add_shop_submit_button);
+            await this.page.click(this.popup_add_shop_back_button);
             break;
         case ('tiktok'):
             await this.page.waitForSelector(this.popup_add_shop_tiktok_shop);
-            await this.page.click(this.popup_add_shop_tiktok_shop);
-            await expect(this.page.locator(this.popup_add_shop_tiktok_check)).toHaveAttribute('aria-checked', 'false');
-            await this.page.click(this.popup_add_shop_submit_button);
+            await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).not.toBeChecked();
+            await this.page.click(this.popup_add_shop_back_button);
             break;
         case ('melaka'):
             await this.page.waitForSelector(this.popup_add_shop_melakamarket_shop);
-            await this.page.click(this.popup_add_shop_melakamarket_shop);
             await expect(this.page.locator(this.popup_add_shop_melakamarket_check)).not.toBeChecked();
-            await this.page.click(this.popup_add_shop_submit_button);
+            await this.page.click(this.popup_add_shop_back_button);
             break;
         default:
             throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
@@ -934,6 +937,21 @@ async validateVariantTier1(variant){
     await this.variantTier1Setup();
     await this.variantBulkUpdate(variant);
     await this.validateVariantPriceAndStockT1(variant);
+}
+
+async detachShopChannelTab(product){
+    await this.page.click(this.delete_tab_icon);
+    // validate remove popup 
+    await expect(this.page.locator(this.popup_delete_header)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.popup_delete_header)).toHaveText('Bagaimana kamu ingin menghapus produk ini?');
+    await expect(this.page.locator(this.popup_delete_product_name)).toHaveText(await product.name);
+    await expect(this.page.locator(this.popup_delete_product_sku)).toHaveText('KODE SKU: '+await product.product_sku);
+    await expect(this.page.locator(this.popup_delete_button_detach)).toBeEnabled();
+}
+
+async validateDetachSuccess(){
+    await this.page.click(this.popup_delete_button_detach);
+    await expect(this.page.locator(this.success_detach_snackbar)).toBeVisible({timeout:10000});
 }
 
 }

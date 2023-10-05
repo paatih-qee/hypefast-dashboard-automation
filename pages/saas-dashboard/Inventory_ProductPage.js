@@ -71,6 +71,22 @@ constructor(page) {
     this.popup_attach_product_to_name = '[data-testid="master-product-list__text__product-name"]';
     this.popup_attach_product_to_sku = '[data-testid="master-product-list__text_product-sku"]';
     this.snackbar_success_attach = '[data-testid="attach-product-modal__snackbar__success-attach"]';
+    // filter and popup
+    this.filter_button = '[data-testid="product-list__button__filter-button"]';
+    this.popup_filter_title = '[data-testid="product-list__text__popup-filter-title"]';
+    this.popup_filter_channel_dropdown = '[data-testid="product-list__field__popup-filter-online-shop"]';
+    this.popup_filter_reset = '[data-testid="product-list__button__popup-filter-reset"]';
+    this.popup_filter_cancel = '[data-testid="product-list__button__popup-filter-cancel"]';
+    this.popup_filter_submit = '[data-testid="product-list__button__popup-filter-apply"]';
+    this.popup_shop_channel_selection_shopee = '[data-testid="product-list__text__popup-filter-online-shop-shopee-adii-shop"]';
+    this.popup_shop_channel_selection_tokopedia = '[data-testid="product-list__text__popup-filter-online-shop-tokopedia-sellerapi-saas-staging"]';
+    this.popup_tokopedia_channel = '[data-testid="product-list__text__popup-filter-online-shop-tokopedia"]';
+    this.popup_shopee_channel = '[data-testid="product-list__text__popup-filter-online-shop-shopee"]';
+    this.popup_tiktok_channel = '[data-testid="product-list__text__popup-filter-online-shop-tiktok"]';
+    this.popup_melaka_market_channel = '[data-testid="product-list__text__popup-filter-online-shop-melaka_market"]';
+    // not found
+    this.search_not_found = '[data-testid="product-list__title__empty-state"]';
+
 }
     
 async validateProductListInitialState(){
@@ -84,9 +100,9 @@ async accessAddNewProduct(){
 }
 
 async searchProductByName(product){
-    await this.page.waitForTimeout(1000);
     await this.page.fill(this.product_list_keyword_search, product.name || product, {timeout:5000})
     await this.validateProductSearch(product);
+    await this.page.waitForTimeout(2000);
 }
 
 async searchProductBySku(product){
@@ -108,11 +124,11 @@ async accessEditProduct(){
 }
 
 async accessEditMMProduct(){
-    await this.page.waitForTimeout(1000);
     await this.page.click(this.product_list_action_button);
     await expect(this.page.locator(this.product_list_edit_button)).toBeVisible();
     await expect(this.page.locator(this.product_list_attach_button)).toBeVisible();
     await this.page.click(this.product_list_edit_button);
+    await this.page.waitForTimeout(2000);
 }
 
 async validateProductWithoutVariant(product){
@@ -201,6 +217,74 @@ async validateProductToAttach(product){
     await expect(this.page.locator(this.popup_attach_product_to_sku)).toHaveText("Kode SKU: "+await product.product_sku);
 }
 
+async accessFilter(){
+    await expect(this.page.locator(this.filter_button)).toBeVisible({timeout:10000});
+    await this.page.click(this.filter_button);
+    await expect(this.page.locator(this.popup_filter_title)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.popup_filter_title)).toHaveText("Filter");
+}
+
+async selectChannelFilter(marketplace,shop){
+    await this.page.click(this.popup_filter_channel_dropdown);
+    await this.page.waitForTimeout(1000);
+    switch (marketplace){
+        case ('shopee'):
+            await expect(this.page.locator(this.popup_shopee_channel)).toBeVisible({timeout:10000});
+            break;
+        case ('tokopedia'):
+            await expect(this.page.locator(this.popup_tokopedia_channel)).toBeVisible({timeout:10000});
+            break;
+        case ('tiktok'):
+            await expect(this.page.locator(this.popup_tiktok_channel)).toBeVisible({timeout:10000});
+            break;
+        case ('melakamarket'):
+            await expect(this.page.locator(this.popup_melaka_market_channel)).toBeVisible({timeout:10000});
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melakamarket');
+    
+    }
+    await expect(this.page.getByText(await shop)).toBeVisible();
+    await this.page.getByText(await shop).click();
+    await this.page.click(this.popup_filter_channel_dropdown);
+    await this.page.waitForTimeout(1000);
+}
+
+async submitFilter(){
+    await this.page.click(this.popup_filter_submit, {timeout:10000});
+    await expect(this.page.locator(this.popup_filter_title)).not.toBeVisible({timeout:10000});
+}
+
+async validateFilterChannel(marketplace){
+    switch (marketplace){
+        case ('shopee'):
+            await expect(this.page.locator(this.product_list_shopee).nth(0)).toBeVisible();
+            break;
+        case ('tokopedia'):
+            await expect(this.page.locator(this.product_list_tokopedia).nth(0)).toBeVisible();
+            break;
+        case ('tiktok'):
+            await expect(this.page.locator(this.product_list_tiktok).nth(0)).toBeVisible();
+            break;
+        case ('melakamarket'):
+            await expect(this.page.locator(this.product_list_melaka_market).nth(0)).toBeVisible();
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async validateResetFilter(){
+    await this.accessFilter();
+    await this.page.click(this.popup_filter_reset);
+    await expect(this.page.locator(this.popup_filter_title)).not.toBeVisible({timeout:10000});
+}
+
+async validateSearchNotFound(product){
+    await this.page.fill(this.product_list_keyword_search, product.name || product, {timeout:5000})
+    await expect(this.page.locator(this.search_not_found)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.search_not_found)).toHaveText('Maaf, tidak ada hasil yang ditampilkan');
+}
 
 }
     
