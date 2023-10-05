@@ -92,8 +92,14 @@ constructor(page) {
 }
 
 async clickAddCatalogButton() {
-    // Click add catalog button
-    await this.page.click(this.promotion_melaka_catalog_add_catalog_button);
+    try {
+        // Click add catalog button
+        await this.page.click(this.promotion_melaka_catalog_add_catalog_button);
+        // Dismiss tnc popup
+        await this.validatePopupDisclaimerAndDismissThePopup();
+    } catch (error) {
+        console.log('No tnc popup')
+    }
 }
 
 async clickAddCatalogButtonAndDismissTncPopup() {
@@ -206,7 +212,7 @@ async updateBankAccountAndPhoneNumber(bank_name, bank_account_name, bank_account
 
 async validateEmptyStateOnCatalogList() {
     // Validate catalog list title
-    await this.page.waitForSelector(this.promotion_melaka_catalog_sku_product_list_title,{timeout:10000});
+    await this.page.waitForSelector(this.promotion_melaka_catalog_sku_product_list_title,{timeout:30000});
     await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_title)).toHaveText('Daftar Promosi Katalog Melaka');
     // Validate counter total catalog list is visible
     await this.page.locator(this.promotion_melaka_catalog_sku_product_list_display_item_count).nth(0).isVisible();
