@@ -545,7 +545,7 @@ async validateRedirectedToMelakaMarket(){
     const url = process.env[this.env+'_MELAKA_MARKET_URL']
     await this.page.waitForTimeout(5000);
     try {
-        await expect(this.page).toHaveURL(url+'/challenge',{timeout:30000});
+        await expect(this.page).toHaveURL(url+'/account',{timeout:30000});
     } catch (error) {
         const onRegisterPage = await this.page.locator(this.register_success_page_back_to_mm_button).isVisible();
         if (onRegisterPage) {
