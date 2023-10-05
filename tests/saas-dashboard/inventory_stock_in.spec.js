@@ -760,7 +760,7 @@ test('Usability - User do stock in certain product that available in Tiktok A an
     await managementInventoryStockMovementDetailsPage.validateDetailStockInProduct(product1);
 });
 
-test('[defect] Usability - When user do stock in and add product problematic variant only then user see problematic variant banner and disabled simpan button ( tags: @melaka-usability-stock @nightly-usability-stock)', async ({page})=>
+test('[defect] SAAS-10513 Usability - When user do stock in and add product problematic variant only then user see problematic variant banner and disabled simpan button ( tags: @melaka-usability-stock @nightly-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/When user do stock in and add product problematic variant only then user see problematic variant banner and disabled simpan button.txt
