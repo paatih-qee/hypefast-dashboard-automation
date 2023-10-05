@@ -423,7 +423,7 @@ test('Validate successfully download sales per item report last 30 days as csv (
 
 });
 
-test('Validate successfully download sales per item report last 30 days as xlsx ( tags: @melaka-report-tool @smoke-melaka-report-tool-parallel )', async ({page})=>
+test('Validate successfully download sales per item report last 30 days as xlsx ( tags: @melaka-report-tool @smoke-melaka-report-tool-parallel @nightly-melaka-report-tool-parallel )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .xlsx file in last 30 days.txt
@@ -446,7 +446,7 @@ test('Validate successfully download sales per item report last 30 days as xlsx 
 
 });
 
-test('Validate successfully download sales per item report in certain period as csv ( tags: @melaka-report-tool @smoke-melaka-report-tool-parallel )', async ({page})=>
+test('Validate successfully download sales per item report in certain period as csv ( tags: @melaka-report-tool @smoke-melaka-report-tool-parallel @nightly-melaka-report-tool-parallel )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/user download "laporan penjualan per barang" when data is available as .csv file in certain period.txt
@@ -614,6 +614,76 @@ test('Validate download stock ages report error no data ( tags: @melaka-report-t
     await reportListPage.chooseFileExtentionFormat('.xlsx');
     await reportListPage.clickDownloadButtonOnPopup();
     await reportListPage.validateErrorNoData();
+});
+
+test('User download "jurnal akuntansi" when data is not available ( tags: @melaka-journal @nightly-melaka-report-tool-parallel )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/reporting-tool/user download "jurnal akuntansi" when data is not available.txt
+    */
+
+    const email = process.env[env+'_AJ_EMPTY_DATA_USERNAME'];
+    const password = process.env[env+'_AJ_EMPTY_DATA_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToListReportMenu();
+    await reportListPage.clickDownloadPNLReportButton();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
+    await journalPage.validateEmptyDataPopup();
+    await journalPage.clickAddNotesButton();
+    await journalPage.validateDefaultFormManualEntry();
+});
+
+test('User download "laporan laba rugi" when data is not available ( tags: @melaka-journal @nightly-melaka-report-tool-parallel )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/reporting-tool/user download "laporan laba rugi" when data is not available.txt
+    */
+
+    const email = process.env[env+'_AJ_EMPTY_DATA_USERNAME'];
+    const password = process.env[env+'_AJ_EMPTY_DATA_PASSWORD'];
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
+    await homePage.goToListReportMenu();
+    await reportListPage.clickDownloadJournalReportButton();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
+    await journalPage.validateEmptyDataPopup();
+    await journalPage.clickAddNotesButton();
+    await journalPage.validateDefaultFormManualEntry();
+});
+
+test('Validate successfully download multiple report at same period as csv ( tags: @melaka-report-tool @nightly-melaka-report-tool-parallel )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/reporting-tool/validate download same report period.txt
+    */
+
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const start_date = '2023-08-01';
+    const end_date = '2023-08-14';
+    const data = {}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToListReportMenu();
+    await reportListPage.clickDownloadSalesPerItemReportButton();
+    await reportListPage.validateDownloadPopup('sales per item');
+    await reportListPage.choosePeriodFilter('Certain Period',start_date,end_date);
+    await reportListPage.chooseFileExtentionFormat('.csv');
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateSnackbarSuccess();
+    await reportListPage.clickDownloadSalesPerItemReportButton();
+    await reportListPage.validateDownloadPopup('sales per item');
+    await reportListPage.choosePeriodFilter('Certain Period',start_date,end_date);
+    await reportListPage.chooseFileExtentionFormat('.csv');
+    await reportListPage.clickDownloadButtonOnPopup();
+    await reportListPage.validateSnackbarSuccess();
+    // await reportListPage.clickLihatRiwayatDownloadButton();
+    // await downloadHistoryPage.validateLatestDownloadHistory(data);
 });
 
 // Single Job Nightly
