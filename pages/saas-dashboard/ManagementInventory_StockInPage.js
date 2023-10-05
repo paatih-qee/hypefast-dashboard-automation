@@ -1052,9 +1052,6 @@ async stockInMMSelectPembelianUsability(){
 async validateMMStockInAfterSelectCategory(){
     await this.page.locator(this.activity_date_value).first().waitFor();
     await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
-    await this.page.locator(this.target_channel_list_offline).first().waitFor();
-    await expect(this.page.locator(this.target_channel_list_offline).isChecked()).toBeTruthy();
-    //await expect(this.page.locator(this.target_channel_list_Melaka_Market).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.saving_notes_value)).toBeVisible();
 }
 

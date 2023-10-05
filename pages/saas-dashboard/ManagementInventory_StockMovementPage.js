@@ -69,6 +69,7 @@ constructor(page){
     this.popup_close_icon = '[data-testid="__close"]';
     this.popup_start_date = '[data-testid="stock-movement-filter-modal__start_date-input"]';
     this.popup_end_date = '[data-testid="stock-movement-filter-modal__end_date-input"]';
+    this.stock_movement_button = '[data-testid="stock-see-stock-movement__text__title"]';
 }
 
 async stockMovementPageStaticText(){
@@ -356,7 +357,7 @@ async validateProductStockInPembelianUsability(...product){
 }
 
 async stockMovementMMAccessStockInPembelianVariant(product, product_variant1, product_variant2, product_variant3, product_variant4){
-    await this.stockMovementPageStaticText();
+    await this.acceessToStockMovement();
     await this.validateClickStockInFilter();
     await this.page.click(this.purchasing_stock_in_stock_movement_filter);
     await this.validateMMProductStockInPembelianVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
@@ -457,6 +458,12 @@ async validateFilterEmptyEnd(){
     await this.page.click(this.stock_movement_filter);
     await expect(this.page.locator(this.popup_filter_title)).toBeVisible({timeout:10000});
     await this.page.fill(this.stock_movement_search_keyword,await product[x].product_name);
+}
+
+async acceessToStockMovement(){
+    await this.page.waitForSelector(this.stock_movement_button,{timeout:10000});
+    await this.page.click(this.stock_movement_button);
+    await this.stockMovementPageStaticText();
 }
 
 }

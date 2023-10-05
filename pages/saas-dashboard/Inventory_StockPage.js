@@ -128,6 +128,7 @@ constructor(page) {
     this.stock_problematic_banner_button = '[data-testid="stock-problematic__banner__button"]'; // Lihat Stok Produk Bermasalah
     // Filter problematic stock
     this.stock_problematic_filter_label = '[data-testid="stock-problematic__filter__label"]'; // Lihat Stok Produk Bermasalah
+    this.stock_problematic_filter_label_button = '[data-testid="stock-problematic__filter__label"]>button'; // Lihat Stok Produk Bermasalah
 }
 
  async validateStockBreadcrumb() {
@@ -545,7 +546,7 @@ async validateProblematicStockFilterNotExist() {
 }
 
 async clickProblematicStockFilter() {
-    await this.page.click(this.stock_problematic_filter_label, {timeout:5000});
+    await this.page.click(this.stock_problematic_filter_label_button, {timeout:5000});
 }
 
 async validateProblematicStockLabel() {
