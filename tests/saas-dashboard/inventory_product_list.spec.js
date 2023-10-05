@@ -554,3 +554,23 @@ test('User validate filter by melaka market (tags:@nightly-product-paralel @smok
     await inventoryProductPage.validateFilterChannel('melakamarket');
 });
 
+test('Verified user attach product tokopedia with problematic variant - validate attach button is disabled (tags: @nightly-product-paralel @smoke-test-product-paralel @serial-test-done @inventory-product @product-list)', async ({page})=>
+{
+    const product = {name:'auto boneka problematic variant 051023001', product_sku:'AUT-Z-06571'}
+    const shop = 'SellerAPI-SaaS Staging';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user 
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.searchProductBySku(product);
+    // validate add melaka product form
+    await inventoryProductPage.validateProblematicVariant(product);
+    
+});
+

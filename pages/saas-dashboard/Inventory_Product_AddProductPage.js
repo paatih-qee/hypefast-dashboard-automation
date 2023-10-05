@@ -192,6 +192,7 @@ constructor(page) {
     this.popup_delete_button_delete = '[data-testid="delete-product-modal__button__delete"]';
     this.popup_delete_button_detach = '[data-testid="delete-product-modal__button__detach"]';
     this.success_detach_snackbar = '[data-testid="melaka-detach-product__snackbar__success__message"]';
+    this.popup_delete_close_icon = '[data-testid="delete-product-modal__close"]';
 }
     
 async validateAddProductInitialState(){
@@ -952,6 +953,58 @@ async detachShopChannelTab(product){
 async validateDetachSuccess(){
     await this.page.click(this.popup_delete_button_detach);
     await expect(this.page.locator(this.success_detach_snackbar)).toBeVisible({timeout:10000});
+}
+
+async deleteCreatedShopChannelTab(tabs, product){
+    await this.page.click(this.delete_tab_icon);
+    // validate remove popup 
+    await expect(this.page.locator(this.popup_delete_header)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.popup_delete_header)).toHaveText('Bagaimana kamu ingin menghapus produk ini?');
+    await expect(this.page.locator(this.popup_delete_product_name)).toHaveText(await product.name);
+    await expect(this.page.locator(this.popup_delete_product_sku)).toHaveText('KODE SKU: '+await product.product_sku);
+    //await this.page.waitForTimeout(1000);
+    switch (tabs){
+        case ('shopee'):
+            await this.page.click(this.popup_delete_button_delete);
+            const [newPage1] = await Promise.all([
+                this.page.waitForEvent('popup'),
+            ]);
+            await newPage1.waitForLoadState();
+            await this.page.waitForTimeout(2000);
+            await expect(newPage1.locator('[placeholder="No. Handphone/Username/Email"]')).toBeVisible();
+            await expect(newPage1.locator('[placeholder="Password"]')).toBeVisible();
+            //await newPage1.close();
+            await this.page.click(this.popup_delete_close_icon);
+            break;
+        case ('tokopedia'):
+            await this.page.click(this.popup_delete_button_delete);
+            const [newPage] = await Promise.all([
+                this.page.waitForEvent('popup'),
+            ]);
+            await newPage.waitForLoadState();
+            const url=await newPage.url();//get the url of the current page
+            expect(url).toContain("manage-product");
+            expect(url).toContain("seller.tokopedia");
+            // await expect(newPage).toHaveURL(/.*\/manage-product/);
+            // await expect(newPage).toHaveURL('https://seller.tokopedia.com/manage-product');
+            await newPage.close();
+            await this.page.click(this.popup_delete_close_icon);
+            break;
+        case ('tiktok'):
+            // await
+            break;
+        case ('melaka'):
+            await this.page.waitForSelector(this.popup_delete_button_delete);
+            const [page2] = await Promise.all([
+                this.page.waitForEvent('popup'),
+                this.page.click(this.popup_delete_button_delete)
+            ]);
+            await expect(page2).toHaveURL('https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin+Melaka%2C+Saya+dari+brand+Roughneck+ingin+menghapus+produk+auto+boneka+bear+220923005+dengan+SKU+BON-Z-29664&type=phone_number&app_absent=0');
+            await page2.close();
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
 }
 
 }
