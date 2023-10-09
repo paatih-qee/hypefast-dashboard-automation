@@ -312,7 +312,7 @@ async validateWhatsappQuotaState(state) {
     if (state) {
         await expect(this.page.locator(this.whatsapp_kuota_nomor)).toContainText(/Kuota\s\d{1,4}\snomor/);
     } else {
-        await expect(this.page.locator(this.whatsapp_kuota_kamu_habis_desc)).toHaveText('Kuota Habis', {timeout:5000});
+        await expect(this.page.locator(this.whatsapp_kuota_kamu_habis_desc)).toHaveText('Kuota Kamu habis, harap hubungi Admin Melaka untuk mengisi kuota kembali. Melaka: Penyedia Solusi Bisnis Resmi WhatsAppHubungi Admin Melaka', {timeout:5000});
     }
 }
 

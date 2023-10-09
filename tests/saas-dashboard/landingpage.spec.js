@@ -221,7 +221,7 @@ test('Landingpage - Open Melaka Market from Melaka Landing Page ( tags:@landing-
 });
 
 
-test('Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @new-landing @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('[BUG]SAAS-10304 Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @new-landing @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
 {
     // Validate schedule demo and contact us via whatsapp button on landing page non login
     await landingPage.validateScheduleDemoButton();

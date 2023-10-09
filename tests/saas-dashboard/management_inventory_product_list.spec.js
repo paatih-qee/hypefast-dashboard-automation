@@ -415,7 +415,8 @@ test('User validate search product not found (tags:@search-done @inventori-stok-
     await managementInventoryProductListPage.searchProductNotFound();
 });
 
-test('User validate daftar produk and pemetaan produk on mobile view (tags:@melaka-mobile-smoke-test-parallel)', async ({page})=>
+// testcase deprecated due to pemetaan product page no more exist
+test('User validate daftar produk and pemetaan produk on mobile view (tags:)', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD'];
