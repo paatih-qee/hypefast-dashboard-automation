@@ -51,6 +51,8 @@ test('Validate marketplace connection popup ( tags: @check @melaka-journal @mela
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddMarketplaceConnectionButton();
     await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddNotesButton();
 });
@@ -299,6 +301,8 @@ test('Validate submit edit and delete manual notes entry ( tags: @melaka-journal
     await journalPage.validatePreviousCategoryStillExist(entry_data.category);
     await journalPage.backToCatatanKeuanganViaBreadcrum();
     // validate details entry
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
     await journalPage.validateManualEntryDetails(entry_data);
     // edit manual entry
     await journalPage.clickChangeManualEntryDetails();
