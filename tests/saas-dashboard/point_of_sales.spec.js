@@ -1480,3 +1480,173 @@ test('Validate successfully order from pos when the total product price is zero 
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
+
+test('Validate search result suggestion will shown when user input minimum three character ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const channel = 'Point of Sales 1 Account'
+    const discount_data = {type:'', value:'', discount_price:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Validate search result suggestion will shown when user input minimum three character
+    await pointOfSalesProductListpage.validateSearchResultSuggesstionWhenUserInputThreeChar();
+});
+
+test('Validate minimum and maximum character of name field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Validate minimum and maximum character of name field on add recipient form
+    await pointOfSalesProductListpage.validateMinAndMaxNameField(recipient_data);
+});
+
+test('Validate minimum and maximum character of phone number field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Validate minimum and maximum character of phone number field on add recipient form
+    await pointOfSalesProductListpage.validateMinAndMaxPhoneNumberField(recipient_data);
+});
+
+test('Validate minimum and maximum character of email field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Validate minimum and maximum character of email field on add recipient form
+    await pointOfSalesProductListpage.validateMinAndMaxEmailField(recipient_data);
+});
+
+test('Validate minimum and maximum character of address field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Validate minimum and maximum character of address field on add recipient form
+    await pointOfSalesProductListpage.validateMinAndMaxAddressField(recipient_data);
+});
+
+test('Validate save button will disable if user input blank city value on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Validate save button will disable if user input blank city value on mobile
+    await pointOfSalesProductListpage.validateCityFieldIsEmpty(recipient_data);
+});
+
+test('Validate minimum and maximum character of zip code field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Validate minimum and maximum character of zip code field on add recipient form
+    await pointOfSalesProductListpage.validateMinAndMaxZipCodeField(recipient_data);
+});

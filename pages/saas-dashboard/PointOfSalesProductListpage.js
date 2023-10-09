@@ -62,18 +62,25 @@ constructor(page) {
     this.cashier_add_recipient_add_new_button = '[data-testid="order-cashier__button__recipient-list-modal-add-new"]';
     this.cashier_add_recipient_name_field_label = '[data-testid="order-cashier__text__add-recipient-modal-name-label"]';
     this.cashier_add_recipient_name_field = '[data-testid="order-cashier__text__add-recipient-modal-name-label"] ~ div > div > input';
+    this.cashier_add_recipient_name_field_error = '[data-testid="order-cashier__input__add-recipient-modal-name__error"]';
     this.cashier_add_recipient_phone_number_field_label = '[data-testid="order-cashier__text__add-recipient-modal-phone-number-label"]';
     this.cashier_add_recipient_phone_number_field = '[data-testid="order-cashier__input__add-recipient-modal-phone-number"]';
+    this.cashier_add_recipient_phone_number_field_error = '[data-testid="order-cashier__input__add-recipient-modal-phone-number__error"]';
     this.cashier_add_recipient_email_field_label = '[data-testid="order-cashier__text__add-recipient-modal-email-label"]';
     this.cashier_add_recipient_email_field = '[data-testid="order-cashier__input__add-recipient-modal-email"]';
+    this.cashier_add_recipient_email_field_error = '[data-testid="order-cashier__input__add-recipient-modal-email__error"]';
     this.cashier_add_recipient_address_field_label = '[data-testid="order-cashier__text__add-recipient-modal-address-label"]:nth-child(1)';
     this.cashier_add_recipient_address_field = '[data-testid="order-cashier__input__add-recipient-modal-address"]';
+    this.cashier_add_recipient_address_field_error = '[data-testid="order-cashier__input__add-recipient-modal-address__error"]';
     this.cashier_add_recipient_city_dropdown = '[data-testid="order-cashier__dropdown__add-recipient-modal-city__selected-value"]';
     this.cashier_add_recipient_search_city_field = '[data-testid="order-cashier__dropdown__add-recipient-modal-city__search-input"]';
     this.cashier_add_recipient_search_city_list_result_text = '[data-testid="order-cashier__dropdown__add-recipient-modal-city__option"]';
     this.cashier_add_recipient_zip_code_field_label = '[data-testid="order-cashier__text__add-recipient-modal-zip-code-label"]';
     this.cashier_add_recipient_zip_code_field = '[data-testid="order-cashier__input__add-recipient-modal-zip-code"]';
+    this.cashier_add_recipient_zip_code_field_error = '[data-testid="order-cashier__input__add-recipient-modal-zip-code__error"]';
     this.cashier_add_recipient_save_button = '[data-testid="order-cashier__button__add-recipient-modal-save"]';
+
+    
     // Choose payment method popup
     this.cashier_choose_payment_popup_title = '[data-testid="order-cashier__payment-select__text__modal-title"]';
     this.cashier_choose_payment_popup_choose_payment_title = '[data-testid="order-cashier__payment-select__text__input-title"]';
@@ -582,6 +589,215 @@ async chooseExistingRegularCustomerAndUseForOrder(recipient_data) {
     await this.validateLabelRecipientOnOtherInfo(recipient_data);
     // Click save button from other info popup
     await this.page.click(this.cashier_other_info_recipient_save_button);
+}
+
+async validateSearchResultSuggesstionWhenUserInputThreeChar() {
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Search recipient using two character
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, 'Ad');
+    await this.page.locator(this.cashier_add_recipient_regular_recipient_list).first().waitFor();
+    expect(await this.page.locator(this.cashier_add_recipient_regular_recipient_list).count()).toBeGreaterThan(5)
+    // Search recipient using three character
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, 'Adi');
+    await this.page.waitForTimeout(4000);
+    await this.page.locator(this.cashier_add_recipient_regular_recipient_list).first().waitFor();
+    expect(await this.page.locator(this.cashier_add_recipient_regular_recipient_list).count()).toBe(1)
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list), {timeout:20000}).toHaveText('Adi Wibowo');
+}
+
+async validateMinAndMaxNameField(recipient_data) {
+    const min_value_name = 'A'
+    const max_value_name = 'Josep Alkanta Andi Himawan Andhika Prima Nusantara S'
+
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Input minimum name field
+    await this.page.fill(this.cashier_add_recipient_name_field, min_value_name);
+    await expect(this.page.locator(this.cashier_add_recipient_name_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
+    // Input maximum name field
+    await this.page.fill(this.cashier_add_recipient_name_field, max_value_name);
+    await expect(this.page.locator(this.cashier_add_recipient_name_field_error, {timeout:20000})).toHaveText('Maksimum 50 karakter.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Input blank name field
+    await this.page.fill(this.cashier_add_recipient_name_field, '');
+    await expect(this.page.locator(this.cashier_add_recipient_name_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+}
+
+async validateMinAndMaxPhoneNumberField(recipient_data) {
+    const less_than_ten_value_phone_number = '0'
+    const alphabet_value_phone_number = 'abc'
+    const alphabet_n_special_char_value_phone_number = 'abc'
+    const min_value_phone_number = '0817728880'
+    const max_value_phone_number = '081666626262626886655'
+
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Input minimum phone number field
+    await this.page.fill(this.cashier_add_recipient_phone_number_field, min_value_phone_number);
+    await expect(this.page.locator(this.cashier_add_recipient_phone_number_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
+    // Input less than 10 char for phone number field
+    await this.page.fill(this.cashier_add_recipient_phone_number_field, less_than_ten_value_phone_number);
+    await expect(this.page.locator(this.cashier_add_recipient_phone_number_field_error, {timeout:20000})).toHaveText('Min. 10 angka.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Input alphabet char for phone number field
+    await this.page.fill(this.cashier_add_recipient_phone_number_field, alphabet_value_phone_number);
+    await expect(this.page.locator(this.cashier_add_recipient_phone_number_field_error, {timeout:20000})).toHaveText('Min. 10 angka.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Input alphabet and special char for phone number field
+    await this.page.fill(this.cashier_add_recipient_phone_number_field, alphabet_n_special_char_value_phone_number);
+    await expect(this.page.locator(this.cashier_add_recipient_phone_number_field_error, {timeout:20000})).toHaveText('Min. 10 angka.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Input maximum phone number field
+    await this.page.fill(this.cashier_add_recipient_phone_number_field, max_value_phone_number);
+    await expect(this.page.locator(this.cashier_add_recipient_phone_number_field_error, {timeout:20000})).toHaveText('Maksimum 20 karakter.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Input blank phone number field
+    await this.page.fill(this.cashier_add_recipient_phone_number_field, '');
+    await expect(this.page.locator(this.cashier_add_recipient_phone_number_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+}
+
+async validateMinAndMaxEmailField(recipient_data) {
+    const invalid_value_email = 'a.com'
+    const max_value_email = 'aaaaaaaaaaaaaaaaaaaasa@mail.com'
+
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Input minimum name field
+    await this.page.fill(this.cashier_add_recipient_email_field, invalid_value_email);
+    await expect(this.page.locator(this.cashier_add_recipient_email_field_error, {timeout:20000})).toHaveText('Format email salah.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Input maximum name field
+    await this.page.fill(this.cashier_add_recipient_email_field, max_value_email);
+    await expect(this.page.locator(this.cashier_add_recipient_email_field_error, {timeout:20000})).toHaveText('Maksimum 30 karakter.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Input blank name field
+    await this.page.fill(this.cashier_add_recipient_email_field, '');
+    await expect(this.page.locator(this.cashier_add_recipient_email_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
+}
+
+async validateMinAndMaxAddressField(recipient_data) {
+    const min_value_address = 'a'
+    const max_value_address = 'asasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasa'
+
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Input minimum address field
+    await this.page.fill(this.cashier_add_recipient_address_field, min_value_address);
+    await expect(this.page.locator(this.cashier_add_recipient_address_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
+    // Input maximum address field
+    await this.page.fill(this.cashier_add_recipient_address_field, max_value_address);
+    await expect(this.page.locator(this.cashier_add_recipient_address_field_error, {timeout:20000})).toHaveText('Maksimum 200 karakter.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Input blank address field
+    await this.page.fill(this.cashier_add_recipient_address_field, '');
+    await expect(this.page.locator(this.cashier_add_recipient_email_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
+}
+
+async validateCityFieldIsEmpty(recipient_data) {
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    // await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Validate save button will disable if user input blank city value on mobile
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Validate save button will enable if user fill city value on mobile
+    await this.inputPosRecipientCity(recipient_data)
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
+}
+
+async validateMinAndMaxZipCodeField(recipient_data) {
+    const min_value_phone_zip_code = '1'
+    const max_value_phone_zip_code = '1765267'
+    const greater_than_max_zip_code = '176526766'
+
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Input maximum phone zip code field
+    await this.page.fill(this.cashier_add_recipient_zip_code_field, max_value_phone_zip_code);
+    await expect(this.page.locator(this.cashier_add_recipient_zip_code_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
+    // Input less than 7 char for zip code field
+    await this.page.fill(this.cashier_add_recipient_zip_code_field, min_value_phone_zip_code);
+    await expect(this.page.locator(this.cashier_add_recipient_zip_code_field_error, {timeout:20000})).toHaveText('Minimum 5 digit.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Input greater than maximum zip code field
+    await this.page.fill(this.cashier_add_recipient_zip_code_field, greater_than_max_zip_code);
+    await expect(this.page.locator(this.cashier_add_recipient_zip_code_field_error, {timeout:20000})).toHaveText('Maksimum 7 digit.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Input blank zip code field
+    await this.page.fill(this.cashier_add_recipient_zip_code_field, '');
+    await expect(this.page.locator(this.cashier_add_recipient_zip_code_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
 }
 
 async addNewRegularCustomer(recipient_data) {
