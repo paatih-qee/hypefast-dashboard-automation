@@ -374,6 +374,7 @@ constructor(page) {
     this.my_order_detail_page_recipient_city = '[data-testid="my-order-detail-page-detail-popup__text__receiver-city__value"]';
     this.my_order_detail_page_recipient_zip_code = '[data-testid="my-order-detail-page-detail-popup__text__receiver-zip-code__value"]';
     this.my_order_detail_page_discount_value = '[data-testid="my-order-detail-page-detail-popup__text__catalog-discount__value"]';
+    this.my_order_detail_discount_pos_value = '[data-testid="my-order-detail-popup__text__catalog-discount__value"]';
     this.order_card_marketplace_icon = '[data-testid="my-order__text__order-list-marketplace-icon__tooltip"]';
     this.order_card_marketplace_shop_info = '[data-testid="my-order__text__order-list-marketplace-icon__tooltip__message"]';
     this.order_card_single_sync_icon = '[data-testid="my-order__sync-order-button"]';
@@ -3148,7 +3149,7 @@ async getProductNameOnOrderDetail(){
     return products_name_on_detail_order
 }
 
-async validateProductPricesPointOfSalesOnOrderDetail(...products) {
+async validateProductPricesPointOfSalesOnOrderDetail(discount_data, ...products) {
     let product_names = await this.getProductNameOnOrderDetail();
     let total_product_prices = 0
     let get_total_product_prices = [];
@@ -3164,7 +3165,7 @@ async validateProductPricesPointOfSalesOnOrderDetail(...products) {
     }
 
     // Validate paid price
-    const discountValue = await this.page.locator(this.my_order_detail_page_discount_value).isVisible();
+    const discountValue = await this.page.locator(this.my_order_detail_discount_pos_value).isVisible();
 
     for (var z = 0; z < get_total_product_prices.length; z++){
                 var paid_price_int = total_product_prices += parseInt(get_total_product_prices[z]);
@@ -3172,7 +3173,7 @@ async validateProductPricesPointOfSalesOnOrderDetail(...products) {
 
         if (discountValue) {
             // Validate paid price
-            var discount_value_int = await pos_data.total_discount.replace(/\D/g, "");
+            var discount_value_int = await discount_data.discount_price.replace(/\D/g, "");
             var total_paid_price_int = paid_price_int - parseInt(discount_value_int);
             var paid_price_str = total_paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
             // Validate total income

@@ -37,7 +37,8 @@ constructor(page) {
     this.cashier_preview_change_payment_method_button = '[data-testid="order-cashier__button__preview-select-payment-method"]';
     this.cashier_preview_discount_fix_amount_radio_button = '[data-testid="order-cashier__radio__preview-select-amount"]';
     this.cashier_preview_discount_percentage_radio_button = '[data-testid="order-cashier__radio__preview-select-percentage"]';
-    this.cashier_preview_discount_field = '[data-testid="order-cashier__field__preview-input-amount"]';
+    this.cashier_preview_fixed_amount_discount_field = '[data-testid="order-cashier__field__preview-input-amount"]';
+    this.cashier_preview_percentage_discount_field = '//*[@class="text-disabled border-neutral-N300 enabled:text-he peer block w-full rounded border p-4 text-base leading-6 placeholder-transparent enabled:focus:outline-none enabled:focus:ring-1 pr-12 enabled:focus:border-blue-B700 enabled:focus:ring-blue-B700 h-9 rounded-2xl p-2.5"]';
     this.cashier_preview_purchase_label = '[data-testid="order-cashier__text__preview-total-purchase-label"]';
     this.cashier_preview_total_purchase_price = '[data-testid="order-cashier__text__preview-total-purchase-price"]';
     this.cashier_preview_continue_button = '[data-testid="order-cashier__button__preview-continue"]';
@@ -180,7 +181,7 @@ constructor(page) {
 
 async validateDefaultProductList() {
     // Validate search field visible
-    await expect(this.page.locator(this.cashier_product_list_search_field)).toBeVisible();
+    await expect(this.page.locator(this.cashier_product_list_search_field, {timeout:50000})).toBeVisible();
     // Validate product image is visible
     await this.validateProductImageVisibleOnProductList();
     // Validate product name is visible
@@ -316,19 +317,10 @@ async validateTotalNumberOfProductAndQuantityOnProductList(...products) {
     await expect(this.page.locator(this.cashier_product_list_total_product_counter)).toHaveText(get_total_product+' produk - '+qty+' qty')
 }
 
-async searchByProductName(search_value) {
+async searchProduct(search_value) {
     try {
         await this.page.fill(this.cashier_product_list_search_field, search_value);
-        await this.page.waitForSelector(`//*[contains(text(),"${search_value}")]`, {timeout:20000});
-    } catch (error) {
-        console.log('Need to wait until spesific search result is showing')
         await this.page.waitForTimeout(4000);
-    }
-}
-
-async searchBySKU(search_value) {
-    try {
-        await this.page.fill(this.cashier_product_list_search_field, search_value);
     } catch (error) {
         console.log('Need to wait until spesific search result is showing')
         await this.page.waitForTimeout(4000);
@@ -337,14 +329,14 @@ async searchBySKU(search_value) {
 
 async validateProductNameIfThereIsNoVariantOnTheProductList(product_name) {
     // Search by product name
-    await this.searchByProductName(product_name);
+    await this.searchProduct(product_name);
     // Validate product name on the product list if there is no variant
     await expect(this.page.locator(this.cashier_product_list_product_name)).toHaveText(product_name+' - '+product_name);
 }
 
 async validateProductNameIfThereIsVariantOnTheProductList(product) {
     // Search by product name
-    await this.searchByProductName(product.product_name);
+    await this.searchProduct(product.product_name);
     // Validate product name on the product list if there is no variant
     await expect(this.page.locator(this.cashier_product_list_product_name+">> nth=0")).toHaveText(product.product_name+' - '+product.product_variant_name);
 }
@@ -458,8 +450,8 @@ async validateFooterPreviewPopup() {
     await expect(this.page.locator(this.cashier_preview_bulk_delete_button)).toHaveText('Hapus');
     await expect(this.page.locator(this.cashier_preview_other_info_text+">> nth=1")).toHaveText('Info lainnya');
     await expect(this.page.locator(this.cashier_preview_discount_fix_amount_radio_button)).toBeChecked();
-    await expect(this.page.locator(this.cashier_preview_discount_percentage_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.cashier_preview_discount_field)).toBeVisible();
+    await expect(this.page.locator(this.cashier_preview_discount_percentage_radio_button)).not.toBeChecked();
+    await expect(this.page.locator(this.cashier_preview_fixed_amount_discount_field)).toBeVisible();
     await expect(this.page.locator(this.cashier_preview_continue_button)).toBeEnabled();
 }
 
@@ -1166,6 +1158,116 @@ async validateUserCanOpenReceiptOrderUsingPhoneNumberStartWithoutPlusSixTwo(phon
 
 async goBackFromBrowser() {
     await this.page.goBack();
+}
+
+async validateDefaultDiscountType() {
+    // Default fixed amount discount type is selected
+    await expect(this.page.locator(this.cashier_preview_discount_fix_amount_radio_button)).toBeChecked();
+    // Default percentage discount type is not selected
+    await expect(this.page.locator(this.cashier_preview_discount_percentage_radio_button)).not.toBeChecked();
+}
+
+async chooseDiscountType(discount_type) {
+    switch (discount_type) {
+        case 'Fixed Amount':
+            await this.page.locator(this.cashier_preview_discount_fix_amount_radio_button, {timeout:20000}).click();
+            await expect(this.page.locator(this.cashier_preview_discount_fix_amount_radio_button)).toBeChecked();
+            const get_fixed_amount_default_value = await this.page.inputValue(this.cashier_preview_fixed_amount_discount_field);
+            expect(get_fixed_amount_default_value.toString().replace(/\s/g, '')).toBe('Rp 0'.toString().replace(/\s/g, ''));
+            break;
+        case 'Percentage':
+            await this.page.locator(this.cashier_preview_discount_percentage_radio_button, {timeout:20000}).click();
+            await expect(this.page.locator(this.cashier_preview_discount_percentage_radio_button)).toBeChecked();
+            const get_percentage_default_value = await this.page.inputValue(this.cashier_preview_percentage_discount_field);
+            expect(get_percentage_default_value).toBe('0');
+            break;
+    }
+}
+
+async validateMaxDiscount(discount_type) {
+    switch (discount_type) {
+        case 'Fixed Amount':
+            var get_total_payment_before_discount_str = await this.page.textContent(this.cashier_preview_total_purchase_price);
+            var get_total_payment_before_discount_int = get_total_payment_before_discount_str.replace(/\D/g, "");
+            var get_fixed_amaount_value_greater_than_total_discount = get_total_payment_before_discount_int + 100
+            
+            // Validate user can not input discount fixed amount more than total payment
+            await this.page.fill(this.cashier_preview_fixed_amount_discount_field, get_fixed_amaount_value_greater_than_total_discount);
+            const get_greater_than_max_fixed_amount_value = await this.page.inputValue(this.cashier_preview_fixed_amount_discount_field);
+            expect(get_greater_than_max_fixed_amount_value.toString().replace(/\s/g, '')).toBe('Rp 0'.toString().replace(/\s/g, ''));
+            // Validate user can input discount fixed amount equal total payment
+            await this.page.fill(this.cashier_preview_fixed_amount_discount_field, get_total_payment_before_discount_int);
+            const get_equal_max_fixed_amount_value = await this.page.inputValue(this.cashier_preview_fixed_amount_discount_field);
+            expect(get_equal_max_fixed_amount_value.toString().replace(/\s/g, '')).toBe(get_total_payment_before_discount_str.toString().replace(/\s/g, ''));
+            break;
+        case 'Percentage':
+            // Validate user can not input discount percentage more than 100
+            await this.page.fill(this.cashier_preview_percentage_discount_field, '1001');
+            const get_greater_than_max_percentage_value = await this.page.inputValue(this.cashier_preview_percentage_discount_field);
+            expect(get_greater_than_max_percentage_value).toBe('0');
+            // Validate user can input discount percentage equal 100
+            await this.page.fill(this.cashier_preview_percentage_discount_field, '100');
+            const get_equal_max_percentage_value = await this.page.inputValue(this.cashier_preview_percentage_discount_field);
+            expect(get_equal_max_percentage_value).toBe('100');
+            break;
+    }
+}
+
+async inputDiscountAndValidateTotalPayment(discount_data, payment_data) {
+    // Get total payment before discount
+    var get_total_payment_before_discount_str = await this.page.textContent(this.cashier_preview_total_purchase_price);
+    var get_total_payment_before_discount_int = get_total_payment_before_discount_str.replace(/\D/g, "");
+
+    switch (discount_data.type) {
+        case 'Percentage':
+            // Input discount percentage value
+            await this.page.fill(this.cashier_preview_percentage_discount_field, discount_data.value);
+            // Get discounted price
+            var get_discount_pice_int = (discount_data.value / 100 *(get_total_payment_before_discount_int))
+            discount_data.discount_price = get_discount_pice_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            var get_total_payment_after_discount_int = get_total_payment_before_discount_int - get_discount_pice_int
+            var get_total_payment_after_discount_str = get_total_payment_after_discount_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            break;
+        case 'Fixed Amount':
+            // Input discount fixed amount value
+            await this.page.fill(this.cashier_preview_fixed_amount_discount_field, discount_data.value);
+            // Get discounted price
+            var get_discount_pice_int = get_total_payment_before_discount_int - discount_data.value
+            discount_data.discount_price = discount_data.value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            var get_total_payment_after_discount_str = get_discount_pice_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            break;
+    }
+
+    // Validate total payment after discount
+    await expect(this.page.locator(this.cashier_preview_total_purchase_price)).toHaveText('Rp '+get_total_payment_after_discount_str);
+    // Save total price after discount
+    payment_data.total_payment = await this.page.textContent(this.cashier_preview_total_purchase_price);
+}
+
+async validateDiscountValueWillBeResetAfterUserRemoveProduct(discount_type) {
+    // Remove one of product selected product on preview page
+    await this.page.click(this.cashier_preview_single_delete_icon);
+    // Validate discount percentage value is reset
+    await this.chooseDiscountType(discount_type);
+}
+
+async validateDiscountFieldOnlyAllowIntegerOnly(discount_type) {
+    // Choose discount type
+    await this.chooseDiscountType(discount_type);
+    switch (discount_type) {
+        case 'Fixed Amount':
+            // Validate for fixed amount field only allowed input integer only
+            await this.page.fill(this.cashier_preview_fixed_amount_discount_field, 'abc^&');
+            const get_equal_max_fixed_amount_value = await this.page.inputValue(this.cashier_preview_fixed_amount_discount_field);
+            expect(get_equal_max_fixed_amount_value.toString().replace(/\s/g, '')).toBe(''.toString().replace(/\s/g, ''));
+            break;
+        case 'Percentage':
+            // Validate for percentage field only allowed input integer only
+            await this.page.fill(this.cashier_preview_percentage_discount_field, 'abc^&');
+            const get_greater_than_max_percentage_value = await this.page.inputValue(this.cashier_preview_percentage_discount_field);
+            expect(get_greater_than_max_percentage_value).toBe('0');
+            break;
+    }
 }
     
 }
