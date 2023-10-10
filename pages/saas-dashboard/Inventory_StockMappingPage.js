@@ -35,9 +35,14 @@ constructor(page) {
     this.stock_mapping_ubah_stok_field = '[data-testid="stock-mapping-change-stock__field__table"]'; // rounded rectangle shape
     this.stock_mapping_ubah_stok_value = '[data-testid="stock-mapping-change-stock__value__table"]'; // example: 100
     // Buttons
+    this.stock_mapping_make_all_button = '[data-testid="stock-mapping-make-all__text__table"]'
     this.stock_mapping_close_button = '[data-testid="__close"]';
     this.stock_mapping_kembali_button = '//*[text()="Kembali"]';
     this.stock_mapping_simpan_button = '//*[text()="Simpan Perubahan"]';
+    // dynamic component
+    this.stock_mapping_ubah_stok_dynamic = '[data-testid="stock-mapping-change-stock__'
+    this.stock_mapping_variasi_dynamic = '[data-testid="stock-mapping-variation__'
+    this.stock_mapping_current_stock_dynamic = '[data-testid="stock-mapping-current-stock__'
 }
 
 async validatePemetaanStokPage() {
@@ -55,7 +60,7 @@ async validatePemetaanStokPage() {
 
     // Validate stock mapping table
     // Validate marketplace column
-    await expect(this.page.locator(this.stock_mapping_nama_marketplace_title)).toHaveText('Nama marketplace');
+    await expect(this.page.locator(this.stock_mapping_nama_marketplace_title)).toHaveText('Nama Toko');
 
     let marketplace_icon = await this.page.locator(this.stock_mapping_nama_marketplace_icon, {timeout:5000}).count();
     for (let a = 0; a < marketplace_icon; a++) {
@@ -100,11 +105,75 @@ async clickCloseButton() {
 async clickKembaliButton() {
     await this.page.click(this.stock_mapping_kembali_button, {timeout:5000});
 }
+async clickSimpanButton(){
+    await this.page.click(this.stock_mapping_simpan_button, {timeout: 3000});
+}
+
+async clickBuatSemuaStokSepertiStokMaster(){
+    await this.page.click(this.stock_mapping_make_all_button, {timeout: 3000});
+}
 
 async validateOfflineChannelStockDisabled() {
     await expect(this.page.locator(this.stock_mapping_ubah_stok_field).nth(0)).toBeDisabled({timeout:5000});
 }
 
+async getMarketplaceStok(marketplace, shop){
+    let marketplace_stock = [];
+    switch(marketplace){
+        case('tiktok'):
+            const current_stock_value_tiktok = this.stock_mapping_current_stock_dynamic + marketplace + '__' + shop + '__value__table"]';
+            await this.page.locator(current_stock_value_tiktok).first().waitFor();
+            let stock_numbers_tiktok = await this.page.locator(current_stock_value_tiktok).count();
+            for (let a = 0; a < stock_numbers_tiktok; a++)  {
+                marketplace_stock.push(await this.page.locator(current_stock_value_tiktok).nth(a).textContent());
+            }
+            return marketplace_stock;
+        case('shopee'):
+            const current_stock_value_shopee = this.stock_mapping_current_stock_dynamic + marketplace + '__' + shop + '__value__table"]';
+            await this.page.locator(current_stock_value_shopee).first().waitFor();
+            let stock_number_shopee = await this.page.locator(current_stock_value_shopee).count();
+            for (let a = 0; a < stock_number_shopee; a++)  {
+                marketplace_stock.push(await this.page.locator(current_stock_value_shopee).nth(a).textContent());
+            }
+            return marketplace_stock;
+        case('tokopedia'):
+            const current_stock_value_tokopedia = this.stock_mapping_current_stock_dynamic + marketplace + '__' + shop + '__value__table"]';
+            await this.page.locator(current_stock_value_tokopedia).first().waitFor();
+            let stock_number_tokopedia = await this.page.locator(current_stock_value_tokopedia).count();
+            for (let a = 0; a < stock_number_tokopedia; a++)  {
+                marketplace_stock.push(await this.page.locator(current_stock_value_tokopedia).nth(a).textContent());
+            }
+            return marketplace_stock;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async doStockMappingDecrease(marketplace, shop){
+    switch(marketplace){
+        case('tiktok'):
+            const ubah_stock_field_tiktok = this.stock_mapping_ubah_stok_dynamic + marketplace + '__' + shop + '__field__table"]';
+            const current_stock_value_tiktok = this.stock_mapping_current_stock_dynamic + marketplace + '__' + shop + '__value__table"]';
+            let tiktokStock = await this.getMarketplaceStok(marketplace, shop);
+            let stock_number = await this.page.locator(ubah_stock_field_tiktok).count();
+            for (let i=0; i<stock_number; i++){
+                await expect(this.page.locator(ubah_stock_field_tiktok).nth(i)).toBeVisible();
+                await expect(this.page.locator(current_stock_value_tiktok).nth(i)).toBeVisible();
+                await this.page.locator(ubah_stock_field_tiktok).nth(i).fill('' + (parseInt(tiktokStock[i]) -2), {timeout: 2000});
+            }
+            await this.clickSimpanButton();
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+}
+
+async doStockMappingSameLikeStockMaster(){
+    await expect(this.page.locator(this.stock_mapping_make_all_button)).toBeVisible();
+    await this.clickBuatSemuaStokSepertiStokMaster();
+    await this.clickSimpanButton();
+    await this.page.waitForTimeout(2000);
+}
 
 }
 module.exports = {InventoryStockMappingPage};

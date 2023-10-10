@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const { ManagementInventoryStockInPage } = require("./ManagementInventory_StockInPage");
 class InventoryStockPage {
 
 constructor(page) {
@@ -22,7 +23,7 @@ constructor(page) {
     // Lihat Pergerakan Stok
     this.stock_lihat_pergerakan_stok_title = '[data-testid="stock-see-stock-movement__text__title"]';
     this.stock_lihat_pergerakan_stok_icon = '[data-testid="stock-see-stock-movement__image__icon"]';
-    this.stock_pemetaan_stok_button = '(//*[@data-testid="stock-stock-mapping__text__button"])[2]';
+    this.stock_pemetaan_stok_button = '[data-testid="stock-stock-mapping__text__button"]';
     this.stock_tambah_stok_baru_button = '[data-testid="stock-add-new-stock__text__button"]';
     this.stock_kurangi_stok_button = '[data-testid="stock-reduce-stock__text__button"]';
     // Stock Management List is Empty
@@ -214,6 +215,13 @@ async searchExactProductName(product_name) {
     await this.page.keyboard.press('Enter');
 }
 
+async searchWithProductName(product){
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.stock_cari_produk_title, product.product_name, {timeout:5000})
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(2000);
+}
+
 async searchSimilarProductName(product_name) {
     await this.page.waitForTimeout(1000);
     await this.page.fill(this.stock_cari_produk_title, product_name.name || product_name, {timeout:5000})
@@ -281,6 +289,16 @@ async getShopStockList() {
         shop_stocks.push(await this.page.locator(this.stock_shop_stock_title).nth(a).textContent());
     }
     return shop_stocks
+}
+
+async getShopStockMasterList() {
+    let shop_stocks_master = [];
+    await this.page.locator(this.stock_stok_master_value).first().waitFor();
+    let stock_numbers = await this.page.locator(this.stock_stok_master_value).count();
+    for (let a = 0; a < stock_numbers; a++)  {
+        shop_stocks_master.push(await this.page.locator(this.stock_stok_master_value).nth(a).textContent());
+    }
+    return shop_stocks_master;
 }
 
 async validateShopNameAndStock() {
@@ -458,6 +476,98 @@ async selectFilterShop(...shop) {
     await this.page.click(this.stock_filter_popup_apply, {timeout:5000});
 }
 
+async getStokMasterValue(){
+    await expect(this.page.locator(this.stock_stok_master_value)).toBeVisible();
+    let stokMaster = await this.page.textContent(this.stock_stok_master_value);
+    return stokMaster;
+}
+
+async getStokTokoOfflineValue(){
+    await expect(this.page.locator(this.stock_shop_offline_stock)).toBeVisible();
+    let stokOffline = await this.page.textContent(this.stock_shop_offline_stock);
+    return stokOffline;
+}
+
+async getStockTiktokList(){
+    let tiktok_stocks = [];
+    await this.page.locator(this.stock_shop_tiktok_stock).first().waitFor();
+    let stock_numbers = await this.page.locator(this.stock_shop_tiktok_stock).count();
+    for (let a = 0; a < stock_numbers; a++)  {
+        tiktok_stocks.push(await this.page.locator(this.stock_shop_tiktok_stock).nth(a).textContent());
+    }
+    return tiktok_stocks;
+}
+
+async validateAfterStockInTiktok(initialStokMaster, initialOfflineStok, initialStockTiktok){
+    let currentStockMaster = await this.getShopStockMasterList()
+    let currentStockOffline = await this.page.textContent(this.stock_shop_offline_stock);
+    let currentStockTiktok = await this.getStockTiktokList();
+    await expect(parseInt(currentStockOffline)).toBe(parseInt(initialOfflineStok) + 2);
+
+    for (let i=0; i<currentStockMaster.length; i++){
+        await expect(parseInt(currentStockMaster[i])).toBe(2 + parseInt(initialStokMaster[i]));
+    }
+    for (let j=0; j<currentStockTiktok.length; j++){
+        await expect(parseInt(currentStockTiktok[j])).toBe(2 + parseInt(initialStockTiktok[j]));
+    }
+}
+
+async validateAfterStockInTiktokWithVariant(initialStokMaster, initialOfflineStok, initialStockTiktok, numOfVariant){
+    let currentStockMaster = await this.getShopStockMasterList()
+    let currentStockOffline = await this.page.textContent(this.stock_shop_offline_stock);
+    let currentStockTiktok = await this.getStockTiktokList();
+    await expect(parseInt(currentStockOffline)).toBe(parseInt(initialOfflineStok) + (2 * numOfVariant));
+
+    for (let i=0; i<currentStockMaster.length; i++){
+        await expect(parseInt(currentStockMaster[i])).toBe(parseInt(2 + parseInt(initialStokMaster[i])));
+    }
+    for (let j=0; j<currentStockTiktok.length; j++){
+        await expect(parseInt(currentStockTiktok[j])).toBe((parseInt(initialStockTiktok[j])) + (2 * numOfVariant));
+    }
+}
+
+async validateAfterStockOutTiktok(initialStokMaster, initialOfflineStok, initialStockTiktok){
+    let currentStockMaster = await this.getShopStockMasterList()
+    let currentStockOffline = await this.page.textContent(this.stock_shop_offline_stock);
+    let currentStockTiktok = await this.getStockTiktokList();
+    await expect(parseInt(currentStockOffline)).toBe(parseInt(initialOfflineStok) - 2);
+
+    for (let i=0; i<currentStockMaster.length; i++){
+        await expect(parseInt(currentStockMaster[i])).toBe(parseInt(initialStokMaster[i]) - 2);
+    }
+    for (let j=0; j<currentStockTiktok.length; j++){
+        await expect(parseInt(currentStockTiktok[j])).toBe(parseInt(initialStockTiktok[j]) - 2);
+    }
+}
+
+async validateAfterStockOutTiktokWithVariant(initialStokMaster, initialOfflineStok, initialStockTiktok, numOfVariant){
+    let currentStockMaster = await this.getShopStockMasterList()
+    let currentStockOffline = await this.page.textContent(this.stock_shop_offline_stock);
+    let currentStockTiktok = await this.getStockTiktokList();
+    await expect(parseInt(currentStockOffline)).toBe(parseInt(initialOfflineStok) - (2 * numOfVariant));
+
+    for (let i=0; i<currentStockMaster.length; i++){
+        await expect(parseInt(currentStockMaster[i])).toBe(parseInt(parseInt(initialStokMaster[i]) - 2));
+    }
+    for (let j=0; j<currentStockTiktok.length; j++){
+        await expect(parseInt(currentStockTiktok[j])).toBe((parseInt(initialStockTiktok[j])) - (2 * numOfVariant));
+    }
+}
+
+async goToStockInFormPage(){
+    await expect(this.page.locator(this.stock_pilih_button)).toBeVisible();
+    await this.page.locator(this.stock_pilih_button).click()
+    await expect(this.page.locator(this.stock_tambah_stok_baru_button)).toBeVisible();
+    await this.page.locator(this.stock_tambah_stok_baru_button).click();
+}
+
+async goToStockOutFormPage(){
+    await expect(this.page.locator(this.stock_pilih_button)).toBeVisible();
+    await this.page.locator(this.stock_pilih_button).click()
+    await expect(this.page.locator(this.stock_kurangi_stok_button)).toBeVisible();
+    await this.page.locator(this.stock_kurangi_stok_button).click();
+}
+
 async validatePilihButton() {
     let pilih_button_count = await this.page.locator(this.stock_pilih_button).count();
     for (let a = 0; a < pilih_button_count; a++) {
@@ -588,5 +698,10 @@ async clickPopupBlanketButton() {
     await this.page.click(this.stock_popup_blanket_button, {timeout:5000});
 }
 
+async validateAfterStockMappingSameLikeMasterWithoutVariant(){
+    let stok_master = this.getShopStockMasterList();
+    let stok_tiktok = this.getStockTiktokList();
+    await expect(stok_master[0]).toEqual(stok_tiktok[0]);
+}
 }
 module.exports = {InventoryStockPage};

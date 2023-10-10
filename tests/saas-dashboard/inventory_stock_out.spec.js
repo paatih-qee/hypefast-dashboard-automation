@@ -379,3 +379,94 @@ test('Usability - Validate user melaka market stock out using product with varia
     // access to stock out product with variant
     await managementInventoryStockOutPage.stockOutProductWithVariant(product, product_variant1, product_variant2, product_variant3, product_variant4);
 });
+
+test('Usability - Verified user add stock out for Tiktok product, validate stock out form page ( tags: @melaka-usability-stock)', async ({page}) =>
+{    
+    const product1 = {product_name:'Auto botol minum plastik tiktok A', product_sku:'SKU-TIKTOK-A', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    // go to stock out form for selected product
+    await inventoryStockPage.searchWithProductName(product1);
+    await inventoryStockPage.goToStockOutFormPage();
+    await managementInventoryStockOutPage.validateStockOutUsabilityInitialPage(product1);
+});
+
+test('Usability - Verified user do stock out to product that available in Tiktok A and Tiktok B. Validate stock out decrease in Stok Master, Toko Offline, Tiktok A, and Tiktok B ( tags: @melaka-usability-stock)', async ({page}) =>
+{
+    // product that connected to Tiktok A and Tiktok B
+    const product = {product_name:'Auto Botol Minum Tiktok A and B', product_sku:'SKU-TIKTOK-AB', product_total_stock_out:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    // validate and get stok master, stok offline, and stok Tiktok A before do stock out
+    await inventoryStockPage.searchWithProductName(product);
+    let initialStokMaster = await inventoryStockPage.getShopStockMasterList();
+    let initialOfflineStok = await inventoryStockPage.getStokTokoOfflineValue();
+    let initialTiktokStok = await inventoryStockPage.getStockTiktokList();
+    // go to stock out form for selected product
+    await inventoryStockPage.goToStockOutFormPage();
+    // access to stock out page and do stock out
+    await managementInventoryStockOutPage.stockOutUsability(product);
+    // validate after do stock out
+    await inventoryStockPage.searchWithProductName(product);
+    await inventoryStockPage.validateAfterStockOutTiktok(initialStokMaster, initialOfflineStok, initialTiktokStok);
+});
+
+test('Usability - Verified user do stock out certain product that has variant in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline, Tiktok A ( tags: @melaka-usability-stock)', async ({page}) =>
+{
+        // product that connected to Tiktok A has variant
+        const product = {product_name:'Auto Headphone Tiktok A With Variant', product_sku:'HH-TIKTOK-W1', product_total_stock_out:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+        const product_variant1 = {variant_name:'White', variant_sku:'HH-TIKTOK-W1', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'10000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+        const product_variant2 = {variant_name:'Black', variant_sku:'HH-TIKTOK-B1', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'10000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+        const numOfVariant = 2;
+
+        await loginPage.loginWithPromotionAccount();
+        // access to daftar produk page
+        await homePage.goToInventoryManagementMenu();
+        await homePage.goToStockSubmenu();
+        // validate and get stok master, stok offline, and stok Tiktok A before do stock in
+        await inventoryStockPage.searchWithProductName(product);
+        let initialStokMaster = await inventoryStockPage.getShopStockMasterList();
+        let initialOfflineStok = await inventoryStockPage.getStokTokoOfflineValue();
+        let initialTiktokStok = await inventoryStockPage.getStockTiktokList();
+        // go to stock in form page for selected product
+        await inventoryStockPage.goToStockOutFormPage();
+        // access to stock in page and do stock in
+        await managementInventoryStockOutPage.stockOutWithVariantUsability(product, product_variant1, product_variant2);
+        // validate after do stock in
+        await inventoryStockPage.searchWithProductName(product);
+        await inventoryStockPage.validateAfterStockOutTiktokWithVariant(initialStokMaster, initialOfflineStok, initialTiktokStok, numOfVariant);
+});
+
+test('Usability - User do stock out certain product that has variant in Tiktok A and Tiktok B. Validate stock out decrease in Stok Master, Toko Offline, Tiktok A, and Tiktok B ( tags: @melaka-usability-stock)', async ({page}) =>
+{
+        // product that connected to Tiktok A and Tiktok B
+        const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+        const product = {product_name:'Auto kotak makan for tiktok a and tiktok b with variant', product_sku:'TIKTOK-BEKAL-AB-BLACK', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
+        const product_variant1 = {variant_name:'Black', variant_sku:'TIKTOK-BEKAL-AB-BLACK', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'10000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+        const product_variant2 = {variant_name:'Red', variant_sku:'TIKTOK-BEKAL-AB-RED', variant_total_stock_out:'2', variant_available_stock:'', variant_modal_price:'10000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
+        const numOfVariant = 2;
+
+        await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+        // access to daftar produk page
+        await homePage.goToInventoryManagementMenu();
+        await homePage.goToStockSubmenu();
+        // validate and get stok master, stok offline, and stok Tiktok A before do stock in
+        await inventoryStockPage.searchWithProductName(product);
+        let initialStokMaster = await inventoryStockPage.getShopStockMasterList();
+        let initialOfflineStok = await inventoryStockPage.getStokTokoOfflineValue();
+        let initialTiktokStok = await inventoryStockPage.getStockTiktokList();
+        // go to stock in form page for selected product
+        await inventoryStockPage.goToStockOutFormPage();
+        // access to stock in page and do stock in
+        await managementInventoryStockOutPage.stockOutWithVariantUsability(product, product_variant1, product_variant2);
+        // validate after do stock in
+        await inventoryStockPage.searchWithProductName(product);
+        await inventoryStockPage.validateAfterStockOutTiktokWithVariant(initialStokMaster, initialOfflineStok, initialTiktokStok, numOfVariant);
+});

@@ -167,6 +167,30 @@ async validateStockInInitialPageUsability(){
     await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
 }
 
+async validateStockInUsabilityInitialPage(product){
+    await this.page.locator(this.stock_in_title).first().waitFor();
+    //await expect(this.page.locator(this.stock_in_title)).toHaveText('Stok Masuk Baru'); // defect SAAS-2751
+    await expect(this.page.locator(this.stock_in_subtitle)).toHaveText('Seluruh kegiatan pergerakan stok produkmu.',{timeout:5000});
+    await expect(this.page.locator(this.warehouse_value)).toBeDisabled();
+    await expect(this.page.locator(this.category_activity_dropdown)).toBeEnabled();
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(product.product_name);
+    await expect(this.page.locator(this.save_button)).toBeDisabled();
+    await expect(this.page.locator(this.cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
+}
+
+async validateStockInUsabilityInitialPageWithVariant(product){
+    await this.page.locator(this.stock_in_title).first().waitFor();
+    //await expect(this.page.locator(this.stock_in_title)).toHaveText('Stok Masuk Baru'); // defect SAAS-2751
+    await expect(this.page.locator(this.stock_in_subtitle)).toHaveText('Seluruh kegiatan pergerakan stok produkmu.',{timeout:5000});
+    await expect(this.page.locator(this.warehouse_value)).toBeDisabled();
+    await expect(this.page.locator(this.category_activity_dropdown)).toBeEnabled();
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(product.product_name);
+    await expect(this.page.locator(this.save_button)).toBeEnabled();
+    await expect(this.page.locator(this.cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
+}
+
 async validateStockInAfterSelectCategory(){
     await this.page.locator(this.activity_date_value).first().waitFor();
     //await expect(this.page.locator(this.category_selected)).toHaveText("Stok Masuk/Pembelian"); // defect SAAS-3390
@@ -356,10 +380,49 @@ async singleUpdateStockIn(...product){
     }
 }
 
+async singleUpdateStockInUsability(...product){
+    await this.page.waitForTimeout(3000);
+    for (let x = 0; x < product.length; x++)  {
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        await this.page.fill(this.product_list_total_stock_in, '2');
+        await this.page.fill(this.product_list_modal_price, '10000');
+        const product_total_modal_price = await this.page.textContent(this.product_list_total_modal_price);
+        product[x].product_total_modal_price = product_total_modal_price.replace("Rp",'');
+        await this.page.fill(this.keyword_search_field,'');
+    }
+}
+
 async singleUpdateProductWithVariantStockIn(product,...product_variant){
     await this.page.waitForTimeout(3000);
     await this.page.fill(this.keyword_search_field,await product.product_name);
     await this.page.locator(this.product_list_select_first_list).first().waitFor();
+    // click expand variant
+    await this.page.click(this.product_list_available_variant);
+    await this.page.locator(this.product_list_variant_name).first().waitFor();
+    let product_varian_names = await this.getProductVarianNameInList();
+    for (let y = 0; y < product_variant.length; y++) {
+        let index = product_varian_names.indexOf(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.product_list_variant_name).nth(index)).toHaveText(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.product_list_variant_sku).nth(index)).toHaveText(await product_variant[y].variant_sku);
+        await this.page.fill(this.product_list_variant_total_stock_in+">> nth="+index, product_variant[y].variant_total_stock_in);
+        await this.page.fill(this.product_list_variant_modal_price+">> nth="+index, product_variant[y].variant_modal_price);
+        const variant_total_modal_price = await this.page.textContent(this.product_list_variant_total_modal_price+">> nth="+index);
+        console.log("variant ke = "+y +" "+await variant_total_modal_price);
+        product_variant[y].variant_total_modal_price = variant_total_modal_price.replace("Rp",'');    
+        console.log("variant ke = "+y +" "+await product_variant[y].variant_total_modal_price);
+    
+        // validate variant total modal tot stok in x mod price
+    }
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product.product_name);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product.product_sku);
+    // validate product jumlah stok masuk
+    // validate product harga modal
+    // validate product total harga modal
+    await this.page.fill(this.keyword_search_field,'');
+}
+
+async singleUpdateProductWithVariantStockInUsability(product,...product_variant){
     // click expand variant
     await this.page.click(this.product_list_available_variant);
     await this.page.locator(this.product_list_variant_name).first().waitFor();
@@ -785,6 +848,12 @@ async stockInChannelTiktok(...product){
     await this.saveStockIn();
 }
 
+async stockInUsability(...product){
+    await this.validateStockInUsabilityInitialPage(...product);
+    await this.singleUpdateStockInUsability(...product);
+    await this.saveStockIn();
+}
+
 async stockInChannelTiktokUsability(...product){
     await this.stockInSelectPembelianUsability();
     // select channel tiktok
@@ -832,6 +901,12 @@ async stockInProductWithVariantShopee(product, product_variant1, product_variant
     // select channel shopee
     await this.selectAndAddProductWithVariantFromPopup(product, product_variant1, product_variant2, product_variant3, product_variant4);
     await this.singleUpdateProductWithVariantStockIn(product, product_variant1, product_variant2, product_variant3, product_variant4);
+    await this.saveStockIn();
+}
+
+async stockInProductUsabilityWithVariant(product, product_variant1, product_variant2){
+    await this.validateStockInUsabilityInitialPageWithVariant(product);
+    await this.singleUpdateProductWithVariantStockInUsability(product, product_variant1, product_variant2);
     await this.saveStockIn();
 }
 
@@ -1091,6 +1166,32 @@ async stockInToLow(product){
     await this.singleUpdateStockIn(product);    
     await this.page.fill(this.product_list_total_stock_in, await product.using_stock);
     await this.saveStockIn(); 
+}
+
+async validateNewStockInPage(){
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.stock_in_title)).toHaveText('Tambah Stok Baru');
+    await expect(this.page.locator())
+}
+
+async stockInNew(...product){
+    await this.validateStockInInitialPage();
+    await this.page.fill(this.activity_date_value, await this.setDateAndTimeNew(0, -1));
+    await this.page.waitForTimeout(3000);
+    for (let x = 0; x < product.length; x++)  {
+        // await this.page.fill(this.keyword_search_field,await product[x].product_name);
+        // await this.page.locator(this.product_list_select_first_list).first().waitFor();
+        // await this.page.waitForTimeout(1000);
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        await this.page.fill(this.product_list_total_stock_in, '2');
+        await this.page.fill(this.product_list_modal_price, '10000');
+        const product_total_modal_price = await this.page.textContent(this.product_list_total_modal_price);
+        product[x].product_total_modal_price = product_total_modal_price.replace("Rp",'');
+        await this.page.fill(this.keyword_search_field,'');
+    }
+    await this.saveStockIn();
+
 }
 
 }

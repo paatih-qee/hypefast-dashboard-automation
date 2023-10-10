@@ -161,6 +161,17 @@ async validateStockOutInitialPage(){
     // await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
 }
 
+async validateStockOutUsabilityInitialPage(){
+    await this.page.locator(this.stock_out_title).first().waitFor();
+    await expect(this.page.locator(this.stock_out_title)).toHaveText('Stok Keluar Baru');
+    await expect(this.page.locator(this.stock_out_subtitle)).toHaveText('Seluruh kegiatan pergerakan stok produkmu.');
+    await expect(this.page.locator(this.warehouse_value)).toBeDisabled();
+    await expect(this.page.locator(this.category_activity_dropdown)).toBeEnabled();
+    await expect(this.page.locator(this.save_button)).toHaveText('Simpan');
+    await expect(this.page.locator(this.cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.cancel_button)).toHaveText('Kembali');
+}
+
 async validateStockOutAfterSelectCategory(){
     await this.page.locator(this.activity_date_value).first().waitFor();
     await expect(this.page.locator(this.activity_date_value)).toBeEnabled();
@@ -180,6 +191,16 @@ async stockOutCategorySelectBarangRusak(){
     await this.page.click(this.category_activity_dropdown_barang_rusak);
     await this.page.waitForTimeout(2000);
     await this.validateStockOutAfterSelectCategory();
+}
+
+async stockOutUsabilityCategorySelectBarangRusak(){
+    await this.validateStockOutUsabilityInitialPage();
+    await this.page.click(this.category_activity_dropdown);
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.category_activity_dropdown_penjualan)).toBeDisabled();
+    await expect(this.page.locator(this.category_activity_dropdown_barang_rusak)).toBeEnabled();
+    await this.page.click(this.category_activity_dropdown_barang_rusak);
+    await this.page.waitForTimeout(2000);
 }
 
 async getMovementInfoDetail(movement_info){
@@ -232,6 +253,18 @@ async singleUpdateStockOut(...product){
         await this.page.fill(this.keyword_search_field,await product[x].product_name);
         await this.page.locator(this.product_list_select_first_list).first().waitFor();
         await this.page.waitForTimeout(1000);
+        await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
+        await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
+        await this.page.fill(this.product_list_total_stock_out, '2');
+        const product_total_seling_price = await this.page.textContent(this.product_list_total_selling_price);
+        product[x].product_total_modal_price = product_total_seling_price.replace("Rp",'');
+        await this.page.fill(this.keyword_search_field,'');
+    }
+}
+
+async singleUpdateStockOutUsability(...product){
+    await this.page.waitForTimeout(3000);
+    for (let x = 0; x < product.length; x++)  {
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
         await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
         await this.page.fill(this.product_list_total_stock_out, '2');
@@ -372,6 +405,25 @@ async singleUpdateProductWithVariantStockOut(product,...product_variant){
     await this.page.fill(this.keyword_search_field,'');
 }
 
+async singleUpdateProductWithVariantStockOutUsability(product,...product_variant){
+    // click expand variant
+    await this.page.click(this.product_list_available_variant);
+    await this.page.locator(this.product_list_variant_name).first().waitFor();
+    let product_varian_names = await this.getProductVarianNameInList();
+    for (let y = 0; y < product_variant.length; y++) {
+        let index = product_varian_names.indexOf(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.product_list_variant_name).nth(index)).toHaveText(await product_variant[y].variant_name);
+        await expect(this.page.locator(this.product_list_variant_sku).nth(index)).toHaveText(await product_variant[y].variant_sku);
+        await this.page.fill(this.product_list_variant_total_stock_out+">> nth="+index, product_variant[y].variant_total_stock_out);
+        await this.page.fill(this.product_list_variant_selling_price+">> nth="+index, product_variant[y].variant_modal_price);
+        const variant_total_modal_price = await this.page.textContent(this.product_list_variant_total_selling_price+">> nth="+index);
+        product_variant[y].variant_total_modal_price = variant_total_modal_price.replace("Rp",'');    
+    }
+    await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product.product_name);
+    await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product.product_sku);
+    await this.page.fill(this.keyword_search_field,'');
+}
+
 async singleUpdateProductWithCostVariantStockOut(product,...product_variant){
     await this.page.waitForTimeout(3000);
     await this.page.fill(this.keyword_search_field,await product.product_name);
@@ -426,6 +478,12 @@ async stockOutRusakDanHilang(...product){
     await this.selectAndAddProductFromPopup(...product);
     await this.singleUpdateStockOut(...product);
     await this.saveStockOut(); 
+}
+
+async stockOutUsability(...product){
+    await this.validateStockOutUsabilityInitialPage();
+    await this.singleUpdateStockOutUsability(...product);
+    await this.saveStockOut();
 }
 
 async stockOutWithCostPriceRusakDanHilang(...product){
@@ -512,6 +570,12 @@ async stockOutWithCostProductWithVariant(product, product_variant1, product_vari
     await this.stockOutCategorySelectBarangRusak();
     await this.selectAndAddProductWithCostVariantFromPopup(product, product_variant1, product_variant2);
     await this.singleUpdateProductWithCostVariantStockOut(product, product_variant1, product_variant2);
+    await this.saveStockOut();
+}
+
+async stockOutWithVariantUsability(product, product_variant1, product_variant2){
+    await this.validateStockOutUsabilityInitialPage();
+    await this.singleUpdateProductWithVariantStockOutUsability(product, product_variant1, product_variant2);
     await this.saveStockOut();
 }
 
