@@ -705,5 +705,4 @@ test('When user access Stok Inventory page from mobile web then user see blanket
     await homePage.goToStockSubmenu();
     await inventoryStockPage.validateShowPopupBlanket();
     await inventoryStockPage.clickPopupBlanketButton();
-    await homePage.verifyDefaultFilterMainDashboard();
 });

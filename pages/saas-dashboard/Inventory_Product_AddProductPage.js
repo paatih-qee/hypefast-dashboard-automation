@@ -193,6 +193,9 @@ constructor(page) {
     this.popup_delete_button_detach = '[data-testid="delete-product-modal__button__detach"]';
     this.success_detach_snackbar = '[data-testid="melaka-detach-product__snackbar__success__message"]';
     this.popup_delete_close_icon = '[data-testid="delete-product-modal__close"]';
+    // hint
+    this.add_product_master_hint = '[data-testid="info-content__text__offline-channel--description"]';
+    this.add_product_shop_hint = '[data-testid="info-content__text__shop-name"]';
 }
     
 async validateAddProductInitialState(){
@@ -1005,6 +1008,30 @@ async deleteCreatedShopChannelTab(tabs, product){
         default:
             throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
     }
+}
+
+async validateHintAddProduct(){
+    await expect(this.page.locator(this.add_product_master_hint)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.add_product_master_hint)).toHaveText('Perhatian!Semua perubahan yang Kamu lakukan di Melaka akan berdampak pada channel Marketplace lainnya.');
+    await expect(this.page.getByText('Pilih foto terbaik untuk produkmu, wajib memilih')).toBeVisible({timeout:5000});
+    await expect(this.page.getByText('minimal 1 foto, dan maksimal 9 foto.')).toBeVisible({timeout:5000});
+    await this.page.click(this.product_name_value);
+    await expect(this.page.getByText('Buat nama produk yang menarik dengan minimal 5 karakter, maksimal 255 karakter.')).toBeVisible({timeout:5000});
+    await this.page.click(this.product_description_value);
+    await expect(this.page.getByText('Jelaskan produkmu. Maksimal 3000 karakter.')).toBeVisible({timeout:5000});
+    await this.page.click(this.product_price_value);
+    await expect(this.page.getByText('Berapa harga jual produkmu?')).toBeVisible({timeout:5000});
+    await expect(this.page.getByText('Berlaku juga untuk harga jual Reseller di Melaka Market')).toBeVisible({timeout:5000});
+    await this.page.click(this.product_min_purchase_value);
+    await expect(this.page.getByText('Jumlah minimal pembelian.')).toBeVisible({timeout:5000});
+    await expect(this.page.getByText('Tidak berlaku untuk Melaka Market')).toBeVisible({timeout:5000});
+    await this.page.click(this.product_weight_value);
+    await expect(this.page.getByText('Tentukan berat produk dalam g (gram). Hal ini akan mempengaruhi pengiriman.')).toBeVisible({timeout:5000});
+}
+
+async validateHintShopForm(marketplace){
+    await expect(this.page.locator(this.add_product_shop_hint)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.add_product_shop_hint)).toHaveText(await marketplace);
 }
 
 }

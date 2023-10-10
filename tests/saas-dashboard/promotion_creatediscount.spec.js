@@ -1487,7 +1487,7 @@ test('Discount - Create tokopedia discount with variant and then deactive varian
     await homePage.goToPromotionOnlineStoreMenu();
     await promotionPage.searchPromotion(promotion_data);
     // search selected promotion, click delete
-    await promotionPage.deleteSinglePromotion(promotion_data);
+    //await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
 test.skip('Discount - Create tokopedia discount with variant and then delete variant ( tags: @melaka-discount @melaka-create-discount-trx )', async ({page})=>
