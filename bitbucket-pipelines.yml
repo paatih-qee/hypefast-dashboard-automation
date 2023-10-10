@@ -261,6 +261,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-production-pos-mobile-mobile-phone
+      name: 'Mobile Phone Production E2E Test Point Of Sales'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @melaka-pos-production --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
   - step: &saas-nightly-api-inventory-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly API Inventory Single Worker'
@@ -1502,6 +1514,7 @@ pipelines:
         - step: *e2e-production-dashboard-user-onb
         - step: *e2e-production-dashboard-promotion
         - step: *e2e-production-dashboard-others-parallel
+        - step: *e2e-production-pos-mobile-mobile-phone
     melaka-nightly-test-automation-test-non-promotion:
       - step: *install-dependencies
       - parallel:
@@ -1719,6 +1732,7 @@ pipelines:
         - step: *e2e-production-dashboard-user-onb
         - step: *e2e-production-dashboard-promotion
         - step: *e2e-production-dashboard-others-parallel
+        - step: *e2e-production-pos-mobile-mobile-phone
       # must be final step
       - step: *end-check
     watch-pipeline:

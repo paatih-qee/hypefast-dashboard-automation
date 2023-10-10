@@ -183,7 +183,11 @@ constructor(page) {
     this.cashier_transaction_order_receipt_content_status_order_label = '[data-testid="order-cashier__text__status-label"]';
     this.cashier_transaction_order_receipt_content_status_order_value = '[data-testid="order-cashier__text__status-value"]';
     this.cashier_transaction_order_receipt_content_payment_method_label = '[data-testid="order-cashier__text__payment-status-label"]';
-    this.cashier_transaction_order_receipt_content_payment_method_value = '[data-testid="order-cashier__text__payment-status-value"]';    
+    this.cashier_transaction_order_receipt_content_payment_method_value = '[data-testid="order-cashier__text__payment-status-value"]';
+    // POS Blanket
+    this.cashier_pos_blanket_title = '[data-testid="order-cashier__text__download-popup-title"]';
+    this.cashier_pos_blanket_description = '[data-testid="order-cashier__text__download-popup-description"]';
+    this.cashier_pos_blanket_download_button = '[data-testid="order-cashier__button__download-popup-action"]';
 }
 
 async validateDefaultProductList() {
@@ -1484,6 +1488,23 @@ async validateDiscountFieldOnlyAllowIntegerOnly(discount_type) {
             expect(get_greater_than_max_percentage_value).toBe('0');
             break;
     }
+}
+
+async validatePosBlanket() {
+    const pos_blanket_title = 'Rasakan Pengalaman Terbaik Fitur Ini di Aplikasi POS Melaka!'
+    const pos_blanket_description = 'Untuk mengakses fitur ini, kamu bisa membukanya melalui aplikasi POS Melaka.'
+
+    // Validate content pos blanket on mobile phone
+    await expect(this.page.locator(this.cashier_pos_blanket_title)).toHaveText(pos_blanket_title);
+    await expect(this.page.locator(this.cashier_pos_blanket_description)).toHaveText(pos_blanket_description);
+    // Validate url redirection after user click download pos button
+    await this.page.waitForSelector(this.cashier_pos_blanket_download_button);
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.cashier_pos_blanket_download_button)
+      ]);
+    await expect(page2).toHaveURL('https://play.google.com/store/apps/details?id=app.melaka.pos.twa');
+    await page2.close();
 }
     
 }

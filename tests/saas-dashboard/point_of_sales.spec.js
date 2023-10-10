@@ -1650,3 +1650,17 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     // Validate minimum and maximum character of zip code field on add recipient form
     await pointOfSalesProductListpage.validateMinAndMaxZipCodeField(recipient_data);
 });
+
+test('Validate pos blanket will shown when user access cashier menu on mobile phone ( tags: @point-of-sales @melaka-pos-production )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate pos blanket will shown when user access cashier menu on mobile phone
+    await pointOfSalesProductListpage.validatePosBlanket();
+});
