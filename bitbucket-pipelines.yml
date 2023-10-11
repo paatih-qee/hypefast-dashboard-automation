@@ -583,7 +583,7 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &saas-nightly-phone-melaka-point-of-sales-multi-worker
-      name: 'Point Of Sales - Multi Worker'
+      name: 'Point Of Sales - Mobile Phone Platform'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
         - playwright
@@ -1546,6 +1546,7 @@ pipelines:
         - step: *saas-nightly-desktop-melaka-reporting-tool-single-worker
         - step: *saas-nightly-desktop-melaka-my-balance-multi-worker
         - step: *saas-nightly-desktop-usability-stock
+        - step: *saas-nightly-phone-melaka-point-of-sales-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
