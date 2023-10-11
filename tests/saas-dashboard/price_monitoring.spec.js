@@ -397,3 +397,60 @@ test('Validate filter marketplace price monitoring ( tags: @price-monitoring @sm
     await keywordDetails.validateKeywordDetailsSummaryCalculation(tokopedia_summaries);
     await keywordDetails.validateAllAlertedProductFilteredByMarketplace('tokopedia');
 });
+
+test('Validate import(semi colon delimiter) using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+{
+    // Test data
+    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_FREE_NO_KEYWORD_PASSWORD']}
+    const new_keyword_path = './utils/source-files/sc-two-keyword-template.csv';
+    const filename1 = 'sc-two-keyword-template.csv';
+    const new_keyword_data1 = {keyword:'Bohopanna Baby Jump Suite Rock',price_rules:'> Rp 62.000',discount_rules:'>= 3%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
+    const new_keyword_data2 = {keyword:'Bohopanna Baby jeans gentle',price_rules:'= Rp 62.000',discount_rules:'= 3%',freq_rules:'Mingguan',channel_rules:'tokopedia'};
+    const similar_keyword_path = './utils/source-files/sc-similar-keyword.csv';
+    const filename2 = 'sc-similar-keyword.csv';
+    const similar_keyword_data1 = {keyword:'Bohopanna Baby Jump Suite Rock',price_rules:'<= Rp 72.000',discount_rules:'<= 30%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
+    const similar_keyword_data2 = {keyword:'Bohopanna Baby jeans gentle',price_rules:'< Rp 72.000',discount_rules:'= 20%',freq_rules:'Mingguan',channel_rules:'tokopedia'};
+    const different_keyword_path = './utils/source-files/sc-two-different-keyword.csv';
+    const filename3 = 'sc-two-different-keyword.csv';
+    const different_keyword_data = {keyword:'Soleram Sendal',price_rules:'> Rp 62.000',discount_rules:'>= 3%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
+
+    // Go to register page
+    await registerPage.goToRegisterPage();
+    // Register using new data
+    await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
+    await mailtrapPage.verifyEmail(await new_user1.email);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
+    // price monitoring
+    await homePage.goToPriceMonitoringMenu();
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithValidFile(new_keyword_path, filename1);
+    await addKeyword.validateSnackbarImportSuccess('2', '2');
+    await priceMonitor.validateNotificationImportSuccess();
+    await priceMonitor.searchKeyword(new_keyword_data1.keyword);
+    await priceMonitor.validateKeywordResult(new_keyword_data1);
+    await priceMonitor.searchKeyword(new_keyword_data2.keyword);
+    await priceMonitor.validateKeywordResult(new_keyword_data2);
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithValidFile(similar_keyword_path, filename2);
+    await addKeyword.validateSnackbarImportSuccess('2', '2');
+    await priceMonitor.validateNotificationImportSuccess();
+    await priceMonitor.searchKeyword(similar_keyword_data1.keyword);
+    await priceMonitor.validateKeywordResult(similar_keyword_data1);
+    await priceMonitor.searchKeyword(similar_keyword_data2.keyword);
+    await priceMonitor.validateKeywordResult(similar_keyword_data2);
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateUploadWithValidFile(different_keyword_path , filename3);
+    await addKeyword.validateSnackbarImportSuccess('1', '2');
+    await priceMonitor.validateNotificationImportPartialSuccess();
+    await priceMonitor.searchKeyword(different_keyword_data.keyword);
+    await priceMonitor.validateKeywordResult(different_keyword_data);
+    await priceMonitor.clickAddKeywordButton();
+    await addKeyword.validateImportReachDailyLimit();
+});
