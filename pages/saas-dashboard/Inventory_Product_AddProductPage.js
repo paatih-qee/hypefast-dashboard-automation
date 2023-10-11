@@ -196,6 +196,8 @@ constructor(page) {
     // hint
     this.add_product_master_hint = '[data-testid="info-content__text__offline-channel--description"]';
     this.add_product_shop_hint = '[data-testid="info-content__text__shop-name"]';
+    this.add_product_shop_product_link = '[data-testid="info-content__text__link-product-name"]';
+    this.add_product_hint_problematic_variant = '[data-testid="info-content__image__error-info-message"]';
 }
     
 async validateAddProductInitialState(){
@@ -1032,6 +1034,23 @@ async validateHintAddProduct(){
 async validateHintShopForm(marketplace){
     await expect(this.page.locator(this.add_product_shop_hint)).toBeVisible({timeout:10000});
     await expect(this.page.locator(this.add_product_shop_hint)).toHaveText(await marketplace);
+}
+
+async validateProductLink(product_link){
+    await expect(this.page.locator(this.add_product_shop_product_link)).toBeVisible({timeout:10000});
+    product_link = await this.page.textContent(this.add_product_shop_product_link);
+    await this.page.click(this.add_product_shop_product_link);
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+    ]);
+    await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(await product_link);
+    await newPage.close();
+}
+
+async validateProblematicHint(){
+    await expect(this.page.locator(this.add_product_hint_problematic_variant)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.add_product_hint_problematic_variant)).toHaveText('Ups, Ada masalah pada variant produk, mohon perbaiki sebelum melakukan save kembali!');
 }
 
 }

@@ -1118,3 +1118,140 @@ test('Verified user validate edit melaka market product - validate user delete m
     await inventoryProductAddProductPage.revalidateShopSelection('melaka', melakamarket);
     await inventoryProductAddProductPage.deleteCreatedShopChannelTab('melaka', add_product);
 });
+
+test('Verified user validate hint product shop - validate hint and product link tokopedia (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: 'auto new tokped 01020623' , description:'', price:'', stock:'', weight:'', product_sku:'ant020601', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const product_link = '';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to shop channel tab
+    await inventoryProductAddProductPage.accessShopChannelTab('tokopedia', tokopedia);
+    // validate initial value edit shop tab
+    await inventoryProductAddProductPage.validateHintShopForm(tokopedia);
+    await inventoryProductAddProductPage.validateProductLink(product_link);
+});
+
+test('Verified user validate hint product shop - validate hint and product link shopee (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: 'Auto shopee ended 01' , description:'', price:'', stock:'', weight:'', product_sku:'ASE01', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const product_link = '';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to shop channel tab
+    await inventoryProductAddProductPage.accessShopChannelTab('shopee', shopee);
+    // validate initial value edit shop tab
+    await inventoryProductAddProductPage.validateHintShopForm(shopee);
+    await inventoryProductAddProductPage.validateProductLink(product_link);
+});
+
+test('Verified user validate hint product shop - validate hint and product link tiktok (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: 'Auto charger HP tiktok A usb' , description:'', price:'', stock:'', weight:'', product_sku:'TIKTOK-CHARGER-A', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const product_link = '';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to shop channel tab
+    await inventoryProductAddProductPage.accessShopChannelTab('tiktok', tiktok);
+    // validate initial value edit shop tab
+    await inventoryProductAddProductPage.validateHintShopForm(tiktok);
+    await inventoryProductAddProductPage.validateProductLink(product_link);
+});
+
+test('Verified user validate hint product shop - validate hint and product link melaka market (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const add_product = {name: 'auto melaka market 090501' , description:'', price:'', stock:'', weight:'', product_sku:'amm-090501-s', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+    const product_link = '';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to shop channel tab
+    await inventoryProductAddProductPage.accessShopChannelTab('melaka', melakamarket);
+    // validate initial value edit shop tab
+    await inventoryProductAddProductPage.validateHintShopForm(melakamarket);
+    await inventoryProductAddProductPage.validateProductLink(product_link);
+});
+
+test('Verified user validate hint product shop - validate hint for problematic product (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
+    const add_product = {name: 'chino party 20230524' , description:'', price:'', stock:'', weight:'', product_sku:'CHI-Z-09460', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+    const product_link = '';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to shop channel tab
+    await inventoryProductAddProductPage.accessShopChannelTab('melaka', melakamarket);
+    // validate initial value edit shop tab
+    await inventoryProductAddProductPage.validateHintShopForm(melakamarket);
+    await inventoryProductAddProductPage.validateProblematicHint();
+});
