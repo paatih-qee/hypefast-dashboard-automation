@@ -5,6 +5,8 @@ const randomizer = require('../../helper/randomizer_user_saas');
 let saaSDashboard, landingPage, registerPage, loginPage, editProfilePage, homePage, mailtrapPage, 
 myOrderPage,mpConnectionPage, editProfileChangeEmailPage, env
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);

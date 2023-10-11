@@ -413,7 +413,7 @@ constructor(page) {
     this.my_order_detail_popup_recipient_city = '[data-testid="my-order-detail-popup__text__receiver-city__value"]';
     this.my_order_detail_popup_recipient_zip_code = '[data-testid="my-order-detail-popup__text__receiver-zip-code__value"]';
     this.my_order_detail_popup_expand_detail_order_button = '[data-testid="my-order-detail-popup__expand-button"]';
-    this.my_order_detail_popup_notes = '[data-testid="my-ordermyorder-detail-popup__text__buyer-notes__value"]';
+    this.my_order_detail_popup_notes = '[data-testid="my-order-detail-popup__text__buyer-notes__value"]';
 }
 
 async directlyGoToMyOrderPage() {

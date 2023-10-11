@@ -25,6 +25,9 @@ constructor(page) {
     this.cashier_product_list_no_product_found_empty_state_title = '[data-testid="order-cashier__title__empty-state"]';
     this.cashier_product_list_no_product_found_empty_state_description = '[data-testid="order-cashier__description__empty-state"]';
     this.cashier_product_list_product_no_stock_label = '[data-testid="order-cashier__text__list_empty-stock-label"]';
+    this.cashier_product_list_scan_button = '[data-testid="order-cashier__button__scan-button-entry-point"]';
+    this.cashier_product_list_video_scan_camera = '[data-testid="order-cashier__video__scan-camera"]';
+    this.cashier_product_list_video_scan_close_button = '[data-testid="order-cashier__button__scan-button-close-button"]:visible';
     // Preview popup
     this.cashier_preview_title = '[data-testid="order-cashier__text__preview-title"]';
     this.cashier_preview_bulk_delete_button = '[data-testid="order-cashier__button__preview-delete-all-cart"]';
@@ -79,8 +82,6 @@ constructor(page) {
     this.cashier_add_recipient_zip_code_field = '[data-testid="order-cashier__input__add-recipient-modal-zip-code"]';
     this.cashier_add_recipient_zip_code_field_error = '[data-testid="order-cashier__input__add-recipient-modal-zip-code__error"]';
     this.cashier_add_recipient_save_button = '[data-testid="order-cashier__button__add-recipient-modal-save"]';
-
-    
     // Choose payment method popup
     this.cashier_choose_payment_popup_title = '[data-testid="order-cashier__payment-select__text__modal-title"]';
     this.cashier_choose_payment_popup_choose_payment_title = '[data-testid="order-cashier__payment-select__text__input-title"]';
@@ -1119,11 +1120,17 @@ async searchProduct(search_value) {
 }
 
 async clickBackFromPreviewPopup() {
+    // Click back button from preview cart popup
     await this.page.click(this.cashier_preview_close_button, {timeout:20000});
 }
 
 async clickPayNowButton() {
     await this.page.click(this.cashier_product_list_pay_now_button, {timeout:20000});
+}
+
+async clickBackFromPaymentPopup() {
+    // Click back button from payment popup
+    await this.page.click(this.cashier_payment_popup_back_button, {timeout:20000});
 }
 
 async validateDefaultPaymentStillSelectedWhenUserCancelChangePayment(payment_method) {
@@ -1506,7 +1513,37 @@ async validatePosBlanket() {
     await expect(page2).toHaveURL('https://play.google.com/store/apps/details?id=app.melaka.pos.twa');
     await page2.close();
 }
-    
+
+async validateCameraScannerOpened() {
+    // Validate scanner camera will be opened after user click scan button on mobile
+    await expect(this.page.locator(this.cashier_product_list_video_scan_camera, {timeout:50000})).toBeVisible();
+}
+
+async clickScanCameraButton() {
+    // Click scan camera button
+    await this.page.click(this.cashier_product_list_scan_button, {timeout:50000});
+}
+
+async closeCameraScanner() {
+    // Close camera scanner
+    await this.page.click(this.cashier_product_list_video_scan_close_button, {timeout:50000});
+}
+
+async validateIconScanner() {
+    // Validate scan button is visible and enable on mobile
+    await expect(this.page.locator(this.cashier_product_list_scan_button, {timeout:50000})).toBeEnabled();
+    // Validate scanner camera will be opened after user click scan button on mobile
+    await this.clickScanCameraButton();
+    // Validate scanner camera will be opened after user click scan button on mobile
+    await this.validateCameraScannerOpened();
+    // Validate default preview and pay now button is disable
+    await this.validateDefaultPreviewAndPayButtonProductList()
+    // Validate default total product counter
+    await expect(this.page.locator(this.cashier_product_list_total_product_counter)).toHaveText('0 produk');
+    // Validate default total order price
+    await expect(this.page.locator(this.cashier_product_list_total_order_price)).toHaveText('Rp 0');
+}
+
 }
 
 

@@ -234,7 +234,7 @@ test('Validate if the input three char text of product name on the search field 
     await pointOfSalesProductListpage.validateSearchResult(search_key);
 });
 
-test('[Defect SAAS-9657] Validate if the input full sku number on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('[Defect SAAS-9657] Validate if the input full sku number on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key_by_sku = 'SOF-H-34294'
@@ -293,7 +293,7 @@ test('Validate filter empty state of product not found will shown ( tags: @point
     await pointOfSalesProductListpage.validateProductNotFoundState();
 });
 
-test('[Defect SAAS-9652] Validate if the input full product name and variant on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('[Defect SAAS-9652] Validate if the input full product name and variant on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key_by_product_name = 'Soft Case Handphone - Hitam Merah'
@@ -1663,4 +1663,138 @@ test('Validate pos blanket will shown when user access cashier menu on mobile ph
     await homePage.goToCashierMenu();
     // Validate pos blanket will shown when user access cashier menu on mobile phone
     await pointOfSalesProductListpage.validatePosBlanket();
+});
+
+test('Validate scan icon will shown beside search field on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate scan icon will shown beside search field on mobile
+    await pointOfSalesProductListpage.validateIconScanner();
+});
+
+test('Validate existing cart not resetting and still on the cart when user open scan camera and click back from camera scanner on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
+    // Validate total order price after user select product and add quantity after open camera scan
+    await pointOfSalesProductListpage.clickScanCameraButton();
+    await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1);
+    await pointOfSalesProductListpage.validateTotalNumberOfProductAndQuantityOnProductList(product_variant_1);
+    // Validate total order price after user select product and add quantity after close camera scan
+    await pointOfSalesProductListpage.closeCameraScanner();
+    await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1);
+    await pointOfSalesProductListpage.validateTotalNumberOfProductAndQuantityOnProductList(product_variant_1);
+});
+
+test('Validate user will redirected to the camera scanner when user go to preview cart popup pass through the camera scanner entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const payment_data = {method:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
+    // Validate total order price after user select product and add quantity after open camera scan
+    await pointOfSalesProductListpage.clickScanCameraButton();
+    await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1);
+    await pointOfSalesProductListpage.validateTotalNumberOfProductAndQuantityOnProductList(product_variant_1);
+    // Go to preview cart popup
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1);
+    // Click back from preview cart popup
+    await pointOfSalesProductListpage.clickBackFromPreviewPopup();
+    // Validate scanner camera will be opened
+    await pointOfSalesProductListpage.validateCameraScannerOpened();
+});
+
+test('Validate user will redirected to the camera scanner when user go to payment popup pass through the camera scanner entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
+    // Validate total order price after user select product and add quantity after open camera scan
+    await pointOfSalesProductListpage.clickScanCameraButton();
+    await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1);
+    await pointOfSalesProductListpage.validateTotalNumberOfProductAndQuantityOnProductList(product_variant_1);
+    // Go to payment popup
+    await pointOfSalesProductListpage.clickPayNowButton();
+    // Click back from payment popup
+    await pointOfSalesProductListpage.clickBackFromPaymentPopup();
+    // Validate scanner camera will be opened
+    await pointOfSalesProductListpage.validateCameraScannerOpened();
+});
+
+test('Validate user will redirected to the product list when user go to preview cart popup pass through the product list entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click back from preview cart popup
+    await pointOfSalesProductListpage.clickBackFromPreviewPopup();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1, product_variant_2);
+});
+
+test('Validate user will redirected to the product list when user go to payment popup pass through the product list entry point on pwa pos ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Go to payment popup
+    await pointOfSalesProductListpage.clickPayNowButton();
+    // Click back from payment popup
+    await pointOfSalesProductListpage.clickBackFromPaymentPopup();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1, product_variant_2);
 });
