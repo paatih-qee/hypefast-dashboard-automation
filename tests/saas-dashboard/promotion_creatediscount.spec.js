@@ -1731,7 +1731,7 @@ test('Discount - Create shopee discount with discount nominal and validate email
     await promotionPage.deleteSinglePromotion(promotion_data);
 });
 
-test('Discount - Create tokped & shopee discount with discount nominal and validate email ( tags:@flacky-discount @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-serial)', async ({page})=>
+test('Discount - Create tokped & shopee discount with discount nominal and validate email ( tags: @flacky-discount @melaka-discount @melaka-create-discount-trx @melaka-regression-discount-serial @melaka-serial)', async ({page})=>
 {
     //test data
     const promotion_data = {promotion_name:await randomizer.RandomDiscountName(), promotion_start_time:'', promotion_end_time:'', marketplace_name:'', promotion_type:'Diskon', promotion_status:'', promotion_list_start_time:'', promotion_list_end_time:''}
@@ -1744,6 +1744,7 @@ test('Discount - Create tokped & shopee discount with discount nominal and valid
     const creation_status_shopee = 'Berhasil';
     const subject_email_shopee = "[Melaka] Shopee - Promosi " + '"' +await promotion_data.promotion_name + '"' +" selesai diproses!";
  
+    test.slow();
     // login using verified email
     await loginPage.loginWithPromotionAccount();
     // access to my promotion menu

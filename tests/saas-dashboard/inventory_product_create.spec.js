@@ -360,7 +360,7 @@ test('Verified user validate add product shop - validate tiktok form (tags:@tikt
     await inventoryProductAddProductPage.validateInitialChannelForm('tiktok', add_product);
 });
 
-test('Verified user validate add product shop - validate tiktok disabled (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @tiktok-test-done @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product shop - validate tiktok is enabled(tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @tiktok-test-done @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -914,7 +914,7 @@ test('Verified user validate edit product - add and remove melaka market form (t
     await inventoryProductAddProductPage.deleteShopChannelTab('melaka');
 });
 
-test('Verified user validate detach product - validate detach tokopedia form popup(tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate detach product - validate detach tokopedia form popup(tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'auto detach topeng 031023007' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-35228', min_purchase:'1'}
     const shopee = 'Adii Shop';

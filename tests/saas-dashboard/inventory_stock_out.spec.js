@@ -99,7 +99,7 @@ test('Usability - User do stock out certain product non variant that available i
     /* Test Cases Link :
         - testcase/melaka/management-inventory/User do stock out certain product non variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A.txt
     */
-    const product1 = {name:'Auto Botol Minum Plastik Tiktok A', product_sku:'SKU-TIKTOK-A', product_name: 'Auto Botol Minum Plastik Tiktok A', sku: 'SKU-TIKTOK-A', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
+    const product1 = {name:'Auto botol minum plastik tiktok A', product_sku:'SKU-TIKTOK-A', product_name: 'Auto botol minum plastik tiktok A', sku: 'SKU-TIKTOK-A', product_available_stock:'',product_modal_price:'',product_total_modal_price:'0', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
 
     // login using verified user (connect to all MP)
     await loginPage.loginWithPromotionAccount();

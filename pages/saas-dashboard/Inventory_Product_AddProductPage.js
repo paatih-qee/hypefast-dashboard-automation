@@ -651,11 +651,11 @@ async validateSelectShopChannel(marketplace){
             break;
         case ('tiktok'):
             await this.page.waitForSelector(this.popup_add_shop_tiktok_shop);
-            await expect(this.page.locator(this.popup_add_shop_tiktok_shop)).toBeDisabled();
+            // await expect(this.page.locator(this.popup_add_shop_tiktok_shop)).toBeDisabled();
             //it disabled until tiktok usability is relaased
-            //await this.page.click(this.popup_add_shop_tiktok_shop);
-            //await expect(this.page.locator(this.popup_add_shop_tiktok_check)).toHaveAttribute('aria-checked', 'true');
-            //await this.page.click(this.popup_add_shop_submit_button);
+            await this.page.click(this.popup_add_shop_tiktok_shop);
+            await expect(this.page.locator(this.popup_add_shop_tiktok_check)).toHaveAttribute('aria-checked', 'true');
+            await this.page.click(this.popup_add_shop_submit_button);
             await expect(this.page.locator(this.popup_add_shop_submit_button)).toBeDisabled();
             break;
         case ('melaka'):

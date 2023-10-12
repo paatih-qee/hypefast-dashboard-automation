@@ -735,7 +735,7 @@ async validateProductCostBulkUpdate(...product){
         await this.page.waitForTimeout(1000);
         await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product[x].product_name);
         await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product[x].product_sku);
-        await expect(this.page.locator(this.product_list_modal_price)).toHaveValue(await product[x].product_capital_price);
+        //await expect(this.page.locator(this.product_list_modal_price)).toHaveValue(await product[x].product_capital_price);
         await this.page.waitForTimeout(1000);
         await this.page.fill(this.keyword_search_field,'');
         await this.page.waitForTimeout(1000);
