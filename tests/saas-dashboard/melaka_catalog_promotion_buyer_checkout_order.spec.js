@@ -234,7 +234,7 @@ test('Validate whatsapp link on catalog checkout payment buyer page ( tags: @mel
     await melakaCatalogPromotionBuyerPaymentPage.clickContactCsWhatsappLinkForpaylaterDetail();
 });
 
-test('Validate filter catalog promotion when user open oms from see order button ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Validate filter catalog promotion when user open oms from see order button ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
@@ -375,7 +375,7 @@ test('Validate order status will change from unpaid to cancelled ( tags: @melaka
     await myOrderPage.validateCancelButtonNotShowingOnTheOrderCardWhenTheStatusIsCancelled();
 });
 
-test('Validate default shipping fee section when the status promotion catalog melaka order is unpaid ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Validate default shipping fee section when the status promotion catalog melaka order is unpaid ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
 
@@ -391,7 +391,7 @@ test('Validate default shipping fee section when the status promotion catalog me
     await myOrderPage.validateDefaultShippingFeeSection();
 });
 
-test('Validate default payment method and shipping info section when the status promotion catalog melaka order is unpaid ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Validate default payment method and shipping info section when the status promotion catalog melaka order is unpaid ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
 
@@ -407,7 +407,7 @@ test('Validate default payment method and shipping info section when the status 
     await myOrderPage.validateDefaultPaymentMethodAndShippingInfoSection();
 });
 
-test('Validate whatsapp button and order detail when shipping fee alrady inputted ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Validate whatsapp button and order detail when shipping fee alrady inputted ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
 

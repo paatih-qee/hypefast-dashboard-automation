@@ -538,14 +538,14 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-nightly-desktop-melaka-catalog-promotion-single-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Melaka Catalog Promotion Single Worker'
+  - step: &saas-nightly-desktop-melaka-catalog-promotion-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Melaka Catalog Promotion Multi Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-regression-mcp-serial --workers=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-regression-mcp-parallel --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -789,7 +789,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-smoke-test-parallel-mcp-non-e2e --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-parallel-new-mcp-non-e2e --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -800,7 +800,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-smoke-test-parallel-mcp-e2e --retries=1 --project=desktop --reporter=line,html
+        - npx playwright test --grep @melaka-smoke-test-parallel-new-mcp-e2e --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1541,7 +1541,7 @@ pipelines:
         - step: *saas-nightly-desktop-promotion-whatsapp-single-worker
         - step: *saas-nightly-desktop-melaka-market-register-multi-worker
         - step: *saas-nightly-mobile-price-monitoring-multi-worker
-        - step: *saas-nightly-desktop-melaka-catalog-promotion-single-worker
+        - step: *saas-nightly-desktop-melaka-catalog-promotion-multi-worker
         - step: *saas-nightly-desktop-melaka-reporting-tool-multi-worker
         - step: *saas-nightly-desktop-melaka-reporting-tool-single-worker
         - step: *saas-nightly-desktop-melaka-my-balance-multi-worker
@@ -1658,6 +1658,11 @@ pipelines:
     melaka-feature-promotion-whatsapp:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-promotion-whatsapp
+    melaka-feature-catalog:
+        - step: *install-dependencies
+        - parallel:
+          - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
+          - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
     melaka-flaky-test-management:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-check-flaky

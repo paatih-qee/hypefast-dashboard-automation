@@ -2,7 +2,7 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
-let saaSDashboard, landingPage, registerPage, loginPage, editProfilePage, homePage, mailtrapPage, 
+let saaSDashboard, landingPage, registerPage, loginPage, editProfilePage, homePage, mailtrapPage,
 myOrderPage,mpConnectionPage, editProfileChangeEmailPage, env
 
 test.describe.configure({ mode: 'parallel' });
@@ -1969,7 +1969,7 @@ test('Validate tooltip description for all status on order card ( tags: @melaka-
     await myOrderPage.validateTooltipDescription('REJECTED_AWB_INPUT');
 });
 
-test('Validate user can access oms when user has minimum 1 order from promotion catalog melaka and not connected yet with marketplace account ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
+test('Validate user can access oms when user has minimum 1 order from promotion catalog melaka and not connected yet with marketplace account ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
 
@@ -1988,7 +1988,7 @@ test('Validate user can access oms when user has minimum 1 order from promotion 
     await myOrderPage.validateMelakaCatalogFilterInTheOrderList('Katalog Melaka')
 });
 
-test('Validate cancel validation for melaka catalog promotion order ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
+test('Validate cancel validation for melaka catalog promotion order ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const order_id_mcp_unpaid = '1543646'
@@ -2000,7 +2000,7 @@ test('Validate cancel validation for melaka catalog promotion order ( tags: @mel
     // Search order that have status created by order id
     await myOrderPage.searchOrder('Order Id', order_id_mcp_unpaid);
     // Validate cancel validation for melaka catalog promotion order
-    await myOrderPage.validateCancelValidationForMelakaCatalogPromotion(order_id_mcp_unpaid);
+    await myOrderPage.validateRedirectToContactAdmin(order_id_mcp_unpaid);
 });
 
 test.skip('Validate Tiktok 3 products and 5 variants, order card status and courier on completed status  ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
@@ -2915,7 +2915,7 @@ test('User hover shop name and latest sync and validate the tooltip description 
     // Hover tiktok marketplace logo and validate tooltip description
     await myOrderPage.hoverMarketplaceLogoAndValidateTooltipDescription(tiktok_shop_name);
     // Hover tiktok marketplace single sync icone and validate tooltip description
-    await myOrderPage.hoverSingleSycnIconAndValidateTooltipDescription(tiktok_latest_sync_date);    
+    await myOrderPage.hoverSingleSycnIconAndValidateTooltipDescription(tiktok_latest_sync_date);
 });
 
 test('Validate there is two part for need to process metrics ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
@@ -2989,7 +2989,7 @@ test('Validate total new order will no changes when one of status shopee accouny
     await homePage.goToMyOrderMenu();
     // Validate total metrics before one of shopee status account is expired
     await myOrderPage.validateTotalMetrics(total_metrics);
-    // Make one of shopee account status is expired 
+    // Make one of shopee account status is expired
         // TODO MAKE STATUS MARKETPLACE BECOME EXPIRED
     // Click logout button from avatar
     await homePage.clickKeluarMenu();
@@ -3227,7 +3227,7 @@ test('Validate order status and description history order ( tags: @melaka-usabil
     const tokopedia_dropoff = '23243535355';
     const tiktok_pickup = '23243535355';
     const tiktok_dropoff = '23243535355';
-    
+
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -3328,6 +3328,6 @@ test('Validate snackbar will shown when user click manual sync from order page (
     await myOrderPage.clickManualSyncOrderButton();
     // Validate snackbar shown when sync process still running and user click manual sync order button
     await myOrderPage.validateSnackbarShownWhenProcessSyncStillRunning();
-    // Validate notif message and finish time sync will shown on melaka notification inbox when sync process is finished  
+    // Validate notif message and finish time sync will shown on melaka notification inbox when sync process is finished
     await myOrderPage.validateNotifFinishSyncOnInbox();
 });

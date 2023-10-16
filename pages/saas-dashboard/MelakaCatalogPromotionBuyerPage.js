@@ -6,24 +6,24 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     // Locators
-    this.promotion_melaka_catalog_buyer_discount_info_text= '[data-testid="buyer-catalog-melaka-promotion__text__discount-info"]';
-    this.promotion_melaka_catalog_buyer_see_discount_button= '[data-testid="buyer-catalog-melaka-promotion__button__see-discount"]';
-    this.promotion_melaka_catalog_buyer_store_name_text= '[data-testid="buyer-catalog-melaka-promotion__text__store-name"]';
-    this.promotion_melaka_catalog_buyer_catalog_name_text= '[data-testid="buyer-catalog-melaka-promotion__text__catalog-name"]';
-    this.promotion_melaka_catalog_buyer_counter_total_product_text= '[data-testid="buyer-catalog-melaka-promotion__text__counter-product-total"]';
-    this.promotion_melaka_catalog_buyer_minimum_order_info_text= '[data-testid="buyer-catalog-melaka-promotion__text__minimum-order-info"]';
-    this.promotion_melaka_catalog_buyer_list_product_name_text= '[data-testid="buyer-catalog-melaka-promotion__text__list_product-name"]';
-    this.promotion_melaka_catalog_buyer_list_product_price_text= '[data-testid="buyer-catalog-melaka-promotion__text__list_product-price"]';
-    this.promotion_melaka_catalog_buyer_list_empty_stock_label_text= '[data-testid="buyer-catalog-melaka-promotion__text__list_empty-stock-label"]';
-    this.promotion_melaka_catalog_buyer_list_almost_out_of_stock_label_text= '[data-testid="buyer-catalog-melaka-promotion__text__list_almost-out-of-stock-label"]';
+    this.promotion_melaka_catalog_buyer_discount_info_text= '[data-testid="__text__discount-info"]';
+    this.promotion_melaka_catalog_buyer_see_discount_button= '[data-testid="__button__see-discount"]';
+    this.promotion_melaka_catalog_buyer_store_name_text= '[data-testid="__text__store-name"]';
+    this.promotion_melaka_catalog_buyer_catalog_name_text= '[data-testid="__text__catalog-name"]';
+    this.promotion_melaka_catalog_buyer_counter_total_product_text= '[data-testid="__text__counter-product-total"]';
+    this.promotion_melaka_catalog_buyer_minimum_order_info_text= '[data-testid="__text__minimum-order-info"]';
+    this.promotion_melaka_catalog_buyer_list_product_name_text= '[data-testid="__text__list_product-name"]';
+    this.promotion_melaka_catalog_buyer_list_product_price_text= '[data-testid="__text__list_product-price"]';
+    this.promotion_melaka_catalog_buyer_list_empty_stock_label_text= '[data-testid="__text__list_empty-stock-label"]';
+    this.promotion_melaka_catalog_buyer_list_almost_out_of_stock_label_text= '[data-testid="__text__list_almost-out-of-stock-label"]';
     this.promotion_melaka_catalog_buyer_list_plus_button= '[data-testid="buyer-catalog-melaka-promotion__button__list_plus"]:visible';
     this.promotion_melaka_catalog_buyer_list_minus_button= '[data-testid="buyer-catalog-melaka-promotion__button__list_minus"]:visible';
-    this.promotion_melaka_catalog_buyer_list_total_quantity_text= '[data-testid="buyer-catalog-melaka-promotion__text__total-quantity"]';
-    this.promotion_melaka_catalog_buyer_list_counter_total_product_selected_text= '[data-testid="buyer-catalog-melaka-promotion__text__list-counter-total-product-selected"]';
-    this.promotion_melaka_catalog_buyer_total_price_text= '[data-testid="buyer-catalog-melaka-promotion__text__total-price"]';
-    this.promotion_melaka_catalog_buyer_checkout_button= '[data-testid="buyer-catalog-melaka-promotion__button__checkout"]';
-    this.promotion_melaka_catalog_buyer_strike_price_text= '[data-testid="buyer-catalog-melaka-promotion__text__strike-price"]';
-    this.promotion_melaka_catalog_buyer_image= '[data-testid="buyer-catalog-melaka-promotion__image__image-product"]';
+    this.promotion_melaka_catalog_buyer_list_total_quantity_text= '[data-testid="__text__total-quantity"]';
+    this.promotion_melaka_catalog_buyer_list_counter_total_product_selected_text= '[data-testid="__text__list-counter-total-product-selected"]';
+    this.promotion_melaka_catalog_buyer_total_price_text= '[data-testid="__text__total-price"]';
+    this.promotion_melaka_catalog_buyer_checkout_button= '[data-testid="__button__checkout"]';
+    this.promotion_melaka_catalog_buyer_strike_price_text= '[data-testid="__text__strike-price"]';
+    this.promotion_melaka_catalog_buyer_image= '[data-testid="__image__image-product"]';
     this.promotion_melaka_catalog_buyer_page_not_found ='text="This page could not be found.';
     this.promotion_melaka_catalog_buyer_discount_popup_title = '[data-testid="catalog-melaka-promotion_buyer_checkout__title"]';
     this.promotion_melaka_catalog_buyer_discount_popup_list_title = '[data-testid="catalog-melaka-promotion_buyer_checkout__text__discount-list-title"]';
@@ -31,6 +31,7 @@ constructor(page) {
     this.promotion_melaka_catalog_buyer_discount_popup_close_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__button__discount-close"]';
     this.promotion_melaka_catalog_buyer_page_not_found_title = '[data-testid="landing__text__404-title"]';
     this.promotion_melaka_catalog_buyer_page_not_found_description = '[data-testid="landing__text__404-description"]';
+    this.promotion_melaka_catalog_buyer_add_remove_qty = 'div.flex.items-center.gap-1 button.text-disabled'
 }
 
 async openCatalogPromotionBuyer(catalog_url) {
@@ -49,7 +50,7 @@ async validateDefaultCatalogBuyerPage(store_name, catalog_name, total_sku) {
 
 async validateHeaderCatalogBuyerPage(store_name, catalog_name, total_sku) {
     // Assert store name on catalog buyer header
-    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_store_name_text)).toHaveText('TOKO '+store_name.toUpperCase());
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_store_name_text)).toHaveText(store_name.toUpperCase());
     // Assert catalog name on catalog buyer header
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_catalog_name_text)).toHaveText(catalog_name);
     // Asssert total sku on catalog buyer header
@@ -66,9 +67,9 @@ async validateDefaultQuantityProductInBuyerCatalog() {
         // Assert default quantity product in catalog buyer page
         await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_total_quantity_text).nth(i)).toHaveText('0');
         // Assert default "-" button is disable
-        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_minus_button)).toBeDisabled();
+        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_add_remove_qty).nth(0)).toBeDisabled();
         // Assert default "+" button is enable
-        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_plus_button)).toBeEnabled();
+        await expect(this.page.locator(this.promotion_melaka_catalog_buyer_add_remove_qty).nth(1)).toBeEnabled();
     }
 }
 
@@ -118,7 +119,7 @@ async decreaseQuantityProductUntilTotalProductIsEmpty(qty) {
     // Input quantity as total stock product
     for (let i = 0; i < qty; i++)  {
         await this.page.click(this.promotion_melaka_catalog_buyer_list_minus_button);
-    } 
+    }
     // Assert "+" button become enable
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_plus_button)).toBeEnabled();
     // Assert "-" button become disable
@@ -272,7 +273,7 @@ async validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discoun
         total_product_prices_before_discount += parseInt(product_price_x_quantity[j]);
     }
     console.log('Total price before discount :'+total_product_prices_before_discount);
-    
+
     if (qty == await discount_set.minimum_purchase) {
         switch (discount_method){
             case ('Percentage'):
@@ -294,7 +295,7 @@ async validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discoun
                     var get_total_price_after_discount = total_product_prices_before_discount - get_total_discount
                 }
                 console.log('Total price after discount :'+get_total_price_after_discount);
-                
+
                 // validate strike price
                 var strike_price_expected_expected = total_product_prices_before_discount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
                 await expect(this.page.locator(this.promotion_melaka_catalog_buyer_strike_price_text)).toHaveText('Rp '+strike_price_expected_expected);
@@ -302,7 +303,7 @@ async validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discoun
             case ('Fixed Amount'):
                 // Get total discount
                 var get_total_discount =  await discount_set.nominal
-                
+
                 // Get total discounted price
                 var get_total_price_after_discount = total_product_prices_before_discount - get_total_discount
                 console.log('Total price after discount :'+get_total_price_after_discount);
@@ -333,6 +334,6 @@ async validateCatalogPageNotFound() {
     // Assert page not found description on catalog buyer header
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_page_not_found_description)).toHaveText('Maaf, sepertinya halaman yang kamu cari sudah dihapus atau tidak tersedia.');
 }
-    
+
 }
 module.exports = {MelakaCatalogPromotionBuyerPage};

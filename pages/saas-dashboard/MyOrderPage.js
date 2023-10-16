@@ -2467,7 +2467,7 @@ async validatePaidPriceAndTotalIncomeOnOrderDetail(shipping_fee, catalog_data, .
             var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
             var total_income_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
-    
+
         try {
             // Validate paid price
             await expect(this.page.locator(this.my_order_detail_page_total_paid_price)).toHaveText('Rp '+paid_price_str);
@@ -2500,6 +2500,16 @@ async validateCancelValidationForMelakaCatalogPromotion(order_id) {
     await this.page.fill(this.popup_cancel_request_reason_cancel_field, reason_cancel)
     // Assert only can input 200 character
     await expect(this.page.locator(this.popup_cancel_request_reason_cancel_field)).toHaveValue(expected_reason_cancel);
+}
+
+async validateRedirectToContactAdmin(order_id){
+    let redirected_url = `https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+CS%2C+Saya+Seller+dari+Toko++ingin+membatalkan+pesanan+${order_id}&type=phone_number&app_absent=0`
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.cancel_button)
+      ]);
+    await expect(page2).toHaveURL(redirected_url);
+    await page2.close();
 }
 
 async cancelOrderForMelakaCatalogPromotion() {
@@ -2921,7 +2931,7 @@ async validateMultipleShopAccountFilterList(marketplace, ...online_shop_name) {
             case ('Melaka Katalog'):
                 await expect(this.page.locator(this.my_order_popup_filter_melaka_catalog_logo)).toBeVisible();
                 await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name[i]+"']")).toBeVisible({timeout:10000});
-        }       
+        }
     }
 }
 
@@ -2940,7 +2950,7 @@ async filterSpesificShopName(marketplace, ...online_shop_name) {
                 break;
             case ('Melaka Katalog'):
                 await this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name+"']").nth(i).click();
-        }       
+        }
     }
     // Click apply filter button
     await this.page.click(this.my_order_popup_filter_apply_button);
@@ -2959,7 +2969,7 @@ async validateOrderResultAfterFilter(shop_name) {
         }
     }
 }
- 
+
 async validateSpecificOrderStatusAndDescriptionHistory(order_history){
     switch (order_history) {
         case 'Menunggu Pembayaran':
@@ -3059,10 +3069,10 @@ async validateSnackbarShownWhenProcessSyncStillRunning() {
 }
 
 async validateNotifFinishSyncOnInbox() {
-    // Click notification bell 
+    // Click notification bell
     await this.page.click(this.bell_notification_icon);
     await this.page.locator(this.notification_list_header).first().waitFor();
-    // Validate notif message and finish time sync will shown on melaka notification inbox when sync process is finished  
+    // Validate notif message and finish time sync will shown on melaka notification inbox when sync process is finished
     await this.page.waitForSelector(this.notification_message_title,{timeout:10000});
     await expect(this.page.locator(this.notification_message_title).nth(0)).toHaveText('Sinkronisasi Berhasil');
     await expect(this.page.locator(this.notification_message_body).nth(0)).toHaveText('Data order kamu sudah terupdate!');
@@ -3184,7 +3194,7 @@ async validateProductPricesPointOfSalesOnOrderDetail(discount_data, ...products)
             var paid_price_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
             var total_income_str = paid_price_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
-    
+
         try {
             // Validate paid price
             await expect(this.page.locator(this.my_order_detail_popup_price_paid_value)).toHaveText('Rp '+paid_price_str);

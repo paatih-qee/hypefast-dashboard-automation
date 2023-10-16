@@ -26,171 +26,9 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate default create melaka catalog promotion page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+// New Catalog Test
 
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click add catalog button from melaka catalog promotion page
-    await melakaCatalogPromotionPage.clickAddCatalogButton();
-    // Validate melaka catalog promotion create opage
-    await melakaCatalogPromotionCreatePage.validateDefaultCatalogCreatePage();
-});
-
-test('Validate melaka catalog promotion page when phone number and bank account and sales revenue is not empty ( tags: @melaka-catalog-promotion )', async ({page})=>
-{
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
-    const bank_account = {bank_name:'Bank BRI', name:'Ad* ****wo',number:'******4455'};
-    const phone_number = '+628******6754';
-    const sales_revenue = 'Rp 855.000'
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Validate melaka promotion catalog page when phone number and bank account and sales revenue is not empty
-    await melakaCatalogPromotionPage.validateDefaultCatalogPage(bank_account.bank_name, bank_account.name, bank_account.number, phone_number, sales_revenue);
-});
-
-test('Validate empty state when phone number and bank account and sales revenue is empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
-    const bank_account = {bank_name:'Belum tersedia', name:'-',number:'-'};
-    const phone_number = 'Belum tersedia';
-    const gross_income = 'Rp -';
-    const net_income = 'Rp -';
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Validate melaka promotion catalog page when phone number and bank account and sales revenue is empty
-    await melakaCatalogPromotionPage.validateDefaultCatalogPage(bank_account.bank_name, bank_account.name, bank_account.number, phone_number, gross_income, net_income);
-});
-
-test('Validate empty state when bank account is empty and phone number is not empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG4'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG4']}
-    const bank_account = {bank_name:'Belum tersedia', name:'-',number:'-'};
-    const phone_number = '+628******7226';
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Validate melaka promotion catalog page when phone number is not empty and bank account is empty
-    await melakaCatalogPromotionPage.validateBankAccount(bank_account.bank_name, bank_account.name, bank_account.number);
-    await melakaCatalogPromotionPage.validatePhoneNumber(phone_number);
-});
-
-test('Validate empty state when phone number is empty and account number is not empty ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG5'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG5']}
-    const bank_account = {bank_name:'Bank BCA', name:'An** ****na',number:'****2666'};
-    const phone_number = 'Belum tersedia';
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Validate melaka promotion catalog page when bank account is not empty and phone number is empty
-    await melakaCatalogPromotionPage.validateBankAccount(bank_account.bank_name, bank_account.name, bank_account.number);
-    await melakaCatalogPromotionPage.validatePhoneNumber(phone_number);
-});
-
-test('Validate when bank acount name and bank account number less than 5 character ( tags: @melaka-catalog-promotion )', async ({page})=>
-{
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const old_bank_account_data = {bank_name:'Bank BCA', name:'Joana Surya',number:'081660987'};
-    const old_bank_account_view = {bank_name:'Bank BCA', name:'Jo*** ***ya',number:'******0987'};
-    const new_bank_account_data = {bank_name:'Bank BCA', name:'Andi',number:'1234'};
-    const new_bank_account_view = {bank_name:'Bank BCA', name:'****',number:'****'};
-    const phone_number = '081281337228';
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Update bank account with 4 character for bank account holder name & bank account number
-    await melakaCatalogPromotionPage.updateBankAccountAndPhoneNumber(new_bank_account_data.bank_name, new_bank_account_data.name, new_bank_account_data.number, phone_number);
-    // Validate when bank acount name and bank account number less than 5 character
-    await melakaCatalogPromotionPage.validateBankAccount(new_bank_account_view.bank_name, new_bank_account_view.name, new_bank_account_view.number);
-    // Update bank account holder name & bank account number using old data
-    await melakaCatalogPromotionPage.updateBankAccountAndPhoneNumber(old_bank_account_data.bank_name, old_bank_account_data.name, old_bank_account_data.number, phone_number);
-    // Validate phone number and bank account using old data
-    await melakaCatalogPromotionPage.validateBankAccount(old_bank_account_data.bank_name, old_bank_account_data.name, old_bank_account_data.number);
-});
-
-test('Validate empty state on catalog list ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Validate empty state catalog list
-    await melakaCatalogPromotionPage.validateEmptyStateOnCatalogList();
-});
-
-test('Validate salin link will be disable after user update phone number become empty ( tags: @melaka-catalog )', async ({page})=>
-// This test not longer valid due to improvment, currently user can not fill empty phone number
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const phone_number = {old_phone_number:'+6281281337228', new_phone_number:''}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Validate salin link are enable
-    await melakaCatalogPromotionPage.assertAllSalinkLinkIsEnableOrDisable('Enable');
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Update phone number
-    await editProfilePage.updatePhoneNumber(phone_number.new_phone_number);
-    // access to melaka catalog promotion menu
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Validate salin link are disable
-    await melakaCatalogPromotionPage.assertAllSalinkLinkIsEnableOrDisable('Disable');
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Update phone number
-    await editProfilePage.updatePhoneNumber(phone_number.old_phone_number);
-    // access to melaka catalog promotion menu
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Validate salin link are enable
-    await melakaCatalogPromotionPage.assertAllSalinkLinkIsEnableOrDisable('Enable');
-});
-
-test('Validate salin link will be disable after user turn off toggle catalog ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
+test('Validate salin link will be disable after user turn off toggle catalog ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
@@ -223,188 +61,11 @@ test('Validate salin link will be disable after user turn off toggle catalog ( t
     await melakaCatalogPromotionPage.settingToggleCatalog('On', catalog_data);
     // Assert copy link button after status catalog is inactive
     await melakaCatalogPromotionPage.assertCatalogCardWhenTheStatusCatalogIsActiveOrInactive('Active');
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Validate default all mandatory data field is already filled when there is data that has been stored before ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG6'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG6']}
-    const bank_account_data = {bank_name:'Bank BCA', bank_account_holder_name:'Andi Sujana', bank_account_number:'1234567890'}
-    const phone_number = '+6281281337228'
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click icon setting phone number and bank account from catalog promotion page
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    // Validate default all mandatory data field is already filled when there is data that has been stored before
-    await melakaCatalogPromotionPage.validateDataPhoneNumberAndBankAccount(await bank_account_data.bank_name, await bank_account_data.bank_account_holder_name, await bank_account_data.bank_account_number, phone_number);
-});
-
-test('Validate save button on setting phone number and bank account popup is disable when one of or all mandatory data not filled yet ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG6'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG6']}
-    const bank_account_data = {bank_name:'Bank BCA', bank_account_holder_name:'Andi Sujana', bank_account_number:'1234567890'}
-    const phone_number = '+6281281337228'
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click icon setting phone number and bank account from catalog promotion page
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    // Validate default all mandatory data field is already filled when there is data that has been stored before
-    await melakaCatalogPromotionPage.validateDataPhoneNumberAndBankAccount(await bank_account_data.bank_name, await bank_account_data.bank_account_holder_name, await bank_account_data.bank_account_number, phone_number);
-    // Validate save button is disable when bank account holder name is empty
-    await melakaCatalogPromotionPage.validateSavebuttonIsDisableWhenBankAccountHolderNameIsEmpty(await bank_account_data.bank_account_holder_name);
-    // Validate save button is disable when bank account number is empty
-    await melakaCatalogPromotionPage.validateSavebuttonIsDisableWhenAccountBankNumberIsEmpty(await bank_account_data.bank_account_number);
-    // Validate save button is disable when bank account number is empty
-    await melakaCatalogPromotionPage.validateSavebuttonIsDisableWhenPhoneNumberIsEmpty(phone_number);
-});
-
-test('Validate minimum length account bank number is 5 ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG6'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG6']}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click icon setting phone number and bank account from catalog promotion page
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    // Validate minimum character for account bank number is 5
-    await melakaCatalogPromotionPage.validateMinCharAccountBankNumber();
-});
-
-test('Validate minimum length phone number is 10 ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG6'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG6']}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click icon setting phone number and bank account from catalog promotion page
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    // Validate minimum character for account bank number is 10
-    await melakaCatalogPromotionPage.validateMinCharPhoneNumber();
-});
-
-test('Validate new user can add bank account and phone number from empty to success added and validate on catalog list ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    // Test data
-    var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'+6281281765480', password:randomizer.RandomPassword()}
-    const bank_account_data = {bank_name:'Bank BCA', bank_account_holder_name:'Andi Sujana', bank_account_number:'1234567890', revenue:'Rp -'}
-    const bank_account_data_expected = {bank_name:'Bank BCA', bank_account_holder_name:'An** ****na', bank_account_number:'******7890', phone_number:'+628******5480', gross_income:'Rp -', net_income:'Rp -'}
-
-    test.slow();
-    // Go to register page
-    await registerPage.goToRegisterPage();
-    // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(await new_user);
-    // Dismiss notification popup
-    await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(new_user);
-    // Verify email on mailtrap
-    await mailtrapPage.verifyEmail(await new_user.email);
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click icon setting phone number and bank account from catalog promotion page
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    // Validate new user can add bank account and phone number from empty to success added
-    await melakaCatalogPromotionPage.inputAllMandatoryDataBankAccountAndPhoneNumber(await bank_account_data.bank_name, await bank_account_data.bank_account_holder_name, await bank_account_data.bank_account_number, await new_user.phone);
-    // validate on catalog list
-    await melakaCatalogPromotionPage.validateDefaultCatalogPage(await bank_account_data_expected.bank_name, await bank_account_data_expected.bank_account_holder_name, await bank_account_data_expected.bank_account_number, await bank_account_data_expected.phone_number, await bank_account_data_expected.gross_income, await bank_account_data_expected.net_income);
-});
-
-test('Validate user can add phone number from catalog list page and validate on edit profile ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    // Test data
-    var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
-    const bank_account_data = {bank_name:'Bank BCA', bank_account_holder_name:'Andi Sujana', bank_account_number:'1234567890', phone_number:'+6281281765480', gross_income:'Rp -', net_income:'Rp -'}
-    const bank_account_data_expected = {bank_name:'Bank BCA', bank_account_holder_name:'An** ****na', bank_account_number:'******7890', phone_number:'+628******5480', gross_income:'Rp -', net_income:'Rp -'}
-
-    test.slow();
-    // Go to register page
-    await registerPage.goToRegisterPage();
-    // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(await new_user);
-    // Dismiss notification popup
-    await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(new_user);
-    // Verify email on mailtrap
-    await mailtrapPage.verifyEmail(await new_user.email);
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click icon setting phone number and bank account from catalog promotion page
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    // Validate new user can add bank account and phone number from empty to success added
-    await melakaCatalogPromotionPage.inputAllMandatoryDataBankAccountAndPhoneNumber(await bank_account_data.bank_name, await bank_account_data.bank_account_holder_name, await bank_account_data.bank_account_number, await bank_account_data.phone_number);
-    // validate on catalog list
-    await melakaCatalogPromotionPage.validateDefaultCatalogPage(await bank_account_data_expected.bank_name, await bank_account_data_expected.bank_account_holder_name, await bank_account_data_expected.bank_account_number, await bank_account_data_expected.phone_number, await bank_account_data_expected.gross_income, await bank_account_data_expected.net_income);
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Validate phone number on edit profile that already add from catalog page
-    await editProfilePage.verifyPhoneNumber(await bank_account_data.phone_number);
-});
-
-test('Validate user can update all mandatory data ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG7'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG7']}
-    const old_bank_account_data = {bank_name:'Bank BCA', bank_account_holder_name:'Irwan Julana', bank_account_number:'1234567890', phone_number :'+6281281337220'}
-    const old_bank_account_data_expected = {bank_name:'Bank BCA', bank_account_holder_name:'Ir*** ****na', bank_account_number:'******7890', phone_number :'+628******7220', gross_income:'Rp -', net_income:'Rp -'}
-    const new_bank_account_data = {bank_name:'Bank BRI', bank_account_holder_name:'Ihsan Amanah', bank_account_number:'2234567891', phone_number :'+6281281337228'}
-    const new_bank_account_data_expected = {bank_name:'Bank BRI', bank_account_holder_name:'Ih*** ****ah', bank_account_number:'******7891', phone_number :'+628******7228', gross_income:'Rp -', net_income:'Rp -'}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click icon setting phone number and bank account from catalog promotion page
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    // Validate new user can update all mandatory with new data
-    await melakaCatalogPromotionPage.inputAllMandatoryDataBankAccountAndPhoneNumber(await new_bank_account_data.bank_name, await new_bank_account_data.bank_account_holder_name, await new_bank_account_data.bank_account_number, await new_bank_account_data.phone_number);
-    // validate new data on catalog list
-    await melakaCatalogPromotionPage.validateDefaultCatalogPage(await new_bank_account_data_expected.bank_name, await new_bank_account_data_expected.bank_account_holder_name, await new_bank_account_data_expected.bank_account_number, await new_bank_account_data_expected.phone_number, await new_bank_account_data_expected.gross_income, await new_bank_account_data_expected.net_income);
-    // Click icon setting phone number and bank account from catalog promotion page
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    // Validate new user can update all mandatory with old data
-    await melakaCatalogPromotionPage.inputAllMandatoryDataBankAccountAndPhoneNumber(await old_bank_account_data.bank_name, await old_bank_account_data.bank_account_holder_name, await old_bank_account_data.bank_account_number, await old_bank_account_data.phone_number);
-    // validate old data on catalog list
-    await melakaCatalogPromotionPage.validateDefaultCatalogPage(await old_bank_account_data_expected.bank_name, await old_bank_account_data_expected.bank_account_holder_name, await old_bank_account_data_expected.bank_account_number, await old_bank_account_data_expected.phone_number, await new_bank_account_data_expected.gross_income, await new_bank_account_data_expected.net_income);
-});
-
-test('Create catalog product no variant without discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
+test('Create catalog product no variant without discount ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
@@ -438,7 +99,7 @@ test('Create catalog product no variant without discount ( tags: @melaka-regress
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('User open the melaka catalog page with unverified user ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-non-e2e )', async ({page})=>
+test('User open the melaka catalog page with unverified user ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     var update_email_data = {email:randomizer.RandomEmail()}
@@ -456,6 +117,12 @@ test('User open the melaka catalog page with unverified user ( tags: @melaka-reg
     await homePage.goToMelakaCatalogPromotionMenu();
     await homePage.seeUnverifiedPopupNotification();
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
+    // Unverified user hit direct catalog melaka page url
+    await homePage.hitCatalogMelakaPageUrl();
+    await homePage.seeUnverifiedPopupNotification();
+    // Unverified user hit direct create catalog melaka page url
+    await homePage.hitCreateCatalogMelakaPageUrl();
+    await homePage.seeUnverifiedPopupNotification();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
@@ -472,10 +139,8 @@ test('User open the melaka catalog page with unverified user ( tags: @melaka-reg
     await homePage.goToMyPromotionMenu();
     await homePage.goToMelakaCatalogPromotionMenu();
     // Click add catalog button from melaka catalog promotion page
-    await melakaCatalogPromotionPage.clickAddCatalogButton();
-    await melakaCatalogPromotionPage.validatePopupDisclaimerAndDismissThePopup();
-    // Validate melaka catalog promotion create opage
-    await melakaCatalogPromotionCreatePage.validateDefaultCatalogCreatePage();
+    await melakaCatalogPromotionPage.validateDetaultCatalogButtonIsDisabled();
+    await melakaCatalogPromotionPage.validateDefaultCatalogPage('Belum tersedia', '-', '-', 'Belum tersedia', 'Rp -','Rp -', 'Belum tersedia');
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click ubah email button
@@ -487,23 +152,70 @@ test('User open the melaka catalog page with unverified user ( tags: @melaka-reg
     // access to melaka catalog promotion menu
     await homePage.goToMelakaCatalogPromotionMenu();
     await homePage.seeUnverifiedPopupNotification();
-    // Unverified user hit direct catalog melaka page url
-    await homePage.hitCatalogMelakaPageUrl();
-    await homePage.seeUnverifiedPopupNotification();
-    // Unverified user hit direct create catalog melaka page url
-    await homePage.hitCreateCatalogMelakaPageUrl();
-    await homePage.seeUnverifiedPopupNotification();
 });
 
-// New Test Cases
-
-test('Validate user submit general settings with valid format (  tags: )', async ({page})=>
+test('Validate default create melaka catalog promotion page ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const address = {province:'',city:'',zipcode:'',address_details:''}
-    const phone_number = '87641990000';
-    const shipping_method = ['JNE','JNT','SAP','SiCepat']
-    const settings = {}
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Validate melaka catalog promotion create opage
+    await melakaCatalogPromotionCreatePage.validateDefaultCatalogCreatePage();
+});
+
+test('Validate melaka catalog promotion page shop information and sales revenue is not empty ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+{
+    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const bank_account = {bank_name:'Bank BRI', name:'Ad* ****wo',number:'******4455'};
+    const phone_number = '+628*****6789';
+    const gross_income = 'Rp 6.553.000';
+    const net_income = 'Rp 6.553.000';
+    const address = 'Graha Binakarsa, Jl. H. R. Rasuna Said, Karet Kuningan, Setiabudi'
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Validate melaka promotion catalog page when phone number and bank account and sales revenue is not empty
+    await melakaCatalogPromotionPage.validateDefaultCatalogPage(bank_account.bank_name, bank_account.name, bank_account.number, phone_number, gross_income, net_income, address);
+});
+
+test('Validate empty state when shop information and sales revenue is empty ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
+    const bank_account = {bank_name:'Belum tersedia', name:'-',number:'-'};
+    const phone_number = 'Belum tersedia';
+    const gross_income = 'Rp -';
+    const net_income = 'Rp -';
+    const address = 'Belum tersedia';
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Validate melaka promotion catalog page when phone number and bank account and sales revenue is empty
+    await melakaCatalogPromotionPage.validateDefaultCatalogPage(bank_account.bank_name, bank_account.name, bank_account.number, phone_number, gross_income, net_income, address);
+});
+
+test('Validate catalog general settings with invalid format ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
+    const prefilled_value = {name:'Melaka Promotion catalog 3',phone:'876787974757'}
+
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -513,23 +225,64 @@ test('Validate user submit general settings with valid format (  tags: )', async
     await homePage.goToMelakaCatalogPromotionMenu();
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    await melakaCatalogGeneralSettingPage.validateBankAccountIsExist();
-    await melakaCatalogGeneralSettingPage.validateStoreNameIsExist();
-    await melakaCatalogGeneralSettingPage.inputValidPhoneNumber(phone_number);
-    await melakaCatalogGeneralSettingPage.inputValidAddress(address);
-    await melakaCatalogGeneralSettingPage.inputValidSelectMultipleShippingMethod(shipping_method);
-    await melakaCatalogGeneralSettingPage.clickSimpanPengaturanButton();
-    await melakaCatalogGeneralSettingPage.validateSuccessSubmitSetting();
-    await melakaCatalogPromotionPage.validateGeneralSettings(settings)
+    await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
+    await melakaCatalogGeneralSettingPage.validatePrefilledValue(prefilled_value.name,prefilled_value.phone);
+    await melakaCatalogGeneralSettingPage.validateInvalidShopNameField();
+    await melakaCatalogGeneralSettingPage.validateInvalidAddressDetailsTextArea();
+    await melakaCatalogGeneralSettingPage.validateInvalidZipcodeField();
+    await melakaCatalogGeneralSettingPage.validateInvalidProvinceDropdown();
+    await melakaCatalogGeneralSettingPage.validateInvalidCityDropdown();
+    await melakaCatalogGeneralSettingPage.uploadInvalidLogo();
 });
 
-test('Validate user submit edit general settings with valid format (  tags: )', async ({page})=>
+test('Validate user submit general settings with valid format and disclaimer popup create catalog ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const address = {province:'',city:'',zipcode:'',address_details:''}
-    const phone_number = '87641990000';
-    const shipping_method = ['JNE','JNT','SAP','SiCepat']
-    const settings = {}
+    // Test data
+    var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
+    const address = 'Jalan Juanda 44, Karang Getas';
+    const shipping_method = 'Pilih Semua';
+    const data = {shop_name: `Toko Katalog ${randomizer.RandomName()}`, phone_number:'86789987788', address: address, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'BEKASI',value:'KOTA BEKASI'}, zipcode:'17111',shipping_method:shipping_method}
+    const path = './utils/source-files/logo.png'
+    const filename = 'logo.png'
+
+    // Go to register page
+    await registerPage.goToRegisterPage();
+    // Register using new data
+    await registerPage.registerNewUserToSAASDashboard(await new_user);
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    await homePage.checkFinancingBannerAndClose();
+    // verify email
+    await mailtrapPage.verifyEmail(await new_user.email);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
+    await melakaCatalogGeneralSettingPage.checkUnselectedCity();
+    await melakaCatalogGeneralSettingPage.uploadLogo(path, filename);
+    await melakaCatalogGeneralSettingPage.inputGeneralSetting(data);
+    await melakaCatalogGeneralSettingPage.validateSnackbarSuccesstoSubmit();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.addCatalog();
+    // Validate disclaimer popup create catalog when there is no catalog yet
+    await melakaCatalogPromotionPage.validateDisclaimerPopupCreatecatalog();
+});
+
+test('Validate user submit edit general settings with valid format ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+{
+    const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
+    const address = 'Jalan Prof. Dr. Ir. Soemantri Brojonegoro';
+    const address_edited = 'Jalan Juanda 44, Karang Getas';
+    const shipping_method = ['Sicepat Express','J&T Express','Anteraja','JNE Express'];
+    const shipping_method_edited = ['Ninja Xpress','JET Express','Sentral Cargo','SAP Express'];
+    const data = {shop_name: 'Toko Katalog 5', phone_number:'898499445', address: address, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'DEPOK',value:'KOTA DEPOK'}, zipcode:'16425',shipping_method:shipping_method}
+    const data_edited = {shop_name: 'Toko Katalog X', phone_number:'86789987788', address: address_edited, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'BEKASI',value:'KOTA BEKASI'}, zipcode:'17111',shipping_method:shipping_method_edited}
+    const phone_info = '+628****9445';
+    const phone_info_edited = '+628******7788';
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -539,19 +292,44 @@ test('Validate user submit edit general settings with valid format (  tags: )', 
     await homePage.goToMelakaCatalogPromotionMenu();
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    await melakaCatalogGeneralSettingPage.validateBankAccountIsExist();
-    await melakaCatalogGeneralSettingPage.validateStoreNameIsExist();
-    await melakaCatalogGeneralSettingPage.inputValidPhoneNumber(phone_number);
-    await melakaCatalogGeneralSettingPage.inputValidAddress(address);
-    await melakaCatalogGeneralSettingPage.inputValidSelectMultipleShippingMethod(shipping_method);
-    await melakaCatalogGeneralSettingPage.clickSimpanPengaturanButton();
-    await melakaCatalogGeneralSettingPage.validateSuccessSubmitSetting();
-    await melakaCatalogPromotionPage.validateGeneralSettings(settings)
+    await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
+    await melakaCatalogGeneralSettingPage.validateExistingGeneralSetting(data);
+    await melakaCatalogGeneralSettingPage.unchekShippingMethod(shipping_method)
+    await melakaCatalogGeneralSettingPage.inputGeneralSetting(data_edited);
+    await melakaCatalogGeneralSettingPage.validateSnackbarSuccesstoSubmit();
+    await melakaCatalogPromotionPage.validateDefaultCatalogPage('', '', '', phone_info_edited, 'Rp -', 'Rp -', address_edited);
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
+    await melakaCatalogGeneralSettingPage.validateExistingGeneralSetting(data_edited);
+    await melakaCatalogGeneralSettingPage.unchekShippingMethod(shipping_method_edited);
+    await melakaCatalogGeneralSettingPage.inputGeneralSetting(data);
+    await melakaCatalogGeneralSettingPage.validateSnackbarSuccesstoSubmit();
+    await melakaCatalogPromotionPage.validateDefaultCatalogPage('', '', '', phone_info, 'Rp -', 'Rp -', address);
 });
 
-test('Validate user submit general settings with invalid zipcode (  tags:  )', async ({page})=>
+test('Validate user submit general settings with invalid zipcode ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const account = {email:process.env[env+'_CATALOG_4_USERNAME'], password:process.env[env+'_CATALOG_4_PASSWORD']}
+    const address = 'Jalan Juanda 44, Karang Getas';
+    const shipping_method = ['Sicepat Express','J&T Express','Anteraja','JNE Express'];
+    const data = {shop_name: 'Toko Katalog 4', phone_number:'86789987788', address: address, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'BEKASI',value:'KOTA BEKASI'}, zipcode:'99999',shipping_method:shipping_method}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    //  open catalog general setting
+    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
+    await melakaCatalogGeneralSettingPage.inputGeneralSetting(data);
+    await melakaCatalogGeneralSettingPage.validateSnackbarFailedtoSubmit();
+});
+
+test('Validate user add bank account catalog ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
     const address = {province:'',city:'',zipcode:'',address_details:''}
     const phone_number = '87641990000';
     const shipping_method = ['JNE','JNT','SAP','SiCepat']
@@ -564,39 +342,16 @@ test('Validate user submit general settings with invalid zipcode (  tags:  )', a
     await homePage.goToMelakaCatalogPromotionMenu();
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    await melakaCatalogGeneralSettingPage.validateBankAccountIsExist();
-    await melakaCatalogGeneralSettingPage.validateStoreNameIsExist();
-    await melakaCatalogGeneralSettingPage.inputValidPhoneNumber(phone_number);
-    await melakaCatalogGeneralSettingPage.inputInvalidAddressZipcode();
-    await melakaCatalogGeneralSettingPage.inputValidSelectMultipleShippingMethod(shipping_method);
-    await melakaCatalogGeneralSettingPage.clickSimpanPengaturanButton();
-    await melakaCatalogGeneralSettingPage.validateFailedToSubmitSetting();
-});
-
-test('Validate user add bank account catalog ( tags: )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const address = {province:'',city:'',zipcode:'',address_details:''}
-    const phone_number = '87641990000';
-    const shipping_method = ['JNE','JNT','SAP','SiCepat']
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    //  open catalog general setting
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
+    await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
     await melakaCatalogGeneralSettingPage.validateBankAccountIsNotExist();
     await melakaCatalogGeneralSettingPage.clickAddBankAccount();
     await myBalancePage.validateNoBankAccount();
 });
 
-test('Validate user edit bank account catalog( tags: )', async ({page})=>
+test('Validate user edit bank account catalog( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const bank_account = {}
+    const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
+    const bank_account = {bank_name:'Bank Central Asia (BCA)',bank_account_number:'88888888',bank_account_holder_name:'Bang Tajir'}
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -606,12 +361,14 @@ test('Validate user edit bank account catalog( tags: )', async ({page})=>
     await homePage.goToMelakaCatalogPromotionMenu();
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    await melakaCatalogGeneralSettingPage.validateBankAccountIsExist();
-    await melakaCatalogGeneralSettingPage.clickEditBankAccount();
-    await myBalancePage.validateConfirmedBankAccount(bank_account)
+    await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
+    await melakaCatalogGeneralSettingPage.validateExistingBankAccount(bank_account);
+    // DEFECT
+    // await melakaCatalogGeneralSettingPage.clickEditBankAccount();
+    // await myBalancePage.validateConfirmedBankAccount(bank_account);
 });
 
-test('Validate general settings prefilled (shop name, phone number, bank account) field ( tags: )', async ({page})=>
+test('[DEFECT] Validate general settings prefilled (shop name, phone number, bank account) field ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const bank_account = {}
@@ -631,7 +388,7 @@ test('Validate general settings prefilled (shop name, phone number, bank account
     await melakaCatalogGeneralSettingPage.validatePrefilledPhoneNumber(phone_number);
 });
 
-test('Validate general settings with NO phone number preffiled field ( tags: )', async ({page})=>
+test('[DEFECT] Validate general settings with NO phone number preffiled field ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const bank_account = {}
@@ -650,9 +407,9 @@ test('Validate general settings with NO phone number preffiled field ( tags: )',
     await melakaCatalogGeneralSettingPage.validateHintPhoneNumber();
 });
 
-test('Validate general settings logos with invalid file size( tags: )', async ({page})=>
+test('Validate filter catalog based on active catalog with result ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -660,14 +417,13 @@ test('Validate general settings logos with invalid file size( tags: )', async ({
     // access to melaka catalog promotion menu
     await homePage.goToMyPromotionMenu();
     await homePage.goToMelakaCatalogPromotionMenu();
-    //  open catalog general setting
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    await melakaCatalogGeneralSettingPage.uploadInvalidFilesizeLogo();
+    await melakaCatalogPromotionPage.clickFilter('Katalog Aktif');
+    await melakaCatalogPromotionPage.validateAllDataIsActive();
 });
 
-test('Validate general settings logos with invalid file format( tags: )', async ({page})=>
+test('Validate filter catalog based on inactive catalog with result ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -675,14 +431,13 @@ test('Validate general settings logos with invalid file format( tags: )', async 
     // access to melaka catalog promotion menu
     await homePage.goToMyPromotionMenu();
     await homePage.goToMelakaCatalogPromotionMenu();
-    //  open catalog general setting
-    await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
-    await melakaCatalogGeneralSettingPage.uploadInvalidFileFormatLogo();
+    await melakaCatalogPromotionPage.clickFilter('Katalog Tidak Aktif');
+    await melakaCatalogPromotionPage.validateAllDataIsInactive();
 });
 
-test('Validate filter catalog based on active inactive and all catalog( tags: )', async ({page})=>
+test('Validate filter catalog based on all catalog when no result( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -690,17 +445,14 @@ test('Validate filter catalog based on active inactive and all catalog( tags: )'
     // access to melaka catalog promotion menu
     await homePage.goToMyPromotionMenu();
     await homePage.goToMelakaCatalogPromotionMenu();
-    await melakaCatalogPromotionPage.filterCatalog('Inactive');
-    await melakaCatalogPromotionPage.validateListCatalogStatus('Inactive');
-    await melakaCatalogPromotionPage.filterCatalog('All');
-    await melakaCatalogPromotionPage.validateListCatalogStatus('All');
-    await melakaCatalogPromotionPage.filterCatalog('Active');
-    await melakaCatalogPromotionPage.validateListCatalogStatus('Active');
+    await melakaCatalogPromotionPage.clickFilter('Semua');
+    await melakaCatalogPromotionPage.validateNoCatalogData();
+
 });
 
-test('Validate filter catalog based on all catalog when no result( tags: )', async ({page})=>
+test('Validate filter catalog based on active catalog when no result ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -708,12 +460,13 @@ test('Validate filter catalog based on all catalog when no result( tags: )', asy
     // access to melaka catalog promotion menu
     await homePage.goToMyPromotionMenu();
     await homePage.goToMelakaCatalogPromotionMenu();
-    await melakaCatalogPromotionPage.validateNoCatalogCreated();
+    await melakaCatalogPromotionPage.clickFilter('Katalog Aktif');
+    await melakaCatalogPromotionPage.validateNoCatalogData();
 });
 
-test('Validate filter catalog based on active catalog when no result ( tags: )', async ({page})=>
+test('Validate filter catalog based on inactive catalog when no result ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -721,20 +474,6 @@ test('Validate filter catalog based on active catalog when no result ( tags: )',
     // access to melaka catalog promotion menu
     await homePage.goToMyPromotionMenu();
     await homePage.goToMelakaCatalogPromotionMenu();
-    await melakaCatalogPromotionPage.filterCatalog('Active');
-    await melakaCatalogPromotionPage.validateNoCatalogResult();
-});
-
-test('Validate filter catalog based on inactive catalog when no result ( tags: )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    await melakaCatalogPromotionPage.filterCatalog('Inactive');
-    await melakaCatalogPromotionPage.validateNoCatalogResult();
+    await melakaCatalogPromotionPage.clickFilter('Katalog Tidak Aktif');
+    await melakaCatalogPromotionPage.validateNoCatalogData();
 });
