@@ -930,40 +930,40 @@ async choosePaymentMethod(payment_method) {
             await this.page.click(this.cashier_choose_payment_popup_e_wallet, {timeout:20000});
             switch (payment_method.spesific_payment) {
                 case 'Qris':
-                    await this.page.click(this.cashier_choose_payment_other_payment_qris, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_qris+">> nth=1", {timeout:20000});
                     break;
                 case 'Ovo':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_ovo, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_ovo+">> nth=1", {timeout:20000});
                     break;
                 case 'Dana':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_dana, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_dana+">> nth=1", {timeout:20000});
                     break;
                 case 'Gopay':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_gopay, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_gopay+">> nth=1", {timeout:20000});
                     break;
                 case 'LinkAja':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_link_aja, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_link_aja+">> nth=1", {timeout:20000});
                     break;
                 case 'LinkAja':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_link_aja, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_link_aja+">> nth=1", {timeout:20000});
                     break;
                 case 'E-Wallet Other':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_other, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_other+">> nth=1", {timeout:20000});
                     break;
                 case 'BCA':
-                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bca, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bca+">> nth=1", {timeout:20000});
                     break;
                 case 'BRI':
-                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bri, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bri+">> nth=1", {timeout:20000});
                     break;
                 case 'BNI':
-                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bni, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bni+">> nth=1", {timeout:20000});
                     break;
                 case 'Mandiri':
-                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_mandiri, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_mandiri+">> nth=1", {timeout:20000});
                     break;
                 case 'Credit Card':
-                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_credit_card, {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_credit_card+">> nth=1", {timeout:20000});
                     break;
             }
             break;
@@ -1142,7 +1142,7 @@ async validateDefaultPaymentStillSelectedWhenUserCancelChangePayment(payment_met
     // Validate save button is disable when not select spesific other payment yet
     await expect(this.page.locator(this.cashier_choose_payment_popup_save_button)).toBeDisabled();
     // Choose other payment available payment method - Qris
-    await this.page.click(this.cashier_choose_payment_other_payment_qris, {timeout:20000});
+    await this.page.click(this.cashier_choose_payment_other_payment_qris+">> nth=1", {timeout:20000});
     // Validate selected payment method
     await expect(this.page.locator(this.cashier_choose_payment_popup_payment_method_selected, {timeout:20000})).toHaveText(payment_method.method);
     // Click back button from choose payment page
