@@ -69,7 +69,7 @@ test('Usability - Verified user add stock out ( tags: @melaka-usability-stock @n
     await managementInventoryStockOutPage.stockOutRusakDanHilang(product1,product2);
 });
 
-test('Usability - Verified user add stock out in Tokopedia A and Shopee A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
+test('Usability - Verified user add stock out in Tokopedia A and Shopee A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/User do stock out certain product variant that available in Tokopedia A. Validate stock out decrease in Stok Master, Toko Offline and Tokopedia A.txt
@@ -94,7 +94,7 @@ test('Usability - Verified user add stock out in Tokopedia A and Shopee A ( tags
     await managementInventoryStockOutPage.validateProductAddedToProductList(product1);
 });
 
-test('Usability - User do stock out certain product non variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
+test('Usability - User do stock out certain product non variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/User do stock out certain product non variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A.txt

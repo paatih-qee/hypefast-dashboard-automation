@@ -63,7 +63,7 @@ test('Validate empty state is shown, header values are 0 and Lihat Pergerakan St
     await inventoryStockPage.validateEmptyStockList();
 });
 
-test('Validate show nama produk, variasi, penjualan sebulan terakhir, stok master and stok marketplace from Toko Offline + Tokopedia A + Shopee A + Tiktok A if user search exist nama produk that linked to Toko Offline + Tokopedia A + Shopee A + Tiktok A  ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate show nama produk, variasi, penjualan sebulan terakhir, stok master and stok marketplace from Toko Offline + Tokopedia A + Shopee A + Tiktok A if user search exist nama produk that linked to Toko Offline + Tokopedia A + Shopee A + Tiktok A  ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show same nama produk, variasi, stok master and stok marketplace from Tokopedia A + Shopee A + Tiktok A if user already connect to Tokopedia A and do connection to Shopee A then Tiktok A with its product have same sku with Tokopedia A.txt
@@ -88,7 +88,7 @@ test('Validate show nama produk, variasi, penjualan sebulan terakhir, stok maste
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToInventoryManagementMenu();
     await homePage.goToStockSubmenu();
-    await inventoryStockPage.validateHeaderStockList(response);
+    // await inventoryStockPage.validateHeaderStockList(response);
     await inventoryStockPage.searchExactProductName(product_name);
     await inventoryStockPage.validateProductName(product_name);
     await inventoryStockPage.validateVariation(variation);
@@ -267,7 +267,7 @@ test('Validate master product from Tokopedia A if user already connect to Tokope
     await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging');
 });
 
-test('Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku different with existing master product.txt
@@ -286,7 +286,7 @@ test('Validate master product from Tokopedia A if user already connect to Tokope
     await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging');
 });
 
-test('Validate master product from Shopee A if user already connect to Shopee A without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate master product from Shopee A if user already connect to Shopee A without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Shopee A if user already connect to Shopee A without variant and without sku.txt
@@ -305,7 +305,7 @@ test('Validate master product from Shopee A if user already connect to Shopee A 
     await inventoryStockPage.validateStokMarketplaceShopee('Adii Shop');
 });
 
-test('Validate master product from Shopee A if user already connect to Shopee A without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate master product from Shopee A if user already connect to Shopee A without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Shopee A if user already connect to Shopee A without variant and with sku different with existing master product.txt

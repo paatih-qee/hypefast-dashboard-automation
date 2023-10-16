@@ -1090,6 +1090,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-serial-usability-stock
+      name: 'Inventory - Smoke Test - E2E Test Melaka Usability Stock'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-serial-usability-stock --project=desktop --workers=1 --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 # SAAS / Melaka Dashboard - Smoke Test - Mobile
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Single Worker'
@@ -1607,6 +1618,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-usability-stock
+        - step: *e2e-test-saas-dashboard-smoke-test-serial-usability-stock
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1718,6 +1730,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-usability-stock
+        - step: *e2e-test-saas-dashboard-smoke-test-serial-usability-stock
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:

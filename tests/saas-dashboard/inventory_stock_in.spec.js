@@ -72,7 +72,7 @@ test('Usability - Verified user fill stock in form for pembelian only for Tokope
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian only for Shopee and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian only for Shopee and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product non variant that available in Shopee A. Validate stock in increase in Stok Master, Toko Offline and Shopee A.txt

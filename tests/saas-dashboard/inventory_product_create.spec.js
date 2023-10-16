@@ -51,7 +51,7 @@ test('Verified user validate add product form - wrong input (tags: @test-done @n
     await inventoryProductAddProductPage.validateAddProductWrongInput(add_product);
 });
 
-test('Verified user validate add product form - valid input (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product form - valid input (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -171,7 +171,7 @@ test('Verified user validate add product with variant form - tier 1 tokopedia va
     await inventoryProductAddProductPage.validateVariantT1InitialChannelForm(add_product, variant);
 });
 
-test('Verified user validate add product with variant form - tier 1 shopee valid input(tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product with variant form - tier 1 shopee valid input(tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'30', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -450,7 +450,7 @@ test('Verified user validate add product shop - validate delete tokopedia form (
     await inventoryProductAddProductPage.deleteShopChannelTab('tokopedia');
 });
 
-test('Verified user validate add product shop - validate delete shopee form (tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product shop - validate delete shopee form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -837,7 +837,7 @@ test('Verified user validate edit product - add and remove tokopedia form (tags:
     await inventoryProductAddProductPage.deleteShopChannelTab('tokopedia');
 });
 
-test('Verified user validate edit product - add and remove shopee form (tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product - add and remove shopee form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'auto remove product 031023001' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-09614', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -940,7 +940,7 @@ test('Verified user validate detach product - validate detach tokopedia form pop
     //await inventoryProductAddProductPage.validateDetachSuccess();
 });
 
-test('Verified user validate detach product - validate detach shopee form popup(tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate detach product - validate detach shopee form popup(tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'auto detach kapal 031023008' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-49985', min_purchase:'1'}
     const shopee = 'Adii Shop';
