@@ -43,6 +43,8 @@ constructor(page) {
     this.stock_mapping_ubah_stok_dynamic = '[data-testid="stock-mapping-change-stock__'
     this.stock_mapping_variasi_dynamic = '[data-testid="stock-mapping-variation__'
     this.stock_mapping_current_stock_dynamic = '[data-testid="stock-mapping-current-stock__'
+    // offline stock mapping 
+    this.stock_mapping_offline = '[data-testid="stock-mapping-change-stock__offline__Toko Akun__field__table"]';
 }
 
 async validatePemetaanStokPage() {
@@ -114,7 +116,7 @@ async clickBuatSemuaStokSepertiStokMaster(){
 }
 
 async validateOfflineChannelStockDisabled() {
-    await expect(this.page.locator(this.stock_mapping_ubah_stok_field).nth(0)).toBeDisabled({timeout:5000});
+    await expect(this.page.locator(this.stock_mapping_offline).nth(0)).toBeDisabled({timeout:5000});
 }
 
 async getMarketplaceStok(marketplace, shop){

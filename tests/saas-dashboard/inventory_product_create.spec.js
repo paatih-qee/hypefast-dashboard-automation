@@ -539,7 +539,7 @@ test('Verified user validate add product shop - validate delete melaka market fo
     await inventoryProductAddProductPage.deleteShopChannelTab('melaka');
 });
 
-test('Verified user validate edit product shop - validate edit tokopedia form (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product shop - validate edit tokopedia form (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'Auto tokped ended 01' , description:'', price:'', stock:'', weight:'', product_sku:'ATE01', min_purchase:'1'}
     const shopee = 'Adii Shop';
