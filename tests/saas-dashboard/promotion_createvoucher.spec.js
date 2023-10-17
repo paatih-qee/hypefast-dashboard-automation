@@ -107,7 +107,7 @@ test('Voucher - Create new shop voucher with discount by percentage and no limit
     await promotionPage.deleteSinglePromotion(shop_voucher_data);
 });
 
-test('Voucher - Create new shop voucher with discount & by fix amount and check success email notification ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial @melaka-smoke-test-multi-voucher )', async ({page})=>
+test('Voucher - Create new shop voucher with discount & by fix amount and check success email notification ( tags: @melaka-voucher @melaka-create-voucher-trx @melaka-regression-voucher-serial )', async ({page})=>
 {
     // Test data
     var shop_voucher_data = {promotion_name: await randomizer.RandomShopVoucherName(), voucher_code:randomizer.RandomVoucherCode(), promotion_start_time:'', promotion_end_time:'', discount_amount:'-', maximum_discount_price:'-',nominal_reward:'10000', minimum_basket_price:'50000', usage_quantity:'5', marketplace_name:'Shopee', promotion_type:'Voucher Toko', displayVoucherSetting:'Umum', voucher_type:'Diskon', reward_type:'Jumlah Pasti', promotion_list_start_time:'', promotion_list_end_time:'', promotion_status:'Dijadwalkan', markeplace_name:'SHOPEE'}

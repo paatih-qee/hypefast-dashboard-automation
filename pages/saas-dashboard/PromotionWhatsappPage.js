@@ -128,9 +128,18 @@ async validateRecipientListPage(label, total, name, phone) {
 }
 
 async clickAgreeDisclaimerPromosiWhatsapp() {
-    if (this.page.locator(this.whatsapp_tnc_button).isVisible({timeout:3000})) {
-        await this.page.click(this.whatsapp_tnc_button, {timeout:5000});
+    try{
+        await this.page.waitForSelector(this.whatsapp_tnc_button,{timeout:5000});
+        const whatsappTncPopupVisible = await this.page.locator(this.whatsapp_tnc_button).isVisible();
+        if (whatsappTncPopupVisible) {
+            await this.page.waitForSelector(this.whatsapp_tnc_button,{timeout:2000});
+            // Click agree button
+            await this.page.click(this.whatsapp_tnc_button);
+        }
+    } catch (error) {
+        console.log("No whatsapp tnc popup");
     }
+    
 }
 
 async clickDeleteOnDaftarPenerima() {

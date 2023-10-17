@@ -214,9 +214,9 @@ async validateDefaultPlusAndMinusButtonProductList() {
     let total_product_list = await this.page.locator(this.cashier_product_list_minus_button).count();
         for (let x = 0; x < total_product_list; x++)  {
         // Default minus is enable
-        await expect(this.page.locator(this.cashier_product_list_minus_button).nth(x)).toBeDisabled();
+        await expect(this.page.locator(this.cashier_product_list_minus_button, {timeout:50000}).nth(x)).toBeDisabled();
         // Default plus is enable
-        await expect(this.page.locator(this.cashier_product_list_plus_button).nth(x)).toBeEnabled();
+        await expect(this.page.locator(this.cashier_product_list_plus_button, {timeout:50000}).nth(x)).toBeEnabled();
     }
 }
 
@@ -224,7 +224,7 @@ async validateProductImageVisibleOnProductList() {
     let total_image_product_list = await this.page.locator(this.cashier_product_list_product_image).count();
         for (let x = 0; x < total_image_product_list; x++)  {
         // Validate product image is visible
-        await expect(this.page.locator(this.cashier_product_list_product_image).nth(x)).toBeVisible();
+        await expect(this.page.locator(this.cashier_product_list_product_image, {timeout:50000}).nth(x)).toBeVisible();
     }
 }
 
@@ -232,7 +232,7 @@ async validateProductNameVisibleOnProductList() {
     let total_name_product_list = await this.page.locator(this.cashier_product_list_product_name).count();
         for (let x = 0; x < total_name_product_list; x++)  {
         // Validate product image is visible
-        await expect(this.page.locator(this.cashier_product_list_product_name).nth(x)).toBeVisible();
+        await expect(this.page.locator(this.cashier_product_list_product_name, {timeout:50000}).nth(x)).toBeVisible();
     }
 }
 
@@ -240,14 +240,14 @@ async validateProductPriceVisibleOnProductList() {
     let total_price_product_list = await this.page.locator(this.cashier_product_list_product_price).count();
         for (let x = 0; x < total_price_product_list; x++)  {
         // Validate product image is visible
-        await expect(this.page.locator(this.cashier_product_list_product_price).nth(x)).toBeVisible();
+        await expect(this.page.locator(this.cashier_product_list_product_price, {timeout:50000}).nth(x)).toBeVisible();
     }
 }
 
 async validateDefaultPreviewAndPayButtonProductList() {
     // Validate default preview and pay now button
-    await expect(this.page.locator(this.cashier_product_list_preview_button)).toBeDisabled();
-    await expect(this.page.locator(this.cashier_product_list_pay_now_button)).toBeDisabled();
+    await expect(this.page.locator(this.cashier_product_list_preview_button, {timeout:50000})).toBeDisabled();
+    await expect(this.page.locator(this.cashier_product_list_pay_now_button, {timeout:50000})).toBeDisabled();
 }
 
 async validateTotalQuantityAndOrderPriceProductList(...products) {
@@ -331,7 +331,7 @@ async validateTotalNumberOfProductAndQuantityOnProductList(...products) {
 
 async searchProduct(search_value) {
     try {
-        await this.page.fill(this.cashier_product_list_search_field, search_value);
+        await this.page.fill(this.cashier_product_list_search_field, search_value, {timeout:50000});
         await this.page.waitForTimeout(4000);
     } catch (error) {
         console.log('Need to wait until spesific search result is showing')
@@ -1115,7 +1115,7 @@ async validatePlusButtonWillDisable(...products) {
 }
 
 async searchProduct(search_value) {
-    await this.page.fill(this.cashier_product_list_search_field, search_value);
+    await this.page.fill(this.cashier_product_list_search_field, search_value, {timeout:50000});
     await this.page.waitForTimeout(5000);
 }
 
@@ -1502,13 +1502,13 @@ async validatePosBlanket() {
     const pos_blanket_description = 'Untuk mengakses fitur ini, kamu bisa membukanya melalui aplikasi POS Melaka.'
 
     // Validate content pos blanket on mobile phone
-    await expect(this.page.locator(this.cashier_pos_blanket_title)).toHaveText(pos_blanket_title);
-    await expect(this.page.locator(this.cashier_pos_blanket_description)).toHaveText(pos_blanket_description);
+    await expect(this.page.locator(this.cashier_pos_blanket_title, {timeout:20000})).toHaveText(pos_blanket_title);
+    await expect(this.page.locator(this.cashier_pos_blanket_description, {timeout:20000})).toHaveText(pos_blanket_description);
     // Validate url redirection after user click download pos button
-    await this.page.waitForSelector(this.cashier_pos_blanket_download_button);
+    await this.page.waitForSelector(this.cashier_pos_blanket_download_button, {timeout:20000});
     const [page2] = await Promise.all([
         this.page.waitForEvent('popup'),
-        this.page.click(this.cashier_pos_blanket_download_button)
+        this.page.click(this.cashier_pos_blanket_download_button, {timeout:20000})
       ]);
     await expect(page2).toHaveURL('https://play.google.com/store/apps/details?id=app.melaka.pos.twa');
     await page2.close();

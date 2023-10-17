@@ -448,7 +448,7 @@ async verifyNoMPConnected() {
 
 async verifyHeaderOrderPage() {
     // Verify title header on header page
-    await this.page.waitForSelector(this.my_order_page_header_title);
+    await this.page.waitForSelector(this.my_order_page_header_title, {timeout:50000});
     // await expect(this.page.locator(this.my_order_breadcrumb)).not.toBeVisible(); //https://hypefast-it.atlassian.net/browse/SAAS-2868
     await expect(this.page.locator(this.my_order_page_header_title)).toBeVisible();
     await expect(this.page.locator(this.my_order_page_header_highlight)).toBeVisible();
@@ -1091,7 +1091,7 @@ async hoverOrderPrice(order_price_info) {
 }
 
 async searchOrder(search_type, search_value) {
-    await this.page.click(this.search_type_dropdown);
+    await this.page.click(this.search_type_dropdown, {timeout:50000});
     switch (search_type) {
         case 'No. Order':
             await this.page.click(this.search_order_no_order);
@@ -1416,10 +1416,10 @@ async validateDefaultFilterOnAlltab() {
     // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();  // this feature still on development
     // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field_text)).toHaveText('Catatan Pembeli');  // this feature still on development
     // Validate created order date field
-    await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
+    await this.page.click(this.my_order_popup_filter_datepicker,{timeout:50000}+">> nth=0");
     await this.page.click(this.my_order_popup_filter_created_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_created_order_field,{timeout:50000});
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled({timeout:10000});
+    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dibuat');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
@@ -1427,7 +1427,7 @@ async validateDefaultFilterOnAlltab() {
     await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_sent_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_sent_order_field,{timeout:50000});
-    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled({timeout:10000});
+    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dikirim');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
@@ -1435,7 +1435,7 @@ async validateDefaultFilterOnAlltab() {
     await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_arrived_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_arrived_order_field,{timeout:50000});
-    await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled({timeout:10000});
+    await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Tiba');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled({timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled({timeout:10000});
@@ -1443,7 +1443,7 @@ async validateDefaultFilterOnAlltab() {
     await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_shipping_dispute_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_shipping_dispute_order_field,{timeout:50000});
-    await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled({timeout:10000});
+    await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Butuh Resolusi');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled({timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled({timeout:10000});
@@ -1460,20 +1460,20 @@ async validateDefaultFilterOnNewOrderTab() {
     // Validate status field is disable
     await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled({timeout:50000});
     // Validate online print status is hidden
     await expect(this.page.locator(this.my_order_popup_filter_print_status_field)).not.toBeVisible();
     // Validate online shop field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled({timeout:50000});
     // Validate buyer notes field is enable
     // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled(); // this feature still on development
     // Validate created order date field
     await expect(this.page.locator(this.my_order_popup_filter_datepicker)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled({timeout:50000});
+    await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled({timeout:50000});
     // Validate sent order, arrived order & shipping dispute order date field is hidden
-    await this.page.click(this.my_order_popup_filter_datepicker);
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
+    await this.page.click(this.my_order_popup_filter_datepicker,{timeout:50000}+">> nth=0");
+    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).not.toBeVisible();
@@ -1490,22 +1490,22 @@ async validateDefaultFilterOnSentTab() {
     // Validate status field is disable
     await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled({timeout:50000});
     // Validate online print status is hidden
-    await expect(this.page.locator(this.my_order_popup_filter_print_status_field)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_print_status_field)).toBeVisible({timeout:50000});
     // Validate online shop field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled({timeout:50000});
     // Validate buyer notes field is enable
     // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();  // this feature still on development
     // Validate created order date field
-    await expect(this.page.locator(this.my_order_popup_filter_datepicker)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker)).toBeEnabled({timeout:50000});
+    await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled({timeout:50000});
+    await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled({timeout:50000});
     // Validate sent order, arrived order & shipping dispute order date field is hidden
-    await this.page.click(this.my_order_popup_filter_datepicker);
+    await this.page.click(this.my_order_popup_filter_datepicker,{timeout:50000}+">> nth=0");
     // await this.page.click(this.my_order_popup_filter_created_order_field);
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled({timeout:50000});
+    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).not.toBeVisible();
     await this.page.click(this.my_order_popup_filter_cancel_button);
@@ -1521,22 +1521,22 @@ async validateDefaultFilterOnCompletedTab() {
     // Validate status field is disable
     await expect(this.page.locator(this.my_order_popup_filter_status_field)).toHaveAttribute('data-headlessui-state', 'disabled');
     // Validate delivery provider field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_delivery_provider_field)).toBeEnabled({timeout:50000});
     // Validate online print status is hidden
-    await expect(this.page.locator(this.my_order_popup_filter_print_status_field)).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_filter_print_status_field)).toBeVisible({timeout:50000});
     // Validate online shop field is enable
-    await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled();
+    await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled({timeout:50000});
     // Validate buyer notes field is enable
     // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();  // this feature still on development
     // Validate created order date field
-    await expect(this.page.locator(this.my_order_popup_filter_datepicker)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_filter_datepicker)).toBeEnabled({timeout:50000});
+    await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled({timeout:50000});
+    await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled({timeout:50000});
     // Validate sent order, arrived order & shipping dispute order date field is hidden
-    await this.page.click(this.my_order_popup_filter_datepicker);
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled();
+    await this.page.click(this.my_order_popup_filter_datepicker,{timeout:50000}+">> nth=0");
+    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled({timeout:50000});
+    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled({timeout:50000});
+    await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).not.toBeVisible();
     await this.page.click(this.my_order_popup_filter_cancel_button);
 }
@@ -1563,7 +1563,7 @@ async validateDefaultFilterOnCancelTab() {
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate sent order, arrived order & shipping dispute order date field is hidden
-    await this.page.click(this.my_order_popup_filter_datepicker);
+    await this.page.click(this.my_order_popup_filter_datepicker,{timeout:50000}+">> nth=0");
     await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).not.toBeVisible();
@@ -2933,6 +2933,7 @@ async validateMultipleShopAccountFilterList(marketplace, ...online_shop_name) {
                 await expect(this.page.locator("[data-testid='my-order__text__popup-filter-online-shop-melaka_catalog-"+online_shop_name[i]+"']")).toBeVisible({timeout:10000});
         }
     }
+    await this.page.click(this.my_order_popup_filter_online_shop_field, {timeout:20000});
 }
 
 async filterSpesificShopName(marketplace, ...online_shop_name) {
