@@ -498,6 +498,30 @@ async getStockTiktokList(){
     return tiktok_stocks;
 }
 
+async getStockTokopediaList(){
+    let tokopedia_stocks = [];
+    await this.page.locator(this.stock_shop_tokopedia_stock).first().waitFor();
+    let stock_numbers = await this.page.locator(this.stock_shop_tokopedia_stock).count();
+    for (let a = 0; a < stock_numbers; a++)  {
+        tokopedia_stocks.push(await this.page.locator(this.stock_shop_tokopedia_stock).nth(a).textContent());
+    }
+    return tokopedia_stocks;
+}
+
+async getStockShopeeList(){
+    let shopee_stocks = [];
+    await this.page.locator(this.stock_shop_shopee_stock).first().waitFor();
+    let stock_numbers = await this.page.locator(this.stock_shop_shopee_stock).count();
+    for (let a = 0; a < stock_numbers; a++)  {
+        shopee_stocks.push(await this.page.locator(this.stock_shop_shopee_stock).nth(a).textContent());
+    }
+    return shopee_stocks;
+}
+
+async clickLihatMarketplaceLainnya(){
+    await this.page.click(this.stock_lihat_lainnya_title, {timeout:5000});
+}
+
 async validateAfterStockInTiktok(initialStokMaster, initialOfflineStok, initialStockTiktok){
     let currentStockMaster = await this.getShopStockMasterList()
     let currentStockOffline = await this.page.textContent(this.stock_shop_offline_stock);
@@ -698,10 +722,43 @@ async clickPopupBlanketButton() {
     await this.page.click(this.stock_popup_blanket_button, {timeout:5000});
 }
 
-async validateAfterStockMappingSameLikeMasterWithoutVariant(){
+async validateAfterStockMappingSameLikeMasterWithoutVariant(marketplace){
     let stok_master = this.getShopStockMasterList();
-    let stok_tiktok = this.getStockTiktokList();
-    await expect(stok_master[0]).toEqual(stok_tiktok[0]);
+    let stok_master_count = 0;
+
+    for(let i=0; i<(await stok_master).length; i++){
+        stok_master_count += stok_master[i];
+    }
+    switch(marketplace){
+        case('tiktok'):
+            let stok_tiktok = this.getStockTiktokList();
+            let stok_tiktok_count = 0;
+            for(let j=0; j<(await stok_tiktok).length; j++){
+                stok_tiktok_count += stok_tiktok[j];
+            }
+            await expect(stok_master_count).toEqual(stok_tiktok_count);
+            break;
+        case('tokopedia'):
+            let stok_tokopedia = this.getStockTokopediaList();
+            let stok_tokopedia_count = 0;
+            for(let j=0; j<(await stok_tokopedia).length; j++){
+                stok_tokopedia_count += stok_tokopedia[j];
+            }
+            await expect(stok_master_count).toEqual(stok_tokopedia_count);
+            break;
+        case('shopee'):
+            let stok_shopee = this.getStockShopeeList();
+            let stok_shopee_count = 0;
+            for(let j=0; j<(await stok_shopee).length; j++){
+                stok_shopee_count += stok_shopee[j];
+            }
+            await expect(stok_master_count).toEqual(stok_shopee_count);
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
 }
+
+
 }
 module.exports = {InventoryStockPage};

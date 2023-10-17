@@ -803,7 +803,7 @@ test('Usability - User set filter problematic stock and select problematic stock
     // validate added product problematic stock is added
     await managementInventoryStockInPage.validateProductAddedToProductList(product1);
 });
-test('Usability - Verified user add stock in for Tiktok product, validate stock in form page ( tags: @melaka-usability-stock)', async ({page})=>
+test('Usability - Verified user add stock in for Tiktok product, validate stock in form page ( tags: @melaka-usability-stock @tiktok-usability-stock-serial )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/User click Tambah Stok Baru Then user see Tambah Stok Baru page with its default state.txt
@@ -821,7 +821,7 @@ test('Usability - Verified user add stock in for Tiktok product, validate stock 
     await managementInventoryStockInPage.validateStockInUsabilityInitialPage(product1);
 });
 
-test('Usability - Verified user do stock in to product that available in Tiktok A. Validate stock in increase in Stok Master, Toko Offline and Tiktok A ( tags: @melaka-usability-stock)', async ({page}) =>
+test('Usability - Verified user do stock in to product that available in Tiktok A. Validate stock in increase in Stok Master, Toko Offline and Tiktok A ( tags: @melaka-usability-stock @tiktok-usability-stock-serial )', async ({page}) =>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/user do stock in to product that available in Tiktok A. Validate stock in increase in Stok Master, Toko Offline and Tiktok A.txt
@@ -848,7 +848,7 @@ test('Usability - Verified user do stock in to product that available in Tiktok 
     await inventoryStockPage.validateAfterStockInTiktok(initialStokMaster, initialOfflineStok, initialTiktokStok);
 });
 
-test('Usability - Verified user do stock in certain product that has variant in Tiktok A. Validate stock in increase in Stok Master, Toko Offline, Tiktok A ( tags: @melaka-usability-stock)', async ({page}) =>
+test('Usability - Verified user do stock in certain product that has variant in Tiktok A. Validate stock in increase in Stok Master, Toko Offline, Tiktok A ( tags: @melaka-usability-stock @tiktok-usability-stock-serial )', async ({page}) =>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/user do stock in certain product that has variant in Tiktok A. Validate stock in increase in Stok Master, Toko Offline, Tiktok A.txt
@@ -879,7 +879,7 @@ test('Usability - Verified user do stock in certain product that has variant in 
         await inventoryStockPage.validateAfterStockInTiktokWithVariant(initialStokMaster, initialOfflineStok, initialTiktokStok, numOfVariant);
 });
 
-test('User do stock in certain product that has variant in Tiktok A and Tiktok B. Validate stock in increase in Stok Master, Toko Offline, Tiktok A, and Tiktok B ( tags: @melaka-usability-stock)', async ({page}) =>
+test('User do stock in certain product that has variant in Tiktok A and Tiktok B. Validate stock in increase in Stok Master, Toko Offline, Tiktok A, and Tiktok B ( tags: @melaka-usability-stock @tiktok-usability-stock-serial )', async ({page}) =>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product that has variant in Tiktok A and Tiktok B. Validate stock in increase in Stok Master, Toko Offline, Tiktok A, and Tiktok B.txt

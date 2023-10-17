@@ -157,13 +157,34 @@ async doStockMappingDecrease(marketplace, shop){
             const ubah_stock_field_tiktok = this.stock_mapping_ubah_stok_dynamic + marketplace + '__' + shop + '__field__table"]';
             const current_stock_value_tiktok = this.stock_mapping_current_stock_dynamic + marketplace + '__' + shop + '__value__table"]';
             let tiktokStock = await this.getMarketplaceStok(marketplace, shop);
-            let stock_number = await this.page.locator(ubah_stock_field_tiktok).count();
-            for (let i=0; i<stock_number; i++){
+            let stock_number_tiktok = await this.page.locator(ubah_stock_field_tiktok).count();
+            for (let i=0; i<stock_number_tiktok; i++){
                 await expect(this.page.locator(ubah_stock_field_tiktok).nth(i)).toBeVisible();
                 await expect(this.page.locator(current_stock_value_tiktok).nth(i)).toBeVisible();
                 await this.page.locator(ubah_stock_field_tiktok).nth(i).fill('' + (parseInt(tiktokStock[i]) -2), {timeout: 2000});
             }
-            await this.clickSimpanButton();
+            break;
+        case('tokopedia'):
+            const ubah_stock_field_tokopedia = this.stock_mapping_ubah_stok_dynamic + marketplace + '__' + shop + '__field__table"]';
+            const current_stock_value_tokopedia = this.stock_mapping_current_stock_dynamic + marketplace + '__' + shop + '__value__table"]';
+            let tokopedia_stok = await this.getMarketplaceStok(marketplace, shop);
+            let stock_number_tokopedia = await this.page.locator(ubah_stock_field_tokopedia).count();
+            for (let i=0; i<stock_number_tokopedia; i++){
+                await expect(this.page.locator(ubah_stock_field_tokopedia).nth(i)).toBeVisible();
+                await expect(this.page.locator(current_stock_value_tokopedia).nth(i)).toBeVisible();
+                await this.page.locator(ubah_stock_field_tokopedia).nth(i).fill('' + (parseInt(tokopedia_stok[i]) -2), {timeout: 2000});
+            }
+            break;
+        case('shopee'):
+            const ubah_stock_field_shopee = this.stock_mapping_ubah_stok_dynamic + marketplace + '__' + shop + '__field__table"]';
+            const current_stock_value_shopee = this.stock_mapping_current_stock_dynamic + marketplace + '__' + shop + '__value__table"]';
+            let shopee_stok = await this.getMarketplaceStok(marketplace, shop);
+            let stock_number_shopee = await this.page.locator(ubah_stock_field_shopee).count();
+            for (let i=0; i<stock_number_shopee; i++){
+                await expect(this.page.locator(ubah_stock_field_shopee).nth(i)).toBeVisible();
+                await expect(this.page.locator(current_stock_value_shopee).nth(i)).toBeVisible();
+                await this.page.locator(ubah_stock_field_shopee).nth(i).fill('' + (parseInt(shopee_stok[i]) -2), {timeout: 2000});
+            }
             break;
         default:
             throw Error('Please input : shopee, tokopedia, tiktok, or melaka');

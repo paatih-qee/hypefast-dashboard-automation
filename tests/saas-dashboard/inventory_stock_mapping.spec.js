@@ -74,7 +74,7 @@ test('Validate able to cancel stock mapping update via Kembali button then redir
     await inventoryStockMappingPage.validatePemetaanStokClosed();
 });
 
-test('Validate do stock mapping decrease for tiktok product and stock mapping via Buat Semua Stok Seperti Stok Master ( tags: @melaka-usability-stock )', async ({page})=> {
+test('Validate do stock mapping decrease for tiktok product and stock mapping via Buat Semua Stok Seperti Stok Master ( tags: @melaka-usability-stock @tiktok-usability-stock-serial )', async ({page})=> {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Master product available to Tiktok A, validate able stock mapping update if Ubah Stok smaller than Stok Saat Ini, validate to Stok Inventori page
         - testcase/melaka/stock-management-list/Validate Tiktok A's without variant and active connection is able for Ubah Stok via Buat Semua Stok Seperti Stok Master
@@ -93,10 +93,78 @@ test('Validate do stock mapping decrease for tiktok product and stock mapping vi
     // validate stock and do stock mapping decrease
     await inventoryStockMappingPage.validatePemetaanStokPage();
     await inventoryStockMappingPage.doStockMappingDecrease('tiktok', 'hypetest50');
+    await inventoryStockMappingPage.clickSimpanButton();
     // do stock mapping click Buat Semua Stok Seperti Stok Master
     await inventoryStockPage.searchExactProductName(product_name);
     await inventoryStockPage.clickPilihButton();
     await inventoryStockPage.clickPemetaanStokButton();
     await inventoryStockMappingPage.doStockMappingSameLikeStockMaster();
-    await inventoryStockPage.validateAfterStockMappingSameLikeMasterWithoutVariant();
+    await inventoryStockPage.validateAfterStockMappingSameLikeMasterWithoutVariant('tiktok');
+});
+
+test('Validate do stock mapping decrease for Tiktok A & Tiktok B and stock mapping via Buat Semua Stok Seperti Stok Master ( tags: @melaka-usability-stock @tiktok-usability-stock-serial )', async ({page})=> {
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Master product available to Tiktok A, Tiktok B, validate able stock mapping update if Ubah Stok smaller than Stok Saat Ini, validate to Stok Inventori page
+        - testcase/melaka/stock-management-list/Validate Tiktok A's with variant and active connection is able for Ubah Stok via Buat Semua Stok Seperti Stok Master
+    */
+   
+    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+    const product = {name:'Auto kotak makan for tiktok a and tiktok b with variant', sku:'TIKTOK-BEKAL-AB-BLACK'}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // login and go to stock inventory menu
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    // search product and choose pemetaan stock
+    await inventoryStockPage.searchExactProductName(product);
+    await inventoryStockPage.clickPilihButton();
+    await inventoryStockPage.clickPemetaanStokButton();
+    // validate stock and do stock mapping decrease
+    await inventoryStockMappingPage.validatePemetaanStokPage();
+    await inventoryStockMappingPage.doStockMappingDecrease('tiktok', 'Hype 19');
+    await inventoryStockMappingPage.doStockMappingDecrease('tiktok', 'hyperonica');
+    await inventoryStockMappingPage.clickSimpanButton();
+    // do stock mapping click Buat Semua Stok Seperti Stok Master
+    await inventoryStockPage.searchExactProductName(product);
+    await inventoryStockPage.clickPilihButton();
+    await inventoryStockPage.clickPemetaanStokButton();
+    await inventoryStockMappingPage.doStockMappingSameLikeStockMaster();
+    await inventoryStockPage.validateAfterStockMappingSameLikeMasterWithoutVariant('tiktok');
+});
+
+test('Validate do stock mapping decrease for Tiktok, Tokopedia, & Shopee and stock mapping via Buat Semua Stok Seperti Stok Master ( tags: @melaka-usability-stock @tiktok-usability-stock-serial )', async ({page})=> {
+    /* Test Cases Link :
+        - testcase/melaka/stock-management-list/Master product available to Tokopedia A, Shopee A, Tiktok A, validate able stock mapping update if Ubah Stok smaller than Stok Saat Ini, validate to Stok Inventori page
+        - testcase/melaka/stock-management-list/Validate Tiktok A's without variant and active connection is able for Ubah Stok via Buat Semua Stok Seperti Stok Master
+        - testcase/melaka/stock-management-list/Validate Tokopedia A's without variant and active connection is able for Ubah Stok via Buat Semua Stok Seperti Stok Master
+        - testcase/melaka/stock-management-list/Validate Shopee A's without variant and active connection is able for Ubah Stok via Buat Semua Stok Seperti Stok Master
+    */
+    // product that connected to Tiktok, Shopee, Tokopedia
+    const product = {name:'Seventh Auto Grouped Single Smartphone Case', sku:'Seventh Auto Grouped Single Smartphone Case'};
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithPromotionAccount();
+    // login and go to stock inventory menu
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToStockSubmenu();
+    // search product and choose pemetaan stock
+    await inventoryStockPage.searchExactProductName(product);
+    await inventoryStockPage.clickPilihButton();
+    await inventoryStockPage.clickPemetaanStokButton();
+    // validate stock and do stock mapping decrease
+    await inventoryStockMappingPage.validatePemetaanStokPage();
+    await inventoryStockMappingPage.doStockMappingDecrease('tokopedia', 'SellerAPI-SaaS Staging');
+    await inventoryStockMappingPage.doStockMappingDecrease('shopee', 'Adii Shop');
+    await inventoryStockMappingPage.doStockMappingDecrease('tiktok', 'hypetest50');
+    await inventoryStockMappingPage.clickSimpanButton();
+    // do stock mapping click Buat Semua Stok Seperti Stok Master
+    await inventoryStockPage.searchExactProductName(product);
+    await inventoryStockPage.clickPilihButton();
+    await inventoryStockPage.clickPemetaanStokButton();
+    await inventoryStockMappingPage.doStockMappingSameLikeStockMaster();
+    await inventoryStockPage.clickLihatMarketplaceLainnya();
+    await inventoryStockPage.validateAfterStockMappingSameLikeMasterWithoutVariant('tiktok');
+    await inventoryStockPage.validateAfterStockMappingSameLikeMasterWithoutVariant('shopee');
+    await inventoryStockPage.validateAfterStockMappingSameLikeMasterWithoutVariant('tokopedia');
 });
