@@ -599,11 +599,17 @@ async chooseExistingRegularCustomerAndUseForOrder(recipient_data) {
     await this.page.click(this.cashier_other_info_recipient_save_button);
 }
 
-async validateSearchResultSuggesstionWhenUserInputThreeChar() {
+async validateSearchResultSuggesstionWhenUserInputThreeCharOnReceiptOrderInfo() {
     // Click other info
     await this.goToOtherInfoPopup();
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Search recipient using two and three character
+    await this.validateSearchResultSuggesstionWhenUserInputThreeChar();
+    
+}
+
+async validateSearchResultSuggesstionWhenUserInputThreeChar() {
     // Search recipient using two character
     await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
     await this.page.fill(this.cashier_add_recipient_search_field, 'Ad');
@@ -618,15 +624,20 @@ async validateSearchResultSuggesstionWhenUserInputThreeChar() {
     await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list), {timeout:20000}).toHaveText('Adi Wibowo');
 }
 
-async validateMinAndMaxNameField(recipient_data) {
-    const min_value_name = 'A'
-    const max_value_name = 'Josep Alkanta Andi Himawan Andhika Prima Nusantara S'
-
+async validateMinAndMaxNameFieldOnOtherInfo(recipient_data) {
     // Click other info
     await this.goToOtherInfoPopup();
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate minimum and maximum character of name field on add recipient form on other info
+    await this.validateMinAndMaxNameField(recipient_data);
+}
+
+async validateMinAndMaxNameField(recipient_data) {
+    const min_value_name = 'A'
+    const max_value_name = 'Josep Alkanta Andi Himawan Andhika Prima Nusantara S'
+
     // Input all mandatory field data
     await this.inputPosRecipientName(recipient_data)
     await this.inputPosRecipientPhoneNumber(recipient_data)
@@ -648,6 +659,16 @@ async validateMinAndMaxNameField(recipient_data) {
     await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
 }
 
+async validateMinAndMaxPhoneNumberFieldOnOtherInfo(recipient_data) {
+    // Click other info
+    await this.goToOtherInfoPopup();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate minimum and maximum character of phone number field on add recipient form on other info popup
+    await this.validateMinAndMaxPhoneNumberField(recipient_data);
+}
+
 async validateMinAndMaxPhoneNumberField(recipient_data) {
     const less_than_ten_value_phone_number = '0'
     const alphabet_value_phone_number = 'abc'
@@ -655,11 +676,6 @@ async validateMinAndMaxPhoneNumberField(recipient_data) {
     const min_value_phone_number = '0817728880'
     const max_value_phone_number = '081666626262626886655'
 
-    // Click other info
-    await this.goToOtherInfoPopup();
-    // Click change recipient button
-    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
-    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
     // Input all mandatory field data
     await this.inputPosRecipientName(recipient_data)
     await this.inputPosRecipientPhoneNumber(recipient_data)
@@ -692,16 +708,20 @@ async validateMinAndMaxPhoneNumberField(recipient_data) {
     await expect(this.page.locator(this.cashier_add_recipient_phone_number_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
     await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
 }
-
-async validateMinAndMaxEmailField(recipient_data) {
-    const invalid_value_email = 'a.com'
-    const max_value_email = 'aaaaaaaaaaaaaaaaaaaasa@mail.com'
-
+async validateMinAndMaxEmailFieldOnOtherInfo(recipient_data) {
     // Click other info
     await this.goToOtherInfoPopup();
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate minimum and maximum email field value on other info
+    await this.validateMinAndMaxEmailField(recipient_data)
+}
+
+async validateMinAndMaxEmailField(recipient_data) {
+    const invalid_value_email = 'a.com'
+    const max_value_email = 'aaaaaaaaaaaaaaaaaaaasa@mail.com'
+
     // Input all mandatory field data
     await this.inputPosRecipientName(recipient_data)
     await this.inputPosRecipientPhoneNumber(recipient_data)
@@ -723,15 +743,20 @@ async validateMinAndMaxEmailField(recipient_data) {
     await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
 }
 
-async validateMinAndMaxAddressField(recipient_data) {
-    const min_value_address = 'a'
-    const max_value_address = 'asasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasa'
-
+async validateMinAndMaxAddressFieldOnOtherInfo(recipient_data) {
     // Click other info
     await this.goToOtherInfoPopup();
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate minimum and maximum address field value on other info
+    await this.validateMinAndMaxAddressField(recipient_data)
+}
+
+async validateMinAndMaxAddressField(recipient_data) {
+    const min_value_address = 'a'
+    const max_value_address = 'asasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasa'
+
     // Input all mandatory field data
     await this.inputPosRecipientName(recipient_data)
     await this.inputPosRecipientPhoneNumber(recipient_data)
@@ -753,12 +778,17 @@ async validateMinAndMaxAddressField(recipient_data) {
     await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
 }
 
-async validateCityFieldIsEmpty(recipient_data) {
+async validateCityFieldIsEmptyOnOtherInfo(recipient_data) {
     // Click other info
     await this.goToOtherInfoPopup();
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate city field is empty receipt form other info
+    await this.validateCityFieldIsEmpty(recipient_data);
+}
+
+async validateCityFieldIsEmpty(recipient_data) {
     // Input all mandatory field data
     await this.inputPosRecipientName(recipient_data)
     await this.inputPosRecipientPhoneNumber(recipient_data)
@@ -773,16 +803,21 @@ async validateCityFieldIsEmpty(recipient_data) {
     await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
 }
 
-async validateMinAndMaxZipCodeField(recipient_data) {
-    const min_value_phone_zip_code = '1'
-    const max_value_phone_zip_code = '1765267'
-    const greater_than_max_zip_code = '176526766'
-
+async validateMinAndMaxZipCodeFieldOnOtherInfo(recipient_data) {
     // Click other info
     await this.goToOtherInfoPopup();
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate minimum and maximum character of zip code field on add recipient form on other info
+    await this.validateMinAndMaxZipCodeField(recipient_data);
+}
+
+async validateMinAndMaxZipCodeField(recipient_data) {
+    const min_value_phone_zip_code = '1'
+    const max_value_phone_zip_code = '1765267'
+    const greater_than_max_zip_code = '176526766'
+
     // Input all mandatory field data
     await this.inputPosRecipientName(recipient_data)
     await this.inputPosRecipientPhoneNumber(recipient_data)
@@ -1638,6 +1673,146 @@ async validateIconScanner() {
     await expect(this.page.locator(this.cashier_product_list_total_product_counter)).toHaveText('0 produk');
     // Validate default total order price
     await expect(this.page.locator(this.cashier_product_list_total_order_price)).toHaveText('Rp 0');
+}
+
+async addNewRegularCustomerFromThankYouPage(recipient_data) {
+    // Click change recipient button on thank you page
+    await this.page.click(this.cashier_transaction_sucess_change_recipient_button, {timeout:20000});
+    // Validate recipient popup header on thank you page
+    await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Pilih Pelanggan');
+    // Click add new button
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate recipient form popup header on thank you page
+    await expect(this.page.locator(this.cashier_add_recipient_popup_information), {timeout:20000}).toHaveText('Dengan isi data pelanggan, kamu bisa kirim struk dan analisis pelanggan Kamu loh!');
+    await expect(this.page.locator(this.cashier_add_recipient_form_title), {timeout:20000}).toHaveText('Isi Data Pelanggan');
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Click save button
+    await this.clickSaveButtonFromAddRecipientPopup();
+}
+
+async validateLabelRecipientOnThankYouPage(recipient_data) {
+    switch (recipient_data.type) {
+        case 'General':
+            await expect(this.page.locator(this.cashier_other_info_recipient_label, {timeout:20000})).toHaveText('Pelanggan Umum');
+            break;
+        case 'Regular':
+            // Validate recipent name on thank you page
+            await expect(this.page.locator(this.cashier_transaction_sucess_regular_recipient_name, {timeout:20000})).toHaveText(recipient_data.name);
+            await expect(this.page.locator(this.cashier_transaction_sucess_regular_recipient_phone_number, {timeout:20000})).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+            break;
+    }
+}
+
+async addNewRegularCustomerFromThankYouPageAndUseForOrder(recipient_data) {
+    await this.addNewRegularCustomerFromThankYouPage(recipient_data);
+    // Select new recipient
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+    // Validate recipent name on thank you page
+    await this.validateLabelRecipientOnThankYouPage(recipient_data);
+    // Validate change customer button will be hidden after user create and choose new regular customer
+    await this.validateChangeCustomerButtonNotVisible();   
+}
+
+async chooseExistingRegularCustomerFromThankYouPageAndUseForOrder(recipient_data) {
+    // Click change recipient button on thank you page
+    await this.page.click(this.cashier_transaction_sucess_change_recipient_button, {timeout:20000});
+    // Search existing recipient
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name);
+    // Select new recipient
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+    // Validate recipent name on thank you page
+    await this.validateLabelRecipientOnThankYouPage(recipient_data);
+    // Validate change customer button will be hidden after user choose existing regular customer on thank you page
+    await this.validateChangeCustomerButtonNotVisible();
+}
+
+async validateChangeCustomerButtonNotVisible() {
+    // Validate change customer button will be hidden if regular customer is selected
+    await expect(this.page.locator(this.cashier_transaction_sucess_change_recipient_button)).not.toBeVisible();
+}
+
+async validateSearchResultSuggesstionWhenUserInputThreeCharOnReceiptThankYouPage() {
+    // Click change recipient button on thank you page
+    await this.page.click(this.cashier_transaction_sucess_change_recipient_button, {timeout:20000});
+    // Search recipient using two and three character
+    await this.validateSearchResultSuggesstionWhenUserInputThreeChar();
+}
+
+async validateMinAndMaxNameFieldOnThankYouPage(recipient_data) {
+    // Click change recipient button on thank you page
+    await this.page.click(this.cashier_transaction_sucess_change_recipient_button, {timeout:20000});
+    // Validate recipient popup header on thank you page
+    await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Pilih Pelanggan');
+    // Click add new button
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate minimum and maximum character of name field on add recipient form on other info
+    await this.validateMinAndMaxNameField(recipient_data);
+}
+
+async validateMinAndMaxPhoneNumberFieldOnThankYouPage(recipient_data) {
+    // Click change recipient button on thank you page
+    await this.page.click(this.cashier_transaction_sucess_change_recipient_button, {timeout:20000});
+    // Validate recipient popup header on thank you page
+    await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Pilih Pelanggan');
+    // Click add new button
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate minimum and maximum character of phone number field on add recipient form on other info popup
+    await this.validateMinAndMaxPhoneNumberField(recipient_data);
+}
+
+async validateMinAndMaxEmailFieldOnThankYouPage(recipient_data) {
+    // Click change recipient button on thank you page
+    await this.page.click(this.cashier_transaction_sucess_change_recipient_button, {timeout:20000});
+    // Validate recipient popup header on thank you page
+    await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Pilih Pelanggan');
+    // Click add new button
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate minimum and maximum email field value on other info
+    await this.validateMinAndMaxEmailField(recipient_data)
+}
+
+async validateMinAndMaxAddressFieldOnThankYouPage(recipient_data) {
+    // Click change recipient button on thank you page
+    await this.page.click(this.cashier_transaction_sucess_change_recipient_button, {timeout:20000});
+    // Validate recipient popup header on thank you page
+    await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Pilih Pelanggan');
+    // Click add new button
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate minimum and maximum address field value on thank you page
+    await this.validateMinAndMaxAddressField(recipient_data)
+}
+
+async validateCityFieldIsEmptyOnThankYouPage(recipient_data) {
+    // Click change recipient button on thank you page
+    await this.page.click(this.cashier_transaction_sucess_change_recipient_button, {timeout:20000});
+    // Validate recipient popup header on thank you page
+    await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Pilih Pelanggan');
+    // Click add new button
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate city field is empty receipt form other info
+    await this.validateCityFieldIsEmpty(recipient_data);
+}
+
+async validateMinAndMaxZipCodeFieldOnThankYouPage(recipient_data) {
+    // Click change recipient button on thank you page
+    await this.page.click(this.cashier_transaction_sucess_change_recipient_button, {timeout:20000});
+    // Validate recipient popup header on thank you page
+    await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Pilih Pelanggan');
+    // Click add new button
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate minimum and maximum character of zip code field on add recipient form on thank you page
+    await this.validateMinAndMaxZipCodeField(recipient_data);
 }
 
 }
