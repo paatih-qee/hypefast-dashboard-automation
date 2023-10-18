@@ -234,41 +234,6 @@ test('Validate whatsapp link on catalog checkout payment buyer page ( tags: @mel
     await melakaCatalogPromotionBuyerPaymentPage.clickContactCsWhatsappLinkForpaylaterDetail();
 });
 
-test('Validate filter catalog promotion when user open oms from see order button ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
-    const product = {product_name:'Testing Product for Stock less than 5', product_variant:'Testing Product for Stock less than 5', product_sku:'TES-Z-73653', quantity:'4'}
-
-    test.slow();
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click add catalog button from melaka catalog promotion page
-    await melakaCatalogPromotionPage.clickAddCatalogButton();
-    // Create catalog without discount
-    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
-    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
-    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product);
-    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
-    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product);
-    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
-    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
-    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
-    // Click see order from catalog card
-    await melakaCatalogPromotionPage.clickSeeOrder(catalog_data);
-    // Filter order list based on melaka catalog promotion
-    await myOrderPage.validateMelakaCatalogFilterInTheOrderList('Katalog Melaka')
-    // access to melaka catalog promotion menu
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Delete catalog
-    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
-});
-
 test('Validate order list and order detail ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
@@ -373,54 +338,6 @@ test('Validate order status will change from unpaid to cancelled ( tags: @melaka
     await myOrderPage.validateStatusOrderOnOrderCard('Batal')
     // Assert cancel button not showing on the order card when the status order cancelled
     await myOrderPage.validateCancelButtonNotShowingOnTheOrderCardWhenTheStatusIsCancelled();
-});
-
-test('Validate default shipping fee section when the status promotion catalog melaka order is unpaid ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to my order page
-    await homePage.goToMyOrderMenu();
-    // Search order by order id
-    await myOrderPage.searchOrder('Order Id', '1543665');
-    // Validate default shipping fee section when the status promotion catalog melaka order is unpaid
-    await myOrderPage.validateDefaultShippingFeeSection();
-});
-
-test('Validate default payment method and shipping info section when the status promotion catalog melaka order is unpaid ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to my order page
-    await homePage.goToMyOrderMenu();
-    // Search order by order id
-    await myOrderPage.searchOrder('Order Id', '1543665');
-    // Validate default payment method and shipping info section when the status promotion catalog melaka order is unpaid
-    await myOrderPage.validateDefaultPaymentMethodAndShippingInfoSection();
-});
-
-test('Validate whatsapp button and order detail when shipping fee alrady inputted ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to my order page
-    await homePage.goToMyOrderMenu();
-    // Search order by order id
-    await myOrderPage.searchOrder('Order Id', '1543708');
-    // Validate whatsapp button and order detail when shipping fee already inputted
-    await myOrderPage.validateWhatsappShippingFee();
 });
 
 test('Validate user can input and edit shipping feee and validate on order detail ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
@@ -975,4 +892,87 @@ test('Validate buyer checkout new catalog with valid data until paid ( tags: )',
     await melakaCatalogBuyerShippingInfoPage.validateOrderPaymentDetailsInfo(payment_details);
     await melakaCatalogBuyerShippingInfoPage.clickPayNowButton();
     // xendit pages
+});
+
+test('Validate filter catalog promotion when user open oms from see order button ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
+    const product = {product_name:'Testing Product for Stock less than 5', product_variant:'Testing Product for Stock less than 5', product_sku:'TES-Z-73653', quantity:'4'}
+
+    test.slow();
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMyPromotionMenu();
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see order from catalog card
+    await melakaCatalogPromotionPage.clickSeeOrder(catalog_data);
+    // Filter order list based on melaka catalog promotion
+    await myOrderPage.validateMelakaCatalogFilterInTheOrderList('Katalog Melaka')
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogPromotionMenu();
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Validate default shipping fee section when the status promotion catalog melaka order is unpaid ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order by order id
+    await myOrderPage.searchOrder('Order Id', '1543665');
+    // Validate default shipping fee section when the status promotion catalog melaka order is unpaid
+    await myOrderPage.validateDefaultShippingFeeSection();
+});
+
+test('Validate default payment method and shipping info section when the status promotion catalog melaka order is unpaid ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order by order id
+    await myOrderPage.searchOrder('Order Id', '1543665');
+    // Validate default payment method and shipping info section when the status promotion catalog melaka order is unpaid
+    await myOrderPage.validateDefaultPaymentMethodAndShippingInfoSection();
+});
+
+test('Validate whatsapp button and order detail when shipping fee alrady inputted ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order by order id
+    await myOrderPage.searchOrder('Order Id', '1543708');
+    // Validate whatsapp button and order detail when shipping fee already inputted
+    await myOrderPage.validateWhatsappShippingFee();
 });

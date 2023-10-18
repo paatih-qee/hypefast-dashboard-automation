@@ -874,6 +874,8 @@ test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-smoke-tes
     await journalPage.validateConnectionPopup();
     await journalPage.clickAddMarketplaceConnectionButton();
     await homePage.goToAccountingJournalMenu();
+    await journalPage.confirmDisclaimerIfExist();
+    await journalPage.accJournalCheckFinancingBannerAndClose();
     // not see disclaimer popup
     await journalPage.validateConnectionPopup();
 });

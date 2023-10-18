@@ -297,12 +297,12 @@ async validateInvalidAddressDetailsTextArea() {
     await this.page.waitForSelector(this.catalog_general_setting_address_text_area,{timeout:10000});
     await expect(this.page.locator(this.catalog_general_setting_address_label)).toHaveText('Alamat')
     try {
-        await expect(this.page.locator(this.catalog_general_setting_address_counter)).toHaveText('0/500');
+        await expect(this.page.locator(this.catalog_general_setting_address_counter)).toHaveText('0/250');
     } catch (error) {
         console.log('Need to reload')
         await this.page.reload();
         await this.page.waitForTimeout(2000);
-        await expect(this.page.locator(this.catalog_general_setting_address_counter)).toHaveText('0/500');
+        await expect(this.page.locator(this.catalog_general_setting_address_counter)).toHaveText('0/250');
     }
     await this.page.fill(this.catalog_general_setting_address_text_area,'aka');
     await expect(this.page.locator(this.catalog_general_setting_address_error)).toHaveText('Harap diisi dengan min. 5 karakter.')
