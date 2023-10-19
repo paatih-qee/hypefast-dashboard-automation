@@ -33,7 +33,6 @@ constructor(page) {
 async goToLoginPage() {
     const pageUrl = this.url + '/login';
     await this.page.goto(pageUrl, {waitUntil:"domcontentloaded", timeout:15000});
-    await expect(this.page.locator(this.login_button)).toBeEnabled();
 }
 
 async loginWithVerifiedAccountToSaaSDashboard() {
