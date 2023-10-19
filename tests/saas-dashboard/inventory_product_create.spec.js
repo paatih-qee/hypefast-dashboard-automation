@@ -578,7 +578,7 @@ test('Verified user validate edit product shop - validate edit tokopedia form (t
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
-test('Verified user validate edit product shop - validate edit shopee form (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product shop - validate edit shopee form (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'Auto shopee ended 02' , description:'', price:'', stock:'', weight:'', product_sku:'ASE02', min_purchase:''}
     const shopee = 'Adii Shop';
@@ -811,7 +811,7 @@ test('Verified user validate edit product variant shop - validate edit melaka ma
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
-test('Verified user validate edit product - add and remove tokopedia form (tags:@nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('[Defect] SAAS-11234 - Verified user validate edit product - add and remove tokopedia form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'auto remove product 031023001' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-09614', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -837,7 +837,7 @@ test('Verified user validate edit product - add and remove tokopedia form (tags:
     await inventoryProductAddProductPage.deleteShopChannelTab('tokopedia');
 });
 
-test('Verified user validate edit product - add and remove shopee form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('[Defect] SAAS-11234 - Verified user validate edit product - add and remove shopee form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'auto remove product 031023001' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-09614', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -862,7 +862,7 @@ test('Verified user validate edit product - add and remove shopee form (tags: @n
     await inventoryProductAddProductPage.deleteShopChannelTab('shopee');
 });
 
-test('Verified user validate edit product - add and remove tiktok form (tags:@tiktok @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product - add and remove tiktok form (tags: @tiktok @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'auto remove product 031023001' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-09614', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -887,7 +887,7 @@ test('Verified user validate edit product - add and remove tiktok form (tags:@ti
     await inventoryProductAddProductPage.deleteShopChannelTab('tiktok');
 });
 
-test('Verified user validate edit product - add and remove melaka market form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('[Defect] SAAS-11234 - Verified user validate edit product - add and remove melaka market form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const add_product = {name: 'auto remove product mm 031023002' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-53442', min_purchase:'1'}

@@ -126,7 +126,8 @@ async searchKeyword(query){
 }
 
 async clickLihatDetail(){
-    await this.page.click(this.keywords_text_link);
+    //await this.page.click(this.keywords_text_link); // no redirection to detail page
+    await this.page.click(this.see_detail_keywords_link);
     await this.page.waitForTimeout(1000);
 }
 

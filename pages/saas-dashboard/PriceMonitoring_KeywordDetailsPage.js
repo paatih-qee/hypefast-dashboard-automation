@@ -144,7 +144,7 @@ async validateAlertedProduct(data){
             throw Error('Please input : shopee or tokopedia');
         }
     // rules
-    await expect(this.page.locator(this.alerted_product_price_title).nth(index)).toHaveText('Harga jual');
+    await expect(this.page.locator(this.alerted_product_price_title).nth(index)).toHaveText('Harga Jual');
     await expect(this.page.locator(this.alerted_product_price_value).nth(index)).toHaveText(data.product_price);
     await expect(this.page.locator(this.alerted_product_discount_title).nth(index)).toHaveText('Diskon');
     await expect(this.page.locator(this.alerted_product_discount_value).nth(index)).toHaveText(data.product_discount);
