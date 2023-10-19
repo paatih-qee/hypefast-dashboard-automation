@@ -1278,7 +1278,7 @@ async validateDeliveryProvider(delivery) {
 async validateDataOrderDetail(order_id, marketplace_data, delivery, price, ...variant) {
     await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText(await marketplace_data.marketplace_name);
     await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(await marketplace_data.store_name);
-    await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(order_id);
+    await expect(this.page.locator(this.my_order_detail_popup_oder_number+">> nth=0")).toHaveText(order_id);
     await this.validateDeliveryProvider(delivery);
     await expect(this.page.locator(this.my_order_detail_popup_product_price_label)).toHaveText('Harga Produk');
     await this.validatePopupDetailVariant(...variant);
@@ -1293,7 +1293,7 @@ async validateDataOrderDetail(order_id, marketplace_data, delivery, price, ...va
 async validateDataOrderDetailReseller(order_id, marketplace_data, delivery, price, ...variant) {
     await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText(await marketplace_data.marketplace_name);
     await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(await marketplace_data.store_name);
-    await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(order_id);
+    await expect(this.page.locator(this.my_order_detail_popup_oder_number+">> nth=0")).toHaveText(order_id);
     await expect(this.page.locator(this.my_order_detail_popup_product_price_label)).toHaveText('Harga Produk');
     await this.validatePopupDetailVariant(...variant);
     await expect(this.page.locator(this.my_order_detail_popup_delivery_fee_label)).toHaveText('Biaya Ongkos Kirim');

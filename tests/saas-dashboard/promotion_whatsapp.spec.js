@@ -118,6 +118,7 @@ test('Verified account can add new recipient with different label, different nam
     await whatsappRecipientProductPage.validateAddRecipientNotif(true);
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(false);
     let amount_recipient = await whatsappPromotionPage.amountRecipient(await recipient.label);
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.lihatCertainLabel(await recipient.label);
     await whatsappPromotionPage.validateRecipientListPage(await recipient.label, amount_recipient, await recipient.name, recipient.phone);
     await whatsappPromotionPage.clickDeleteOnDaftarPenerima();
@@ -144,6 +145,7 @@ test('Verified account can add new recipient with different label, same name and
     await whatsappRecipientProductPage.validateAddRecipientNotif(true);
     await whatsappRecipientProductPage.clickSaveAndAddNewButton(false);
     let amount_recipient = await whatsappPromotionPage.amountRecipient(await recipient.label);
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.lihatCertainLabel(await recipient.label);
     await whatsappPromotionPage.validateRecipientListPage(await recipient.label, amount_recipient, recipient.name, await recipient.phone);
     await whatsappPromotionPage.clickDeleteOnDaftarPenerima();
@@ -370,6 +372,7 @@ test('Validate able sending broadcast after select all recipients and on 3 produ
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.validateReducedWhatsappQuota(expect_reduced_quota);
 });
 
