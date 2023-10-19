@@ -353,27 +353,28 @@ constructor(page) {
     this.my_order_detail_page_payment_method_save_button = '[data-testid="my-order-detail-page__button__catalog-promotion-payment-save"]';
     this.my_order_detail_page_shipping_delivery_search_field = '[data-testid="my-order-detail-page__dropdown__catalog-promotion-delivery-provider__search-input"]';
     this.my_order_detail_page_shipping_delivery_search_list = '[data-testid="my-order-detail-page__dropdown__catalog-promotion-delivery-provider__option"]:nth-child(1)';
-    this.my_order_detail_page_channel_name = '[data-testid="my-order-detail-page-detail-popup__text__channel"]';
-    this.my_order_detail_page_order_number = '[data-testid="my-order-detail-page-detail-popup__text__order-number"]';
-    this.my_order_detail_page_order_status = '[data-testid="my-order-detail-page-detail-popup__text__status__value"]';
-    this.my_order_detail_page_recipient_name = '[data-testid="my-order-detail-page-detail-popup__text__delivery-provider-receiver__value"]';
-    this.my_order_detail_page_recipient_phone_number = '[data-testid="my-order-detail-page-detail-popup__text__receiver-phone-number__value"]';
-    this.my_order_detail_page_recipient_address = '[data-testid="my-order-detail-page-detail-popup__text__receiver-full-address__value"]';
-    this.my_order_detail_page_product_variant_name = '[data-testid="my-order-detail-page-detail-popup__text__product-variant-name"]';
-    this.my_order_detail_page_product_variant_price = '[data-testid="my-order-detail-page-detail-popup__text__product-variant-discounted-price"]';
-    this.my_order_detail_page_delivery_fee = '[data-testid="my-order-detail-page-detail-popup__text__delivery-fee__value"]';
-    this.my_order_detail_page_total_income_price = '[data-testid="my-order-detail-page-detail-popup__text__price-total__value"]';
-    this.my_order_detail_page_total_paid_price = '[data-testid="my-order-detail-page-detail-popup__text__price-paid__value"]';
+    this.my_order_detail_page_channel_name = '[data-testid="my-order-detail-popup__text__channel"]';
+    this.my_order_detail_page_order_number = '[data-testid="my-order-detail-popup__text__order-number"]';
+    this.my_order_detail_page_order_status = '[data-testid="my-order-detail-popup__text__status__value"]';
+    this.my_order_detail_page_recipient_name = '[data-testid="my-order-detail-popup__text__delivery-provider-receiver__value"]';
+    this.my_order_detail_page_recipient_phone_number = '[data-testid="my-order-detail-popup__text__receiver-phone-number__value"]';
+    this.my_order_detail_page_recipient_address = '[data-testid="my-order-detail-popup__text__receiver-full-address__value"]';
+    this.my_order_detail_page_product_variant_name = '[data-testid="my-order-detail-popup__text__product-variant-name"]';
+    this.my_order_detail_page_product_variant_price = '[data-testid="my-order-detail-popup__text__product-variant-discounted-price"]';
+    this.my_order_detail_page_delivery_fee = '[data-testid="my-order-detail-popup__text__delivery-fee__value"]';
+    this.my_order_detail_page_total_income_price = '[data-testid="my-order-detail-popup__text__price-total__value"]';
+    this.my_order_detail_page_total_paid_price = '[data-testid="my-order-detail-popup__text__price-paid__value"]';
     this.my_order_detail_page_back_button = '[data-testid="my-order-detail-page__button__back"]:visible';
+    this.my_order_detail_page_close_button = '[data-testid="my-order-detail-popup__close-button"]:visible'
     this.order_list_recipient_order = '[data-testid="my-order__text__order-list-time"]';
     this.my_order_detail_page_edit_shipping_fee_button = '[data-testid="my-order-detail-page__shipping-fee-form__button__toggle-edit"]:visible';
     this.my_order_detail_page_edit_shipping_fee_send_whatsapp_button = '[data-testid="my-order-detail-page__shipping-fee-form__button__send-whatsapp"]:visible';
     this.my_order_detail_page_payment_confirmation_button = '[data-testid="my-order-detail-page__popup__catalog-promotion-submit-confirmation__button__primary"]';
-    this.my_order_detail_page_delivery_provider_name = '[data-testid="my-order-detail-page-detail-popup__text__delivery-provider-name"]';
-    this.my_order_detail_page_delivery_provider_awb = '[data-testid="my-order-detail-page-detail-popup__text__delivery-provider-awb"]';
-    this.my_order_detail_page_recipient_city = '[data-testid="my-order-detail-page-detail-popup__text__receiver-city__value"]';
-    this.my_order_detail_page_recipient_zip_code = '[data-testid="my-order-detail-page-detail-popup__text__receiver-zip-code__value"]';
-    this.my_order_detail_page_discount_value = '[data-testid="my-order-detail-page-detail-popup__text__catalog-discount__value"]';
+    this.my_order_detail_page_delivery_provider_name = '[data-testid="my-order-detail-popup__text__delivery-provider-name"]';
+    this.my_order_detail_page_delivery_provider_awb = '[data-testid="my-order-detail-popup__text__delivery-provider-awb"]';
+    this.my_order_detail_page_recipient_city = '[data-testid="my-order-detail-popup__text__receiver-city__value"]';
+    this.my_order_detail_page_recipient_zip_code = '[data-testid="my-order-detail-popup__text__receiver-zip-code__value"]';
+    this.my_order_detail_page_discount_value = '[data-testid="my-order-detail-popup__text__catalog-discount__value"]';
     this.my_order_detail_discount_pos_value = '[data-testid="my-order-detail-popup__text__catalog-discount__value"]';
     this.order_card_marketplace_icon = '[data-testid="my-order__text__order-list-marketplace-icon__tooltip"]';
     this.order_card_marketplace_shop_info = '[data-testid="my-order__text__order-list-marketplace-icon__tooltip__message"]';
@@ -2299,7 +2300,11 @@ async validateMelakaCatalogFilterInTheOrderList(channel) {
         await this.page.locator(this.my_order_detail_page_channel_name).first().waitFor();
         await expect(this.page.locator(this.my_order_detail_page_channel_name)).toHaveText(channel);
         // Click close button order detail
-        await this.page.locator(this.my_order_detail_page_back_button).nth(0).click();
+        try {
+            await this.page.locator(this.my_order_detail_page_close_button).nth(1).click();
+        } catch (error) {
+            await this.page.locator(this.my_order_detail_page_back_button).nth(0).click();
+        }
     }
 }
 

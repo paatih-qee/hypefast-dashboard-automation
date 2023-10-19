@@ -193,7 +193,7 @@ test('Validate melaka catalog promotion page shop information and sales revenue 
 
 test('Validate empty state when shop information and sales revenue is empty ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
+    const account = {email:process.env[env+'_CATALOG_99_USERNAME'], password:process.env[env+'_CATALOG_99_PASSWORD']}
     const bank_account = {bank_name:'Belum tersedia', name:'-',number:'-'};
     const phone_number = 'Belum tersedia';
     const gross_income = 'Rp -';
@@ -213,8 +213,8 @@ test('Validate empty state when shop information and sales revenue is empty ( ta
 
 test('Validate catalog general settings with invalid format ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
-    const prefilled_value = {name:'Melaka Promotion catalog 3',phone:'876787974757'}
+    const account = {email:process.env[env+'_CATALOG_99_USERNAME'], password:process.env[env+'_CATALOG_99_PASSWORD']}
+    const prefilled_value = {name:'Catalog Integration 99',phone:'857878787788'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -329,10 +329,7 @@ test('Validate user submit general settings with invalid zipcode ( tags: @melaka
 
 test('Validate user add bank account catalog ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG3'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
-    const address = {province:'',city:'',zipcode:'',address_details:''}
-    const phone_number = '87641990000';
-    const shipping_method = ['JNE','JNT','SAP','SiCepat']
+    const account = {email:process.env[env+'_CATALOG_99_USERNAME'], password:process.env[env+'_CATALOG_99_PASSWORD']}
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email

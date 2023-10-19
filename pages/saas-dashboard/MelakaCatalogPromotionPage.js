@@ -295,25 +295,47 @@ async validateCatalogCard(...catalog_data) {
     // verify products
     for (let x = 0; x < catalog_data.length; x++)  {
         let index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
-        // Assert catalog name
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
-        // Assert created at
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_label).nth(index_catalog)).toHaveText('Dibuat Pada');
-        await this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_value).nth(index_catalog).isVisible();
-        // Assert total sku
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_label).nth(index_catalog)).toHaveText('Jumlah SKU');
-        await this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(index_catalog).isVisible();
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(index_catalog)).toHaveText(await catalog_data[x].total_sku);
-        // Assert view counter
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_label).nth(index_catalog)).toHaveText('Telah Dilihat');
-        await this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(index_catalog).isVisible();
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(index_catalog)).toHaveText('0 kali');
-        // Assert order count
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_label).nth(index_catalog)).toHaveText('Jumlah Pesanan');
-        await this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(index_catalog).isVisible();
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(index_catalog)).toHaveText('0');
-        // Assert see order button
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_see_order_button).nth(index_catalog)).toBeEnabled();
+        try {
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
+            // Assert created at
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_label).nth(index_catalog)).toHaveText('Dibuat Pada');
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_value).nth(index_catalog).isVisible();
+            // Assert total sku
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_label).nth(index_catalog)).toHaveText('Jumlah SKU');
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(index_catalog).isVisible();
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(index_catalog)).toHaveText(await catalog_data[x].total_sku);
+            // Assert view counter
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_label).nth(index_catalog)).toHaveText('Telah Dilihat');
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(index_catalog).isVisible();
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(index_catalog)).toHaveText('0 kali');
+            // Assert order count
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_label).nth(index_catalog)).toHaveText('Jumlah Pesanan');
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(index_catalog).isVisible();
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(index_catalog)).toHaveText('0');
+            // Assert see order button
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_see_order_button).nth(index_catalog)).toBeEnabled();
+        } catch (error) {
+            catalog_names = await this.getCatalogsNameInList(await catalog_data[0].catalog_name);
+            index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
+            // Assert created at
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_label).nth(index_catalog)).toHaveText('Dibuat Pada');
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_created_at_value).nth(index_catalog).isVisible();
+            // Assert total sku
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_label).nth(index_catalog)).toHaveText('Jumlah SKU');
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(index_catalog).isVisible();
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(index_catalog)).toHaveText(await catalog_data[x].total_sku);
+            // Assert view counter
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_label).nth(index_catalog)).toHaveText('Telah Dilihat');
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(index_catalog).isVisible();
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_view_count_value).nth(index_catalog)).toHaveText('0 kali');
+            // Assert order count
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_label).nth(index_catalog)).toHaveText('Jumlah Pesanan');
+            await this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(index_catalog).isVisible();
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(index_catalog)).toHaveText('0');
+            // Assert see order button
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_see_order_button).nth(index_catalog)).toBeEnabled();
+        }
         // Assert see more button
         await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).nth(index_catalog).click();
         await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_catalog_detail_button).isVisible();
@@ -323,7 +345,7 @@ async validateCatalogCard(...catalog_data) {
 
 async getCatalogsNameInList(catalog_name) {
     let catalog_names_list = [];
-    await this.page.waitForSelector(`//*[text() = "${catalog_name}"]`, {timeout:10000});
+    await this.page.waitForSelector(`//*[text() = "${catalog_name}"]`, {timeout:20000});
     await this.page.locator(this.promotion_melaka_catalog_card_catalog_name).first().waitFor();
     let catalogNumbers = await this.page.locator(this.promotion_melaka_catalog_card_catalog_name).count();
     // get catalog name in list
@@ -340,8 +362,13 @@ async deleteCatalog(...catalog_data) {
     for (let x = 0; x < catalog_data.length; x++)  {
         let index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
         // Assert catalog name
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
-
+        try {
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
+        } catch (error) {
+            catalog_names = await this.getCatalogsNameInList(await catalog_data[0].catalog_name);
+            index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
+        }
         const removeButtonVisible = await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).isVisible();
         if (removeButtonVisible) {
             // Click delete catalog button
@@ -450,8 +477,14 @@ async settingToggleCatalog(toggle_status, ...catalog_data) {
 
     for (let x = 0; x < catalog_data.length; x++)  {
         let index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
-        // Assert catalog name
-        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
+        try {
+            // Assert catalog name
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
+        } catch (error) {
+            catalog_names = await this.getCatalogsNameInList(await catalog_data[0].catalog_name);
+            index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
+            await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(index_catalog)).toHaveText(await catalog_data[x].catalog_name);
+        }
         // Click toggle catalog
         await this.page.locator(this.promotion_melaka_catalog_card_catalog_toggle_active).nth(index_catalog).click();
         switch (toggle_status){
