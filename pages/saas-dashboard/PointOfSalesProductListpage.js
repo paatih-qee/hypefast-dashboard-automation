@@ -416,7 +416,7 @@ async validateQuantitySelectedOnPreviewPage(...products) {
     // Validate all quantity on each product
     for (let x = 0; x < products.length; x++)  {
         let index = quantity_each_product_selected.indexOf(await products[x].quantity);
-        await expect(this.page.locator(this.cashier_preview_quantity_counter).nth(index)).toHaveText('x'+await products[x].quantity);
+        await expect(this.page.locator(this.cashier_preview_quantity_counter).nth(index)).toHaveText(await products[x].quantity);
     }
 }
 

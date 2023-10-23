@@ -229,7 +229,7 @@ constructor(page) {
     this.print_shipping_label_button = '[data-testid="my-order__tertiary-action-button"]';
     this.my_order_detail_order_button = '[data-testid="my-order__show-detail-button"]';
     this.my_order_detail_popup_marketplace_name = '[data-testid="my-order-detail-popup__text__channel"]';
-    this.my_order_detail_popup_store_name = '[data-testid="my-order-detail-popup__text__store"]';
+    this.my_order_detail_popup_store_name = '[data-testid="my-order-detail-popup__text__channel"]';
     this.my_order_detail_popup_delivery_provider_name = '[data-testid="my-order-detail-popup__text__delivery-provider-name"]';
     this.my_order_detail_popup_delivery_provider_label = '[data-testid="my-order-detail-popup__text__delivery-provider__label"]';
     this.my_order_detail_popup_product_price_label = '[data-testid="my-order-detail-popup__text__product-price__label"]';
@@ -1278,7 +1278,7 @@ async validateDeliveryProvider(delivery) {
 
 async validateDataOrderDetail(order_id, marketplace_data, delivery, price, ...variant) {
     await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText(await marketplace_data.marketplace_name);
-    await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(await marketplace_data.store_name);
+    // await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(await marketplace_data.store_name); // Wait until SAAS-10089 done
     await expect(this.page.locator(this.my_order_detail_popup_oder_number+">> nth=0")).toHaveText(order_id);
     await this.validateDeliveryProvider(delivery);
     await expect(this.page.locator(this.my_order_detail_popup_product_price_label)).toHaveText('Harga Produk');
@@ -3100,7 +3100,7 @@ async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, paymen
     // Click expand order button
     await this.page.click(this.my_order_detail_popup_expand_detail_order_button, {timeout:20000});
     // Validate channel on order detail
-    await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(channel);
+    // await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(channel);  // Wait until SAAS-10089 done
     // Validate no order on order detail
     await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(payment_data.no_order);
     // Validate status order

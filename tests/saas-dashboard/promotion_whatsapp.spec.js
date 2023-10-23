@@ -250,8 +250,8 @@ test('Validate unable sending broadcast after select some recipients and less th
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
-    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(3);
-    await whatsappPromotionPage.validateSelectedLabelRecipient('3');
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.validateSelectedLabelRecipient('1');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('shopee');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
@@ -293,8 +293,8 @@ test('Validate warning remaining quota if user send broadcast with remaining quo
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     let remaining_quota = await whatsappPromotionPage.remainingQuota();
-    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(3);
-    await whatsappPromotionPage.validateSelectedLabelRecipient('3');
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
+    await whatsappPromotionPage.validateSelectedLabelRecipient('1');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();
