@@ -45,6 +45,8 @@ constructor(page) {
     this.catalog_buyer_delivery_info_order_service_fee_text = '[data-testid="catalog-buyer-delivery-info__order-service-fee__text]';
     this.catalog_buyer_delivery_info_order_total_payment_text = '[data-testid="catalog-buyer-delivery-info__order-total-payment__text"]';
     // button
+    this.catalog_buyer_delivery_info_total_quantity_text= '[data-testid="__text__list-counter-total-product-selected"]';
+    this.catalog_buyer_delivery_info_total_price_text= '[data-testid="__text__total-price"]';
     this.catalog_buyer_delivery_info_powered_by_melaka_text_image = '[data-testid="catalog-buyer-delivery-info__powered-by-melaka"]';
     this.catalog_buyer_delivery_info_continue_button = '[data-testid="__button__checkout"]';
 }
@@ -199,6 +201,54 @@ async validateContinueButton(usability){
 
 async clickContinueButton(){
     await this.page.click(this.catalog_buyer_delivery_info_continue_button);
+}
+
+async validateProductListOrderDetails(total_payment,discount,...products){
+    await expect(this.page.getByRole('heading', { name: 'Detail Pesanan' })).toBeVisible();
+    // get product name in list
+    let total_product = products.length
+    let subtotal = 0
+    // verify products
+    for (let x = 0; x < total_product; x++)  {
+        let product_name = await products[x].product_name+' - '+products[x].product_variant
+        let price_qty = await products[x].product_price+' x'+products[x].quantity
+        let price = await products[x].product_price
+        let priceString = price.replace(/[^\d]/g, ''); // Remove non-numeric characters
+        let priceInt = parseInt(priceString, 10); // Parse the string as an integer
+        let subItemTotalInt = priceInt * parseInt(products[x].quantity)
+        let subItemTotalString = `Rp ${subItemTotalInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+        // Assert data product
+        console.log(product_name+' '+price_qty+' '+subItemTotalString)
+        await expect(this.page.getByText(product_name+price_qty+subItemTotalString)).toBeVisible();
+        subtotal = subtotal + subItemTotalInt
+    }
+
+    let adminFeeInt = Math.round(subtotal * 0.0299)
+    let discountString = discount.replace(/[^\d]/g, ''); // Remove non-numeric characters
+    let discountInt = parseInt(discountString, 10); // Parse the string as an integer
+    let adminFeeString = `Rp ${adminFeeInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    let totalPayment = subtotal - discountInt + adminFeeInt
+    let subtotalString = `Rp ${subtotal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    let totalPaymentString = `Rp ${totalPayment.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    // Assert details order
+    await expect(this.page.getByText('Subtotal Harga Produk'+subtotalString)).toBeVisible()
+    await expect(this.page.getByText('Ongkos KirimDihitung di tahap selanjutnya')).toBeVisible()
+    await expect(this.page.getByText('Diskon-'+discount)).toBeVisible()
+    await expect(this.page.getByText('Biaya Admin'+adminFeeString)).toBeVisible()
+    await expect(this.page.getByText('Biaya LayananGratis!')).toBeVisible()
+    await expect(this.page.getByText('Total Pembayaran'+totalPaymentString).first()).toBeVisible()
+    return total_payment = totalPaymentString
+}
+
+async validateTotalProductAndPayment(total_payment,...products) {
+    let total_product = products.length
+    let total_qty = 0
+    // verify products
+    for (let x = 0; x < total_product; x++)  {
+        total_qty = total_qty + parseInt(products[x].quantity)
+    }
+    await expect(this.page.locator(this.catalog_buyer_delivery_info_total_quantity_text)).toHaveText(total_qty.toString());
+    await expect(this.page.locator(this.catalog_buyer_delivery_info_total_price_text)).toHaveText(total_payment);
 }
 
 }
