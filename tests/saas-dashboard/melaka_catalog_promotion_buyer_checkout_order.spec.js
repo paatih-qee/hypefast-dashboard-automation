@@ -6,7 +6,8 @@ const randomizer = require('../../helper/randomizer_user_saas')
 
 let apiContext1, login1, apiContext2, login2, catalog
 let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage,
-melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env, melakaCatalogBuyerDeliveryInfoPage
+melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env, melakaCatalogBuyerDeliveryInfoPage,
+melakaCatalogBuyerShippingInfoPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -23,11 +24,12 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogPromotionBuyerCheckoutPage = saaSDashboard.getMelakaCatalogPromotionBuyerCheckoutPage();
     melakaCatalogPromotionBuyerPaymentPage = saaSDashboard.getMelakaCatalogPromotionBuyerPaymentPage();
     melakaCatalogBuyerDeliveryInfoPage = saaSDashboard.getMelakaCatalogBuyerDeliveryInfoPage();
+    melakaCatalogBuyerShippingInfoPage = saaSDashboard.getMelakaCatalogBuyerShippingInfoPage()
     myOrderPage = saaSDashboard.getMyOrderPage();
     env = process.env.ENV;
 });
 
-test('Checkout catalog product with no variant without discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Checkout catalog product with no variant without discount ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',total_payment:'', order_id: ''};
@@ -90,7 +92,7 @@ test('Checkout catalog product with no variant without discount ( tags: @melaka-
     await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
 });
 
-test('Checkout catalog product with variant without discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Checkout catalog product with variant without discount ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
@@ -153,7 +155,7 @@ test('Checkout catalog product with variant without discount ( tags: @melaka-reg
     await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
 });
 
-test('Check catalog checkout buyer recepient data validation ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Check catalog checkout buyer recepient data validation ( tags:@old-catalog )', async ({page})=>
 {
     const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://discover.staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
@@ -185,7 +187,7 @@ test('Check catalog checkout buyer recepient data validation ( tags: @melaka-reg
     await melakaCatalogPromotionBuyerCheckoutPage.checkValidationRecipientZipCodeMinAndMaxLengthvalue();
 });
 
-test('Validate tnc on checkout buyer page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Validate tnc on checkout buyer page ( tags:@old-catalog )', async ({page})=>
 {
     const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://discover.staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
@@ -206,7 +208,7 @@ test('Validate tnc on checkout buyer page ( tags: @melaka-regression-mcp-serial 
 
 });
 
-test('Validate whatsapp link on catalog checkout payment buyer page ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Validate whatsapp link on catalog checkout payment buyer page ( tags:@old-catalog )', async ({page})=>
 {
     const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://discover.staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
@@ -234,7 +236,7 @@ test('Validate whatsapp link on catalog checkout payment buyer page ( tags: @mel
     await melakaCatalogPromotionBuyerPaymentPage.clickContactCsWhatsappLinkForpaylaterDetail();
 });
 
-test('Validate order list and order detail ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Validate order list and order detail ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
@@ -287,7 +289,7 @@ test('Validate order list and order detail ( tags: @melaka-regression-mcp-serial
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
 });
 
-test('Validate order status will change from unpaid to cancelled ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Validate order status will change from unpaid to cancelled ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
@@ -340,7 +342,7 @@ test('Validate order status will change from unpaid to cancelled ( tags: @melaka
     await myOrderPage.validateCancelButtonNotShowingOnTheOrderCardWhenTheStatusIsCancelled();
 });
 
-test('Validate user can input and edit shipping feee and validate on order detail ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Validate user can input and edit shipping feee and validate on order detail ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
@@ -398,7 +400,7 @@ test('Validate user can input and edit shipping feee and validate on order detai
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, new_shipping_fee, product_1, product_2, product_3, product_4)
 });
 
-test('Validate user can change order from unpaid to completed ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Validate user can change order from unpaid to completed ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
@@ -454,7 +456,7 @@ test('Validate user can change order from unpaid to completed ( tags: @melaka-re
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_complete, catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4)
 });
 
-test('Checkout catalog with discount by percentage and total discount more than maximum discount amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Checkout catalog with discount by percentage and total discount more than maximum discount amount ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Multi discount by percentage', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/800-multi-discount-by-percentage',total_payment:'', total_discount:'', order_id: ''};
@@ -509,7 +511,7 @@ test('Checkout catalog with discount by percentage and total discount more than 
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
 });
 
-test('Checkout catalog with discount by percentage and total discount less than maximum discount amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Checkout catalog with discount by percentage and total discount less than maximum discount amount ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Discount 2% min purchase 2 & max Rp 1000', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/796-discount-2-min-purchase-2-max-rp-1000',total_payment:'', total_discount:'', order_id: ''};
@@ -564,7 +566,7 @@ test('Checkout catalog with discount by percentage and total discount less than 
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
 });
 
-test('Checkout catalog that has discount by percentage and not eligible to get discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Checkout catalog that has discount by percentage and not eligible to get discount ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Discount 2% min purchase 2 & max Rp 1000', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/796-discount-2-min-purchase-2-max-rp-1000',total_payment:'', total_discount:'', order_id: ''};
@@ -619,7 +621,7 @@ test('Checkout catalog that has discount by percentage and not eligible to get d
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
 });
 
-test('Checkout catalog with discount by fixed amount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Checkout catalog with discount by fixed amount ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Fix Am Disc Rp 2000 min purchase 2', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/798-fix-am-disc-rp-2000-min-purchase-2',total_payment:'', order_id: ''};
@@ -674,7 +676,7 @@ test('Checkout catalog with discount by fixed amount ( tags: @melaka-regression-
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
 });
 
-test('Checkout catalog that has discount by fixed amount and not eligible to get discount ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Checkout catalog that has discount by fixed amount and not eligible to get discount ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Fix Am Disc Rp 2000 min purchase 2', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/798-fix-am-disc-rp-2000-min-purchase-2',total_payment:'', order_id: ''};
@@ -729,7 +731,7 @@ test('Checkout catalog that has discount by fixed amount and not eligible to get
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
 });
 
-test('Checkout catalog with discount by percentage 100 % ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
+test('Checkout catalog with discount by percentage 100 % ( tags: @old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Discount by percentage 100%', total_sku:'2' ,url:'https://discover.staging.melaka.io/catalog/804-discount-by-percentage-100',total_payment:'', total_discount:'', order_id: ''};
@@ -784,114 +786,195 @@ test('Checkout catalog with discount by percentage 100 % ( tags: @melaka-regress
     await myOrderPage.validateOrderDetailMelakacatalog(channel, shipping_data, status_order_unpaid, catalog_data, recepient_data, shipping_fee, product)
 });
 
+test('Validate default shipping fee section when the status promotion catalog melaka order is unpaid ( tags: @old-catalog )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order by order id
+    await myOrderPage.searchOrder('Order Id', '1543665');
+    // Validate default shipping fee section when the status promotion catalog melaka order is unpaid
+    await myOrderPage.validateDefaultShippingFeeSection();
+});
+
+test('Validate default payment method and shipping info section when the status promotion catalog melaka order is unpaid ( tags: @old-catalog )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order by order id
+    await myOrderPage.searchOrder('Order Id', '1543665');
+    // Validate default payment method and shipping info section when the status promotion catalog melaka order is unpaid
+    await myOrderPage.validateDefaultPaymentMethodAndShippingInfoSection();
+});
+
+test('Validate whatsapp button and order detail when shipping fee alrady inputted ( tags: @old-catalog )', async ({page})=>
+{
+    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order by order id
+    await myOrderPage.searchOrder('Order Id', '1543708');
+    // Validate whatsapp button and order detail when shipping fee already inputted
+    await myOrderPage.validateWhatsappShippingFee();
+});
+
 // New Test Case
 
-test('Validate delivery info inputs ( tags: )', async ({page})=>
+test('Validate delivery info inputs ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
+    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
+    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'', product_price:'Rp 5.000', quantity:'1'};
+    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
+    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
+    const discount_method = 'Percentage'
+    const discount_by_percentage_1 = {percentage:'10', max_discount_value:'1000', minimum_purchase:'1'}
+    const recepient_data = {name: await randomizer.RandomName(), email:'catalog_buyer@sdet.com', phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510'}
+
     // Open catalog buyer page
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
     // Validate product variant list
-    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product_1, product_2, product_3);
+    // Validate discount
+    await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_percentage_1);
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3);
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3);
     // click checkout button
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
     // Input recipient data on checkout catalog buyer page
-    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientName();
-    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientPhone();
-    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientEmail();
-    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientAddress();
+    await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
+    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientInfoSection()
+    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientNameInput();
+    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientPhoneNumberInput();
+    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientEmailInput();
+    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientAddressSection();
+    await melakaCatalogBuyerDeliveryInfoPage.validateRecipientAddressInput();
 });
 
-test('Validate buyer input valid delivery info ( tags: )', async ({page})=>
+test('Validate buyer input valid delivery info ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const name = '';
-    const phone = '';
-    const email = '';
-    const address = {};
+    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
+    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'', product_price:'Rp 5.000', quantity:'1'};
+    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
+    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
+    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
+    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     // Open catalog buyer page
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
-    // Validate product variant list
-    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3);
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3);
     // click checkout button
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
     // Input recipient data on checkout catalog buyer page
-    await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Disabled');
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientName(name);
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientPhone(phone);
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientEmail(email);
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientAddress(address);
+    await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientName(recepient_data.name);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientPhoneNumber(recepient_data.phone);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientEmail(recepient_data.email);
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientAddress(recepient_data.address, 'JAWA', 'BEKASI');
     await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
+    await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
+    await melakaCatalogBuyerShippingInfoPage.validateDefaultShippingPageHeader();
 });
 
-test('Validate buyer select shipping method ( tags: )', async ({page})=>
+test('Validate buyer select shipping method ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const name = '';
-    const phone = '';
-    const email = '';
-    const address = {};
-    const recipient_info = {}
+    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
+    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'', product_price:'Rp 5.000', quantity:'1'};
+    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
+    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
+    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
+    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
+    const shipping_option = 'Ninja STANDARD';
     // Open catalog buyer page
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
-    // Validate product variant list
-    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3);
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3);
     // click checkout button
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
     // Input recipient data on checkout catalog buyer page
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientName(name);
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientPhone(phone);
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientEmail(email);
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientAddress(address);
+    await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
+    await melakaCatalogBuyerDeliveryInfoPage.inputValidDeliveryInfo(recepient_data ,'JAWA', 'BEKASI');
+    await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
     await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
-    await melakaCatalogBuyerShippingInfoPage.validatePayNowButton('Disabled');
-    await melakaCatalogBuyerShippingInfoPage.validateRecipientInfo(recipient_info);
-    await melakaCatalogBuyerShippingInfoPage.selectShippingMethod('');
-    await melakaCatalogBuyerShippingInfoPage.validateOrderProductDetailsInfo(product_details);
-    await melakaCatalogBuyerShippingInfoPage.validateOrderPaymentDetailsInfo(payment_details);
+    await melakaCatalogBuyerShippingInfoPage.validateDefaultShippingPageHeader();
+    await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
+    await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
+    await melakaCatalogBuyerShippingInfoPage.validateShippingMethodSection();
+    await melakaCatalogBuyerShippingInfoPage.selectShippingMethod(shipping_option);
+    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_option)
+    await melakaCatalogBuyerShippingInfoPage.clickDisclaimerChecbox();
     await melakaCatalogBuyerShippingInfoPage.validatePayNowButton('Enabled');
 });
 
-test('Validate buyer checkout new catalog with valid data until paid ( tags: )', async ({page})=>
+test('Validate buyer checkout new catalog with valid data until paid ( tags: tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
-    const name = '';
-    const phone = '';
-    const email = '';
-    const address = {};
-    const recipient_info = {}
-    const product_details = {}
-    const payment_details = {}
+    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
+    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'', product_price:'Rp 5.000', quantity:'1'};
+    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
+    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
+    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
+    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
+    const shipping_option = 'Ninja STANDARD';
     // Open catalog buyer page
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
-    // Validate product variant list
-    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3);
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3);
     // click checkout button
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
     // Input recipient data on checkout catalog buyer page
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientName(name);
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientPhone(phone);
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientEmail(email);
-    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientAddress(address);
+    await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
+    await melakaCatalogBuyerDeliveryInfoPage.inputValidDeliveryInfo(recepient_data ,'JAWA', 'BEKASI');
+    await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
     await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
-    await melakaCatalogBuyerShippingInfoPage.validateRecipientInfo(recipient_info);
-    await melakaCatalogBuyerShippingInfoPage.selectShippingMethod('');
-    await melakaCatalogBuyerShippingInfoPage.validateOrderProductDetailsInfo(product_details);
-    await melakaCatalogBuyerShippingInfoPage.validateOrderPaymentDetailsInfo(payment_details);
+    await melakaCatalogBuyerShippingInfoPage.validateDefaultShippingPageHeader();
+    await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
+    await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
+    await melakaCatalogBuyerShippingInfoPage.validateShippingMethodSection();
+    await melakaCatalogBuyerShippingInfoPage.selectShippingMethod(shipping_option);
+    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_option)
+    await melakaCatalogBuyerShippingInfoPage.clickDisclaimerChecbox();
+    await melakaCatalogBuyerShippingInfoPage.validatePayNowButton('Enabled');
+    // await melakaCatalogBuyerShippingInfoPage.validateOrderProductDetailsInfo(product_details);
+    // await melakaCatalogBuyerShippingInfoPage.validateOrderPaymentDetailsInfo(payment_details);
     await melakaCatalogBuyerShippingInfoPage.clickPayNowButton();
     // xendit pages
+    await melakaCatalogBuyerShippingInfoPage.validateXenditPageLoaded()
 });
 
 test('Validate filter catalog promotion when user open oms from see order button ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
@@ -927,52 +1010,4 @@ test('Validate filter catalog promotion when user open oms from see order button
     await homePage.goToMelakaCatalogPromotionMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
-});
-
-test('Validate default shipping fee section when the status promotion catalog melaka order is unpaid ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to my order page
-    await homePage.goToMyOrderMenu();
-    // Search order by order id
-    await myOrderPage.searchOrder('Order Id', '1543665');
-    // Validate default shipping fee section when the status promotion catalog melaka order is unpaid
-    await myOrderPage.validateDefaultShippingFeeSection();
-});
-
-test('Validate default payment method and shipping info section when the status promotion catalog melaka order is unpaid ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to my order page
-    await homePage.goToMyOrderMenu();
-    // Search order by order id
-    await myOrderPage.searchOrder('Order Id', '1543665');
-    // Validate default payment method and shipping info section when the status promotion catalog melaka order is unpaid
-    await myOrderPage.validateDefaultPaymentMethodAndShippingInfoSection();
-});
-
-test('Validate whatsapp button and order detail when shipping fee alrady inputted ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to my order page
-    await homePage.goToMyOrderMenu();
-    // Search order by order id
-    await myOrderPage.searchOrder('Order Id', '1543708');
-    // Validate whatsapp button and order detail when shipping fee already inputted
-    await myOrderPage.validateWhatsappShippingFee();
 });

@@ -6,6 +6,7 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     // Locators
+    this.melaka_catalog_logo = 'header img'
     this.promotion_melaka_catalog_buyer_discount_info_text= '[data-testid="__text__discount-info"]';
     this.promotion_melaka_catalog_buyer_see_discount_button= '[data-testid="__button__see-discount"]';
     this.promotion_melaka_catalog_buyer_store_name_text= '[data-testid="__text__store-name"]';
@@ -57,6 +58,11 @@ async validateHeaderCatalogBuyerPage(store_name, catalog_name, total_sku) {
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_counter_total_product_text)).toHaveText(total_sku+' produk');
     // Assert label minimum order info on catalog buyer header
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_minimum_order_info_text)).toHaveText('Pesan dengan kuantitas minimal 1 produk.');
+}
+
+async validateLogoIsExist(){
+    // Assert catalog logo
+    await expect(this.page.locator(this.melaka_catalog_logo)).toBeVisible();
 }
 
 async validateDefaultQuantityProductInBuyerCatalog() {
@@ -155,7 +161,7 @@ async chooseQuantityProductWithVariant(...products) {
         // Choosee quantity product
         for (let y = 0; y < await products[x].quantity; y++) {
             // console.log(await products[x].quantity)
-            await this.page.locator(this.promotion_melaka_catalog_buyer_list_plus_button).nth(index_product).click();
+            await this.page.getByRole('button', { name: 'Add Quantity' }).nth(index_product).click();
         }
         // Assert total quantity after add quantity
         await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_total_quantity_text).nth(index_product)).toHaveText(await products[x].quantity);
@@ -245,6 +251,8 @@ async validateDicountPopupOnCatalogBuyer(discount_method, discount_data) {
         default:
             throw Error('Please input : Percentage or Fixed Amount');
     }
+
+    await this.page.click(this.promotion_melaka_catalog_buyer_discount_popup_close_button);
 }
 
 async validateTotalOrderPriceWithDiscount(catalog_data, discount_method, discount_set, ...products) {

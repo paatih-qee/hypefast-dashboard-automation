@@ -375,7 +375,7 @@ test('Verified user change email become Unverified user and access "Saldo Saya" 
     const account = {email:process.env[env+'_DUMMY_BALANCE_5_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_5_PASSWORD']}
     const balance = '77.000'
     const bank_account = {bank:'Bank Central Asia (BCA)', number:'8888098765', name:'Dummy Balance 5'}
-    var update_email_data = {email:randomizer.RandomEmail()}
+    var update_email_data = 'dummy_balance_5_updated@sdet.com'
     test.slow();
 
     await loginPage.goToLoginPage();

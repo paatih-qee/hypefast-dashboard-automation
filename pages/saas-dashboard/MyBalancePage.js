@@ -433,8 +433,7 @@ async validateWithdrawBalanceDetailsPopup(balance,bank_account,fee){
     const feeInt = parseInt(fee.replace('.', ''));
     const deductInt = balanceInt - feeInt;
     const deductStr = deductInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    const temp = 'BSI'
-    const bank = `${temp} - ${bank_account.number} a/n ${bank_account.name}`;
+    const bank = `${bank_account.bank} - ${bank_account.number} a/n ${bank_account.name}`;
 
     await this.page.waitForSelector(this.confirmation_withdraw_popup_title);
     await expect(this.page.locator(this.confirmation_withdraw_popup_title)).toHaveText('Konfirmasi Tarik Saldo');

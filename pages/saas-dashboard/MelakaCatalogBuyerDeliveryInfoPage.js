@@ -6,7 +6,9 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     // Locators
-    this.catalog_buyer_delivery_info_header = '[data-testid="catalog-buyer-delivery-info__header__text"]';
+    this.catalog_buyer_delivery_info_header = '[data-testid="catalog-melaka-promotion_buyer_checkout__text__header"]';
+    this.catalog_buyer_step_delivery_info = '[data-testid="__confirmation-stepper__step-1"]'
+    this.catalog_buyer_step_shipping = '[data-testid="__confirmation-stepper__step-2"]'
     this.catalog_buyer_delivery_info_active_step = '[data-testid="catalog-buyer-delivery-info__active-step__text"]';
     // recipients info
     this.catalog_buyer_delivery_info_recipient_name_field = '[data-testid="catalog-buyer-delivery-info__recipient-name__field"]';
@@ -44,8 +46,161 @@ constructor(page) {
     this.catalog_buyer_delivery_info_order_total_payment_text = '[data-testid="catalog-buyer-delivery-info__order-total-payment__text"]';
     // button
     this.catalog_buyer_delivery_info_powered_by_melaka_text_image = '[data-testid="catalog-buyer-delivery-info__powered-by-melaka"]';
-    this.catalog_buyer_delivery_info_continue_button = '[data-testid="catalog-buyer-delivery-info__continue__button"]';
+    this.catalog_buyer_delivery_info_continue_button = '[data-testid="__button__checkout"]';
 }
+
+async validateDefaultDeliveryInfoPageHeader(){
+    await this.page.waitForSelector(this.catalog_buyer_delivery_info_header)
+    await expect(this.page.locator(this.catalog_buyer_delivery_info_header)).toHaveText('Konfirmasi Pesanan');
+    await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(2)).toHaveText('Informasi Pesanan');
+    await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(1)).toHaveText('1');
+    await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(0)).toHaveAttribute('class', /bg-blue-B700/);
+    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(2)).toHaveText('Pengiriman');
+    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(1)).toHaveText('2');
+    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(0)).toHaveAttribute('class', /bg-neutral-N700/)
+    await expect(this.page.locator(this.catalog_buyer_delivery_info_continue_button)).toBeDisabled();
+}
+
+async validateRecipientNameInput(){
+    await expect(this.page.getByLabel('Nama Lengkap*')).toBeVisible();
+    await this.page.getByLabel('Nama Lengkap*').click();
+    await this.page.getByLabel('Nama Lengkap*').fill('x');
+    await this.page.getByLabel('Nama Lengkap*').click();
+    await this.page.getByLabel('Nama Lengkap*').fill('');
+    await expect(this.page.getByText('Wajib diisi.', { exact: true })).toBeVisible();
+}
+
+async validateRecipientPhoneNumberInput(){
+    await expect(this.page.getByText('Pastikan nomor memiliki Whatsapp yang aktif.')).toBeVisible();
+    await this.page.getByLabel('Nomor Handphone*').click();
+    await this.page.getByLabel('Nomor Handphone*').fill('812');
+    await expect(this.page.getByText('Harap isi dengan min. 10 karakter dan maks. 13 karakter.')).toBeVisible();
+    await this.page.getByLabel('Nomor Handphone*').click();
+    await this.page.getByLabel('Nomor Handphone*').fill('');
+    await expect(this.page.locator('div').filter({ hasText: /^Wajib diisi\.$/ }).nth(1)).toBeVisible();
+    await this.page.getByLabel('Nomor Handphone*').click();
+    await this.page.getByLabel('Nomor Handphone*').fill('08123493993999');
+    await expect(this.page.getByText('Harap isi dengan min. 10 karakter dan maks. 13 karakter.')).toBeVisible();
+}
+
+async validateRecipientEmailInput(){
+    await this.page.getByLabel('Email*').click();
+    await this.page.getByLabel('Email*').fill('email');
+    await expect(this.page.getByText('Harap isi dengan format yang benar.')).toBeVisible();
+    await this.page.getByLabel('Email*').click();
+    await this.page.getByLabel('Email*').fill('');
+    await expect(this.page.locator('div').filter({ hasText: /^Wajib diisi\.$/ }).nth(1)).toBeVisible();
+    await this.page.getByLabel('Email*').click();
+    await this.page.getByLabel('Email*').fill('catalog_buyer@emai.com');
+
+}
+
+async validateRecipientAddressInput(){
+    await this.page.getByLabel('Alamat*').click();
+    await this.page.getByLabel('Alamat*').fill('abcd');
+    await expect(this.page.getByText('Harap isi dengan min. 5 karakter.')).toBeVisible();
+    await this.page.getByLabel('Alamat*').click();
+    await this.page.getByLabel('Alamat*').fill('');
+    await expect(this.page.getByText('Wajib diisi.0/100')).toBeVisible();
+    await this.page.getByLabel('Alamat*').click();
+    await this.page.getByLabel('Alamat*').fill('dfghjkll');
+    await expect(this.page.getByText('Wajib diisi.0/100')).not.toBeVisible();
+    await expect(this.page.getByPlaceholder('Pilih provinsi terlebih dahulu')).toBeVisible();
+    await this.page.getByLabel('Pilih Provinsi*').click();
+    await this.page.getByTestId('undefined__search__field').click();
+    await this.page.getByTestId('undefined__search__field').fill('X');
+    await expect(this.page.locator('div').filter({ hasText: /^Tidak ada hasil\.Harap ubah pencarian\.$/ }).locator('svg')).toBeVisible();
+    await expect(this.page.getByText('Tidak ada hasil.')).toBeVisible();
+    await expect(this.page.getByText('Harap ubah pencarian.')).toBeVisible();
+    await this.page.getByTestId('undefined__search__field').click();
+    await this.page.getByTestId('undefined__search__field').fill('JAW');
+    await this.page.getByRole('option', { name: 'JAWA BARAT' }).locator('span').nth(1).click();
+    await this.page.getByLabel('Kota/Kabupaten*', { exact: true }).click();
+    await this.page.getByTestId('undefined__search__field').click();
+    await this.page.getByTestId('undefined__search__field').fill('x');
+    await expect(this.page.locator('div').filter({ hasText: /^Tidak ada hasil\.Harap ubah pencarian\.$/ }).locator('svg')).toBeVisible();
+    await expect(this.page.getByText('Tidak ada hasil.')).toBeVisible();
+    await expect(this.page.getByText('Harap ubah pencarian.')).toBeVisible();
+    await this.page.getByTestId('undefined__search__field').click();
+    await this.page.getByTestId('undefined__search__field').fill('BEKASI');
+    await this.page.getByRole('option', { name: 'KOTA BEKASI' }).locator('span').first().click();
+    await this.page.getByLabel('Kode Pos*').click();
+    await this.page.getByLabel('Kode Pos*').fill('1');
+    await expect(this.page.getByText('Harap isi dengan 5 karakter.')).toBeVisible();
+    await this.page.getByLabel('Kode Pos*').click();
+    await this.page.getByLabel('Kode Pos*').fill('1235678');
+    await expect(this.page.getByText('Harap isi dengan 5 karakter.')).toBeVisible();
+    await this.page.getByLabel('Kode Pos*').click();
+    await this.page.getByLabel('Kode Pos*').fill('');
+    await expect(this.page.locator('div').filter({ hasText: /^Wajib diisi\.$/ }).nth(1)).toBeVisible();
+}
+
+async validateRecipientInfoSection(){
+    await expect(this.page.getByRole('heading', { name: 'Detail Penerima' })).toHaveText('Detail Penerima')
+    await expect(this.page.locator('div').filter({ hasText: /^Detail Penerima\*wajib diisi\.$/ }).locator('span')).toHaveText('*wajib diisi.')
+}
+
+async validateRecipientAddressSection(){
+    await expect(this.page.getByRole('heading', { name: 'Detail Pengiriman' })).toHaveText('Detail Pengiriman')
+    await expect(this.page.locator('div').filter({ hasText: /^Detail Pengiriman\*wajib diisi\.$/ }).locator('span')).toHaveText('*wajib diisi.')
+}
+
+async inputRecipientName(name){
+    await expect(this.page.getByLabel('Nama Lengkap*')).toBeVisible();
+    await this.page.getByLabel('Nama Lengkap*').click();
+    await this.page.getByLabel('Nama Lengkap*').fill(name);
+}
+
+async inputRecipientPhoneNumber(phone){
+    await expect(this.page.getByText('Pastikan nomor memiliki Whatsapp yang aktif.')).toBeVisible();
+    await this.page.getByLabel('Nomor Handphone*').click();
+    await this.page.getByLabel('Nomor Handphone*').fill(phone);
+    await expect(this.page.getByText('Pastikan nomor memiliki Whatsapp yang aktif.')).toBeVisible();
+}
+
+async inputRecipientEmail(email){
+    await this.page.getByLabel('Email*').click();
+    await this.page.getByLabel('Email*').fill(email);
+}
+
+async inputRecipientAddress(address, province_query, city_query){
+    await this.page.getByLabel('Alamat*').click();
+    await this.page.getByLabel('Alamat*').fill(address.address);
+    await expect(this.page.getByText('Wajib diisi.0/100')).not.toBeVisible();
+    await expect(this.page.getByPlaceholder('Pilih provinsi terlebih dahulu')).toBeVisible();
+    await this.page.getByLabel('Pilih Provinsi*').click();
+    await this.page.getByTestId('undefined__search__field').click();
+    await this.page.getByTestId('undefined__search__field').fill(province_query);
+    await this.page.getByRole('option', { name: address.province }).locator('span').nth(1).click();
+    await this.page.getByLabel('Kota/Kabupaten*', { exact: true }).click();
+    await this.page.getByTestId('undefined__search__field').click();
+    await this.page.getByTestId('undefined__search__field').fill(city_query);
+    await this.page.getByRole('option', { name: address.city }).locator('span').first().click();
+    await this.page.getByLabel('Kode Pos*').click();
+    await this.page.getByLabel('Kode Pos*').fill(address.zipcode);
+}
+
+async inputValidDeliveryInfo(recipient,province_query, city_query){
+    await this.inputRecipientName(recipient.name);
+    await this.inputRecipientPhoneNumber(recipient.phone);
+    await this.inputRecipientEmail(recipient.email);
+    await this.inputRecipientAddress(recipient.address, province_query, city_query);
+}
+
+async validateContinueButton(usability){
+    if (usability==='Enabled'){
+        await expect(this.page.locator(this.catalog_buyer_delivery_info_continue_button)).toBeEnabled();
+    } else if (usability==='Disabled'){
+        await expect(this.page.locator(this.catalog_buyer_delivery_info_continue_button)).toBeDisabled();
+    } else {
+        console.error('invalid input')
+    }
+}
+
+async clickContinueButton(){
+    await this.page.click(this.catalog_buyer_delivery_info_continue_button);
+}
+
 }
 
 module.exports = {MelakaCatalogBuyerDeliveryInfoPage};
