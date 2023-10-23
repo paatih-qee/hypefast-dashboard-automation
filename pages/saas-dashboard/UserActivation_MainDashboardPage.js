@@ -14,23 +14,23 @@ class MainDashboardRevampPage{
         this.icon_inapp = '[data-testid = "inapp-notification__icon__bell"]';
         //operation metrics
         this.operation_metrics_title = '[data-testid = "main-dashboard__text__operation-metric-title"]';
-        this.operation_metrics_order = '[data-testid = "main-dashboard__text__order-metric-title"]';
+        this.operation_metrics_order_subtitle = '[data-testid = "main-dashboard__text__order-metric-subtitle"]';
         this.perlu_diproses_title = '[data-testid = "main-dashboard__text__perlu-diproses-title"]';
         this.perlu_diproses_value = '[data-testid = "main-dashboard__text__perlu-diproses-value"]';
-        this.perlu_diproses_button = '[data-testid = "main-dashboard__button__perlu-diproses-button"]';
+        this.perlu_diproses_icon = '[data-testid = "main-dashboard__icon__perlu-diproses-icon"]';
         this.siap_dikirim_title = '[data-testid = "main-dashboard__text__siap-dikirim-title"]';
         this.siap_dikirim_value = '[data-testid = "main-dashboard__text__siap-dikirim-value"]';
-        this.siap_dikirim_button = '[data-testid = "main-dashboard__button__siap-dikirim-button"]';
+        this.siap_dikirim_icon = '[data-testid = "main-dashboard__icon__siap-dikirim-icon"]';
         this.butuh_resolusi_title = '[data-testid = "main-dashboard__text__butuh-resolusi-title"]';
         this.butuh_resolusi_value = '[data-testid = "main-dashboard__text__butuh-resolusi-value"]';
-        this.butuh_resolusi_button = '[data-testid = "main-dashboard__button__butuh-resolusi-button"]';
-        this.operation_metrics_produk = '[data-testid = "main-dashboard__text__produk-metric-title"]';
+        this.butuh_resolusi_icon = '[data-testid = "main-dashboard__icon__butuh-resolusi-icon"]';
+        this.operation_metrics_produk_subtitle = '[data-testid = "main-dashboard__text__produk-metric-subtitle"]';
         this.hampir_habis_title = '[data-testid = "main-dashboard__text__hampir-habis-title"]';
         this.hampir_habis_value = '[data-testid = "main-dashboard__text__hampir-habis-value"]';
-        this.hampir_habis_button = '[data-testid = "main-dashboard__button__hampir-habis-button"]';
+        this.hampir_habis_icon = '[data-testid = "main-dashboard__button__hampir-habis-icon"]';
         this.stok_habis_title = '[data-testid = "main-dashboard__text__stok-habis-title"]';
         this.stok_habis_value = '[data-testid = "main-dashboard__text__stok-habis-value"]';
-        this.stok_habis_button = '[data-testid = "main-dashboard__button__stok-habis-button"]';
+        this.stok_habis_icon = '[data-testid = "main-dashboard__button__stok-habis-icon"]';
         //informational banner
         this.info_banner_title = '[data-testid = "main-dashboard__text__informational-banner-title"]';
         //business overview metrics
@@ -39,21 +39,21 @@ class MainDashboardRevampPage{
         //total order
         this.total_order_title = '[data-testid = "main-dashboard__text__total-order-title"]';
         this.total_order_value = '[data-testid = "main-dashboard__text__total-order-value"]';
-        this.total_order_button = '[data-testid = "main-dashboard__button__total-order-button"]';
+        this.total_order_radio_button = '[data-testid = "main-dashboard__button__total-order-radio-button"]';
         this.total_order_percentage = '[data-testid = "main-dashboard__text__total_order-percentage"]';
         this.total_order_lihat_detail = '[data-testid = "main-dashboard__link__total-order-lihat-detail"]';
-        //total pemasukan
         this.total_order_perbandingan_30_hari = '[data-testid = "main-dashboard__text__total-order-perbandingan-30-hari"]';
+        //total pemasukan
         this.total_pemasukan_title = '[data-testid = "main-dashboard__text__total-pemasukan-title"]';
         this.total_pemasukan_value = '[data-testid = "main-dashboard__text__total-pemasukan-value"]';
-        this.total_pemasukan_button = '[data-testid = "main-dashboard__button__total-pemasukan-button"]';
+        this.total_pemasukan_radio_button = '[data-testid = "main-dashboard__button__total-pemasukan-radio-button"]';
         this.total_pemasukan_percentage = '[data-testid = "main-dashboard__text__total-pemasukan-percentage"]';
         this.total_pemasukan_lihat_detail = '[data-testid = "main-dashboard__link__total-pemasukan-lihat-detail"]';
         this.total_pemasukan_perbandingan_30_hari = '[data-testid = "main-dashboard__text__total-pemasukan-perbandingan-30-hari"]';
         //total pelanggan
         this.total_pelanggan_title = '[data-testid = "main-dashboard__text__total-pelanggan-title"]';
         this.total_pelanggan_value = '[data-testid = "main-dashboard__text__total-pelanggan-value"]';
-        this.total_pelanggan_button = '[data-testid = "main-dashboard__button__total-pelanggan-button"]';
+        this.total_pelanggan_radio_button = '[data-testid = "main-dashboard__button__total-pelanggan-radio-button"]';
         this.total_pelanggan_percentage = '[data-testid = "main-dashboard__text__total-pelanggan-percentage"]';
         this.total_pelanggan_lihat_detail = '[data-testid = "main-dashboard__link__total-pelanggan-lihat-detail"]';
         this.total_pelanggan_perbandingan_30_hari = '[data-testid = "main-dashboard__text__total-pelanggan-perbandingan-30-hari"]';
@@ -62,6 +62,143 @@ class MainDashboardRevampPage{
         this.total_pemasukan_chart = '[data-testid = "main-dashboard__total-pemasukan-graph-chart"]';
         this.total_pelanggan_chart = '[data-testid = "main-dashboard__total-pelanggan-graph-chart"]';
 
+    }
+
+    async goToMainDashboardPage(){
+        const pageUrl = this.url + '/';
+        await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    }
+
+    async validateOperationMetricsElements(){
+        await expect(this.page.locator(this.operation_metrics_title)).toHaveText("Yang Perlu Kamu Lakukan");
+        // order
+        await expect(this.page.locator(this.operation_metrics_order_subtitle)).toHaveText("Order");
+        // perlu diproses
+        await expect(this.page.locator(this.perlu_diproses_title)).toHaveText("Perlu Diproses");
+        await expect(this.page.locator(this.perlu_diproses_value)).toBeVisible();
+        await expect(this.page.locator(this.perlu_diproses_icon)).toBeVisible();
+        // siap dikirim
+        await expect(this.page.locator(this.siap_dikirim_title)).toHaveText("Siap Dikirim");
+        await expect(this.page.locator(this.siap_dikirim_value)).toBeVisible();
+        await expect(this.page.locator(this.siap_dikirim_icon)).toBeVisible();
+        // butuh resolusi
+        await expect(this.page.locator(this.butuh_resolusi_title)).toHaveText("Butuh Resolusi");
+        await expect(this.page.locator(this.butuh_resolusi_value)).toBeVisible();
+        await expect(this.page.locator(this.butuh_resolusi_icon)).toBeVisible();
+        // produk
+        await expect(this.page.locator(this.operation_metrics_produk_subtitle)).toHaveText("Produk");
+        // hampir habis
+        await expect(this.page.locator(this.hampir_habis_title)).toHaveText("Hampir Habis");
+        await expect(this.page.locator(this.hampir_habis_value)).toBeVisible();
+        await expect(this.page.locator(this.hampir_habis_icon)).toBeVisible();
+        // stok habis
+        await expect(this.page.locator(this.stok_habis_title)).toHaveText("Stok Habis");
+        await expect(this.page.locator(this.stok_habis_value)).toBeVisible();
+        await expect(this.page.locator(this.stok_habis_icon)).toBeVisible();
+
+    }
+
+    async validateOperationMetricsNullValue(){
+        // perlu diproses
+        await expect(this.page.locator(this.perlu_diproses_title)).toHaveText("Perlu Diproses");
+        await expect(this.page.locator(this.perlu_diproses_value)).toHaveText('0');
+        // siap dikirim
+        await expect(this.page.locator(this.siap_dikirim_title)).toHaveText("Siap Dikirim");
+        await expect(this.page.locator(this.siap_dikirim_value)).toHaveText('0');
+        // butuh resolusi
+        await expect(this.page.locator(this.butuh_resolusi_title)).toHaveText("Butuh Resolusi");
+        await expect(this.page.locator(this.butuh_resolusi_value)).toHaveText('0');
+        // hampir habis
+        await expect(this.page.locator(this.hampir_habis_title)).toHaveText("Hampir Habis");
+        await expect(this.page.locator(this.hampir_habis_value)).toHaveText('-');
+        // stok habis
+        await expect(this.page.locator(this.stok_habis_title)).toHaveText("Stok Habis");
+        await expect(this.page.locator(this.stok_habis_value)).toHaveText('-');
+    }
+
+    async validateBusinessOverviewElements() {
+        await expect(this.page.locator(this.business_metrics_title)).toHaveText("Overview Business");
+        await expect(this.page.locator(this.business_metrics_subtitle)).toHaveText("30 hari terakhir (Data dari semua toko online terhubung dan fitur - fitur di Melaka)");
+        // total order
+        await expect(this.page.locator(this.total_order_title)).toHaveText("Total Order");
+        await expect(this.page.locator(this.total_order_value)).toBeVisible();
+        await expect(this.page.locator(this.total_order_percentage)).toBeVisible();
+        await expect(this.page.locator(this.total_order_lihat_detail)).toBeVisible();
+        await expect(this.page.locator(this.total_order_perbandingan_30_hari)).toHaveText("Perbandingan dengan 30 hari sebelumnya");
+        // total pemasukan
+        await expect(this.page.locator(this.total_pemasukan_title)).toHaveText("Total Pemasukan");
+        await expect(this.page.locator(this.total_pemasukan_value)).toBeVisible();
+        await expect(this.page.locator(this.total_pemasukan_percentage)).toBeVisible();
+        await expect(this.page.locator(this.total_pemasukan_lihat_detail)).toBeVisible();
+        await expect(this.page.locator(this.total_pemasukan_perbandingan_30_hari)).toHaveText("Perbandingan dengan 30 hari sebelumnya");
+        // total pelanggan
+        await expect(this.page.locator(this.total_pelanggan_title)).toHaveText("Total Pelanggan");
+        await expect(this.page.locator(this.total_pelanggan_value)).toBeVisible();
+        await expect(this.page.locator(this.total_pelanggan_percentage)).toBeVisible();
+        await expect(this.page.locator(this.total_pelanggan_lihat_detail)).toBeVisible();
+        await expect(this.page.locator(this.total_pelanggan_perbandingan_30_hari)).toHaveText("Perbandingan dengan 30 hari sebelumnya");
+    }
+
+    async validateBusinessOverviewElementsNullValue() {
+        // total order
+        await expect(this.page.locator(this.total_order_title)).toHaveText("Total Order");
+        await expect(this.page.locator(this.total_order_value)).toHaveText("0");
+        // total pemasukan
+        await expect(this.page.locator(this.total_pemasukan_title)).toHaveText("Total Pemasukan");
+        await expect(this.page.locator(this.total_pemasukan_value)).toHaveText("0");
+        // total pelanggan
+        await expect(this.page.locator(this.total_pelanggan_title)).toHaveText("Total Pelanggan");
+        await expect(this.page.locator(this.total_pelanggan_value)).toHaveText("0");
+    }
+
+    async validatePerluDiprosesRedirection(){
+        await expect(this.page.locator(this.perlu_diproses_icon)).toBeVisible();
+        await (this.page.click(this.perlu_diproses_icon));
+        await Promise.all([
+            this.page.waitForNavigation({timeout:30000}),
+            this.page.waitForLoadState('domcontentloaded',{timeout:30000})
+        ]);
+        await expect(this.page).toHaveURL(this.url + '/order?status=waiting_3pl%2Cpaid%2Caccepted');
+    }
+
+    async validateSiapDikirimRedirection(){
+        await expect(this.page.locator(this.siap_dikirim_icon)).toBeVisible();
+        await (this.page.click(this.siap_dikirim_icon));
+        await Promise.all([
+            this.page.waitForNavigation({timeout:30000}),
+            this.page.waitForLoadState('domcontentloaded',{timeout:30000})
+        ]);
+        await expect(this.page).toHaveURL(this.url + '/order?status=waiting_awb_input%2Cinvalid_awb_input%2Crejected_awb_input');
+    }
+
+    async validateButuhResolusiRedirection(){
+        await expect(this.page.locator(this.butuh_resolusi_icon)).toBeVisible();
+        await (this.page.click(this.butuh_resolusi_icon));
+        await Promise.all([
+            this.page.waitForNavigation({timeout:30000}),
+            this.page.waitForLoadState('domcontentloaded',{timeout:30000})
+        ]);
+        await expect(this.page).toHaveURL(this.url + '/order?status=shipping_dispute%2Ccancelled_by_fraud%2Cfraud_review%2Creturn%2Crequest_cancel%2Crequest_return');
+    }
+
+    async validateHampirHabisRedirection(){
+        await expect(this.page.locator(this.hampir_habis_icon)).toBeVisible();
+        await (this.page.click(this.hampir_habis_icon));
+        await Promise.all([
+            this.page.waitForNavigation({timeout:30000}),
+            this.page.waitForLoadState('domcontentloaded',{timeout:30000})
+        ]);
+        await expect(this.page).toHaveURL(this.url + '/inventory/stocks?sort=stock%2Casc');
+    }
+
+    async validateStokHabisRedirection(){
+        await expect(this.page.locator(this.stok_habis_icon)).toBeVisible();
+        await (this.page.click(this.stok_habis_icon));
+        await Promise.all([
+            this.page.waitForNavigation({timeout:30000}),
+            this.page.waitForLoadState('domcontentloaded',{timeout:30000})
+        ]);
+        await expect(this.page).toHaveURL(this.url + '/inventory/stocks?sort=stock%2Casc');
     }
 }
 module.exports = {MainDashboardRevampPage};
