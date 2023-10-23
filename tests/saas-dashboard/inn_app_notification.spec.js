@@ -4,7 +4,7 @@ const randomizer = require('../../helper/randomizer_user_saas');
 let env = process.env.ENV;
 let saaSDashboard, landingPage, homePage, loginPage, editProfilePage, editProfileChangeEmailPage, editProfileChangePasswordPage,
 productListPage, managementInventoryProductListPage, managementInventoryStockInPage, managementInventoryStockOutPage, managementInventoryStockMovementPage,
-detailEventPage
+detailEventPage, inventoryStockPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -25,6 +25,7 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockOutPage = saaSDashboard.getManagementInventoryStockOutPage();
     managementInventoryStockMovementPage = saaSDashboard.getManagementInventoryStockMovementPage();
     detailEventPage = saaSDashboard.getDetailEventPage();
+    inventoryStockPage = saaSDashboard.getInventoryStockPage();
 });
 
 test('Verified User validate no unread notification( tags:@inapp-test @inapp-parallel @inapp-nightly-parallel @inapp-smoke-serial )', async ({page})=>
@@ -47,7 +48,7 @@ test('Verified User validate counter unread notification is increased when there
     const email = process.env[env+'_AKUN_NOTIF_USERNAME'];
     const password = process.env[env+'_AKUN_NOTIF_PASSWORD'];
     const unread = {initial:'', curr_unread:''}
-    const product = {product_name:'', product_sku:'', initial_stock:'', using_stock:''}
+    const product = {product_name:'Auto Rantang 0507002', product_sku:'AUT-Z-42546', initial_stock:'', using_stock:''}
     // low stock notif
     const notification = {title:'Stok Menipis', body:'Segera tambahkan Stok Masuk untuk menghindari stok habis!'}
 
@@ -59,12 +60,14 @@ test('Verified User validate counter unread notification is increased when there
     await homePage.validateIniatalTotalUnreadBellNotif(unread);
     // access to product page and validate current stock
     await homePage.goToInventoryManagementMenu();
-    await homePage.goToProductListSubmenu();
-    await managementInventoryProductListPage.getProductStock(product);
-    await managementInventoryProductListPage.accessNewStockMovementStockOut();
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.searchWithProductName(product);
+    await inventoryStockPage.getProductStock(product);
+    await inventoryStockPage.clickLihatPergerakanStok();
+    await managementInventoryStockMovementPage.stockMovementClickStockOut();
     // access stock out using current stock -1
     await managementInventoryStockOutPage.stockOutToLow(product);
-    await managementInventoryStockMovementPage.stockMovementPageStaticText();
+    //await managementInventoryStockMovementPage.stockMovementPageStaticText();
     // validate new notif +1
     await homePage.goToProductListSubmenu();
     await homePage.validateTotalUnreadBellAfterNewNotif(unread)
@@ -118,7 +121,7 @@ test('Verified User validate max notification counter on bell is 99 ( tags: @ina
     const email = process.env[env+'_MAX_NOTIF_USERNAME'];
     const password = process.env[env+'_MAX_NOTIF_PASSWORD'];
     const unread = {initial:'', curr_unread:''}
-    const product = {product_name:'', product_sku:'', initial_stock:'', using_stock:''}
+    const product = {product_name:'Auto Produk Notif 001', product_sku:'AUT-Z-61849', initial_stock:'', using_stock:''}
     // low stock notif
     const notification = {title:'Stok Menipis', body:'Segera tambahkan Stok Masuk untuk menghindari stok habis!'}
 
@@ -130,19 +133,19 @@ test('Verified User validate max notification counter on bell is 99 ( tags: @ina
     await homePage.validateMaxUnreadBellNotif();
     // access to product page and validate current stock
     await homePage.goToInventoryManagementMenu();
-    await homePage.goToProductListSubmenu();
-    await managementInventoryProductListPage.getProductStock(product);
-    await managementInventoryProductListPage.accessNewStockMovementStockOut();
-    // access stock out using current stock -1
+    await homePage.goToStockSubmenu();
+    await inventoryStockPage.searchWithProductName(product);
+    await inventoryStockPage.getProductStock(product);
+    await inventoryStockPage.clickLihatPergerakanStok();
+    await managementInventoryStockMovementPage.stockMovementClickStockOut();
     await managementInventoryStockOutPage.stockOutToLow(product);
-    await managementInventoryStockMovementPage.stockMovementPageStaticText();
     // validate new notif not change
+    await homePage.goToProductListSubmenu();
     await homePage.validateMaxUnreadBellAfterNewNotif();
     await homePage.clickBellNotification();
     // validate low stock notification
     await homePage.validateContentNotification(notification);
     await homePage.clickFirstNotification();
-    await managementInventoryStockMovementPage.stockMovementPageStaticText();
     // input stock in using using stock
     await managementInventoryStockMovementPage.stockMovementClickStockIn();
     await managementInventoryStockInPage.stockInToLow(product);

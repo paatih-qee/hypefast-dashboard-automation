@@ -127,7 +127,7 @@ test('Validate pop up filter is closed and product list from Toko Offline, Tokop
     await inventoryStockPage.validateStokMarketplaceTokopedia('SellerAPI-SaaS Staging');
 });
 
-test('Validate Total stok keseluruhan is total quantity in Nama Produk ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate Total stok keseluruhan is total quantity in Nama Produk ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate Total produk is sum of all product variant and non variant from shops.txt
@@ -248,7 +248,7 @@ test('Validate master product from Toko Offline if user create product from Mela
     await inventoryStockPage.validateStokMarketplaceOffline('Toko Akun');
 });
 
-test('Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Tokopedia A if user already connect to Tokopedia A without variant and without sku.txt
@@ -324,7 +324,7 @@ test('Validate master product from Shopee A if user already connect to Shopee A 
     await inventoryStockPage.validateStokMarketplaceTokopedia('Adii Shop');
 });
 
-test('Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Tiktok A if user already connect to Tiktok A without variant and without sku.txt
@@ -343,7 +343,7 @@ test('Validate master product from Tiktok A if user already connect to Tiktok A 
     await inventoryStockPage.validateStokMarketplaceTiktok('hypetest50');
 });
 
-test('Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Tiktok A if user already connect to Tiktok A without variant and with sku different with existing master product.txt
@@ -362,7 +362,7 @@ test('Validate master product from Tiktok A if user already connect to Tiktok A 
     await inventoryStockPage.validateStokMarketplaceTokopedia('hypetest50');
 });
 
-test('Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A.txt
@@ -398,7 +398,7 @@ test('Validate show same nama produk, variasi, stok master and stok marketplace 
     await inventoryStockPage.validateStokMarketplaceTiktok('Hype 19', 'hyperonica');
 });
 
-test('Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku same with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Melaka Market if user already connect to Melaka Market without variant and without sku.txt

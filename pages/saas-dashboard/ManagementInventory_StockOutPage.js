@@ -661,7 +661,7 @@ async singleUpdateToLowStockOut(product){
     await this.page.click(this.popup_add_product_select_all);
     await this.page.waitForTimeout(2000);
     // click pilih SKU
-    product.product_sku = await product.product_sku.replace("SKU: ",'');
+    product.product_sku = await product.product_sku.replace("kode sku: ",'');
     await this.page.click(this.popup_add_product_add_sku);
     await expect(this.page.locator(this.product_list_product_name)).toHaveText(await product.product_name);
     await expect(this.page.locator(this.product_list_product_sku)).toHaveText(await product.product_sku);

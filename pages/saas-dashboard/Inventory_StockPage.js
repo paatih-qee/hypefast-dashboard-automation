@@ -759,6 +759,13 @@ async validateAfterStockMappingSameLikeMasterWithoutVariant(marketplace){
     }
 }
 
+async getProductStock(product){
+    product.product_name = await this.page.textContent(this.stock_nama_produk_content_title);
+    product.product_sku = await this.page.textContent(this.stock_nama_produk_content_sku);
+    product.initial_stock = await this.page.textContent(this.stock_stok_master_value);
+    const to_low_stock = parseInt(await product.initial_stock) -1;
+    product.using_stock = to_low_stock.toString();
+}
 
 }
 module.exports = {InventoryStockPage};
