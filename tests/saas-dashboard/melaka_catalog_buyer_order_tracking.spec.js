@@ -117,8 +117,7 @@ test('Validate buyer order tracking and cancel order when waiting for payment ( 
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url);
     await melakaCatalogPromotionBuyerCheckoutPage.checkoutUntilPayment(order_data);
     await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingWaitingForPayment(order_data);
-    await melakaCatalogBuyerOrderTrackingPage.clickCancelOrder();
-    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCanceledOrder(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.validateNoCancelButton();
 });
 
 test('Validate buyer order tracking and request cancel order when order waiting for shipment ( tags: )', async ({page})=>
@@ -136,6 +135,34 @@ test('Validate buyer order tracking and request cancel order when order waiting 
     await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingWaitingForShipment(order_data);
     await melakaCatalogBuyerOrderTrackingPage.clickCancelOrder();
     await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCanceledOrder(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickRequestCancel();
+    await myOrderPage.searchOrder('Order Id', order_id);
+    await myOrderPage.validateOrderIsOnShippingDispute();
+});
+
+test('Validate buyer order tracking and request cancel order when order on shipping ( tags: )', async ({page})=>
+{
+    const order_data = {}
+    const order_status_details = {}
+    const order_status_details1 = {}
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    shipping = new OrderShipmentAPI(apiContext2)
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url);
+    await melakaCatalogPromotionBuyerCheckoutPage.checkoutUntilPaid(order_data);
+    await shipping.updateOrderDeliveryStatus('shipped');
+    await shipping.updateOrderDeliveryStatus('delivered');
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingDelivered(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickCancelOrder();
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCanceledOrder(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickRequestCancel();
+    await myOrderPage.searchOrder('Order Id', order_id);
+    await myOrderPage.validateOrderIsOnShippingDispute();
 });
 
 test('Validate buyer order tracking and request cancel order when order delivered ( tags: )', async ({page})=>
@@ -158,6 +185,9 @@ test('Validate buyer order tracking and request cancel order when order delivere
     await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingDelivered(order_data);
     await melakaCatalogBuyerOrderTrackingPage.clickCancelOrder();
     await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCanceledOrder(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickRequestCancel();
+    await myOrderPage.searchOrder('Order Id', order_id);
+    await myOrderPage.validateOrderIsOnShippingDispute();
 });
 
 test('Validate buyer contact customer services on order tracking ( tags: )', async ({page})=>
@@ -178,4 +208,188 @@ test('Validate buyer contact seller on order tracking ( tags: )', async ({page})
     await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCompleted(order_data);
     await melakaCatalogBuyerOrderTrackingPage.clickHubungiSellerButton();
     await melakaCatalogBuyerOrderTrackingPage.validateContactSellerWhatsAppPlaceholder();
+});
+
+test('Validate accept request cancel order when order waiting for shipment ( tags: )', async ({page})=>
+{
+    const order_data = {}
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url);
+    await melakaCatalogPromotionBuyerCheckoutPage.checkoutUntilPaid(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingWaitingForShipment(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickCancelOrder();
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCanceledOrder(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickRequestCancel();
+    await myOrderPage.searchOrder('Order Id', order_id);
+    await myOrderPage.validateOrderIsOnShippingDispute();
+    // handle accept cancel
+});
+
+test('Validate accept request cancel order when order on shipping ( tags: )', async ({page})=>
+{
+    const order_data = {}
+    const order_status_details = {}
+    const order_status_details1 = {}
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    shipping = new OrderShipmentAPI(apiContext2)
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url);
+    await melakaCatalogPromotionBuyerCheckoutPage.checkoutUntilPaid(order_data);
+    await shipping.updateOrderDeliveryStatus('shipped');
+    await shipping.updateOrderDeliveryStatus('delivered');
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingDelivered(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickCancelOrder();
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCanceledOrder(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickRequestCancel();
+    await myOrderPage.searchOrder('Order Id', order_id);
+    await myOrderPage.validateOrderIsOnShippingDispute();
+    // handle accept cancel
+});
+
+test('Validate accept request cancel order when order delivered ( tags: )', async ({page})=>
+{
+    const order_data = {}
+    const order_status_details = {}
+    const order_status_details1 = {}
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    shipping = new OrderShipmentAPI(apiContext2)
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url);
+    await melakaCatalogPromotionBuyerCheckoutPage.checkoutUntilPaid(order_data);
+    await shipping.updateOrderDeliveryStatus('shipped');
+    await shipping.updateOrderDeliveryStatus('delivered');
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingDelivered(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickCancelOrder();
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCanceledOrder(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickRequestCancel();
+    await myOrderPage.searchOrder('Order Id', order_id);
+    await myOrderPage.validateOrderIsOnShippingDispute();
+    // handle accept cancel
+});
+
+test('Validate reject request cancel order when order waiting for shipment ( tags: )', async ({page})=>
+{
+    const order_data = {}
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url);
+    await melakaCatalogPromotionBuyerCheckoutPage.checkoutUntilPaid(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingWaitingForShipment(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickCancelOrder();
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCanceledOrder(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickRequestCancel();
+    await myOrderPage.searchOrder('Order Id', order_id);
+    await myOrderPage.validateOrderIsOnShippingDispute();
+    // handle reject cancel
+});
+
+test('Validate reject request cancel order when order on shipping ( tags: )', async ({page})=>
+{
+    const order_data = {}
+    const order_status_details = {}
+    const order_status_details1 = {}
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    shipping = new OrderShipmentAPI(apiContext2)
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url);
+    await melakaCatalogPromotionBuyerCheckoutPage.checkoutUntilPaid(order_data);
+    await shipping.updateOrderDeliveryStatus('shipped');
+    await shipping.updateOrderDeliveryStatus('delivered');
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingDelivered(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickCancelOrder();
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCanceledOrder(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickRequestCancel();
+    await myOrderPage.searchOrder('Order Id', order_id);
+    await myOrderPage.validateOrderIsOnShippingDispute();
+    // handle reject cancel
+});
+
+test('Validate reject request cancel order when order delivered ( tags: )', async ({page})=>
+{
+    const order_data = {}
+    const order_status_details = {}
+    const order_status_details1 = {}
+    // Copy catalog link via api
+    apiContext1 = await request.newContext();
+    login1 = new SaasAPIBase(apiContext1);
+    catalog = new CatalogAPI(apiContext1);
+    shipping = new OrderShipmentAPI(apiContext2)
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url);
+    await melakaCatalogPromotionBuyerCheckoutPage.checkoutUntilPaid(order_data);
+    await shipping.updateOrderDeliveryStatus('shipped');
+    await shipping.updateOrderDeliveryStatus('delivered');
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingDelivered(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickCancelOrder();
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingCanceledOrder(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.clickRequestCancel();
+    await myOrderPage.searchOrder('Order Id', order_id);
+    await myOrderPage.validateOrderIsOnShippingDispute();
+    // handle reject cancel
+});
+
+test('Validate seller canceled order from buyer when waiting for shipment ( tags: )', async ({page})=>
+{
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', order_id_mcp_unpaid);
+    // Validate cancel validation for melaka catalog promotion order
+    await myOrderPage.validateOrderIsOnWaitingForShipment();
+    // handle cancel order
+});
+
+test('Validate seller can not cancel order from buyer when order on shipping ( tags: )', async ({page})=>
+{
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', order_id_mcp_unpaid);
+    // Validate cancel validation for melaka catalog promotion order
+    await myOrderPage.validateNoCancelButton();
+
+});
+
+test('Validate seller can not cancel order from buyer when order delivered ( tags: )', async ({page})=>
+{
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', order_id_mcp_unpaid);
+    // Validate cancel validation for melaka catalog promotion order
+    await myOrderPage.validateNoCancelButton();
 });
