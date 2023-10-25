@@ -15,6 +15,7 @@ class MainDashboardRevampPage{
         //operation metrics
         this.operation_metrics_title = '[data-testid = "main-dashboard__text__operation-metric-title"]';
         this.operation_metrics_order_subtitle = '[data-testid = "main-dashboard__text__order-metric-subtitle"]';
+        this.operation_metrics_order_subtitle = '[data-testid = "main-dashboard__text__order-metric-subtitle"]';
         this.perlu_diproses_title = '[data-testid = "main-dashboard__text__perlu-diproses-title"]';
         this.perlu_diproses_value = '[data-testid = "main-dashboard__text__perlu-diproses-value"]';
         this.perlu_diproses_icon = '[data-testid = "main-dashboard__icon__perlu-diproses-icon"]';
@@ -151,6 +152,46 @@ class MainDashboardRevampPage{
         await expect(this.page.locator(this.total_pelanggan_value)).toHaveText("0");
     }
 
+    async clickPerluDiprosesIcon(){
+        await this.page.click(this.perlu_diproses_icon);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickSiapDikirimIcon(){
+        await this.page.click(this.siap_dikirim_icon);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickButuhResolusiIcon(){
+        await this.page.click(this.butuh_resolusi_icon);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickHampirHabisIcon(){
+        await this.page.click(this.hampir_habis_icon);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickStokHabisIcon(){
+        await this.page.click(this.stok_habis_icon);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickLihatDetailTotalOrder() {
+        await this.page.click(this.total_order_lihat_detail);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickLihatDetailTotalPemasukan() {
+        await this.page.click(this.total_pemasukan_lihat_detail);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickLihatDetailTotalPelanggan() {
+        await this.page.click(this.total_pelanggan_lihat_detail);
+        await this.page.waitForTimeout(2000);
+    }
+
     async validatePerluDiprosesRedirection(){
         await expect(this.page.locator(this.perlu_diproses_icon)).toBeVisible();
         await (this.page.click(this.perlu_diproses_icon));
@@ -168,7 +209,7 @@ class MainDashboardRevampPage{
             this.page.waitForNavigation({timeout:30000}),
             this.page.waitForLoadState('domcontentloaded',{timeout:30000})
         ]);
-        await expect(this.page).toHaveURL(this.url + '/order?status=waiting_awb_input%2Cinvalid_awb_input%2Crejected_awb_input');
+        await expect(this.page).toHaveURL(this.url + '/order?status=waiting_for_shipment%2Cshipping%2Cshipping_arrived%2Cshipping_arrived_to_be_pickup');
     }
 
     async validateButuhResolusiRedirection(){
@@ -199,6 +240,93 @@ class MainDashboardRevampPage{
             this.page.waitForLoadState('domcontentloaded',{timeout:30000})
         ]);
         await expect(this.page).toHaveURL(this.url + '/inventory/stocks?sort=stock%2Casc');
+    }
+
+    async validateTotalOrderRedirection(){
+        await expect(this.page.locator(this.total_order_lihat_detail)).toBeVisible();
+        await (this.page.click(this.total_order_lihat_detail));
+        await Promise.all([
+            this.page.waitForNavigation({timeout:30000}),
+            this.page.waitForLoadState('domcontentloaded',{timeout:30000})
+        ]);
+        await expect(this.page).toHaveURL(this.url + '/order');
+    }
+
+    async validateTotalPemasukanRedirection(){
+        await expect(this.page.locator(this.total_pemasukan_lihat_detail)).toBeVisible();
+        await (this.page.click(this.total_pemasukan_lihat_detail));
+        await Promise.all([
+            this.page.waitForNavigation({timeout:30000}),
+            this.page.waitForLoadState('domcontentloaded',{timeout:30000})
+        ]);
+        await expect(this.page).toHaveURL(this.url + '/accounting');
+    }
+
+    async validateTotalPelangganRedirection(){
+        await expect(this.page.locator(this.total_pelanggan_lihat_detail)).toBeVisible();
+        await (this.page.click(this.total_pelanggan_lihat_detail));
+        await Promise.all([
+            this.page.waitForNavigation({timeout:30000}),
+            this.page.waitForLoadState('domcontentloaded',{timeout:30000})
+        ]);
+        await expect(this.page).toHaveURL(this.url + '/customer-analysis');
+    }
+
+    async getPerluDiprosesValue(){
+        await this.page.locator(this.perlu_diproses_value).toBeVisible();
+        return await this.page.textContent(this.perlu_diproses_value);
+    }
+
+    async getSiapDikirimValue(){
+        await this.page.locator(this.siap_dikirim_value).toBeVisible();
+        return await this.page.textContent(this.siap_dikirim_value);
+    }
+
+    async getButuhResolusiValue(){
+        await this.page.locator(this.butuh_resolusi_value).toBeVisible();
+        return await this.page.textContent(this.butuh_resolusi_value);
+    }
+
+    async getTotalOrderValue(){
+        await this.page.locator(this.total_order_value).toBeVisible();
+        return await this.page.textContent(this.total_order_value);
+    }
+
+    async getTotalPemasukanValue(){
+        await this.page.locator(this.total_pemasukan_value).toBeVisible();
+        return await this.page.textContent(this.total_pemasukan_value);
+    }
+
+    async getTotalPelangganValue(){
+        await this.page.locator(this.total_pelanggan_value).toBeVisible();
+        return await this.page.textContent(this.total_pelanggan_value);
+    }
+
+    async validateOrderOperationMetricsValue(my_order_perlu_diproses_value, my_order_siap_dikirim_value, my_order_butuh_resolusi_value){
+        let main_dashboard_perlu_diproses_value = this.getPerluDiprosesValue();
+        let main_dashboard_siap_dikirim_value = this.getSiapDikirimValue();
+        let main_dashboard_butuh_resolusi_value = this.getButuhResolusiValue();
+
+        console.log("perlu diproses: " + main_dashboard_perlu_diproses_value);
+
+        await expect(main_dashboard_perlu_diproses_value).toEqual(my_order_perlu_diproses_value);
+        await expect(main_dashboard_siap_dikirim_value).toEqual(my_order_siap_dikirim_value);
+        await expect(main_dashboard_butuh_resolusi_value).toEqual(my_order_butuh_resolusi_value);
+    }
+
+    async validateTotalOrderValue(my_order_finished_order_value){
+        let total_order = this.getTotalOrderValue();
+        await expect(total_order).toEqual(my_order_finished_order_value);
+    }
+
+    async validateTotalPemasukanValue(acc_journal_income_value){
+        let total_pemasukan = this.getTotalPemasukanValue();
+        await expect(total_pemasukan).toEqual(acc_journal_income_value);
+    }
+
+    async validateTotalPelangganValue(cust_analysis_total_cust_value){
+        let total_pelanggan = this.getTotalPelangganValue();
+        await expect(total_pelanggan).toEqual(cust_analysis_total_cust_value);
     }
 }
 module.exports = {MainDashboardRevampPage};

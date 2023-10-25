@@ -785,6 +785,20 @@ async validateUploadSuccess(){
     await this.page.waitForTimeout(5000);
 }
 
+async getDemographicProvinceOrder(){
+    await this.page.locator(this.provinces_number_of_order_text).first().toBeVisible();
+    let totalCust = 0;
+    for (let i = 0; i < await this.page.locator(this.provinces_number_of_order_text).count(); i++){
+        totalCust += parseInt(await this.page.textContent(this.provinces_number_of_order_text));
+    }
+    return totalCust;
+}
+
+async goToCustomerAnalysis(){
+    const pageUrl = this.url + '/customer-analysis';
+    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+}
+
 }
 
 module.exports = {CustomerAnalysis_DemographyPage};

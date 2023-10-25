@@ -1690,5 +1690,15 @@ async validateHighlight(categories){
     }
 }
 
+async getIncomeValue(){
+    await this.page.locator(this.journal_income_value).toBeVisible();
+    return await this.page.textContent(this.journal_income_value);
+}
+
+async goToAccountingJournalPage(){
+    const pageUrl = this.url + '/accounting';
+    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+}
+
 }
 module.exports = {AccountingJournalPage};

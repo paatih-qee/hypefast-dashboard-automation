@@ -65,6 +65,7 @@ const {InventoryStockMappingPage} = require('./Inventory_StockMappingPage');
 const {PointOfSalesProductListPage} = require('./PointOfSalesProductListpage');
 const {InventoryProductPage} = require('./Inventory_ProductPage');
 const {InventoryProductAddProductPage} = require('./Inventory_Product_AddProductPage');
+const {MainDashboardRevampPage} = require('./UserActivation_MainDashboardPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -136,6 +137,7 @@ constructor(page) {
     this.pointOfSalesProductListpage = new PointOfSalesProductListPage(this.page);
     this.invetoryProductPage = new InventoryProductPage(this.page);
     this.inventoryProductAddProductPage = new InventoryProductAddProductPage(this.page);
+    this.mainDashboardRevampPage = new MainDashboardRevampPage(this.page);
 }
 
 getLandingPage(){
@@ -402,6 +404,10 @@ getInventoryProductPage() {
 
 getInventoryProductAddProductPage() {
     return this.inventoryProductAddProductPage;
+}
+
+getMainDashboardRevampPage() {
+    return this.mainDashboardRevampPage;
 }
 
 }
