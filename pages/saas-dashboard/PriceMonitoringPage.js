@@ -60,11 +60,16 @@ constructor(page) {
     this.success_snackbar = '[data-testid="price-monitoring__snackbar__success"]';
     this.failed_snackbar = '[data-testid="price-monitoring__snackbar__failed"]';
     // Delete confirmation popup
-    this.confirm_delete_keyword_title = '[data-testid="price-monitoring-popup-delete__text__title"]';
-    this.confirm_delete_keyword_content = '[data-testid="price-monitoring-popup-delete__text__content"]';
-    this.confirm_delete_keyword_cancel_button = '[data-testid="price-monitoring-popup-delete__button__cancel"]';
-    this.confirm_delete_keyword_delete_button = '[data-testid="price-monitoring-popup-delete__button__delete"]';
-
+    this.confirm_delete_keyword_title = '[data-testid="price-monitoring__delete-keyword__text__title"]';
+    this.confirm_delete_keyword_content = '[data-testid="price-monitoring__delete-keyword__text__keyword"]';
+    this.confirm_delete_keyword_cancel_button = '[data-testid="price-monitoring__delete-keyword__button__cancel"]';
+    this.confirm_delete_keyword_delete_button = '[data-testid="price-monitoring__delete-keyword__button__confirm"]';
+    // select keyword
+    this.select_all_keyword ='[data-testid="price-monitoring-keyword__checkbox__select-all-keyword"]';
+    this.select_keyword_product = '[data-testid="price-monitoring-keyword__checkbox__keyword-name"]';
+    // bulk delete
+    this.bulk_delete_button = '[data-testid="price-monitoring-keyword__button__bulk-delete"]';
+    this.success_bulk_delete_message = '[data-testid="price-monitoring__text__bulk-delete-keyword-success__message"]';
 }
 
 async validatePriceMonitoringPage(){
@@ -300,9 +305,9 @@ async clickDeleteKeyword(){
     await this.page.click(this.delete_keywords_button);
 }
 
-async confirmToDeleteKeyword(){
-    const title = '';
-    const content = '';
+async confirmToDeleteKeyword(product_name){
+    const title = 'Hapus Keyword';
+    const content = await product_name;
 
     await this.page.waitForSelector(this.confirm_delete_keyword_title);
     await expect(this.page.locator(this.confirm_delete_keyword_title)).toHaveText(title);
@@ -311,6 +316,7 @@ async confirmToDeleteKeyword(){
     await expect(this.page.locator(this.confirm_delete_keyword_delete_button)).toBeEnabled();
     // click confirm to delete keyword
     await this.page.click(this.confirm_delete_keyword_delete_button);
+    await expect(this.page.getByText('Hapus keyword berhasil!')).toBeVisible({timeout:20000});
 }
 
 async cancelToDeleteKeyword(){
@@ -324,6 +330,40 @@ async cancelToDeleteKeyword(){
     await expect(this.page.locator(this.confirm_delete_keyword_delete_button)).toBeEnabled();
     // click cancel to delete keyword
     await this.page.click(this.confirm_delete_keyword_cancel_button);
+}
+
+async validateKeywordDeleted(){
+    // -- keyword list section TODO
+    await this.page.waitForSelector(this.keyword_list_title);
+    await expect(this.page.locator(this.keyword_list_icon)).toBeVisible();
+    await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pantau Harga');
+    // -- keyword list no keyword
+    await expect(this.page.locator(this.no_keyword_list_image)).toBeVisible();
+    await expect(this.page.locator(this.no_keyword_list_info)).toHaveText('Maaf, tidak ada hasil sesuai pencarianUbah pencarian untuk menampilkan data.');
+}
+
+async selectAndDeleteAllKeyword(){
+    await expect(this.page.locator(this.select_all_keyword)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.select_all_keyword)).not.toBeChecked();
+    await expect(this.page.locator(this.select_keyword_product).nth(0)).not.toBeChecked();
+    await this.page.click(this.select_all_keyword);
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.select_all_keyword)).toBeChecked({timeout:10000});
+    await expect(this.page.locator(this.select_keyword_product).nth(0)).toBeChecked();
+    await expect(this.page.locator(this.bulk_delete_button)).toBeVisible({timeout:10000});
+    await this.page.click(this.bulk_delete_button);
+}
+
+async confirmToBulkDeleteKeyword(){
+    const title = 'Hapus Keyword';
+
+    await this.page.waitForSelector(this.confirm_delete_keyword_title);
+    await expect(this.page.locator(this.confirm_delete_keyword_title)).toHaveText(title);
+    await expect(this.page.locator(this.confirm_delete_keyword_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.confirm_delete_keyword_delete_button)).toBeEnabled();
+    // click confirm to delete keyword
+    await this.page.click(this.confirm_delete_keyword_delete_button);
+    await expect(this.page.locator(this.success_bulk_delete_message)).toBeVisible({timeout:10000});
 }
 
 }

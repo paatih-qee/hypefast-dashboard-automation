@@ -68,6 +68,7 @@ constructor(page) {
     // -- pagination
     this.next_page = '[data-testid="price-monitoring-details__next-page"]';
     this.prev_page = '[data-testid="price-monitoring-details__prev-page"]';
+    // price monitoring improvement
 }
 
 async validateKeywordDetailsPageDefault(){

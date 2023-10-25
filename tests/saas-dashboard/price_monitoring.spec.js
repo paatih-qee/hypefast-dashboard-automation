@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
     keywordDetails = saaSDashboard.getPriceMonitoringKeywordDetailsPage();
 });
 
-test('No access to Price Monitoring when user unverified ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('No access to Price Monitoring when user unverified ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
@@ -33,7 +33,7 @@ test('No access to Price Monitoring when user unverified ( tags: @price-monitori
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('Validate no keyword monitoring as Free User ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate no keyword monitoring as Free User ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
     const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
@@ -46,7 +46,7 @@ test('Validate no keyword monitoring as Free User ( tags: @price-monitoring @smo
     await priceMonitor.validateUserType('free');
 });
 
-test('Validate no keyword monitoring as Paid User ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate no keyword monitoring as Paid User ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_PAID_NO_KEYWORD_EMAIL'];
     const password = process.env[env+'_PAID_NO_KEYWORD_PASSWORD'];
@@ -59,7 +59,7 @@ test('Validate no keyword monitoring as Paid User ( tags: @price-monitoring @smo
     await priceMonitor.validateUserType('paid', ex_date);
 });
 
-test('Validate a keyword monitoring with no result ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate a keyword monitoring with no result ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_DUMMY_KEYWORD_EMAIL'];
     const password = process.env[env+'_DUMMY_KEYWORD_PASSWORD'];
@@ -74,7 +74,7 @@ test('Validate a keyword monitoring with no result ( tags: @price-monitoring @sm
     await priceMonitor.validateNoResultKeyword(data);
 });
 
-test('Validate a keyword monitoring with is still updating ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate a keyword monitoring with is still updating ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_DUMMY_KEYWORD_EMAIL'];
     const password = process.env[env+'_DUMMY_KEYWORD_PASSWORD'];
@@ -89,7 +89,7 @@ test('Validate a keyword monitoring with is still updating ( tags: @price-monito
     await priceMonitor.validateOngoingKeyword(data);
 });
 
-test('Validate a keyword monitoring with active keyword as Free User ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate a keyword monitoring with active keyword as Free User ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_FREE_ALERTED_EMAIL'];
     const password = process.env[env+'_FREE_ALERTED_PASSWORD'];
@@ -104,7 +104,7 @@ test('Validate a keyword monitoring with active keyword as Free User ( tags: @pr
     await priceMonitor.validateActiveKeyword(data);
 });
 
-test('Validate a keyword monitoring with active keyword as Paid User ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate a keyword monitoring with active keyword as Paid User ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_PAID_ALERTED_EMAIL'];
     const password = process.env[env+'_PAID_ALERTED_PASSWORD'];
@@ -120,7 +120,7 @@ test('Validate a keyword monitoring with active keyword as Paid User ( tags: @pr
     await priceMonitor.validateActiveKeyword(data);
 });
 
-test('Validate a keyword monitoring details( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate a keyword monitoring details( tags:@done-test-price @detail-summary @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_DUMMY_KEYWORD_EMAIL'];
     const password = process.env[env+'_DUMMY_KEYWORD_PASSWORD'];
@@ -142,7 +142,7 @@ test('Validate a keyword monitoring details( tags: @price-monitoring @smoke-pric
     await keywordDetails.validateKeywordDetailsSummaryCalculation(summaries);
 });
 
-test('Validate alerted product from keyword monitoring result and see product details tokopedia ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate alerted product from keyword monitoring result and see product details tokopedia ( tags:@done-test-price @detail-summary @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_DUMMY_KEYWORD_EMAIL'];
     const password = process.env[env+'_DUMMY_KEYWORD_PASSWORD'];
@@ -160,7 +160,7 @@ test('Validate alerted product from keyword monitoring result and see product de
     await keywordDetails.clickAlertedProductName(product.channel, product.url);
 });
 
-test('Validate alerted product from keyword monitoring result and see product details shopee ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate alerted product from keyword monitoring result and see product details shopee ( tags:@done-test-price @detail-summary @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_DUMMY_KEYWORD_EMAIL'];
     const password = process.env[env+'_DUMMY_KEYWORD_PASSWORD'];
@@ -178,7 +178,7 @@ test('Validate alerted product from keyword monitoring result and see product de
     await keywordDetails.clickAlertedProductName(product.channel, product.url);
 });
 
-test('Validate alerted product from keyword monitoring result and visit store tokopedia( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate alerted product from keyword monitoring result and visit store tokopedia( tags:@done-test-price @detail-summary @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_DUMMY_KEYWORD_EMAIL'];
     const password = process.env[env+'_DUMMY_KEYWORD_PASSWORD'];
@@ -195,7 +195,7 @@ test('Validate alerted product from keyword monitoring result and visit store to
     await keywordDetails.clickKunjungiToko(product.channel, product.url);
 });
 
-test('Validate alerted product from keyword monitoring result and visit store shopee( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate alerted product from keyword monitoring result and visit store shopee( tags:@done-test-price @price-summary @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_DUMMY_KEYWORD_EMAIL'];
     const password = process.env[env+'_DUMMY_KEYWORD_PASSWORD'];
@@ -212,7 +212,7 @@ test('Validate alerted product from keyword monitoring result and visit store sh
     await keywordDetails.clickKunjungiToko(product.channel, product.url);
 });
 
-test('Validate form import file price monitoring ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate form import file price monitoring ( tags:@done-test-price @add-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
     const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
@@ -224,7 +224,7 @@ test('Validate form import file price monitoring ( tags: @price-monitoring @smok
     await addKeyword.validateFileTemplateInstructions();
 });
 
-test('Validate download template file price monitoring ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate download template file price monitoring ( tags:@done-test-price @add-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
     const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
@@ -236,7 +236,7 @@ test('Validate download template file price monitoring ( tags: @price-monitoring
     await addKeyword.validateDownloadTemplateSuccess();
 });
 
-test('Validate import using invalid extention file ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate import using invalid extention file ( tags:@done-test-price @add-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
     const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
@@ -249,7 +249,7 @@ test('Validate import using invalid extention file ( tags: @price-monitoring @sm
     await addKeyword.validateUploadWithInvalidFileExtention(path);
 });
 
-test('Validate import using invalid file size ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate import using invalid file size ( tags:@done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
     const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
@@ -262,7 +262,7 @@ test('Validate import using invalid file size ( tags: @price-monitoring @smoke-p
     await addKeyword.validateUploadWithInvalidFileSize(path);
 });
 
-test('Validate import keyword when reach maximum keyword limit ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate import keyword when reach maximum keyword limit ( tags:@done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_FREE_ALERTED_EMAIL'];
     const password = process.env[env+'_FREE_ALERTED_PASSWORD'];
@@ -274,7 +274,7 @@ test('Validate import keyword when reach maximum keyword limit ( tags: @price-mo
     await addKeyword.validateImportMaxQuotaLimit();
 });
 
-test('Validate import using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate import using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags:@done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_FREE_NO_KEYWORD_PASSWORD']}
@@ -290,6 +290,7 @@ test('Validate import using new keyword, similar keyword, partial success keywor
     const filename3 = 'two-different-keyword.csv';
     const different_keyword_data = {keyword:'Soleram Sendal',price_rules:'> Rp 62.000',discount_rules:'>= 3%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
 
+    test.slow();
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
@@ -329,9 +330,15 @@ test('Validate import using new keyword, similar keyword, partial success keywor
     await priceMonitor.validateKeywordResult(different_keyword_data);
     await priceMonitor.clickAddKeywordButton();
     await addKeyword.validateImportReachDailyLimit();
+    await homePage.goToPriceMonitoringMenu();
+    // click select all 
+    await priceMonitor.selectAndDeleteAllKeyword();
+    await priceMonitor.confirmToBulkDeleteKeyword()
+    await priceMonitor.searchKeyword(similar_keyword_data1.keyword);
+    await priceMonitor.validateKeywordDeleted();
 });
 
-test('Validate import all failed keyword ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate import all failed keyword ( tags:@done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
     const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
@@ -343,7 +350,7 @@ test('Validate import all failed keyword ( tags: @price-monitoring @smoke-price-
     await addKeyword.validateUploadWithInvalidFile();
 });
 
-test('Validate filter period price monitoring ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate filter period price monitoring ( tags:@done-test-price @detail-summary @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_FREE_ALERTED_EMAIL'];
     const password = process.env[env+'_FREE_ALERTED_PASSWORD'];
@@ -369,7 +376,7 @@ test('Validate filter period price monitoring ( tags: @price-monitoring @smoke-p
     await keywordDetails.validateKeywordDetailsSummaryCalculation(summaries);
 });
 
-test('Validate filter marketplace price monitoring ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate filter marketplace price monitoring ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_DUMMY_KEYWORD_EMAIL'];
     const password = process.env[env+'_DUMMY_KEYWORD_PASSWORD'];
@@ -398,7 +405,7 @@ test('Validate filter marketplace price monitoring ( tags: @price-monitoring @sm
     await keywordDetails.validateAllAlertedProductFilteredByMarketplace('tokopedia');
 });
 
-test('Validate import(semi colon delimiter) using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags: @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate import(semi colon delimiter) using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_FREE_NO_KEYWORD_PASSWORD']}
@@ -414,6 +421,7 @@ test('Validate import(semi colon delimiter) using new keyword, similar keyword, 
     const filename3 = 'sc-two-different-keyword.csv';
     const different_keyword_data = {keyword:'Soleram Sendal',price_rules:'> Rp 62.000',discount_rules:'>= 3%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
 
+    test.slow();
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
@@ -453,4 +461,12 @@ test('Validate import(semi colon delimiter) using new keyword, similar keyword, 
     await priceMonitor.validateKeywordResult(different_keyword_data);
     await priceMonitor.clickAddKeywordButton();
     await addKeyword.validateImportReachDailyLimit();
+    await homePage.goToPriceMonitoringMenu();
+    await priceMonitor.searchKeyword(similar_keyword_data1.keyword);
+    await priceMonitor.clickDeleteKeyword();
+    await priceMonitor.confirmToDeleteKeyword(similar_keyword_data1.keyword)
+    await priceMonitor.validateKeywordDeleted();
+    await priceMonitor.searchKeyword('');
+    await priceMonitor.selectAndDeleteAllKeyword();
+    await priceMonitor.confirmToBulkDeleteKeyword()
 });
