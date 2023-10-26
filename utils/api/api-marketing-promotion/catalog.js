@@ -23,7 +23,7 @@ async getAllCatalogList(cookies){
     console.log('response: '+ JSON.stringify(apiResponse));
     // assertion
     expect.soft(response.status()).toEqual(200);
-    
+
     return apiResponse
 }
 
@@ -78,7 +78,7 @@ async filterCatalogByCatalogName(cookies, catalog_name, catalog_url) {
     let response = await this.getAllCatalogList(cookies);
     let get_spesific_catalog = response.data.catalogs.filter((catalog_list) => catalog_list.name === catalog_name);
     let url_slug = get_spesific_catalog[0].url_slug
-    catalog_url.url = (process.env[env+'_SAAS_DISCOVER_URL'])+'/catalog/'+url_slug;
+    catalog_url.url = get_spesific_catalog[0].public_url
 }
 
 async getCatalogSummaries(cookies) {
@@ -172,7 +172,7 @@ async assertCatalogData(responseGetCatalog, catalog_name) {
     expect(get_spesific_catalog[0].catalog_items_count).toEqual(1);
     expect(get_spesific_catalog[0].orders_count).toEqual(0);
 }
-    
+
 async deleteCatalog(cookies, responseGetCatalog, catalog_name){
     // Get catalog id filter based on catalog name
     let get_spesific_catalog = responseGetCatalog.data.catalogs.filter((catalog_list) => catalog_list.name === catalog_name);
@@ -246,7 +246,7 @@ async getContentOfPublicCatalog(cookies, responseGetCatalog, catalog_name) {
     console.log('response: '+ JSON.stringify(apiResponse));
     // assertion
     expect.soft(response.status()).toEqual(200);
-    
+
     return apiResponse
 }
 

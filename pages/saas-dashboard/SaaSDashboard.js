@@ -11,7 +11,6 @@ const {PromotionPage} = require('./PromotionPage');
 const {VoucherBasicInfoPage} = require('./Promotion_Create_VoucherBasicInfoPage');
 const {VoucherAddProductPage} = require('./Promotion_Create_VoucherAddProductPage');
 const {VoucherPreviewPage} = require('./Promotion_Create_VoucherPreviewPage');
-const {MailtrapPage} = require('../../helper/MailtrapPage');
 const {DiscountBasicInfoPage} = require('./Promotion_Create_DiscountBasicInfoPage');
 const {DiscountAddProductPage} = require('./Promotion_Create_DiscountAddProductPage');
 const {DiscountPreviewPage} = require('./Promotion_Create_DiscountPreviewPage');
@@ -66,6 +65,10 @@ const {PointOfSalesProductListPage} = require('./PointOfSalesProductListpage');
 const {InventoryProductPage} = require('./Inventory_ProductPage');
 const {InventoryProductAddProductPage} = require('./Inventory_Product_AddProductPage');
 const {MainDashboardRevampPage} = require('./UserActivation_MainDashboardPage');
+
+// partner
+const {MailtrapPage} = require('../../helper/MailtrapPage');
+const {XenditPage} = require('../../helper/XenditPage');
 
 class SaaSDashboard {
 constructor(page) {
@@ -137,6 +140,7 @@ constructor(page) {
     this.pointOfSalesProductListpage = new PointOfSalesProductListPage(this.page);
     this.invetoryProductPage = new InventoryProductPage(this.page);
     this.inventoryProductAddProductPage = new InventoryProductAddProductPage(this.page);
+    this.xenditPage = new XenditPage(this.page);
     this.mainDashboardRevampPage = new MainDashboardRevampPage(this.page);
 }
 
@@ -404,6 +408,10 @@ getInventoryProductPage() {
 
 getInventoryProductAddProductPage() {
     return this.inventoryProductAddProductPage;
+}
+
+getXenditPage(){
+    return this.xenditPage;
 }
 
 getMainDashboardRevampPage() {

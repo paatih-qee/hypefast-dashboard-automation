@@ -104,19 +104,6 @@ async clickPayNowButton(){
     await this.page.locator(this.catalog_buyer_shipping_info_pay_now_button).click();
 }
 
-async validateXenditPageLoaded(){
-    await Promise.all([
-        this.page.waitForNavigation({timeout:30000}),
-        this.page.waitForLoadState('domcontentloaded',{timeout:30000})
-    ]);
-    // Check if the new URL starts with xendit url
-    if (this.page.url().startsWith('https://checkout-staging.xendit.co/v2/')) {
-        console.log(`Navigated to: ${this.page.url()}`);
-    } else {
-        console.error(`Unexpected URL: ${this.page.url()}`);
-    }
-}
-
 }
 
 module.exports = {MelakaCatalogBuyerShippingInfoPage};
