@@ -134,7 +134,7 @@ async decreaseQuantityProductUntilTotalProductIsEmpty(qty) {
 
 async validateCheckoutButtonIsEnable(qty) {
     // Assert total product selected
-    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_counter_total_product_selected_text)).toHaveText(qty);
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_counter_total_product_selected_text)).toHaveText(qty.toString());
     if (qty > 0 ) {
         // Assert default checkout button is enable
         await expect(this.page.locator(this.promotion_melaka_catalog_buyer_checkout_button)).toBeEnabled();

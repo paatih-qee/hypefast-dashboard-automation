@@ -847,7 +847,7 @@ test('Validate delivery info inputs ( tags: @melaka-regression-mcp-parallel @mel
     const discount_method = 'Percentage'
     const discount_by_percentage_1 = {percentage:'10', max_discount_value:'1000', minimum_purchase:'1'}
     const recepient_data = {name: await randomizer.RandomName(), email:'catalog_buyer@sdet.com', phone_number: '081281337228', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510'}
-    let qty = product_1.quantity + product_2.quantity + product_3.quantity
+    let qty = parseInt(product_1.quantity) + parseInt(product_2.quantity) + parseInt(product_3.quantity)
 
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
