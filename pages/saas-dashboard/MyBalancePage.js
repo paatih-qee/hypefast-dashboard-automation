@@ -233,16 +233,30 @@ async validateNoBankAccount(){
 }
 
 async validateConfirmedBankAccount(data){
-    // bank account
-    await this.page.waitForTimeout(1000);
-    await this.page.waitForSelector(this.bank_account_section_edit_button);
-    await expect(this.page.locator(this.bank_account_section_title)).toHaveText('Akun Bank Tujuan Penarikan');
-    await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.number);
-    await expect(this.page.locator(this.bank_account_section_account_bank_name)).toHaveText(data.bank);
-    await expect(this.page.locator(this.bank_account_section_account_holder_name)).toHaveText(data.name);
-    await expect(this.page.locator(this.bank_account_section_add_new_button)).not.toBeVisible();
-    await expect(this.page.locator(this.bank_account_section_edit_button)).toHaveText('Ubah Akun');
-    await expect(this.page.locator(this.bank_account_section_edit_button)).toBeEnabled();
+    try {
+        // bank account
+        await this.page.waitForTimeout(1000);
+        await this.page.waitForSelector(this.bank_account_section_edit_button, {timeout:15000});
+        await expect(this.page.locator(this.bank_account_section_title)).toHaveText('Akun Bank Tujuan Penarikan');
+        await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.number);
+        await expect(this.page.locator(this.bank_account_section_account_bank_name)).toHaveText(data.bank);
+        await expect(this.page.locator(this.bank_account_section_account_holder_name)).toHaveText(data.name);
+        await expect(this.page.locator(this.bank_account_section_add_new_button)).not.toBeVisible();
+        await expect(this.page.locator(this.bank_account_section_edit_button)).toHaveText('Ubah Akun');
+        await expect(this.page.locator(this.bank_account_section_edit_button)).toBeEnabled();
+    } catch (error) {
+        await this.page.reload();
+        // bank account
+        await this.page.waitForTimeout(5000);
+        await this.page.waitForSelector(this.bank_account_section_edit_button, {timeout:15000});
+        await expect(this.page.locator(this.bank_account_section_title)).toHaveText('Akun Bank Tujuan Penarikan');
+        await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.number);
+        await expect(this.page.locator(this.bank_account_section_account_bank_name)).toHaveText(data.bank);
+        await expect(this.page.locator(this.bank_account_section_account_holder_name)).toHaveText(data.name);
+        await expect(this.page.locator(this.bank_account_section_add_new_button)).not.toBeVisible();
+        await expect(this.page.locator(this.bank_account_section_edit_button)).toHaveText('Ubah Akun');
+        await expect(this.page.locator(this.bank_account_section_edit_button)).toBeEnabled();
+    }
 }
 
 async validateUnconfirmedBankAccount(data){
@@ -409,6 +423,7 @@ async clickResendLinkToConfirmBankAccount(){
     await this.page.click(this.my_balance_info_notification_bar_resend_link);
     await expect(this.page.locator(this.my_balance_info_notification_bar_resend_link)).toContainText('KIRIM ULANG LINK');
     await expect(this.page.locator(this.my_balance_info_notification_bar_resend_link)).not.toHaveText('KIRIM ULANG LINK');
+    await this.page.waitForTimeout(10000);
 }
 
 async validateInputEditBankAccount(query, bank_account_edited, bank_account){

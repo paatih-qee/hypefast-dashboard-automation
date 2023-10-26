@@ -371,12 +371,14 @@ async verifyBankAccount(bank_account, account) {
     await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(8)).toContainText(expired_time);
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.confirmation_button)).toHaveText('Konfirmasi Akun Bank Tujuan Penarikan');
     await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(9)).toHaveText(footer_disclaimer);
+    await this.page.waitForTimeout(2000);
     const [newPage] = await Promise.all([
         this.page.waitForEvent('popup'),
         await this.page.frameLocator(this.body_email_iframe).locator(this.confirmation_button).click()
     ]);
     await newPage.waitForLoadState();
     await expect(newPage).toHaveURL(/.*\/payment\?verify=[a-zA-Z0-9-]+/);
+    await newPage.waitForTimeout(5000);
     await newPage.close();
 }
 
