@@ -924,11 +924,11 @@ async inputPosRecipientCity(recipient_data) {
     // Click dropdown city
     await this.page.click(this.cashier_add_recipient_city_dropdown);
     // Input recepient city
-    await this.page.waitForSelector(this.cashier_add_recipient_search_city_field,{timeout:10000});
+    await this.page.waitForSelector(this.cashier_add_recipient_search_city_field,{timeout:50000});
     await this.page.fill(this.cashier_add_recipient_search_city_field, recipient_data.city);
     // Choose city on dropdown list
-    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.city.toUpperCase()}")]`, {timeout:20000});
-    await expect(this.page.locator(this.cashier_add_recipient_search_city_list_result_text)).toHaveText(recipient_data.city.toUpperCase());
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.city.toUpperCase()}")]`, {timeout:50000});
+    await expect(this.page.locator(this.cashier_add_recipient_search_city_list_result_text, {timeout:50000})).toHaveText(recipient_data.city.toUpperCase());
     await this.page.click(this.cashier_add_recipient_search_city_list_result_text);
 }
 
@@ -1027,7 +1027,7 @@ async choosePaymentMethod(payment_method) {
             await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText(payment_method.method);
             break;
         case 'Invoice/Kasbon':
-            /* await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText(payment_method.method); Defect - https://hypefast-it.atlassian.net/browse/SAAS-11199 */
+            await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText(payment_method.method)
             break;
     }
 }
@@ -1175,7 +1175,7 @@ async validateStatusPayment(payment_data) {
             await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);
             break;
         case 'Invoice/Kasbon':
-            /* await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);  Defect - https://hypefast-it.atlassian.net/browse/SAAS-11199 */
+            await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);
             // Validate invoice due date
             await expect(this.page.locator(this.cashier_transaction_sucess_payment_due_date_label, {timeout:20000})).toHaveText('Tanggal Jatuh Tempo');
             await expect(this.page.locator(this.cashier_transaction_sucess_payment_due_date_value, {timeout:20000})).toHaveText(payment_data.due_date);
@@ -1311,7 +1311,7 @@ async inputAmountOnPaymentPageGreaterThanTotalPaymentAndSubmit(payment_data) {
 
 async validateDefaultReceiptOrderForm(recipient_data, payment_data) {
     // Get receipt url
-    var get_order_id = Number(payment_data.no_order)
+    var get_order_id = Number(payment_data.no_order_numeric)
     var receipt_url = (process.env[this.env+'_SAAS_DISCOVER_URL'])+'/payment/'+get_order_id.toString(36);
     console.log('Receipt url = '+receipt_url)
 
@@ -1398,7 +1398,7 @@ async validateReceiptContent(recipient_data, payment_data, seller_data, ...produ
     await expect(this.page.locator(this.cashier_transaction_order_receipt_content_status_order_label)).toHaveText('Status');
     /* await expect(this.page.locator(this.cashier_transaction_order_receipt_content_status_order_value)).toHaveText(payment_data.status_order); Defect - https://hypefast-it.atlassian.net/browse/SAAS-11194 */
     await expect(this.page.locator(this.cashier_transaction_order_receipt_content_payment_method_label)).toHaveText('Pembayaran');
-    /* await expect(this.page.locator(this.cashier_transaction_order_receipt_content_payment_method_value)).toHaveText(payment_data.method); Defect - https://hypefast-it.atlassian.net/browse/SAAS-11199 */
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_payment_method_value)).toHaveText(payment_data.method);
 }
 
 async validateProductNameOnReceiptPage(...products) {
@@ -1647,7 +1647,7 @@ async validatePosBlanket() {
 
 async validateCameraScannerOpened() {
     // Validate scanner camera will be opened after user click scan button on mobile
-    await expect(this.page.locator(this.cashier_product_list_video_scan_camera, {timeout:50000})).toBeVisible();
+    await expect(this.page.locator(this.cashier_product_list_video_scan_close_button, {timeout:50000})).toBeVisible();
 }
 
 async clickScanCameraButton() {

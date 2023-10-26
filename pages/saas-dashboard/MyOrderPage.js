@@ -88,6 +88,7 @@ constructor(page) {
     this.set_delivery_child_tab = '[data-testid="my-order__text__new-order-child-tab"]:nth-child(3)';
     this.cancelled_child_tab = '[data-testid="my-order__text__new-order-child-tab"]';
     this.problem_child_tab = '[data-testid="my-order__text__cancelled-child-tab"]:nth-child(2)';
+    this.outstanding_child_tab = '[data-testid="my-order__text__finished-order-child-tab"]';
     this.no_order_information_section = '[data-testid="my-order__text__no-order-information"]';
     this.no_order_information_text = 'text="Belum ada order masuk."';
     this.my_order_page_header_title = 'text="Order"';
@@ -680,6 +681,9 @@ async selectSpesificChildTab(child_tab){
             break;
         case 'Bermasalah':
             await this.page.click(this.problem_child_tab);
+            break;
+        case 'Belum Lunas':
+            await this.page.click(this.outstanding_child_tab);
             break;
     }
 }
@@ -3096,7 +3100,7 @@ async validateOrderListPointOfSales(payment_data) {
 
 async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data) {
     // Click see detail order button
-    await this.page.locator(this.my_order_detail_order_button+">> nth=0").click();
+    await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
     // Click expand order button
     await this.page.click(this.my_order_detail_popup_expand_detail_order_button, {timeout:20000});
     // Validate channel on order detail

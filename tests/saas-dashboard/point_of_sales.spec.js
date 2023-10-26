@@ -1,7 +1,10 @@
-const {test} = require('@playwright/test');
+const {test, request} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-const randomizer = require('../../helper/randomizer_user_saas');
+const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
+const {OrderAPI} = require('../../utils/api/api-marketing-promotion/order_list');
+const randomizer = require('../../helper/randomizer_user_saas')
 
+let apiContext1, login1, apiContext2, login2, apiContext3, login3, order 
 let saaSDashboard, loginPage, homePage, pointOfSalesProductListpage, registerPage, editProfilePage, mailtrapPage, myOrderPage, env
 
 test.describe.configure({ mode: 'parallel' });
@@ -83,7 +86,7 @@ test('Validate product name on the product list if the product has variant ( tag
 
 test('Validate empty product list state will shown when there is no product on master product ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_NO_PRODUCT_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_NO_PRODUCT_PASSWORD']}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -926,7 +929,7 @@ test('Validate buyer will redirected to the receipt form after buyer click from 
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
-    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', no_order_numeric:''}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
 
     // Go to login page
@@ -951,6 +954,12 @@ test('Validate buyer will redirected to the receipt form after buyer click from 
     await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
+    // Get order id numeric
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var order = new OrderAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await order.getSpesificOrderId(cookies, payment_data.no_order, payment_data);
     // Validate user will redirected to the receipt page after user open receipt order link from whatsapp
     await pointOfSalesProductListpage.validateDefaultReceiptOrderForm(recipient_data, payment_data);
     // Input valid phone number
@@ -992,7 +1001,7 @@ test('Validate notes value on receipt page when user order pos without notes ( t
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
-    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'1589435', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'c0d75f38-042d-4e3e-8634-1cb96773f5a5', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ez'}
 
@@ -1008,7 +1017,7 @@ test('Validate notes value on receipt page when user order pos with notes ( tags
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong Dikirim Secepatnya !', initial_name:'B*** H**********'}
-    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'1589446', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'e46a89a9-00d8-4fff-99c0-cbf23818dd98', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2fa'}
 
@@ -1024,7 +1033,7 @@ test('Validate payment method value when user order using other payment method o
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'Rp 5.000', no_order:'1589437', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'Rp 5.000', no_order:'bfcfc1ac-8257-49b9-a2bc-047f8f9a86d9', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2f1'}
 
@@ -1040,7 +1049,7 @@ test('Validate seller phone number if the seller has a phone number on receipt p
 {
     const product_variant_1 = {product_name:'131001 test product - 131001 test product', product_price:'Rp 100.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Michael', phone_number:'08817572162', email:'bayu@mail.com', address:'Jln Gembira', city:'Jakarta', zip_code:'127837', notes:'-', initial_name:'M******'}
-    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 100.000', no_order:'1589556', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 100.000', no_order:'977c503c-381a-457f-8349-d0185ec712a2', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const seller_data = {shop_name:'multia akun', seller_phone_number:'+628817572330'}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ic'}
 
@@ -1828,12 +1837,13 @@ test('Validate successfully created order using invoice payment method and add n
     await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
-    
-    /* WILL OPEN THIS COMMENT UNTIL DEVELOPMENT INVOICE ORDER DONE (https://hypefast-it.atlassian.net/browse/SAAS-8441)
     // Validate pos order on my order
     await myOrderPage.directlyGoToMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
+    // Go to outstanding child tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.selectSpesificChildTab('Belum Lunas');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('Order Id', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -1841,7 +1851,6 @@ test('Validate successfully created order using invoice payment method and add n
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
-    */
 });
 
 test('Validate successfully created order using invoice payment method and existing regular customer with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
@@ -1876,12 +1885,13 @@ test('Validate successfully created order using invoice payment method and exist
     await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
-
-    /* WILL OPEN THIS COMMENT UNTIL DEVELOPMENT INVOICE ORDER DONE (https://hypefast-it.atlassian.net/browse/SAAS-8441)
     // Validate pos order on my order
     await myOrderPage.directlyGoToMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
+    // Go to outstanding child tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.selectSpesificChildTab('Belum Lunas');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('Order Id', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -1889,7 +1899,6 @@ test('Validate successfully created order using invoice payment method and exist
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
-    */
 });
 
 test('Validate successfully created order using invoice payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
@@ -1922,12 +1931,13 @@ test('Validate successfully created order using invoice payment method and gener
     await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
-
-    /* WILL OPEN THIS COMMENT UNTIL DEVELOPMENT INVOICE ORDER DONE (https://hypefast-it.atlassian.net/browse/SAAS-8441)
     // Validate pos order on my order
     await myOrderPage.directlyGoToMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
+    // Go to outstanding child tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.selectSpesificChildTab('Belum Lunas');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('Order Id', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -1935,7 +1945,6 @@ test('Validate successfully created order using invoice payment method and gener
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
-    */
 });
 
 test('Validate receipt page when user create order using invoice payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
@@ -1943,7 +1952,7 @@ test('Validate receipt page when user create order using invoice payment method 
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:''}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:'', no_order_numeric:''}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
 
     // Go to login page
@@ -1966,6 +1975,12 @@ test('Validate receipt page when user create order using invoice payment method 
     await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
+    // Get order id numeric
+    var apiContext2 = await request.newContext();
+    var login2 = new SaasAPIBase(apiContext2);
+    var order = new OrderAPI(apiContext2);
+    const cookies = await login2.loginViaAPI(await account.email,await account.password);
+    await order.getSpesificOrderId(cookies, payment_data.no_order, payment_data);
     // Validate user will redirected to the receipt page after user open receipt order link from whatsapp
     await pointOfSalesProductListpage.validateDefaultReceiptOrderForm(recipient_data, payment_data);
     // Input valid phone number
@@ -1980,7 +1995,7 @@ test('Create order using invoice payment method with discount percentage ( tags:
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
 
@@ -2008,12 +2023,13 @@ test('Create order using invoice payment method with discount percentage ( tags:
     await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
-
-    /* WILL OPEN THIS COMMENT UNTIL DEVELOPMENT INVOICE ORDER DONE (https://hypefast-it.atlassian.net/browse/SAAS-8441)
     // Validate pos order on my order
     await myOrderPage.directlyGoToMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
+    // Go to outstanding child tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.selectSpesificChildTab('Belum Lunas');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('Order Id', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -2021,7 +2037,7 @@ test('Create order using invoice payment method with discount percentage ( tags:
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
-    */
+    
 });
 
 test('Create order using invoice payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
@@ -2030,7 +2046,7 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
 
@@ -2058,12 +2074,13 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
-    
-    /* WILL OPEN THIS COMMENT UNTIL DEVELOPMENT INVOICE ORDER DONE (https://hypefast-it.atlassian.net/browse/SAAS-8441)
     // Validate pos order on my order
     await myOrderPage.directlyGoToMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
+    // Go to outstanding child tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.selectSpesificChildTab('Belum Lunas');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('Order Id', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -2071,7 +2088,6 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
-    */
 });
 
 test('Validate successfully created order and add new regular customer from thank you page on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
@@ -2132,7 +2148,7 @@ test('Validate successfully created order and choose regular customer from thank
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
     const recipient_data1 = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
-    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', no_order_numeric:''}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
@@ -2160,6 +2176,12 @@ test('Validate successfully created order and choose regular customer from thank
     await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
+    // Get order id numeric
+    var apiContext3 = await request.newContext();
+    var login3 = new SaasAPIBase(apiContext3);
+    var order = new OrderAPI(apiContext3);
+    const cookies = await login3.loginViaAPI(await account.email,await account.password);
+    await order.getSpesificOrderId(cookies, payment_data.no_order, payment_data);
     // Validate send receipt will be disable due to order with general customer
     await pointOfSalesProductListpage.validateCustomerInfoAndReceiptButton(recipient_data, payment_data)
     // Add new regular customer on thank you page
