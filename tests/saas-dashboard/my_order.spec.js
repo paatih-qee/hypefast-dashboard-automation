@@ -1059,7 +1059,7 @@ test('Validate total order data in order detail ( tags: @melaka-my-order @smoke-
     await myOrderPage.validateDataOrderDetail(tokopedia_order_id, marketplace_data, delivery, price, variant1);
 });
 
-test('Validate reseller on cancel with voucher and buyer note ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-1 @melaka-regression-serial )', async ({page})=>
+test('[Defect - SAAS-11380]Validate reseller on cancel with voucher and buyer note ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-1 @melaka-regression-serial )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_A_EMAIL'], password:process.env[env+'_SAAS_RESELLER_A_PASSWORD']}
     const reseller_order_id = '5006661615800'

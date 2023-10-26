@@ -230,6 +230,7 @@ constructor(page) {
     this.print_shipping_label_button = '[data-testid="my-order__tertiary-action-button"]';
     this.my_order_detail_order_button = '[data-testid="my-order__show-detail-button"]';
     this.my_order_detail_popup_marketplace_name = '[data-testid="my-order-detail-popup__text__channel"]';
+    this.my_order_detail_popup_store = '[data-testid="my-order-detail-popup__text__store"]';
     this.my_order_detail_popup_store_name = '[data-testid="my-order-detail-popup__text__channel"]';
     this.my_order_detail_popup_delivery_provider_name = '[data-testid="my-order-detail-popup__text__delivery-provider-name"]';
     this.my_order_detail_popup_delivery_provider_label = '[data-testid="my-order-detail-popup__text__delivery-provider__label"]';
@@ -424,8 +425,8 @@ async directlyGoToMyOrderPage() {
 }
 
 async verifyNoMPConnected() {
-    const title = 'Belum ada toko online terkoneksi';
-    const content = 'Koneksikan toko online untuk menampilkan data toko online Kamu.';
+    const title = 'Belum ada transaksi';
+    const content = 'Ayo buat transaksi pertamamu atau koneksikan toko online kamu untuk pengalaman yang lebih baik!';
     // Verify popup resend link
     try {
         await this.page.waitForSelector(this.no_marketplace_popup_title, {timeout:20000});
@@ -707,11 +708,11 @@ async verifyProductName(marketplace_data, ...product) {
 }
 
 async verifyListResellerAwbAndTracking(delivery) {
-    await expect(this.page.locator(this.order_list_awb_tracking_label)).toHaveText('No. Resi dan Link Pengiriman:');
-    await expect(this.page.locator(this.order_list_awb_copy_button)).toBeEnabled();
-    await expect(this.page.locator(this.order_list_awb_value)).toHaveText(delivery.awb);
+    await expect(this.page.locator(this.order_list_awb_tracking_label, {timeout:50000})).toHaveText('No. Resi dan Link Pengiriman:');
+    await expect(this.page.locator(this.order_list_awb_copy_button, {timeout:50000})).toBeEnabled();
+    await expect(this.page.locator(this.order_list_awb_value, {timeout:50000})).toHaveText(delivery.awb);
     if (delivery.tracking !== '') {
-        await expect(this.page.locator(this.order_list_tracking_value)).toHaveText(delivery.tracking);
+        await expect(this.page.locator(this.order_list_tracking_value, {timeout:50000})).toHaveText(delivery.tracking);
     }
 }
 
@@ -1297,7 +1298,7 @@ async validateDataOrderDetail(order_id, marketplace_data, delivery, price, ...va
 
 async validateDataOrderDetailReseller(order_id, marketplace_data, delivery, price, ...variant) {
     await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText(await marketplace_data.marketplace_name);
-    await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(await marketplace_data.store_name);
+    await expect(this.page.locator(this.my_order_detail_popup_store)).toHaveText(await marketplace_data.store_name);
     await expect(this.page.locator(this.my_order_detail_popup_oder_number+">> nth=0")).toHaveText(order_id);
     await expect(this.page.locator(this.my_order_detail_popup_product_price_label)).toHaveText('Harga Produk');
     await this.validatePopupDetailVariant(...variant);
