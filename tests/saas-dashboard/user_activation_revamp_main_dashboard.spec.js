@@ -207,7 +207,40 @@ test('Verified user validate total pelanggan value ( tags: )', async ({page}) =>
     await mainDashboardRevampPage.validateTotalPelangganValue(cust_analysis_total_cust_value);
 });
 
+test('User has data related Total Order, Total Pemasukan, and Total Pelanggan, validate graph are visible ( tags: )', async ({page}) => 
+{
+    /* Test Cases Link :
+        - testcase/melaka/user-activation-revamp/[SAAS-10017] User see Business Overview Graph on Dashboard Beranda Page/User has data related Total Order, Total Pemasukan, and Total Pelanggan, validate graph are visible.txt
+    */
 
+    await loginPage.loginWithPromotionAccount();
+    // total order graph
+    await mainDashboardRevampPage.clickTotalOrderRadioButton();
+    await mainDashboardRevampPage.validateTotalOrderGraphIsVisible();
+    // total pemasukan graph
+    await mainDashboardRevampPage.clickTotalPemasukanRadioButton();
+    await mainDashboardRevampPage.validateTotalPemasukanGraphIsVisible();
+    // total pelanggan graph
+    await mainDashboardRevampPage.clickTotalPelangganRadioButton();
+    await mainDashboardRevampPage.validateTotalPelangganGraphIsVisible();
+   
+});
 
+test('Validate Total Order, Total Pemasukan, and Total Pelanggan graph in no data state when user having no data and not connect to MP ( tags: )', async ({page}) => 
+{
+    /* Test Cases Link :
+        - testcase/melaka/user-activation-revamp/[SAAS-10017] User see Business Overview Graph on Dashboard Beranda Page/Validate Total Order, Total Pemasukan, and Total Pelanggan graph in no data state when user having no data and not connect to MP.txt
+    */
 
-
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // total order graph
+    await mainDashboardRevampPage.clickTotalOrderRadioButton();
+    await mainDashboardRevampPage.validateTotalOrderGraphIsNull();
+    // total pemasukan graph
+    await mainDashboardRevampPage.clickTotalPemasukanRadioButton();
+    await mainDashboardRevampPage.validateTotalOrderGraphIsNull();
+    // total pelanggan graph
+    await mainDashboardRevampPage.clickTotalPelangganRadioButton();
+    await mainDashboardRevampPage.validateTotalOrderGraphIsNull();
+   
+});

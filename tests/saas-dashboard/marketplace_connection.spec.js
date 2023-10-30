@@ -357,3 +357,26 @@ test('User validate tiktok expired and conection count ( tags: @melaka-multi-con
     // validate shopeee expired
     await mpConnectionPage.validateTiktokExpired();
 });
+
+test('Validate new initial page for Koneksi Toko Online when user does not have any connection to Marketplace ( tags: )', async ({page})=>
+{
+    /* Test Cases Link :
+        - testcase/melaka/user-activation-revamp/[SAAS-10037] User goes to Toko Online page when not yet connect to any Marketplace/Validate new initial page for Koneksi Toko Online when user does not have any connection to Marketplace.txt
+    */
+
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
+});
+
+test('Validate Whatsapp CS Melaka in no connection marketplace page ( tags: )', async ({page}) => 
+{
+    /* Test Cases Link :
+        - testcase/melaka/user-activation-revamp/[SAAS-10037] User goes to Toko Online page when not yet connect to any Marketplace/User click hubungi CS Melaka, validate user redirect to wa.me.txt
+    */
+    
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await homePage.clickKoneksiTokoOnlineMenu();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
+    //click Whatsapp CS and validate the redirection
+});

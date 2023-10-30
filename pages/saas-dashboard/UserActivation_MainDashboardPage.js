@@ -62,6 +62,7 @@ class MainDashboardRevampPage{
         this.total_order_chart = '[data-testid = "main-dashboard__total-order-graph-chart"]';
         this.total_pemasukan_chart = '[data-testid = "main-dashboard__total-pemasukan-graph-chart"]';
         this.total_pelanggan_chart = '[data-testid = "main-dashboard__total-pelanggan-graph-chart"]';
+        this.business_overview_graph_no_data_text = '[data-testid = "main-dashboard__text__business-overview-graph-no-data"]';
 
     }
 
@@ -189,6 +190,21 @@ class MainDashboardRevampPage{
 
     async clickLihatDetailTotalPelanggan() {
         await this.page.click(this.total_pelanggan_lihat_detail);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickTotalOrderRadioButton(){
+        await this.page.click(this.total_order_radio_button);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickTotalPemasukanRadioButton(){
+        await this.page.click(this.total_pemasukan_radio_button);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickTotalPelangganRadioButton(){
+        await this.page.click(this.total_pelanggan_radio_button);
         await this.page.waitForTimeout(2000);
     }
 
@@ -327,6 +343,33 @@ class MainDashboardRevampPage{
     async validateTotalPelangganValue(cust_analysis_total_cust_value){
         let total_pelanggan = this.getTotalPelangganValue();
         await expect(total_pelanggan).toEqual(cust_analysis_total_cust_value);
+    }
+
+    async validateTotalOrderGraphIsVisible(){
+        await this.page.locator(this.total_order_chart).toBeVisible();
+    }
+
+    async validateTotalPemasukanGraphIsVisible(){
+        await this.page.locator(this.total_pemasukan_chart).toBeVisible();
+    }
+
+    async validateTotalPelangganGraphIsVisible(){
+        await this.page.locator(this.total_pemasukan_chart).toBeVisible();
+    }
+
+    async validateTotalOrderGraphIsNull(){
+        await this.page.locator(this.total_order_chart).toBeHidden();
+        await this.page.locator(this.business_overview_graph_no_data_text).toHaveText('Tidak ada data');
+    }
+
+    async validateTotalPemasukanGraphIsNull(){
+        await this.page.locator(this.total_pemasukan_chart).toBeHidden();
+        await this.page.locator(this.business_overview_graph_no_data_text).toHaveText('Tidak ada data');
+    }
+
+    async validateTotalPelangganGraphIsNull(){
+        await this.page.locator(this.total_pelanggan_chart).toBeHidden();
+        await this.page.locator(this.business_overview_graph_no_data_text).toHaveText('Tidak ada data');
     }
 }
 module.exports = {MainDashboardRevampPage};

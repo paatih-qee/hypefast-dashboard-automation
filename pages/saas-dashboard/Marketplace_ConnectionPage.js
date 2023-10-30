@@ -182,6 +182,18 @@ constructor(page) {
     this.select_tiktok_quota = '[data-testid="marketplace-connection-popuptext__tiktok_and_quota-number"]';
     this.contact_admin_no_quota = '[data-testid="marketplace-connection-popuptext__contact-admin-desc"]';
     this.contact_admin_textlink = '[data-testid="marketplace-connection-popuptext__contact-admin-desc"]>span';
+    // when having no connection new components
+    this.koneksi_toko_online_title = '[data-testid = "marketplace-connection__text__title"]';
+    this.koneksi_toko_online_subtitle = '[data-testid = "marketplace-connection__text__subtitle"]';
+    this.pilih_toko_online_title = '[data-testid = "marketplace-connection__text__pilih-toko-online-title"]';
+    this.pilih_toko_online_subtitle = '[data-testid = "marketplace-connection__text__pilih-toko-online-subtitle"]';
+    this.select_shopee_to_connect_button = '[data-testid = "marketplace-connection__button__select-shopee"]';
+    this.select_tokopedia_to_connect_button = '[data-testid = "marketplace-connection__button__select-tokopedia"]';
+    this.select_tiktok_to_connect_button = '[data-testid = "marketplace-connection__button__select-tiktok"]';
+    this.select_shopify_to_connect_button = '[data-testid = "marketplace-connection__button__select-shopify"]';
+    this.select_blibli_to_connect_button = '[data-testid = "marketplace-connection__button__select-blibli"]';
+    this.select_lazada_to_connect_button = '[data-testid = "marketplace-connection__button__select-lazada"]';
+    this.cs_melaka_link = '[data-testid = "marketplace-connection__link__cs-melaka"]';
 }
 
 async verifyMarketplaceConnectionPage(){
@@ -1205,6 +1217,35 @@ async verifyTiktokShop(...tiktok){
         await expect(this.page.locator(this.connection_list_shopee_shop_name).nth(index)).toHaveText(await shopee[i].shop_name);
         await expect(this.page.locator(this.connection_list_shopee_delete)).toBeVisible();
     }
+}
+
+async validateWhenHaveNoConnectionPage(){
+    await expect(this.page.locator(this.koneksi_toko_online_title)).toHaveText('Koneksi Toko Online');
+    await expect(this.page.locator(this.koneksi_toko_online_subtitle)).toHaveText('Toko online yang telah terkoneksi akan tampil disini');
+    await expect(this.page.locator(this.pilih_toko_online_title)).toHaveText('Pilih toko online yang mau Kamu koneksikan');
+    await expect(this.page.locator(this.pilih_toko_online_subtitle)).toHaveText('Kamu bisa menambahkan hingga 5 toko online dalam 1 marketplace');
+    await expect(this.page.locator(this.select_shopee_to_connect_button)).toBeVisible();
+    await expect(this.page.locator(this.select_tokopedia_to_connect_button)).toBeVisible();
+    await expect(this.page.locator(this.select_tiktok_to_connect_button)).toBeVisible();
+    await expect(this.page.locator(this.select_shopify_to_connect_button)).toBeDisabled();
+    await expect(this.page.locator(this.select_blibli_to_connect_button)).toBeDisabled();
+    await expect(this.page.locator(this.select_lazada_to_connect_button)).toBeDisabled();
+    await expect(this.page.locator(this.cs_melaka_link)).toBeVisible();
+}
+
+async selectShopeeToConnect(){
+    await expect(this.page.locator(this.select_shopee_to_connect_button)).toBeVisible();
+    await this.page.click(this.select_shopee_to_connect_button);
+}
+
+async selectTokopediaToConnect(){
+    await expect(this.page.locator(this.select_tokopedia_to_connect_button)).toBeVisible();
+    await this.page.click(this.select_tokopedia_to_connect_button);
+}
+
+async selectTiktokToConnect(){
+    await expect(this.page.locator(this.select_tiktok_to_connect_button)).toBeVisible();
+    await this.page.click(this.select_tiktok_to_connect_button);
 }
 
 }
