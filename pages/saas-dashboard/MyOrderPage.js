@@ -1417,7 +1417,7 @@ async validateDefaultFilterOnAlltab() {
     await expect(this.page.locator(this.my_order_popup_filter_print_status_field_text+">> nth=0")).toHaveText('Semua');
     // Validate online shop field is enable
     await expect(this.page.locator(this.my_order_popup_filter_online_shop_field)).toBeEnabled();
-    await expect(this.page.locator(this.my_order_popup_filter_online_shop_field_text)).toHaveText('Toko Online');
+    await expect(this.page.locator(this.my_order_popup_filter_online_shop_field_text)).toHaveText('Toko');
     // Validate buyer notes field is enable
     // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field)).toBeEnabled();  // this feature still on development
     // await expect(this.page.locator(this.my_order_popup_filter_buyer_notes_field_text)).toHaveText('Catatan Pembeli');  // this feature still on development
