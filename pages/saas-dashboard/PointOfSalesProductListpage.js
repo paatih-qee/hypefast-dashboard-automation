@@ -612,16 +612,16 @@ async validateSearchResultSuggesstionWhenUserInputThreeCharOnReceiptOrderInfo() 
 async validateSearchResultSuggesstionWhenUserInputThreeChar() {
     // Search recipient using two character
     await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
-    await this.page.fill(this.cashier_add_recipient_search_field, 'Ad');
+    await this.page.fill(this.cashier_add_recipient_search_field, 'AM');
     await this.page.locator(this.cashier_add_recipient_regular_recipient_list).first().waitFor();
     expect(await this.page.locator(this.cashier_add_recipient_regular_recipient_list).count()).toBeGreaterThan(5)
     // Search recipient using three character
     await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
-    await this.page.fill(this.cashier_add_recipient_search_field, 'Adi');
+    await this.page.fill(this.cashier_add_recipient_search_field, 'Amr');
     await this.page.waitForTimeout(4000);
     await this.page.locator(this.cashier_add_recipient_regular_recipient_list).first().waitFor();
     expect(await this.page.locator(this.cashier_add_recipient_regular_recipient_list).count()).toBe(1)
-    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list), {timeout:20000}).toHaveText('Adi Wibowo');
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list), {timeout:20000}).toHaveText('Amrin Siagian');
 }
 
 async validateMinAndMaxNameFieldOnOtherInfo(recipient_data) {

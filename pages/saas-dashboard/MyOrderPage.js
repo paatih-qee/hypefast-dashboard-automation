@@ -89,6 +89,7 @@ constructor(page) {
     this.cancelled_child_tab = '[data-testid="my-order__text__new-order-child-tab"]';
     this.problem_child_tab = '[data-testid="my-order__text__cancelled-child-tab"]:nth-child(2)';
     this.outstanding_child_tab = '[data-testid="my-order__text__finished-order-child-tab"]';
+    this.completed_child_tab = '[data-testid="my-order__text__outstanding-related-child-tab"]';
     this.no_order_information_section = '[data-testid="my-order__text__no-order-information"]';
     this.no_order_information_text = 'text="Belum ada order masuk."';
     this.my_order_page_header_title = 'text="Order"';
@@ -416,7 +417,26 @@ constructor(page) {
     this.my_order_detail_popup_recipient_city = '[data-testid="my-order-detail-popup__text__receiver-city__value"]';
     this.my_order_detail_popup_recipient_zip_code = '[data-testid="my-order-detail-popup__text__receiver-zip-code__value"]';
     this.my_order_detail_popup_expand_detail_order_button = '[data-testid="my-order-detail-popup__expand-button"]';
+    // Edit notes
     this.my_order_detail_popup_notes = '[data-testid="my-order-detail-popup__text__buyer-notes__value"]';
+    this.my_order_detail_popup_edit_notes_button = '[data-testid="my-order-detail-popup__button__open-edit-notes"]';
+    this.my_order_detail_popup_edit_notes_text_area = '[data-testid="my-order-detail-popup__textarea__edit-notes"]';
+    this.my_order_detail_popup_edit_notes_value = '[data-testid="my-order-detail-popup__text__buyer-notes__value"]';
+    this.my_order_detail_popup_history_notes_value = '[data-testid="my-order-detail-popup__history-notes"]'
+    this.my_order_detail_popup_save_notes_button = '[data-testid="my-order-detail-popup__button__save-edit-notes"]';
+    this.my_order_detail_popup_cancel_notes_button = '[data-testid="my-order-detail-popup__button_cancel-edit-notes"]';
+    // Payment Confirmation
+    this.my_order_detail_popup_pay_button = '[data-testid="my-order-detail-popup__pay-button"]';
+    this.my_order_detail_popup_select_payment_method_dropdownlist = '[data-testid="my-order-detail-popup__modal__order-select-form__select__payment-method"]';
+    this.my_order_detail_popup_cash = '[data-testid="my-order__option__payment-method-cash"]';
+    this.my_order_detail_popup_e_wallet = '[data-testid="my-order__option__payment-method-others"]';
+    this.my_order_detail_popup_payment_method_selected = '[data-testid="my-order-detail-popup__modal__order-select-form__text__selected-payment-method"]'
+    this.my_order_choose_payment_pay_button = '[data-testid="my-order-detail-popup__modal__order-select-form__button__submit"]';
+    this.my_order_cashier_payment_popup_total_price = '[data-testid="my-order-detail-popup__modal__order-payment-cash-form__text__total-price"]';
+    this.my_order_cashier_payment_popup_exact_amount_button = '[data-testid="my-order-detail-popup__modal__order-payment-cash-form__button__submit-payment-right-amount"]';
+    this.my_order_cashier_payment_popup_total_amount_receive = '[data-testid="my-order-detail-popup__modal__order-payment-cash-form__input__total-paid"]';
+    this.my_order_cashier_payment_popup_submit_payment_button = '[data-testid="my-order-detail-popup__modal__order-payment-cash-form__button__submit-payment"]';
+    this.my_order_detail_popup_payment_method_value = '[data-testid="my-order-detail-popup__text__payment-method"]'
 }
 
 async directlyGoToMyOrderPage() {
@@ -685,6 +705,9 @@ async selectSpesificChildTab(child_tab){
             break;
         case 'Belum Lunas':
             await this.page.click(this.outstanding_child_tab);
+            break;
+        case 'Order Selesai':
+            await this.page.click(this.completed_child_tab);
             break;
     }
 }
@@ -3099,6 +3122,15 @@ async validateOrderListPointOfSales(payment_data) {
     await expect(this.page.locator(this.order_list_product_order_price_value)).toHaveText(payment_data.total_payment);
 }
 
+async validateOrderListAfterPaymentConfirmationPointOfSales(payment_data) {
+    // Validate status order
+    await expect(this.page.locator(this.order_list_status)).toHaveText(payment_data.new_status_order);
+    // Validate no order
+    await expect(this.page.locator(this.order_list_orderid)).toHaveText(payment_data.no_order);
+    // Validate total order price
+    await expect(this.page.locator(this.order_list_product_order_price_value)).toHaveText(payment_data.total_payment);
+}
+
 async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data) {
     // Click see detail order button
     await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
@@ -3110,6 +3142,56 @@ async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, paymen
     await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(payment_data.no_order);
     // Validate status order
     await expect(this.page.locator(this.my_order_detail_popup_status_order)).toHaveText(payment_data.status_order);
+    // Validate notes
+    if (recipient_data.notes === '-') {
+        await expect(this.page.locator(this.my_order_detail_popup_notes)).not.toBeVisible();
+    } else {
+        await expect(this.page.locator(this.my_order_detail_popup_notes)).toHaveText(recipient_data.notes);
+    }
+    // Validate recipient
+    switch (recipient_data.type) {
+        case 'General':
+            // Validate recipient name not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_name)).not.toBeVisible();
+            // Validate recipient phone number not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).not.toBeVisible();
+            // Validate recipient address not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).not.toBeVisible();
+            // Validate recipient city not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).not.toBeVisible();
+            // Validate recipient zip code not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_zip_code)).not.toBeVisible();
+            break;
+        case 'Regular':
+            // Validate recipient name
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_name)).toHaveText(recipient_data.name);
+            // Validate recipient phone number
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+            // Validate recipient address
+            if (recipient_data.address === '') {
+                await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).not.toBeVisible();
+            } else {
+                await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).toHaveText(recipient_data.address);
+            }
+            // Validate recipient city
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).toHaveText(recipient_data.city.toUpperCase());
+            // Validate recipient zip code
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_zip_code)).toHaveText(recipient_data.zip_code);
+            break;
+    }
+}
+
+async validateRecipientAfterPaymentConfirmationPointOfSalesOnOrderDetail(channel, recipient_data, no_order, status_order) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
+    // Click expand order button
+    await this.page.click(this.my_order_detail_popup_expand_detail_order_button, {timeout:20000});
+    // Validate channel on order detail
+    // await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(channel);  // Wait until SAAS-10089 done
+    // Validate no order on order detail
+    await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(no_order);
+    // Validate status order
+    await expect(this.page.locator(this.my_order_detail_popup_status_order)).toHaveText(status_order);
     // Validate notes
     if (recipient_data.notes === '-') {
         await expect(this.page.locator(this.my_order_detail_popup_notes)).not.toBeVisible();
@@ -3269,6 +3351,107 @@ async getFinishedOrderValue(){
     let str = await this.page.textContent(this.finished_tab);
     let finishedOrder = str.substring(10, str.length - 1);
     return finishedOrder;
+}
+
+async inputNewNotes(old_notes_value, new_notes_value) {
+    // Validate old notes value
+    await expect(this.page.locator(this.my_order_detail_popup_edit_notes_value, {timeout:50000})).toHaveText(old_notes_value);
+    // Click edit notes button
+    await this.page.click(this.my_order_detail_popup_edit_notes_button, {timeout:20000});
+    // Input notes value
+    await this.page.fill(this.my_order_detail_popup_edit_notes_text_area, new_notes_value, {timeout:50000});
+}
+
+async editNotes(old_notes_value, new_notes_value) {
+    // Input new notes
+    await this.inputNewNotes(old_notes_value, new_notes_value);
+    // Click save notes button
+    await this.page.click(this.my_order_detail_popup_save_notes_button, {timeout:20000});
+    // Validate notes value already updated
+    await expect(this.page.locator(this.my_order_detail_popup_edit_notes_value, {timeout:50000})).toHaveText(new_notes_value);
+}
+
+async validateFirstNoteHistoryOnOrderDetail(notes) {
+    // Validate notes on order history
+    await expect(this.page.locator(this.my_order_detail_popup_history_notes_value+">> nth=4")).toHaveText('Catatan Order: '+notes);
+}
+
+async validateNoteHistoryAfterUserEditNotesOnOrderDetail(old_notes, new_notes) {
+    // Validate old notes on order history
+    await expect(this.page.locator(this.my_order_detail_popup_history_notes_value+">> nth=5")).toHaveText('Catatan Order: '+old_notes);
+    // Validate new notes on order history
+    await expect(this.page.locator(this.my_order_detail_popup_history_notes_value+">> nth=0")).toHaveText('Catatan Order Diubah: '+new_notes);
+}
+
+async cancelInputNewNotes(old_notes_value, new_notes_value) {
+    // Input new notes
+    await this.inputNewNotes(old_notes_value, new_notes_value);
+    // Cancel edit notes
+    await this.page.click(this.my_order_detail_popup_cancel_notes_button, {timeout:20000});
+    // validate old notes not changed
+    await expect(this.page.locator(this.my_order_detail_popup_edit_notes_value, {timeout:50000})).toHaveText(old_notes_value);
+    // Validate new notes on order history not shown
+    await expect(this.page.locator(this.my_order_detail_popup_history_notes_value+">> nth=0")).not.toHaveText('Catatan Order Diubah: '+new_notes_value);
+}
+
+async validateMaximumCharacterNotes() {
+    const note_max_char_exceed = 'Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for note'
+    const note_max_char_expected = 'Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for not'
+    
+    // Cancel edit notes
+    await this.page.click(this.my_order_detail_popup_edit_notes_button, {timeout:20000});
+    // Validate max character notes is 200
+    await this.page.fill(this.my_order_detail_popup_edit_notes_text_area, note_max_char_exceed);
+    // Validate char max notes
+    const get_notes_value = await this.page.inputValue(this.my_order_detail_popup_edit_notes_text_area);
+    expect(get_notes_value).toBe(note_max_char_expected);
+}
+
+async choosePaymentConfirmation(payment_method) {
+    // Click pay button from order detail
+    await this.page.click(this.my_order_detail_popup_pay_button, {timeout:20000});
+    // Click choose payment method dropdown list
+    await this.page.click(this.my_order_detail_popup_select_payment_method_dropdownlist+">> nth=1", {timeout:20000});
+    // Choose payment method
+    await this.chooseConfirmationPaymentMethod(payment_method)
+}
+
+async chooseConfirmationPaymentMethod(payment_method) {
+    // Choose payment method
+    switch (payment_method) {
+        case 'Tunai':
+            await this.page.click(this.my_order_detail_popup_cash, {timeout:20000});
+            break;
+        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+            await this.page.click(this.my_order_detail_popup_e_wallet, {timeout:20000});
+            break;
+    }
+    // Validate confirmation payment method selected
+    // await expect(this.page.locator(this.my_order_detail_popup_payment_method_selected+">> nth=0")).toHaveText(payment_method);
+    // Click pay button
+    await this.page.click(this.my_order_choose_payment_pay_button+">> nth=1");
+}
+
+async inputAmountOnPaymentPageAndSubmit(payment_data) {
+    // Validate total price on payment popup same with preview popup
+    await expect(this.page.locator(this.my_order_cashier_payment_popup_total_price+">> nth=1")).toHaveText(payment_data);
+    // Click exact amount button
+    await this.clickExactAmountButton(payment_data);
+    // Click submit payment button
+    await this.page.click(this.my_order_cashier_payment_popup_submit_payment_button+">> nth=1", {timeout:20000});
+}
+
+async clickExactAmountButton(payment_data) {
+    // Click exact amount button
+    await this.page.click(this.my_order_cashier_payment_popup_exact_amount_button+">> nth=1", {timeout:20000});
+    // Validate receive amount value after click exact amount button
+    const get_receive_amount_value = await this.page.inputValue(this.my_order_cashier_payment_popup_total_amount_receive+">> nth=1");
+    expect(get_receive_amount_value.toString().replace(/\s/g, '')).toBe(payment_data.toString().replace(/\s/g, ''));
+}
+
+async validatePaymentMethodOnOrderDetail(payment_method) {
+    // Validate payment method on order detail
+    await expect(this.page.locator(this.my_order_detail_popup_payment_method_value, {timeout:20000})).toHaveText(payment_method);
 }
 
 }
