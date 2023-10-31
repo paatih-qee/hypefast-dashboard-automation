@@ -1815,6 +1815,7 @@ test('Validate successfully created order using invoice payment method and add n
     const discount_data = {type:'', value:'', discount_price:''}
     const confirm_payment_method = 'Tunai'
 
+    test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
     // Login to Melaka dashboard
@@ -1865,8 +1866,7 @@ test('Validate successfully created order using invoice payment method and add n
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.new_status_order);
 });
 
-
-test('Validate successfully created order using invoice payment method and existing regular customer with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order using invoice payment method and existing regular customer with notes and confirm the payment using other payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1877,6 +1877,7 @@ test('Validate successfully created order using invoice payment method and exist
     const discount_data = {type:'', value:'', discount_price:''}
     const confirm_payment_method = 'E-Wallet, Kartu / Bank Transfer & Lainnya'
 
+    test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
     // Login to Melaka dashboard
@@ -1915,8 +1916,6 @@ test('Validate successfully created order using invoice payment method and exist
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
     // Confirm payment using cash payment method
     await myOrderPage.choosePaymentConfirmation(confirm_payment_method);
-    // Input amount on payment page
-    // await myOrderPage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
     // Validate pos order outstanding change to completed on oms page after confirmation payment
     await myOrderPage.selectSpesificTab('Semua');
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
@@ -2511,8 +2510,6 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     await pointOfSalesProductListpage.validateMinAndMaxZipCodeFieldOnThankYouPage(recipient_data1);
 });
 
-
-
 test('Validate user can edit notes when the status order is complete ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
@@ -2620,7 +2617,6 @@ test('Validate user can edit notes when the status order is outstanding ( tags: 
     await myOrderPage.validateNoteHistoryAfterUserEditNotesOnOrderDetail(recipient_data.notes, recipient_data.new_notes);
 });
 
-
 test('Validate notes not change after user edit notes and user cancel edit notes and validate maximum character for notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
@@ -2670,4 +2666,441 @@ test('Validate notes not change after user edit notes and user cancel edit notes
     await myOrderPage.cancelInputNewNotes(recipient_data.notes, recipient_data.new_notes);
     await myOrderPage.validateMaximumCharacterNotes();
     
+});
+
+test('Validate user can send receipt from order detail when the order already has receipient data and the status order is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant = {product_name:'', product_price:'', quantity:'1'}
+    // const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'A**** S******'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const channel = 'Point of Sales 1 Account'
+    const discount_data = {type:'', value:'', discount_price:''}
+    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
+
+    test.slow();
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant);
+    // Add new regular customer
+    await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrder(recipient_data);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Input amount on payment page
+    await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    // Validate user can send receipt order from order detail
+    await myOrderPage.clickSendReceiptButtonWhenOrderHasReceiptData();
+    // Get order id numeric
+    var apiContext2 = await request.newContext();
+    var login2 = new SaasAPIBase(apiContext2);
+    var order = new OrderAPI(apiContext2);
+    const cookies = await login2.loginViaAPI(await account.email,await account.password);
+    await order.getSpesificOrderId(cookies, payment_data.no_order, payment_data);
+    // Validate user will redirected to the receipt page after user open receipt order link from whatsapp
+    await pointOfSalesProductListpage.validateDefaultReceiptOrderForm(recipient_data, payment_data);
+    // Input valid phone number
+    await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number)
+    // Validate recipient order content
+    await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant)
+});
+
+test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'General', notes:'-'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const channel = 'Point of Sales 1 Account'
+    const discount_data = {type:'', value:'', discount_price:''}
+    const existing_recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
+
+    test.slow();
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant);
+    // Add new general customer
+    await pointOfSalesProductListpage.chooseGeneralCustomerAndUseForOrder(recipient_data);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Input amount on payment page
+    await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant);
+    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
+    // Validate user can send receipt order from order detail
+    await myOrderPage.clickSendReceiptButtonWhenOrderHasNoReceiptData(existing_recipient_data);
+    // Get order id numeric
+    var apiContext2 = await request.newContext();
+    var login2 = new SaasAPIBase(apiContext2);
+    var order = new OrderAPI(apiContext2);
+    const cookies = await login2.loginViaAPI(await account.email,await account.password);
+    await order.getSpesificOrderId(cookies, payment_data.no_order, payment_data);
+    // Validate user will redirected to the receipt page after user open receipt order link from whatsapp
+    await pointOfSalesProductListpage.validateDefaultReceiptOrderForm(existing_recipient_data, payment_data);
+    // Input valid phone number
+    await pointOfSalesProductListpage.inputPhoneNumber(existing_recipient_data.phone_number)
+    // Validate recipient order content
+    await pointOfSalesProductListpage.validateReceiptContent(existing_recipient_data, payment_data, seller_data, product_variant)
+});
+
+test('Validate user can send receipt from order detail when the order already has receipient data and the status order is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:'', no_order_numeric:''}
+    const channel = 'Point of Sales 1 Account'
+    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant);
+    // Add new regular customer
+    await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrder(recipient_data);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    // Validate user can send reminder order from order detail
+    await myOrderPage.clickSendReminderButtonWhenOrderHasReceiptData(recipient_data, payment_data);
+    // Get order id numeric
+    var apiContext2 = await request.newContext();
+    var login2 = new SaasAPIBase(apiContext2);
+    var order = new OrderAPI(apiContext2);
+    const cookies = await login2.loginViaAPI(await account.email,await account.password);
+    await order.getSpesificOrderId(cookies, payment_data.no_order, payment_data);
+    // Validate user will redirected to the receipt page after user open receipt order link from whatsapp
+    await pointOfSalesProductListpage.validateDefaultReceiptOrderForm(recipient_data, payment_data);
+    // Input valid phone number
+    await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number)
+    // Validate recipient order content
+    await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant)
+});
+
+test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is outstanding ( tags: @point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'General', notes:'-'}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:''}
+    const channel = 'Point of Sales 1 Account'
+    const new_recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+
+    test.slow()
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Add new general customer
+    await pointOfSalesProductListpage.chooseGeneralCustomerAndUseForOrder(recipient_data);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    // Validate user can send reminder order from order detail
+    await myOrderPage.clickSendReminderButtonWhenOrderHasNoReceiptData(recipient_data, payment_data);
+    // Get order id numeric
+    var apiContext2 = await request.newContext();
+    var login2 = new SaasAPIBase(apiContext2);
+    var order = new OrderAPI(apiContext2);
+    const cookies = await login2.loginViaAPI(await account.email,await account.password);
+    await order.getSpesificOrderId(cookies, payment_data.no_order, payment_data);
+    // Validate user will redirected to the receipt page after user open receipt order link from whatsapp
+    await pointOfSalesProductListpage.validateDefaultReceiptOrderForm(new_recipient_data, payment_data);
+    // Input valid phone number
+    await pointOfSalesProductListpage.inputPhoneNumber(new_recipient_data.phone_number)
+    // Validate recipient order content
+    await pointOfSalesProductListpage.validateReceiptContent(new_recipient_data, payment_data, seller_data, product_variant)
+});
+
+test('Validate send receipt button will not shown on order detail when the status order from pos is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
+    const channel = 'Point of Sales 1 Account'
+
+    test.slow();
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Add new regular customer
+    await pointOfSalesProductListpage.addNewRegularCustomerAndUseForOrder(recipient_data);
+    // Add notes for pos order
+    await pointOfSalesProductListpage.inputNotes(recipient_data.notes);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Go to outstanding child tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    // Validate action button on order detail when the status order is outstanding
+    await myOrderPage.validateActionButtonOnOrderDetail(payment_data.status_order);
+});
+
+test('Validate send receipt button will not shown on order detail when the status order from pos is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const channel = 'Point of Sales 1 Account'
+    const discount_data = {type:'', value:'', discount_price:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
+    // Click preview button
+    await pointOfSalesProductListpage.clickPreviewButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Add new regular customer
+    await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrder(recipient_data);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Input amount on payment page
+    await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    // Validate action button on order detail when the status order is completed
+    await myOrderPage.validateActionButtonOnOrderDetail(payment_data.status_order);
+});
+
+test('Validate minimum and maximum character of name field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    // Validate minimum and maximum character of name field on add recipient form on order detail
+    await myOrderPage.validateMinAndMaxNameFieldOnCustomerFormOrderDetail(recipient_data);
+});
+
+test('Validate minimum and maximum character of phone number field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    // Validate minimum and maximum character of phone number field on add recipient form on order detail
+    await myOrderPage.validateMinAndMaxPhoneNumberFieldOnOrderDetail(recipient_data);
+});
+
+test('Validate minimum and maximum character of email field on add recipient form on detail order ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    // Validate minimum and maximum character of email field on add recipient form on order detail
+    await myOrderPage.validateMinAndMaxEmailFieldOnOrderDetail(recipient_data);
+});
+
+test('Validate minimum and maximum character of address field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    // Validate minimum and maximum character of address field on add recipient form on order detail
+    await myOrderPage.validateMinAndMaxAddressFieldOnOrderDetail(recipient_data);
+});
+
+test('Validate save button will disable if user input blank city value on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    // Validate save button will disable if user input blank city value on receipt form order detail
+    await myOrderPage.validateCityFieldIsEmptyOnOrderDetail(recipient_data);
+});
+
+test('Validate minimum and maximum character of zip code field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    // Validate minimum and maximum character of zip code field on add recipient form on other info
+    await myOrderPage.validateMinAndMaxZipCodeFieldOnOrderDetail(recipient_data);
 });

@@ -230,6 +230,7 @@ constructor(page) {
     this.my_order_back_button= '[data-testid="my-order__button__back"]';
     this.print_shipping_label_button = '[data-testid="my-order__tertiary-action-button"]';
     this.my_order_detail_order_button = '[data-testid="my-order__show-detail-button"]';
+    this.my_order_detail_contact_cs_button = '[data-testid="my-order-detail-popup__contact-cs-button"]';
     this.my_order_detail_popup_marketplace_name = '[data-testid="my-order-detail-popup__text__channel"]';
     this.my_order_detail_popup_store = '[data-testid="my-order-detail-popup__text__store"]';
     this.my_order_detail_popup_store_name = '[data-testid="my-order-detail-popup__text__channel"]';
@@ -417,6 +418,7 @@ constructor(page) {
     this.my_order_detail_popup_recipient_city = '[data-testid="my-order-detail-popup__text__receiver-city__value"]';
     this.my_order_detail_popup_recipient_zip_code = '[data-testid="my-order-detail-popup__text__receiver-zip-code__value"]';
     this.my_order_detail_popup_expand_detail_order_button = '[data-testid="my-order-detail-popup__expand-button"]';
+    this.my_order_detail_popup_pos_close_button = '[data-testid="my-order-detail-popup__close-button"]';
     // Edit notes
     this.my_order_detail_popup_notes = '[data-testid="my-order-detail-popup__text__buyer-notes__value"]';
     this.my_order_detail_popup_edit_notes_button = '[data-testid="my-order-detail-popup__button__open-edit-notes"]';
@@ -436,7 +438,42 @@ constructor(page) {
     this.my_order_cashier_payment_popup_exact_amount_button = '[data-testid="my-order-detail-popup__modal__order-payment-cash-form__button__submit-payment-right-amount"]';
     this.my_order_cashier_payment_popup_total_amount_receive = '[data-testid="my-order-detail-popup__modal__order-payment-cash-form__input__total-paid"]';
     this.my_order_cashier_payment_popup_submit_payment_button = '[data-testid="my-order-detail-popup__modal__order-payment-cash-form__button__submit-payment"]';
-    this.my_order_detail_popup_payment_method_value = '[data-testid="my-order-detail-popup__text__payment-method"]'
+    this.my_order_detail_popup_payment_method_value = '[data-testid="my-order-detail-popup__text__payment-method"]';
+    // Send receipt
+    this.my_order_detail_popup_send_receipt_button = '[data-testid="my-order-detail-popup__send-receipt-button"]';
+    this.my_order_detail_popup_receipt_name_label = '[data-testid="my-order__text__add-recipient-modal-name-label"]';
+    this.my_order_detail_popup_receipt_name_field = '[data-testid="my-order__input__add-recipient-modal-name"]';
+    this.my_order_detail_popup_receipt_name_field_error = '[data-testid="my-order__input__add-recipient-modal-name__error"]';
+    this.my_order_detail_popup_receipt_phone_number_label = '[data-testid="my-order__text__add-recipient-modal-phone-number-label"]';
+    this.my_order_detail_popup_receipt_phone_number_field = '[data-testid="my-order__input__add-recipient-modal-phone-number"]';
+    this.my_order_detail_popup_receipt_phone_number_field_error = '[data-testid="my-order__input__add-recipient-modal-phone-number__error"]';
+    this.my_order_detail_popup_receipt_email_label = '[data-testid="my-order__text__add-recipient-modal-email-label"]';
+    this.my_order_detail_popup_receipt_email_field = '[data-testid="my-order__input__add-recipient-modal-email"]';
+    this.my_order_detail_popup_receipt_email_field_error = '[data-testid="my-order__input__add-recipient-modal-email__error"]';
+    this.my_order_detail_popup_receipt_address_label = '[data-testid="my-order__text__add-recipient-modal-address-label"]';
+    this.my_order_detail_popup_receipt_address_field = '[data-testid="my-order__input__add-recipient-modal-address"]';
+    this.my_order_detail_popup_receipt_address_field_error = '[data-testid="my-order__input__add-recipient-modal-address__error"]';
+    this.my_order_detail_popup_cashier_recipient_city_label = '[data-testid="my-order__text__add-recipient-modal-address-label"]';
+    this.my_order_detail_popup_cashier_recipient_city_dropdown = '[data-testid="my-order__dropdown__add-recipient-modal-city"]';
+    this.my_order_detail_popup_cashier_recipient_search_city_field = '[data-testid="my-order__dropdown__add-recipient-modal-city__search-input"]';
+    this.my_order_detail_popup_cashier_recipient_search_city_list_result_text = '[data-testid="my-order__dropdown__add-recipient-modal-city__option"]';
+    this.my_order_detail_popup_receipt_zip_code_label = '[data-testid="my-order__text__add-recipient-modal-zip-code-label"]';
+    this.my_order_detail_popup_receipt_zip_code_field = '[data-testid="my-order__input__add-recipient-modal-zip-code"]';
+    this.my_order_detail_popup_receipt_zip_code_field_error = '[data-testid="my-order__input__add-recipient-modal-zip-code__error"]';
+    this.my_order_detail_customer_popup_send_receipt_button = '[data-testid="my-order__button__add-recipient-modal-save"]';
+    // Send reminder
+    this.my_order_detail_popup_send_reminder_button = '[data-testid="my-order-detail-popup__send-reminder-button"]';
+    this.my_order_detail_popup_send_reminder_title = '[data-testid="my-order__text__send-reminder-modal-title"]:visible';
+    this.my_order_detail_popup_send_reminder_order_no_label = '[data-testid="my-order__text__send-reminder-modal-order-number-label"]:visible';
+    this.my_order_detail_popup_send_reminder_order_no_value = '[data-testid="my-order__text__send-reminder-modal-order-number-value"]:visible';
+    this.my_order_detail_popup_send_reminder_customer_label = '[data-testid="my-order__text__send-reminder-modal-recipient-label"]:visible';
+    this.my_order_detail_popup_send_reminder_customer_value = '[data-testid="my-order__text__send-reminder-modal-recipient-value"]:visible';
+    this.my_order_detail_popup_send_reminder_customer_phone_number_value = '[data-testid="my-order__text__send-reminder-modal-recipient-phone-number-value"]:visible';
+    this.my_order_detail_popup_send_reminder_payment_method_label = '[data-testid="my-order__text__send-reminder-modal-payment-method-label"]:visible';
+    this.my_order_detail_popup_send_reminder_payment_method_value = '[data-testid="my-order__text__send-reminder-modal-payment-method-value"]:visible';
+    this.my_order_detail_popup_send_reminder_due_date_label = '[data-testid="my-order__text__send-reminder-modal-invoice-due-at-label"]:visible';
+    this.my_order_detail_popup_send_reminder_due_date_value = '[data-testid="my-order__text__send-reminder-modal-invoice-due-at-value"]:visible';
+    this.my_order_detail_popup_confirmation_send_reminder_button = '[data-testid="my-order__button__send-reminder-modal-send"]:visible';    
 }
 
 async directlyGoToMyOrderPage() {
@@ -2545,6 +2582,19 @@ async validateRedirectToContactAdmin(order_id){
     await page2.close();
 }
 
+async contactCsToCancel() {
+    // Click order detail button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=1").click();
+    // await this.page.locator(this.my_order_detail_contact_cs_button).click();
+    let redirected_url = `https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin+Melaka%2C+saya+ingin+bertanya+mengenai+order+1543646.&type=phone_number&app_absent=0`
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.my_order_detail_contact_cs_button)
+      ]);
+    await expect(page2).toHaveURL(redirected_url);
+    await page2.close();
+}
+
 async cancelOrderForMelakaCatalogPromotion() {
     // Click cancel button from order card
     await this.page.click(this.cancel_button);
@@ -3454,6 +3504,404 @@ async validatePaymentMethodOnOrderDetail(payment_method) {
     await expect(this.page.locator(this.my_order_detail_popup_payment_method_value, {timeout:20000})).toHaveText(payment_method);
 }
 
+async clickSendReceiptButtonWhenOrderHasReceiptData(){
+    await this.page.waitForSelector(this.my_order_detail_popup_send_receipt_button);
+    await expect(this.page.locator(this.my_order_detail_popup_send_receipt_button, {timeout:20000})).toHaveText('Kirim Struk');
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.my_order_detail_popup_send_receipt_button)
+      ]);
+    await expect(page2).toHaveURL(/.api.whatsapp.com/);
+    await page2.close();
+}
+
+async clickSendReceiptButton() {
+    // Click send receipt
+    await expect(this.page.locator(this.my_order_detail_popup_send_receipt_button, {timeout:20000})).toHaveText('Kirim Struk');
+    await this.page.click(this.my_order_detail_popup_send_receipt_button, {timeout:20000});
+}
+
+async clickSendReceiptButtonWhenOrderHasNoReceiptData(recipient_data) {
+    // Click send receipt button from order detail
+    await this.clickSendReceiptButton();
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data);
+    await this.inputPosRecipientPhoneNumber(recipient_data);
+    await this.inputPosRecipientEmail(recipient_data);
+    await this.inputPosRecipientAddress(recipient_data);
+    await this.inputPosRecipientCity(recipient_data);
+    await this.inputPosRecipientZipCode(recipient_data);
+    // Click send receipt from recepient form popup
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.my_order_detail_customer_popup_send_receipt_button)
+      ]);
+    await expect(page2).toHaveURL(/.api.whatsapp.com/);
+    await page2.close();
+}
+
+async inputPosRecipientName(recipient_data) {
+    // Input recepient name
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_name_label), {timeout:20000}).toHaveText('Nama *');
+    await this.page.waitForSelector(this.my_order_detail_popup_receipt_name_field,{timeout:10000});
+    await this.page.fill(this.my_order_detail_popup_receipt_name_field, recipient_data.name);
+}
+
+async inputPosRecipientPhoneNumber(recipient_data) {
+    // Input recepient phone number
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_phone_number_label), {timeout:20000}).toHaveText('Nomor Telepon *');
+    await this.page.waitForSelector(this.my_order_detail_popup_receipt_phone_number_field,{timeout:10000});
+    await this.page.fill(this.my_order_detail_popup_receipt_phone_number_field, recipient_data.phone_number);
+}
+
+async inputPosRecipientEmail(recipient_data) {
+    // Input recepient email
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_email_label), {timeout:20000}).toHaveText('Email ');
+    await this.page.waitForSelector(this.my_order_detail_popup_receipt_email_field,{timeout:10000});
+    await this.page.fill(this.my_order_detail_popup_receipt_email_field, recipient_data.email);
+}
+
+async inputPosRecipientAddress(recipient_data) {
+    // Input recepient address
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_address_label+">> nth=0"), {timeout:20000}).toHaveText('Alamat ');
+    await this.page.waitForSelector(this.my_order_detail_popup_receipt_address_field,{timeout:10000});
+    await this.page.fill(this.my_order_detail_popup_receipt_address_field, recipient_data.address);
+}
+
+async inputPosRecipientCity(recipient_data) {
+    // Click dropdown city
+    await this.page.click(this.my_order_detail_popup_cashier_recipient_city_dropdown);
+    // Input recepient city
+    await this.page.waitForSelector(this.my_order_detail_popup_cashier_recipient_search_city_field,{timeout:50000});
+    await this.page.fill(this.my_order_detail_popup_cashier_recipient_search_city_field, recipient_data.city);
+    // Choose city on dropdown list
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.city.toUpperCase()}")]`, {timeout:50000});
+    await expect(this.page.locator(this.my_order_detail_popup_cashier_recipient_search_city_list_result_text, {timeout:50000})).toHaveText(recipient_data.city.toUpperCase());
+    await this.page.click(this.my_order_detail_popup_cashier_recipient_search_city_list_result_text);
+}
+
+async inputPosRecipientZipCode(recipient_data) {
+    // Input recepient zip code
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_zip_code_label), {timeout:20000}).toHaveText('Kode Pos *');
+    await this.page.waitForSelector(this.my_order_detail_popup_receipt_zip_code_field,{timeout:10000});
+    await this.page.fill(this.my_order_detail_popup_receipt_zip_code_field, recipient_data.zip_code);
+}
+
+async clickSendReceiptFromRecipientFormPopup() {
+    // Click send receipt from recepient form popup
+    await this.page.click(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000});
+}
+
+async validateActionButtonOnOrderDetail(status_pos_order) {
+    switch (status_pos_order) {
+        case 'Order Selesai':
+            // Validate send reminder button is not shown
+            await expect(this.page.locator(this.my_order_detail_popup_send_reminder_button)).not.toBeVisible();
+            // Validate send receipt button is shown
+            await expect(this.page.locator(this.my_order_detail_popup_send_receipt_button)).toBeEnabled();
+            await expect(this.page.locator(this.my_order_detail_popup_send_receipt_button)).toHaveText('Kirim Struk');
+            // Validate close button is shown
+            await expect(this.page.locator(this.my_order_detail_popup_pos_close_button+">> nth=1")).toBeEnabled();
+            break;
+        case 'Belum Lunas':
+            // Validate send receipt button is not shown
+            await expect(this.page.locator(this.my_order_detail_popup_send_receipt_button)).not.toBeVisible();
+            // Validate send reminder button is shown
+            await expect(this.page.locator(this.my_order_detail_popup_send_reminder_button)).toBeEnabled();
+            await expect(this.page.locator(this.my_order_detail_popup_send_reminder_button)).toHaveText('Kirim Pengingat');
+            // Validate close button is shown
+            await expect(this.page.locator(this.my_order_detail_popup_pos_close_button+">> nth=1")).toBeEnabled();
+            break;
+        case 'Lewat Jatuh Tempo':
+            // Validate send receipt button is not shown
+            await expect(this.page.locator(this.my_order_detail_popup_send_receipt_button)).not.toBeVisible();
+            // Validate send reminder button is shown
+            await expect(this.page.locator(this.my_order_detail_popup_send_reminder_button)).toBeEnabled();
+            await expect(this.page.locator(this.my_order_detail_popup_send_reminder_button)).toHaveText('Kirim Pengingat');
+            // Validate close button is shown
+            await expect(this.page.locator(this.my_order_detail_popup_pos_close_button+">> nth=1")).toBeEnabled();
+            break;
+    }
+}
+
+async clickSendreminderButtonFromOrderDetail() {
+    // Click send receipt button from order detail
+    await this.page.waitForSelector(this.my_order_detail_popup_send_reminder_button);
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_button, {timeout:20000})).toHaveText('Kirim Pengingat');
+    await this.page.click(this.my_order_detail_popup_send_reminder_button, {timeout:20000});
+}
+
+async clickSendReminderButtonWhenOrderHasReceiptData(recipient_data, payment_data) {
+    // Click send receipt button from order detail
+    await this.clickSendreminderButtonFromOrderDetail();
+    // Validate content on reminder confirmation send reminder popup
+    await this.validateReminderConfirmationPopupContent(recipient_data, payment_data);
+    // Whatsapp page will be opened after user click send reminder button on reminder confirmation send reminder popup  
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.my_order_detail_popup_confirmation_send_reminder_button)
+      ]);
+    await expect(page2).toHaveURL(/.api.whatsapp.com/);
+    await page2.close();
+}
+
+async validateReminderConfirmationPopupContent(recipient_data, payment_data) {
+    // Validate title on reminder confirmation send reminder popup
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_title, {timeout:20000})).toHaveText('Kirim Pengingat');
+    // Validate no order on reminder confirmation send reminder popup
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_order_no_label, {timeout:20000})).toHaveText('No. Order');
+    /* await expect(this.page.locator(this.my_order_detail_popup_send_reminder_order_no_value, {timeout:20000})).toHaveText(payment_data.no_order); Defect - https://hypefast-it.atlassian.net/browse/SAAS-11516 */
+    // Validate customer data on reminder confirmation send reminder popup
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_customer_label, {timeout:20000})).toHaveText('Pelanggan');
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_customer_value, {timeout:20000})).toHaveText(recipient_data.name);
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_customer_phone_number_value, {timeout:20000})).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+    // Validate payment method on reminder confirmation send reminder popup
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_payment_method_label, {timeout:20000})).toHaveText('Status Pembayaran');
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_payment_method_value, {timeout:20000})).toHaveText(payment_data.method);
+    // Validate due date on reminder confirmation send reminder popup
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_due_date_label, {timeout:20000})).toHaveText('Tanggal Jatuh Tempo');
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_due_date_value, {timeout:20000})).toHaveText(payment_data.due_date);
+    // Validate send reminder button is shown and enable on reminder confirmation send reminder popup
+    await expect(this.page.locator(this.my_order_detail_popup_confirmation_send_reminder_button)).toBeEnabled();
+}
+
+async clickSendReminderButtonWhenOrderHasNoReceiptData(recipient_data, payment_data) {
+    // Click send receipt button from order detail
+    await this.clickSendreminderButtonFromOrderDetail();
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data);
+    await this.inputPosRecipientPhoneNumber(recipient_data);
+    await this.inputPosRecipientEmail(recipient_data);
+    await this.inputPosRecipientAddress(recipient_data);
+    await this.inputPosRecipientCity(recipient_data);
+    await this.inputPosRecipientZipCode(recipient_data);
+    // Click send reminder button from customer popup
+    await this.page.click(this.my_order_detail_popup_confirmation_send_reminder_button, {timeout:20000});
+    // Validate reminder confirmation popup content
+    await this.validateReminderConfirmationPopupContent(recipient_data, payment_data)
+    // Whatsapp page will be opened after user click send reminder button on reminder confirmation send reminder popup  
+    const [page2] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        this.page.click(this.my_order_detail_popup_confirmation_send_reminder_button)
+      ]);
+    await expect(page2).toHaveURL(/.api.whatsapp.com/);
+    await page2.close();
+}
+
+async validateMinAndMaxNameFieldOnCustomerFormOrderDetail(recipient_data) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
+    // Click send receipt button from order detail
+    await this.clickSendReceiptButton();
+    // Validate minimum and maximum character of name field on add recipient form on order detail
+    await this.validateMinAndMaxNameField(recipient_data);
+}
+
+async validateMinAndMaxNameField(recipient_data) {
+    const min_value_name = 'A'
+    const max_value_name = 'Josep Alkanta Andi Himawan Andhika Prima Nusantara S'
+
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Input minimum name field
+    await this.page.fill(this.my_order_detail_popup_receipt_name_field, min_value_name);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_name_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeEnabled();
+    // Input maximum name field
+    await this.page.fill(this.my_order_detail_popup_receipt_name_field, max_value_name);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_name_field_error, {timeout:20000})).toHaveText('Maksimum 50 karakter.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Input blank name field
+    await this.page.fill(this.my_order_detail_popup_receipt_name_field, '');
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_name_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+}
+
+async validateMinAndMaxPhoneNumberFieldOnOrderDetail(recipient_data) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
+    // Click send receipt button from order detail
+    await this.clickSendReceiptButton();
+    // Validate minimum and maximum character of phone number field on add recipient form on order detail
+    await this.validateMinAndMaxPhoneNumberField(recipient_data);
+}
+
+async validateMinAndMaxPhoneNumberField(recipient_data) {
+    const less_than_ten_value_phone_number = '0'
+    const alphabet_value_phone_number = 'abc'
+    const alphabet_n_special_char_value_phone_number = 'abc'
+    const min_value_phone_number = '0817728880'
+    const max_value_phone_number = '081666626262626886655'
+
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Input minimum phone number field
+    await this.page.fill(this.my_order_detail_popup_receipt_phone_number_field, min_value_phone_number);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_phone_number_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeEnabled();
+    // Input less than 10 char for phone number field
+    await this.page.fill(this.my_order_detail_popup_receipt_phone_number_field, less_than_ten_value_phone_number);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_phone_number_field_error, {timeout:20000})).toHaveText('Min. 10 angka.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Input alphabet char for phone number field
+    await this.page.fill(this.my_order_detail_popup_receipt_phone_number_field, alphabet_value_phone_number);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_phone_number_field_error, {timeout:20000})).toHaveText('Min. 10 angka.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Input alphabet and special char for phone number field
+    await this.page.fill(this.my_order_detail_popup_receipt_phone_number_field, alphabet_n_special_char_value_phone_number);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_phone_number_field_error, {timeout:20000})).toHaveText('Min. 10 angka.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Input maximum phone number field
+    await this.page.fill(this.my_order_detail_popup_receipt_phone_number_field, max_value_phone_number);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_phone_number_field_error, {timeout:20000})).toHaveText('Maksimum 20 karakter.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Input blank phone number field
+    await this.page.fill(this.my_order_detail_popup_receipt_phone_number_field, '');
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_phone_number_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+}
+
+async validateMinAndMaxEmailFieldOnOrderDetail(recipient_data) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
+    // Click send receipt button from order detail
+    await this.clickSendReceiptButton();
+    // Validate minimum and maximum email field value on order detail
+    await this.validateMinAndMaxEmailField(recipient_data)
+}
+
+async validateMinAndMaxEmailField(recipient_data) {
+    const invalid_value_email = 'a.com'
+    const max_value_email = 'aaaaaaaaaaaaaaaaaaaasa@mail.com'
+
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Input minimum name field
+    await this.page.fill(this.my_order_detail_popup_receipt_email_field, invalid_value_email);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_email_field_error, {timeout:20000})).toHaveText('Format email salah.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Input maximum name field
+    await this.page.fill(this.my_order_detail_popup_receipt_email_field, max_value_email);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_email_field_error, {timeout:20000})).toHaveText('Maksimum 30 karakter.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Input blank name field
+    await this.page.fill(this.my_order_detail_popup_receipt_email_field, '');
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_email_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeEnabled();
+}
+
+async validateMinAndMaxAddressFieldOnOrderDetail(recipient_data) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
+    // Click send receipt button from order detail
+    await this.clickSendReceiptButton();
+    // Validate minimum and maximum address field value on order detail
+    await this.validateMinAndMaxAddressField(recipient_data)
+}
+
+async validateMinAndMaxAddressField(recipient_data) {
+    const min_value_address = 'a'
+    const max_value_address = 'asasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasaasasasasasasa'
+
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Input minimum address field
+    await this.page.fill(this.my_order_detail_popup_receipt_address_field, min_value_address);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_address_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeEnabled();
+    // Input maximum address field
+    await this.page.fill(this.my_order_detail_popup_receipt_address_field, max_value_address);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_address_field_error, {timeout:20000})).toHaveText('Maksimum 200 karakter.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Input blank address field
+    await this.page.fill(this.my_order_detail_popup_receipt_address_field, '');
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_address_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeEnabled();
+}
+
+async validateCityFieldIsEmptyOnOrderDetail(recipient_data) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
+    // Click send receipt button from order detail
+    await this.clickSendReceiptButton();
+    // Validate city field is empty receipt form on order detail
+    await this.validateCityFieldIsEmpty(recipient_data);
+}
+
+async validateCityFieldIsEmpty(recipient_data) {
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    // await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Validate save button will disable if user input blank city value on mobile
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Validate save button will enable if user fill city value on mobile
+    await this.inputPosRecipientCity(recipient_data)
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeEnabled();
+}
+
+async validateMinAndMaxZipCodeFieldOnOrderDetail(recipient_data) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
+    // Click send receipt button from order detail
+    await this.clickSendReceiptButton();
+    // Validate minimum and maximum character of zip code field on add recipient form on order detail
+    await this.validateMinAndMaxZipCodeField(recipient_data);
+}
+
+async validateMinAndMaxZipCodeField(recipient_data) {
+    const min_value_phone_zip_code = '1'
+    const max_value_phone_zip_code = '1765267'
+    const greater_than_max_zip_code = '176526766'
+
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Input maximum phone zip code field
+    await this.page.fill(this.my_order_detail_popup_receipt_zip_code_field, max_value_phone_zip_code);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_zip_code_field_error, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeEnabled();
+    // Input less than 7 char for zip code field
+    await this.page.fill(this.my_order_detail_popup_receipt_zip_code_field, min_value_phone_zip_code);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_zip_code_field_error, {timeout:20000})).toHaveText('Minimum 5 digit.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Input greater than maximum zip code field
+    await this.page.fill(this.my_order_detail_popup_receipt_zip_code_field, greater_than_max_zip_code);
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_zip_code_field_error, {timeout:20000})).toHaveText('Maksimum 7 digit.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    // Input blank zip code field
+    await this.page.fill(this.my_order_detail_popup_receipt_zip_code_field, '');
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_zip_code_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+}
+    
 }
 
 module.exports = {MyOrderPage};

@@ -708,6 +708,7 @@ async validateMinAndMaxPhoneNumberField(recipient_data) {
     await expect(this.page.locator(this.cashier_add_recipient_phone_number_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
     await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
 }
+
 async validateMinAndMaxEmailFieldOnOtherInfo(recipient_data) {
     // Click other info
     await this.goToOtherInfoPopup();

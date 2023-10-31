@@ -2000,7 +2000,7 @@ test('Validate cancel validation for melaka catalog promotion order ( tags: @mel
     // Search order that have status created by order id
     await myOrderPage.searchOrder('Order Id', order_id_mcp_unpaid);
     // Validate cancel validation for melaka catalog promotion order
-    await myOrderPage.validateRedirectToContactAdmin(order_id_mcp_unpaid);
+    await myOrderPage.contactCsToCancel(order_id_mcp_unpaid);
 });
 
 test.skip('Validate Tiktok 3 products and 5 variants, order card status and courier on completed status  ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
