@@ -3659,10 +3659,28 @@ async validateReminderConfirmationPopupContent(recipient_data, payment_data) {
     await expect(this.page.locator(this.my_order_detail_popup_send_reminder_payment_method_label, {timeout:20000})).toHaveText('Status Pembayaran');
     await expect(this.page.locator(this.my_order_detail_popup_send_reminder_payment_method_value, {timeout:20000})).toHaveText(payment_data.method);
     // Validate due date on reminder confirmation send reminder popup
+    let set_due_date = await this.convertFormatDueDateForReminderPopup(payment_data.due_date);
     await expect(this.page.locator(this.my_order_detail_popup_send_reminder_due_date_label, {timeout:20000})).toHaveText('Tanggal Jatuh Tempo');
-    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_due_date_value, {timeout:20000})).toHaveText(payment_data.due_date);
+    await expect(this.page.locator(this.my_order_detail_popup_send_reminder_due_date_value, {timeout:20000})).toHaveText(set_due_date);
     // Validate send reminder button is shown and enable on reminder confirmation send reminder popup
     await expect(this.page.locator(this.my_order_detail_popup_confirmation_send_reminder_button)).toBeEnabled();
+}
+
+async convertFormatDueDateForReminderPopup(due_date) {
+    // Split original due date format
+    const split_due_date = due_date.split(" ");
+    const get_due_date = split_due_date[0];
+    const get_due_month = split_due_date[1];
+    const get_due_year = split_due_date[2];
+    // Custom date from n to 0n
+    let convert_due_date
+    if (get_due_date < 10){
+        convert_due_date = get_due_date.replace('0','');
+    } else {
+        convert_due_date = get_due_date;
+    }
+    const set_due_date = `${convert_due_date} ${get_due_month} ${get_due_year}`;
+    return set_due_date
 }
 
 async clickSendReminderButtonWhenOrderHasNoReceiptData(recipient_data, payment_data) {

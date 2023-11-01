@@ -54,10 +54,9 @@ test('Validate total order price after user select product and add quantity ( ta
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
 });
 
-test('Validate product name on the product list if the product has no variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
-{
-    const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
-    const product_name = 'TONG KUNING'
+test('Validate product name on the product list if the product has no variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_name = 'Tong Kuning'
 
     // Go to login page
     await loginPage.goToLoginPage();
